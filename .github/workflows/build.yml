@@ -314,7 +314,7 @@ jobs:
               } > /tmp/build_report.txt 2>&1
               cd "$GITHUB_WORKSPACE"
               git fetch --no-tags origin main >/dev/null 2>&1 || true
-              BLOB=$(git hash-object -w /tmp/build_report.txt 2>/dev/null) || exit 0
+              BLOB=$(git hash-object -w /tmp/build_report.txt 2>/dev/null) || true
               git update-index --add --cacheinfo 100644,"$BLOB",06-build/build_report.txt 2>/dev/null || exit 0
               TREE=$(git write-tree 2>/dev/null) || exit 0
               CMT=$(git commit-tree "$TREE" -p "$(git rev-parse HEAD)" \
@@ -338,25 +338,43 @@ jobs:
         run: |
           set -e
           dump_step_fail() {
+            local RC=$?
             {
               echo "=== Normalize jar: отказ (run ${{ github.run_id }}) ==="
-              echo "RC=$?"
-              echo "--- содержимое build-src/build/libs/ ---"
+              echo "RC=$RC"
+              echo "--- содержимое build-src/build/ (корень) ---"
+              ls -la build-src/build/ 2>&1 || true
+              echo "--- libs ---"
               ls -laR build-src/build/libs/ 2>&1 || true
               echo "--- поиск *.jar под build-src/ ---"
-              find build-src -name '*.jar' -printf '%s\t%p\n' 2>/dev/null || true
+              find build-src -name '*.jar' -printf '%s\t%p\n' 2>&1 || true
             } > /tmp/normalize_report.txt 2>&1
             cd "$GITHUB_WORKSPACE"
-            BLOB=$(git hash-object -w /tmp/normalize_report.txt 2>/dev/null) || exit 0
-            git update-index --add --cacheinfo 100644,"$BLOB",06-build/normalize_report.txt 2>/dev/null || exit 0
-            TREE=$(git write-tree 2>/dev/null) || exit 0
-            CMT=$(git commit-tree "$TREE" -p "$(git rev-parse HEAD)" \
-                    -m "ci: диагностика Normalize (run ${{ github.run_id }})" 2>/dev/null) || exit 0
-            git push --force origin "$CMT:refs/heads/ci-log/${{ github.run_id }}-normalize" >/dev/null 2>&1 || true
-            git reset --hard HEAD >/dev/null 2>&1 || true
+            BLOB=$(git hash-object -w /tmp/normalize_report.txt 2>/dev/null || true)
+            if [ -n "$BLOB" ]; then
+              git update-index --add --cacheinfo 100644,"$BLOB",06-build/normalize_report.txt 2>/dev/null || true
+              TREE=$(git write-tree 2>/dev/null) || true
+              if [ -n "$TREE" ]; then
+                CMT=$(git commit-tree "$TREE" -p "$(git rev-parse HEAD)" \
+                        -m "ci: диагностика Normalize (run ${{ github.run_id }})" 2>/dev/null) || true
+                if [ -n "$CMT" ]; then
+                  git push --force origin "$CMT:refs/heads/ci-log/${{ github.run_id }}-normalize" >/dev/null 2>&1 || true
+                fi
+              fi
+              git reset --hard HEAD >/dev/null 2>&1 || true
+            fi
+            exit "$RC"
           }
           trap dump_step_fail ERR
-          JAR=$(ls build-src/build/libs/*.jar | head -1)
+          echo "--- содержимое build-src/build/libs/ (безусловно) ---"
+          ls -la build-src/build/libs/ 2>&1 || true
+          JAR=$(find build-src/build/libs -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' 2>/dev/null | sort | head -1)
+          if [ -z "$JAR" ]; then
+            echo "::error::jar в build-src/build/libs/ не найден (find вернул пусто)"
+            ls -laR build-src/build/ 2>&1 || true
+            exit 1
+          fi
+          echo "- JAR: $JAR"
           python3 - "$JAR" <<'PYEOF'
           import os, re, sys, zipfile
           path = sys.argv[1]
@@ -384,27 +402,44 @@ jobs:
         run: |
           set -e
           dump_step_fail() {
+            local RC=$?
             {
               echo "=== Verify overlay: отказ (run ${{ github.run_id }}) ==="
+              echo "RC=$RC"
               echo "--- содержимое build-src/build/libs/ ---"
               ls -laR build-src/build/libs/ 2>&1 || true
               echo "--- expect.txt ---"
               cat /tmp/expect.txt 2>&1 || true
               echo "--- поиск *.jar под build-src/ ---"
-              find build-src -name '*.jar' -printf '%s\t%p\n' 2>/dev/null || true
+              find build-src -name '*.jar' -printf '%s\t%p\n' 2>&1 || true
             } > /tmp/verify_report.txt 2>&1
             cd "$GITHUB_WORKSPACE"
-            BLOB=$(git hash-object -w /tmp/verify_report.txt 2>/dev/null) || exit 0
-            git update-index --add --cacheinfo 100644,"$BLOB",06-build/verify_report.txt 2>/dev/null || exit 0
-            TREE=$(git write-tree 2>/dev/null) || exit 0
-            CMT=$(git commit-tree "$TREE" -p "$(git rev-parse HEAD)" \
-                    -m "ci: диагностика Verify overlay (run ${{ github.run_id }})" 2>/dev/null) || exit 0
-            git push --force origin "$CMT:refs/heads/ci-log/${{ github.run_id }}-verify" >/dev/null 2>&1 || true
-            git reset --hard HEAD >/dev/null 2>&1 || true
+            BLOB=$(git hash-object -w /tmp/verify_report.txt 2>/dev/null || true)
+            if [ -n "$BLOB" ]; then
+              git update-index --add --cacheinfo 100644,"$BLOB",06-build/verify_report.txt 2>/dev/null || true
+              TREE=$(git write-tree 2>/dev/null) || true
+              if [ -n "$TREE" ]; then
+                CMT=$(git commit-tree "$TREE" -p "$(git rev-parse HEAD)" \
+                        -m "ci: диагностика Verify overlay (run ${{ github.run_id }})" 2>/dev/null) || true
+                if [ -n "$CMT" ]; then
+                  git push --force origin "$CMT:refs/heads/ci-log/${{ github.run_id }}-verify" >/dev/null 2>&1 || true
+                fi
+              fi
+              git reset --hard HEAD >/dev/null 2>&1 || true
+            fi
+            exit "$RC"
           }
           trap dump_step_fail ERR
           [ -f /tmp/expect.txt ] || { echo "- Перекрытий не было" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
-          JAR=$(ls build-src/build/libs/*.jar | head -1)
+          echo "--- содержимое build-src/build/libs/ (безусловно) ---"
+          ls -la build-src/build/libs/ 2>&1 || true
+          JAR=$(find build-src/build/libs -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' 2>/dev/null | sort | head -1)
+          if [ -z "$JAR" ]; then
+            echo "::error::jar в build-src/build/libs/ не найден (find вернул пусто)"
+            ls -laR build-src/build/ 2>&1 || true
+            exit 1
+          fi
+          echo "- JAR: $JAR"
           unzip -Z1 "$JAR" > /tmp/jarlist.txt
           miss=0
           while IFS= read -r rel; do
@@ -420,7 +455,48 @@ jobs:
         shell: bash
         run: |
           set -e
-          JAR=$(ls build-src/build/libs/*.jar | head -1)
+          dump_step_fail() {
+            local RC=$?
+            {
+              echo "=== Report jar version: отказ (run ${{ github.run_id }}) ==="
+              echo "RC=$RC"
+              echo "--- содержимое build-src/build/ (корень) ---"
+              ls -la build-src/build/ 2>&1 || true
+              echo "--- libs ---"
+              ls -laR build-src/build/libs/ 2>&1 || true
+              echo "--- поиск *.jar под build-src/ ---"
+              find build-src -name '*.jar' -printf '%s\t%p\n' 2>&1 || true
+              echo "--- gradle.properties (mod_version) ---"
+              cat build-src/gradle.properties 2>&1 || true
+              echo "--- mods.toml из jar ---"
+              unzip -p "$JAR" META-INF/mods.toml 2>&1 || true
+            } > /tmp/report_report.txt 2>&1
+            cd "$GITHUB_WORKSPACE"
+            BLOB=$(git hash-object -w /tmp/report_report.txt 2>/dev/null || true)
+            if [ -n "$BLOB" ]; then
+              git update-index --add --cacheinfo 100644,"$BLOB",06-build/report_report.txt 2>/dev/null || true
+              TREE=$(git write-tree 2>/dev/null) || true
+              if [ -n "$TREE" ]; then
+                CMT=$(git commit-tree "$TREE" -p "$(git rev-parse HEAD)" \
+                        -m "ci: диагностика Report jar version (run ${{ github.run_id }})" 2>/dev/null) || true
+                if [ -n "$CMT" ]; then
+                  git push --force origin "$CMT:refs/heads/ci-log/${{ github.run_id }}-report" >/dev/null 2>&1 || true
+                fi
+              fi
+              git reset --hard HEAD >/dev/null 2>&1 || true
+            fi
+            exit "$RC"
+          }
+          trap dump_step_fail ERR
+          echo "--- содержимое build-src/build/libs/ (безусловно) ---"
+          ls -la build-src/build/libs/ 2>&1 || true
+          JAR=$(find build-src/build/libs -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' 2>/dev/null | sort | head -1)
+          if [ -z "$JAR" ]; then
+            echo "::error::jar в build-src/build/libs/ не найден (find вернул пусто)"
+            ls -laR build-src/build/ 2>&1 || true
+            exit 1
+          fi
+          echo "- JAR: $JAR"
           echo "file=$JAR" >> "$GITHUB_OUTPUT"
           echo "name=$(basename "$JAR")" >> "$GITHUB_OUTPUT"
           echo "ver=$(grep -m1 '^mod_version=' build-src/gradle.properties | cut -d= -f2)" >> "$GITHUB_OUTPUT"
