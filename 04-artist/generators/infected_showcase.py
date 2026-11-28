@@ -14,7 +14,9 @@ import infected_patch as P
 
 NAMES = ['infected_zombie', 'infected_zombie_b', 'infected_skeleton', 'infected_skeleton_b',
          'infected_spider', 'infected_spider_b', 'infected_creeper', 'infected_creeper_b']
-TEX = '/tmp/infected_tex'
+TEX = '/tmp/infected_tex'          # _b variants (3.9.0)
+TEX_A = '/tmp/infected_tex_3101'   # A variants (3.10.1)
+A_SET = {'infected_zombie', 'infected_skeleton', 'infected_spider', 'infected_creeper'}
 
 def font(sz):
     try: return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', sz)
@@ -22,8 +24,9 @@ def font(sz):
 
 def load(n):
     bones, cubes, desc = gr.load_geo(f'{ROOT}/models/{n}.geo.json')
-    tex = Image.open(f'{TEX}/{n}.png').convert('RGBA')
-    glow = Image.open(f'{TEX}/{n}_glowmask.png').convert('RGBA')
+    texdir = TEX_A if n in A_SET else TEX
+    tex = Image.open(f'{texdir}/{n}.png').convert('RGBA')
+    glow = Image.open(f'{texdir}/{n}_glowmask.png').convert('RGBA')
     anim = json.load(open(f'{ROOT}/animations/{n}.animation.json'))['animations']
     idle = anim[f'animation.{n}.idle']; walk = anim[f'animation.{n}.walk']
     return bones, cubes, tex, glow, idle, walk

@@ -60,9 +60,10 @@ def draw_panel(geo, title, sub):
 
 def main():
     panels=[]
-    for n,label in (('infected_spider','infected_spider (Raptorial Arachnid)'),
+    for n,label in (('infected_spider','infected_spider (3.10.1)'),
                     ('infected_spider_b','infected_spider_b (Carapace Crusher)')):
-        orig=json.load(open(f'/tmp/infected_src/geo/{n}.geo.json'))['minecraft:geometry'][0]
+        src = '/tmp/infected_src_3101' if n=='infected_spider' else '/tmp/infected_src'
+        orig=json.load(open(f'{src}/geo/{n}.geo.json'))['minecraft:geometry'][0]
         fixed=json.load(open(f'{ROOT}/models/{n}.geo.json'))['minecraft:geometry'][0]
         panels.append(draw_panel(orig, label+' — ДО', 'инверсия: лапы вверх / не на земле'))
         panels.append(draw_panel(fixed, label+' — ПОСЛЕ', 'арка вниз, когти на Y=0 (GeckoLib FK)'))
