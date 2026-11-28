@@ -217,10 +217,15 @@ def build_texture(cubes, uvmap):
                     if c["tag"] == "fissure":
                         t = 0.05 + n * 0.06
                     elif c["tag"] == "boss" and f == "up":
-                        # эруптивный воротник (Rule 15): тёмное кольцо вокруг выхода ствола
-                        dist = math.hypot(xx - w / 2, yy - h / 2)
-                        collar = max(0.0, 1.0 - dist / 5.0)
-                        t = 0.5 - 0.44 * collar + (mot - 0.5) * 0.10
+                        # эруптивный воротник (Rule 15): тёмное кольцо вокруг выхода ствола.
+                        # ФИКС Директора: отверстие центрировано на РЕАЛЬНОМ выходе столба
+                        # (spinal_column_base X=0,Z=0), а не в центре грани бугра.
+                        # Up-грань: u↔+X, v↔+Z; бугор origin=(-7,-7) → выход столба = (7,7).
+                        exit_u = 0.0 - (-7.0)   # X столба 0 − origin бугра −7 = 7
+                        exit_v = 0.0 - (-7.0)   # Z столба 0 − origin бугра −7 = 7
+                        dist = math.hypot(xx - exit_u, yy - exit_v)
+                        collar = max(0.0, 1.0 - dist / 4.2)
+                        t = 0.5 - 0.46 * collar + (mot - 0.5) * 0.10
                     elif c["material"] == "bone":
                         t = seg + (yy / max(h - 1, 1)) * 0.24 + (mot - 0.5) * 0.10
                         if hash_noise(px, py, 999) > 0.93:
