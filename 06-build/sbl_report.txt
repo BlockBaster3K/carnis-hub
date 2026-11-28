@@ -1,0 +1,62 @@
+=== Prepare SmartBrainLib: отказ (run 46183222575) ===
+RC=1
+--- java ---
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+--- /tmp/sbl-src ---
+total 84
+drwxr-xr-x  6 runner runner  4096 Nov 28 19:50 .
+drwxrwxrwt 13 root   root    4096 Nov 28 19:51 ..
+drwxr-xr-x  7 runner runner  4096 Nov 28 19:50 .git
+-rw-r--r--  1 runner runner   256 Nov 28 19:50 .gitattributes
+-rw-r--r--  1 runner runner   200 Nov 28 19:50 .gitignore
+drwxr-xr-x  5 runner runner  4096 Nov 28 19:50 .gradle
+drwxr-xr-x  4 runner runner  4096 Nov 28 19:51 Forge
+-rw-r--r--  1 runner runner 16725 Nov 28 19:50 LICENSE
+-rw-r--r--  1 runner runner    58 Nov 28 19:50 README.md
+-rw-r--r--  1 runner runner   801 Nov 28 19:50 build.gradle
+drwxr-xr-x  3 runner runner  4096 Nov 28 19:50 gradle
+-rw-r--r--  1 runner runner   426 Nov 28 19:50 gradle.properties
+-rw-r--r--  1 runner runner  8762 Nov 28 19:50 gradlew
+-rw-r--r--  1 runner runner  2872 Nov 28 19:50 gradlew.bat
+-rw-r--r--  1 runner runner   698 Nov 28 19:50 settings.gradle
+--- хвост лога SBL gradle (300 строк) ---
+Downloading https://services.gradle.org/distributions/gradle-8.6-bin.zip
+............10%.............20%............30%.............40%.............50%............60%.............70%.............80%............90%.............100%
+
+Welcome to Gradle 8.6!
+
+Here are the highlights of this release:
+ - Configurable encryption key for configuration cache
+ - Build init improvements
+ - Build authoring improvements
+
+For more details see https://docs.gradle.org/8.6/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.6/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+A problem occurred configuring project ':Forge'.
+> apiKey not set for project 661293
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.6/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 40s
+--- Forge/build/libs ---
+ls: cannot access '/tmp/sbl-src/Forge/build/libs/': No such file or directory
+--- ~/.m2 ---
+find: ‘/home/runner/.m2/repository/net/tslat’: No such file or directory
