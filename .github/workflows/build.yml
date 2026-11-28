@@ -337,6 +337,25 @@ jobs:
         shell: bash
         run: |
           set -e
+          dump_step_fail() {
+            {
+              echo "=== Normalize jar: отказ (run ${{ github.run_id }}) ==="
+              echo "RC=$?"
+              echo "--- содержимое build-src/build/libs/ ---"
+              ls -laR build-src/build/libs/ 2>&1 || true
+              echo "--- поиск *.jar под build-src/ ---"
+              find build-src -name '*.jar' -printf '%s\t%p\n' 2>/dev/null || true
+            } > /tmp/normalize_report.txt 2>&1
+            cd "$GITHUB_WORKSPACE"
+            BLOB=$(git hash-object -w /tmp/normalize_report.txt 2>/dev/null) || exit 0
+            git update-index --add --cacheinfo 100644,"$BLOB",06-build/normalize_report.txt 2>/dev/null || exit 0
+            TREE=$(git write-tree 2>/dev/null) || exit 0
+            CMT=$(git commit-tree "$TREE" -p "$(git rev-parse HEAD)" \
+                    -m "ci: диагностика Normalize (run ${{ github.run_id }})" 2>/dev/null) || exit 0
+            git push --force origin "$CMT:refs/heads/ci-log/${{ github.run_id }}-normalize" >/dev/null 2>&1 || true
+            git reset --hard HEAD >/dev/null 2>&1 || true
+          }
+          trap dump_step_fail ERR
           JAR=$(ls build-src/build/libs/*.jar | head -1)
           python3 - "$JAR" <<'PYEOF'
           import os, re, sys, zipfile
