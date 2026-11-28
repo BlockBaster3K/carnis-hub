@@ -295,7 +295,8 @@ jobs:
           git remote add origin https://github.com/Tslat/SmartBrainLib.git
           git fetch --depth 1 origin "$SBL_SHA"
           git checkout -q --detach FETCH_HEAD
-          ./gradlew --no-daemon --console=plain :Forge:publishToMavenLocal -x test
+          chmod +x gradlew || true
+          bash gradlew --no-daemon --console=plain :Forge:publishToMavenLocal -x test
           SBL_REPO="$HOME/.m2/repository/net/tslat/smartbrainlib/SmartBrainLib-forge-1.20.1/1.15"
           ls -la "$SBL_REPO" || { echo "::error::SBL не установился в mavenLocal"; exit 1; }
           test -f "$SBL_REPO/SmartBrainLib-forge-1.20.1-1.15.pom" || { echo "::error::нет POM SBL в mavenLocal"; exit 1; }
