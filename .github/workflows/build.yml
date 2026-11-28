@@ -278,6 +278,30 @@ jobs:
           done < "$LIST"
           echo "- Перекрыто файлов: **$n**" >> "$GITHUB_STEP_SUMMARY"
 
+      # SmartBrainLib 1.15 (MC 1.20.1, Forge) — компилируемая зависимость миксина-пилота.
+      # ⛔ АНОНИМНЫЙ Доступ к https://maven.cloudsmith.io/tslat/sbl/ нестабилен и отдаёт
+      #    401 (прогон 46182223832: конфигурация __obfuscated рухнула, jar не собран).
+      # Поэтому библиотека СОБИРАЕТСЯ ИЗ ЗАКРЕПЛЁННОГО ИСХОДНИКА (MPL-2.0) в mavenLocal:
+      # коммит cec6c7835b5bf24d65196c58cfdc4b1158a1a9f1 ветки 1.20-Forge — тот самый,
+      # что опубликовал 1.15 (2024-08-23). Пакет ссылается на mavenLocal() — релиз
+      # не зависит от Cloudsmith/CDN. Классы SBL в jar мода НЕ входят (compileOnly).
+      - name: Prepare SmartBrainLib (pinned source)
+        shell: bash
+        run: |
+          set -e
+          SBL_SHA=cec6c7835b5bf24d65196c58cfdc4b1158a1a9f1
+          git init -q /tmp/sbl-src
+          cd /tmp/sbl-src
+          git remote add origin https://github.com/Tslat/SmartBrainLib.git
+          git fetch --depth 1 origin "$SBL_SHA"
+          git checkout -q --detach FETCH_HEAD
+          ./gradlew --no-daemon --console=plain :Forge:publishToMavenLocal -x test
+          SBL_REPO="$HOME/.m2/repository/net/tslat/smartbrainlib/SmartBrainLib-forge-1.20.1/1.15"
+          ls -la "$SBL_REPO" || { echo "::error::SBL не установился в mavenLocal"; exit 1; }
+          test -f "$SBL_REPO/SmartBrainLib-forge-1.20.1-1.15.pom" || { echo "::error::нет POM SBL в mavenLocal"; exit 1; }
+          test -f "$SBL_REPO/SmartBrainLib-forge-1.20.1-1.15.jar" || { echo "::error::нет JAR SBL в mavenLocal"; exit 1; }
+          echo "- SmartBrainLib 1.15 собран из $SBL_SHA (1.20-Forge, MPL-2.0) → mavenLocal" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Build
         working-directory: build-src
         run: |
