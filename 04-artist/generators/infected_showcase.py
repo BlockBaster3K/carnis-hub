@@ -26,9 +26,10 @@ def font(sz):
 
 def load(n):
     bones, cubes, desc = gr.load_geo(f'{ROOT}/models/{n}.geo.json')
-    # все текстуры/маски теперь исправлены под BASELINE_PALETTE (04-artist/textures)
-    tex = Image.open(f'{TEX_FIX}/{n}.png').convert('RGBA')
-    glow = Image.open(f'{TEX_FIX}/{n}_glowmask.png').convert('RGBA')
+    texdir = TEX_A if n in A_SET else TEX
+    tex = Image.open(f'{texdir}/{n}.png').convert('RGBA')
+    glowpath = f'{TEX_FIX}/{n}_glowmask.png' if os.path.exists(f'{TEX_FIX}/{n}_glowmask.png') else f'{texdir}/{n}_glowmask.png'
+    glow = Image.open(glowpath).convert('RGBA')
     anim = json.load(open(f'{ROOT}/animations/{n}.animation.json'))['animations']
     idle = anim[f'animation.{n}.idle']; walk = anim[f'animation.{n}.walk']; attack = anim[f'animation.{n}.attack']
     return bones, cubes, tex, glow, idle, walk, attack
