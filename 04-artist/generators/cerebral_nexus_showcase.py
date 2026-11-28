@@ -3,7 +3,7 @@
 """cerebral_nexus_showcase.py — витрина модели: hero-рендер + turntable-GIF (360° + idle).
 
 Выход:
-  04-artist/previews/cerebral_nexus_hero.png      (720x720, 3/4 ракурс, свечение Р-3)
+  04-artist/previews/cerebral_nexus_hero.png      (720x720, 3/4 ракурс, нейросвечение циан #00FFFF)
   04-artist/previews/cerebral_nexus_turntable.gif (36 кадров, 420x420, вращение + idle-пульс)
 
 Запуск: .venv/bin/python 04-artist/generators/cerebral_nexus_showcase.py
@@ -86,7 +86,7 @@ def main():
     hero = vignette(hero, 0.5)
     hd = ImageDraw.Draw(hero)
     hd.text((24, 22), "CARNIS · cerebral_nexus", fill=(225, 205, 200), font=font(22))
-    hd.text((24, 52), "Церебральный Нексус Улья · BlockEntity · 45 кубов · Р-3 #FF5C39", fill=(150, 135, 140), font=font(14))
+    hd.text((24, 52), "Церебральный Нексус Улья · BlockEntity · 45 кубов · циан #00FFFF (директива)", fill=(150, 135, 140), font=font(14))
     hero.save(prev / "cerebral_nexus_hero.png")
     print("hero:", hero.size)
 

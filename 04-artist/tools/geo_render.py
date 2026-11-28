@@ -30,29 +30,40 @@ def face_sizes(size):
 
 
 def pack_uv(rects, tex_w=64, tex_h=64, pad=0):
-    """Shelf-упаковка прямоугольников. rects: список (key, w, h).
+    """Skyline bottom-left упаковка прямоугольников. rects: список (key, w, h).
     Возвращает {key: (u, v, w, h)} и (used_area, overflow_bool).
-    Целочисленные размеры округляются вверх (тексель 1:1, без даунскейла)."""
+    Целочисленные размеры округляются вверх (тексель 1:1, без даунскейла).
+    Heightmap-контур заполняет «долины» между высокими гранями — плотнее shelf."""
     items = [(k, int(math.ceil(w - 1e-9)), int(math.ceil(h - 1e-9))) for k, w, h in rects]
     items.sort(key=lambda t: (-t[2], -t[1]))
     placed = {}
-    x = y = shelf_h = 0
     used = 0
     overflow = False
+    height = [0] * tex_w  # верхний контур по столбцам
     for k, w, h in items:
         if w <= 0 or h <= 0:
             placed[k] = (0, 0, 0, 0)
             continue
-        if x + w > tex_w:
-            x = 0
-            y += shelf_h + pad
-            shelf_h = 0
-        if y + h > tex_h:
+        ew, eh = w + pad, h + pad
+        best = None
+        if ew <= tex_w:
+            for x in range(0, tex_w - ew + 1):
+                y = max(height[x:x + ew])
+                cand = (y, x)
+                if best is None or cand < best:
+                    best = cand
+        if best is None:
+            overflow = True
+            placed[k] = (0, 0, w, h)
+            used += w * h
+            continue
+        y, x = best
+        if y + eh > tex_h:
             overflow = True
         placed[k] = (x, y, w, h)
         used += w * h
-        x += w + pad
-        shelf_h = max(shelf_h, h)
+        for xx in range(x, x + ew):
+            height[xx] = y + eh
     return placed, used, overflow
 
 

@@ -32,7 +32,7 @@ controls.maxPolarAngle = Math.PI * 0.52;
 scene.add(new THREE.AmbientLight(0x9a8a90, 0.6));
 const key = new THREE.DirectionalLight(0xffe8e0, 1.15); key.position.set(24, 44, -28); scene.add(key);
 const rim = new THREE.DirectionalLight(0x7a8aff, 0.4); rim.position.set(-28, 22, 32); scene.add(rim);
-const brainLight = new THREE.PointLight(0xff5c39, 2.2, 55, 1.8); brainLight.position.set(0, 32, -5); scene.add(brainLight);
+const brainLight = new THREE.PointLight(0x00ffff, 2.2, 55, 1.8); brainLight.position.set(0, 32, -5); scene.add(brainLight); // Ревизия 2: циан (директива Директора)
 
 // пол и сетка
 const ground = new THREE.Mesh(
