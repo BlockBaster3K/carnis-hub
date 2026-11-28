@@ -7,6 +7,17 @@
 `project-3.12.0-clean.manifest.txt`; каталоги в zip — 0755+S_IFDIR,
 метки 1980-01-01; MIN_BONES=12)
 
+**JAR 3.12.0:** `carnis-3.12.0.jar`, sha256
+`5fa4faa9ff9079f1d00dffedc7a290f272bb2ae0dc05ef8ef75dc31fa09dbf22`,
+19 036 027 Б (CI-прогон `46177309799` workflow_dispatch из ветки
+`arena/d474d740-carnis-hub` — push-событие не публикует: нужен вердикт и
+явный вход; все шаги успешны, включая «Overlay accepted drops», Build, R14
+«JAR против принятого пакета» и «Publish release»; коммит CI `be84124` в
+`main`, тег `v3.12.0` → `be84124`)
+
+**Релиз:** https://github.com/BlockBaster3K/carnis-hub/releases/tag/v3.12.0
+· **Скачать jar:** https://github.com/BlockBaster3K/carnis-hub/releases/download/v3.12.0/carnis-3.12.0.jar
+
 **Состав MINOR:** полевое снаряжение Curios (респиратор, нейро-шлем,
 баллон с пламястойкой, слот back, keep-on-death), «Журнал Исследователя»
 (Patchouli, 32 записи × 2 локали), MIN_BONES 1 → 12, З-26.
@@ -59,6 +70,6 @@
 - [x] Журнал: 4 категории × 32 записи × 2 локали; advancement-связи валидны; иллюстрации существуют.
 - [x] R23: README/лицензии — все шесть пунктов + канон сторонних лицензий.
 - [ ] Игровой тест владельца — не выполнен (нужен Forge-клиент): `07-project/TEST_3.12.0.md`.
-- [ ] CI на теге v3.12.0 — выполняется при выпуске (см. релиз).
+- [x] CI на теге v3.12.0 — run 46177309799, все шаги успешны (jar в `main` `be84124`, R14 чист).
 
-**Релиз:** https://github.com/BlockBaster3K/carnis-hub/releases/tag/v3.12.0 (после merge)
+
