@@ -65,6 +65,47 @@ def aabb(o,s,inf=0): return ([o[i]-inf for i in range(3)],[o[i]+s[i]+inf for i i
 def contains(lo1,hi1,lo2,hi2):
     return all(lo1[i]>=lo2[i]-1e-6 and hi1[i]<=hi2[i]+1e-6 for i in range(3))
 
+def box_face_rect(uv,size,face):
+    u,v=uv; w,h,d=size
+    return {"up":(u+d,v,w,d),"down":(u+d+w,v,w,d),"east":(u,v+d,d,h),
+            "north":(u+d,v+d,w,h),"west":(u+d+w,v+d,d,h),"south":(u+d+w+d,v+d,w,h)}[face]
+
+def face_closest(o,s,face,c):
+    """Ближайшая точка грани к центру нароста c; возвращает (uf,vf,dist)."""
+    x,y,z=o; w,h,d=s
+    if face in ("north","south"):
+        px=max(x,min(x+w,c[0])); py=max(y,min(y+h,c[1])); pz=z if face=="north" else z+d
+        uf=(px-x)/max(w,1e-6); vf=(py-y)/max(h,1e-6)
+    elif face in ("east","west"):
+        pz=max(z,min(z+d,c[2])); py=max(y,min(y+h,c[1])); px=x+w if face=="east" else x
+        uf=(pz-z)/max(d,1e-6); vf=(py-y)/max(h,1e-6)
+    else:
+        px=max(x,min(x+w,c[0])); pz=max(z,min(z+d,c[2])); py=y+h if face=="up" else y
+        uf=(px-x)/max(w,1e-6); vf=(pz-z)/max(d,1e-6)
+    dist=math.sqrt((px-c[0])**2+(py-c[1])**2+(pz-c[2])**2)
+    return uf,vf,dist
+
+def paint_splash(tone,rampid,cx,cy,radius,salt,W,H,rid=0,clip=None):
+    """2D-разукраска кожи: нарисованная плоть растекается от 3D-нароста по скину.
+    Ядро сплошная плоть, края рваные щупальца (fbm). Рисует в tone/rampid (поверх ванили).
+    clip=(x0,y0,x1,y1) — не выходим за UV-грань скина (не заражаем соседние регионы)."""
+    R=int(radius+4)
+    x0,y0,x1,y1=(0,0,W,H) if clip is None else clip
+    for py in range(max(0,y0,cy-R),min(H,y1,cy+R+1)):
+        for px in range(max(0,x0,cx-R),min(W,x1,cx+R+1)):
+            dist=math.hypot(px-cx,py-cy)
+            rag=F.fbm(px*0.45,py*0.45,salt)*3.2
+            reach=radius+rag
+            if dist>reach: continue
+            core=dist<radius*0.55
+            # рваные щупальца-выросты по краям
+            if not core and F.fbm(px*0.7,py*0.7,salt+3) < 0.34+0.52*(dist/max(reach,1e-6)):
+                continue
+            sw=F.sinew(px,py,salt); mot=F.fbm(px*0.3,py*0.3,salt+9); vn=F.vein(px,py,salt+50)
+            t=0.34+0.28*sw+0.10*(1-dist/max(reach,1e-6))+(mot-0.5)*0.12
+            if vn>0.55: t-=0.20*vn
+            tone[py,px]=max(0,min(1,t)); rampid[py,px]=rid
+
 def attached_growths(cfg, van_cubes, growth_cubes, rng):
     """Наросты, ПРИРОСШИЕ к граням ванильных костей. База утоплена (embed) → контакт.
     Никаких парящих кубов. Тип: опухоль / белая кость / 2D-воротник / синапс / мостик."""
@@ -204,8 +245,23 @@ def build(name, cfg):
                 # исходные наросты сохраняем КАК ЕСТЬ (их tuned inflate уже разводит
                 # компланарность, D5-чистые). Не перезаписываем — иначе ломаем приёмку.
                 growth_cubes.append(rec)
+    # ФИКС «вырезанных ступней»: ванильные текстуры — legacy-раскладки, левые конечности
+    # ссылаются на пустые/запределы области (v>=32). Ремапим на painted правые (зеркало),
+    # кубы ЦЕЛЬНЫЕ. Заодно освобождаем зону y32-64 под наросты.
+    for vc in van_cubes:
+        uv=vc["cube"]["uv"]
+        if isinstance(uv,list) and uv[1]>=32:
+            bn=vc["bone"].lower()
+            if "leg" in bn: vc["cube"]["uv"]=[0,16]
+            elif "arm" in bn: vc["cube"]["uv"]=[40,16]
     if name.startswith("infected_spider"):
         fix_spider_legs(g, ART/f"animations/{name}.animation.json")
+    # Пика skeleton_b: наконечник уходил на −1 ниже пола. Поднимаем куб на +1 (Y 0..5) —
+    # перекрытие с древком (Y 4..11) сохраняется, приросшесть не рвём. Всё касается пола.
+    for b in g["bones"]:
+        if b["name"]=="lance_tip":
+            for c in b.get("cubes",[]):
+                if c["origin"][1]<0: c["origin"][1]=0.0
     new=attached_growths(cfg,van_cubes,growth_cubes,rng)
     new=d5_dead_filter(new, van_cubes+growth_cubes)
     for gr_ in new:
@@ -292,6 +348,27 @@ def build(name, cfg):
             elif key=="blood": rid,mode=RAMP_IDX["blood"],"flesh"
             else: rid,mode=RAMP_IDX["flesh"],"flesh"
             paint_rect(u,v,w,h,rid,mode,hash(key)%1000, key=="synapse")
+    # 2D-РАЗУКРАСКА КОЖИ вокруг 3D-наростов (Директор): сканируем ближайшие грани ванили
+    # и рисуем нарисованную плоть ~5px с рваными щупальцами — 2D-органика переходит в 3D.
+    n_splash=0
+    for gc in growth_cubes:
+        oo=gc["cube"]["origin"]; ss=gc["cube"]["size"]
+        center=[oo[i]+ss[i]/2 for i in range(3)]
+        best=None; bd=1e9
+        for vc in van_cubes:
+            vo=vc["cube"]["origin"]; vs=vc["cube"]["size"]
+            if not isinstance(vc["cube"]["uv"],list): continue
+            for face in gr.FACES:
+                uf,vf,dist=face_closest(vo,vs,face,center)
+                if dist<bd: bd=dist; best=(vc,face,uf,vf)
+        if not best or bd>6.0: continue   # только наросты у самой поверхности
+        vc,face,uf,vf=best
+        ru,rv,rw,rh=box_face_rect(vc["cube"]["uv"],vc["cube"]["size"],face)
+        cx=int(round(ru+uf*rw)); cy=int(round(rv+vf*rh))
+        radius=min(5.0,max(2.0,0.7*min(rw,rh)))
+        paint_splash(tone,rampid,cx,cy,radius,hash(gc["bone"])%1000,W,Hh,RAMP_IDX["flesh"],
+                     clip=(ru,rv,ru+rw,rv+rh))
+        n_splash+=1
     flesh=F.flesh_tex(tone,rampid,W,Hh)
     fp=flesh.load(); tp=tex.load()
     for y in range(Hh):
@@ -305,8 +382,8 @@ def build(name, cfg):
     gop={p[:3] for p in glow.get_flattened_data() if p[3]>0}; gpx=sum(1 for p in glow.get_flattened_data() if p[3]>0)
     va=sum(2*(c["cube"]["size"][0]*c["cube"]["size"][1]+c["cube"]["size"][0]*c["cube"]["size"][2]+c["cube"]["size"][1]*c["cube"]["size"][2]) for c in van_cubes)
     ia=sum(2*(c["cube"]["size"][0]*c["cube"]["size"][1]+c["cube"]["size"][0]*c["cube"]["size"][2]+c["cube"]["size"][1]*c["cube"]["size"][2]) for c in growth_cubes)
-    print(f"  {name}: vanilla={100*va/(va+ia):.0f}% infected={100*ia/(va+ia):.0f}% | colors={len(cnt)} glow={gop} gpx={gpx} | growths={len(growth_cubes)} (+{len(new)} attached) UVoverflow={overflow}")
-    return dict(van_pct=round(100*va/(va+ia)),inf_pct=round(100*ia/(va+ia)),colors=len(cnt),glow_px=gpx,new=len(new),overflow=overflow)
+    print(f"  {name}: vanilla={100*va/(va+ia):.0f}% infected={100*ia/(va+ia):.0f}% | colors={len(cnt)} glow={gop} gpx={gpx} | growths={len(growth_cubes)} (+{len(new)} attached) skin2D={n_splash} UVoverflow={overflow}")
+    return dict(van_pct=round(100*va/(va+ia)),inf_pct=round(100*ia/(va+ia)),colors=len(cnt),glow_px=gpx,new=len(new),splash=n_splash,overflow=overflow)
 
 def d5(name):
     import importlib.util
