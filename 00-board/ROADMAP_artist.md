@@ -65,6 +65,17 @@
 > D5 = 0/0 ×5. Отчёт: `00-board/reports/artist_flesh_palette_393.md`, палитра:
 > `04-artist/previews/carnis_flesh_ramp.png`, библиотека: `04-artist/generators/flesh_palette.py`.
 
+> **Апгрейд 2026-11-28 (8 заражённых мобов, ТЗ Директора):** разморозка infected по явному
+> приказу. Концепция **~50% ваниль / ~50% заражение**: ванильные кости сохраняют родную
+> ванильную текстуру 1.20.1 (нетронута), заражённая половина перекрашена **Carnis Flesh Ramp**
+> (плоть/кость/шипы/клыки), +3 3D-нароста на модель (2 циан-синапса + 1 шип). Сплит 45–55%,
+> 382–1062 цветов, глоу **только циан `#00FFFF`** на синапсах. D5 = 0/0 ×8 (Exit 0). Анимации
+> сохранены. 8 шагов: zombie, zombie_b, skeleton, skeleton_b, spider, spider_b, creeper, creeper_b.
+> Отчёт: `00-board/reports/artist_infected_8mob_upgrade_394.md`, обзор:
+> `04-artist/previews/infected_8mob_upgrade_overview.png`, пакет:
+> `04-artist/deliverables/Carnis_3.9.4_infected_8mob_upgrade.zip`, генератор:
+> `04-artist/generators/infected_upgrade.py`. **Флаг Интегратору:** смена принятой базы 8 infected.
+
 **Что сделать:**
 
 1. **Единый реестр 16 существ** — `04-artist/creature_registry.md`: существо ·
