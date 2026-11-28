@@ -57,6 +57,7 @@ DELTA_ALLOW = (
     "src/generated/resources/assets/carnis/lang/ru_ru.json",
     "src/main/java/com/carnis/mod/block/entity/PulsingHeartBlockEntity.java",
     "src/main/java/com/carnis/mod/block/entity/StomachPoolBlockEntity.java",
+    "src/main/java/com/carnis/mod/block/FleshBlock.java",
     "src/main/java/com/carnis/mod/client/ClientModEvents.java",
     "src/main/java/com/carnis/mod/client/gui/overlay/NeuroResonanceOverlay.java",
     "src/main/java/com/carnis/mod/client/renderer/StomachPoolRenderer.java",
@@ -78,18 +79,15 @@ DELTA_ALLOW = (
     "src/main/resources/META-INF/mods.toml",
     "src/main/resources/data/carnis/tags/blocks/carnis_blocks.json",
     "src/main/resources/data/carnis/tags/blocks/hive_blocks.json",
-    "src/main/resources/data/carnis/tags/blocks/infectious_surfaces.json",
-    "src/main/resources/data/minecraft/tags/blocks/mineable/hoe.json",
-    "src/main/resources/data/minecraft/tags/blocks/mineable/pickaxe.json",
-    "src/main/resources/data/minecraft/tags/blocks/needs_iron_tool.json",
-    "src/main/resources/data/minecraft/tags/blocks/needs_stone_tool.json",
 )
 
 DELTA_ALLOW_ADDED = (
     "src/main/java/com/carnis/mod/block/AbyssalMawBlock.java",
     "src/main/java/com/carnis/mod/block/AcidFleshBlock.java",
     "src/main/java/com/carnis/mod/block/AllSeeingEyeBlock.java",
-    "src/main/java/com/carnis/mod/block/FleshTransitionBlock.java",
+    "src/main/java/com/carnis/mod/block/FleshTransitions.java",
+    "src/main/java/com/carnis/mod/block/entity/FleshTransitionBlockEntity.java",
+    "src/main/java/com/carnis/mod/client/renderer/FleshTransitionRenderer.java",
     "src/main/java/com/carnis/mod/block/NerveDomeCoreBlock.java",
     "src/main/java/com/carnis/mod/block/NerveDomeShellBlock.java",
     "src/main/java/com/carnis/mod/block/SentinelSpireBlock.java",
@@ -111,12 +109,9 @@ DELTA_ALLOW_ADDED = (
     "src/main/resources/assets/carnis/blockstates/abyssal_maw.json",
     "src/main/resources/assets/carnis/blockstates/acid_flesh.json",
     "src/main/resources/assets/carnis/blockstates/all_seeing_eye.json",
-    "src/main/resources/assets/carnis/blockstates/fireproof_flesh_transition.json",
     "src/main/resources/assets/carnis/blockstates/gastric_acid.json",
-    "src/main/resources/assets/carnis/blockstates/living_flesh_transition.json",
     "src/main/resources/assets/carnis/blockstates/nerve_dome_core.json",
     "src/main/resources/assets/carnis/blockstates/nerve_dome_shell.json",
-    "src/main/resources/assets/carnis/blockstates/ossified_flesh_transition.json",
     "src/main/resources/assets/carnis/blockstates/sentinel_spire.json",
     "src/main/resources/assets/carnis/blockstates/spire_flesh.json",
     "src/main/resources/assets/carnis/blockstates/thorn_whip.json",
@@ -125,12 +120,9 @@ DELTA_ALLOW_ADDED = (
     "src/main/resources/assets/carnis/models/block/abyssal_maw.json",
     "src/main/resources/assets/carnis/models/block/acid_flesh.json",
     "src/main/resources/assets/carnis/models/block/all_seeing_eye.json",
-    "src/main/resources/assets/carnis/models/block/fireproof_flesh_transition.json",
     "src/main/resources/assets/carnis/models/block/gastric_acid.json",
-    "src/main/resources/assets/carnis/models/block/living_flesh_transition.json",
     "src/main/resources/assets/carnis/models/block/nerve_dome_core.json",
     "src/main/resources/assets/carnis/models/block/nerve_dome_shell.json",
-    "src/main/resources/assets/carnis/models/block/ossified_flesh_transition.json",
     "src/main/resources/assets/carnis/models/block/sentinel_spire.json",
     "src/main/resources/assets/carnis/models/block/spire_flesh.json",
     "src/main/resources/assets/carnis/models/block/thorn_whip.json",
@@ -139,12 +131,9 @@ DELTA_ALLOW_ADDED = (
     "src/main/resources/assets/carnis/models/item/acid_flesh.json",
     "src/main/resources/assets/carnis/models/item/all_seeing_eye.json",
     "src/main/resources/assets/carnis/models/item/brood_larva_spawn_egg.json",
-    "src/main/resources/assets/carnis/models/item/fireproof_flesh_transition.json",
     "src/main/resources/assets/carnis/models/item/gastric_acid_bucket.json",
-    "src/main/resources/assets/carnis/models/item/living_flesh_transition.json",
     "src/main/resources/assets/carnis/models/item/nerve_dome_core.json",
     "src/main/resources/assets/carnis/models/item/nerve_dome_shell.json",
-    "src/main/resources/assets/carnis/models/item/ossified_flesh_transition.json",
     "src/main/resources/assets/carnis/models/item/sentinel_spire.json",
     "src/main/resources/assets/carnis/models/item/spire_flesh.json",
     "src/main/resources/assets/carnis/models/item/thorn_whip.json",
@@ -168,14 +157,27 @@ DELTA_ALLOW_ADDED = (
     "src/main/resources/assets/carnis/textures/block/acid_flesh.png",
     "src/main/resources/assets/carnis/textures/block/all_seeing_eye.png",
     "src/main/resources/assets/carnis/textures/block/all_seeing_eye_iris.png",
-    "src/main/resources/assets/carnis/textures/block/fireproof_flesh_transition.png",
     "src/main/resources/assets/carnis/textures/block/gastric_acid_flow.png",
     "src/main/resources/assets/carnis/textures/block/gastric_acid_still.png",
-    "src/main/resources/assets/carnis/textures/block/living_flesh_transition.png",
     "src/main/resources/assets/carnis/textures/block/nerve_dome_core.png",
     "src/main/resources/assets/carnis/textures/block/nerve_dome_shell.png",
-    "src/main/resources/assets/carnis/textures/block/ossified_flesh_transition.png",
     "src/main/resources/assets/carnis/textures/block/sentinel_spire_beacon.png",
+    "src/main/resources/assets/carnis/textures/block/charred_flesh_fade_v0.png",
+    "src/main/resources/assets/carnis/textures/block/charred_flesh_fade_v1.png",
+    "src/main/resources/assets/carnis/textures/block/charred_flesh_fade_v2.png",
+    "src/main/resources/assets/carnis/textures/block/charred_flesh_fade_v3.png",
+    "src/main/resources/assets/carnis/textures/block/living_flesh_fade_v0.png",
+    "src/main/resources/assets/carnis/textures/block/living_flesh_fade_v1.png",
+    "src/main/resources/assets/carnis/textures/block/living_flesh_fade_v2.png",
+    "src/main/resources/assets/carnis/textures/block/living_flesh_fade_v3.png",
+    "src/main/resources/assets/carnis/textures/block/fireproof_flesh_fade_v0.png",
+    "src/main/resources/assets/carnis/textures/block/fireproof_flesh_fade_v1.png",
+    "src/main/resources/assets/carnis/textures/block/fireproof_flesh_fade_v2.png",
+    "src/main/resources/assets/carnis/textures/block/fireproof_flesh_fade_v3.png",
+    "src/main/resources/assets/carnis/textures/block/ossified_flesh_fade_v0.png",
+    "src/main/resources/assets/carnis/textures/block/ossified_flesh_fade_v1.png",
+    "src/main/resources/assets/carnis/textures/block/ossified_flesh_fade_v2.png",
+    "src/main/resources/assets/carnis/textures/block/ossified_flesh_fade_v3.png",
     "src/main/resources/assets/carnis/textures/block/spire_flesh.png",
     "src/main/resources/assets/carnis/textures/block/thorn_whip.png",
     "src/main/resources/assets/carnis/textures/block/thorn_whip_tip.png",
@@ -186,19 +188,13 @@ DELTA_ALLOW_ADDED = (
     "src/main/resources/data/carnis/loot_tables/blocks/abyssal_maw.json",
     "src/main/resources/data/carnis/loot_tables/blocks/acid_flesh.json",
     "src/main/resources/data/carnis/loot_tables/blocks/all_seeing_eye.json",
-    "src/main/resources/data/carnis/loot_tables/blocks/fireproof_flesh_transition.json",
-    "src/main/resources/data/carnis/loot_tables/blocks/living_flesh_transition.json",
     "src/main/resources/data/carnis/loot_tables/blocks/nerve_dome_core.json",
     "src/main/resources/data/carnis/loot_tables/blocks/nerve_dome_shell.json",
-    "src/main/resources/data/carnis/loot_tables/blocks/ossified_flesh_transition.json",
     "src/main/resources/data/carnis/loot_tables/blocks/sentinel_spire.json",
     "src/main/resources/data/carnis/loot_tables/blocks/spire_flesh.json",
     "src/main/resources/data/carnis/loot_tables/blocks/thorn_whip.json",
     "src/main/resources/data/carnis/recipes/acid_flesh.json",
-    "src/main/resources/data/carnis/recipes/fireproof_flesh_transition.json",
-    "src/main/resources/data/carnis/recipes/living_flesh_transition.json",
     "src/main/resources/data/carnis/recipes/nerve_dome_shell.json",
-    "src/main/resources/data/carnis/recipes/ossified_flesh_transition.json",
     "src/main/resources/data/carnis/recipes/spire_flesh.json",
 )
 
@@ -912,133 +908,137 @@ def check_docs_consistency(pkg):
 
 def check_flesh_transition(pkg):
     print()
-    print("16) Переход плоти — три блока, приоритет, «только плоть»")
+    print("16) Переход плоти — состояние блока, приоритет, грани (модель владельца 2026-11-23)")
     problems = []
     try:
         files = _load_zip(pkg)
     except Exception as e:
         return ["переход плоти: пакет не читается: %s" % e]
 
-    blocks = ("living_flesh_transition", "fireproof_flesh_transition", "ossified_flesh_transition")
-    consts = ("LIVING_FLESH_TRANSITION", "FIREPROOF_FLESH_TRANSITION", "OSSIFIED_FLESH_TRANSITION")
+    # 1) Переход — НЕ блок: переходных блоков в пакете быть не должно.
+    import re as _re
+    banned = _re.compile(r"[A-Za-z_][A-Za-z0-9_]*_flesh_transition")
+    for name in files:
+        low = name.lower()
+        if any(key in low for key in ("blockstates/", "models/block/", "models/item/",
+                                     "loot_tables/blocks/", "recipes/")):
+            base = name.rsplit("/", 1)[-1]
+            if banned.fullmatch(base.rsplit(".", 1)[0]):
+                problems.append("переход плоти: остался артефакт блока %s" % name)
     modblocks = files.get("src/main/java/com/carnis/mod/init/ModBlocks.java", b"").decode("utf-8", "replace")
     moditems = files.get("src/main/java/com/carnis/mod/init/ModItems.java", b"").decode("utf-8", "replace")
     tabs = files.get("src/main/java/com/carnis/mod/init/ModCreativeTabs.java", b"").decode("utf-8", "replace")
-    for i, b in enumerate(blocks):
-        if '"%s"' % b not in modblocks:
-            problems.append("переход плоти: %s не зарегистрирован в ModBlocks" % b)
-        if '"%s"' % b not in moditems:
-            problems.append("переход плоти: %s нет предмета в ModItems" % b)
-        if consts[i] + ".get()" not in tabs:
-            problems.append("переход плоти: %s нет в творческой вкладке" % consts[i])
+    for needle in ("LIVING_FLESH_TRANSITION", "FIREPROOF_FLESH_TRANSITION",
+                   "OSSIFIED_FLESH_TRANSITION", '"flesh_transition\"', "FleshTransitionBlock"):
+        if needle in modblocks or needle in moditems or needle in tabs:
+            problems.append("переход плоти: ModBlocks/ModItems/tab всё ещё ссылается на %s" % needle)
+    # fade-текстуры названы по шаблону живых тиров и проверяются отдельно — здесь не трогаем
+    # fade-текстуры — исключение: им положено имя с flesh_transition? нет, fade_v*
+    for name in files:
+        if "textures/block/" in name and name.rsplit("/", 1)[-1].startswith(("living_flesh_transition",
+                                                                         "fireproof_flesh_transition",
+                                                                         "ossified_flesh_transition")):
+            problems.append("переход плоти: осталась текстура переходного блока %s" % name)
 
-    ft = files.get("src/main/java/com/carnis/mod/block/FleshTransitionBlock.java", b"").decode("utf-8", "replace")
-    if not ft:
-        problems.append("переход плоти: нет FleshTransitionBlock.java")
+    # 2) Базовый класс плоти — EntityBlock (у плоти есть блок-сущность).
+    fb = files.get("src/main/java/com/carnis/mod/block/FleshBlock.java", b"").decode("utf-8", "replace")
+    if not fb:
+        problems.append("переход плоти: нет FleshBlock.java")
     else:
-        for needle in ("canSurvive", "neighborChanged", "supports(", "fleshRank(",
-                       "ModBlocks.CHARRED_FLESH.get()", "ModBlocks.LIVING_FLESH.get()",
-                       "ModBlocks.FIREPROOF_FLESH.get()", "ModBlocks.OSSIFIED_FLESH.get()",
-                       "extends FleshBlock", "rank < 2", "rank > 4"):
+        for needle in ("BaseEntityBlock", "newBlockEntity", "FleshTransitionBlockEntity"):
+            if needle not in fb:
+                problems.append("переход плоти: FleshBlock не %s" % needle)
+
+    # 3) Блок-сущность и её регистрация для всех четырёх тиров.
+    be = files.get("src/main/java/com/carnis/mod/block/entity/FleshTransitionBlockEntity.java", b"").decode("utf-8", "replace")
+    if not be:
+        problems.append("переход плоти: нет FleshTransitionBlockEntity.java")
+    elif "BlockEntityType.Builder.of(" in be and "FleshTransitionBlockEntity::new" not in be:
+        problems.append("переход плоти: TE без конструктора")
+    mte = files.get("src/main/java/com/carnis/mod/init/ModBlockEntities.java", b"").decode("utf-8", "replace")
+    if '"flesh_transition"' not in mte:
+        problems.append("переход плоти: FLESH_TRANSITION не зарегистрирован в ModBlockEntities")
+    for needle in ("ModBlocks.LIVING_FLESH.get()", "ModBlocks.CHARRED_FLESH.get()",
+                   "ModBlocks.FIREPROOF_FLESH.get()", "ModBlocks.OSSIFIED_FLESH.get()"):
+        if needle not in mte:
+            problems.append("переход плоти: FLESH_TRANSITION не привязан к %s" % needle)
+
+    # 4) Машина тира и вариант: приоритет окостенелая>огнеупорная>живая>сожжённая.
+    ft = files.get("src/main/java/com/carnis/mod/block/FleshTransitions.java", b"").decode("utf-8", "replace")
+    if not ft:
+        problems.append("переход плоти: нет FleshTransitions.java")
+    else:
+        for needle in ('"charred_flesh"', '"living_flesh"', '"fireproof_flesh"',
+                       '"ossified_flesh"', "fleshRank", "dominantTier", "variantOf",
+                       "perpendiculars", "faceTexture", "fadeTexture"):
             if needle not in ft:
-                problems.append("переход плоти: FleshTransitionBlock не содержит %s" % needle)
+                problems.append("переход плоти: FleshTransitions не содержит %s" % needle)
+        import re as _re2
+        m = _re2.search(r"CHARRED_FLESH.*?return 1", ft, _re2.S)
+        if not m:
+            problems.append("переход плоти: fleshRank(CHARRED) != 1")
 
-    recipes = {
-        "living_flesh_transition": sorted(["carnis:living_flesh", "carnis:charred_flesh"]),
-        "fireproof_flesh_transition": sorted(["carnis:fireproof_flesh", "carnis:living_flesh"]),
-        "ossified_flesh_transition": sorted(["carnis:ossified_flesh", "carnis:fireproof_flesh"]),
-    }
-    for name, want in recipes.items():
-        raw = files.get("src/main/resources/data/carnis/recipes/%s.json" % name)
-        if not raw:
-            problems.append("переход плоти: нет рецепта %s.json" % name)
-            continue
-        try:
-            doc = json.loads(raw)
-            if doc.get("type") != "minecraft:crafting_shapeless":
-                problems.append("переход плоти: %s не бесформенный" % name)
-            ings = sorted(i.get("item") for i in doc.get("ingredients", []))
-            if ings != want:
-                problems.append("переход плоти: %s ингредиенты %s != %s" % (name, ings, want))
-            if doc.get("result", {}).get("item") != "carnis:%s" % name:
-                problems.append("переход плоти: %s результат не %s" % (name, name))
-        except Exception as e:
-            problems.append("переход плоти: %s.json не разбирается (%s)" % (name, e))
+    # 5) Клиентский рендерер, зарегистрированный на клиенте.
+    r = files.get("src/main/java/com/carnis/mod/client/renderer/FleshTransitionRenderer.java", b"").decode("utf-8", "replace")
+    if not r:
+        problems.append("переход плоти: нет FleshTransitionRenderer.java")
+    else:
+        for needle in ("Direction.values()", "dominantTier", "entityTranslucent",
+                       "fadeTexture", "perpendiculars", "render("):
+            if needle not in r:
+                problems.append("переход плоти: рендерер не содержит %s" % needle)
+    cme = files.get("src/main/java/com/carnis/mod/client/ClientModEvents.java", b"").decode("utf-8", "replace")
+    if "FleshTransitionRenderer::new" not in cme:
+        problems.append("переход плоти: рендерер не зарегистрирован в ClientModEvents")
 
-    for lang in ("en_us", "ru_ru"):
-        raw = files.get("src/generated/resources/assets/carnis/lang/%s.json" % lang)
-        try:
-            d = json.loads(raw) if raw else {}
-        except Exception as e:
-            problems.append("переход плоти: lang/%s.json не разбирается (%s)" % (lang, e))
-            continue
-        for b in blocks:
-            for suffix in ("block.carnis.%s" % b,
-                           "tooltip.carnis.%s.mechanics" % b,
-                           "tooltip.carnis.%s.lore" % b):
-                if suffix not in d:
-                    problems.append("переход плоти: %s нет в lang/%s.json" % (suffix, lang))
-
+    # 6) 16 fade-текстур: 64×64, альфа бинаёрно убывает сверху вниз, ниже 16 рядов — ноль.
     try:
         from PIL import Image
         import io as _io
-        for b in blocks:
-            raw = files.get("src/main/resources/assets/carnis/textures/block/%s.png" % b)
-            if raw is None:
-                problems.append("переход плоти: нет текстуры %s.png" % b)
-                continue
-            im = Image.open(_io.BytesIO(raw))
-            if im.size != (16, 16):
-                problems.append("переход плоти: %s.png размер %s != 16×16" % (b, im.size))
+        for tier in ("charred_flesh", "living_flesh", "fireproof_flesh", "ossified_flesh"):
+            for n in range(4):
+                name = "src/main/resources/assets/carnis/textures/block/%s_fade_v%d.png" % (tier, n)
+                raw = files.get(name)
+                if raw is None:
+                    problems.append("переход плоти: нет %s" % name)
+                    continue
+                im = Image.open(_io.BytesIO(raw)).convert("RGBA")
+                if im.size != (64, 64):
+                    problems.append("переход плоти: %s размер %s != 64×64" % (name, im.size))
+                    continue
+                px = im.load()
+                alphas = [px[0, y][3] for y in range(64)]
+                if alphas[0] != 254 and alphas[0] != 255:
+                    problems.append("переход плоти: %s верхний ряд альфы %d != 255" % (name, alphas[0]))
+                if any(a != 0 for a in alphas[16:]):
+                    problems.append("переход плоти: %s альфа не обнулена ниже 16 строк" % name)
+                if any(alphas[i] < alphas[i + 1] for i in range(15)):
+                    problems.append("переход плоти: %s альфа не монотонно убывает" % name)
     except Exception as e:
-        problems.append("переход плоти: не удалось прочитать PNG (%s)" % e)
+        problems.append("переход плоти: не удалось прочитать fade-PNG (%s)" % e)
 
-    for tag in ("carnis_blocks", "hive_blocks", "infectious_surfaces"):
-        raw = files.get("src/main/resources/data/carnis/tags/blocks/%s.json" % tag)
-        try:
-            values = set(json.loads(raw).get("values", [])) if raw else set()
-        except Exception as e:
-            problems.append("переход плоти: тег %s не разбирается (%s)" % (tag, e))
-            continue
-        for b in blocks:
-            if "carnis:%s" % b not in values:
-                problems.append("переход плоти: тег %s не содержит %s" % (tag, b))
+    # 7) lbans: оборонительно — в java не осталось кода переходных блоков.
+    for name, data in files.items():
+        if name.endswith(".java"):
+            txt = data.decode("utf-8", "replace")
+            if "extends FleshBlock" in txt and "FleshTransitionBlock" in txt:
+                problems.append("переход плоти: остался java-класс переходного блока (%s)" % name)
 
-    tambang = (("mineable/hoe.json", ("carnis:living_flesh_transition",)),
-               ("mineable/pickaxe.json", ("carnis:fireproof_flesh_transition",
-                                           "carnis:ossified_flesh_transition")))
-    for rel, wants in tambang:
-        raw = files.get("src/main/resources/data/minecraft/tags/blocks/%s" % rel)
-        try:
-            values = set(json.loads(raw).get("values", [])) if raw else set()
-        except Exception as e:
-            problems.append("переход плоти: тег %s не разбирается (%s)" % (rel, e))
-            continue
-        for b in wants:
-            if b not in values:
-                problems.append("переход плоти: тег %s не содержит %s" % (rel, b))
-
-    for b in blocks:
-        raw = files.get("src/main/resources/data/carnis/loot_tables/blocks/%s.json" % b)
-        try:
-            doc = json.loads(raw)
-            name = doc["pools"][0]["entries"][0]["name"]
-            if name != "carnis:%s" % b:
-                problems.append("переход плоти: лут %s даёт не %s" % (b, name))
-        except Exception as e:
-            problems.append("переход плоти: лут %s не разбирается (%s)" % (b, e))
-
+    # 8) Журнал: страница «Переход плоти» есть в обеих локалях, иконка — живая плоть.
     for lang in ("en_us", "ru_ru"):
         raw = files.get("src/main/resources/assets/carnis/patchouli_books/research_journal/%s/entries/flesh_transition.json" % lang)
         try:
             doc = json.loads(raw) if raw else None
             if doc is None or doc.get("category") != "carnis:biocenosis":
                 problems.append("переход плоти: нет корректной страницы журнала (%s)" % lang)
+                continue
+            if doc.get("icon") != "carnis:living_flesh":
+                problems.append("переход плоти: иконка страницы журнала != carnis:living_flesh (%s)" % lang)
         except Exception as e:
             problems.append("переход плоти: страница журнала %s не разбирается (%s)" % (lang, e))
 
     if not problems:
-        print("  v переход плоти: приоритет, «только плоть», рецепты, теги, лут, lang, журнал")
+        print("  v переход плоти — состояние блока: face overlay, 4 кромки, приоритет, 16 fade-текстур, TE+renderer")
     return problems
 
 
