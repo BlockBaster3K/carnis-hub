@@ -1,6 +1,6 @@
-# Единый реестр 16 комплектов существ и geo-блоков (Carnis 3.7.3 / 3.7.4)
+# Единый реестр 17 комплектов существ и geo-блоков (Carnis 3.7.3 / 3.7.4, +brood_larva в 3.17.0)
 
-## 1. 9 мобов (`src/main/resources/assets/carnis/textures/entity/`)
+## 1. 10 мобов (`src/main/resources/assets/carnis/textures/entity/`)
 | Существо | Geo | Модель (код) | Текстура | Glowmask (Р-3) | Доля топа | Цветов | SHA-256 (12) | Норма A3R1 | Проверено кем/чем |
 |---|---|---|---|---|---:|---:|---|---|---|
 | `infected_creeper` | да | да | `64×32` | да (`24 px`, `(255,92,57)`) | 14.3% | 7 | `a7e3e36fefcb` | OK | Художник (`shade_density.py`, `glowmask_r3_check.py`) |
@@ -12,6 +12,7 @@
 | `hive_sentinel` | да | да | `64×64` | да (`28 px`, `(255,92,57)`) | 14.3% | 7 | `a3bbeb22ae02` | OK | Художник (`shade_density.py`, `glowmask_r3_check.py`) |
 | `biomass_maggot` | да | да | `32×32` | да (`71 px`, `(255,92,57)`, `Carnis_3.7.3_glowmasks.zip`) | 14.4% | 7 | `cbcebd291f20` | OK | Художник (`shade_density.py`, `glowmask_r3_check.py`) |
 | `parasitic_tendril` | да | да | `32×32` | да (`123 px`, `(255,92,57)`, `Carnis_3.7.3_glowmasks.zip`) | 14.4% | 7 | `5b8fca441614` | OK | Художник (`shade_density.py`, `glowmask_r3_check.py`) |
+| `brood_larva` | да | да | `32×32` | да (`31 px`, `(255,92,57)`; пересобрана при приёмке 3.17.0) | 27.1% | 9 | `ec7e2beca904` | OK | Я (`creature_pack_audit.py --require-anims`, приёмка 3.17.0) |
 
 ## 2. 7 geo-блоков и предметов (glowmask не требуется)
 | Объект | Geo | Модель | Текстура | Glowmask | Норма | Проверено кем/чем |
