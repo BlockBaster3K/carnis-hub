@@ -326,6 +326,41 @@ jobs:
             exit "$RC"
           fi
           echo "- ✅ gradle build: код 0" >> "$GITHUB_STEP_SUMMARY"
+          # ⛔ Бывало: gradle вернул 0, а jar в libs НЕТ — и падение всплывало
+          # exit 2 на ls в следующем шаге, без лога. Проверяем здесь, пока
+          # хвост /tmp/build.log ещё под рукой, и выгружаем его на ci-log.
+          if ! ls "$GITHUB_WORKSPACE"/build-src/build/libs/*.jar >/dev/null 2>&1; then
+            echo "- ⛔ gradle вернул 0, но jar в libs НЕТ" >> "$GITHUB_STEP_SUMMARY"
+            {
+              echo "=== jar отсутствует после gradle build (run ${{ github.run_id }}) ==="
+              echo "--- find *.jar под рабочим каталогом ---"
+              find "$GITHUB_WORKSPACE" -xdev -name '*.jar' -printf '%s\t%p\n' 2>&1 | head -50 || true
+              echo "--- ls build-src/ ---"
+              ls -la "$GITHUB_WORKSPACE/build-src/" 2>&1 || true
+              echo "--- ls build-src/build/ ---"
+              ls -laR "$GITHUB_WORKSPACE/build-src/build/" 2>&1 | head -100 || true
+              echo "--- df -h ---"
+              df -h 2>&1 || true
+              echo "--- хвост лога gradle (1000 строк) ---"
+              tail -n 1000 /tmp/build.log 2>&1 || true
+            } > /tmp/build_report.txt 2>&1
+            cd "$GITHUB_WORKSPACE"
+            BLOB=$(git hash-object -w /tmp/build_report.txt 2>/dev/null || true)
+            if [ -n "$BLOB" ]; then
+              git update-index --add --cacheinfo 100644,"$BLOB",06-build/build_report.txt 2>/dev/null || true
+              TREE=$(git write-tree 2>/dev/null) || true
+              if [ -n "$TREE" ]; then
+                CMT=$(git commit-tree "$TREE" -p "$(git rev-parse HEAD)" \
+                        -m "ci: jar отсутствует после сборки (run ${{ github.run_id }})" 2>/dev/null) || true
+                if [ -n "$CMT" ]; then
+                  git push --force origin "$CMT:refs/heads/ci-log/${{ github.run_id }}-build" >/dev/null 2>&1 || true
+                fi
+              fi
+              git reset --hard HEAD >/dev/null 2>&1 || true
+            fi
+            exit 1
+          fi
+          echo "- ✅ jar в libs на месте: $(ls "$GITHUB_WORKSPACE"/build-src/build/libs/*.jar)" >> "$GITHUB_STEP_SUMMARY"
 
       # Сборка Gradle проставляет в jar текущее время: в MANIFEST.MF строку
       # Implementation-Timestamp и в заголовки zip метки времени записей.
@@ -338,7 +373,7 @@ jobs:
         run: |
           set -e
           dump_step_fail() {
-            local RC=$?
+            local RC="${1:-$?}"
             {
               echo "=== Normalize jar: отказ (run ${{ github.run_id }}) ==="
               echo "RC=$RC"
@@ -348,6 +383,12 @@ jobs:
               ls -laR build-src/build/libs/ 2>&1 || true
               echo "--- поиск *.jar под build-src/ ---"
               find build-src -name '*.jar' -printf '%s\t%p\n' 2>&1 || true
+              echo "--- ПОИСК *.jar вне build-src (cwd) ---"
+              find . -xdev -name '*.jar' -printf '%s\t%p\n' 2>&1 | head -50 || true
+              echo "--- df -h ---"
+              df -h 2>&1 || true
+              echo "--- du build-src ---"
+              du -sh build-src 2>&1 || true
             } > /tmp/normalize_report.txt 2>&1
             cd "$GITHUB_WORKSPACE"
             BLOB=$(git hash-object -w /tmp/normalize_report.txt 2>/dev/null || true)
@@ -371,8 +412,7 @@ jobs:
           JAR=$(find build-src/build/libs -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' 2>/dev/null | sort | head -1)
           if [ -z "$JAR" ]; then
             echo "::error::jar в build-src/build/libs/ не найден (find вернул пусто)"
-            ls -laR build-src/build/ 2>&1 || true
-            exit 1
+            dump_step_fail 1
           fi
           echo "- JAR: $JAR"
           python3 - "$JAR" <<'PYEOF'
@@ -402,7 +442,7 @@ jobs:
         run: |
           set -e
           dump_step_fail() {
-            local RC=$?
+            local RC="${1:-$?}"
             {
               echo "=== Verify overlay: отказ (run ${{ github.run_id }}) ==="
               echo "RC=$RC"
@@ -412,6 +452,12 @@ jobs:
               cat /tmp/expect.txt 2>&1 || true
               echo "--- поиск *.jar под build-src/ ---"
               find build-src -name '*.jar' -printf '%s\t%p\n' 2>&1 || true
+              echo "--- ПОИСК *.jar вне build-src (cwd) ---"
+              find . -xdev -name '*.jar' -printf '%s\t%p\n' 2>&1 | head -50 || true
+              echo "--- df -h ---"
+              df -h 2>&1 || true
+              echo "--- du build-src ---"
+              du -sh build-src 2>&1 || true
             } > /tmp/verify_report.txt 2>&1
             cd "$GITHUB_WORKSPACE"
             BLOB=$(git hash-object -w /tmp/verify_report.txt 2>/dev/null || true)
@@ -436,8 +482,7 @@ jobs:
           JAR=$(find build-src/build/libs -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' 2>/dev/null | sort | head -1)
           if [ -z "$JAR" ]; then
             echo "::error::jar в build-src/build/libs/ не найден (find вернул пусто)"
-            ls -laR build-src/build/ 2>&1 || true
-            exit 1
+            dump_step_fail 1
           fi
           echo "- JAR: $JAR"
           unzip -Z1 "$JAR" > /tmp/jarlist.txt
@@ -456,7 +501,7 @@ jobs:
         run: |
           set -e
           dump_step_fail() {
-            local RC=$?
+            local RC="${1:-$?}"
             {
               echo "=== Report jar version: отказ (run ${{ github.run_id }}) ==="
               echo "RC=$RC"
@@ -466,6 +511,12 @@ jobs:
               ls -laR build-src/build/libs/ 2>&1 || true
               echo "--- поиск *.jar под build-src/ ---"
               find build-src -name '*.jar' -printf '%s\t%p\n' 2>&1 || true
+              echo "--- ПОИСК *.jar вне build-src (cwd) ---"
+              find . -xdev -name '*.jar' -printf '%s\t%p\n' 2>&1 | head -50 || true
+              echo "--- df -h ---"
+              df -h 2>&1 || true
+              echo "--- du build-src ---"
+              du -sh build-src 2>&1 || true
               echo "--- gradle.properties (mod_version) ---"
               cat build-src/gradle.properties 2>&1 || true
               echo "--- mods.toml из jar ---"
@@ -493,8 +544,7 @@ jobs:
           JAR=$(find build-src/build/libs -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' 2>/dev/null | sort | head -1)
           if [ -z "$JAR" ]; then
             echo "::error::jar в build-src/build/libs/ не найден (find вернул пусто)"
-            ls -laR build-src/build/ 2>&1 || true
-            exit 1
+            dump_step_fail 1
           fi
           echo "- JAR: $JAR"
           echo "file=$JAR" >> "$GITHUB_OUTPUT"
