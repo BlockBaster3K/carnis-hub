@@ -48,6 +48,15 @@
 | **9 мобов** | `infected_creeper`, `infected_skeleton`, `infected_spider`, `infected_zombie`, `cerebral_nexus`, `flesh_amalgam`, `hive_sentinel`, `biomass_maggot`, `parasitic_tendril` | да | рендер кодом | да | **7 из 9**; **нет у `biomass_maggot` и `parasitic_tendril`** |
 | **7 блоков** | `bio_purifier`, `hive_eye`, `nerve_pillar`, `neuro_armor`, `pneumatic_inoculator`, `pulsing_heart`, `pustule_cluster` | да | да | да | не требуется |
 
+> **Прогресс 2026-11-28 (волна Улья 3.9.3, ТЗ Директора):** сданы `hive_eye`(=**mind_eye**,
+> Око Разума, BlockEntity, 30 кубов, idle/alert/death) и `pustule_cluster` (7 кубов), а также
+> пересобраны `spore_sprout` (8) и `nerve_moss`(=**neural_moss**, 6) — статичная флора.
+> Свечение синапсов/узлов — **ЦИАН #00FFFF** (директива Директора, исключение GENESIS §6).
+> D5 = 0/0 ×4, 7 цветов BASELINE, альфа {0,255}. Отчёт: `00-board/reports/artist_hive_wave_393.md`.
+> Пакеты: `Carnis_3.9.3_mind_eye.zip`, `Carnis_3.9.3_hive_flora.zip`. Пересборка 3 принятых
+> в 3.7.2 блоков меняет базис — флаг Интегратору (реестр приёмки). Осталось из 7 блоков:
+> `bio_purifier`, `nerve_pillar`, `neuro_armor`, `pneumatic_inoculator`, `pulsing_heart`.
+
 **Что сделать:**
 
 1. **Единый реестр 16 существ** — `04-artist/creature_registry.md`: существо ·
