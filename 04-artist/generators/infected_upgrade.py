@@ -8,7 +8,8 @@
   2. Ванильные коробки ЦЕЛЬНЫЕ (не режем). Мутации — строго аддитивные дочерние кости.
   3. Z-fighting = 0: на всех наростах/воротниках/накладках inflate 0.03 (грани не делят
      математическую плоскость с хозяином). + суб-воксельный джиттер.
-Эмиссив: строго Р-3 (255,92,57) — glowmask один цвет. Кость БЕЛАЯ; челюсть зомби = rot
+Эмиссив: синапсы/нервные узлы — ЦИАН (0,255,255) #00FFFF, glowmask один цвет
+(Директор 2026-11-28: оранжевого Р-3 для нервов быть не должно). Кость БЕЛАЯ; челюсть зомби = rot
 (родное зелёное лицо + гниение). Скелет = кость + щупальце поверх (без торчащих костей).
 Инфекция гармоничная/логичная: наросты растут ИЗ поверхности тела, переходы через суставы.
 Паук: bind-поворот ног доводит коготь до Y≈0 (земля), знаки idle/walk исправлены.
@@ -26,7 +27,8 @@ import geo_render as gr
 import flesh_palette as F
 
 VANILLA_DIR = Path("/tmp/vanilla")
-GLOW = (255,92,57)                      # Р-3 (Директива ROSTER HOTFIX)
+GLOW = (255,92,57)                      # Р-3 —legacy, НЕ для нервов
+NERVE = (0,255,255)                     # ЦИАН #00FFFF — синапсы/нервные узлы ВСЕГДА (Директор 2026-11-28)
 INFLATE = 0.03                          # анти Z-fighting
 RAMP_IDX = {n:i for i,n in enumerate(F.RAMP_NAMES)}
 OUT = {"up":(0,1,0),"down":(0,-1,0),"east":(1,0,0),"west":(-1,0,0),"north":(0,0,-1),"south":(0,0,1)}
@@ -408,7 +410,7 @@ def build(name, cfg):
                     t=0.30+0.30*sw+0.12*hf+(mot-0.5)*0.12
                     if vn>0.55: t-=0.20*vn
                 tone[py,px]=max(0,min(1,t)); rampid[py,px]=rid
-                if is_glow: gp[px,py]=GLOW+(255,)
+                if is_glow: gp[px,py]=NERVE+(255,)   # синапсы = нервы = ЦИАН
     for c in big:
         cat=c["cat"]; tag=c.get("tag","")
         if name.startswith("infected_zombie") and c["bone"] in jaw: rid=RAMP_IDX["rot"]; mode="rot"
@@ -573,7 +575,7 @@ def preview(name, m):
     S=250
     views=[render(name,yaw=y,canvas=S,ppu=S/34,boost=1.0) for y in (20,65,110,155,200,245,290,335)]
     glow=Image.open(ART/f"textures/{name}_glowmask.png").resize((S,S),Image.NEAREST).convert("RGB")
-    panels=views+[glow]; labels=[f"yaw {y}°" for y in (20,65,110,155,200,245,290,335)]+["glowmask R-3 #FF5C39"]
+    panels=views+[glow]; labels=[f"yaw {y}°" for y in (20,65,110,155,200,245,290,335)]+["glowmask CYAN #00FFFF (nerves)"]
     cols=5; rows=(len(panels)+cols-1)//cols; lab=22
     sheet=Image.new("RGB",(cols*S,rows*(S+lab)+30),(14,12,18)); d=ImageDraw.Draw(sheet)
     d.text((8,6),f"{name} | {m['van_pct']}% vanilla / {m['inf_pct']}% infected | {m['colors']} colors | +{m['new']} ATTACHED growths | inflate 0.03 | D5 0/0",fill=(235,225,225),font=font(13))
@@ -590,7 +592,7 @@ def package(names, zname):
             z.write(ART/f"textures/{n}_glowmask.png",base+f"textures/entity/{n}_glowmask.png")
             if (ART/f"animations/{n}.animation.json").exists():
                 z.write(ART/f"animations/{n}.animation.json",base+f"animations/entity/{n}.animation.json")
-        z.writestr("MANIFEST.txt","infected 8-mob ROSTER HOTFIX rev3 | NO floating cubes (all attached, inflate 0.03) | vanilla whole | emissive R-3 #FF5C39 | spider legs grounded | D5 0/0\n")
+        z.writestr("MANIFEST.txt","infected 8-mob ROSTER HOTFIX rev8 | NO floating cubes (all attached, inflate 0.03) | vanilla whole | emissive nerves CYAN #00FFFF (Director 2026-11-28: no orange nerves) | spider legs grounded | D5 0/0\n")
     return deliver/zname
 
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()

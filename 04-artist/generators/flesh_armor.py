@@ -3,10 +3,12 @@
 """flesh_armor — сет брони из плоти (Flayed Ones) на стандартном Biped-риге игрока.
 
 ТЗ: GeckoLib 3D Player Armor (шлем/нагрудник/поножи/ботинки), format_version 1.12.0,
-текстура 64x64 тексель 1:1, свечение строго Р-3 (255,92,57). Базовые накладки inflate
-0.25..0.5 (защита от Z-fighting со скином). Никаких парящих элементов — каждый лоскут/
-ребро прирос к родительской накладке. ~35-42 куба.
-Валидация: geo_pairs_d5 (Exit 0), creature_shade_audit (Exit 0), Р-3 напрямую.
+текстура 64x64 тексель 1:1. Базовые накладки inflate 0.25..0.5 (защита от Z-fighting
+со скином). Никаких парящих элементов — каждый лоскут/ребро прирос к родительской
+накладке. ~35-42 куба.
+СВЕЧЕНИЕ (Директор 2026-11-28): ГЛАЗА — Р-3 (255,92,57); НЕРВЫ/СИНАПСАЫ — ВСЕГДА
+ЦИАН (0,255,255) #00FFFF, оранжевого для нервов быть не должно.
+Валидация: geo_pairs_d5 (Exit 0), creature_shade_audit (Exit 0), цвета свечения напрямую.
 """
 from __future__ import annotations
 import json, math, random, sys
@@ -19,7 +21,8 @@ sys.path.insert(0,str(ART/"tools")); sys.path.insert(0,str(ART/"generators"))
 import geo_render as gr
 import flesh_palette as F
 
-GLOW=(255,92,57)
+GLOW=(255,92,57)   # Р-3 — только ГЛАЗА (не нервы)
+NERVE=(0,255,255)  # ЦИАН #00FFFF — синапсы/нервные узлы ВСЕГДА (Директор 2026-11-28)
 # ТЗ-палитра содранной кожи: бордовые волокна -> бледные натянутые лоскуты.
 F.RAMPS["flayed"]=[(0.0,(30,12,20)),(0.25,(84,40,54)),(0.5,(104,47,64)),
                    (0.7,(157,80,94)),(0.85,(196,126,119)),(1.0,(209,144,130))]
@@ -158,23 +161,38 @@ def paint(lookup):
         for xx in range(u,u+w):
             for yy in (v,v+h-1):
                 if 0<=xx<W and 0<=yy<H and r2.random()<0.4: tp[xx,yy]=(30,12,20,255)
+    # Нервные узлы — циан (Директор: синапсы/нервы ВСЕГДА #00FFFF, не оранжевые).
+    # Кончики затылочных нервных пучков + синаптические узлы груди (совпадают с emissive).
+    def nerve_node(bn,f,fx,fy):
+        if (bn,f) not in lookup: return
+        u,v,w,h=lookup[(bn,f)]
+        cx=u+int(fx*w); cy=v+int(fy*h)
+        if 0<=cx<W and 0<=cy<H: tp[cx,cy]=NERVE+(255,)
+    nerve_node("crown_tendrils_1","south",0.5,0.15)
+    nerve_node("crown_tendrils_2","south",0.5,0.15)
+    nerve_node("crown_tendrils_3","south",0.5,0.15)
+    nerve_node("flesh_cuirass","north",0.3,0.35)
+    nerve_node("flesh_cuirass","north",0.7,0.5)
+    nerve_node("flesh_cuirass","north",0.5,0.7)
     return tex
 
 def emissive(lookup):
     e=F.new_glow(64,64); ep=e.load()
-    def put(bn,f,fx,fy,n=1):
+    def put(bn,f,fx,fy,n=1,col=NERVE):
         if (bn,f) not in lookup: return
         u,v,w,h=lookup[(bn,f)]
         cx=u+int(fx*w); cy=v+int(fy*h)
         for dy in range(n):
             for dx in range(n):
-                if 0<=cx+dx<64 and 0<=cy+dy<64: ep[cx+dx,cy+dy]=GLOW+(255,)
-    # глазницы маски (под прорезями) — north face
-    put("flayed_mask","north",0.3,0.45,2); put("flayed_mask","north",0.65,0.45,2)
-    # межпозвоночные диски внешнего позвоночника (south/back)
+                if 0<=cx+dx<64 and 0<=cy+dy<64: ep[cx+dx,cy+dy]=col+(255,)
+    # глазницы маски (под прорезями) — ГЛАЗА, Р-3 (единственное не-нервное свечение)
+    put("flayed_mask","north",0.3,0.45,2,col=GLOW); put("flayed_mask","north",0.65,0.45,2,col=GLOW)
+    # НЕРВЫ — ЦИАН: межпозвоночные диски внешнего позвоночника (south/back)
     put("spine_1","south",0.5,0.9,1); put("spine_2","south",0.5,0.9,1); put("spine_3","south",0.5,0.9,1)
-    # синаптические узлы стяжки швов на груди (north)
+    # НЕРВЫ — ЦИАН: синаптические узлы стяжки швов на груди (north)
     put("flesh_cuirass","north",0.3,0.35,1); put("flesh_cuirass","north",0.7,0.5,1); put("flesh_cuirass","north",0.5,0.7,1)
+    # НЕРВЫ — ЦИАН: кончики обнажённых нервных пучков на затылке
+    put("crown_tendrils_1","south",0.5,0.15,1); put("crown_tendrils_2","south",0.5,0.15,1); put("crown_tendrils_3","south",0.5,0.15,1)
     return e
 
 def main():
