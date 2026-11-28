@@ -495,6 +495,17 @@ def build(name, cfg):
     for y in range(Hh):
         for x in range(W):
             if not np.isnan(tone[y,x]): tp[x,y]=fp[x,y]
+    # rev7: циановые нервные узлы/синапсы — 1px, <=10 на модель, ТОЛЬКО на палитре плоти
+    # (rampid==flesh и tone задан), НЕ на ванили. Диффузные (glowmask остаётся Р-3).
+    rr7=random.Random(cfg.get("seed",0)+777)
+    cand=[(x,y) for y in range(Hh) for x in range(W)
+          if not np.isnan(tone[y,x]) and rampid[y,x]==RAMP_IDX["flesh"]]
+    rr7.shuffle(cand)
+    n_cyan=0; chosen7=[]
+    for (x,y) in cand:
+        if n_cyan>=10: break
+        if all((x-cx)**2+(y-cy)**2>=16 for cx,cy in chosen7):
+            chosen7.append((x,y)); tp[x,y]=(0,255,255,255); n_cyan+=1
     (ART/f"models/{name}.geo.json").write_text(json.dumps(doc,ensure_ascii=False,indent=2))
     resolve_d5(name)
     tex.save(ART/f"textures/{name}.png"); glow.save(ART/f"textures/{name}_glowmask.png"); glow.save(ART/f"textures/{name}_e.png")
@@ -503,8 +514,8 @@ def build(name, cfg):
     gop={p[:3] for p in glow.get_flattened_data() if p[3]>0}; gpx=sum(1 for p in glow.get_flattened_data() if p[3]>0)
     va=sum(2*(c["cube"]["size"][0]*c["cube"]["size"][1]+c["cube"]["size"][0]*c["cube"]["size"][2]+c["cube"]["size"][1]*c["cube"]["size"][2]) for c in van_cubes)
     ia=sum(2*(c["cube"]["size"][0]*c["cube"]["size"][1]+c["cube"]["size"][0]*c["cube"]["size"][2]+c["cube"]["size"][1]*c["cube"]["size"][2]) for c in growth_cubes)
-    print(f"  {name}: vanilla={100*va/(va+ia):.0f}% infected={100*ia/(va+ia):.0f}% | colors={len(cnt)} glow={gop} gpx={gpx} | growths={len(growth_cubes)} (+{len(new)} attached) skin2D={n_splash} UVoverflow={overflow}")
-    return dict(van_pct=round(100*va/(va+ia)),inf_pct=round(100*ia/(va+ia)),colors=len(cnt),glow_px=gpx,new=len(new),splash=n_splash,overflow=overflow)
+    print(f"  {name}: vanilla={100*va/(va+ia):.0f}% infected={100*ia/(va+ia):.0f}% | colors={len(cnt)} glow={gop} gpx={gpx} | growths={len(growth_cubes)} (+{len(new)} attached) skin2D={n_splash} cyan={n_cyan} UVoverflow={overflow}")
+    return dict(van_pct=round(100*va/(va+ia)),inf_pct=round(100*ia/(va+ia)),colors=len(cnt),glow_px=gpx,new=len(new),splash=n_splash,cyan=n_cyan,overflow=overflow)
 
 def d5(name):
     import importlib.util
