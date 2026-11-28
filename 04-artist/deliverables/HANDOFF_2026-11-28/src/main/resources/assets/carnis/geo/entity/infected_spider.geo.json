@@ -1,0 +1,2981 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.infected_spider",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0.75,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "body",
+          "parent": "root",
+          "pivot": [
+            0,
+            6,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                4,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "body",
+          "pivot": [
+            0,
+            6,
+            -3
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                3,
+                -11
+              ],
+              "size": [
+                8,
+                8,
+                8
+              ],
+              "uv": [
+                32,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "name": "flesh_cranial_spider",
+          "parent": "head",
+          "pivot": [
+            3.5,
+            7,
+            -7
+          ],
+          "rotation": [
+            5,
+            -8,
+            10
+          ],
+          "cubes": [
+            {
+              "origin": [
+                2,
+                5,
+                -9
+              ],
+              "size": [
+                3,
+                4,
+                3
+              ],
+              "uv": {
+                "up": {
+                  "uv": [
+                    21,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    21,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    21,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    21,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    21,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    21,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "mandible_carnis",
+          "parent": "head",
+          "pivot": [
+            2,
+            4,
+            -11
+          ],
+          "rotation": [
+            25,
+            -10,
+            8
+          ],
+          "cubes": [
+            {
+              "origin": [
+                1,
+                1,
+                -12.5
+              ],
+              "size": [
+                2,
+                3,
+                2
+              ],
+              "uv": {
+                "up": {
+                  "uv": [
+                    28,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    28,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    28,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    28,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    28,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    28,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "thorax_spike_base",
+          "parent": "body",
+          "pivot": [
+            1.5,
+            10,
+            0
+          ],
+          "rotation": [
+            22,
+            -8,
+            10
+          ],
+          "cubes": [
+            {
+              "origin": [
+                0.5,
+                10,
+                -1
+              ],
+              "size": [
+                2,
+                2,
+                2
+              ],
+              "uv": {
+                "up": {
+                  "uv": [
+                    33,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    33,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    33,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    33,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    33,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    33,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                }
+              },
+              "inflate": 0.02
+            }
+          ]
+        },
+        {
+          "name": "thorax_spike_tip",
+          "parent": "thorax_spike_base",
+          "pivot": [
+            1.5,
+            12,
+            0
+          ],
+          "rotation": [
+            18,
+            -6,
+            8
+          ],
+          "cubes": [
+            {
+              "origin": [
+                1,
+                12,
+                -0.5
+              ],
+              "size": [
+                1,
+                3,
+                1
+              ],
+              "uv": {
+                "up": {
+                  "uv": [
+                    33,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    33,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    33,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    33,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    33,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    33,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "abdomen",
+          "parent": "body",
+          "pivot": [
+            0,
+            6,
+            3
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                3,
+                3
+              ],
+              "size": [
+                10,
+                8,
+                12
+              ],
+              "uv": [
+                0,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "name": "flesh_abdomen_rupture",
+          "parent": "abdomen",
+          "pivot": [
+            2,
+            7,
+            9
+          ],
+          "rotation": [
+            4,
+            -6,
+            5
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.5,
+                3.5,
+                4.5
+              ],
+              "size": [
+                8,
+                7,
+                10
+              ],
+              "uv": {
+                "up": {
+                  "uv": [
+                    0,
+                    40
+                  ],
+                  "uv_size": [
+                    8,
+                    10
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    8,
+                    40
+                  ],
+                  "uv_size": [
+                    8,
+                    10
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    24,
+                    40
+                  ],
+                  "uv_size": [
+                    10,
+                    7
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    34,
+                    40
+                  ],
+                  "uv_size": [
+                    10,
+                    7
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    44,
+                    40
+                  ],
+                  "uv_size": [
+                    8,
+                    7
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    52,
+                    40
+                  ],
+                  "uv_size": [
+                    8,
+                    7
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "chitin_clasp_1",
+          "parent": "flesh_abdomen_rupture",
+          "pivot": [
+            2,
+            10,
+            7
+          ],
+          "rotation": [
+            14,
+            -12,
+            -18
+          ],
+          "cubes": [
+            {
+              "origin": [
+                1,
+                9,
+                6
+              ],
+              "size": [
+                2,
+                3,
+                2
+              ],
+              "uv": {
+                "up": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "chitin_clasp_2",
+          "parent": "flesh_abdomen_rupture",
+          "pivot": [
+            3,
+            9.5,
+            11.5
+          ],
+          "rotation": [
+            -10,
+            14,
+            -24
+          ],
+          "cubes": [
+            {
+              "origin": [
+                2,
+                8.5,
+                10.5
+              ],
+              "size": [
+                2,
+                3,
+                2
+              ],
+              "uv": {
+                "up": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ovipositor_base",
+          "parent": "abdomen",
+          "pivot": [
+            0,
+            7,
+            15
+          ],
+          "rotation": [
+            -10,
+            6,
+            -5
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1,
+                6,
+                15
+              ],
+              "size": [
+                2,
+                2,
+                4
+              ],
+              "uv": {
+                "up": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ovipositor_tip",
+          "parent": "ovipositor_base",
+          "pivot": [
+            0,
+            7,
+            19
+          ],
+          "rotation": [
+            -8,
+            4,
+            -4
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -0.5,
+                6.5,
+                19
+              ],
+              "size": [
+                1,
+                1,
+                3
+              ],
+              "uv": {
+                "up": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "leg_front_right",
+          "parent": "body",
+          "pivot": [
+            -3,
+            5,
+            -2
+          ],
+          "rotation": [
+            0,
+            -35,
+            -27.96
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -15,
+                4,
+                -3
+              ],
+              "size": [
+                12,
+                2,
+                2
+              ],
+              "uv": [
+                0,
+                49
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_mid_front_right",
+          "parent": "body",
+          "pivot": [
+            -3,
+            5,
+            0
+          ],
+          "rotation": [
+            0,
+            -12,
+            -24.54
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -15,
+                4,
+                -1
+              ],
+              "size": [
+                12,
+                2,
+                2
+              ],
+              "uv": [
+                28,
+                53
+              ],
+              "inflate": 0.0208
+            }
+          ]
+        },
+        {
+          "name": "leg_mid_back_right",
+          "parent": "body",
+          "pivot": [
+            -3,
+            5,
+            1
+          ],
+          "rotation": [
+            0,
+            14,
+            -24.67
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -15,
+                4,
+                0
+              ],
+              "size": [
+                12,
+                2,
+                2
+              ],
+              "uv": [
+                0,
+                53
+              ],
+              "inflate": 0.0216
+            }
+          ]
+        },
+        {
+          "name": "leg_back_right",
+          "parent": "body",
+          "pivot": [
+            -3,
+            5,
+            3
+          ],
+          "rotation": [
+            0,
+            38,
+            -28.72
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -15,
+                4,
+                2
+              ],
+              "size": [
+                12,
+                2,
+                2
+              ],
+              "uv": [
+                32,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_mid_back_left",
+          "parent": "body",
+          "pivot": [
+            3,
+            5,
+            1
+          ],
+          "rotation": [
+            0,
+            -16,
+            24.83
+          ],
+          "cubes": [
+            {
+              "origin": [
+                3,
+                4,
+                0
+              ],
+              "size": [
+                12,
+                2,
+                2
+              ],
+              "uv": [
+                28,
+                49
+              ],
+              "inflate": 0.0224
+            }
+          ]
+        },
+        {
+          "name": "leg_back_left",
+          "parent": "body",
+          "pivot": [
+            3,
+            5,
+            3
+          ],
+          "rotation": [
+            0,
+            -40,
+            29.31
+          ],
+          "cubes": [
+            {
+              "origin": [
+                3,
+                4,
+                2
+              ],
+              "size": [
+                12,
+                2,
+                2
+              ],
+              "uv": [
+                18,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "leg_mid_left",
+          "parent": "body",
+          "pivot": [
+            3,
+            5,
+            0
+          ],
+          "rotation": [
+            0,
+            10,
+            24.42
+          ],
+          "cubes": [
+            {
+              "origin": [
+                3,
+                4,
+                -1
+              ],
+              "size": [
+                12,
+                2,
+                2
+              ],
+              "uv": [
+                0,
+                57
+              ],
+              "inflate": 0.0232
+            }
+          ]
+        },
+        {
+          "name": "flesh_knee_cyst",
+          "parent": "leg_mid_left",
+          "pivot": [
+            9,
+            5,
+            0
+          ],
+          "rotation": [
+            8,
+            -6,
+            12
+          ],
+          "cubes": [
+            {
+              "origin": [
+                7.5,
+                3.5,
+                -1.5
+              ],
+              "size": [
+                3,
+                3,
+                3
+              ],
+              "uv": {
+                "up": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "leg_front_left",
+          "parent": "body",
+          "pivot": [
+            3,
+            6,
+            -2
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "flesh_femur",
+          "parent": "leg_front_left",
+          "pivot": [
+            3,
+            6,
+            -2
+          ],
+          "rotation": [
+            -30,
+            20,
+            15
+          ],
+          "cubes": [
+            {
+              "origin": [
+                2,
+                6,
+                -3.5
+              ],
+              "size": [
+                3,
+                6,
+                3
+              ],
+              "uv": {
+                "up": {
+                  "uv": [
+                    44,
+                    47
+                  ],
+                  "uv_size": [
+                    3,
+                    3
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    47,
+                    47
+                  ],
+                  "uv_size": [
+                    3,
+                    3
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    60,
+                    40
+                  ],
+                  "uv_size": [
+                    3,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    60,
+                    46
+                  ],
+                  "uv_size": [
+                    3,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    24,
+                    47
+                  ],
+                  "uv_size": [
+                    3,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    27,
+                    47
+                  ],
+                  "uv_size": [
+                    3,
+                    6
+                  ]
+                }
+              },
+              "inflate": 0.024
+            }
+          ]
+        },
+        {
+          "name": "scythe_blade",
+          "parent": "flesh_femur",
+          "pivot": [
+            3.5,
+            12,
+            -2
+          ],
+          "rotation": [
+            -80,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                2.5,
+                12,
+                -3
+              ],
+              "size": [
+                2,
+                10,
+                2
+              ],
+              "uv": {
+                "up": {
+                  "uv": [
+                    50,
+                    47
+                  ],
+                  "uv_size": [
+                    2,
+                    2
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    52,
+                    47
+                  ],
+                  "uv_size": [
+                    2,
+                    2
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    16,
+                    40
+                  ],
+                  "uv_size": [
+                    2,
+                    10
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    18,
+                    40
+                  ],
+                  "uv_size": [
+                    2,
+                    10
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    20,
+                    40
+                  ],
+                  "uv_size": [
+                    2,
+                    10
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    22,
+                    40
+                  ],
+                  "uv_size": [
+                    2,
+                    10
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "scythe_tip",
+          "parent": "scythe_blade",
+          "pivot": [
+            3.5,
+            22,
+            -2
+          ],
+          "rotation": [
+            -25,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                3,
+                22,
+                -2.5
+              ],
+              "size": [
+                1,
+                4,
+                1
+              ],
+              "uv": {
+                "up": {
+                  "uv": [
+                    33,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    33,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    33,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    33,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    33,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    33,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g0_bone",
+          "parent": "body",
+          "pivot": [
+            1.322,
+            6.157,
+            -3
+          ],
+          "rotation": [
+            0.85,
+            5.32,
+            5.91
+          ],
+          "cubes": [
+            {
+              "origin": [
+                1.0351,
+                5.7989,
+                -4.2797
+              ],
+              "size": [
+                0.588,
+                0.739,
+                1.685
+              ],
+              "inflate": 0.03,
+              "uv": {
+                "up": {
+                  "uv": [
+                    28,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    28,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    28,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    28,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    28,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    28,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g1_flesh",
+          "parent": "body",
+          "pivot": [
+            1.797,
+            8.662,
+            -3
+          ],
+          "rotation": [
+            2.71,
+            4.77,
+            3.57
+          ],
+          "cubes": [
+            {
+              "origin": [
+                1.4016,
+                8.2771,
+                -3.7124
+              ],
+              "size": [
+                0.832,
+                0.826,
+                1.029
+              ],
+              "inflate": 0.03,
+              "uv": {
+                "up": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g2_flesh",
+          "parent": "body",
+          "pivot": [
+            1.887,
+            7.929,
+            -3
+          ],
+          "rotation": [
+            -3.15,
+            -4.28,
+            2.31
+          ],
+          "cubes": [
+            {
+              "origin": [
+                0.9138,
+                7.1379,
+                -4.2328
+              ],
+              "size": [
+                2.012,
+                1.674,
+                1.562
+              ],
+              "inflate": 0.03,
+              "uv": {
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g3_synapse",
+          "parent": "head",
+          "pivot": [
+            1.879,
+            11,
+            -7.368
+          ],
+          "rotation": [
+            -3.43,
+            1.1,
+            -1.84
+          ],
+          "cubes": [
+            {
+              "origin": [
+                1.519,
+                10.8129,
+                -7.7331
+              ],
+              "size": [
+                0.812,
+                0.812,
+                0.812
+              ],
+              "inflate": 0.03,
+              "uv": {
+                "up": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g5_flesh",
+          "parent": "head",
+          "pivot": [
+            0.029,
+            11,
+            -8.985
+          ],
+          "rotation": [
+            4.32,
+            0.55,
+            -3.59
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -0.4315,
+                10.7975,
+                -9.5202
+              ],
+              "size": [
+                1.066,
+                0.955,
+                1.2
+              ],
+              "inflate": 0.03,
+              "uv": {
+                "up": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g6_bone",
+          "parent": "head",
+          "pivot": [
+            0.043,
+            7.709,
+            -3
+          ],
+          "rotation": [
+            -0.07,
+            -1.04,
+            -7.01
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -0.2001,
+                7.5734,
+                -3.3236
+              ],
+              "size": [
+                0.658,
+                0.502,
+                2.069
+              ],
+              "inflate": 0.03,
+              "uv": {
+                "up": {
+                  "uv": [
+                    28,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    28,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    28,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    28,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    28,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    28,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g7_flesh",
+          "parent": "head",
+          "pivot": [
+            -0.551,
+            11,
+            -6.007
+          ],
+          "rotation": [
+            -1.69,
+            4.33,
+            2.59
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.4409,
+                10.8321,
+                -6.9496
+              ],
+              "size": [
+                1.977,
+                1.697,
+                2.062
+              ],
+              "inflate": 0.03,
+              "uv": {
+                "up": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g8_flesh",
+          "parent": "abdomen",
+          "pivot": [
+            -5,
+            8.991,
+            5.784
+          ],
+          "rotation": [
+            0.58,
+            -3.1,
+            -3.82
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5.8077,
+                8.3777,
+                5.3139
+              ],
+              "size": [
+                1.219,
+                1.526,
+                1.141
+              ],
+              "inflate": 0.03,
+              "uv": {
+                "up": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g9_flesh",
+          "parent": "abdomen",
+          "pivot": [
+            -5,
+            6.423,
+            6.167
+          ],
+          "rotation": [
+            -3.2,
+            -1.03,
+            -3.2
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5.2251,
+                4.2762,
+                2.6974
+              ],
+              "size": [
+                0.4,
+                4.628,
+                7.164
+              ],
+              "inflate": 0.03,
+              "uv": {
+                "up": {
+                  "uv": [
+                    0,
+                    40
+                  ],
+                  "uv_size": [
+                    0,
+                    0
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    40
+                  ],
+                  "uv_size": [
+                    0,
+                    0
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    30,
+                    47
+                  ],
+                  "uv_size": [
+                    7,
+                    5
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    37,
+                    47
+                  ],
+                  "uv_size": [
+                    7,
+                    5
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    0,
+                    40
+                  ],
+                  "uv_size": [
+                    0,
+                    0
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    40
+                  ],
+                  "uv_size": [
+                    0,
+                    0
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g11_synapse",
+          "parent": "abdomen",
+          "pivot": [
+            -0.619,
+            9.178,
+            3
+          ],
+          "rotation": [
+            2.01,
+            4.21,
+            3.54
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -0.8377,
+                9.0091,
+                2.6454
+              ],
+              "size": [
+                0.741,
+                0.741,
+                0.741
+              ],
+              "inflate": 0.03,
+              "uv": {
+                "up": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    45,
+                    32
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g12_flesh",
+          "parent": "abdomen",
+          "pivot": [
+            1.719,
+            6.135,
+            15
+          ],
+          "rotation": [
+            -4.69,
+            -2.59,
+            -4.1
+          ],
+          "cubes": [
+            {
+              "origin": [
+                1.4002,
+                5.6827,
+                14.8478
+              ],
+              "size": [
+                0.965,
+                1.341,
+                1.181
+              ],
+              "inflate": 0.03,
+              "uv": {
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g13_flesh",
+          "parent": "head",
+          "pivot": [
+            4,
+            7.0,
+            -7.0
+          ],
+          "rotation": [
+            -2.54,
+            -1.79,
+            3.9
+          ],
+          "cubes": [
+            {
+              "origin": [
+                3.7773,
+                6.5604,
+                -7.5322
+              ],
+              "size": [
+                1.787,
+                1.351,
+                1.384
+              ],
+              "inflate": 0.03,
+              "uv": {
+                "up": {
+                  "uv": [
+                    21,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    21,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    21,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    21,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    21,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    21,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g14_flesh",
+          "parent": "head",
+          "pivot": [
+            0.0,
+            7.0,
+            -11
+          ],
+          "rotation": [
+            0.13,
+            -2.44,
+            1.0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -0.6889,
+                6.6084,
+                -12.1609
+              ],
+              "size": [
+                1.759,
+                1.29,
+                1.733
+              ],
+              "inflate": 0.03,
+              "uv": {
+                "up": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g15_flesh",
+          "parent": "body",
+          "pivot": [
+            0.0,
+            10,
+            0.0
+          ],
+          "rotation": [
+            0.48,
+            -0.1,
+            -3.55
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -0.7418,
+                9.8705,
+                -0.4209
+              ],
+              "size": [
+                1.891,
+                1.602,
+                1.209
+              ],
+              "inflate": 0.03,
+              "uv": {
+                "up": {
+                  "uv": [
+                    21,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    21,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    21,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    21,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    21,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    21,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g16_flesh",
+          "parent": "body",
+          "pivot": [
+            0.0,
+            10,
+            0.0
+          ],
+          "rotation": [
+            -2.49,
+            1.86,
+            -4.38
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -0.7131,
+                9.8878,
+                -0.6922
+              ],
+              "size": [
+                1.859,
+                1.257,
+                1.775
+              ],
+              "inflate": 0.03,
+              "uv": {
+                "up": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    14,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "g17_flesh",
+          "parent": "abdomen",
+          "pivot": [
+            5,
+            7.0,
+            9.0
+          ],
+          "rotation": [
+            3.16,
+            3.51,
+            -0.04
+          ],
+          "cubes": [
+            {
+              "origin": [
+                4.8297,
+                6.6013,
+                8.4773
+              ],
+              "size": [
+                1.789,
+                1.408,
+                1.46
+              ],
+              "inflate": 0.03,
+              "uv": {
+                "up": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    7,
+                    32
+                  ],
+                  "uv_size": [
+                    6,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

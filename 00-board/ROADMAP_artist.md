@@ -137,6 +137,13 @@
 > (броня + ×8), shade_audit Exit 0; glow_check Exit 2 ожидаемо — crit3 (Р-3) конфликтует с
 > директивой, флаг Интегратору. ZIP 117562 B. Отчёт: `00-board/reports/artist_nerve_cyan_directive_rev8.md`.
 
+> **Шлем брони → циан + HANDOFF 2026-11-28:** глазницы маски переведены Р-3→циан, весь emissive
+> брони один цвет (0,255,255) 17px; D5/shade Exit 0. Собрана единая папка для Интегратора
+> `04-artist/deliverables/HANDOFF_2026-11-28/` + ZIP `Carnis_HANDOFF_2026-11-28.zip` (1.97 МБ):
+> 14 моделей (11 entity + 3 block) в mod-layout, 10 анимаций, 17 превью, MANIFEST.md (SHA256,
+> алиасы mind_eye=hive_eye / nerve_moss=neural_moss, флаги), README_INTEGRATOR.md, SHA256SUMS.txt.
+> Всё свечение циан (проверено). Полный список работы — MANIFEST.md §5.
+
 **Что сделать:**
 
 1. **Единый реестр 16 существ** — `04-artist/creature_registry.md`: существо ·
