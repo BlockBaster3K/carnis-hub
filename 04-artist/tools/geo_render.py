@@ -194,7 +194,10 @@ def render_model(bones, cubes, tex, glow=None, yaw_deg=35.0, canvas=300,
     for c in cubes:
         M = world[c["bone"]]
         rects = _cube_uv(c, c["size"])
-        corners = cube_corners(c["origin"], c["size"])
+        inf = float(c.get("inflate", 0) or 0)
+        io = [c["origin"][i] - inf for i in range(3)]
+        isz = [c["size"][i] + 2 * inf for i in range(3)]
+        corners = cube_corners(io, isz)
         for f in FACES:
             if f not in rects:
                 continue
@@ -293,5 +296,6 @@ def load_geo(path):
     cubes = []
     for b in g["bones"]:
         for c in b.get("cubes", []):
-            cubes.append({"bone": b["name"], "origin": c["origin"], "size": c["size"], "uv": c["uv"]})
+            cubes.append({"bone": b["name"], "origin": c["origin"], "size": c["size"], "uv": c["uv"],
+                          "inflate": c.get("inflate", 0)})
     return bones, cubes, g["description"]
