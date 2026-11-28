@@ -328,6 +328,12 @@ jobs:
           git remote add origin https://github.com/Tslat/SmartBrainLib.git
           git fetch --depth 1 origin "$SBL_SHA"
           git checkout -q --detach FETCH_HEAD
+          # Обе публикационные обвязки SBL требуют ключ на этапе КОНФИГУРАЦИИ
+          # (run 46183222575: «apiKey not set for project 661293» от cursegradle).
+          # Ключи для публикации не нужны — публикуем только в локальный ~/.m2,
+          # поэтому CI-маркеры-пустышки; наружу они не уходят.
+          export CURSEFORGE_TOKEN="${CURSEFORGE_TOKEN:-ci-not-a-key}"
+          export modrinthKey="${modrinthKey:-ci-not-a-key}"
           bash gradlew --no-daemon --console=plain :Forge:jar -x test 2>&1 | tee /tmp/sbl-gradle.log
           SBL_JAR=$(find /tmp/sbl-src/Forge/build/libs -maxdepth 1 \( -name 'SmartBrainLib-forge-1.20.1-*.jar' ! -name '*-sources.jar' \) 2>/dev/null | sort | head -1 || true)
           if [ -z "$SBL_JAR" ]; then echo "::error::jar SBL не собрался"; exit 1; fi
