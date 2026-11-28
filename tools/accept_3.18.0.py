@@ -275,8 +275,13 @@ ARTIST_SHA256 = {
         "f878f8b9d2ac260c0ffae0dd05bbf753488a2a172d88c3e30abfecd25f5db923",
     "src/main/resources/assets/carnis/geo/entity/cerebral_nexus.geo.json":
         "372a6b0a8ecfd455a9d79a909b34e97c1c12415f81b2a06630d6ceaba2a22b8c",
+    # ПОСТ-ФИКС 2026-11-29 (crash на запуске, GeckoLib 4.8.4): у 8 корневых
+    # костей Художник выгрузил явный "parent": null — GeckoLib падает на
+    # «Expected parent to be a string, was null». Убраны ровно эти 8 строк;
+    # кости/кубы/pivot не менялись, файл ≡ сдаче минус 8 null.
+    # Исходный SHA сдачи: 3892c7638d5f42174c49354208f5279bac608639eeebb08b064de5bba9e150f8
     "src/main/resources/assets/carnis/geo/entity/flesh_armor.geo.json":
-        "3892c7638d5f42174c49354208f5279bac608639eeebb08b064de5bba9e150f8",
+        "109283b4575889a2e984a9b8711b17912a54b05741610205e99b8ac22596a547",
     "src/main/resources/assets/carnis/geo/entity/hive_eye.geo.json":
         "ff0a2d9ab25788b22d926e0d2d6e911d97ce5eeb9802a34a2fbdf83cf5965d79",
     "src/main/resources/assets/carnis/geo/entity/infected_creeper.geo.json":
