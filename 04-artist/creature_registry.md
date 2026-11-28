@@ -1,29 +1,35 @@
-# Единый реестр 17 комплектов существ и geo-блоков (Carnis 3.7.3 / 3.7.4, +brood_larva в 3.17.0)
+# Единый реестр 19 комплектов существ и geo-блоков (Carnis 3.7.3 / 3.7.4, +brood_larva в 3.17.0; +flesh_armor в 3.18.0; пересдача 2026-11-28 — циан вместо Р-3 у nexus/infected/flora/hive_eye)
 
 ## 1. 10 мобов (`src/main/resources/assets/carnis/textures/entity/`)
 | Существо | Geo | Модель (код) | Текстура | Glowmask (Р-3) | Доля топа | Цветов | SHA-256 (12) | Норма A3R1 | Проверено кем/чем |
 |---|---|---|---|---|---:|---:|---|---|---|
-| `infected_creeper` | да | да | `64×32` | да (`24 px`, `(255,92,57)`) | 14.3% | 7 | `a7e3e36fefcb` | OK | Художник (`shade_density.py`, `glowmask_r3_check.py`) |
-| `infected_skeleton` | да | да | `64×32` | да (`28 px`, `(255,92,57)`) | 14.3% | 7 | `8725542791ca` | OK | Художник (`shade_density.py`, `glowmask_r3_check.py`) |
-| `infected_spider` | да | да | `64×32` | да (`520 px`, `(255,92,57)`) | 14.3% | 7 | `189ff8b84d2f` | OK | Художник (`shade_density.py`, `glowmask_r3_check.py`) |
-| `infected_zombie` | да | да | `64×64` | да (`64 px`, `(255,92,57)`) | 14.3% | 7 | `099b174a10f8` | OK | Художник (`shade_density.py`, `glowmask_r3_check.py`) |
-| `cerebral_nexus` | да | да | `64×64` | да (`28 px`, `(255,92,57)`) | 14.3% | 7 | `1e169fae8de9` | OK | Художник (`shade_density.py`, `glowmask_r3_check.py`) |
+| `infected_creeper` | да | да | `64×64` | да (`(0,255,255)`, rev8) | 14.3% | 7 | `5f74b3b838db` | OK | Художник (handoff 2026-11-28, rev8) |
+| `infected_skeleton` | да | да | `64×64` | да (`(0,255,255)`, rev8) | 14.3% | 7 | `4e236e5b62b0` | OK | Художник (handoff 2026-11-28, rev8)
+| `infected_spider` | да | да | `64×64` | да (`(0,255,255)`, rev8) | 14.3% | 7 | `d8048fc23904` | OK | Художник (handoff 2026-11-28, rev8)
+| `infected_zombie` | да | да | `64×64` | да (`(0,255,255)`, rev8) | 14.3% | 7 | `4978442a5bea` | OK | Художник (handoff 2026-11-28, rev8)
+| `cerebral_nexus` | да (новая, 43 кости) | да | `64×64` | да (`(0,255,255)`, 3.9.1 rev) | новая | новая | `17d1ee0247dd` | OK | Художник (handoff 2026-11-28, nexus 3.9.1)
 | `flesh_amalgam` | да | да | `128×128` | да (`26 px`, `(255,92,57)`, `Carnis_3.7.4_glowmask_fix.zip`) | 14.3% | 7 | `e6744ebbdf95` | OK | Художник (`shade_density.py`, `glowmask_r3_check.py`) |
 | `hive_sentinel` | да | да | `64×64` | да (`28 px`, `(255,92,57)`) | 14.3% | 7 | `a3bbeb22ae02` | OK | Художник (`shade_density.py`, `glowmask_r3_check.py`) |
 | `biomass_maggot` | да | да | `32×32` | да (`71 px`, `(255,92,57)`, `Carnis_3.7.3_glowmasks.zip`) | 14.4% | 7 | `cbcebd291f20` | OK | Художник (`shade_density.py`, `glowmask_r3_check.py`) |
 | `parasitic_tendril` | да | да | `32×32` | да (`123 px`, `(255,92,57)`, `Carnis_3.7.3_glowmasks.zip`) | 14.4% | 7 | `5b8fca441614` | OK | Художник (`shade_density.py`, `glowmask_r3_check.py`) |
 | `brood_larva` | да | да | `32×32` | да (`31 px`, `(255,92,57)`; пересобрана при приёмке 3.17.0) | 27.1% | 9 | `ec7e2beca904` | OK | Я (`creature_pack_audit.py --require-anims`, приёмка 3.17.0) |
 
-## 2. 7 geo-блоков и предметов (glowmask не требуется)
+## 2. 8 geo-блоков, предметов и брони (glowmask не требуется*)
 | Объект | Geo | Модель | Текстура | Glowmask | Норма | Проверено кем/чем |
 |---|---|---|---|---|---|---|
 | `bio_purifier` | да | да | да | не требуется | OK | Художник (`3.7.3`) |
-| `hive_eye` | да | да | да | есть | OK | Художник (`shade_density.py`) |
+| `hive_eye` | да (новая, 11 костей, `geometry.carnis.mind_eye`) | да | да (`textures/entity/hive_eye.png`) | да (`(0,255,255)`) | OK | Художник (handoff 2026-11-28, mind_eye)
 | `nerve_pillar` | да | да | да | есть | OK | Художник (`shade_density.py`) |
 | `neuro_armor` | да | да | да | не требуется | OK | Художник (`3.7.3`) |
 | `pneumatic_inoculator` | да | да | да | не требуется | OK | Художник (`3.7.3`) |
 | `pulsing_heart` | да | да | да | есть | OK | Художник (`shade_density.py`) |
-| `pustule_cluster` | да | да | да | есть | OK | Художник (`shade_density.py`) |
+| `pustule_cluster` | да (новая, 8 костей/7 кубов) | да | да | да (`(0,255,255)`) | OK | Художник (handoff 2026-11-28, hive_flora rev)
+| `flesh_armor` | да (новая, 44 кости/36 кубов, `geometry.flesh_armor`, biped) | да (`FleshboundArmorRenderer`) | да (`textures/entity/flesh_armor.png`) | да (`(0,255,255)`) | OK | Художник (handoff 2026-11-28, flesh_armor)
+
+
+> 3.18.0: `neural_moss` (алиас `nerve_moss`) и `spore_sprout` переведены на GeckoLib-рендер блок-сущности;
+> у `neural_moss` появился блок-сущность `NeuralMossBlockEntity`; свечение cyan `(0,255,255)`.
+> `nerve_moss` = `neural_moss` (ТЗ vs roadmap, identifier `geometry.carnis.nerve_moss` внутри файла).
 
 ## 3. Вариации существ 3.7.5 (`Carnis_3.7.5_B1_variations.zip`, B1–B3)
 | Существо | Стадия 1 (`_stage1`, базовый спавн / ранняя инфекция) | Стадия 2 (`_stage2`, эволюция / мутировавшая форма) | Glowmask (Р-3) |
@@ -40,17 +46,18 @@
 `isVariantA()`. Поэтому в реестре они записаны как отдельные визуальные наборы со
 своими геометрией, текстурой и маской, но существами не считаются.
 
-| Набор | Geo | Модель (код) | Текстура | Glowmask (Р-3) | Доля топа | Цветов | SHA-256 (12) | Норма A3R1 | Проверено кем/чем |
+| Набор | Geo | Модель (код) | Текстура | Glowmask (циан, rev8) | Доля топа | Цветов | SHA-256 (12) | Норма A3R1 | Проверено кем/чем |
 |---|---|---|---|---|---|---|---|---|---|
-| `infected_creeper_b` | да | да | `64×64` | да (`128 px`, `(255,92,57)`) | 30.7% | 556 | `e0b05dc4f4e2` | OK | Я (`creature_pack_audit.py --require-anims`) |
-| `infected_skeleton_b` | да | да | `64×64` | да (`144 px`, `(255,92,57)`) | 13.8% | 22 | `83d137a5c7ca` | OK | Я (`creature_pack_audit.py --require-anims`) |
-| `infected_spider_b` | да | да | `64×64` | да (`256 px`, `(255,92,57)`) | 11.4% | 53 | `03e8cb41b70e` | OK | Я (`creature_pack_audit.py --require-anims`) |
-| `infected_zombie_b` | да | да | `64×64` | да (`123 px`, `(255,92,57)`) | 20.0% | 70 | `35a7fc41ee38` | OK | Я (`creature_pack_audit.py --require-anims`) |
+| `infected_creeper_b` | да | да | `64×64` | да (`(0,255,255)`, rev8) | 30.7% | 556 | `e0b05dc4f4e2` | OK | Я (`creature_pack_audit.py --require-anims`) |
+| `infected_skeleton_b` | да | да | `64×64` | да (`(0,255,255)`, rev8) | 13.8% | 22 | `83d137a5c7ca` | OK | Я (`creature_pack_audit.py --require-anims`) |
+| `infected_spider_b` | да | да | `64×64` | да (`(0,255,255)`, rev8) | 11.4% | 53 | `03e8cb41b70e` | OK | Я (`creature_pack_audit.py --require-anims`) |
+| `infected_zombie_b` | да | да | `64×64` | да (`(0,255,255)`, rev8) | 20.0% | 70 | `35a7fc41ee38` | OK | Я (`creature_pack_audit.py --require-anims`) |
 
-Маски `_b` пересобраны вручную: у зомби и крипера в исходнике маска была
-шахматкой `(0,255,255)` на всём атласе (4096 px, вне силуэта), у зомби вдобавок
-текстура имела промежуточную альфу 80/180. Теперь альфа бинарная, маска — ровно
-`(255,92,57)`, только внутри силуэта, по светящимся пикселям (глаза/ядро).
+Маски `_b` пересобраны вручную (3.8.1): у зомби и крипера в исходнике маска была
+шахматкой на всём атласе (4096 px, вне силуэта), у зомби вдобавок
+текстура имела промежуточную альфу 80/180. Теперь альфа бинарная, только внутри
+силуэта, по светящимся пикселям (глаза/ядро). С 3.18.0 — циан `(0,255,255)` (rev8,
+директива Директора 2026-11-28); тела и гео байт-идентичны rev7.
 
 ## 4. Инвентаризация предметных текстур `textures/item/` (C1)
 Всего: **26** текстур; в `BASELINE_PALETTE`: **0**; вне палитры: **26**.

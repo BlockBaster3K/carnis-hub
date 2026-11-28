@@ -234,9 +234,13 @@ def check_candidate(src, ref_src):
 
 
 
-def check_image7(src, ref_src):
+def check_image7(src, ref_src, glow_color=GLOW_COLOR, skip_silhouette=False):
     """Новая линейка image-7: размеры 64x64, бинарная альфа, ≥7 цветов,
-    glowmask == (255,92,57), маска побайтово == эталону 3.10.1."""
+    glowmask == glow_color (по умолчанию (255,92,57)), маска побайтово == эталону 3.10.1.
+
+    3.18.0: ключ --cyan (directive Директора 2026-11-28, передаётся из
+    accept_3.18.0.py): свечение == (0,255,255,255). Расширение, а не замена:
+    старые вызовы (--image7 без --cyan) ведут себя как раньше."""
     print("image-7 — палитра существ (линейка 3.10.1, образ image-7)")
     print("Кандидат:  %s" % src)
     print("Эталон:    %s" % ref_src)
@@ -273,7 +277,7 @@ def check_image7(src, ref_src):
         _image7_color_check(name, img)
 
     print()
-    print("3) Glowmask — один цвет свечения, строго (255, 92, 57)")
+    print("3) Glowmask — один цвет свечения, строго %s" % (glow_color,))
     for name in GLOW:
         img = load_from(src, name)
         if img is None:
@@ -284,12 +288,15 @@ def check_image7(src, ref_src):
               % (name, len(opaque), sorted(opaque)))
         if len(opaque) != 1:
             note("%s — цветов свечения %d, требуется один" % (name, len(opaque)))
-        elif opaque != {GLOW_COLOR}:
-            note("%s — цвет %s, требуется (255, 92, 57, 255)" % (name, sorted(opaque)[0]))
+        elif opaque != {glow_color}:
+            note("%s — цвет %s, требуется %s" % (name, sorted(opaque)[0], glow_color))
 
     print()
-    print("4) Маска побитово идентична эталону (силуэт образа image-7)")
-    for name in BODY + GLOW:
+    if skip_silhouette:
+        print("4) Маска против эталона — ПРОПУЩЕНО (--skip-silhouette):")
+        print("   силуэт изменён сдачей Художника 2026-11-28; принятые байты")
+        print("   сверяются по SHA256 (accept_3.18.0.py, блок 1г)")
+    for name in (BODY + GLOW) if not skip_silhouette else []:
         img = load_from(src, name)
         ref = load_from(ref_src, name)
         if img is None or ref is None:
@@ -319,6 +326,14 @@ def main():
     argv = list(sys.argv[1:])
     # 3.10.1: --image7 [эталон] — новая принятая линейка (image-7, 64x64).
     # Без флага работает прежняя проверка A4-p7 (ТЗ 3.7.0 §2.3), без изменений.
+    cyan = False
+    skip_silhouette = False
+    if "--skip-silhouette" in argv:
+        skip_silhouette = True
+        argv.remove("--skip-silhouette")
+    if "--cyan" in argv:
+        cyan = True
+        argv.remove("--cyan")
     if "--image7" in argv:
         i = argv.index("--image7")
         ref = argv[i + 1] if i + 1 < len(argv) else os.path.join(
@@ -331,7 +346,9 @@ def main():
         if len(argv) < 1:
             print(__doc__)
             return 1
-        return check_image7(argv[0], ref)
+        glow_color = (0, 255, 255, 255) if cyan else GLOW_COLOR
+        return check_image7(argv[0], ref, glow_color=glow_color,
+                            skip_silhouette=skip_silhouette)
 
     if len(sys.argv) < 2:
         print(__doc__)

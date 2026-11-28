@@ -190,12 +190,16 @@ def _python_with(mods):
     return sys.executable
 
 
-def check_require_anims(pkg_path):
+def check_require_anims(pkg_path, cyan_mobs=(), required_anims=None):
     """§4b: у каждого существа обязаны быть анимации — нормативно для 3.8.1.
 
     Fail-closed по смыслу: если чекер не может быть запущен, это НЕ «пропуск»,
     а провал. Иначе проверка существует только на бумаге — ровно та дыра, из-за
     которой анимации 33 существ однажды проверили «по отчёту», а не по файлам.
+
+    3.18.0: cyan_mobs / required_anims — как у check_core9 (директива
+    Директора 2026-11-28: свечение rev8 циан; nexus неподвижен). По умолчанию
+    пусто — поведение прежних вызовов не меняется.
     """
     print()
     print("A) Анимации у каждого существа (--require-anims, промпт §4b)")
@@ -205,7 +209,13 @@ def check_require_anims(pkg_path):
         print("    проверить анимации нечем. Это провал, а не «пропуск».")
         return ["анимации: чекер отсутствует — проверка невозможна"]
     py = _python_with(["PIL", "numpy"])
-    cmd = [py, checker, pkg_path, "--require-anims"]
+    extra_args = []
+    if cyan_mobs:
+        extra_args += ["--cyan-mobs", ",".join(sorted(cyan_mobs))]
+    if required_anims:
+        chunks = ["%s:%s" % (n, "+".join(a)) for n, a in sorted(required_anims.items())]
+        extra_args += ["--required-anims", ",".join(chunks)]
+    cmd = [py, checker, pkg_path, "--require-anims"] + extra_args
     r = subprocess.run(cmd, capture_output=True, text=True)
     out = (r.stdout or "") + (r.stderr or "")
     tail = [l for l in out.split("\n") if l.strip()][-8:]
@@ -218,7 +228,7 @@ def check_require_anims(pkg_path):
     return []
 
 
-def check_core9(pkg_path, extract_dir=None):
+def check_core9(pkg_path, extract_dir=None, cyan_mobs=(), required_anims=None):
     """§4c: core9 проверяются отдельно и явно.
 
     Зачем. Приёмка 3.8.0 запускает `creature_pack_audit` с `--only` по дельте
@@ -306,9 +316,17 @@ def check_core9(pkg_path, extract_dir=None):
         return problems + ["core9: чекер отсутствует"]
 
     py = _python_with(["PIL", "numpy"])
+    extra_args = []
+    if cyan_mobs:
+        # один флаг, список через запятую
+        extra_args += ["--cyan-mobs", ",".join(sorted(cyan_mobs))]
+    if required_anims:
+        # один флаг: name:anim+anim через запятую
+        chunks = ["%s:%s" % (n, "+".join(a)) for n, a in sorted(required_anims.items())]
+        extra_args += ["--required-anims", ",".join(chunks)]
     r = subprocess.run([py, checker, pkg_path,
                         "--only", ",".join(sorted(declared)),
-                        "--require-anims"],
+                        "--require-anims"] + extra_args,
                        capture_output=True, text=True)
     out = (r.stdout or "") + (r.stderr or "")
     for line in out.split("\n"):
@@ -451,7 +469,7 @@ def check_volume_semantics(pkg_path):
     return []
 
 
-def check_variant_sets(pkg_path):
+def check_variant_sets(pkg_path, glow=(255, 92, 57)):
     """§4e (новый блок 3.8.1): визуальные наборы варианта B не «висят» зря.
 
     Зачем. Блок C теперь отбрасывает хвост `_b`, потому что это вариант, а не
@@ -479,7 +497,7 @@ def check_variant_sets(pkg_path):
     problems = []
     MOBS = ("zombie", "skeleton", "spider", "creeper")
     PREFIX = "src/main/resources/assets/carnis/"
-    GLOW = (255, 92, 57)
+    GLOW = glow  # 3.18.0: (0,255,255) — rev8 cyan-glowmask (directive 2026-11-28)
 
     try:
         z = _zip.ZipFile(pkg_path)

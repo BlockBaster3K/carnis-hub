@@ -127,6 +127,13 @@ def body_for(mask_path):
     return mask_path.replace("_glowmask", "")
 
 
+def is_emissive_flat(p):
+    """Эмиссионные оверлеи `*_e.png` — одноцветные по определению (байт-копии
+    glowmask, см. директивы 3.18.0): норма «≥ 7 цветов» к ним не применима."""
+    base = os.path.basename(p).lower()
+    return base.endswith("_e.png")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("package")
@@ -143,6 +150,12 @@ def main():
     ap.add_argument("--allow", action="append", default=[],
                     metavar="ПРЕФИКС",
                     help="разрешённое (ожидаемое) изменение/добавление с таким префиксом; можно повторять")
+    # 3.18.0: ожидаемые УДАЛЕНИЯ (арт-своп: legacy block-категория hive_eye
+    # пересдана в entity и удалена). Без флага удаление любых файлов — провал,
+    # это поведение по умолчанию сохранено.
+    ap.add_argument("--allow-removed", action="append", default=[],
+                    metavar="ПРЕФИКС",
+                    help="разрешённо удалённый префикс/файл; можно повторять")
     a = ap.parse_args()
 
     try:
@@ -201,10 +214,19 @@ def main():
            % (len(added), len(extra_added)))
     else:
         ok("добавлены ровно 2 новые glowmask")
+    def allowed_removed(path):
+        return any(path.startswith(pref) for pref in a.allow_removed)
+
+    removed_ok = [p for p in removed if allowed_removed(p)]
+    removed_bad = [p for p in removed if not allowed_removed(p)]
+    for p in removed_ok:
+        print("    − ожидаемое удаление: %s" % p)
     if not removed:
         ok("удалённых файлов нет")
+    elif not removed_bad:
+        ok("удалены только ожидаемые файлы: %d" % len(removed_ok))
     else:
-        bad("пропали файлы: %d" % len(removed))
+        bad("пропали файлы: %d: %s" % (len(removed_bad), ", ".join(removed_bad[:8])))
 
 
     if unexpected:
@@ -284,7 +306,7 @@ def main():
             continue
         if not (("/block/" in p) or ("/entity/" in p)) or not p.endswith(".png"):
             continue
-        if "glowmask" in p:
+        if "glowmask" in p or is_emissive_flat(p):
             continue
         st = png_stats(data)
         checked += 1

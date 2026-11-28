@@ -229,11 +229,29 @@ def main():
     ap.add_argument("--registry", default=None,
                     help="creature_registry.md Художника: отделяет существ от "
                          "geo-блоков/предметов (по умолчанию — из репозитория)")
+    ap.add_argument("--cyan-mobs", default="",
+                    help="имена через запятую: чьи glowmask == (0,255,255) "
+                         "вместо Р-3 (директива Директора 2026-11-28, rev8)")
+    ap.add_argument("--required-anims", default="",
+                    help="через запятую name:anim+anim, переопределить "
+                         "REQUIRED_ANIMS для указанного существа "
+                         "(например cerebral_nexus=idle,death: у него нет шага "
+                         "и ударов — он неподвижен)")
     ap.add_argument("--dedupe-bones", action="store_true",
                     help="R14 §6: считать только «реальные» (анатомические) кости — "
                          "кости с одинаковыми pivot и кубами у ≥80 %% существ "
                          "считаются скопированной декорацией и в порог не идут")
     a = ap.parse_args()
+    raw_cyan = a.cyan_mobs
+    raw_req = a.required_anims
+    a.cyan_mobs = {n.strip() for n in raw_cyan.split(",") if n.strip()}
+    a.required_anims = {}
+    for chunk in filter(None, (c.strip() for c in raw_req.split(","))):
+        if ":" not in chunk:
+            ap.error("--required-anims: ожидается name:anim+anim; получено %r" % chunk)
+        name, anims = chunk.split(":", 1)
+        a.required_anims[name.strip()] = tuple(
+            x.strip() for x in anims.split("+") if x.strip())
     if a.registry is None:
         repo = os.path.dirname(os.path.dirname(os.path.dirname(
             os.path.abspath(__file__))))
@@ -436,9 +454,10 @@ def main():
             gs = png_stats(files[glow])
             if gs["size"] != st["size"]:
                 bad("%s: размер маски %s != текстуры %s" % (name, gs["size"], st["size"]))
-            elif gs["rgb_opaque"] != {GLOW}:
+            elif gs["rgb_opaque"] != {(0, 255, 255) if name in a.cyan_mobs else GLOW}:
+                expected = (0, 255, 255) if name in a.cyan_mobs else GLOW
                 bad("%s: непрозрачные цвета маски %s, нужен только %s"
-                    % (name, sorted(gs["rgb_opaque"])[:4], GLOW))
+                    % (name, sorted(gs["rgb_opaque"])[:4], expected))
             elif not gs["alphas"] <= {0, 255}:
                 bad("%s: альфа маски не бинарная" % name)
             else:
@@ -474,8 +493,9 @@ def main():
             if unknown:
                 bad("%s: анимации ссылаются на несуществующие кости: %s"
                     % (name, ", ".join(unknown[:5])))
-            missing = [x for x in REQUIRED_ANIMS if x not in anim_names]
-            anim_res = "%d/%d" % (len(REQUIRED_ANIMS) - len(missing), len(REQUIRED_ANIMS))
+            required = a.required_anims.get(name, REQUIRED_ANIMS)
+            missing = [x for x in required if x not in anim_names]
+            anim_res = "%d/%d" % (len(required) - len(missing), len(required))
             if missing:
                 (bad if a.require_anims else warn)(
                     "%s: нет анимаций %s" % (name, ", ".join(missing)))
@@ -498,7 +518,8 @@ def main():
                     (bad if a.require_anims else warn)(
                         "%s: %s двигает %d костей из нужных %d"
                         % (name, short, keyed, need))
-                if short in REQUIRED_ANIMS:
+                required_set = set(a.required_anims.get(name, REQUIRED_ANIMS))
+                if short in required_set:
                     cov.append("%s:%d" % (short, keyed))
             if cov:
                 anim_res = " ".join(cov)

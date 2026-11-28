@@ -341,6 +341,10 @@ def check_delta_372(zip_path):
     # разрешение не ослабляет проверку: не тот цвет — упадёт блок 14.
     for png in EXPECTED_CHANGED_PNG:
         cmd += ["--allow", png]
+    # 3.18.0: ожидаемые удаления (арт-своп). По умолчанию пусто — поведение
+    # прежних гейтов не меняется.
+    for rm in globals().get("ALLOW_REMOVED_372", ()):
+        cmd += ["--allow-removed", rm]
     # См. GROWN_380: 3.8.0 обязан добавить 33 существа и 132 звука.
     for grown in GROWN_380:
         cmd += ["--allow", grown]
@@ -683,7 +687,17 @@ def check_ambient(extract_dir):
 # ------------------------------------------------- 14. Свечение 9 мобов (Р-3)
 # Правило Р-3 Ревизора: у каждого из 9 мобов есть glowmask, и в нём РОВНО два
 # цвета — прозрачный (0,0,0,0) и (255,92,57,255). Ни одного цвета вне палитры.
+# 3.18.0: директива Директора 2026-11-28 — нервы/синапсы ВСЕГДА циан #00FFFF.
+# У пересданных Художником ассетов (nexus 3.9.1, infected A/B rev8) свечение
+# (0,255,255,255); у остальных — legacy Р-3.
 GLOW_EXPECT = {(0, 0, 0, 0), (255, 92, 57, 255)}
+GLOW_EXPECT_CYAN = {(0, 0, 0, 0), (0, 255, 255, 255)}
+CYAN_MOBS = frozenset(("cerebral_nexus", "infected_creeper", "infected_skeleton",
+                       "infected_spider", "infected_zombie"))
+
+
+def _glow_expect(name):
+    return GLOW_EXPECT_CYAN if name in CYAN_MOBS else GLOW_EXPECT
 MOBS9 = ["infected_creeper", "infected_skeleton", "infected_spider",
          "infected_zombie", "cerebral_nexus", "flesh_amalgam",
          "hive_sentinel", "biomass_maggot", "parasitic_tendril"]
@@ -701,8 +715,9 @@ def check_glow9(extract_dir):
             print("  ✗ %-20s glowmask НЕТ" % mob)
             continue
         im = Image.open(path).convert("RGBA")
+        expect = _glow_expect(mob)
         cols = {c for _, c in im.getcolors(1 << 20)}
-        bad = cols - GLOW_EXPECT
+        bad = cols - expect
         if bad:
             extra.append((mob, sorted(bad)))
             print("  ✗ %-20s цветов %d, вне палитры: %s"
@@ -712,10 +727,10 @@ def check_glow9(extract_dir):
             # «цветов 2», не проверяя, что их ровно 2. Маска из ОДНОГО
             # цвета (только прозрачный) проходила как «в норме», хотя
             # свечения в ней нет вовсе.
-            if len(cols) != len(GLOW_EXPECT):
-                print("  ✗ %-20s цветов %d, а Р-3 требует ровно %d "
-                      "(прозрачный + 255,92,57)"
-                      % (mob, len(cols), len(GLOW_EXPECT)))
+            if len(cols) != len(expect):
+                print("  ✗ %-20s цветов %d, а ожидалось ровно %d "
+                      "(прозрачный + свечение)"
+                      % (mob, len(cols), len(expect)))
                 extra.append((mob, "цветов %d" % len(cols)))
                 continue
             # ⛔ Дыра, найденная Ревизором 2026-11-26 (reviewer_glowmask_two_standards):
@@ -737,7 +752,7 @@ def check_glow9(extract_dir):
                               % (im.size[0], im.size[1], bsz[0], bsz[1])))
                 continue
             ok += 1
-            print("  ✓ %-20s цветов %d (прозрачный + 255,92,57)"
+            print("  ✓ %-20s цветов %d (прозрачный + свечение)"
                   % (mob, len(cols)))
     print("  свечение: мобов %d, в норме %d, без glowmask %d, вне палитры %d"
           % (len(MOBS9), ok, len(missing), len(extra)))
@@ -1027,7 +1042,7 @@ def check_registry(extract_dir):
         # реестр пишет имя предмета, а не файла текстуры.
         found = any(have(os.path.join(txt, sub), name)
                     or have(os.path.join(txt, sub), name + "_geo")
-                    for sub in ("block", "item", "armor"))
+                    for sub in ("block", "item", "armor", "entity"))
         if found:
             ok += 1
             print("     ✓ %s" % name)
@@ -1132,6 +1147,18 @@ def check_accepted_layers(extract_dir):
         (os.path.join(REPO, "04-artist", "deliverables",
                       "Carnis_3.7.0_A3R1_tendrils_recolor.zip"), "A3R1", 4),
     ]
+    # 3.18.0: принятая линейка, которую арт-своп Художника (2026-11-28)
+    # заменил — её побайтовая защита снята (сдача сверяется в check_artist_handoff).
+    layer_skip = set(globals().get("ACCEPTED_LAYERS_SKIP", ()))
+    if layer_skip:
+        kept = []
+        for zp, tag, expect in layers:
+            if tag in layer_skip:
+                print("  · %s: проверка отменена — линейка заменена сдачей "
+                      "Художника 2026-11-28 (SHA256 — блок 1г)" % tag)
+                continue
+            kept.append((zp, tag, expect))
+        layers = kept
     for zp, tag, expect in layers:
         if not os.path.exists(zp):
             warn.append("%s: архива нет в 04-artist/deliverables" % tag)
@@ -1202,10 +1229,15 @@ def _shade_scan(extract_dir, subdir, tag, limit=200):
             if "glowmask" in f.lower():
                 skipped += 1
                 continue
+            # *_e.png — эмиссионные оверлеи (байт-копии glowmask, 3.18.0):
+            # одноцветные по определению, в аудит светотени не входят.
+            if f.lower().endswith("_e.png"):
+                skipped += 1
+                continue
             files.append(os.path.join(dp, f))
     files.sort()
     if skipped:
-        print("  · glowmask пропущено: %d (одноцветные по определению)" % skipped)
+        print("  · glowmask/*_e.png пропущено: %d (одноцветные по определению)" % skipped)
     if not files:
         print("  ! в %s нет PNG" % subdir)
         warn.append("%s: PNG не найдено" % tag)
@@ -1868,9 +1900,22 @@ def main():
             # в 3.10.1 больше нет: игра требует рендер image-7 (64x64).
             image7_ref = os.path.join(REPO, "04-artist", "deliverables",
                                       "Carnis_3.10.1_image7_infected_layers.zip")
+            # 3.18.0: палитра rev8 — cyan (directive 2026-11-28). accept_3.18.0.py
+            # ставит GLOW_CYAN=True; старые прогоны работают как раньше.
+            glow_cyan = bool(globals().get("GLOW_CYAN", False))
+            skip_sil = bool(globals().get("IMAGE7_SKIP_SILHOUETTE", False))
+            silhouette_args = ["--skip-silhouette"] if skip_sil else []
+            if skip_sil:
+                print("  · сравнение силуэта с эталоном 3.10.1 отменено: "
+                      "ре-рендер сдачи Художника 2026-11-28 (SHA256 — блок 1г)")
             if os.path.exists(image7_ref):
-                run_tool("glow_check --image7", GLOW_CHECK, zip_path,
-                         "--image7", image7_ref, need="PIL")
+                if glow_cyan:
+                    run_tool("glow_check --image7 --cyan", GLOW_CHECK, zip_path,
+                             "--image7", image7_ref, "--cyan", *silhouette_args,
+                             need="PIL")
+                else:
+                    run_tool("glow_check --image7", GLOW_CHECK, zip_path,
+                             "--image7", image7_ref, *silhouette_args, need="PIL")
             else:
                 glow_args = [zip_path]
                 if REF_360_REAL:
