@@ -164,6 +164,8 @@ def report_gate(name, geo_path, tex, glow, uv_used, uv_total, overflow, over):
         print(f"    МЁРТВЫЙ #{dd['inner']} внутри #{dd['outer']}")
     print(f"  Текстура: цветов={st['colors']}, топ={st['top_pct']}%, альфы={st['alphas']}")
     print(f"  Glow: цветов={st['glow_colors']}, px={st['glow_px']}")
-    ok = (not overflow) and over==0 and not visible and not dead and st['colors']==7 and st['top_pct']<=35 and st['glow_colors']=={GLOW}
+    # Палитра плоти (Carnis Flesh Ramp): непрерывная, сотни цветов (не 7-квантизация).
+    ok = (not overflow) and over==0 and not visible and not dead and st['colors']>=24 \
+         and st['top_pct']<=35 and st['glow_colors']=={GLOW} and set(st['alphas'])<={0,255}
     print(f"  ИТОГ: {'ЧИСТО' if ok else 'ТРЕБУЕТ ДОРАБОТКИ'}")
     return ok, visible, dead

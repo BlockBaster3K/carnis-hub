@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """cerebral_nexus.py — генератор боевого ТЗ: Церебральный Нексус Улья (BlockEntity).
 
-Канон репозитория: format_version 1.12.0 (per-face UV), палитра PALETTE.md (7 цветов),
+Канон репозитория: format_version 1.12.0 (per-face UV), палитра Carnis Flesh Ramp (непрерывная),
 эмиссив Р-3 (255,92,57). 45 кубов, основание Y=0, габарит ~24x24, высота ~38.
 Лицо -Z, спина +Z. D5-чистая геометрия в raw-пространстве (повороты костей Д5 игнорирует).
 
@@ -30,7 +30,9 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "04-artist/tools"))
+sys.path.insert(0, str(ROOT / "04-artist/generators"))
 import geo_render as gr  # noqa: E402
+import flesh_palette as F  # noqa: E402
 
 ART = ROOT / "04-artist"
 TEX_W = TEX_H = 64
@@ -191,15 +193,18 @@ def hash_noise(x, y, salt=0):
 
 
 def build_texture(cubes, uvmap):
-    """Диффуз: синусоидальные извилины плоти + градиент минерализации кости.
-    Квантильное разбиение тона на 7 цветов BASELINE (гарантия топ ≤35%, цветов ≥7).
-    Эмиссив Р-3: только фиссуры и кончики жгутов, ровно (255,92,57)."""
+    """Диффуз: извилины мозга + сухожильная плоть + минерализация кости.
+    Палитра Carnis Flesh Ramp (непрерывная, сотни цветов) по директиве Директора
+    2026-11-28 — вместо 7-цветной BASELINE-квантизации. Эмиссив нервных узлов/фиссур —
+    ЦИАН (0,255,255), GENESIS §6 (заражённые мобы остаются (255,92,57))."""
     tone = np.full((TEX_H, TEX_W), np.nan)
+    rampid = np.zeros((TEX_H, TEX_W), int)   # 0=flesh, 2=bone
     for c in cubes:
         seg = 0.0
         if c["material"] == "bone":
             seg = 0.12 if c["bone"].endswith("_base") else (0.40 if c["bone"].endswith("_mid") else 0.66)
         brain = c["bone"].startswith("lobe") or c["bone"] in ("cerebrum_core", "neural_fissure_depths")
+        rid = 2 if c["material"] == "bone" else 0
         for f in gr.FACES:
             u, v, w, h = uvmap[(c["idx"], f)]
             for yy in range(h):
@@ -208,38 +213,31 @@ def build_texture(cubes, uvmap):
                     if not (0 <= px < TEX_W and 0 <= py < TEX_H):
                         continue
                     n = hash_noise(px, py, c["idx"])
+                    sw = F.sinew(px, py, c["idx"]); mot = F.fbm(px*0.2, py*0.2, c["idx"]+9)
                     if c["tag"] == "fissure":
-                        t = 0.04 + n * 0.06
+                        t = 0.05 + n * 0.06
                     elif c["tag"] == "boss" and f == "up":
                         # эруптивный воротник (Rule 15): тёмное кольцо вокруг выхода ствола
                         dist = math.hypot(xx - w / 2, yy - h / 2)
                         collar = max(0.0, 1.0 - dist / 5.0)
-                        t = 0.5 - 0.44 * collar + (n - 0.5) * 0.10
+                        t = 0.5 - 0.44 * collar + (mot - 0.5) * 0.10
                     elif c["material"] == "bone":
-                        t = seg + (yy / max(h - 1, 1)) * 0.22 + (n - 0.5) * 0.10
+                        t = seg + (yy / max(h - 1, 1)) * 0.24 + (mot - 0.5) * 0.10
                         if hash_noise(px, py, 999) > 0.93:
                             t -= 0.18  # микропоры
                     elif brain:
-                        t = (0.5 + 0.20 * math.sin(0.9 * xx + 0.4 * yy + c["idx"])
-                             + 0.15 * math.sin(1.7 * yy + 0.3 * xx + 1.3)
-                             + 0.09 * math.sin(2.6 * xx - 1.1 * yy) + (n - 0.5) * 0.10)
+                        # мясные извилины коры: сухожильные тяжи + складки + борозды-вены
+                        t = (0.50 + 0.18 * sw + 0.13 * math.sin(1.7 * yy + 0.3 * xx + 1.3)
+                             + 0.08 * math.sin(2.6 * xx - 1.1 * yy) + (mot - 0.5) * 0.10)
+                        vn = F.vein(px, py, c["idx"]+50, scale=0.22, width=0.05)
+                        if vn > 0.55: t -= 0.20 * vn   # тёмные борозды между извилинами
                     else:
-                        t = (0.45 + 0.18 * math.sin(0.55 * xx + c["idx"] * 0.7)
-                             + 0.10 * (yy / max(h - 1, 1)) + (n - 0.5) * 0.12)
-                    tone[py, px] = max(0.0, min(1.0, t))
-    mask = ~np.isnan(tone)
-    vals = tone[mask]
-    order = np.argsort(vals, kind="stable")
-    ranks = np.empty(len(vals), dtype=int)
-    ranks[order] = np.arange(len(vals)) * 7 // len(vals)
-    idximg = np.zeros((TEX_H, TEX_W), dtype=int)
-    idximg[mask] = ranks
-    tex = Image.new("RGBA", (TEX_W, TEX_H), (0, 0, 0, 0))
-    tp = tex.load()
-    for y in range(TEX_H):
-        for x in range(TEX_W):
-            if mask[y, x]:
-                tp[x, y] = BASELINE[idximg[y, x]] + (255,)
+                        t = (0.40 + 0.22 * F.sinew(px, py, c["idx"], freq=0.7)
+                             + 0.10 * (yy / max(h - 1, 1)) + (mot - 0.5) * 0.12)
+                        vn = F.vein(px, py, c["idx"]+50)
+                        if vn > 0.55: t -= 0.16 * vn
+                    tone[py, px] = max(0.0, min(1.0, t)); rampid[py, px] = rid
+    tex = F.flesh_tex(tone, rampid, TEX_W, TEX_H)
     glow = Image.new("RGBA", (TEX_W, TEX_H), (0, 0, 0, 0))
     gp = glow.load()
     for c in cubes:
@@ -325,7 +323,7 @@ def build_preview(bones, cubes, tex, glow, path):
     atlas = tex.resize((256, 256), Image.NEAREST)
     gmask = glow.resize((256, 256), Image.NEAREST)
     panels.append(("diffuse 64x64 (zoom)", atlas))
-    panels.append(("glowmask R-3 (zoom)", gmask))
+    panels.append(("glowmask CYAN (zoom)", gmask))
     brain = [c for c in geo_cubes if c["bone"].startswith("lobe") or c["bone"] in ("cerebrum_core", "neural_fissure_depths")]
     ribs = [c for c in geo_cubes if c["bone"].startswith("rib_")]
     gang = [c for c in geo_cubes if c["bone"].startswith("ganglion_")]
@@ -344,7 +342,7 @@ def build_preview(bones, cubes, tex, glow, path):
         dash.paste(im, (x, S + 30))
         d.text((x + 6, S + 30 + 258), label, fill=(210, 200, 200))
         x += 256 + 12
-    d.text((6, H - 16), "cerebral_nexus | BlockEntity | 45 cubes | D5=0/0 | palette PALETTE.md | neural glow CYAN #00FFFF (Director override)", fill=(150, 140, 145))
+    d.text((6, H - 16), "cerebral_nexus | BlockEntity | 45 cubes | D5=0/0 | Carnis Flesh Ramp | neural glow CYAN #00FFFF (Director override)", fill=(150, 140, 145))
     dash.save(path)
     return dash.size
 
@@ -473,7 +471,7 @@ def main():
         z.write(texd / "cerebral_nexus.png", base + "textures/entity/cerebral_nexus.png")
         z.write(texd / "cerebral_nexus_glowmask.png", base + "textures/entity/cerebral_nexus_glowmask.png")
         z.write(adir / "cerebral_nexus.animation.json", base + "animations/entity/cerebral_nexus.animation.json")
-        z.writestr("MANIFEST.txt", "cerebral_nexus BlockEntity rebuild | 45 cubes | 64x64 | D5=0/0 | R-3\n")
+        z.writestr("MANIFEST.txt", "cerebral_nexus BlockEntity rebuild | 45 cubes | 64x64 | D5=0/0 | Carnis Flesh Ramp | synapse glow CYAN #00FFFF\n")
     print("Пакет: %s" % zpath)
     return 0
 

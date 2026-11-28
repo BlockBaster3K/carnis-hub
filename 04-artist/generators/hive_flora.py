@@ -4,7 +4,7 @@
   spore_sprout   (Споровый Росток): изогнутый стебель + кубок-венчик + споровая сердцевина.
   pustule_cluster (Скопление Пустул): колония гнойно-споровых мешочков на подложке.
   nerve_moss     (Нервный Мох): ковёр мышечной паутины с нервными корешками (cutout).
-Канон: 1.12.0 per-face UV, тексель 1:1, 7 цветов BASELINE, ЦИАН (0,255,255) по директиве.
+Канон: 1.12.0 per-face UV, тексель 1:1, палитра Carnis Flesh Ramp, ЦИАН (0,255,255) по директиве.
 Выход: models/<n>.geo.json, textures/<n>.png + _glowmask.png + _e.png, previews, ZIP.
 """
 import json, math, sys, zipfile
@@ -13,6 +13,7 @@ import numpy as np
 from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hive_art_lib as L
+import flesh_palette as F
 import geo_render as gr
 
 W = H = 32
@@ -56,62 +57,67 @@ def build_cubes(spec):
         cubes.append(dict(bone=name, origin=[ox,oy,oz], size=list(s), inflate=inf, mat=mat, tag=tag, idx=k))
     return bones, cubes
 
+RAMP={"stem":0,"cup":0,"petal":0,"spore":3,"base":0,"pustule":3,"node":0,
+      "vein":3,"carpet":0,"strand":3,"bud":0}  # индексы в F.RAMP_NAMES (flesh/blood)
+
 def paint(cubes, uvmap, total_h, carpet_cut=False):
     tone=np.full((H,W), np.nan); alpha=np.ones((H,W), bool)
+    rampid=np.zeros((H,W), int)
     glow=L.new_glow(W,H); gp=glow.load()
     for c in cubes:
-        mat=c["mat"]; tag=c["tag"]; oy=c["origin"][1]; sh=c["size"][1]
+        mat=c["mat"]; tag=c["tag"]; rid=RAMP.get(mat,0)
         for f in gr.FACES:
             u,v,w,h=uvmap[(c["idx"],f)]
             for yy in range(h):
                 for xx in range(w):
                     px,py=u+xx,v+yy
                     if not(0<=px<W and 0<=py<H): continue
-                    n=L.hash_noise(px,py,c["idx"])
-                    hf=(yy/max(h-1,1))  # 0 низ грани → 1 верх
+                    hf=(yy/max(h-1,1))
+                    sw=F.sinew(px,py,c["idx"])           # сухожильные тяжи
+                    vn=F.vein(px,py,c["idx"]+50)         # ветвящиеся вены
+                    mot=F.fbm(px*0.2,py*0.2,c["idx"]+9)  # органическая моттлинг
                     if mat=="stem":
-                        t=0.10+0.10*math.sin(0.9*xx+c["idx"])+0.06*hf+(n-0.5)*0.10
+                        t=0.16+0.24*sw+0.10*hf+(mot-0.5)*0.10
                     elif mat=="cup":
-                        t=0.34+0.10*math.sin(0.7*xx+0.5*yy)+(n-0.5)*0.10
+                        t=0.38+0.18*sw+(mot-0.5)*0.10
                     elif mat=="petal":
                         edge=min(xx,w-1-xx,yy,h-1-yy)/max(min(w,h)/2,1)
-                        t=0.42+0.22*(1-edge)+(n-0.5)*0.08   # светлая кайма
+                        t=0.46+0.26*(1-edge)+0.10*sw     # светлая мясистая кайма
                     elif mat=="spore":
-                        t=0.66+0.12*math.sin(1.3*xx+1.1*yy)+(n-0.5)*0.08
+                        t=0.60+0.16*sw+(mot-0.5)*0.08
                     elif mat=="base":
-                        t=0.05+0.06*math.sin(0.6*xx+0.4*yy)+(n-0.5)*0.08
+                        t=0.10+0.12*sw+(mot-0.5)*0.10
                     elif mat=="pustule":
-                        if f=="up": t=0.80+(n-0.5)*0.08
-                        elif f=="down": t=0.18
-                        else: t=0.20+0.58*hf+(n-0.5)*0.08   # бордо→лосось к вершине
+                        if f=="up": t=0.84+(mot-0.5)*0.06          # влажный бледный верх
+                        elif f=="down": t=0.16
+                        else: t=0.24+0.56*hf+0.10*sw+(mot-0.5)*0.08 # бордо→лосось
                     elif mat=="node":
-                        t=0.30+0.10*hf+(n-0.5)*0.08
+                        t=0.32+0.14*hf+0.10*sw
                     elif mat=="vein":
-                        t=0.24+0.10*math.sin(1.1*xx)+(n-0.5)*0.08
+                        t=0.30+0.18*sw+(mot-0.5)*0.08
                     elif mat=="carpet":
-                        t=0.10+0.08*math.sin(0.8*xx+0.6*yy+c["idx"])+0.05*math.sin(1.9*xx-1.3*yy)+(n-0.5)*0.10
+                        t=0.13+0.18*F.sinew(px,py,c["idx"],freq=0.7)+(mot-0.5)*0.12
                         if f in ("up","down") and carpet_cut:
-                            # cutout: рваный органический край ковра (не идеальный квадрат)
                             dx=xx-(w-1)/2; dy=yy-(h-1)/2
                             r=max(abs(dx),abs(dy))/(w/2)
-                            # низкочастотный шум по периметру → рваные зубцы
                             border=0.66+0.26*L.hash_noise(xx//2,yy//2,77)+0.06*math.sin(2.1*xx+1.7*yy)
                             if r>border: alpha[py,px]=False
                     elif mat=="strand":
-                        t=0.22+0.10*math.sin(1.2*xx)+(n-0.5)*0.08
+                        t=0.28+0.18*sw+(mot-0.5)*0.08
                     elif mat=="bud":
-                        t=0.38+0.16*hf+(n-0.5)*0.08
+                        t=0.40+0.18*hf+0.10*sw
                     else:
-                        t=0.3+(n-0.5)*0.1
-                    tone[py,px]=max(0.0,min(1.0,t))
-                    # ЦИАН-свечение tagged граней
+                        t=0.3+(mot-0.5)*0.1
+                    if vn>0.55: t-=0.20*vn               # тёмные вены поверх
+                    tone[py,px]=max(0.0,min(1.0,t)); rampid[py,px]=rid
+                    # ЦИАН-свечение tagged граней (нервные узлы/синапсы)
                     if tag=="spore_top" and f=="up":
                         gp[px,py]=L.GLOW+(255,)
                     elif tag=="pustule_top" and f=="up":
                         gp[px,py]=L.GLOW+(255,)
                     elif tag=="bud_tip" and (f=="up" or (f in("north","south","east","west") and yy<max(1,h*0.4))):
                         gp[px,py]=L.GLOW+(255,)
-    tex=L.quantize_tex(tone,W,H,alpha=alpha)
+    tex=F.flesh_tex(tone,rampid,W,H,alpha=alpha)
     return tex,glow
 
 def gen(name, spec, carpet_cut=False):
@@ -133,7 +139,7 @@ def gen(name, spec, carpet_cut=False):
     zc=[c for c in c2 if c["bone"] in core_bones] or c2
     zoom=(b2,zc,"core zoom",40.0)
     L.turntable(b2,c2,tex,glow,L.ART/f"previews/{name}_preview.png",
-                f"{name} | Block/Flora | {len(cubes)} cubes | D5=0/0 | 7-color BASELINE | synapse glow CYAN #00FFFF",zoom=zoom,S=220)
+                f"{name} | Block/Flora | {len(cubes)} cubes | D5=0/0 | Carnis Flesh Ramp | synapse glow CYAN #00FFFF",zoom=zoom,S=220)
     return ok, geo_path, len(cubes)
 
 def main():
@@ -149,7 +155,7 @@ def main():
             z.write(L.ART/f"models/{name}.geo.json", base+f"geo/block/{name}.geo.json")
             z.write(L.ART/f"textures/{name}.png", base+f"textures/block/{name}.png")
             z.write(L.ART/f"textures/{name}_glowmask.png", base+f"textures/block/{name}_glowmask.png")
-        z.writestr("MANIFEST.txt","hive flora: spore_sprout/pustule_cluster/nerve_moss | static | 7-color BASELINE | synapse glow CYAN #00FFFF (Director override)\n")
+        z.writestr("MANIFEST.txt","hive flora: spore_sprout/pustule_cluster/nerve_moss | static | Carnis Flesh Ramp | synapse glow CYAN #00FFFF (Director override)\n")
     print("\nПакет:",zpath)
     print("ИТОГИ:",{k:('OK' if v[0] else 'FAIL',v[1]) for k,v in results.items()})
     return 0 if all(v[0] for v in results.values()) else 2

@@ -6,7 +6,7 @@
 optic_trunk_base → optic_trunk_mid (наклон 6°X) → eye_socket →
 {bone_bracket_l/r, eyelid_upper/lower, eyeball (8×8×8, центр-pivot) → pupil_fissure}.
 Канон: 1.12.0 per-face UV, 64×64 тексель 1:1, 28–34 куба, footprint 16×16, H 18–22,
-base Y=0, inflate 0.02–0.04 на слоях. 7 цветов BASELINE. Свечение ЦИАН (0,255,255):
+base Y=0, inflate 0.02–0.04 на слоях. палитра Carnis Flesh Ramp. Свечение ЦИАН (0,255,255):
 зрачок, глубина радужки, нервные узлы ствола (директива Директора; веки/кости — чёрные).
 Анимации 20 fps: idle 4.0s (саккады 5–12°X/Y + holds, быстрый блинк, синус-качание ствола),
 alert 1.0s one-shot (веки враспах, ствол +2 вокселя, зрачок ×1.15),
@@ -20,6 +20,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hive_art_lib as L
+import flesh_palette as F
 import geo_render as gr
 
 W = H = 64
@@ -82,11 +83,14 @@ def build_cubes():
         cubes.append(dict(bone=bone,name=name,origin=[ox,oy,oz],size=list(s),inflate=inf,mat=mat,tag=tag,idx=k))
     return cubes
 
+RAMP={"substrate":0,"rim":0,"tendril":0,"trunk":0,"collar":0,"nodule":0,
+      "socket":2,"bone":2,"eyelid":0,"sclera":5,"iris":3,"pupil":0,"irisdepth":3}
+
 def paint(cubes, uvmap):
-    tone=np.full((H,W), np.nan)
+    tone=np.full((H,W), np.nan); rampid=np.zeros((H,W), int)
     glow=L.new_glow(W,H); gp=glow.load()
     for c in cubes:
-        mat=c["mat"]; tag=c["tag"]
+        mat=c["mat"]; tag=c["tag"]; rid=RAMP.get(mat,0)
         for f in gr.FACES:
             u,v,w,h=uvmap[(c["idx"],f)]
             cx,cy=(w-1)/2,(h-1)/2
@@ -94,56 +98,57 @@ def paint(cubes, uvmap):
                 for xx in range(w):
                     px,py=u+xx,v+yy
                     if not(0<=px<W and 0<=py<H): continue
-                    n=L.hash_noise(px,py,c["idx"])
                     hf=yy/max(h-1,1)
+                    sw=F.sinew(px,py,c["idx"]); mot=F.fbm(px*0.2,py*0.2,c["idx"]+9)
+                    vn=F.vein(px,py,c["idx"]+50)
                     if mat=="substrate":
-                        t=0.05+0.07*math.sin(0.7*xx+0.5*yy)+0.05*math.sin(1.7*xx-1.1*yy)+(n-0.5)*0.08
+                        t=0.07+0.13*sw+(mot-0.5)*0.10
                     elif mat=="rim":
-                        t=0.16+0.10*hf+(n-0.5)*0.08
+                        t=0.17+0.12*hf+0.08*sw
                     elif mat=="tendril":
-                        t=0.08+0.08*hf+(n-0.5)*0.07
+                        t=0.09+0.10*hf+0.08*sw
                     elif mat=="trunk":
-                        # продольные мышечные пучки (вертикальные тяжи)
-                        t=0.12+0.10*abs(math.sin(1.4*xx+c["idx"]))+0.06*hf+(n-0.5)*0.07
+                        t=0.15+0.26*F.sinew(px,py,c["idx"],freq=1.1)+0.08*hf+(mot-0.5)*0.07
                     elif mat=="collar":
-                        t=0.03+0.04*hf+(n-0.5)*0.05   # тёмный базальный воротник
+                        t=0.04+0.05*hf+(mot-0.5)*0.04   # тёмный базальный воротник
                     elif mat=="nodule":
-                        t=0.40+0.10*hf+(n-0.5)*0.06
+                        t=0.42+0.12*hf+0.08*sw
                     elif mat=="socket":
-                        t=0.30+0.30*hf+(n-0.5)*0.08   # минеральный градиент кости
+                        t=0.30+0.34*hf+(mot-0.5)*0.08   # минеральный градиент кости
                     elif mat=="bone":
-                        base=0.26+0.46*hf            # светло к вершине
-                        if yy>h-2: base=0.10         # тёмный базальный воротник снизу
-                        t=base+(n-0.5)*0.07
+                        base=0.28+0.46*hf
+                        if yy>h-2: base=0.10            # тёмный базальный воротник снизу
+                        t=base+(mot-0.5)*0.07
                     elif mat=="eyelid":
-                        t=0.40+0.10*math.sin(0.9*xx)+(n-0.5)*0.07
+                        t=0.42+0.14*sw+0.06*hf
                     elif mat=="sclera":
-                        # молочно-лососевая склера + ветвящиеся сосуды
-                        t=0.80+(n-0.5)*0.06
-                        vessel=abs(math.sin(0.9*xx+0.6*yy)+0.5*math.sin(2.3*xx-1.4*yy))
-                        if vessel<0.18: t=0.34       # тёмные сосуды
+                        # молочно-лососевая склера + ветвящиеся кровавые сосуды
+                        t=0.78+(mot-0.5)*0.06
+                        ves=F.vein(px,py,c["idx"]+30,scale=0.30,width=0.05)
+                        if ves>0.5: t-=0.42*ves
                     elif mat=="iris":
-                        # кольцевая радужка (концентрические кольца)
                         r=math.hypot(xx-cx,yy-cy)/max(min(w,h)/2,1)
-                        t=0.55+0.20*math.sin(6.0*r)+(n-0.5)*0.05
+                        t=0.50+0.22*math.sin(6.0*r)+(mot-0.5)*0.05
                     elif mat=="pupil":
-                        t=0.10+(n-0.5)*0.04          # тёмная щель (светится циан)
+                        t=0.10+(mot-0.5)*0.04           # тёмная щель (светится циан)
                     elif mat=="irisdepth":
-                        t=0.30+(n-0.5)*0.05
+                        t=0.34+(mot-0.5)*0.05
                     else:
-                        t=0.3+(n-0.5)*0.1
-                    tone[py,px]=max(0.0,min(1.0,t))
-                    # ---- ЦИАН-свечение ----
+                        t=0.3+(mot-0.5)*0.1
+                    if mat in ("substrate","trunk","eyelid","rim","tendril") and vn>0.55:
+                        t-=0.18*vn                      # тёмные вены поверх плоти
+                    tone[py,px]=max(0.0,min(1.0,t)); rampid[py,px]=rid
+                    # ---- ЦИАН-свечение (нервные узлы/синапсы) ----
                     if tag=="pupil" and f in ("north","up","down","east","west"):
                         gp[px,py]=L.GLOW+(255,)
                     elif tag=="irisdepth" and f=="north":
                         gp[px,py]=L.GLOW+(255,)
                     elif tag=="iris" and f=="north":
                         r=math.hypot(xx-cx,yy-cy)/max(min(w,h)/2,1)
-                        if 0.30<r<0.62: gp[px,py]=L.GLOW+(255,)   # светящееся кольцо радужки
+                        if 0.30<r<0.62: gp[px,py]=L.GLOW+(255,)
                     elif tag=="nodule":
                         gp[px,py]=L.GLOW+(255,)
-    tex=L.quantize_tex(tone,W,H)
+    tex=F.flesh_tex(tone,rampid,W,H)
     return tex,glow
 
 # ---------------- анимации ----------------
@@ -244,7 +249,7 @@ def dashboard(bones,cubes,tex,glow,path):
     labels=[f"yaw {y}°" for y in range(0,360,45)]+["eyeball zoom (iris+pupil)","diffuse 64×64","glowmask CYAN"]
     cols=5; rows=(len(panels)+cols-1)//cols; lab=22
     dash=Image.new("RGB",(cols*S,rows*(S+lab)+26),(14,12,18)); d=ImageDraw.Draw(dash)
-    d.text((8,5),f"{NAME} | BlockEntity | {len(cubes)} cubes | D5=0/0 | 7-color BASELINE | synapse glow CYAN #00FFFF",fill=(235,225,225),font=L.font(15))
+    d.text((8,5),f"{NAME} | BlockEntity | {len(cubes)} cubes | D5=0/0 | Carnis Flesh Ramp | synapse glow CYAN #00FFFF",fill=(235,225,225),font=L.font(15))
     for i,im in enumerate(panels):
         x=(i%cols)*S; y=26+(i//cols)*(S+lab)
         dash.paste(im,(x,y)); d.text((x+6,y+S+4),labels[i],fill=(180,170,175),font=L.font(12))
@@ -311,7 +316,7 @@ def main():
         z.write(L.ART/f"textures/{NAME}.png",base+f"textures/entity/{NAME}.png")
         z.write(L.ART/f"textures/{NAME}_glowmask.png",base+f"textures/entity/{NAME}_glowmask.png")
         z.write(adir/f"{NAME}.animation.json",base+f"animations/entity/{NAME}.animation.json")
-        z.writestr("MANIFEST.txt","mind_eye (Око Разума) BlockEntity rebuild | 30 cubes | 64x64 | D5=0/0 | 7-color BASELINE | synapse glow CYAN #00FFFF (Director override) | idle/alert/death\n")
+        z.writestr("MANIFEST.txt","mind_eye (Око Разума) BlockEntity rebuild | 30 cubes | 64x64 | D5=0/0 | Carnis Flesh Ramp | synapse glow CYAN #00FFFF (Director override) | idle/alert/death\n")
     print("Пакет:",zpath)
     print("ИТОГ:", "ЧИСТО" if ok and closed else "ТРЕБУЕТ ДОРАБОТКИ")
     return 0 if ok and closed else 2

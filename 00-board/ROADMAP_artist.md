@@ -52,10 +52,18 @@
 > Око Разума, BlockEntity, 30 кубов, idle/alert/death) и `pustule_cluster` (7 кубов), а также
 > пересобраны `spore_sprout` (8) и `nerve_moss`(=**neural_moss**, 6) — статичная флора.
 > Свечение синапсов/узлов — **ЦИАН #00FFFF** (директива Директора, исключение GENESIS §6).
-> D5 = 0/0 ×4, 7 цветов BASELINE, альфа {0,255}. Отчёт: `00-board/reports/artist_hive_wave_393.md`.
+> D5 = 0/0 ×4, альфа {0,255}. Отчёт: `00-board/reports/artist_hive_wave_393.md`.
 > Пакеты: `Carnis_3.9.3_mind_eye.zip`, `Carnis_3.9.3_hive_flora.zip`. Пересборка 3 принятых
 > в 3.7.2 блоков меняет базис — флаг Интегратору (реестр приёмки). Осталось из 7 блоков:
 > `bio_purifier`, `nerve_pillar`, `neuro_armor`, `pneumatic_inoculator`, `pulsing_heart`.
+>
+> **Обновление 2026-11-28 (палитра плоти):** по директиве Директора 7-цветная BASELINE
+> заменена на собственную непрерывную палитру **Carnis Flesh Ramp** (по реальным блокам
+> плоти мода). Перекрашены 5 моделей: mind_eye, spore_sprout, pustule_cluster, nerve_moss
+> и **cerebral_nexus** (285–785 цветов вместо 7, топ ≤2.2%). Циан сохранён на нервных
+> узлах/синапсах; геометрия/анимации/глоу-маски не менялись; infected заморожены.
+> D5 = 0/0 ×5. Отчёт: `00-board/reports/artist_flesh_palette_393.md`, палитра:
+> `04-artist/previews/carnis_flesh_ramp.png`, библиотека: `04-artist/generators/flesh_palette.py`.
 
 **Что сделать:**
 
