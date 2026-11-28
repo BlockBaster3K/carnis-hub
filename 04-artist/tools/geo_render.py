@@ -92,7 +92,13 @@ def _rot(axis, deg):
     return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
 
 
-def bone_world_matrices(bones):
+def _gecko_R(rot):
+    """GeckoLib 4.4.4 (Forge 1.20.1) effective rotation in JSON space (Y heights true):
+    R' = Rz(-rz) @ Ry(+ry) @ Rx(-rx). See BakedModelFactory/RenderUtils + X mirror."""
+    return _rot("z", -rot[2]) @ _rot("y", rot[1]) @ _rot("x", -rot[0])
+
+
+def bone_world_matrices(bones, gecko=False):
     """bones: список dict(name,parent,pivot,rotation). Возвращает {name: 4x4}."""
     by_name = {b["name"]: b for b in bones}
     cache = {}
@@ -103,7 +109,7 @@ def bone_world_matrices(bones):
         b = by_name[name]
         piv = np.array(b.get("pivot", [0, 0, 0]), dtype=float)
         rot = b.get("rotation", [0, 0, 0])
-        R = _rot("x", rot[0]) @ _rot("y", rot[1]) @ _rot("z", rot[2])
+        R = _gecko_R(rot) if gecko else _rot("x", rot[0]) @ _rot("y", rot[1]) @ _rot("z", rot[2])
         local = np.eye(4)
         local[:3, :3] = R
         local[:3, 3] = piv - R @ piv
@@ -145,10 +151,11 @@ def _cube_uv(cube, size):
 # ─────────────────────────── render ───────────────────────────
 
 def render_model(bones, cubes, tex, glow=None, yaw_deg=35.0, canvas=300,
-                 px_per_unit=7.0, glow_boost=1.0, anim=None):
+                 px_per_unit=7.0, glow_boost=1.0, anim=None, gecko=False):
     """cubes: список dict(bone,origin,size,uv). anim: {bone: {'rotation':..,'scale':..,'position':..}}
-    Применяет иерархию костей + опциональную позу анимации. Возвращает RGBA Image."""
-    world = bone_world_matrices(bones)
+    Применяет иерархию костей + опциональную позу анимации. Возвращает RGBA Image.
+    gecko=True — конвенция поворотов GeckoLib 4.4.4 (как в игре Forge 1.20.1)."""
+    world = bone_world_matrices(bones, gecko=gecko)
     by_name = {b["name"]: b for b in bones}
     if anim:
         # пересчёт world с учётом анимационных дельт (поворот/масштаб относительно pivot)
@@ -166,7 +173,7 @@ def render_model(bones, cubes, tex, glow=None, yaw_deg=35.0, canvas=300,
             rot = [rot[i] + a.get("rotation", [0, 0, 0])[i] for i in range(3)]
             scl = np.array(a.get("scale", [1, 1, 1]))
             pos = np.array(a.get("position", [0, 0, 0]))
-            R = _rot("x", rot[0]) @ _rot("y", rot[1]) @ _rot("z", rot[2])
+            R = _gecko_R(rot) if gecko else _rot("x", rot[0]) @ _rot("y", rot[1]) @ _rot("z", rot[2])
             S = np.diag(scl)
             local = np.eye(4)
             local[:3, :3] = R @ S
