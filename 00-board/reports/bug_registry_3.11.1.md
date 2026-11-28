@@ -8,9 +8,13 @@
 метки 1980-01-01)
 
 **JAR 3.11.1:** `carnis-3.11.1.jar`, sha256
-*(заполняется после прогона CI — см. коммит «build(3.11.1): реестр»)*
+`e7abc62e97311b258e5b3fe010d027a47486968b2d7131329ca47a927105b820`,
+17 385 780 Б (CI-прогон `46172259330`, успех всех шагов, включая
+«Overlay accepted drops», Build, R14 «JAR против принятого пакета» и
+«Publish release»; коммит CI `8834002` в `main`, тег `v3.11.1` → `8834002`)
 
-**Релиз:** *(после push и CI — см. коммит «build(3.11.1): реестр»)*
+**Релиз:** https://github.com/BlockBaster3K/carnis-hub/releases/tag/v3.11.1
+· **Скачать jar:** https://github.com/BlockBaster3K/carnis-hub/releases/download/v3.11.1/carnis-3.11.1.jar
 
 ## Что вошло в PATCH (дельта +3 / −0 / 11) — четыре бага заказчика
 
