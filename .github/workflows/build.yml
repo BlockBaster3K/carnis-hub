@@ -289,19 +289,53 @@ jobs:
         shell: bash
         run: |
           set -e
+          dump_sbl_fail() {
+            local RC="${1:-$?}"
+            {
+              echo "=== Prepare SmartBrainLib: отказ (run ${{ github.run_id }}) ==="
+              echo "RC=$RC"
+              echo "--- java ---"
+              java -version 2>&1 || true
+              echo "--- /tmp/sbl-src ---"
+              ls -la /tmp/sbl-src 2>&1 || true
+              echo "--- хвост лога SBL gradle (300 строк) ---"
+              tail -n 300 /tmp/sbl-gradle.log 2>&1 || true
+              echo "--- Forge/build/libs ---"
+              ls -la /tmp/sbl-src/Forge/build/libs/ 2>&1 || true
+              echo "--- ~/.m2 ---"
+              find "$HOME/.m2/repository/net/tslat" -type f 2>&1 || true
+            } > /tmp/sbl_report.txt 2>&1
+            cd "$GITHUB_WORKSPACE"
+            BLOB=$(git hash-object -w /tmp/sbl_report.txt 2>/dev/null || true)
+            if [ -n "$BLOB" ]; then
+              git update-index --add --cacheinfo 100644,"$BLOB",06-build/sbl_report.txt 2>/dev/null || true
+              TREE=$(git write-tree 2>/dev/null) || true
+              if [ -n "$TREE" ]; then
+                CMT=$(git commit-tree "$TREE" -p "$(git rev-parse HEAD)" \
+                        -m "ci: диагностика Prepare SmartBrainLib (run ${{ github.run_id }})" 2>/dev/null) || true
+                if [ -n "$CMT" ]; then
+                  git push --force origin "$CMT:refs/heads/ci-log/${{ github.run_id }}-sbl" >/dev/null 2>&1 || true
+                fi
+              fi
+              git reset --hard HEAD >/dev/null 2>&1 || true
+            fi
+            exit "$RC"
+          }
+          trap dump_sbl_fail ERR
           SBL_SHA=cec6c7835b5bf24d65196c58cfdc4b1158a1a9f1
           git init -q /tmp/sbl-src
           cd /tmp/sbl-src
           git remote add origin https://github.com/Tslat/SmartBrainLib.git
           git fetch --depth 1 origin "$SBL_SHA"
           git checkout -q --detach FETCH_HEAD
-          chmod +x gradlew || true
-          bash gradlew --no-daemon --console=plain :Forge:publishToMavenLocal -x test
-          SBL_REPO="$HOME/.m2/repository/net/tslat/smartbrainlib/SmartBrainLib-forge-1.20.1/1.15"
-          ls -la "$SBL_REPO" || { echo "::error::SBL не установился в mavenLocal"; exit 1; }
-          test -f "$SBL_REPO/SmartBrainLib-forge-1.20.1-1.15.pom" || { echo "::error::нет POM SBL в mavenLocal"; exit 1; }
-          test -f "$SBL_REPO/SmartBrainLib-forge-1.20.1-1.15.jar" || { echo "::error::нет JAR SBL в mavenLocal"; exit 1; }
-          echo "- SmartBrainLib 1.15 собран из $SBL_SHA (1.20-Forge, MPL-2.0) → mavenLocal" >> "$GITHUB_STEP_SUMMARY"
+          bash gradlew --no-daemon --console=plain :Forge:jar -x test 2>&1 | tee /tmp/sbl-gradle.log
+          SBL_JAR=$(find /tmp/sbl-src/Forge/build/libs -maxdepth 1 \( -name 'SmartBrainLib-forge-1.20.1-*.jar' ! -name '*-sources.jar' \) 2>/dev/null | sort | head -1 || true)
+          if [ -z "$SBL_JAR" ]; then echo "::error::jar SBL не собрался"; exit 1; fi
+          SBL_M2="$HOME/.m2/repository/net/tslat/smartbrainlib/SmartBrainLib-forge-1.20.1/1.15"
+          mkdir -p "$SBL_M2"
+          cp "$SBL_JAR" "$SBL_M2/SmartBrainLib-forge-1.20.1-1.15.jar"
+          printf '%s\n' '<project xmlns="http://maven.apache.org/POM/4.0.0">' '  <modelVersion>4.0.0</modelVersion>' '  <groupId>net.tslat.smartbrainlib</groupId>' '  <artifactId>SmartBrainLib-forge-1.20.1</artifactId>' '  <version>1.15</version>' '  <packaging>jar</packaging>' '</project>' > "$SBL_M2/SmartBrainLib-forge-1.20.1-1.15.pom"
+          echo "- SmartBrainLib 1.15 из $SBL_SHA (1.20-Forge, MPL-2.0) → mavenLocal ($(sha256sum "$SBL_M2/SmartBrainLib-forge-1.20.1-1.15.jar" | cut -d' ' -f1))" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Build
         working-directory: build-src
