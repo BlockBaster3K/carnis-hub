@@ -383,6 +383,26 @@ jobs:
         shell: bash
         run: |
           set -e
+          dump_step_fail() {
+            {
+              echo "=== Verify overlay: отказ (run ${{ github.run_id }}) ==="
+              echo "--- содержимое build-src/build/libs/ ---"
+              ls -laR build-src/build/libs/ 2>&1 || true
+              echo "--- expect.txt ---"
+              cat /tmp/expect.txt 2>&1 || true
+              echo "--- поиск *.jar под build-src/ ---"
+              find build-src -name '*.jar' -printf '%s\t%p\n' 2>/dev/null || true
+            } > /tmp/verify_report.txt 2>&1
+            cd "$GITHUB_WORKSPACE"
+            BLOB=$(git hash-object -w /tmp/verify_report.txt 2>/dev/null) || exit 0
+            git update-index --add --cacheinfo 100644,"$BLOB",06-build/verify_report.txt 2>/dev/null || exit 0
+            TREE=$(git write-tree 2>/dev/null) || exit 0
+            CMT=$(git commit-tree "$TREE" -p "$(git rev-parse HEAD)" \
+                    -m "ci: диагностика Verify overlay (run ${{ github.run_id }})" 2>/dev/null) || exit 0
+            git push --force origin "$CMT:refs/heads/ci-log/${{ github.run_id }}-verify" >/dev/null 2>&1 || true
+            git reset --hard HEAD >/dev/null 2>&1 || true
+          }
+          trap dump_step_fail ERR
           [ -f /tmp/expect.txt ] || { echo "- Перекрытий не было" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
           JAR=$(ls build-src/build/libs/*.jar | head -1)
           unzip -Z1 "$JAR" > /tmp/jarlist.txt
