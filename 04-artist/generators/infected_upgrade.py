@@ -134,6 +134,17 @@ def _n3(fn,P,salt,k=1.0):
     x,y,z=P[0]*k,P[1]*k,P[2]*k
     return (fn(x,y,salt)+fn(y,z,salt+101)+fn(z,x,salt+202))/3.0
 
+def alloc_free(reserved,w,h):
+    """Первый полностью свободный w×h прямоугольник (скан сверху-вниз → сначала свободные
+    углы ванили, затем нижняя полоса). Помечает занятым. None если нет места."""
+    H,Wd=reserved.shape
+    for y in range(0,H-h+1):
+        for x in range(0,Wd-w+1):
+            if not reserved[y:y+h,x:x+w].any():
+                reserved[y:y+h,x:x+w]=True
+                return (x,y)
+    return None
+
 def paint_splash3d(tone,rampid,skin,C,radius,salt,rid=0):
     """Плоть ОГИБАЕТ рёбра куба: рисуем по всем граням скина (и соседним кубам) по 3D-расстоянию
     от точки крепления C. Огибающая (ядро→рваные края→ваниль) и паттерн непрерывны через
@@ -296,15 +307,39 @@ def build(name, cfg):
                 # исходные наросты сохраняем КАК ЕСТЬ (их tuned inflate уже разводит
                 # компланарность, D5-чистые). Не перезаписываем — иначе ломаем приёмку.
                 growth_cubes.append(rec)
-    # ФИКС «вырезанных ступней»: ванильные текстуры — legacy-раскладки, левые конечности
-    # ссылаются на пустые/запределы области (v>=32). Ремапим на painted правые (зеркало),
-    # кубы ЦЕЛЬНЫЕ. Заодно освобождаем зону y32-64 под наросты.
+    # ФИКС «вырезанных ступней» + rev6 «не идентичные конечности»: пустые legacy-левые
+    # конечности сначала ссылаем на зеркальный источник, затем КАЖДОЙ конечности из общей
+    # UV-группы выделяем СВОЙ регион (копия ванильной базы) → независимая роспись/степень.
+    maxbigh=8
+    for gc in growth_cubes:
+        if isinstance(gc["cube"]["uv"],dict):
+            maxbigh=max(maxbigh,max(h for (w,h) in gr.face_sizes(gc["cube"]["size"]).values()))
+    reserved=(np.asarray(tex)[:,:,3]>0).copy()
+    reserved[32:min(Hh,41+int(maxbigh)),:]=True   # полоса наростов (small y32-38 + big y40..)
     for vc in van_cubes:
         uv=vc["cube"]["uv"]
         if isinstance(uv,list) and uv[1]>=32:
             bn=vc["bone"].lower()
             if "leg" in bn: vc["cube"]["uv"]=[0,16]
             elif "arm" in bn: vc["cube"]["uv"]=[40,16]
+    groups={}
+    for vc in van_cubes:
+        uv=vc["cube"]["uv"]
+        if isinstance(uv,list): groups.setdefault(tuple(uv),[]).append(vc)
+    tp0=tex.load()
+    for key,members in groups.items():
+        if len(members)<2: continue
+        members.sort(key=lambda v:v["bone"])
+        su,sv=members[0]["cube"]["uv"]
+        for vc in members[1:]:
+            w,h,d=vc["cube"]["size"]; rw,rh=int(2*(w+d)),int(d+h)
+            pos=alloc_free(reserved,rw,rh)
+            if pos is None: continue
+            nu,nv=pos
+            for yy in range(rh):
+                for xx in range(rw):
+                    tp0[nu+xx,nv+yy]=tp0[su+xx,sv+yy]
+            vc["cube"]["uv"]=[nu,nv]
     if name.startswith("infected_spider"):
         fix_spider_legs(g, ART/f"animations/{name}.animation.json")
     # Пика skeleton_b: наконечник уходил на −1 ниже пола. Поднимаем куб на +1 (Y 0..5) —
@@ -430,6 +465,31 @@ def build(name, cfg):
         radius=3.8+1.4*((hash(gc["bone"])%100)/100.0)   # ~4-5px, органический разброс
         paint_splash3d(tone,rampid,skin,best,radius,salt_mob,RAMP_IDX["flesh"])
         n_splash+=1
+    # rev6: НЕЗАВИСИМАЯ роспись каждой конечности — свой паттерн (salt по кости) и своя
+    # степень закрашивания (radius 2..5). Конечности больше не идентичны друг другу.
+    for vc in van_cubes:
+        bn=vc["bone"].lower()
+        if not ("leg" in bn or "arm" in bn): continue
+        uv=vc["cube"]["uv"]
+        if not isinstance(uv,list): continue
+        o=vc["cube"]["origin"]; s=vc["cube"]["size"]; M=WM[vc["bone"]]
+        rr=random.Random(hash(vc["bone"])%100000)
+        face=rr.choice(["east","west","north","south"])
+        P=texel_point(o,s,face,rr.uniform(0.3,0.7),rr.uniform(0.2,0.8))
+        Pw=M@np.array([P[0],P[1],P[2],1.0]); C=(float(Pw[0]),float(Pw[1]),float(Pw[2]))
+        radius=2.0+3.0*rr.random()
+        paint_splash3d(tone,rampid,skin,C,radius,hash(vc["bone"])%1000,RAMP_IDX["flesh"])
+        n_splash+=1
+    # rev6: крипер — заражаем НИЖНЮЮ часть тела (основание, где крепятся ноги), чтобы вся
+    # нижняя половина читалась заражённой, а ноги — с разной степенью (выше).
+    if name.startswith("infected_creeper"):
+        for vc in van_cubes:
+            if vc["bone"].lower()!="body": continue
+            o=vc["cube"]["origin"]; s=vc["cube"]["size"]; M=WM[vc["bone"]]
+            for face in ("south","north","east","west"):
+                P=texel_point(o,s,face,0.5,0.92)
+                Pw=M@np.array([P[0],P[1],P[2],1.0]); C=(float(Pw[0]),float(Pw[1]),float(Pw[2]))
+                paint_splash3d(tone,rampid,skin,C,5.0,salt_mob,RAMP_IDX["flesh"])
     flesh=F.flesh_tex(tone,rampid,W,Hh)
     fp=flesh.load(); tp=tex.load()
     for y in range(Hh):
