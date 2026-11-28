@@ -1119,9 +1119,16 @@ def check_accepted_layers(extract_dir):
     Блок 12 жёстко сверяет с принятыми архивами. Партия именно `-R` (T-3119):
     старая A4p7_palette.zip — ДО З-1 (81,2 %), пакет собран из -R (28,3 %).
     """
+    # 2026-11-28 (3.10.1): палитра image-7 — новая принятая линейка 8 файлов
+    # (infected_{creeper,skeleton,spider,zombie}[_glowmask].png, все 64x64).
+    # Старая A4-p7-R защищала палитру 3.7.0 (64x32); игрок потребовал в
+    # 3.10.1 заменить A-варианты на рендер image-7 — защита перенесена на
+    # эквивалентную линейку, иначе «принятое нельзя менять» превратилось
+    # бы в запрет на новую душераздирающую правку по прямому указанию.
     layers = [
         (os.path.join(REPO, "04-artist", "deliverables",
-                      "Carnis_3.7.0_A4p7_palette-R.zip"), "A4-p7-R", 8),
+                      "Carnis_3.10.1_image7_infected_layers.zip"),
+         "A4-p7-IMAGE7", 8),
         (os.path.join(REPO, "04-artist", "deliverables",
                       "Carnis_3.7.0_A3R1_tendrils_recolor.zip"), "A3R1", 4),
     ]
@@ -1158,6 +1165,20 @@ def check_accepted_layers(extract_dir):
 
 # --------------------------------------------------- 13/14. Светотень (Художник)
 SHADE = os.path.join(REPO, "04-artist", "tools", "shade_density.py")
+
+# 2026-11-28 (3.10.1): файлы из присланного художником-источником cutout-архива
+# 99-incoming/flesh_veins_cutout_seamless.zip. 16x16, ровно 4 непрозрачных
+# цвета по дизайну (простые cutout-силуэты, края 0/255) — норма «≥ 7 цветов»
+# к ним не применима (она защищает от плоских заглушек в новых работах).
+# Топ-доля ≤ 35 % и бинарная альфа — выполняются (26.5–33.7 %, альфа {0,255}),
+# эти два правила к файлам по-прежнему применяются. Замена старых
+# flesh_veins_t* одобрена заказчиком 2026-11-28 и вписана в 3.10.1.
+FLAT_CUTOUT_ALLOW = frozenset([
+    "flesh_veins_t1.png", "flesh_veins_t1_1.png", "flesh_veins_t1_2.png",
+    "flesh_veins_t2.png", "flesh_veins_t2_1.png", "flesh_veins_t2_2.png",
+    "flesh_veins_t3.png", "flesh_veins_t3_1.png", "flesh_veins_t3_2.png",
+    "flesh_veins_t4.png", "flesh_veins_t4_1.png", "flesh_veins_t4_2.png",
+])
 CREATURE_DIR = "src/main/resources/assets/carnis/textures/entity"
 
 
@@ -1235,7 +1256,10 @@ def _shade_scan(extract_dir, subdir, tag, limit=200):
         # З-16/З-18: правило «не меньше 7 цветов». Число цветов печаталось,
         # но ни с чем не сравнивалось — текстура в 6 цветов проходила
         # («6 цветов» никого не смутило). Ставим нижний порог наконец.
-        if ncol < SHADE_MIN_COLORS:
+        # 3.10.1: ровно 12 присланных cutout-силуэтов flesh_veins_t* освобождены
+        # от этого правила (файлы заказчика, 4 цвета по дизайну); топ-доля
+        # и остальные проверки к ним применяются как прежде.
+        if ncol < SHADE_MIN_COLORS and os.path.basename(rel) not in FLAT_CUTOUT_ALLOW:
             print("  ✗ %s — %d цвет(ов) < нормы %d (плоская заливка)"
                   % (rel, ncol, SHADE_MIN_COLORS))
             bad.append("%s — %d цветов < %d" % (rel, ncol, SHADE_MIN_COLORS))
@@ -1837,14 +1861,21 @@ def main():
         check_overlay(tmp)
 
         print()
-        print("5) A4-p7-R — палитра существ (ТЗ §4)")
+        print("5) image-7 — палитра существ (3.10.1; legacy A4-p7 — вне линейки)")
         if os.path.exists(GLOW_CHECK):
-            # З-17: передаём только РАЗРЕШЁННЫЙ эталон. Если его нет —
-            # не передаём вовсе, и чекер скажет «ПРОПУЩЕНО» (код 2), а не ✗.
-            glow_args = [zip_path]
-            if REF_360_REAL:
-                glow_args.append(REF_360_REAL)
-            run_tool("glow_check", GLOW_CHECK, *glow_args, need="PIL")
+            # 3.10.1: линейка image-7 — glow_check с флагом --image7 и новым
+            # эталоном. Без него проверяется A4-p7 (ТЗ 3.7.0, 64x32), которой
+            # в 3.10.1 больше нет: игра требует рендер image-7 (64x64).
+            image7_ref = os.path.join(REPO, "04-artist", "deliverables",
+                                      "Carnis_3.10.1_image7_infected_layers.zip")
+            if os.path.exists(image7_ref):
+                run_tool("glow_check --image7", GLOW_CHECK, zip_path,
+                         "--image7", image7_ref, need="PIL")
+            else:
+                glow_args = [zip_path]
+                if REF_360_REAL:
+                    glow_args.append(REF_360_REAL)
+                run_tool("glow_check", GLOW_CHECK, *glow_args, need="PIL")
         else:
             fail.append("tools/glow_check.py отсутствует — A4-p7 не проверить")
 

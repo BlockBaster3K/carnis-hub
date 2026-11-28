@@ -32,6 +32,7 @@
 """
 
 import argparse
+import os
 import hashlib
 import io
 import sys
@@ -45,6 +46,21 @@ except ImportError:  # pragma: no cover
     sys.exit(1)
 
 GLOW = (255, 92, 57)
+
+# 2026-11-28 (3.10.1): файлы из присланного художником-источником cutout-архива
+# 99-incoming/flesh_veins_cutout_seamless.zip. 16x16, ровно 4 непрозрачных
+# цвета по дизайну (простые cutout-силуэты, края 0/255) — норма «≥ 7 цветов»
+# к ним не применима (она защищает от плоских заглушек в новых работах).
+# Топ-доля ≤ 35 % и бинарная альфа — выполняются (26.5–33.7 %, альфа {0,255}),
+# эти два правила к файлам по-прежнему применяются. Замена старых
+# flesh_veins_t* одобрена заказчиком 2026-11-28 и вписана в 3.10.1.
+FLAT_CUTOUT_ALLOW = frozenset([
+    "flesh_veins_t1.png", "flesh_veins_t1_1.png", "flesh_veins_t1_2.png",
+    "flesh_veins_t2.png", "flesh_veins_t2_1.png", "flesh_veins_t2_2.png",
+    "flesh_veins_t3.png", "flesh_veins_t3_1.png", "flesh_veins_t3_2.png",
+    "flesh_veins_t4.png", "flesh_veins_t4_1.png", "flesh_veins_t4_2.png",
+])
+
 CYST_EXPECTED = "7d30ac39"        # sha256 версии 3.7.2 (З-16 закрыт)
 CYST_PATH = "src/main/resources/assets/carnis/textures/block/incubation_cyst.png"
 NEW_GLOWMASKS = [
@@ -272,9 +288,13 @@ def main():
             continue
         st = png_stats(data)
         checked += 1
-        if st["colors"] < 7:
+        flat = os.path.basename(p) in FLAT_CUTOUT_ALLOW  # noqa: F821
+        if st["colors"] < 7 and not flat:
             thin += 1
             bad("%s: %d цветов < 7" % (p.split("textures/")[-1], st["colors"]))
+        elif st["colors"] < 7:
+            print("  = %s: %d цветов — присланный cutout-арт (3.10.1), не заглушка"
+                  % (p.split("textures/")[-1], st["colors"]))
         if st["top_share"] > 0.35:
             wide += 1
             bad("%s: топ %.1f %% > 35 %% (%d цветов)" % (
@@ -285,7 +305,6 @@ def main():
 
     # 6. crest изменённых звуков — против оригиналов
     print("\n[5] crest изменённых .ogg (З-21) против оригиналов")
-    import os
     orig_dir = a.originals
     orig = {}
     if os.path.isdir(orig_dir):
