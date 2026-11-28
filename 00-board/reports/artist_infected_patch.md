@@ -1,4 +1,4 @@
-# Художник · Патч инфицированных мобов — Z-fighting + инверсия ног + АПГРЕЙД АНИМАЦИЙ
+# Художник · Патч инфицированных мобов — Z-fighting + инверсия ног + АПГРЕЙД АНИМАЦИЙ + ТЕКСТУРЫ под канон
 
 **Роль:** Senior Creature Artist (04-artist) · **Дата:** 2026-11-28
 **Ветка:** `arena/cd54bfab-carnis-hub` · **Основание:** патч-релиз Директора (Forge 47.4.28).
@@ -42,6 +42,54 @@
 
 \* −0.35 у крипера A = bind-уровень наклонной мясной стопы (дизайн модели); анимация
 дополнительного утопления не добавляет (подъём стопы компенсирует мах).
+
+## 0b. Исправление текстур под «золотые правила» (директива Директора)
+
+Директор: прошлый художник рисовал вне канона и слепо писал «PASS». Аудит подтвердил:
+**все 8 тел вне `BASELINE_PALETTE`** (19–576 цветов, 0 из 7 канонических). Альфа и
+глоумаски уже были в норме; главный дефект — палитра тел. Исправлено генератором
+`04-artist/generators/infected_texture_fix.py` (правила: `04-artist/PALETTE.md`,
+ТЗ 3.7.0 §2.3 A4-p7, `02-reviewer/alpha_rule.md` Р-3):
+
+- **Тела → ровно 7 цветов `BASELINE_PALETTE`** (рампа плоти тень→свет), квантильный
+  рецепт: топ-краска **14.3 %** (порог ≤35 %, запас >2×), цветов ровно 7.
+- **Альфа строго {0,255}**, прозрачный нормализован к `(0,0,0,0)` (у скелета было 8
+  белых прозрачных px — дефект оригинала). **Маска силуэта сохранена ПОБИТОВО** (before/after).
+- **Размер не изменён** (64×64 у всех 8); **гео не менялась**.
+- **ШВЫ МЕЖ ГРАНЕЙ:** каждый тексель сопоставлен с 3D-позицией на грани куба (box-UV
+  развёртка `_cube_uv` + bind-FK). Затенение = смесь оригинальной светотени (сохраняет
+  рисунок) и **непрерывного 3D-поля** (свет по нормали грани + мировой высотный градиент +
+  низкочастотный направленный 3D-шум «волокна кластерами, не шахматка»). Соседние грани на
+  общем ребре получают близкий тон → **без видимого шва**. Квантизация в плавную 7-ступенчатую
+  рампу дополнительно сглаживает переходы.
+- **Glowmask — Р-3** (ровно `(255,92,57)`, α 0/255) у всех 8; zombie_b — исправленная маска
+  (свечение снято с ткани рубахи, узлы/глаза 13 px горят).
+
+**Аудит до/после (тела):**
+
+| Модель | Цветов ДО | Цветов ПОСЛЕ | Топ ПОСЛЕ | Маска сохранена |
+|---|---:|---:|---:|---|
+| infected_zombie | 70 | 7 | 14.3 % | да |
+| infected_skeleton | 19 | 7 | 14.3 % | да |
+| infected_spider | 53 | 7 | 14.3 % | да |
+| infected_creeper | 576 | 7 | 14.3 % | да |
+| infected_zombie_b | 71 | 7 | 14.3 % | да |
+| infected_skeleton_b | 64 | 7 | 14.3 % | да |
+| infected_spider_b | 53 | 7 | 14.3 % | да |
+| infected_creeper_b | 556 | 7 | 14.3 % | да |
+
+**Валидация текстур:** `creature_shade_audit.py` — **8/8 OK, Exit 0** (≤35 %, ≥7).
+`glow_check.py` секция палитры — **0 цветов вне BASELINE** у всех 4 базовых (было 23
+замечания → стало 14, и все 14 — только несовпадение эталона). Р-3 — все 8 масок строгие.
+Альфа-маска before/after идентична побитово.
+
+**Про остаток `glow_check` (Exit 2, 14 замечаний):** это **исключительно** несовпадение
+версии эталона — `glow_check` сравнивает с `3.6.0-R` (текстуры 64×32, старый силуэт), а
+модели — ремодель **3.10.1** (64×64, иной силуэт). Замечания: размер 64×64 vs 64×32 (×6),
+«маску не сверить» из-за размера (×6), силуэт zombie vs 3.6.0-R (×2). **Дефектом текстур не
+является** — силуэт 3.10.1 сохранён относительно её же оригинала. Требуется обновление
+эталона `glow_check`/`alpha_audit` под 3.10.1 (зона Ревизора/Интегратора). Палитра, свечение,
+альфа, светотень — канон соблюдён полностью.
 
 ## 0. Коррекция источника (директива Директора)
 
@@ -138,7 +186,7 @@
 
 | Путь | SHA-256 |
 |---|---|
-| `04-artist/deliverables/Carnis_3.9.2_infected_patch.zip` | `fc5b7e0aad2de787efc0ea2dd122f8b05d05314569c6306b77dc6802f54dc8c7` |
+| `04-artist/deliverables/Carnis_3.9.2_infected_patch.zip` | `e7cb1430cf1bbdd7acada25047f13994fea0c2727937d57ae84c0369c194f3ff` |
 | `04-artist/models/infected_zombie.geo.json` | `5d1e2ee7284dbf5590b4c21bcb9be3237abe58f28ab387b63355dc7cced08996` |
 | `04-artist/models/infected_skeleton.geo.json` | `cc273cc00d9d7afa5e47b95c0b7821f6d53ab8c52594e6b31e0b0c798a004a46` |
 | `04-artist/models/infected_spider.geo.json` | `a481c4bf5fce4e2b0976a5cc69fb5245c8d7d2b5aa982254827094f48f3226fc` |
@@ -155,21 +203,32 @@
 | `04-artist/animations/infected_skeleton_b.animation.json` | `5ca6ceba1abb3732cfcead3a5987d424d85f93a5cf61c96535f6e0a3f2a06c93` |
 | `04-artist/animations/infected_spider_b.animation.json` | `01028aa558f7e52372996281e39eeb04aef673b6bdbcdca9bf77c207bfa6cdad` |
 | `04-artist/animations/infected_creeper_b.animation.json` | `86f1582a6300c3ba8869fde2ad9c241b79085e00a4476fdce410868cc15a4787` |
+| `04-artist/textures/infected_zombie.png` | `eefb28c76f346f37b52bbbf2b20369aaa4abce790fae204720031680e61fb3ce` |
+| `04-artist/textures/infected_skeleton.png` | `cadb29b648d8b8e5240f468f665687216cd633a33ec4def9e7eb65a8a8f1f4e8` |
+| `04-artist/textures/infected_spider.png` | `175a666eff6e358f6b00da6d976fe06f5eaec0cf01e95870a4cbf9fd88605668` |
+| `04-artist/textures/infected_creeper.png` | `dc38878d31a702d0b62b879132d32ca4182a7931c0abff1b8e28678151e6db05` |
+| `04-artist/textures/infected_zombie_b.png` | `5b83fb533cc51c455947001ca0c52f5f639b88f08456fb93c9f31bdded287401` |
+| `04-artist/textures/infected_skeleton_b.png` | `5fb4c9aa0525332fcbd26d94b5ee99282b3f7fd52fb66be4572babfefc4d50f0` |
+| `04-artist/textures/infected_spider_b.png` | `db68838f9d34f607ff08c9f8608ca837ee4ce23ace50158fb504375c0f49920d` |
+| `04-artist/textures/infected_creeper_b.png` | `4c9a9dfb517a12b8ab83a9153dc3aa5f0b0be557cc6cb3bef87bea7eb4fdca98` |
 | `04-artist/textures/infected_zombie_b_glowmask.png` | `6075f9bff5f8ee2b613b5594952506e123d840f57d2f01606059bc63ed391b92` |
-| `04-artist/previews/infected_all8_animated.gif` | `cd784a41524919370d2e4df283ef69e669e2ca598ede8179ea961e5609fa6b58` |
-| `04-artist/previews/infected_all8_sheet.png` | `0809ae638dd4e736cf5d34050277ab0ad3ce1b4f707479b1b4352234e02e43f9` |
+| `04-artist/previews/infected_all8_animated.gif` | `8adc3ed7074378e7d05bb2a35b4329d961d5e103f89bde0bb5e96dcc6a6636db` |
+| `04-artist/previews/infected_all8_sheet.png` | `e9b04207e0a76dfe6578eb13991877ce80c1488b85cf66bee2101c83fff95971` |
+| `04-artist/previews/infected_texture_before_after.png` | `69d45eaf670bf97f98045f20509cd251c07165782f0166d7adc245753fedf405` |
 | `04-artist/previews/infected_spider_fix.png` | `e57ec9f06a09fcdfcfbf95b5c1c0bec41f55e306aca034defcd039af553c1820` |
 | `04-artist/generators/infected_patch_3101.py` (генератор патча, источник 3.10.1) | — |
 | `04-artist/generators/infected_anim_upgrade.py` (генератор апгрейда анимаций) | — |
+| `04-artist/generators/infected_texture_fix.py` (перекраска под BASELINE + швы) | — |
+| `04-artist/generators/infected_texture_preview.py` (before/after витрина) | — |
 | `04-artist/generators/infected_showcase.py` (витрина idle→walk→attack) | — |
 
-Пакет — drop-in: `geo/entity/infected_*.geo.json` (×8) + `animations/entity/infected_*.animation.json` (×8) + `textures/entity/infected_zombie_b{,_glowmask}.png` + `MANIFEST.txt`. Анимации idle/walk/удары всех 8 — апгрейд; прочие (death/hurt/assimilate) — из источника без изменений. Текстуры не менялись, кроме глоумаски zombie_b (свечение снято с рубахи).
+Пакет — drop-in: `geo/entity/infected_*.geo.json` (×8) + `animations/entity/infected_*.animation.json` (×8) + `textures/entity/infected_*.png` (×8 тел) + `infected_*_glowmask.png` (×8) + `MANIFEST.txt`. Анимации idle/walk/удары всех 8 — апгрейд; прочие (death/hurt/assimilate) — из источника без изменений. **Текстуры всех 8 приведены к BASELINE_PALETTE** (7 цветов, швы сглажены, силуэт сохранён); глоумаски Р-3 (zombie_b — свечение снято с рубахи).
 
 ---
 
 ## 5. Заметки Интегратору
 
-1. **Источник A-моделей — 3.10.1** (не 3.9.0). `_b` — 3.9.0. Drop-in по путям `entity/`, замена geo+анимаций без правки Java. Текстуры не менялись; в пакет входит **исправленная глоумаска zombie_b** (свечение снято с ткани рубахи, узлы горят) + её текстура (идентична jar).
+1. **Источник A-моделей — 3.10.1** (не 3.9.0). `_b` — 3.9.0. Drop-in по путям `entity/`, замена geo+анимаций+текстур без правки Java. **Все 8 текстур тел приведены к BASELINE_PALETTE** (7 цветов, швы сглажены, силуэт/размер сохранены) + 8 глоумасок Р-3 (zombie_b — свечение снято с рубахи). Текстуры 64×64 (ремодель 3.10.1) — эталон `glow_check`/`alpha_audit` 3.6.0-R (64×32) требует обновления под 3.10.1, иначе остаточные замечания по размеру/силуэту версии (не дефект).
 2. **Конвенция GeckoLib 4.4.4** — фикс ног выверен под неё; при смене версии перепроверить.
 3. **glow_check эталон.** Текстуры 3.10.1 не соответствуют строгому эталону 3.6.0-R (ремодель: 64×64, новая палитра, силуэт). Канон свечения `#FF5C39` сохранён. Требуется обновление эталона glow_check под 3.10.1 (Ревизор/Интегратор).
 4. **Мёртвые кубы** удалены (см. §1); кости-носители оставлены, ссылки анимаций не нарушены.
@@ -185,4 +244,4 @@
 
 ---
 
-**Статус:** патч сдан с ИСПРАВЛЕННЫМ источником (A — 3.10.1, `_b` — 3.9.0) + **АПГРЕЙД АНИМАЦИЙ** (idle/walk/удары всех 8: дыхание, противовесы, вторичка, eased-ключи; руки гуманоидов разведены — AABB-overlap с торсом 0.000; походка с подъёмом стоп; удары с замахом/ударом/восстановлением; длины/loop сохранены). Z-fighting устранён (Д5 0/0 ×8), инверсия ног пауков исправлена, лапы на Y=0. Рубаха zombie_b возвращена к ванильному виду (свечение снято с ткани, узлы горят). Гейты: Д5 ×8 Exit 0, glow-базлайн Exit 0, selftest 6/6. Готов к приёмке Ревизором и интеграции.
+**Статус:** патч сдан с ИСПРАВЛЕННЫМ источником (A — 3.10.1, `_b` — 3.9.0) + **АПГРЕЙД АНИМАЦИЙ** (idle/walk/удары всех 8) + **ТЕКСТУРЫ под золотые правила** (все 8 тел → 7 цветов BASELINE_PALETTE, топ 14.3 % ≤35 %, альфа {0,255} + канонический прозрачный, силуэт побитово сохранён, швы меж граней сглажены 3D-затенением, глоумаски Р-3). Z-fighting устранён (Д5 0/0 ×8), инверсия ног пауков исправлена, лапы на Y=0; руки гуманоидов разведены (AABB-overlap 0.000). Рубаха zombie_b ванильная. Гейты: Д5 ×8 Exit 0, creature_shade_audit 8/8 Exit 0, палитра glow_check 0 вне BASELINE, glow-базлайн Exit 0, selftest 6/6. Остаток glow_check (Exit 2) — только несовпадение эталона 3.6.0-R с ремоделью 3.10.1 (размер/силуэт версии), не дефект текстур. Готов к приёмке Ревизором и интеграции.
