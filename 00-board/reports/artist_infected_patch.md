@@ -1,8 +1,47 @@
-# Художник · Технический патч инфицированных мобов — Z-fighting + инверсия ног пауков
+# Художник · Патч инфицированных мобов — Z-fighting + инверсия ног + АПГРЕЙД АНИМАЦИЙ
 
 **Роль:** Senior Creature Artist (04-artist) · **Дата:** 2026-11-28
 **Ветка:** `arena/cd54bfab-carnis-hub` · **Основание:** патч-релиз Директора (Forge 47.4.28).
 **Предлагаемая версия:** `3.9.2` (финальный номер — за Интегратором).
+
+## 0a. Апгрейд анимаций (директива Директора)
+
+Директор: анимации прошлого художника «халтурные», мобвы выглядят «жалко и сжато»
+(пример: рука скелета внутри торса). Задача — хорошие idle/walk/удары без изменения
+моделей и текстур (кроме точечной правки рубахи zombie_b).
+
+**Сделано генератором `04-artist/generators/infected_anim_upgrade.py`:**
+- **idle/walk/attack + боевые варианты** переписаны для всех 8 (scythe_cleave, sniper_shot,
+  attack_thrust/whip/scythe, pounce, attack_strike, fuse, detonate, mortar_fire).
+- Дыхание, противовесы, вторичка (плоть/шипы/усики/жвалы), eased-ключи ≈12/с (плавно
+  без зависимости от lerp_mode). Удары — замах → удар → восстановление.
+- **Руки гуманоидов разведены наружу** позиционным отступом (±0.6) + скромный Z-развод —
+  лечит «рука в торсе», включая плечо выше pivot. Проверено FK: AABB-overlap рука/торс = **0.000**.
+- **Походка с подъёмом стоп** (position Y следует за |sin| маха) — ноги не клиппят землю.
+- **Длины и loop-флаги СОХРАНЕНЫ** (тайминги урона в Java не ломаны); death/hurt/assimilate/
+  прочие анимации не тронуты. Модели (geo) не менялись.
+
+**Рубаха zombie_b (вопрос Директора):** Художник текстуру **НЕ перекрашивал** — она
+байт-в-байт идентична jar 3.9.0, рубаха уже ванильная бирюзовая `(0,175,175)`. Оранжевый
+вид давала **глоумаска**: прошлый художник закрасил свечением `(255,92,57)` 110 px ткани
+рубахи. Исправлено: свечение снято с ткани, **узлы/глаза (13 px, `0,255,255`) горят**.
+Текстура и альфа-силуэт не тронуты; канон `#FF5C39` и бинарная альфа сохранены.
+
+**FK-верификация апгрейда (все 8):**
+
+| Модель | Циклы замкнуты | walk tipYmin | AABB рука/торс | len/loop |
+|---|---|---:|---:|---|
+| infected_zombie | да | −0.18 | 0.000 | сохранены |
+| infected_skeleton | да | −0.06 | 0.000 | сохранены |
+| infected_spider | да | +0.32 | — | сохранены |
+| infected_creeper | да | −0.35* | — | сохранены |
+| infected_zombie_b | да | −0.18 | 0.000 | сохранены |
+| infected_skeleton_b | да | −0.03 | 0.000 | сохранены |
+| infected_spider_b | да | +0.25 | — | сохранены |
+| infected_creeper_b | да | −0.02 | — | сохранены |
+
+\* −0.35 у крипера A = bind-уровень наклонной мясной стопы (дизайн модели); анимация
+дополнительного утопления не добавляет (подъём стопы компенсирует мах).
 
 ## 0. Коррекция источника (директива Директора)
 
@@ -99,7 +138,7 @@
 
 | Путь | SHA-256 |
 |---|---|
-| `04-artist/deliverables/Carnis_3.9.2_infected_patch.zip` | `0184012a7e3a49f4528a7289ea59aec4f33a277179e502ee48c88a5a66a317cb` |
+| `04-artist/deliverables/Carnis_3.9.2_infected_patch.zip` | `fc5b7e0aad2de787efc0ea2dd122f8b05d05314569c6306b77dc6802f54dc8c7` |
 | `04-artist/models/infected_zombie.geo.json` | `5d1e2ee7284dbf5590b4c21bcb9be3237abe58f28ab387b63355dc7cced08996` |
 | `04-artist/models/infected_skeleton.geo.json` | `cc273cc00d9d7afa5e47b95c0b7821f6d53ab8c52594e6b31e0b0c798a004a46` |
 | `04-artist/models/infected_spider.geo.json` | `a481c4bf5fce4e2b0976a5cc69fb5245c8d7d2b5aa982254827094f48f3226fc` |
@@ -108,21 +147,29 @@
 | `04-artist/models/infected_skeleton_b.geo.json` | `17bcb47ffebd2d17cb039be7264f9ec4bc776e5336bc2371f58ff15c5efcc6a6` |
 | `04-artist/models/infected_spider_b.geo.json` | `1f8997ae4aab54433c5f4ca1963540cad1cf8da8226f855d3bad26f56b7972f1` |
 | `04-artist/models/infected_creeper_b.geo.json` | `6cc462b5d6a1a9e61ba9e124449261f48603290886cde05ef1b0ae9261cccae6` |
-| `04-artist/animations/infected_spider.animation.json` | `284602f02583bd71d0c0da2d284cfca79ab63344ab165945b7966a4b18f81046` |
-| `04-artist/animations/infected_spider_b.animation.json` | `f9050e40aabc983e8f3feba219ac9b6b54978dd04fe78d0a5b39a04edb97d105` |
-| `04-artist/previews/infected_all8_animated.gif` | `985df9ce062dfd87b8e580e36b0318de58e4fd2c0c15d7eeb278d025cecd5a60` |
-| `04-artist/previews/infected_all8_sheet.png` | `2ea9a2d2bd95d94b74610046ee920c5be1816abb7c3a93db01f005c43ee3b786` |
+| `04-artist/animations/infected_zombie.animation.json` | `8244b32146aa507c0dd078786f31206ac68f424a14f4e1198dba21e735e6244d` |
+| `04-artist/animations/infected_skeleton.animation.json` | `970d7a5571472c243e702d5763d26cd8c3d009f96b31f18c5c19edc86dffbba5` |
+| `04-artist/animations/infected_spider.animation.json` | `fdf23d2d86ef167a6530c35870416ae6ec47394834233bce46ea8b3193a4a474` |
+| `04-artist/animations/infected_creeper.animation.json` | `373c9fc170ccfd40d7dbc31ea4c80ff09daeea313b42aa52dd71844e40824fdc` |
+| `04-artist/animations/infected_zombie_b.animation.json` | `3dc63ae3c490d8afab5cdf56f5a24d5dd9a3aa1297eabe173ef45c0407080307` |
+| `04-artist/animations/infected_skeleton_b.animation.json` | `5ca6ceba1abb3732cfcead3a5987d424d85f93a5cf61c96535f6e0a3f2a06c93` |
+| `04-artist/animations/infected_spider_b.animation.json` | `01028aa558f7e52372996281e39eeb04aef673b6bdbcdca9bf77c207bfa6cdad` |
+| `04-artist/animations/infected_creeper_b.animation.json` | `86f1582a6300c3ba8869fde2ad9c241b79085e00a4476fdce410868cc15a4787` |
+| `04-artist/textures/infected_zombie_b_glowmask.png` | `6075f9bff5f8ee2b613b5594952506e123d840f57d2f01606059bc63ed391b92` |
+| `04-artist/previews/infected_all8_animated.gif` | `cd784a41524919370d2e4df283ef69e669e2ca598ede8179ea961e5609fa6b58` |
+| `04-artist/previews/infected_all8_sheet.png` | `0809ae638dd4e736cf5d34050277ab0ad3ce1b4f707479b1b4352234e02e43f9` |
 | `04-artist/previews/infected_spider_fix.png` | `e57ec9f06a09fcdfcfbf95b5c1c0bec41f55e306aca034defcd039af553c1820` |
-| `04-artist/generators/infected_patch_3101.py` (генератор, источник 3.10.1) | — |
-| `04-artist/generators/infected_showcase.py` (витрина) | — |
+| `04-artist/generators/infected_patch_3101.py` (генератор патча, источник 3.10.1) | — |
+| `04-artist/generators/infected_anim_upgrade.py` (генератор апгрейда анимаций) | — |
+| `04-artist/generators/infected_showcase.py` (витрина idle→walk→attack) | — |
 
-Пакет — drop-in: `src/main/resources/assets/carnis/geo/entity/infected_*.geo.json` (×8) + `animations/entity/infected_*.animation.json` (×8) + `MANIFEST.txt`. Анимации A-зомби/скелета/крипера — из 3.10.1 без изменений (фикс геометрический); содержательно изменены walk паука 3.10.1 (Z→Y) и idle/walk паука _b.
+Пакет — drop-in: `geo/entity/infected_*.geo.json` (×8) + `animations/entity/infected_*.animation.json` (×8) + `textures/entity/infected_zombie_b{,_glowmask}.png` + `MANIFEST.txt`. Анимации idle/walk/удары всех 8 — апгрейд; прочие (death/hurt/assimilate) — из источника без изменений. Текстуры не менялись, кроме глоумаски zombie_b (свечение снято с рубахи).
 
 ---
 
 ## 5. Заметки Интегратору
 
-1. **Источник A-моделей — 3.10.1** (не 3.9.0). `_b` — 3.9.0. Drop-in по путям `entity/`, замена geo+анимаций без правки Java. Текстуры/глоумаски в пакет не входят и не менялись.
+1. **Источник A-моделей — 3.10.1** (не 3.9.0). `_b` — 3.9.0. Drop-in по путям `entity/`, замена geo+анимаций без правки Java. Текстуры не менялись; в пакет входит **исправленная глоумаска zombie_b** (свечение снято с ткани рубахи, узлы горят) + её текстура (идентична jar).
 2. **Конвенция GeckoLib 4.4.4** — фикс ног выверен под неё; при смене версии перепроверить.
 3. **glow_check эталон.** Текстуры 3.10.1 не соответствуют строгому эталону 3.6.0-R (ремодель: 64×64, новая палитра, силуэт). Канон свечения `#FF5C39` сохранён. Требуется обновление эталона glow_check под 3.10.1 (Ревизор/Интегратор).
 4. **Мёртвые кубы** удалены (см. §1); кости-носители оставлены, ссылки анимаций не нарушены.
@@ -138,4 +185,4 @@
 
 ---
 
-**Статус:** патч сдан с ИСПРАВЛЕННЫМ источником (A — 3.10.1, `_b` — 3.9.0). Z-fighting устранён на всех 8 (Д5 0/0), инверсия ног обоих пауков исправлена под GeckoLib, лапы на Y=0 в idle/walk. Целевые геометрические гейты Exit 0. Готов к приёмке Ревизором и интеграции.
+**Статус:** патч сдан с ИСПРАВЛЕННЫМ источником (A — 3.10.1, `_b` — 3.9.0) + **АПГРЕЙД АНИМАЦИЙ** (idle/walk/удары всех 8: дыхание, противовесы, вторичка, eased-ключи; руки гуманоидов разведены — AABB-overlap с торсом 0.000; походка с подъёмом стоп; удары с замахом/ударом/восстановлением; длины/loop сохранены). Z-fighting устранён (Д5 0/0 ×8), инверсия ног пауков исправлена, лапы на Y=0. Рубаха zombie_b возвращена к ванильному виду (свечение снято с ткани, узлы горят). Гейты: Д5 ×8 Exit 0, glow-базлайн Exit 0, selftest 6/6. Готов к приёмке Ревизором и интеграции.
