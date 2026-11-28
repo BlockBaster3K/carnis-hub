@@ -106,6 +106,57 @@ def paint_splash(tone,rampid,cx,cy,radius,salt,W,H,rid=0,clip=None):
             if vn>0.55: t-=0.20*vn
             tone[py,px]=max(0,min(1,t)); rampid[py,px]=rid
 
+def face_point(o,s,face,u,v):
+    """Параметризация грани для РАЗМЕЩЕНИЯ наростов (как в rev3/rev4 — не менять, иначе
+    поедет раскладка geo). Любая биекция [0,1]²→грань годится для точки крепления."""
+    x,y,z=o; w,h,d=s
+    if face=="east":  return [x+w, y+v*h, z+u*d]
+    if face=="west":  return [x,   y+v*h, z+u*d]
+    if face=="up":    return [x+u*w, y+h, z+v*d]
+    if face=="down":  return [x+u*w, y,   z+v*d]
+    if face=="south": return [x+u*w, y+v*h, z+d]
+    if face=="north": return [x+u*w, y+v*h, z]
+
+def texel_point(o,s,face,a,b):
+    """3D-точка ТЕКСЕЛЯ на грани для РОСПИСИ. Оси ТОЧНО совпадают с geo_render.cube_corners
+    (p0→p1 = a, p0→p3 = b) — сплеш попадает ровно на тот texel, что виден на этой грани."""
+    x,y,z=o; w,h,d=s
+    if face=="up":    return (x+a*w, y+h,     z+b*d)
+    if face=="down":  return (x+a*w, y,       z+d-b*d)
+    if face=="east":  return (x+w,   y+h-b*h, z+a*d)
+    if face=="north": return (x+w-a*w, y+h-b*h, z)
+    if face=="west":  return (x,     y+h-b*h, z+d-a*d)
+    return (x+a*w, y+h-b*h, z+d)  # south
+
+def _n3(fn,P,salt,k=1.0):
+    """Непрерывное 3D-скалярное поле из трёх ортогональных 2D-проекций. Паттерн плоти
+    НЕ рвётся при переходе через ребро куба — межгранный переход без шва."""
+    x,y,z=P[0]*k,P[1]*k,P[2]*k
+    return (fn(x,y,salt)+fn(y,z,salt+101)+fn(z,x,salt+202))/3.0
+
+def paint_splash3d(tone,rampid,skin,C,radius,salt,rid=0):
+    """Плоть ОГИБАЕТ рёбра куба: рисуем по всем граням скина (и соседним кубам) по 3D-расстоянию
+    от точки крепления C. Огибающая (ядро→рваные края→ваниль) и паттерн непрерывны через
+    рёбра — нет резкого обрыва «грань в мясе / соседняя грань ваниль». skin=[(px,py,P3D)]."""
+    r2=(radius+3.4)**2
+    for px,py,P in skin:
+        dx=P[0]-C[0]; dy=P[1]-C[1]; dz=P[2]-C[2]
+        d2=dx*dx+dy*dy+dz*dz
+        if d2>r2: continue
+        dist=math.sqrt(d2)
+        rag=_n3(F.fbm,P,salt,0.45)*3.2
+        reach=radius+rag
+        if dist>reach: continue
+        core=dist<radius*0.55
+        if not core and _n3(F.fbm,P,salt+3,0.7) < 0.34+0.52*(dist/max(reach,1e-6)):
+            continue
+        sw=_n3(F.sinew,P,salt)
+        mot=_n3(F.fbm,P,salt+9,0.3)
+        vn=max(F.vein(P[0],P[1],salt+50),F.vein(P[1],P[2],salt+57),F.vein(P[2],P[0],salt+64))
+        t=0.34+0.28*sw+0.10*(1-dist/max(reach,1e-6))+(mot-0.5)*0.12
+        if vn>0.55: t-=0.20*vn
+        tone[py,px]=max(0,min(1,t)); rampid[py,px]=rid
+
 def attached_growths(cfg, van_cubes, growth_cubes, rng):
     """Наросты, ПРИРОСШИЕ к граням ванильных костей. База утоплена (embed) → контакт.
     Никаких парящих кубов. Тип: опухоль / белая кость / 2D-воротник / синапс / мостик."""
@@ -348,26 +399,36 @@ def build(name, cfg):
             elif key=="blood": rid,mode=RAMP_IDX["blood"],"flesh"
             else: rid,mode=RAMP_IDX["flesh"],"flesh"
             paint_rect(u,v,w,h,rid,mode,hash(key)%1000, key=="synapse")
-    # 2D-РАЗУКРАСКА КОЖИ вокруг 3D-наростов (Директор): сканируем ближайшие грани ванили
-    # и рисуем нарисованную плоть ~5px с рваными щупальцами — 2D-органика переходит в 3D.
+    # 2D-РАЗУКРАСКА КОЖИ вокруг 3D-наростов, НЕПРЕРЫВНАЯ ЧЕРЕЗ РЁБРА (Директор rev5):
+    # плоть огибает рёбра куба и растекается на соседние грани/кубы — без резких обрывов
+    # «грань в мясе / соседняя грань ваниль». Роспись в 3D-пространстве поверхности скина.
+    WM=gr.bone_world_matrices(g["bones"],gecko=True)
+    skin=[]
+    for vc in van_cubes:
+        uv=vc["cube"]["uv"]
+        if not isinstance(uv,list): continue
+        M=WM[vc["bone"]]; o=vc["cube"]["origin"]; s=vc["cube"]["size"]
+        for face in gr.FACES:
+            ru,rv,rw,rh=box_face_rect(uv,s,face)
+            if rw<=0 or rh<=0: continue
+            for py in range(int(rv),int(rv+rh)):
+                for px in range(int(ru),int(ru+rw)):
+                    P=texel_point(o,s,face,(px-ru+0.5)/rw,(py-rv+0.5)/rh)
+                    Pw=M@np.array([P[0],P[1],P[2],1.0])
+                    skin.append((px,py,(float(Pw[0]),float(Pw[1]),float(Pw[2]))))
+    salt_mob=hash(name)%1000
     n_splash=0
     for gc in growth_cubes:
         oo=gc["cube"]["origin"]; ss=gc["cube"]["size"]
-        center=[oo[i]+ss[i]/2 for i in range(3)]
+        cl=[oo[i]+ss[i]/2 for i in range(3)]
+        Cw=WM[gc["bone"]]@np.array([cl[0],cl[1],cl[2],1.0])
         best=None; bd=1e9
-        for vc in van_cubes:
-            vo=vc["cube"]["origin"]; vs=vc["cube"]["size"]
-            if not isinstance(vc["cube"]["uv"],list): continue
-            for face in gr.FACES:
-                uf,vf,dist=face_closest(vo,vs,face,center)
-                if dist<bd: bd=dist; best=(vc,face,uf,vf)
-        if not best or bd>6.0: continue   # только наросты у самой поверхности
-        vc,face,uf,vf=best
-        ru,rv,rw,rh=box_face_rect(vc["cube"]["uv"],vc["cube"]["size"],face)
-        cx=int(round(ru+uf*rw)); cy=int(round(rv+vf*rh))
-        radius=min(5.0,max(2.0,0.7*min(rw,rh)))
-        paint_splash(tone,rampid,cx,cy,radius,hash(gc["bone"])%1000,W,Hh,RAMP_IDX["flesh"],
-                     clip=(ru,rv,ru+rw,rv+rh))
+        for px,py,P in skin:
+            d2=(P[0]-Cw[0])**2+(P[1]-Cw[1])**2+(P[2]-Cw[2])**2
+            if d2<bd: bd=d2; best=P
+        if best is None or bd>36.0: continue   # только наросты у самой поверхности
+        radius=3.8+1.4*((hash(gc["bone"])%100)/100.0)   # ~4-5px, органический разброс
+        paint_splash3d(tone,rampid,skin,best,radius,salt_mob,RAMP_IDX["flesh"])
         n_splash+=1
     flesh=F.flesh_tex(tone,rampid,W,Hh)
     fp=flesh.load(); tp=tex.load()
