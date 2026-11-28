@@ -300,6 +300,29 @@ jobs:
               sed -n "$((ln-3)),$((ln+10))p" /tmp/build.log
               echo "-----"
             done || true
+            # Диагностика вне лога прогона: в этой среде `gh run view --log`
+            # отдаёт EOF, поэтому полный лог сборки уходит на ветку
+            # ci-log/<run_id>-build по образцу dump_r14/dump_publish_fail.
+            dump_build_fail() {
+              {
+                echo "=== Build: отказ (run ${{ github.run_id }}) ==="
+                echo "пакет: ${{ steps.pkg.outputs.path }}"
+                echo "sha256(пакет): $(sha256sum "${{ steps.pkg.outputs.path }}" 2>/dev/null | cut -d' ' -f1)"
+                echo "RC=$RC"
+                echo "--- хвост лога gradle (2000 строк) ---"
+                tail -n 2000 /tmp/build.log
+              } > /tmp/build_report.txt 2>&1
+              cd "$GITHUB_WORKSPACE"
+              git fetch --no-tags origin main >/dev/null 2>&1 || true
+              BLOB=$(git hash-object -w /tmp/build_report.txt 2>/dev/null) || exit 0
+              git update-index --add --cacheinfo 100644,"$BLOB",06-build/build_report.txt 2>/dev/null || exit 0
+              TREE=$(git write-tree 2>/dev/null) || exit 0
+              CMT=$(git commit-tree "$TREE" -p "$(git rev-parse HEAD)" \
+                      -m "ci: лог сборки (run ${{ github.run_id }})" 2>/dev/null) || exit 0
+              git push --force origin "$CMT:refs/heads/ci-log/${{ github.run_id }}-build" >/dev/null 2>&1 || true
+              git reset --hard HEAD >/dev/null 2>&1 || true
+            }
+            dump_build_fail
             exit "$RC"
           fi
           echo "- ✅ gradle build: код 0" >> "$GITHUB_STEP_SUMMARY"
