@@ -232,6 +232,18 @@
 > Пакет `Carnis_Hotfix_NerveMoss.zip` (5056 B), отчёт `00-board/reports/artist_hotfix_nerve_moss.md`,
 > превью `nerve_moss_hotfix.png`. Интегратору: перезаписать geo/block + textures/block (jar-имя neural_moss).
 
+> **MASTER OVERHAUL ШАГ 7 2026-11-28 (СДАН, ждёт утверждения) — ФИНАЛ ЦИКЛА:** neuro_resonator_armor,
+> GeckoLib biped, **40 кубов** (ТЗ 36–44): шлем 10 (мембрана + 2 камертона по 2 зубца + назатыльник),
+> нагрудник 12 (резонатор + 4 экзо-ребра + хребет + наплечники/наручи), поножи 10 (пучки бёдер + щитки колен +
+> голень), ботинки 8 (носок + шпора на пятке + ободок). Inflate 0.3000–0.3482, уникален у всех 40.
+> Кости и идентификатор `geometry.carnis.neuro_armor` как в jar → drop-in. Палитры — якоря neuro_armor.png и
+> neuro_resonator_layer_1.png. Эмиссив циан 22px (включая глазницы). Анимации idle 3.0с + pulse 0.6с,
+> unknown_bones=[]. Гейты: D5 Exit 0, alpha Exit 0, прозрачных в рабочих UV 0/2746, floating=[] по каждой части,
+> overflow False, top 5.4%; shade-аудит неприменим (entity-scope, броня в textures/armor).
+> Пакет Carnis_MasterOverhaul_STEP7.zip (8806 B), отчёт `artist_master_overhaul_step7.md`,
+> превью `master_overhaul_step7_overview.png`. Флаг Интегратору: иконки предметов neuro_resonator_* в jar
+> имеют небинарную альфу (1–4) — отдельная задача по решению Директора.
+
 **Что сделать:**
 
 1. **Единый реестр 16 существ** — `04-artist/creature_registry.md`: существо ·
