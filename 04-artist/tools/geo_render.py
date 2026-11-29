@@ -151,7 +151,7 @@ def _cube_uv(cube, size):
 # ─────────────────────────── render ───────────────────────────
 
 def render_model(bones, cubes, tex, glow=None, yaw_deg=35.0, canvas=300,
-                 px_per_unit=7.0, glow_boost=1.0, anim=None, gecko=False):
+                 px_per_unit=7.0, glow_boost=1.0, anim=None, gecko=False, edges=True):
     """cubes: список dict(bone,origin,size,uv). anim: {bone: {'rotation':..,'scale':..,'position':..}}
     Применяет иерархию костей + опциональную позу анимации. Возвращает RGBA Image.
     gecko=True — конвенция поворотов GeckoLib 4.4.4 (как в игре Forge 1.20.1)."""
@@ -277,12 +277,13 @@ def render_model(bones, cubes, tex, glow=None, yaw_deg=35.0, canvas=300,
         sub[vis, :3] = rgb[vis].astype(np.uint8)
         sub[vis, 3] = 255
     img = Image.fromarray(out, "RGBA")
-    draw = ImageDraw.Draw(img)
-    for _, pp, (ru, rv, rw, rh), f in faces:
-        if rw <= 0 or rh <= 0:
-            continue
-        screen = [(p[0] * scale + ox, p[1] * scale + oy) for p in pp]
-        draw.line(screen + [screen[0]], fill=(12, 9, 12, 255), width=1)
+    if edges:
+        draw = ImageDraw.Draw(img)
+        for _, pp, (ru, rv, rw, rh), f in faces:
+            if rw <= 0 or rh <= 0:
+                continue
+            screen = [(p[0] * scale + ox, p[1] * scale + oy) for p in pp]
+            draw.line(screen + [screen[0]], fill=(12, 9, 12, 255), width=1)
     return img
 
 
