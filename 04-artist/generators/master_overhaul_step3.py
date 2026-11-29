@@ -39,15 +39,15 @@ def tendon_elements():
 
 
 def meat_floor_elements():
-    # стоит на земле, усики свисают вниз
-    return [el([5, 0, 5], [11, 2, 11]), el([3, 2, 3], [13, 11, 13]), el([4, 11, 4], [12, 12, 12]),
-            el([2, 1, 7], [3, 6, 9]), el([13, 1, 7], [14, 6, 9]), el([7, 1, 13], [9, 6, 14])]
+    # ~1/4 блока: тело 4x4x4, стоит на земле, усики свисают вниз
+    return [el([7, 0, 7], [9, 1, 9]), el([6, 1, 6], [10, 5, 10]), el([6.5, 5, 6.5], [9.5, 5.8, 9.5]),
+            el([5.4, 0.6, 7.2], [6, 3, 8.8]), el([10, 0.6, 7.2], [10.6, 3, 8.8]), el([7.2, 0.6, 10], [8.8, 3, 10.6])]
 
 
 def meat_ceiling_elements():
-    # свисает с потолка: крепление сверху, тело ниже, усики вниз
-    return [el([5, 14, 5], [11, 16, 11]), el([3, 5, 3], [13, 14, 13]), el([4, 4, 4], [12, 5, 12]),
-            el([2, 1, 7], [3, 5, 9]), el([13, 1, 7], [14, 5, 9]), el([7, 1, 13], [9, 5, 14])]
+    # ~1/4 блока: свисает с потолка, крепление сверху, тело 4x4x4 ниже, усики вниз
+    return [el([7, 15, 7], [9, 16, 9]), el([6, 11, 6], [10, 15, 10]), el([6.5, 10.2, 6.5], [9.5, 11, 9.5]),
+            el([5.4, 8, 7.2], [6, 11, 8.8]), el([10, 8, 7.2], [10.6, 11, 8.8]), el([7.2, 8, 10], [8.8, 11, 10.6])]
 
 
 def face_uv(e, face, s):
@@ -100,6 +100,11 @@ def render(name, elements, texsize, tex):
     b, c, _ = gr.load_geo(ART / f"previews/{name}_block_preview.geo.json")
     glow = Image.open(TB / "meat_bulb_glowmask.png").convert("RGBA") if name.startswith("meat") else Image.new("RGBA", (texsize, texsize), (0, 0, 0, 0))
     im = gr.render_model(b, c, tex, glow, yaw_deg=200, canvas=300, px_per_unit=14, gecko=True).convert("RGB")
+    if name.startswith("meat"):
+        from PIL import ImageDraw
+        d = ImageDraw.Draw(im); s = 16 * 14; x0 = (300 - s) // 2; y0 = (300 - s) // 2
+        d.rectangle([x0, y0, x0 + s, y0 + s], outline=(90, 90, 100))
+        d.text((x0 + 2, y0 + 2), "1 block", fill=(120, 120, 130))
     im.save(ART / f"previews/{name}_preview.png"); return im
 
 

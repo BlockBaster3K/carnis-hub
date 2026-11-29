@@ -174,9 +174,9 @@
 > **MASTER OVERHAUL ШАГ 3 rev2 2026-11-28 (СДАН, ждёт утверждения):** СТАТИЧНЫЕ блоки, БЕЗ GeckoLib, ванильный
 > Block Model JSON. Правки Директора: **tendon_spikes (11 elem, h12)** — палитра/паттерн КОСТИ (ossified_flesh,
 > совпадение с окостенелыми блоками), НАСТОЯЩИЕ острые шипы (основание→тонкое остриё, вверх; урон очевиден);
-> бюджет поднят с 6–8 до 11 по правке (остриё на каждый из 5 шипов). **meat_bulb — 2 вариации (по 6 elem)**:
-> floor (стоит, усики вниз) + ceiling (свисает с потолка), blockstate hanging=false/true, flesh_bulb 32px +
-> циан-швы. Гейты: alpha Exit 0, bounds 0, top-цвет ≤35%; D5/shade(entity)/glow_check НЕПРИМЕНИМЫ (честно).
+> бюджет поднят с 6–8 до 11 по правке (остриё на каждый из 5 шипов). **meat_bulb — 2 вариации (по 6 elem),
+> РАЗМЕР ~1/4 блока (тело 4x4x4)**: floor (стоит, усики вниз) + ceiling (свисает с потолка), blockstate
+> hanging=false/true, flesh_bulb 32px + циан-швы. Гейты: alpha Exit 0, bounds 0, top-цвет ≤35%; D5/shade(entity)/glow_check НЕПРИМЕНИМЫ (честно).
 > Генератор `master_overhaul_step3.py`. Пакет Carnis_MasterOverhaul_STEP3.zip (19060 B). Отчёт:
 > `00-board/reports/artist_master_overhaul_step3.md`. К ШАГУ 4 не приступать до утверждения.
 

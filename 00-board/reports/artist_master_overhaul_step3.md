@@ -25,9 +25,11 @@
 **Примечание:** бюджет elements поднят с 6–8 до 11 по правке Директора (каждому из 5 шипов нужно
 остриё = 2 elements); приоритет — визуальная очевидность урона. Текс 64 (нативный ossified, паттерн 1:1).
 
-### 1.2 meat_bulb — Мясная Лампа, ДВЕ вариации (по 6 elements, 10×12×10 ✓)
+### 1.2 meat_bulb — Мясная Лампа, ДВЕ вариации (по 6 elements), **РАЗМЕР ~1/4 БЛОКА**
+**Директор: луковица небольшая, ~1/4 блока.** Тело bulb = **4×4×4** (0.25 блока), общая высота floor ~5.8,
+ширина с усиками ~5.2. Превью показывает контур полного блока для масштаба.
 - **meat_bulb_floor** (`hanging=false`): стоит на земле — root снизу, bulb+petal сверху, **3 усика свисают вниз**.
-- **meat_bulb_ceiling** (`hanging=true`): свисает с потолка — крепление сверху (y14–16), тело ниже,
+- **meat_bulb_ceiling** (`hanging=true`): свисает с потолка — крепление сверху (y15–16), тело 4×4×4 ниже,
   petal снизу, **усики вниз**.
 Blockstate `meat_bulb.json`: `hanging=false→floor`, `hanging=true→ceiling`. Item-model = floor.
 Эмиссивные швы циан (glowmask/_e).
@@ -50,14 +52,14 @@ Blockstate `meat_bulb.json`: `hanging=false→floor`, `hanging=true→ceiling`. 
 | Блок | model | texture |
 |---|---|---|
 | tendon_spikes | 1bb667ed1bda311b | 226cc002366c529a |
-| meat_bulb_floor | f00af8122e2ee73a | 553debe74de0942f |
-| meat_bulb_ceiling | a6148b2afc420490 | 553debe74de0942f |
+| meat_bulb_floor | 16af083560eb2d08 | 553debe74de0942f |
+| meat_bulb_ceiling | 269ad67f34f5915b | 553debe74de0942f |
 
 - Block models: `04-artist/blockmodels/{tendon_spikes,meat_bulb_floor,meat_bulb_ceiling}.json` (+ item)
 - Blockstates: `04-artist/blockstates/{tendon_spikes,meat_bulb}.json`
 - Текстуры: `04-artist/textures/block/{tendon_spikes,meat_bulb}.png` (+ meat `_e`/`_glowmask`)
-- Превью: `{name}_preview.png` + `master_overhaul_step3_overview.png` (SHA 29b574f1d4b09844)
-- Пакет: `04-artist/deliverables/Carnis_MasterOverhaul_STEP3.zip` (19060 B)
+- Превью: `{name}_preview.png` + `master_overhaul_step3_overview.png` (SHA 04ebe3e236a86195)
+- Пакет: `04-artist/deliverables/Carnis_MasterOverhaul_STEP3.zip` (19017 B)
 - Генератор: `04-artist/generators/master_overhaul_step3.py`
 
 ## 4. Статус
