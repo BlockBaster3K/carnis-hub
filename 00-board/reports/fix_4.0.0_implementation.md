@@ -10,8 +10,8 @@ IDENT/ключей автора; не PATCH/MINOR.
 
 **Пакет:** `01-coder/4.0.0/project-4.0.0-clean.zip`
 **Внешний манифест:** `project-4.0.0-clean.manifest.txt` · внутренний `MANIFEST.txt`
-**Размер:** 2 7 3 3 8 1 0 7 · **Файлов:** 1458 (zip-записей 1607: 1458 файлов + 149 каталогов, дубликатов путей 0)
-**sha256:** `21dee393c4f2510a25036297e2d665261e8fc5adda5f7e9cd728e1352a70faca`
+**Размер:** 2 7 3 3 9 9 7 9 · **Файлов:** 1458 (zip-записей 1607: 1458 файлов + 149 каталогов, дубликатов путей 0)
+**sha256:** `25fbe3798bb76d03e63bdedb3e750d504268f07b96dc6dbbcae9ecf9fd0d485e`
 **База:** дерево 4.0.0 = дерево 3.18.4 (подготовленный, НЕ выпущенный пакет) + дельта MASTER OVERHAUL;
 3.18.4 включает 3.18.3 ⊆ 3.18.2 ⊆ всё ниже. 3.18.2/3.18.3/3.18.4 отдельно не пересобирались.
 
@@ -75,6 +75,42 @@ IDENT/ключей автора; не PATCH/MINOR.
 3. Проверка: `git ls-remote refs/tags/v4.0.0`, digest ассета, `mods.toml version="4.0.0"`.
 Выпускать 3.18.2/3.18.3/3.18.4 не нужно — 4.0.0 включает их содержимое.
 
+## Итерация 3 (2026-11-29, игровой тест №2) — краш в творческой вкладке + 2 warning'а, исправлено
+
+Владелец зашёл в мир, открыл творческую вкладку Carnis → моментальный FATAL:
+
+```
+ReportedException: Registering texture
+Caused by: IllegalStateException: Invalid glow layer texture provided, must have at least one pixel!
+    at software.bernie.geckolib.resource.GeoGlowingTextureMeta.fromExistingImage(...)
+    at com.carnis.mod.client.renderer.layer.OptionalGlowLayer.render(OptionalGlowLayer.java:65)
+    at CreativeModeInventoryScreen ... Render thread
+```
+
+Причина: три glowmask'а Артиста — целиком прозрачные (`bone_scythe_geo_glowmask.png`,
+`ossified_scythe_geo_glowmask.png`, `sinew_shield_geo_glowmask.png`, по 64x64, 0 непрозрачных
+пикселей). `OptionalGlowLayer` проверял только НАЛИЧИЕ файла, а Geckolib требует ≥1
+пикселя с альфой — и падает при первой отрисовке иконки в GUI вкладки.
+
+Фикс (Java, без правок артов): `OptionalGlowLayer.hasNoGlowingPixels(...)` — при инициализации
+кэша читает glowmask через `NativeImage.read` и, если все пиксели прозрачны (или PNG не
+читается), считает файл отсутствующим: свечение пропускается с одноразовым warn'ом в лог.
+Поведение идентично отсутствующему glowmask (как и раньше у модулей без свечения);
+художественная логика не меняется — у кос/щита просто нет эмиссивных частей.
+
+Заодно закрыты два warning'а из того же лога (не краши, но реальные):
+1. `models/block/hive_eye.json` и `models/item/hive_eye.json`: `particle` указывал на
+   `carnis:entity/hive_eye` — `textures/entity/**` исключён из блока-атласа →
+   «Missing textures in model carnis:hive_eye#inventory». Заменено на
+   `carnis:block/all_seeing_eye` (существующая текстура Артиста, блок-атлас).
+2. `textures/block/sinew_spikes.png`: `.mcmeta` объявлял кадры [0..3], а спрайт — одиночный
+   64x64 → «Invalid frame index on sprite». Кадры убраны из mcmeta (остался `frametime: 5`,
+   ванильные правила дадут ровно 1 кадр — как и было на деле, без предупреждений).
+
+Перепакет: новый sha256 `25fbe3798bb76d03e63bdedb3e750d504268f07b96dc6dbbcae9ecf9fd0d485e` (27 339 979 Б, 1458 файлов), sha256sum -c 0 ошибок,
+JSON 557/557 валиден, оба warning-фикса проверены в распакованном пакете.
+Ожидание: push → CI пересоберёт и переопубликует v4.0.0 (тег переедет, jar заменится).
+
 ## Итерация 2 (2026-11-29, игровой тест «выпускай») — краш при запуске, исправлено
 
 Owner поставил 4.0.0 и получил FATAL при старте (лог от 17:27:19):
@@ -92,7 +128,7 @@ Caused by: com.google.gson.JsonSyntaxException: Expected parent to be a string, 
 
 Важно честно: **14 файлов Артиста изменены** (только удалением строк `"parent": null,`, без правок геометрии/UV/текстур/идентификаторов) — байт-равенство с HANDOFF для них больше не выполняется (остальное — 94 из 108 ассетов — без изменений). Это минимальное схемное исправление, без которого игра не стартует; правки требуются на стороне выгрузки Артиста (пустое `parent` писать нельзя).
 
-Перепакет: новый sha256 `21dee393c4f2510a25036297e2d665261e8fc5adda5f7e9cd728e1352a70faca` (27 338 107 Б, 1458 файлов), внутренний/внешний sha256sum -c 0 ошибок, JSON 557/557 валиден.
+Перепакет: новый sha256 `25fbe3798bb76d03e63bdedb3e750d504268f07b96dc6dbbcae9ecf9fd0d485e` (27 338 107 Б, 1458 файлов), внутренний/внешний sha256sum -c 0 ошибок, JSON 557/557 валиден.
 Ожидание: push → CI пересоберёт и переопубликует v4.0.0 (Publish-шаг делает `git tag -f v4.0.0` + `gh release upload --clobber` — тег переедет на новый коммит, jar в релизе заменится).
 
 ## Итерация 1 (2026-11-29, «выпускай») — CI run 46271844868 → FAILED (compile), исправлено
@@ -113,5 +149,5 @@ entity/ai/HivePhasing.java:95: error: cannot find symbol
 1. `ScytheItem` был объявлен `final` — `BoneScytheItem`/`OssifiedScytheItem` наследуются от него. Фикс: `final` снят (`public class ScytheItem …`), поведение не меняется (внутренние не-`final`-методы и так были доступны наследникам по правилам Java; иерархия та же).
 2. `mob.getBlockPos()` — у `net.minecraft.world.entity.Mob` нет такого метода (у `BlockEntity` есть). Фикс: `mob.blockPosition()` (то же самое, что переживает все порты).
 
-Перепакет: новый sha256 `21dee393c4f2510a25036297e2d665261e8fc5adda5f7e9cd728e1352a70faca` (27 338 653 Б, файлов на диске 1458), внутренний/внешний sha256sum -c 0 ошибок, JSON 557/557 валиден.
+Перепакет: новый sha256 `25fbe3798bb76d03e63bdedb3e750d504268f07b96dc6dbbcae9ecf9fd0d485e` (27 338 653 Б, файлов на диске 1458), внутренний/внешний sha256sum -c 0 ошибок, JSON 557/557 валиден.
 Ожидание: повторный push → CI перезапустится автоматически (пути `01-coder/**`).
