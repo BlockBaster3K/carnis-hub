@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
-      "model": "carnis:block/meat_bulb"
+    "hanging=false": {
+      "model": "carnis:block/meat_bulb_floor"
+    },
+    "hanging=true": {
+      "model": "carnis:block/meat_bulb_ceiling"
     }
   }
 }

@@ -171,12 +171,13 @@
 > `master_overhaul_step2.py`. Пакет Carnis_MasterOverhaul_STEP2.zip (33051 B). Отчёт:
 > `00-board/reports/artist_master_overhaul_step2.md`. К ШАГУ 3 не приступать до утверждения.
 
-> **MASTER OVERHAUL ШАГ 3 2026-11-28 (СДАН, ждёт утверждения):** СТАТИЧНЫЕ блоки, БЕЗ GeckoLib, ванильный
-> Block Model JSON, tex 16/32. Палитры из jar v3.18.0: **tendon_spikes (7 elem, h11)** plate Y=0.02 +5内向них
-> шипов (±22.5°) + нить, палитра sinew_spikes 16px; **meat_bulb (6 elem, 10x12x10)** root+bulb+petal+3 усика,
-> палитра flesh_bulb 32px + циан-швы (glowmask/_e). Гейты: alpha Exit 0, bounds 0 нарушений, top-цвет ≤35%
-> (21.5%/5.7%); D5/shade(entity-scope)/glow_check НЕПРИМЕНИМЫ для static-блоков (честно). Blockstates+item
-> models. Генератор `master_overhaul_step3.py`. Пакет Carnis_MasterOverhaul_STEP3.zip (6114 B). Отчёт:
+> **MASTER OVERHAUL ШАГ 3 rev2 2026-11-28 (СДАН, ждёт утверждения):** СТАТИЧНЫЕ блоки, БЕЗ GeckoLib, ванильный
+> Block Model JSON. Правки Директора: **tendon_spikes (11 elem, h12)** — палитра/паттерн КОСТИ (ossified_flesh,
+> совпадение с окостенелыми блоками), НАСТОЯЩИЕ острые шипы (основание→тонкое остриё, вверх; урон очевиден);
+> бюджет поднят с 6–8 до 11 по правке (остриё на каждый из 5 шипов). **meat_bulb — 2 вариации (по 6 elem)**:
+> floor (стоит, усики вниз) + ceiling (свисает с потолка), blockstate hanging=false/true, flesh_bulb 32px +
+> циан-швы. Гейты: alpha Exit 0, bounds 0, top-цвет ≤35%; D5/shade(entity)/glow_check НЕПРИМЕНИМЫ (честно).
+> Генератор `master_overhaul_step3.py`. Пакет Carnis_MasterOverhaul_STEP3.zip (19060 B). Отчёт:
 > `00-board/reports/artist_master_overhaul_step3.md`. К ШАГУ 4 не приступать до утверждения.
 
 **Что сделать:**

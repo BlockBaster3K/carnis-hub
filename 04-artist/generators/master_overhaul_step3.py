@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""MASTER OVERHAUL ШАГ 3 — СТАТИЧНЫЕ блоки (БЕЗ GeckoLib): ванильный Block Model JSON, tex 16/32.
-tendon_spikes (6-8 elements, h10-12: plate Y=0.02 + 5 inward stakes + tendon threads) и
-meat_bulb (5-7 elements, 10x12x10: root + petal bulb + whiskers, emissive seams).
-Палитры — из release-jar carnis-3.18.0 (sinew_spikes / flesh_bulb), Директор: «по тому же пути».
-Эмиссив циан #00FFFF (cyan_all). Blockstates + item models. Превью через geo_render (конвертация).
+"""MASTER OVERHAUL ШАГ 3 rev2 — СТАТИЧНЫЕ блоки (БЕЗ GeckoLib), ванильный Block Model JSON.
+Правки Директора:
+ * meat_bulb — ДВЕ вариации: напольная (стоит на земле, усики свисают вниз) + потолочная (свисает с потолка).
+ * tendon_spikes — палитра/паттерн КОСТИ, совпадает с окостенелыми блоками (ossified_flesh), и
+   НАСТОЯЩИЕ острые шипы (base->tip сужение), чтобы урон при наступании был визуально очевиден.
+Палитры из release-jar carnis-3.18.0. Эмиссив циан #00FFFF (cyan_all). Blockstates + item models.
 """
 from __future__ import annotations
 import json, sys, zipfile, io
@@ -21,45 +22,59 @@ TB = ART / "textures" / "block"; TB.mkdir(parents=True, exist_ok=True)
 BS = ART / "blockstates"; BS.mkdir(exist_ok=True)
 
 
-def el(frm, to, rot=None):
-    e = {"from": frm, "to": to, "faces": {f: {"texture": "#all"} for f in ("up", "down", "north", "south", "east", "west")}}
-    if rot: e["rotation"] = rot
-    return e
+def el(frm, to):
+    return {"from": frm, "to": to, "faces": {f: {"texture": "#all"} for f in ("up", "down", "north", "south", "east", "west")}}
 
 
 def tendon_elements():
+    # настоящие острые шипы: широкое основание -> тонкое остриё; все смотрят ВВЕРХ (урон очевиден)
     E = [el([0, 0.02, 0], [16, 0.5, 16])]
-    E.append(el([6, 0.5, 2], [10, 6, 5], {"origin": [8, 0.5, 3.5], "axis": "x", "angle": -22.5}))
-    E.append(el([6, 0.5, 11], [10, 6, 14], {"origin": [8, 0.5, 12.5], "axis": "x", "angle": 22.5}))
-    E.append(el([2, 0.5, 6], [5, 6, 10], {"origin": [3.5, 0.5, 8], "axis": "z", "angle": 22.5}))
-    E.append(el([11, 0.5, 6], [14, 6, 10], {"origin": [12.5, 0.5, 8], "axis": "z", "angle": -22.5}))
-    E.append(el([7, 0.5, 7], [9, 11, 9]))
-    E.append(el([4, 0.5, 8], [12, 1.2, 9]))
+    spots = [(4, 4), (12, 4), (4, 12), (12, 12), (8, 8)]
+    for i, (cx, cz) in enumerate(spots):
+        tall = 12 if i == 4 else 10
+        bw = 1.4 if i == 4 else 1.2
+        E.append(el([cx - bw, 0.5, cz - bw], [cx + bw, 4.0, cz + bw]))          # основание
+        E.append(el([cx - 0.45, 4.0, cz - 0.45], [cx + 0.45, float(tall), cz + 0.45]))  # остриё
     return E
 
 
-def meat_elements():
+def meat_floor_elements():
+    # стоит на земле, усики свисают вниз
     return [el([5, 0, 5], [11, 2, 11]), el([3, 2, 3], [13, 11, 13]), el([4, 11, 4], [12, 12, 12]),
-            el([2, 6, 7], [3, 10, 9]), el([13, 6, 7], [14, 10, 9]), el([7, 6, 13], [9, 10, 14])]
+            el([2, 1, 7], [3, 6, 9]), el([13, 1, 7], [14, 6, 9]), el([7, 1, 13], [9, 6, 14])]
 
 
-def write_block(name, elements, tex):
-    model = {"parent": "minecraft:block/block", "textures": {"particle": f"carnis:block/{name}", "all": f"carnis:block/{name}"},
-             "elements": elements}
+def meat_ceiling_elements():
+    # свисает с потолка: крепление сверху, тело ниже, усики вниз
+    return [el([5, 14, 5], [11, 16, 11]), el([3, 5, 3], [13, 14, 13]), el([4, 4, 4], [12, 5, 12]),
+            el([2, 1, 7], [3, 5, 9]), el([13, 1, 7], [14, 5, 9]), el([7, 1, 13], [9, 5, 14])]
+
+
+def face_uv(e, face, s):
+    f, t = e["from"], e["to"]
+    if face in ("up", "down"): u1, v1, u2, v2 = f[0], f[2], t[0], t[2]
+    elif face in ("north", "south"): u1, v1, u2, v2 = f[0], f[1], t[0], t[1]
+    else: u1, v1, u2, v2 = f[2], f[1], t[2], t[1]
+    return [round(u1 * s, 2), round(v1 * s, 2), round(u2 * s, 2), round(v2 * s, 2)]
+
+
+def write_block(name, elements, texsize):
+    s = texsize / 16.0
+    els = []
+    for e in elements:
+        ee = {"from": e["from"], "to": e["to"], "faces": {f: {"texture": "#all", "uv": face_uv(e, f, s)} for f in e["faces"]}}
+        els.append(ee)
+    model = {"parent": "minecraft:block/block", "textures": {"particle": f"carnis:block/{name}", "all": f"carnis:block/{name}"}, "elements": els}
     (BM / f"{name}.json").write_text(json.dumps(model, ensure_ascii=False, indent=2))
-    (BS / f"{name}.json").write_text(json.dumps({"variants": {"": {"model": f"carnis:block/{name}"}}}, indent=2))
-    (BM / f"{name}_item.json").write_text(json.dumps({"parent": f"carnis:block/{name}"}, indent=2))
 
 
-def copy_tex(name, jarpath, crop=None):
+def copy_tex(name, jarpath):
     z = zipfile.ZipFile(JAR); im = Image.open(io.BytesIO(z.read("assets/carnis/" + jarpath))).convert("RGBA")
-    if crop: im = im.crop(crop)
     im.save(TB / f"{name}.png"); return im
 
 
 def meat_glow(im):
     W, H = im.size; g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); gp = g.load()
-    # emissive seams: вертикальные/горизонтальные швы по сетке (циан)
     for y in range(H):
         for x in range(W):
             if x % 16 == 0 or y % 16 == 0 or (x + y) % 16 == 8:
@@ -70,19 +85,11 @@ def meat_glow(im):
 def preview_geo(name, elements, texsize):
     bones = []; s = texsize / 16.0
     for i, e in enumerate(elements):
-        f, t = e["from"], e["to"]; o = f; sz = [t[k] - f[k] for k in range(3)]
+        f, t = e["from"], e["to"]; sz = [t[k] - f[k] for k in range(3)]
         uv = {}
         for face in gr.FACES:
-            if face in ("up", "down"): u1, v1, u2, v2 = f[0], f[2], t[0], t[2]
-            elif face in ("north", "south"): u1, v1, u2, v2 = f[0], f[1], t[0], t[1]
-            else: u1, v1, u2, v2 = f[2], f[1], t[2], t[1]
-            uv[face] = {"uv": [round(u1 * s, 2), round(v1 * s, 2)], "uv_size": [round((u2 - u1) * s, 2), round((v2 - v1) * s, 2)]}
-        b = {"name": f"e{i}", "parent": None, "pivot": [0, 0, 0], "cubes": [{"origin": o, "size": sz, "uv": uv}]}
-        if e.get("rotation"):
-            r = e["rotation"]; ang = r["angle"]; ax = r["axis"]
-            rot = [0, 0, 0]; rot[{"x": 0, "y": 1, "z": 2}[ax]] = ang
-            b["rotation"] = rot; b["pivot"] = r["origin"]
-        bones.append(b)
+            a = face_uv(e, face, s); uv[face] = {"uv": [a[0], a[1]], "uv_size": [a[2] - a[0], a[3] - a[1]]}
+        bones.append({"name": f"e{i}", "parent": None, "pivot": [0, 0, 0], "cubes": [{"origin": f, "size": sz, "uv": uv}]})
     return {"format_version": "1.12.0", "minecraft:geometry": [{"description": {"identifier": f"geometry.carnis.{name}",
             "texture_width": texsize, "texture_height": texsize}, "bones": bones}]}
 
@@ -91,18 +98,26 @@ def render(name, elements, texsize, tex):
     doc = preview_geo(name, elements, texsize)
     (ART / f"previews/{name}_block_preview.geo.json").write_text(json.dumps(doc, indent=2))
     b, c, _ = gr.load_geo(ART / f"previews/{name}_block_preview.geo.json")
-    glow = Image.open(TB / f"{name}_glowmask.png").convert("RGBA") if (TB / f"{name}_glowmask.png").exists() else Image.new("RGBA", (texsize, texsize), (0, 0, 0, 0))
+    glow = Image.open(TB / "meat_bulb_glowmask.png").convert("RGBA") if name.startswith("meat") else Image.new("RGBA", (texsize, texsize), (0, 0, 0, 0))
     im = gr.render_model(b, c, tex, glow, yaw_deg=200, canvas=300, px_per_unit=14, gecko=True).convert("RGB")
     im.save(ART / f"previews/{name}_preview.png"); return im
 
 
 def main():
-    ts = copy_tex("tendon_spikes", "textures/block/sinew_spikes.png", crop=(0, 0, 16, 16))
+    # tendon_spikes: палитра/паттерн окостенелых блоков (ossified), 64px как у ossified
+    ts = copy_tex("tendon_spikes", "textures/block/ossified_flesh_0.png")
     mb = copy_tex("meat_bulb", "textures/block/flesh_bulb.png")
     meat_glow(mb)
-    TE, ME = tendon_elements(), meat_elements()
-    write_block("tendon_spikes", TE, 16); write_block("meat_bulb", ME, 32)
-    for nm, E, tsz, tex in [("tendon_spikes", TE, 16, ts), ("meat_bulb", ME, 32, mb)]:
+    TE, MF, MC = tendon_elements(), meat_floor_elements(), meat_ceiling_elements()
+    write_block("tendon_spikes", TE, ts.size[0])
+    write_block("meat_bulb_floor", MF, 32); write_block("meat_bulb_ceiling", MC, 32)
+    (BS / "tendon_spikes.json").write_text(json.dumps({"variants": {"": {"model": "carnis:block/tendon_spikes"}}}, indent=2))
+    (BS / "meat_bulb.json").write_text(json.dumps({"variants": {
+        "hanging=false": {"model": "carnis:block/meat_bulb_floor"},
+        "hanging=true": {"model": "carnis:block/meat_bulb_ceiling"}}}, indent=2))
+    (BM / "tendon_spikes_item.json").write_text(json.dumps({"parent": "carnis:block/tendon_spikes"}, indent=2))
+    (BM / "meat_bulb_item.json").write_text(json.dumps({"parent": "carnis:block/meat_bulb_floor"}, indent=2))
+    for nm, E, tsz, tex in [("tendon_spikes", TE, ts.size[0], ts), ("meat_bulb_floor", MF, 32, mb), ("meat_bulb_ceiling", MC, 32, mb)]:
         hmax = max(e["to"][1] for e in E)
         bad = [e for e in E if any(e["to"][k] - e["from"][k] <= 0 for k in range(3)) or max(e["to"]) > 16 or min(e["from"]) < 0]
         render(nm, E, tsz, tex)
