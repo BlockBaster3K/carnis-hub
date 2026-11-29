@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]; ART = ROOT / "04-artist"
 sys.path.insert(0, str(ART / "tools")); sys.path.insert(0, str(ART / "generators"))
 import geo_render as gr
 from infected_slime import SHELL_BONES, VARIANTS, GLOW
+from infected_slime_render import cut_bg, HERO_YAW, FRONT_YAW
 
 OUT = ART / "previews"
 BG = (14, 15, 19)
@@ -78,8 +79,12 @@ def opaque(tex):
 def render(bones, cubes, tex, glow, keep, yaw, canvas, ppu, anim=None, boost=1.0):
     cs = [c for c in cubes if c["bone"] in keep]
     if not cs: return Image.new("RGBA", (canvas, canvas), (0, 0, 0, 0))
-    return gr.render_model(bones, cs, tex, glow=glow, yaw_deg=yaw, canvas=canvas,
-                           px_per_unit=ppu, glow_boost=boost, anim=anim, gecko=True, edges=False)
+    # cut_bg обязателен: geo_render заливает ВЕСЬ холст цветом (24,22,26) с
+    # alpha=255. Без вырезки фона слой мембраны кладёт тёмную вуаль на всё
+    # изображение и глушит ядро — просвет получался мутным.
+    return cut_bg(gr.render_model(bones, cs, tex, glow=glow, yaw_deg=yaw, canvas=canvas,
+                                  px_per_unit=ppu, glow_boost=boost, anim=anim,
+                                  gecko=True, edges=False))
 
 
 def composite(bones, cubes, tex, glow, sets, yaw, canvas, ppu, anim=None, shell_alpha=0.42):
@@ -129,7 +134,7 @@ def main():
     for i, (name, v) in enumerate(VARIANTS.items()):
         bones, cubes, tex, glow, anim, sets = data[name]
         sa = 0.42 if v["role"] == "A" else 0.56
-        img = composite(bones, cubes, tex, glow, sets, 205 if i == 0 else 150, 430, 12.0,
+        img = composite(bones, cubes, tex, glow, sets, HERO_YAW[v["role"]], 430, 14.0,
                         shell_alpha=sa)
         px = 28 + i * 720
         im.paste(tile(img, 430), (px, y))
@@ -156,10 +161,10 @@ def main():
                font=font(19, True), fill=(235, 150, 160))
         y += 30
         panels = [
-            (render(bones, cubes, opaque(tex), None, sh, 205, 300, 9.0), "1 · мембрана", "полый кокон, 6 панелей"),
-            (render(bones, cubes, tex, glow, core, 205, 300, 9.0), "2 · висцеральное ядро", "непрозрачное, внутри"),
-            (render(bones, cubes, tex, glow, exo, 205, 300, 9.0), "3 · экзо-выросты", "прорывают мембрану"),
-            (composite(bones, cubes, tex, glow, (core, exo, sh), 205, 300, 9.0,
+            (render(bones, cubes, opaque(tex), None, sh, HERO_YAW[v["role"]], 300, 10.0), "1 · мембрана", "полый кокон, 6 панелей"),
+            (render(bones, cubes, tex, glow, core, HERO_YAW[v["role"]], 300, 10.0), "2 · висцеральное ядро", "непрозрачное, внутри"),
+            (render(bones, cubes, tex, glow, exo, HERO_YAW[v["role"]], 300, 10.0), "3 · экзо-выросты", "прорывают мембрану"),
+            (composite(bones, cubes, tex, glow, (core, exo, sh), HERO_YAW[v["role"]], 300, 10.0,
                        shell_alpha=0.42 if v["role"] == "A" else 0.56), "4 · вместе", "как в игре"),
         ]
         for k, (img, t1, t2) in enumerate(panels):
@@ -182,7 +187,7 @@ def main():
         for k, f in enumerate(fr):
             t = round(f * L, 3)
             pose = sample(anim, key, t)
-            img = composite(bones, cubes, tex, glow, sets, 205, 270, 7.6, anim=pose,
+            img = composite(bones, cubes, tex, glow, sets, HERO_YAW[v["role"]], 270, 8.4, anim=pose,
                             shell_alpha=0.42 if v["role"] == "A" else 0.56)
             px = 28 + k * 288
             im.paste(tile(img, 270), (px, y))
