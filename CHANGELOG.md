@@ -39,8 +39,15 @@ dev-линия владельца. Полный разбор —
 
 **техника**
 
-- Пакет `01-coder/4.0.1/project-4.0.1-clean.zip` (+ манифест), CI `build-jar`,
-  релиз `v4.0.1`. Компилируется впервые именно в CI — локально проверки не было.
+- Пакет `01-coder/4.0.1/project-4.0.1-clean.zip` (+ манифест; sha256 `01cef1b2…`),
+  CI `build-jar`, релиз `v4.0.1`. Компилируется впервые именно в CI.
+- Первый прогон CI (46290801613) нашёл **5 ошибок компиляции** — все исправлены
+  минимально, без изменения поведения: импорт `ItemStack`
+  (`BiomassMaggotEntity`), импорт `BlockPos` (`AmalgamationHandler`),
+  `comparingLong`→`comparingDouble` (`PulsingHeartBlockEntity`,
+  `VeinMutationEngine`), `FleshIncineration.burn`→`tryBurn` в огнемёте
+  (`burn` отдаёт void; `tryBurn` — его публичный boolean-близнец с теми же
+  действиями). Повторная сборка — гейтом самого CI.
 - **Митигация замираний (экспериментально):** индексные обращения вместо
   полных сканов (`HiveNetwork.anyWithin/liveFleshAnchor`, обратный чанк-индекс
   в `InfectionTickQueue`, INFECTION-index в `PulsingHeartBlockEntity`,
