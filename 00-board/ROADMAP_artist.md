@@ -286,6 +286,18 @@
 > текстуры per-variant → единый атлас meat_bulb.png; генератор + ZIP STEP3 (19145 B) + отчёт-аддендум обновлены.
 > Сборка воспроизводима: `04-artist/generators/build_master_handoff.py`.
 
+> **АМАЛЬГАМА ПЛОТИ 2026-11-29 (запрос Директора: новая лорная модель моба, СДАНО):**
+> исследован лор (patchouli «слияние заражённых форм у сердца», advancement «Сокрушить ядро») и Java 3.7.2
+> (HP 240, босс; SLAM-волна на 12-м тике, PULL щупальцами, BILE кислотой, FEAST при HP<40%, thorns/acid retaliation,
+> AmalgamationHandler: зомби у PulsingHeart сливаются). Новая модель — **сплав поглощённых форм**: главная голова
+> + 2 полупоглощённые (плечо/бок, разномастная плоть, швы слияния), асимметричные руки (кулак-молот SLAM / когтистая),
+> костяные пластины+шипы, открытое циан-ЯДРО в груди, кислотный мешок+проток, многосегментные щупальца PULL.
+> **60 кубов / 84 кости**, атлас 256², **1493 цвета, top 0.7%**, эмиссив циан 53px. **Drop-in**: IDENT
+> geometry.carnis.flesh_amalgam + все 13 jar-костей + 7 ключей анимаций (jar-длины, slam-импакт 0.6 с) сохранены.
+> Гейты: D5 Exit 0 (0/0), alpha Exit 0, shade Exit 0, used-UV 0/10750, floating=[], Z-fight 0, inflate 60/60.
+> ZIP `Carnis_FleshAmalgam.zip` **36863 B**. Генераторы `flesh_amalgam.py` + `flesh_amalgam_preview.py`.
+> Отчёт `00-board/reports/artist_flesh_amalgam.md`. Превью `flesh_amalgam_overview.png` (6 панелей + позы slam/roar).
+
 **Что сделать:**
 
 1. **Единый реестр 16 существ** — `04-artist/creature_registry.md`: существо ·
