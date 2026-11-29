@@ -159,6 +159,17 @@
 > Генераторы `master_overhaul_step1_rev2.py` + `..._rev2_dome.py`. Пакет Carnis_MasterOverhaul_STEP1.zip
 > (59135 B). Отчёт: `00-board/reports/artist_master_overhaul_step1.md` §6. К ШАГУ 2 не приступать до утверждения.
 
+> **MASTER OVERHAUL ШАГ 2 2026-11-28 (СДАН, ждёт утверждения):** био-турели/стражи. Палитры — из release-jar
+> `carnis-3.18.0.jar` (Директор: «по тому же пути найди палитры блоков со своей палитрой»): all_seeing_eye
+> (блок+iris, геометрия-эталон hive_eye.geo), barbed_whip (thorn_whip+tip), hive_sentinel (entity 7цв),
+> watch_needle (канон-блок living_flesh/bone/sinew). Эталон `04-artist/reference/integrator_3_18_0/`.
+> **all_seeing_eye (31 куб)** ствол+костяной обод+яблоко+3 века, саккады+blink; **watch_needle (28 куб)**
+> хитин-конус+4-сегм игла+3 антенны, вибрация; **barbed_whip (27 куб)** кратер+5 плетей с крючьями, lash;
+> **hive_sentinel (36 куб)** сопло+4 трёхсегм створки, idle_closed/deploy/shoot. Эмиссив ВСЁ циан (sentinel
+> legacy-оранж заменён). Гейты: D5 Exit 0 ×4, alpha Exit 0, shade Exit 0; glow_check неприменим. Генератор
+> `master_overhaul_step2.py`. Пакет Carnis_MasterOverhaul_STEP2.zip (32463 B). Отчёт:
+> `00-board/reports/artist_master_overhaul_step2.md`. К ШАГУ 3 не приступать до утверждения.
+
 **Что сделать:**
 
 1. **Единый реестр 16 существ** — `04-artist/creature_registry.md`: существо ·
