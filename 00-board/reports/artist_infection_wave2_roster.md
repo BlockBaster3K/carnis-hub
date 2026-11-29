@@ -311,6 +311,9 @@ src/main/resources/assets/carnis/animations/entity/<name>.animation.json
 MANIFEST.txt
 ```
 
+**Сводный лист ростера:** `04-artist/previews/infection_wave2_roster_overview.png`
+— 918×2518, 875 KB, все 10 вариантов одним изображением (5 пар построчно).
+
 **Дашборды** (1560×2118, круговой обзор шагом 60° + пики анимационных поз):
 
 | Файл | Размер |
