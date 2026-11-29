@@ -614,10 +614,21 @@ def build_package():
            "  ramp is the Integrator's OptionalGlowLayer uniform.",
            f"IDENT {IDENT}", "keys: " + ", ".join(P + k for k in ANIM_KEYS), ""]
     man += ["  " + REL + dst for _src, dst in files]
+    # Детерминированная упаковка: фиксированные таймстемпы и порядок записей.
+    # Иначе SHA-256 плывёт при каждой пересборке тех же ассетов, а контрольная
+    # сумма опубликована в отчёте и ROADMAP.
+    EPOCH = (2026, 11, 28, 0, 0, 0)
+
+    def put(z, arc, data):
+        zi = zipfile.ZipInfo(arc, date_time=EPOCH)
+        zi.compress_type = zipfile.ZIP_DEFLATED
+        zi.external_attr = 0o644 << 16
+        z.writestr(zi, data)
+
     with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
         for src, dst in files:
-            z.write(ART / src, REL + dst)
-        z.writestr("MANIFEST.txt", "\n".join(man))
+            put(z, REL + dst, (ART / src).read_bytes())
+        put(z, "MANIFEST.txt", "\n".join(man).encode("utf-8"))
     print(f"Пакет: {zp} ({zp.stat().st_size} B)")
     print("SHA-256:", hashlib.sha256(zp.read_bytes()).hexdigest())
     return zp
