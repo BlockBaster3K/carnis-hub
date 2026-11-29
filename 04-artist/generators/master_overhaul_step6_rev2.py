@@ -171,18 +171,20 @@ def gui_transform(cubes, rot, target=13.5):
 
 
 def display_json(name, cubes, particle):
+    # Посадка в руке подобрана перспективным симулятором (item_hand_preview.py) + точной vanilla-цепочкой
+    # 3-го лица. Прицел от 1-го лица свободен (центр-покрытие ~1%), ствол смотрит вперёд-вниз, не поперёк экрана.
+    # ВАЖНО: lefthand = КОПИЯ righthand — vanilla ItemTransform.apply(flag=true) сам зеркалит ry/rz/tx.
+    # Прежняя «пре-зеркальная» запись давала двойное зеркалирование в игре (левая рука как правая).
     if name == "purifying_flamethrower":
-        hand = {"thirdperson_righthand": {"rotation": [0, 90, -35], "translation": [0, 2, 1], "scale": [0.55] * 3},
-                "thirdperson_lefthand": {"rotation": [0, 270, 35], "translation": [0, 2, 1], "scale": [0.55] * 3},
-                "firstperson_righthand": {"rotation": [0, 90, 0], "translation": [1, 2, 1], "scale": [0.7] * 3},
-                "firstperson_lefthand": {"rotation": [0, 270, 0], "translation": [-1, 2, 1], "scale": [0.7] * 3}}
+        tp = {"rotation": [0, 20, -40], "translation": [0, -1, 1], "scale": [0.55] * 3}
+        fp = {"rotation": [0, 30, 0], "translation": [2, -2, 1], "scale": [0.62] * 3}
         gui = gui_transform(cubes, [18, 112, 0], target=13.5)
     else:
-        hand = {"thirdperson_righthand": {"rotation": [0, -90, 25], "translation": [1.5, 2.0, -1.0], "scale": [0.8] * 3},
-                "thirdperson_lefthand": {"rotation": [0, 90, -25], "translation": [-1.5, 2.0, -1.0], "scale": [0.8] * 3},
-                "firstperson_righthand": {"rotation": [0, -90, 15], "translation": [1.13, 3.2, 1.13], "scale": [0.7] * 3},
-                "firstperson_lefthand": {"rotation": [0, 90, -15], "translation": [-1.13, 3.2, 1.13], "scale": [0.7] * 3}}
+        tp = {"rotation": [0, 20, -40], "translation": [0, -1, 1], "scale": [0.6] * 3}
+        fp = {"rotation": [0, 30, 0], "translation": [2, -2, 1], "scale": [0.72] * 3}
         gui = gui_transform(cubes, [20, -62, -12], target=13.5)
+    hand = {"thirdperson_righthand": tp, "thirdperson_lefthand": dict(tp),
+            "firstperson_righthand": fp, "firstperson_lefthand": dict(fp)}
     disp = dict(hand); disp["gui"] = gui
     disp["ground"] = {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.5] * 3}
     disp["fixed"] = {"rotation": [0, 180, 0], "translation": [0, 0, 0], "scale": [0.6] * 3}

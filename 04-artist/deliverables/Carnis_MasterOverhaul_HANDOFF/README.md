@@ -72,7 +72,7 @@ Carnis_MasterOverhaul_HANDOFF/
 
 | Объект | Файлы в `assets/carnis/` | Заменяет в jar | Статус |
 |---|---|---|---|
-| Щит (`tendon_shield` → **sinew_shield**) | `geo/item/sinew_shield.geo.json`, `textures/item/sinew_shield_geo{,_glowmask,_e}.png` | 2D-иконка `sinew_shield.png` (остаётся fallback) | **подключение 3D** §3.11 |
+| Щит (`tendon_shield` → **sinew_shield**) | `geo/item/sinew_shield.geo.json`, `textures/item/sinew_shield_geo{,_glowmask,_e}.png`, **`models/item/sinew_shield.json`** (display подобран) | 2D-иконка `sinew_shield.png` (остаётся fallback) | **подключение 3D** §3.11 |
 | Костяная коса (**bone_scythe**) | `geo/item/bone_scythe.geo.json`, `textures/item/bone_scythe_geo{,_glowmask,_e}.png` | 2D-иконка (fallback) | **подключение 3D** §3.11 |
 | Окостенелая коса (**ossified_scythe**) | `geo/item/ossified_scythe.geo.json`, `textures/item/ossified_scythe_geo{,_glowmask,_e}.png` | 2D-иконка (fallback) | **подключение 3D** §3.11 |
 
@@ -156,13 +156,20 @@ Java должна ссылаться на столбец «IDENT/анимаци�
    Если хочешь визуальный пульс — делай через эмиссив `_e`/glowmask (wiring на тебе).
    Старые `flesh_bulb_pulse` / `flesh_bulb_floor_pulse` модели не используются.
 10. **Личинка:** ссылки Java → `geometry.carnis.scion_larva`, анимации `animation.scion_larva.idle` / `.crawl` / `.bite`.
-11. **Щит и косы (3D):** создай `models/item/{sinew_shield,bone_scythe,ossified_scythe}.json` с
-    `parent: builtin/entity` + display (образец — `models/item/bio_purifier.json` в пакете),
-    подключи GeckoLib item-renderer к предметам, текстуры `*_geo.png`.
+11. **Щит и косы (3D):** `models/item/sinew_shield.json` **уже в пакете** (display подобран симулятором:
+    щит вертикальный, умбон вперёд, от 1-го лица в нижнем-правом углу, прицел свободен). Для кос создай
+    `models/item/{bone_scythe,ossified_scythe}.json` по образцу `bio_purifier.json`. Подключи GeckoLib
+    item-renderer к предметам, текстуры `*_geo.png`. **ВАЖНО про щит:** `SinewShieldItem extends ShieldItem`
+    без GeoItem-рендера, а jar-модель — `item/generated` (плоский спрайт). Чтобы 3D-щит отрисовался,
+    `SinewShieldItem` должен реализовать `GeoItem` + `initializeClient` → `GeoItemRenderer` (паттерн
+    `BioPurifierItem`), сохранив `extends ShieldItem` (механика блока; `getUseAnimation=BLOCK` в vanilla
+    общий, поэтому позы блока работают). Без этого Java-wiring щит останется плоским спрайтом.
     Старые 2D-иконки оставь до подключения (сейчас на них ссылаются ванильные item-модели).
 12. **Огнемёт:** ссылки Java → `geometry.carnis.purifying_flamethrower`,
-    анимации `animation.purifying_flamethrower.idle` / `.firing`. Display-трансформы уже в item-модели пакета.
+    анимации `animation.purifying_flamethrower.idle` / `.firing`. Display-трансформы уже в item-модели пакета
+    (**исправлена посадка в руке**: ствол не поперёк экрана, прицел свободен; lefthand = копия righthand).
 13. **Инокулятор:** IDENT совпадает; анимации `.idle` (новая) / `.fire`; текстура `pneumatic_inoculator_geo.png`.
+    Display-посадка также исправлена (прицел свободен; lefthand = копия righthand).
 14. **Жидкости:** имена `tainted_sludge` / `gastric_acid` — если уже зарегистрированы, всё drop-in.
     Проверь в игре бесшовность анимации (16 кадров, frametime 6).
 15. **Мох, броня, иконки:** drop-in, Java не требуется.
@@ -179,6 +186,18 @@ Java должна ссылаться на столбец «IDENT/анимаци�
   `meat_bulb.png` (в пакете — `flesh_bulb.png`). Генератор и ZIP ШАГА 3 исправлены в репо (19145 B).
 - Полный аудит внутренних ссылок `carnis:` по всем 8 пакетам + этому дереву — **0 битых**.
 - Иконки нейро-сета в jar имели небинарную альфу (1–4) → заменены на {0,255} (санкция Директора).
+
+### Исправление посадки предметов (Директор: щит/огнемёт/инокулятор, 2026-11-29)
+
+- **Щит:** был плоским 2D-спрайтом (`item/generated`) — «как предмет в руке». Добавлена `models/item/sinew_shield.json`
+  (`builtin/entity` + display): 3-е лицо — вертикальный щит, умбон вперёд, покрывает торс (`rot[90,0,0] t[3,3,-2] s1.0`);
+  1-е лицо — нижний-правый угол, прицел свободен (`rot[0,40,0] t[0,-8,-7] s1.05`, центр-покрытие 1%). **Нужен Java-wiring** (§3.11).
+- **Огнемёт/инокулятор:** ствол больше не поперёк экрана. 1-е лицо `rot[0,30,0] t[2,-2,1]` (огнемёт `s0.62`, инокулятор `s0.72`):
+  центр-покрытие прицела **94%→1%** и **30%→1%**. 3-е лицо `rot[0,20,-40]` — ствол вперёд-вниз (естественный хват).
+- **Lefthand = копия righthand.** Vanilla `ItemTransform.apply(flag=true)` сам зеркалит `ry/rz/tx`; прежняя
+  «пре-зеркальная» запись давала двойное зеркалирование (левая рука как правая). Исправлено во всех трёх моделях.
+- Проверено перспективным FPS-симулятором + точной vanilla-цепочкой 3-го лица (`04-artist/generators/item_hand_preview.py`),
+  D5 по всем трём geo — 0 мёртвых/0 Z-fight. Отдельный пакет: `deliverables/Carnis_ItemDisplay_Fix.zip` (+превью до/после).
 
 ## 5. Приёмка и коммиты
 

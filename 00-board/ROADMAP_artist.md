@@ -298,6 +298,21 @@
 > ZIP `Carnis_FleshAmalgam.zip` **36863 B**. Генераторы `flesh_amalgam.py` + `flesh_amalgam_preview.py`.
 > Отчёт `00-board/reports/artist_flesh_amalgam.md`. Превью `flesh_amalgam_overview.png` (6 панелей + позы slam/roar).
 
+> **ПОСАДКА ПРЕДМЕТОВ 2026-11-29 (правки Директора: щит/огнемёт/инокулятор, СДАНО, ждёт утверждения):**
+> Щит был **плоским 2D-спрайтом** (`item/generated`, `SinewShieldItem extends ShieldItem` без GeoItem-рендера) —
+> «как предмет в руке». Добавлена `models/item/sinew_shield.json` (`builtin/entity` + display): 3-е лицо — вертикальный
+> щит, умбон вперёд, покрывает торс (`rot[90,0,0] t[3,3,-2] s1.0`); 1-е лицо — нижний-правый угол, прицел свободен
+> (`rot[0,40,0] t[0,-8,-7] s1.05`). Огнемёт/инокулятор: ствол больше не поперёк экрана — 1-е лицо `rot[0,30,0] t[2,-2,1]`
+> (s0.62/0.72), центр-покрытие прицела **94%→1%** и **30%→1%**; 3-е лицо `rot[0,20,-40]` (ствол вперёд-вниз).
+> **Lefthand = копия righthand** (vanilla `ItemTransform.apply` сам зеркалит ry/rz/tx; прежняя «пре-зеркальная»
+> запись давала двойное зеркалирование — левая рука как правая; исправлено во всех трёх). Проверено перспективным
+> FPS-симулятором + точной vanilla-цепочкой 3-го лица (`item_hand_preview.py`, сверено по исходникам 1.20.1 + GeckoLib 4.4.4).
+> D5 по всем трём geo — Exit 0 (0/0). Генератор `master_overhaul_step6_rev2.py` обновлён (воспроизводит значения).
+> Handoff: +`models/item/sinew_shield.json` (109 ассетов), README §3.11/§4, ZIP **242551 B**, ссылок битых 0.
+> Отдельный пакет `Carnis_ItemDisplay_Fix.zip` (**77984 B**) + превью до/после. Отчёт `00-board/reports/artist_item_display_fix.md`.
+> **⚠️ Интегратору:** щит требует Java-wiring — `SinewShieldItem` → `GeoItem` + `initializeClient`/`GeoItemRenderer`
+> (паттерн `BioPurifierItem`, сохранив `extends ShieldItem`); без этого щит останется плоским спрайтом.
+
 **Что сделать:**
 
 1. **Единый реестр 16 существ** — `04-artist/creature_registry.md`: существо ·

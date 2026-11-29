@@ -79,6 +79,7 @@ SIMPLE = {
         ("animations/entity/scion_larva.animation.json", "animations/entity/brood_larva.animation.json"),
     ],
     "Carnis_MasterOverhaul_STEP5.zip": [
+        ("models/item/tendon_shield.json", "models/item/sinew_shield.json"),
         ("geo/entity/tendon_shield.geo.json", "geo/item/sinew_shield.geo.json"),
         ("textures/entity/tendon_shield.png", "textures/item/sinew_shield_geo.png"),
         ("textures/entity/tendon_shield_glowmask.png", "textures/item/sinew_shield_geo_glowmask.png"),
@@ -139,6 +140,7 @@ REWRITES = {
     "models/block/flesh_bulb_floor.json": [("carnis:block/meat_bulb", "carnis:block/flesh_bulb")],
     "models/block/flesh_bulb.json": [("carnis:block/meat_bulb", "carnis:block/flesh_bulb")],
     "models/item/flesh_bulb.json": [("carnis:block/meat_bulb_floor", "carnis:block/flesh_bulb_floor")],
+    "models/item/sinew_shield.json": [("carnis:item/tendon_shield", "carnis:item/sinew_shield_geo")],
     "models/item/bio_purifier.json": [("carnis:item/purifying_flamethrower", "carnis:item/bio_purifier")],
     "models/item/pneumatic_inoculator.json": [("carnis:item/pneumatic_inoculator", "carnis:item/pneumatic_inoculator_geo")],
     "models/block/tainted_sludge.json": [("carnis:block/infected_slime_still", "carnis:block/tainted_sludge_still")],
