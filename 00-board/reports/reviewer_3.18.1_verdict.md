@@ -1,11 +1,11 @@
-# Вердикт Ревизора · пакет 3.18.1 · sha256 `a9f3c8c4…`
+# Вердикт Ревизора · пакет 3.18.1 · sha256 `5b16828a…` (v2, после первого падения CI)
 
 **Кто:** Ревизор (роль совмещена с Интегратором в этой сессии, как в 3.18.0) · **Дата:** 2026-11-29 ·
 **Задача:** приёмка PATCH 3.18.1 — шесть замечаний владельца к 3.18.0 одним патчем; решения владельца (ask_user, 2026-11-29) выполнены буквально.
 **Пакет:** `01-coder/3.18.1/project-3.18.1-clean.zip`
 **Внешний манифест:** `01-coder/3.18.1/project-3.18.1-clean.manifest.txt` (1401 запись, `sha256sum -c` — 0 ошибок)
-**Размер:** 26 270 494 Б · **Файлов:** 1401 (zip-записей 1549: 1401 файл + 148 каталогов; дубликатов путей 0) · метки 1980-01-01, файлы 0644, каталоги 0755+S_IFDIR
-**sha256:** `a9f3c8c4fb7e4017fdf50676ee5f40c0538434a649dcf76b9fcdd7b7ce3f862a`
+**Размер:** 26 270 763 Б · **Файлов:** 1401 (zip-записей 1549: 1401 файл + 148 каталогов; дубликатов путей 0) · метки 1980-01-01, файлы 0644, каталоги 0755+S_IFDIR
+**sha256:** `5b16828a05c6eb179f69d369bc356133f474bdd4acd6fdb1b3aba8fe2bf6dc78` (после исправления erasure-конфликта `HiveEyeRenderer#render`; исходное `a9f3c8c4…` отклонено CI-сборкой, прогон 46259038347)
 **База:** принятый пакет `01-coder/3.18.0/project-3.18.0-clean.zip` — из него распакован чистый источник и наложены правки §2; процесс повторяет 3.11.1.
 
 # ПРИНЯТО
@@ -44,6 +44,10 @@
 **Ресурсы (4 новых):** `data/carnis/curios/slots/body.json`, `data/curios/tags/items/body.json`, `assets/carnis/textures/slot/empty_body_slot.png`, `assets/carnis/textures/gui/advancements/backgrounds/flesh_bg.png`.
 
 **Ресурсы (2 изменённых):** `data/carnis/curios/entities/player.json` (+`body`), `data/carnis/loot_tables/blocks/flesh_veins.json` (`pools: []`), `data/carnis/advancements/hive_first_block.json` (`display.background`).
+
+**Корректировка 2026-11-29 (после прогона 46259038347):** первый COMPILE упал —
+`HiveEyeRenderer.render(BlockEntity,…)` давал name clash по эразуре с
+`BlockEntityRenderer<HiveEyeBlockEntity>#render(...)` (ни то, ни другое не переопределяло). Исправлено: параметр теперь `HiveEyeBlockEntity` (подставленный T); мостовой метод генерирует компилятор. Пакет перевсобран тем же инструментом (`tools/package_3.18.1.py`), внешний манифест обновлён; внутренние и внешние sha256sum -c снова чисты, JSON 534/534 → 0 невалидных. Остальные 1388 записей побайтово прежние (changed: `HiveEyeRenderer.java`).
 
 ## 3. Не проверено / вне моей власти (игровой тест — за заказчиком; сборка — CI)
 
