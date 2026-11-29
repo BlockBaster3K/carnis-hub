@@ -53,11 +53,21 @@ print("=== жидкости и вёдра")
 for nm in ("infected_slime", "gastric_juice"):
     for kind, size in (("still", 16), ("flow", 32)):
         p = ART / f"textures/block/{nm}_{kind}.png"; im = Image.open(p).convert("RGBA")
-        ok = im.size == (size, size * 4)
+        frames = im.size[1] // size
+        ok = im.size[0] == size and im.size[1] == size * frames and frames >= 4
         alphas = sorted({q[3] for q in im.get_flattened_data()})
         mc = json.loads((ART / f"textures/block/{nm}_{kind}.png.mcmeta").read_text())
-        print(f"   {nm}_{kind}: {im.size} кадров {im.size[1]//size} alpha={alphas} frametime={mc['animation']['frametime']} {'OK' if ok else 'FAIL'}")
+        arr = np.array(im.convert("RGB"), dtype=float); a0 = arr[:size]
+        ix = np.abs(a0[:, 1:] - a0[:, :-1]).mean(); sx = np.abs(a0[:, 0] - a0[:, -1]).mean()
+        iy = np.abs(a0[1:] - a0[:-1]).mean(); sy = np.abs(a0[0] - a0[-1]).mean()
+        rx, ry = sx / max(ix, 1e-6), sy / max(iy, 1e-6)
+        step = np.mean([np.abs(arr[(f+1)*size:(f+2)*size] - arr[f*size:(f+1)*size]).mean() for f in range(frames-1)])
+        loop = np.abs(arr[0:size] - arr[(frames-1)*size:frames*size]).mean() / max(step, 1e-6)
+        print(f"   {nm}_{kind}: {im.size} кадров {frames} alpha={alphas} frametime={mc['animation']['frametime']} "
+              f"| шов X x{rx:.2f} Y x{ry:.2f} | цикл x{loop:.2f} {'OK' if ok else 'FAIL'}")
         if not ok or alphas != [255]: fail.append(f"{nm}_{kind}: размер/альфа")
+        if rx > 1.6 or ry > 1.6: fail.append(f"{nm}_{kind}: видимый шов (X x{rx:.2f}, Y x{ry:.2f})")
+        if loop > 1.3: fail.append(f"{nm}_{kind}: рывок на стыке цикла (x{loop:.2f})")
     b = Image.open(ART / f"textures/item/{nm}_bucket.png").convert("RGBA")
     alphas = sorted({q[3] for q in b.get_flattened_data()})
     used = len({q[:3] for q in b.get_flattened_data() if q[3] > 0})

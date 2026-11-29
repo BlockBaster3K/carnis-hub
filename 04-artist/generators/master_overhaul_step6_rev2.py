@@ -55,7 +55,7 @@ def paint(lookup, cubes, W, H, seed=11):
         for j in range(h):
             for i in range(w):
                 X, Y = u + i, v + j
-                n = noise2(X, Y, seed + hash(bn) % 17)
+                n = noise2(X, Y, seed + sum(bn.encode()) % 17)  # стабильный хэш (hash() рандомизируется между запусками)
                 t = max(0.0, min(1.0, base * 0.82 + 0.18 + n * 0.16))
                 idx = min(len(ramp) - 1, int(t * len(ramp)))
                 r, g, b = ramp[idx]
