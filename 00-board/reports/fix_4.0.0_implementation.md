@@ -10,8 +10,8 @@ IDENT/ключей автора; не PATCH/MINOR.
 
 **Пакет:** `01-coder/4.0.0/project-4.0.0-clean.zip`
 **Внешний манифест:** `project-4.0.0-clean.manifest.txt` · внутренний `MANIFEST.txt`
-**Размер:** 27 338 657 Б · **Файлов:** 1458 (zip-записей 1607: 1458 файлов + 149 каталогов, дубликатов путей 0)
-**sha256:** `2292e1bee3026f7ab58b74cbe908837750c10eee29c4e416089968a0da85c434`
+**Размер:** 2 7 3 3 8 6 5 3 · **Файлов:** 1458 (zip-записей 1607: 1458 файлов + 149 каталогов, дубликатов путей 0)
+**sha256:** `8a4b38af95461d5afd56b82c5585a012fc4e07bd1d7b89d505111abd13b7c30f`
 **База:** дерево 4.0.0 = дерево 3.18.4 (подготовленный, НЕ выпущенный пакет) + дельта MASTER OVERHAUL;
 3.18.4 включает 3.18.3 ⊆ 3.18.2 ⊆ всё ниже. 3.18.2/3.18.3/3.18.4 отдельно не пересобирались.
 
@@ -74,3 +74,24 @@ IDENT/ключей автора; не PATCH/MINOR.
 2. CI `build-jar` → резолвер возьмёт 4.0.0 → main → тег `v4.0.0` → Release;
 3. Проверка: `git ls-remote refs/tags/v4.0.0`, digest ассета, `mods.toml version="4.0.0"`.
 Выпускать 3.18.2/3.18.3/3.18.4 не нужно — 4.0.0 включает их содержимое.
+
+## Итерация 1 (2026-11-29, «выпускай») — CI run 46271844868 → FAILED (compile), исправлено
+
+Проталкнут пакет sha256 `2292e1be…` → CI `build-jar` (run 46271844868) отработал до `compileJava` и упал:
+
+```
+item/BoneScytheItem.java:14: error: cannot inherit from final ScytheItem
+item/OssifiedScytheItem.java:14: error: cannot inherit from final ScytheItem
+entity/ai/HivePhasing.java:95: error: cannot find symbol
+    symbol:   method getBlockPos()
+    location: variable mob of type Mob
+```
+
+Диагностика: `git fetch origin ci-log/46271844868-build` (ветка свода CI; `build_report.txt` = хвост gradle-лога).
+Три ошибки, все в новом/изменённом коде 4.0.0:
+
+1. `ScytheItem` был объявлен `final` — `BoneScytheItem`/`OssifiedScytheItem` наследуются от него. Фикс: `final` снят (`public class ScytheItem …`), поведение не меняется (внутренние не-`final`-методы и так были доступны наследникам по правилам Java; иерархия та же).
+2. `mob.getBlockPos()` — у `net.minecraft.world.entity.Mob` нет такого метода (у `BlockEntity` есть). Фикс: `mob.blockPosition()` (то же самое, что переживает все порты).
+
+Перепакет: новый sha256 `8a4b38af95461d5afd56b82c5585a012fc4e07bd1d7b89d505111abd13b7c30f` (27 338 653 Б, файлов на диске 1458), внутренний/внешний sha256sum -c 0 ошибок, JSON 557/557 валиден.
+Ожидание: повторный push → CI перезапустится автоматически (пути `01-coder/**`).
