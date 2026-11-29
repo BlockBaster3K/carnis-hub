@@ -144,15 +144,18 @@
 > алиасы mind_eye=hive_eye / nerve_moss=neural_moss, флаги), README_INTEGRATOR.md, SHA256SUMS.txt.
 > Всё свечение циан (проверено). Полный список работы — MANIFEST.md §5.
 
-> **MASTER OVERHAUL ШАГ 1 2026-11-28 (СДАН, ждёт утверждения):** регламент Директор+Reviewer,
-> строго пошагово ШАГ 1→7. Эмиссив: Директор решил (ask_user) — ВСЁ циан #00FFFF (приоритет над
-> Р-3 в тексте ТЗ; флаг Интегратору про glow_check). Three BlockEntity: nerve_pillar (35 кубов,
-> 16x16x48, витой ствол+рёбра+синапс), biome_heart (41 куб, 32^3, 4 камеры+артерии+якоря+клапаны),
-> nerve_dome (31 куб, 24x16x24, 6 арок+замковый камень+мембраны). Канон: 1.12.0 per-face UV,
-> плоть #542836→#D19082, кость #450911→#FFF8EA, inflate 0.02–0.04 уникальный, floating=[].
-> Гейты: D5 Exit 0 ×3, alpha_audit Exit 0, shade_audit Exit 0; glow_check неприменим (legacy A4-p7).
-> Анимации idle/overload (1.8.0, loop). Пакет Carnis_MasterOverhaul_STEP1.zip. Отчёт:
-> `00-board/reports/artist_master_overhaul_step1.md`. К ШАГУ 2 не приступать до утверждения.
+> **MASTER OVERHAUL ШАГ 1 2026-11-28 (v2 СДАН `ed5025e`; РЕВИЗИЯ rev2 heart+pillar, ждёт утверждения):**
+> регламент Директор+Reviewer, строго пошагово ШАГ 1→7. Эмиссив: Директор решил (ask_user) — ВСЁ циан
+> #00FFFF (приоритет над Р-3 в тексте ТЗ; флаг Интегратору про glow_check). Ревизия Директора: сердце →
+> вид текущего `pulsing_heart` из v3.18.0 (= «1.18.0», новейший тег; дерево = main), столп → органичный
+> хаос (не lego), большая непрерывная палитра Artist только для heart+pillar. **biome_heart rev2 (40 кубов,
+> 938 цв)** силуэт pulsing_heart (две доли+ядро+apex+мембрана flesh inf0.35+циан ихор-мешок+артерии);
+> **nerve_pillar rev2 (37 кубов, 800 цв)** витые джиттер-жилы+костяные кронштейны+синапс. **nerve_dome
+> оставлен v2 (31 куб)** — палитры Интегратора 1.18.0 в репо/дереве v3.18.0 НЕТ (ассета dome не существует),
+> запрос Директору (ask_user), не угадывать. Канон: 1.12.0 per-face UV, inflate 0.02–0.04 уникальный,
+> floating=[]. Гейты rev2: D5 Exit 0 ×3, alpha_audit Exit 0, shade_audit Exit 0; glow_check неприменим.
+> Генератор `master_overhaul_step1_rev2.py`. Пакет Carnis_MasterOverhaul_STEP1.zip (68997 B). Отчёт:
+> `00-board/reports/artist_master_overhaul_step1.md` §6. К ШАГУ 2 не приступать до утверждения.
 
 **Что сделать:**
 
