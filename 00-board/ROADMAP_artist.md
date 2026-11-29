@@ -196,6 +196,14 @@
 > Генератор `master_overhaul_step5.py`. Пакет Carnis_MasterOverhaul_STEP5.zip (15718 B). Отчёт:
 > `00-board/reports/artist_master_overhaul_step5.md`. К ШАГУ 6 не приступать до утверждения.
 
+> **MASTER OVERHAUL ШАГ 6 2026-11-28 (СДАН, ждёт утверждения):** инструменты+жидкости+вёдра. Палитры из jar
+> (bio_purifier/pneumatic_inoculator/tainted_sludge/gastric_acid). **purifying_flamethrower (24 куб)** дизельпанк
+> баки+латунные клапаны+2 ствола+сопло+фитиль+рукоять; **pneumatic_inoculator (18 куб)** цилиндр+колба+троакар+
+> датчик+T-поршень. Жидкости **infected_slime/gastric_juice** still+flow анимированные 16px + mcmeta; вёдра
+> (альфа бинаризована). Металл: зерно для top≤35%. Эмиссив циан. Гейты: D5 Exit 0 ×2, alpha Exit 0, shade Exit 0;
+> glow_check неприменим. Генератор `master_overhaul_step6.py`. Пакет Carnis_MasterOverhaul_STEP6.zip (27873 B).
+> Отчёт: `00-board/reports/artist_master_overhaul_step6.md`. К ШАГУ 7 не приступать до утверждения.
+
 **Что сделать:**
 
 1. **Единый реестр 16 существ** — `04-artist/creature_registry.md`: существо ·
