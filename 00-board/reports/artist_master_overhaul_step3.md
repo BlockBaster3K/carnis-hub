@@ -31,8 +31,9 @@
 jar): основание на земле → стебель нижний → стебель верхний (сдвиг) → изгиб под весом → **луковица
 свисает вбок** + низ луковицы + перемычка. Масштаб 0.4 от jar-floor → ~1/4 блока (h floor 4.8).
 - **meat_bulb_floor** (`hanging=false`): росток на земле, согнут весом, луковица свисает вбок.
-- **meat_bulb_ceiling** (`hanging=true`): **тот же росток зеркально** подвешен к потолку (крепление y16),
-  луковица свисает вниз под весом.
+- **meat_bulb_ceiling** (`hanging=true`): **ПРЯМАЯ** — вертикальный росток к потолку (y13–16), луковица
+  строго под ним, усики вниз; под гравитацией смотрит прямо, БЕЗ изгиба (правка Директора).
+**Эмиссив минимизирован** (правка Директора): один короткий тонкий шов-крест, **17 px** циана (было ~190).
 Превью показывает контур полного блока для масштаба.
 Blockstate `meat_bulb.json`: `hanging=false→floor`, `hanging=true→ceiling`. Item-model = floor.
 Эмиссивные швы циан (glowmask/_e).
@@ -56,13 +57,13 @@ Blockstate `meat_bulb.json`: `hanging=false→floor`, `hanging=true→ceiling`. 
 |---|---|---|
 | tendon_spikes | 1bb667ed1bda311b | 226cc002366c529a |
 | meat_bulb_floor | adeac9add043336b | 553debe74de0942f |
-| meat_bulb_ceiling | bd45367b51456080 | 553debe74de0942f |
+| meat_bulb_ceiling | d893e9c5a478f286 | 553debe74de0942f |
 
 - Block models: `04-artist/blockmodels/{tendon_spikes,meat_bulb_floor,meat_bulb_ceiling}.json` (+ item)
 - Blockstates: `04-artist/blockstates/{tendon_spikes,meat_bulb}.json`
 - Текстуры: `04-artist/textures/block/{tendon_spikes,meat_bulb}.png` (+ meat `_e`/`_glowmask`)
-- Превью: `{name}_preview.png` + `master_overhaul_step3_overview.png` (SHA c948f3ba459ba036)
-- Пакет: `04-artist/deliverables/Carnis_MasterOverhaul_STEP3.zip` (19255 B)
+- Превью: `{name}_preview.png` + `master_overhaul_step3_overview.png` (SHA 99ae5a2a5edb9540)
+- Пакет: `04-artist/deliverables/Carnis_MasterOverhaul_STEP3.zip` (18970 B) · meat glowmask SHA 723d1f575c95256d (17 px)
 - Генератор: `04-artist/generators/master_overhaul_step3.py`
 
 ## 4. Статус

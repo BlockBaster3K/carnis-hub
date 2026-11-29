@@ -176,7 +176,8 @@
 > совпадение с окостенелыми блоками), НАСТОЯЩИЕ острые шипы (основание→тонкое остриё, вверх; урон очевиден);
 > бюджет поднят с 6–8 до 11 по правке (остриё на каждый из 5 шипов). **meat_bulb — 2 вариации (по 6 elem),
 > РАЗМЕР ~1/4 блока, росток как в v3.18.0 (7 elem)**: floor — росток на земле согнут весом, луковица свисает
-> вбок; ceiling — тот же росток зеркально подвешен; blockstate hanging=false/true, flesh_bulb 32px + циан-швы. Гейты: alpha Exit 0, bounds 0, top-цвет ≤35%; D5/shade(entity)/glow_check НЕПРИМЕНИМЫ (честно).
+> вбок; ceiling — ПРЯМАЯ вниз (гравитация, без изгиба); эмиссив минимизирован (17 px циана); blockstate
+> hanging=false/true, flesh_bulb 32px. Гейты: alpha Exit 0, bounds 0, top-цвет ≤35%; D5/shade(entity)/glow_check НЕПРИМЕНИМЫ (честно).
 > Генератор `master_overhaul_step3.py`. Пакет Carnis_MasterOverhaul_STEP3.zip (19060 B). Отчёт:
 > `00-board/reports/artist_master_overhaul_step3.md`. К ШАГУ 4 не приступать до утверждения.
 
