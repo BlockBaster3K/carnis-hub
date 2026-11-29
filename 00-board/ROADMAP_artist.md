@@ -178,8 +178,15 @@
 > РАЗМЕР ~1/4 блока, росток как в v3.18.0 (7 elem)**: floor — росток на земле согнут весом, луковица свисает
 > вбок; ceiling — ПРЯМАЯ вниз (гравитация, без изгиба); эмиссив минимизирован (17 px циана); blockstate
 > hanging=false/true, flesh_bulb 32px. Гейты: alpha Exit 0, bounds 0, top-цвет ≤35%; D5/shade(entity)/glow_check НЕПРИМЕНИМЫ (честно).
-> Генератор `master_overhaul_step3.py`. Пакет Carnis_MasterOverhaul_STEP3.zip (19060 B). Отчёт:
+> Генератор `master_overhaul_step3.py`. Пакет Carnis_MasterOverhaul_STEP3.zip (18970 B). Отчёт:
 > `00-board/reports/artist_master_overhaul_step3.md`. К ШАГУ 4 не приступать до утверждения.
+
+> **MASTER OVERHAUL ШАГ 4 2026-11-28 (СДАН, ждёт утверждения):** моб **scion_larva (24 куба, 22–26 ✓,
+> ~0.6x0.4x1.2)**. Палитра зелёная из jar `brood_larva.png` (+ кость для серпов/гребня), legacy-оранж glow
+> заменён на циан. head+body_1..4+tail, серпы-мандибулы, 3 пары ног, спинной гребень, антенны. Анимации
+> idle/crawl/bite. Гейты: D5 Exit 0, alpha Exit 0, shade Exit 0 (16 цв 21.5%), floating=[]; glow_check
+> неприменим. Генератор `master_overhaul_step4.py`. Пакет Carnis_MasterOverhaul_STEP4.zip (8241 B). Отчёт:
+> `00-board/reports/artist_master_overhaul_step4.md`. К ШАГУ 5 не приступать до утверждения.
 
 **Что сделать:**
 
