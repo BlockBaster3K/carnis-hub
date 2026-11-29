@@ -48,7 +48,7 @@ fs.writeFileSync(path.join(tmp, 'entity-run.mjs'),
     .replace("from './OrbitControls.js'", `from ${JSON.stringify(pathToFileURL(path.join(tmp, 'OrbitControls-run.mjs')).href)}`));
 
 const dom = new JSDOM(fs.readFileSync(path.join(VIEWER, 'entity.html'), 'utf8'),
-  { url: 'http://localhost/viewer/entity.html#carnis_fleshborn' });
+  { url: 'http://localhost/viewer/entity.html?model=carnis_fleshborn' });
 const { window } = dom;
 Object.assign(globalThis, { window, document: window.document, history: window.history,
   location: window.location, innerWidth: 1280, innerHeight: 800, devicePixelRatio: 1,

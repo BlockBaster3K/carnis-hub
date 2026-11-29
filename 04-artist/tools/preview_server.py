@@ -2,7 +2,11 @@
 # -*- coding: utf-8 -*-
 """preview_server.py — статический сервер витрины Художника (зона 04-artist/).
 
-Отдаёт только файлы внутри 04-artist/ (без .git и чужих зон), редиректит / -> /viewer/.
+Отдаёт только файлы внутри 04-artist/ (без .git и чужих зон). Корень и /viewer/
+ведут на универсальную витрину с Плоторождённым: панель превью платформы
+открывает именно корень, поэтому точка входа обязана показывать текущую сдачу,
+а не старую страницу Нексуса (она осталась доступна по /viewer/index.html).
+
 Bind 0.0.0.0 для live-preview платформы. Без внешних зависимостей.
 
 Запуск: .venv/bin/python 04-artist/tools/preview_server.py [порт]
@@ -14,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]  # 04-artist/
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
+ENTRY = "/viewer/entity.html?model=carnis_fleshborn"
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -21,9 +26,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         super().__init__(*a, directory=str(ROOT), **k)
 
     def do_GET(self):
-        if self.path in ("/", ""):
+        if self.path.split("?")[0] in ("/", "", "/viewer", "/viewer/"):
             self.send_response(302)
-            self.send_header("Location", "/viewer/")
+            self.send_header("Location", ENTRY)
             self.end_headers()
             return
         super().do_GET()

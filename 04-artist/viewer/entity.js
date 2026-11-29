@@ -198,7 +198,7 @@ async function loadModel(name) {
     $('clip-len').textContent = ''; $('clip-loop').textContent = '';
     $('timeline').value = 0;
   }
-  history.replaceState(null, '', '#' + name);
+  history.replaceState(null, '', '?model=' + encodeURIComponent(name));
   $('loading').style.display = 'none';
 }
 
@@ -379,7 +379,9 @@ function tick() {
       o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length ? '' : ' (статика)'}`;
       sel.appendChild(o);
     }
-    const want = decodeURIComponent(location.hash.slice(1));
+    // ?model= надёжнее хэша: прокси превью может терять фрагмент URL
+    const want = new URLSearchParams(location.search).get('model')
+      || decodeURIComponent(location.hash.slice(1));
     const start = manifest.some((m) => m.name === want) ? want : manifest[0].name;
     sel.value = start;
     await loadModel(start);
