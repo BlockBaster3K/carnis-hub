@@ -1,62 +1,90 @@
-# Artist — CARNIS MASTER OVERHAUL · ШАГ 6: инструменты + жидкости + вёдра
+# Artist — CARNIS MASTER OVERHAUL · ШАГ 6 (rev2): инструменты + жидкости + вёдра
 
 **Дата:** 2026-11-28 · **Ветка:** `arena/cd54bfab-carnis-hub` · **Автор:** Carnis Artist
 **Регламент:** Директор + Lead Technical Reviewer, строго пошагово (ШАГ 1→7), утверждение после каждого шага.
 
-## 0. Палитры/эталоны — из release-jar v3.18.0 (по тому же пути)
+## 0. Правки Директора (rev2) — что исправлено
 
-| Объект | Источник (jar) |
-|---|---|
-| purifying_flamethrower | `geo/item/bio_purifier.geo.json` + `textures/item/bio_purifier.png` (дизельпанк сталь/латунь) |
-| pneumatic_inoculator | `geo/item/pneumatic_inoculator.geo.json` + `textures/item/pneumatic_inoculator_geo.png` |
-| infected_slime (fluid) | `tainted_sludge_still/flow.png` + mcmeta (анимированные полосы) |
-| gastric_juice (fluid) | `gastric_acid_still/flow.png` → анимированные 4-кадровые полосы 16×64 + mcmeta |
-| вёдра | `tainted_sludge_bucket.png` / `gastric_acid_bucket.png` (альфа бинаризована {0,255}) |
-
-Эталон: `04-artist/reference/integrator_3_18_0/`. Металл инструментов: доминанта jar-палитры 62–70% —
-добавлено **зерно металла** (смешивание с палитрой) для разброса top ≤35% (shade). Эмиссив циан (`cyan_all`):
-фитиль/сопло flamethrower, колба/датчик inoculator.
-
-## 1. Модели
-
-### 1.1 purifying_flamethrower (24 куба, бюджет 18–24 ✓)
-Дизельпанк: **бак-корпус** + боковые пластины + крышка → **пистолетная рукоять** + спуск → **бак давления**
-(2 кольца) → **сопло + фитиль** (циан) → **два ствола** (4 кольца каждый) → **латунные клапаны** (2) + топливоподача.
-
-### 1.2 pneumatic_inoculator (16–20 ✓, 18 кубов)
-**Цилиндр** + **троакар** (+остриё) → **колба** (+горлышко + жидкость, циан) → **датчик** (+циферблат) →
-**T-поршень** (шток + крестовина + 2 рукоятки) → рукоять + спуск + клапаны (2) + воротник + задняя крышка.
-
-### 1.3 Жидкости + вёдра
-- `infected_slime_still/flow.png` + `.mcmeta` (frametime 6, interpolate) — из jar tainted_sludge.
-- `gastric_juice_still/flow.png` + `.mcmeta` — 4-кадровые анимированные полосы 16×64 (скролл jar gastric_acid).
-- `infected_slime_bucket.png`, `gastric_juice_bucket.png` (item).
-
-## 2. Валидация (честно)
-
-| Гейт | flamethrower | inoculator | жидкости/вёдра |
-|---|---|---|---|
-| `geo_pairs_d5.py` | **Exit 0** (0/0) | **Exit 0** (0/0) | n/a (текстуры) |
-| `alpha_audit.py --require-binary` | **Exit 0** | **Exit 0** | **Exit 0** (ведро бинаризовано) |
-| `creature_shade_audit.py` | **Exit 0** (467 цв, 23.1%) | **Exit 0** (224 цв, 29.1%) | n/a (block/item вне entity-scope) |
-| floating / overflow | [] / False | [] / False | — |
-
-`glow_check.py` — НЕПРИМЕНИМ (legacy-scope). Конфликт Р-3/циан — флаг Интегратору.
-
-## 3. Артефакты и SHA256 (16)
-
-| Объект | geo | diffuse |
+| Замечание | Было (rev1) | Стало (rev2) |
 |---|---|---|
-| purifying_flamethrower | d5bc9ddacaddf777 | 57cb0dc3e17a2d66 |
-| pneumatic_inoculator | 6ebbad44a288ae32 | b5cad6c793c8b701 |
+| «оружие не должно быть разноцветным» | случайное «зерно металла» мешало палитру jar → пёстрая мешанина | **чистые рампы**: оружейная сталь + латунь + тёмная резина рукояти; яркость по граням (верх светлее, низ темнее) + мягкий низкочастотный шум ±4 |
+| «заражённая жидкость — бордовая, цвета плоти» | серая жижа из jar `tainted_sludge` | **бордовая рампа плоти** (84,40,54)→(196,126,119) |
+| «желудочная кислота — зелёная» | зелёная jar-текстура без анимации | **кислотная рампа** (30,58,12)→(156,255,112), анимация |
+| «вёдра простые, как ванильные» | сложные jar-иконки 64×64 (906 цветов, полупрозрачная альфа) | **простые 16×16**, 8 цветов, альфа {0,255}: дужка + ободок + трапеция + жидкость сверху |
+| «правильное положение в руке и перед экраном» | кость `item_root`, display-трансформов не было вовсе | кости **`root` (pivot 0,8,0) / `turbine` / `fuel_feed` / `pilot_light` / `piston`** как в jar + **item display JSON** (`builtin/entity`) для обеих рук, 1-го/3-го лица, GUI, ground, fixed, head |
 
-- `04-artist/models/{name}.geo.json`, `textures/{name}{,_e,_glowmask}.png`
-- `04-artist/textures/block/{infected_slime,gastric_juice}_{still,flow}.png(+.mcmeta)`, `textures/item/*_bucket.png`
-- Превью: `{name}_preview.png` + `master_overhaul_step6_overview.png` (SHA 375cfb4a3fa37ee7)
-- Пакет: `04-artist/deliverables/Carnis_MasterOverhaul_STEP6.zip` (27873 B)
-- Генератор: `04-artist/generators/master_overhaul_step6.py`
+## 1. Палитры — якоря из release-jar v3.18.0
 
-## 4. Статус
+- **Огнемёт** (`bio_purifier`): сталь (41,36,31)…(73,78,69)…(104,110,98); латунь (92,37,17)/(183,100,58)/(213,193,140)/(255,205,72); резина (67,52,43)-ramp.
+- **Инокулятор** (`pneumatic_inoculator_geo`): сталь (55,57,52)/(69,71,66)/(75,77,72)/(85,87,82)/(95,97,92) — все значения jar-точные; латунь (75,45,36)/(165,111,60)/(219,184,99)/(235,200,115); стекло (88,172,151)/(92,176,155).
+- Промежуточные ступени рамп получены интерполяцией между jar-якорями (для плавного объёма), новых «изобретённых» оттенков нет.
+- Эмиссив — **циан #00FFFF** (`cyan_all`): запальник и срез сопла огнемёта; жидкость колбы и циферблат инокулятора.
 
-**ШАГ 6 сдан.** Гейты применимые — Exit 0. Дашборд и отчёт опубликованы.
+## 2. Модели
+
+### 2.1 purifying_flamethrower — 24 куба (бюджет 18–24 ✓)
+Бак-корпус + 2 латунных бандажа + крышка + манометр → пистолетная рукоять (резина) + латунная пятка +
+спусковая скоба + спуск → ресивер → ствол + 3 кожуха + латунное дуло + сопло + **запальник** (циан) →
+нижняя топливная трубка + 2 хомута → **турбина** (корпус + вращающаяся крыльчатка) → топливный шланг → вентиль-маховик.
+
+### 2.2 pneumatic_inoculator — 18 кубов (бюджет 16–20 ✓)
+Цилиндр + 2 латунных бандажа → троакар + остриё + воротник → колба (стекло) + **видимая полоса жидкости** +
+крышка → рукоять (резина) + спуск → корпус датчика + циферблат (циан) → **T-поршень** (шток + крестовина + 2 латунные рукоятки) → задняя крышка.
+
+### 2.3 Жидкости и вёдра
+- `infected_slime_still.png` 16×64 (4 кадра), `infected_slime_flow.png` 32×128 (4 кадра) — бордо.
+- `gastric_juice_still.png` 16×64, `gastric_juice_flow.png` 32×128 — кислота.
+- Обе — `.mcmeta` `frametime 6, interpolate true` (конвенция jar), альфа 255, лёгкая детерминированная зернистость.
+- `infected_slime_bucket.png` / `gastric_juice_bucket.png` — 16×16, 8 цветов, альфа {0,255}.
+- Модели: `models/item/*_bucket.json` (`item/generated`), `models/block/{fluid}.json` (particle), `blockstates/{fluid}.json`.
+
+## 3. Посадка в руке и в GUI
+
+`models/item/{name}.json`, `parent: builtin/entity`, секция `display`:
+- **1-е/3-е лицо, обе руки** — трансформы взяты из jar (`bio_purifier`, `pneumatic_inoculator`), т.к. наша геометрия
+  повторяет их посадочные габариты и ориентацию (ствол/троакар по −Z, рукоять снизу). Масштаб инокулятора снижен
+  0.85→0.8 (3-е лицо) и 0.75→0.7 (1-е лицо) — модель длиннее jar на 2.4 ед. Translation левой руки зеркален по X.
+- **GUI** — рассчитан численно: силуэт вписан в **13.5 px** при боксе 16 px и **точно отцентрован**
+  (проекционный центр, не 3D-центр). Огнемёт `[18,112,0]`, инокулятор `[20,−62,−12]` — оба в профиль/диагональ, не «в торец».
+- **ground / fixed / head** добавлены (в rev1 отсутствовали).
+
+| Предмет | GUI габарит, px | Центр XY | 1-е лицо, габарит px |
+|---|---|---|---|
+| purifying_flamethrower | 13.5 × 7.7 | (0.00, 0.00) | 23.5 × 14.1 |
+| pneumatic_inoculator | 13.5 × 8.4 | (0.00, 0.00) | 17.0 × 9.9 |
+
+Анимации: `animation.purifying_flamethrower.idle/firing` (root, turbine, fuel_feed, pilot_light),
+`animation.pneumatic_inoculator.idle/fire` (root, piston) — **unknown_bones = []**.
+Визуальная проверка: `previews/step6_hand_display.png` (1-е лицо правая/левая, 3-е лицо, GUI).
+**Оговорка:** превью показывает трансформ в item-space без позы руки игрока; финальная сверка в игре — за Интегратором.
+
+## 4. Валидация (честно)
+
+| Гейт | Огнемёт | Инокулятор | Жидкости/вёдра |
+|---|---|---|---|
+| `geo_pairs_d5.py` | **Exit 0** (0 видимых / 0 мёртвых) | **Exit 0** (0/0) | n/a (текстуры) |
+| `alpha_audit.py --require-binary` | **Exit 0** | **Exit 0** | **Exit 0** |
+| `creature_shade_audit.py` | **Exit 0** — 85 цв, top **5.6%** | **Exit 0** — 93 цв, top **4.4%** | n/a (вне entity-scope) |
+| floating / UV overflow | [] / False | [] / False | — |
+| `step6_rev2_checks.py` (display/анимации/жидкости) | **Exit 0** | **Exit 0** | **Exit 0** |
+
+`glow_check.py` — НЕПРИМЕНИМ (legacy-scope 8 заражённых). Конфликт Р-3/циан — флаг Интегратору.
+
+## 5. Артефакты и SHA256 (16)
+
+| Объект | geo | diffuse | display | anim |
+|---|---|---|---|---|
+| purifying_flamethrower | f2ac044d2fb5ebc0 | 2de9f1b4d740c570 | 921a23eed098742e | 520bd89dd73134ac |
+| pneumatic_inoculator | 13688f1b8b8e9214 | 75865c7d9ccd377e | 552bff6ca223f335 | 93475ac31aa44943 |
+
+`infected_slime_still` f2434e4ef11a3bba · `gastric_juice_still` ccae219c3ae860d5 ·
+`infected_slime_bucket` a332900fd50c9419 · `gastric_juice_bucket` 4b32df06c88ee768 ·
+overview aa8e085f9a169f1d · hand-display e29aa32d67bf977c
+
+- Пакет: `04-artist/deliverables/Carnis_MasterOverhaul_STEP6.zip` (**28261 B**, rev2, geo/item + textures/item + models/item + animations/item)
+- Генераторы: `master_overhaul_step6_rev2.py`, `step6_rev2_preview.py`, `step6_rev2_checks.py` (rev1 `master_overhaul_step6.py` сохранён для истории)
+
+## 6. Статус
+
+**ШАГ 6 rev2 сдан**, замечания Директора закрыты. Гейты применимые — Exit 0.
 **Ожидаю утверждения Ревизора и Директора перед ШАГОМ 7** (neuro_resonator_armor). К ШАГУ 7 не приступаю.

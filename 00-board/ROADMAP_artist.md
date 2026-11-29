@@ -204,6 +204,15 @@
 > glow_check неприменим. Генератор `master_overhaul_step6.py`. Пакет Carnis_MasterOverhaul_STEP6.zip (27873 B).
 > Отчёт: `00-board/reports/artist_master_overhaul_step6.md`. К ШАГУ 7 не приступать до утверждения.
 
+> **ШАГ 6 rev2 2026-11-28 (правки Директора, СДАН):** (1) оружие перекрашено в ЧИСТЫЙ металл — рампы
+> оружейной стали + латуни + тёмной резины на якорях jar, без пёстрого «зерна» (top 5.6%/4.4%); (2) infected_slime
+> — БОРДОВАЯ рампа плоти, gastric_juice — ЗЕЛЁНАЯ кислотная; still 16×64 + flow 32×128, 4 кадра, mcmeta;
+> (3) вёдра — простые ванильные иконки 16×16, 8 цветов, альфа {0,255}; (4) посадка в руке/GUI: кости
+> root(0,8,0)/turbine/fuel_feed/pilot_light/piston как в jar + item display JSON (обе руки, 1-е/3-е лицо, GUI,
+> ground/fixed/head); GUI вписан в 13.5px и отцентрован численно; анимации idle/firing и idle/fire, unknown_bones=[].
+> Гейты: D5 Exit 0 ×2, alpha Exit 0, shade Exit 0, checks Exit 0. Пакет STEP6.zip (28261 B).
+> Превью посадки: `04-artist/previews/step6_hand_display.png`. Финальная сверка в игре — за Интегратором.
+
 **Что сделать:**
 
 1. **Единый реестр 16 существ** — `04-artist/creature_registry.md`: существо ·
