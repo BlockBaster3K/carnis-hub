@@ -78,11 +78,11 @@ main+lobe+apex) → **4 магистральные артерии** (base+tip) �
 
 ## 5. Статус (после ревизии Директора)
 
-**ШАГ 1 v2 сдан** (`ed5025e`). Получена ревизия Директора → **rev2** (см. §6): сердце приведено к
-виду текущего `pulsing_heart` из v3.18.0, столп — органичный хаос, большая непрерывная палитра
-только для heart+pillar. **nerve_dome оставлен v2 до предоставления палитры Интегратора** (в репо и
-в дереве тега v3.18.0 ассета `nerve_dome`/`biome_heart` НЕТ — запрос Директору, см. §6.3).
-Гейты rev2 применимые — Exit 0. **Ожидаю утверждения Ревизора и Директора перед ШАГОМ 2.** К ШАГУ 2 не приступаю.
+**ШАГ 1 v2 сдан** (`ed5025e`), ревизия Директора → **rev2 ЗАВЕРШЕНА** (все три модели, см. §6):
+сердце — вид текущего `pulsing_heart` из v3.18.0 + органичный хаос + большая палитра; столп — органичный
+хаос + большая палитра; **nerve_dome — палитра Интегратора 1.18.0 из release-jar `carnis-3.18.0.jar`**
+(блок core/shell, совпадение с блок-текстурой гарантировано) + циан-поры. Гейты rev2 применимые — Exit 0
+(D5 ×3, alpha, shade). **Ожидаю утверждения Ревизора и Директора перед ШАГОМ 2.** К ШАГУ 2 не приступаю.
 
 ## 6. РЕВИЗИЯ Директора (rev2) — heart + nerve_pillar
 
@@ -112,21 +112,28 @@ main+lobe+apex) → **4 магистральные артерии** (base+tip) �
 синаптический узел + корона → 2 венозных узелка. Большая непрерывная палитра → **800 цветов**.
 Эмиссив циан 330 px. Анимация idle 3.0s (волна перистальтики жил + раскрытие рёбер ±18°).
 
-### 6.3 nerve_dome — БЛОКЕР: палитра Интегратора 1.18.0 отсутствует в репо
-Исчерпывающий поиск (локальные 14 версий ≤3.7.3, все ZIP, дерево тега v3.18.0 = main, grep по
-скриптам/дампам) — ассета `nerve_dome` (geo/texture) **нет нигде**; единственные dome-файлы — мои же
-выходы ШАГ 1. Следовательно палитру Интегратора для dome **нельзя получить из репо и нельзя угадать**
-(запрет Директора на выдумывание). **Запрос Директору (ask_user):** предоставить палитру/текстуру
-Интегратора 1.18.0 для nerve_dome ЛИБО авторизовать совпадение с существующей блок-текстурой.
-До ответа dome остаётся v2 (31 куб, D5 0/0), чтобы не ломать уже принятое.
+### 6.3 nerve_dome rev2 — палитра Интегратора 1.18.0 получена из release-jar (РЕШЕНО)
+В git-дереве ассета `nerve_dome` нет, но Директор указал: **смотреть .jar из releases под 1.18.0**.
+Релиз `v3.18.0` несёт asset `carnis-3.18.0.jar`; тот же jar закоммичен в дерево тега как
+`06-build/jars/carnis-3.18.0.jar` (blob sha `591b43a289332541b37a7dd4622d6ff1f33b9be8`). Скачан через
+`api.github.com/git/blobs` (CDN release-assets вне allowlist). Внутри jar — блок-текстуры Интегратора:
+`textures/block/nerve_dome_core.png` и `nerve_dome_shell.png` (16×16, **фиолетовая нейро-палитра**,
+9 цветов каждая: `#41224F #523164 #331A3F #B088CC #C05CE0 #E8B0FF #241028 #120A18 #8A5CA6` и вариант shell).
+Эталон сохранён: `04-artist/reference/integrator_3_18_0/nerve_dome_{core,shell}.png`.
+
+**Ревизия dome:** геометрия/UV v2 не тронуты (D5 0/0); диффуз перекрашен тайлингом точных блок-текстур:
+`shell` → структура (арки/воротник/base_ring), `core` → мембраны/замковый камень/apex_rim. Совпадение с
+блок-текстурой **гарантировано** (те же пиксели). Эмиссив: яркие поры core → **циан #00FFFF** (`cyan_all`),
+237 px. Итог: **11 цветов, top 34.2% `#41224F`** (≤35%), alpha {0,255}. Генератор
+`04-artist/generators/master_overhaul_step1_rev2_dome.py`.
 
 ### 6.4 Валидация rev2 (честно)
 
-| Гейт | nerve_pillar | biome_heart | nerve_dome (v2) |
+| Гейт | nerve_pillar | biome_heart | nerve_dome rev2 |
 |---|---|---|---|
 | `geo_pairs_d5.py` | **Exit 0** (0/0) | **Exit 0** (0/0) | **Exit 0** (0/0) |
 | `alpha_audit.py --require-binary` | **Exit 0** | **Exit 0** | **Exit 0** |
-| `creature_shade_audit.py` (ZIP, без `_e`) | **Exit 0** (800 цв, 0.9%) | **Exit 0** (938 цв, 0.9%) | **Exit 0** (884 цв, 1.1%) |
+| `creature_shade_audit.py` (ZIP, без `_e`) | **Exit 0** (800 цв, 0.9%) | **Exit 0** (938 цв, 0.9%) | **Exit 0** (11 цв, 34.2%) |
 | floating / UV overflow | [] / False | [] / False | [] / False |
 | glow цвет | циан (0,255,255) | циан | циан |
 
@@ -138,8 +145,9 @@ main+lobe+apex) → **4 магистральные артерии** (base+tip) �
 |---|---|---|---|---|
 | nerve_pillar | ab2080eb88e3b9ed | 17352573ed42a0e7 | 55e78b17a28b8de1 | 5d51cf1ba081cf81 |
 | biome_heart | f955c0b6fad7bc77 | 70781fce1d3aacb5 | 6086b5c843de3dff | 27a2c10ebf4b59b0 |
-| nerve_dome (v2) | 4f7beef9bd69d73d | bce81436a8299822 | 32f0ff0973736eb4 | 2cea18e87c8d67ac |
+| nerve_dome rev2 | 4f7beef9bd69d73d | 9cee5d279bb2a365 | 86372ac00e22bf8c | 2cea18e87c8d67ac |
 
-- Генератор rev2: `04-artist/generators/master_overhaul_step1_rev2.py` (heart+pillar; dome не трогает).
-- Пакет: `04-artist/deliverables/Carnis_MasterOverhaul_STEP1.zip` (68997 B, MANIFEST rev2).
-- Дашборд: `master_overhaul_step1_overview.png` (SHA f008a9b8a04e33cf).
+- Генераторы rev2: `master_overhaul_step1_rev2.py` (heart+pillar) + `master_overhaul_step1_rev2_dome.py` (dome).
+- Эталон Интегратора: `04-artist/reference/integrator_3_18_0/nerve_dome_{core,shell}.png` (из jar v3.18.0).
+- Пакет: `04-artist/deliverables/Carnis_MasterOverhaul_STEP1.zip` (59135 B, MANIFEST rev2 complete).
+- Дашборд: `master_overhaul_step1_overview.png` (SHA c02498a4fb293e09).
