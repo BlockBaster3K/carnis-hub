@@ -168,8 +168,16 @@
 > хитин-конус+4-сегм игла+3 антенны, вибрация; **barbed_whip (27 куб)** кратер+5 плетей с крючьями, lash;
 > **hive_sentinel (36 куб)** сопло+4 трёхсегм створки, idle_closed/deploy/shoot. Эмиссив ВСЁ циан (sentinel
 > legacy-оранж заменён). Гейты: D5 Exit 0 ×4, alpha Exit 0, shade Exit 0; glow_check неприменим. Генератор
-> `master_overhaul_step2.py`. Пакет Carnis_MasterOverhaul_STEP2.zip (32463 B). Отчёт:
+> `master_overhaul_step2.py`. Пакет Carnis_MasterOverhaul_STEP2.zip (33051 B). Отчёт:
 > `00-board/reports/artist_master_overhaul_step2.md`. К ШАГУ 3 не приступать до утверждения.
+
+> **MASTER OVERHAUL ШАГ 3 2026-11-28 (СДАН, ждёт утверждения):** СТАТИЧНЫЕ блоки, БЕЗ GeckoLib, ванильный
+> Block Model JSON, tex 16/32. Палитры из jar v3.18.0: **tendon_spikes (7 elem, h11)** plate Y=0.02 +5内向них
+> шипов (±22.5°) + нить, палитра sinew_spikes 16px; **meat_bulb (6 elem, 10x12x10)** root+bulb+petal+3 усика,
+> палитра flesh_bulb 32px + циан-швы (glowmask/_e). Гейты: alpha Exit 0, bounds 0 нарушений, top-цвет ≤35%
+> (21.5%/5.7%); D5/shade(entity-scope)/glow_check НЕПРИМЕНИМЫ для static-блоков (честно). Blockstates+item
+> models. Генератор `master_overhaul_step3.py`. Пакет Carnis_MasterOverhaul_STEP3.zip (6114 B). Отчёт:
+> `00-board/reports/artist_master_overhaul_step3.md`. К ШАГУ 4 не приступать до утверждения.
 
 **Что сделать:**
 
