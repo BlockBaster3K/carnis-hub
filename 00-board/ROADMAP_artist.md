@@ -188,6 +188,14 @@
 > неприменим. Генератор `master_overhaul_step4.py`. Пакет Carnis_MasterOverhaul_STEP4.zip (8241 B). Отчёт:
 > `00-board/reports/artist_master_overhaul_step4.md`. К ШАГУ 5 не приступать до утверждения.
 
+> **MASTER OVERHAUL ШАГ 5 2026-11-28 (СДАН, ждёт утверждения):** 3D-предметы. Палитры из jar v3.18.0
+> (sinew_shield/bone_scythe/ossified_scythe/bone). **tendon_shield (15 куб)** костяные челюсти-обод+зубы+
+> тканевая пластина+умбон+рукоять; **bone_scythe (16 куб)** хребтовый shaft+3-звенное лезвие+зубы+плотяной
+> воротник; **ossified_scythe (24 куб)** хитин-чешуи+лезвие+counter-sickle+акульи зубы. Гейты: D5 Exit 0 ×3,
+> alpha Exit 0, shade Exit 0, floating=[]; эмиссив не задан ТЗ (glowmask пуст); glow_check неприменим.
+> Генератор `master_overhaul_step5.py`. Пакет Carnis_MasterOverhaul_STEP5.zip (15718 B). Отчёт:
+> `00-board/reports/artist_master_overhaul_step5.md`. К ШАГУ 6 не приступать до утверждения.
+
 **Что сделать:**
 
 1. **Единый реестр 16 существ** — `04-artist/creature_registry.md`: существо ·
