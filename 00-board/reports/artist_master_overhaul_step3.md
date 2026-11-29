@@ -1,5 +1,12 @@
 # Artist — CARNIS MASTER OVERHAUL · ШАГ 3 rev2: статичные блоки (БЕЗ GeckoLib)
 
+> **АДДЕНДУМ 2026-11-29 (упаковочный фикс при сборке мастер-handoff):** полный аудит внутренних ссылок
+> всех ZIP выявил, что `models/block/meat_bulb_{floor,ceiling}.json` ссылались на **несуществующие** текстуры
+> `carnis:block/meat_bulb_floor` / `carnis:block/meat_bulb_ceiling` (атлас один — `meat_bulb.png`).
+> Исправлено: обе модели → `carnis:block/meat_bulb`; генератор `master_overhaul_step3.py` получил параметр
+> `texname`; ZIP пересобран (**19145 B**), аудит ссылок — OK. Геометрия/UV не менялись. В мастер-пакете
+> модели уже под jar-именами `flesh_bulb` / `flesh_bulb_floor` со ссылкой `carnis:block/flesh_bulb`.
+
 **Дата:** 2026-11-28 · **Ветка:** `arena/cd54bfab-carnis-hub` · **Автор:** Carnis Artist
 **Регламент:** Директор + Lead Technical Reviewer, строго пошагово (ШАГ 1→7), утверждение после каждого шага.
 **Формат:** ванильный **Block Model JSON** (`elements` + `faces`), **без GeckoLib**.

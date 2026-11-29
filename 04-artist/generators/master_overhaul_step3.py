@@ -68,13 +68,14 @@ def face_uv(e, face, s):
     return [round(u1 * s, 2), round(v1 * s, 2), round(u2 * s, 2), round(v2 * s, 2)]
 
 
-def write_block(name, elements, texsize):
+def write_block(name, elements, texsize, texname=None):
     s = texsize / 16.0
     els = []
     for e in elements:
         ee = {"from": e["from"], "to": e["to"], "faces": {f: {"texture": "#all", "uv": face_uv(e, f, s)} for f in e["faces"]}}
         els.append(ee)
-    model = {"parent": "minecraft:block/block", "textures": {"particle": f"carnis:block/{name}", "all": f"carnis:block/{name}"}, "elements": els}
+    tn = texname or name  #FIX: текстура одна на обе вариации (meat_bulb.png), не per-variant
+    model = {"parent": "minecraft:block/block", "textures": {"particle": f"carnis:block/{tn}", "all": f"carnis:block/{tn}"}, "elements": els}
     (BM / f"{name}.json").write_text(json.dumps(model, ensure_ascii=False, indent=2))
 
 
@@ -126,7 +127,7 @@ def main():
     meat_glow(mb)
     TE, MF, MC = tendon_elements(), meat_floor_elements(), meat_ceiling_elements()
     write_block("tendon_spikes", TE, ts.size[0])
-    write_block("meat_bulb_floor", MF, 32); write_block("meat_bulb_ceiling", MC, 32)
+    write_block("meat_bulb_floor", MF, 32, texname="meat_bulb"); write_block("meat_bulb_ceiling", MC, 32, texname="meat_bulb")
     (BS / "tendon_spikes.json").write_text(json.dumps({"variants": {"": {"model": "carnis:block/tendon_spikes"}}}, indent=2))
     (BS / "meat_bulb.json").write_text(json.dumps({"variants": {
         "hanging=false": {"model": "carnis:block/meat_bulb_floor"},
