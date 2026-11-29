@@ -222,6 +222,16 @@
 > shade Exit 0 (5.8%/4.9%), checks Exit 0. Пакет STEP6.zip (38304 B). Превью: `step6_fluids_buckets_rev3.png`,
 > `step6_buckets_rev3_compare.png`. Генератор `master_overhaul_step6_rev3.py`.
 
+> **ХОТФИКС nerve_moss 2026-11-28 (СДАН, до ШАГА 7):** Директор из игры — «текстура прозрачная, видно мир».
+> Диагноз: carpet_substrate.up 95/256 текселей alpha=0 (37%), down 16/64, всего 111/578 рабочих UV (19.2%);
+> плюс ковёр и 4 элемента не пересекались по AABB (парили, держал inflate). Исправлено: верх ковра — сплошной
+> БЕСШОВНЫЙ мох с нервными жилами (палитра та же), низ/торцы и весь атлас alpha=255 (чинит и ванильный
+> fallback), элементы опущены до реального перекрытия, inflate уникальный. Размеры кубов, UV-раскладка и
+> glowmask (37 циан-px) НЕ менялись → drop-in замена. Гейты: D5 Exit 0, alpha Exit 0, floating=[], прозрачных
+> в рабочих UV 0/578, шов X ×0.15/Y ×1.07, top 15.6%. Обход всех гео-ассетов: дыр больше нет.
+> Пакет `Carnis_Hotfix_NerveMoss.zip` (5056 B), отчёт `00-board/reports/artist_hotfix_nerve_moss.md`,
+> превью `nerve_moss_hotfix.png`. Интегратору: перезаписать geo/block + textures/block (jar-имя neural_moss).
+
 **Что сделать:**
 
 1. **Единый реестр 16 существ** — `04-artist/creature_registry.md`: существо ·
