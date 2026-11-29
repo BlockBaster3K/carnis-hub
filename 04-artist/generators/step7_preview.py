@@ -47,7 +47,7 @@ def main():
         panels.append((im, lab))
     W, H = 3 * S + 40, 2 * (S + 46) + 40
     OV = Image.new("RGB", (W, H), (14, 12, 18)); d = ImageDraw.Draw(OV)
-    d.text((10, 12), "ШАГ 7 — neuro_resonator_armor: 84 куба, inflate 0.28–0.37, Z-fighting 0, циан-эмиссив, D5 0/0",
+    d.text((10, 12), "ШАГ 7 rev3 — neuro_resonator_armor: 88 кубов, покрытие тела 100%, Z-fight 0, циан, D5 0/0",
            fill=(235, 225, 225), font=FB)
     for i, (im, lab) in enumerate(panels):
         x, y = 10 + (i % 3) * (S + 10), 40 + (i // 3) * (S + 46)

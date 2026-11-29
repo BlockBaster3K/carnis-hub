@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Лист детализации текстур ШАГ 7 rev2: атлас + крупные кропы по материалам."""
+"""Лист детализации текстур ШАГ 7 rev3: атлас + крупные кропы по материалам."""
 import json
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -29,7 +29,7 @@ def main():
     Z = 384; CW = 300
     sheet = Image.new("RGB", (Z + CW + 40, max(Z + 60, sum(c.size[1] + 24 for c, _ in crops) + 60)), (14, 12, 18))
     d = ImageDraw.Draw(sheet)
-    d.text((10, 12), "ШАГ 7 rev2 — детализация текстур: 750 цветов, top 4.2%, монотонности нет",
+    d.text((10, 12), "ШАГ 7 rev3 — детализация текстур: 749 цветов, top 4.8%, монотонности нет",
            fill=(235, 225, 225), font=FB)
     sheet.paste(tex.resize((Z, Z), Image.NEAREST), (10, 44))
     d.text((10, Z + 50), "атлас 128×128 (UV упакован без пересечений)", fill=(180, 220, 225), font=F)
