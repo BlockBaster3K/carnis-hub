@@ -144,6 +144,16 @@
 > алиасы mind_eye=hive_eye / nerve_moss=neural_moss, флаги), README_INTEGRATOR.md, SHA256SUMS.txt.
 > Всё свечение циан (проверено). Полный список работы — MANIFEST.md §5.
 
+> **MASTER OVERHAUL ШАГ 1 2026-11-28 (СДАН, ждёт утверждения):** регламент Директор+Reviewer,
+> строго пошагово ШАГ 1→7. Эмиссив: Директор решил (ask_user) — ВСЁ циан #00FFFF (приоритет над
+> Р-3 в тексте ТЗ; флаг Интегратору про glow_check). Three BlockEntity: nerve_pillar (35 кубов,
+> 16x16x48, витой ствол+рёбра+синапс), biome_heart (41 куб, 32^3, 4 камеры+артерии+якоря+клапаны),
+> nerve_dome (31 куб, 24x16x24, 6 арок+замковый камень+мембраны). Канон: 1.12.0 per-face UV,
+> плоть #542836→#D19082, кость #450911→#FFF8EA, inflate 0.02–0.04 уникальный, floating=[].
+> Гейты: D5 Exit 0 ×3, alpha_audit Exit 0, shade_audit Exit 0; glow_check неприменим (legacy A4-p7).
+> Анимации idle/overload (1.8.0, loop). Пакет Carnis_MasterOverhaul_STEP1.zip. Отчёт:
+> `00-board/reports/artist_master_overhaul_step1.md`. К ШАГУ 2 не приступать до утверждения.
+
 **Что сделать:**
 
 1. **Единый реестр 16 существ** — `04-artist/creature_registry.md`: существо ·
