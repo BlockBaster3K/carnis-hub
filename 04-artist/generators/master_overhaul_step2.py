@@ -56,29 +56,50 @@ def C(cubes, bone, o, s, mat, parent, pivot=None, rot=None):
                       origin=[round(x, 3) for x in o], size=[round(x, 3) for x in s], mat=mat, rot=rot))
 
 
-# ===================== ALL_SEEING_EYE (эталон hive_eye.geo + 3-е веко) =====================
+# ============ ALL_SEEING_EYE — ПРОДВИНУТАЯ эволюция Ока Разума (НЕ копия hive_eye) ============
+# Око Разума (hive_eye) — ранний простой орган. Всевидящее Око — будущая эволюция: тяжёлый
+# бронированный постамент, мощный ствол с костяным позвонком, 4 костяных руки-клетки над большим
+# яблоком, корона шипов, 3 века, боковые сенсоры. Самостоятельный силуэт, круче раннего ока.
 def build_all_seeing_eye():
-    rng = random.Random(2001); cubes = []; groups = []
-    ref = json.load(open(REF / "geo_entity_hive_eye.geo.json"))["minecraft:geometry"][0]
-    MATBY = {"root": "eye_body", "root_tendrils": "eye_body", "optic_trunk_base": "eye_body",
-             "optic_trunk_mid": "eye_body", "eye_socket": "eye_body", "bone_bracket_l": "bone",
-             "bone_bracket_r": "bone", "eyelid_upper": "eye_body", "eyelid_lower": "eye_body",
-             "eyeball": "iris", "pupil_fissure": "eye_body"}
-    for b in ref["bones"]:
-        groups.append((b["name"], b.get("parent"), b.get("pivot", [0, 0, 0])))
-        for i, c in enumerate(b.get("cubes", [])):
-            o = [v + jit(rng, 0.15) for v in c["origin"]]
-            C(cubes, f'{b["name"]}_c{i}', o, c["size"], MATBY[b["name"]], b["name"], pivot=b.get("pivot"))
-    # третье (мигательное) веко — сбоку, перекрывает socket
-    groups.append(("eyelid_side", "eye_socket", [-4, 16, -4]))
-    C(cubes, "eyelid_side_c0", [-4.6 + jit(rng, .2), 13.5, -4.4], [1.6, 6, 1.4], "eye_body", "eyelid_side", pivot=[-4, 16, -4])
+    rng = random.Random(2001); cubes = []; groups = [("eye_root", None, [0, 0, 0])]; R = "eye_root"
+    C(cubes, "pedestal_base", [-8, 0, -8], [16, 3, 16], "eye_body", R)
+    for i in range(4):
+        a = math.radians(i * 90 + 45); gx, gz = math.cos(a), math.sin(a)
+        C(cubes, f"root_tendril_{i}", [gx * 6 - 1.2, 0.5, gz * 6 - 1.2], [2.4, 2.5, 2.4], "eye_body", R)
+    C(cubes, "stalk_base", [-3 + jit(rng, .2), 3, -3 + jit(rng, .2)], [6, 5, 6], "eye_body", R)
+    C(cubes, "stalk_ring", [-3.5, 7, -3.5], [7, 2, 7], "bone", R)
+    C(cubes, "stalk_mid", [-2.5 + jit(rng, .2), 8.5, -2.5 + jit(rng, .2)], [5, 6, 5], "eye_body", R)
+    # 4 костяных руки-клетки, изгибаются над яблоком (орбита-эволюция)
+    for i in range(4):
+        a = math.radians(i * 90 + 45); gx, gz = math.cos(a), math.sin(a)
+        G = f"orbit_arm_{i}"; groups.append((G, R, [gx * 3, 12, gz * 3])); pv = [gx * 3, 12, gz * 3]
+        C(cubes, f"orbit_arm_{i}_base", [gx * 3 - 1.5, 11, gz * 3 - 1.5], [3, 5, 3], "bone", G, pivot=pv)
+        C(cubes, f"orbit_arm_{i}_mid", [gx * 5.5 - 1.5, 14, gz * 5.5 - 1.5], [3, 5, 3], "bone", G, pivot=pv)
+        C(cubes, f"orbit_arm_{i}_tip", [gx * 3.5 - 1, 18, gz * 3.5 - 1], [2, 5, 2], "bone", G, pivot=pv)
+    # большое яблоко + радужка + зрачок
+    C(cubes, "eyeball", [-4.5, 13, -4.5], [9, 9, 9], "iris", R, pivot=[0, 17, 0])
+    C(cubes, "iris_plate", [-3, 15, -5.2], [6, 6, 1.2], "iris", R, pivot=[0, 17, 0])
+    C(cubes, "iris_rim", [-3.5, 14.5, -5.0], [7, 7, 0.8], "bone", R, pivot=[0, 17, 0])
+    C(cubes, "pupil_fissure", [-0.8, 15.5, -5.6], [1.6, 5, 0.8], "eye_body", R, pivot=[0, 17, 0])
+    # 3 века
+    C(cubes, "eyelid_upper", [-4.5, 20, -5.6], [9, 3, 1.5], "eye_body", R, pivot=[0, 21, -4])
+    C(cubes, "eyelid_lower", [-4.5, 12, -5.6], [9, 3, 1.5], "eye_body", R, pivot=[0, 13, -4])
+    C(cubes, "eyelid_side", [-5.2, 14, -4.5], [1.5, 7, 1.5], "eye_body", R, pivot=[-4.5, 17, -4])
+    # корона шипов (эволюция) + тыльный шип + боковые сенсоры
+    for i in range(4):
+        a = math.radians(i * 90 + 20); gx, gz = math.cos(a), math.sin(a)
+        C(cubes, f"crown_spike_{i}", [gx * 2 - 0.7, 21, gz * 2 - 0.7], [1.4, 4, 1.4], "bone", R)
+    C(cubes, "back_spike", [-0.7, 18, 4], [1.4, 4, 1.4], "bone", R)
+    C(cubes, "sensor_l", [-5.4, 16, -2], [1.4, 1.4, 1.4], "eye_body", R)
+    C(cubes, "sensor_r", [4.0, 16, -2], [1.4, 1.4, 1.4], "eye_body", R)
     return cubes, groups, 128
 
 
 def eye_ops():
-    return [("rect", "pupil_fissure_c0", "north", 0.1, 0.1, 0.8, 0.8),
-            ("rect", "pupil_fissure_c1", "north", 0.2, 0.1, 0.6, 0.8),
-            ("rect", "eyeball_c1", "north", 0.3, 0.3, 0.4, 0.4)]
+    return [("rect", "pupil_fissure", "north", 0.1, 0.05, 0.8, 0.9),
+            ("rect", "iris_plate", "north", 0.35, 0.35, 0.3, 0.3),
+            ("rect", "sensor_l", "west", 0.1, 0.1, 0.8, 0.8),
+            ("rect", "sensor_r", "east", 0.1, 0.1, 0.8, 0.8)]
 
 
 def eye_anims():

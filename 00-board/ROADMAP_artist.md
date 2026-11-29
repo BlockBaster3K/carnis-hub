@@ -163,7 +163,8 @@
 > `carnis-3.18.0.jar` (Директор: «по тому же пути найди палитры блоков со своей палитрой»): all_seeing_eye
 > (блок+iris, геометрия-эталон hive_eye.geo), barbed_whip (thorn_whip+tip), hive_sentinel (entity 7цв),
 > watch_needle (канон-блок living_flesh/bone/sinew). Эталон `04-artist/reference/integrator_3_18_0/`.
-> **all_seeing_eye (31 куб)** ствол+костяной обод+яблоко+3 века, саккады+blink; **watch_needle (28 куб)**
+> **all_seeing_eye (34 куб)** — ПРОДВИНУТАЯ эволюция, ОТЛИЧАЕТСЯ от раннего Ока Разума (hive_eye):
+> постамент+бронир.ствол+4 костяных руки-клетки+корона шипов+3 века+сенсоры, саккады+blink; **watch_needle (28 куб)**
 > хитин-конус+4-сегм игла+3 антенны, вибрация; **barbed_whip (27 куб)** кратер+5 плетей с крючьями, lash;
 > **hive_sentinel (36 куб)** сопло+4 трёхсегм створки, idle_closed/deploy/shoot. Эмиссив ВСЁ циан (sentinel
 > legacy-оранж заменён). Гейты: D5 Exit 0 ×4, alpha Exit 0, shade Exit 0; glow_check неприменим. Генератор

@@ -12,7 +12,7 @@
 
 | Объект ШАГ 2 |_own palette_ | Источник (jar) |
 |---|---|---|
-| all_seeing_eye | да | `textures/block/all_seeing_eye.png` (7 цв) + `all_seeing_eye_iris.png` (7 цв); геометрия-эталон `geo/entity/hive_eye.geo.json` (30 кубов); кость `biomass_remains_bone.png` |
+| all_seeing_eye | да | `textures/block/all_seeing_eye.png` (7 цв) + `all_seeing_eye_iris.png` (7 цв); кость `biomass_remains_bone.png`. Геометрия — САМОСТОЯТЕЛЬНАЯ продвинутая (НЕ копия hive_eye, см. §2.1) |
 | watch_needle | нет своей → канон-блок | `living_flesh_0.png` (плоть), `biomass_remains_bone.png` (хитин/кость), `sinew_spikes.png` (игла) |
 | barbed_whip | да | `textures/block/thorn_whip.png` (8 цв) + `thorn_whip_tip.png` (10 цв, крючья) |
 | hive_sentinel | да | `textures/entity/hive_sentinel.png` (7 цв = плоть-рампа); хитин `ossified_flesh_0.png`, сенсоры `hive_membrane.png` |
@@ -30,11 +30,15 @@
 
 ## 2. Модели
 
-### 2.1 all_seeing_eye — Всевидящее Око (31 куб, бюджет 30–36 ✓)
-Силуэт по эталону `hive_eye.geo`: корневое гнездо+ободок → 4 корневых щупальца → оптический ствол
-(base+mid) → глазница → **костяной обод-орбита** (2 кронштейна ×3) → **глазное яблоко** (iris) →
-**3 века** (верхнее/нижнее/мигательное боковое) → зрачная щель (циан). Анимации: `idle` 4.0s саккады
-(резкие повороты яблока), `blink` 0.5s (3 века). Эмиссив циан 12 px (зрачок).
+### 2.1 all_seeing_eye — Всевидящее Око (34 куба, бюджет 30–36 ✓) — ПРОДВИНУТАЯ ЭВОЛЮЦИЯ
+**Директор: Око Разума (hive_eye/mind_eye) и Всевидящее Око — РАЗНЫЕ модели.** Око Разума — ранний
+простой орган улья; Всевидящее Око — дальнейшая, будущая эволюция, «круче». Поэтому силуэт НЕ копия
+hive_eye, а самостоятельный продвинутый: **тяжёлый бронированный постамент** + 4 корневых щупальца →
+**мощный ствол с костяным позвонком** → **4 костяных руки-клетки**, изгибающиеся над большим яблоком
+(орбита-эволюция вместо 2 простых кронштейнов) → **большое яблоко** (iris) + радужная пластина +
+костяной обод радужки + зрачная щель (циан) → **3 века** → **корона из 4 шипов** + тыльный шип +
+2 боковых сенсора. Анимации: `idle` 4.0s саккады, `blink` 0.5s (3 века). Эмиссив циан 7 px.
+Сравнение ранний/продвинутый: превью `all_seeing_eye_preview.png` (силуэт явно сложнее hive_eye).
 
 ### 2.2 watch_needle — Сторожевая Игла (28 кубов, бюджет 24–30 ✓, 12×12 h40)
 Корневое гнездо+4 лопасти → **хитин-конус** (2 яруса) → **4-сегментная игла** (сужение 6→5→4→3) +
@@ -57,7 +61,7 @@
 |---|---|---|---|---|
 | `geo_pairs_d5.py` | **Exit 0** (0/0) | **Exit 0** (0/0) | **Exit 0** (0/0) | **Exit 0** (0/0) |
 | `alpha_audit.py --require-binary` | **Exit 0** | **Exit 0** | **Exit 0** | **Exit 0** |
-| `creature_shade_audit.py` (ZIP, без `_e`) | **Exit 0** (21 цв, 25.5%) | **Exit 0** (597 цв, 8.6%) | **Exit 0** (12 цв, 31.9%) | **Exit 0** (1068 цв, 15.7%) |
+| `creature_shade_audit.py` (ZIP, без `_e`) | **Exit 0** (21 цв, 14.5%) | **Exit 0** (597 цв, 8.6%) | **Exit 0** (12 цв, 31.9%) | **Exit 0** (1068 цв, 15.7%) |
 | floating / UV overflow | [] / False | [] / False | [] / False | [] / False |
 | glow цвет | циан | циан | циан | циан |
 
@@ -68,14 +72,14 @@
 
 | Модель | geo | diffuse | glowmask | animation |
 |---|---|---|---|---|
-| all_seeing_eye | 97bc867e02829106 | 3630e935d85e4f54 | 7b3cd0960f056260 | af8a3044d921ec4a |
+| all_seeing_eye | cd49e69562b7bfb8 | d7754910d92f25fa | a8567351a61f5890 | af8a3044d921ec4a |
 | watch_needle | 186210ace3c4431f | d9ae812fb5c203ef | f9ab4ab9f7fa0f6c | 6e26bbd071537f47 |
 | barbed_whip | 600210ee42121034 | d4d14894e71867ed | fe3e65b54dba5a2e | ce3f3e9a1b7f4669 |
 | hive_sentinel | 6222d5386d03e7e2 | f1fcadb0c91f9415 | 09d5004f39397c36 | 6fdf7b201e323f34 |
 
 - Модели/текстуры/анимации: `04-artist/{models,textures,animations}/{name}.*`
-- Дашборды: `04-artist/previews/{name}_preview.png` + `master_overhaul_step2_overview.png` (SHA fbf4e2259b46572d)
-- Пакет: `04-artist/deliverables/Carnis_MasterOverhaul_STEP2.zip` (32463 B, mod-layout)
+- Дашборды: `04-artist/previews/{name}_preview.png` + `master_overhaul_step2_overview.png` (SHA d5f699ad15cd8469)
+- Пакет: `04-artist/deliverables/Carnis_MasterOverhaul_STEP2.zip` (33051 B, mod-layout)
 - Генератор: `04-artist/generators/master_overhaul_step2.py` · дашборд: `step2_preview.py`
 
 ## 5. Статус
