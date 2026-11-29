@@ -11,8 +11,10 @@ format_version 1.12.0, Per-Face UV, атлас 64² (тексель 1:1), 45–5
   мышечные волокна  #542836 (84,40,54) → #682F40 (104,47,64)
   натянутые связки  #C47E77 (196,126,119)
   кость             минеральный градиент: тёмное основание → светлое лезвие
-ЭМИССИВ строго Р-3 #FF5C39 (255,92,57): вертикальная лицевая расщелина,
-межпозвоночные синапсы на спине, светящиеся желоба вдоль клинков. Циана НЕТ.
+ЭМИССИВ строго ЦИАН #00FFFF (0,255,255): вертикальная лицевая расщелина,
+межпозвоночные синапсы на спине, светящиеся желоба вдоль клинков. Р-3 больше
+НЕ применяется — директива Директора 2026-11-29 перевела Плоторождённого на
+циан, единый с волной 2 и Нексусом.
 
 ГЕОМЕТРИЯ. Наклон корпуса/конечностей задаётся ТОЛЬКО анимацией: geo_pairs_d5
 строит AABB без учёта rotation костей, поэтому покоящаяся геометрия осевая,
@@ -46,7 +48,7 @@ NAME = "carnis_fleshborn"
 IDENT = "geometry.carnis_fleshborn"
 SEED = 5601
 TS = 64
-R3 = (255, 92, 57)
+CYAN = (0, 255, 255)   # директива 2026-11-29: был Р-3 (255,92,57)
 P = "animation.carnis_fleshborn."
 
 # ─────────────────────────── палитра ТЗ ───────────────────────────
@@ -239,8 +241,8 @@ def paint(lookup, cubes, W, H, seed):
 
 
 def ops():
-    """Эмиссив строго Р-3: расщелина лица, синапсы спины, желоба клинков."""
-    o = all_faces("face_slit", col="r3", inset=0.05)
+    """Эмиссив строго циан: расщелина лица, синапсы спины, желоба клинков."""
+    o = all_faces("face_slit", col="cyan", inset=0.05)
     o += [R(f"synapse_{i}", f, 0.0, 0.0, 1.0, 1.0) for i in (1, 2)
           for f in ("south", "up", "down", "east", "west")]
     o += [R(f"blade_groove_{s}", f, 0.0, 0.0, 1.0, 1.0) for s in ("l", "r")
@@ -251,7 +253,9 @@ def ops():
           R("vertebra_upper", "south", 0.1, 0.2, 0.8, 0.6)]
     # кромки серпов — светлая полировка не светится, только желоб; кромка подсветлена
     o += [R(f"sickle_{s}_1", "north", 0.2, 0.05, 0.6, 0.9) for s in ("l", "r")]
-    return o
+    # хелперы wave2_lib по умолчанию ставят тег r3 — нормализуем ВСЕ операции
+    # в циан, чтобы цвет не зависел от дефолтов чужой библиотеки
+    return [(*op[:-1], "cyan") for op in o]
 
 
 # ─────────────────────────── анимации (20 fps) ───────────────────────────
@@ -547,11 +551,11 @@ def build_one(verbose=True):
 
 
 def gr_glow(lookup, oplist, W, H):
-    """Эмиссив строго Р-3 (без циана) — своя маска, не wave2_lib.emissive."""
+    """Эмиссив строго циан (без Р-3) — своя маска, не wave2_lib.emissive."""
     e = F.new_glow(W, H)
     ep = e.load()
     for op in oplist:
-        assert op[-1] == "r3", f"не-Р-3 операция в маске Плоторождённого: {op}"
+        assert op[-1] == "cyan", f"не-циан операция в маске Плоторождённого: {op}"
         if op[0] == "rect":
             _, bn, f, fx, fy, fw, fh, _c = op
             if (bn, f) not in lookup:
@@ -562,7 +566,7 @@ def gr_glow(lookup, oplist, W, H):
             for yy in range(y0, y0 + max(1, int(fh * h))):
                 for xx in range(x0, x0 + max(1, int(fw * w))):
                     if 0 <= xx < W and 0 <= yy < H:
-                        ep[xx, yy] = R3 + (255,)
+                        ep[xx, yy] = CYAN + (255,)
         elif op[0] == "line":
             _, bn, f, fx, fy0, fy1, _c = op
             if (bn, f) not in lookup:
@@ -571,13 +575,13 @@ def gr_glow(lookup, oplist, W, H):
             xx = u + int(fx * w)
             for yy in range(v + int(fy0 * h), v + int(fy1 * h)):
                 if 0 <= xx < W and 0 <= yy < H:
-                    ep[xx, yy] = R3 + (255,)
+                    ep[xx, yy] = CYAN + (255,)
     return e
 
 
 def ok(r):
     return (not r["overflow"] and r["overlap"] == 0 and r["dead"] == 0 and r["zfight"] == 0
-            and r["floating"] == 0 and not r["unknown"] and r["glow_colors"] == {R3}
+            and r["floating"] == 0 and not r["unknown"] and r["glow_colors"] == {CYAN}
             and r["glow_px"] > 0 and r["colors"] >= 7 and r["top"] <= 0.35
             and r["off_grid"] == 0 and r["open_loop"] == 0 and r["ts"] == 64
             and 45 <= r["cubes"] <= 55 and 1.9 <= r["height"] <= 2.15
@@ -604,7 +608,8 @@ def build_package():
            "  arm_*_shoulder -> elbow -> hand_*_blade -> blade_*}; pelvis -> leg_*_thigh ->",
            "  knee -> foot -> spur_*.",
            "Palette anchors (TZ / BASELINE_PALETTE): #542836 furrow, #682F40 fiber, #C47E77 sinew.",
-           "Emissive STRICTLY R-3 #FF5C39: face slit, interspinal synapses, blade grooves. No cyan.",
+           "Emissive STRICTLY CYAN #00FFFF (0,255,255): face slit, interspinal synapses, blade grooves.",
+           "Director directive 2026-11-29: R-3 #FF5C39 replaced by cyan, unified with wave 2 / nexus.",
            "Alpha strictly 0/255. Animations 1.8.0, all keys on the 20 fps grid, loops closed.",
            "Gates: geo_pairs_d5 Exit 0, alpha_audit --require-binary Exit 0, fleshborn_gate Exit 0.",
            "NOTE: glow_check.py and check_entities_tz3_rev31.py are bound to other contracts",

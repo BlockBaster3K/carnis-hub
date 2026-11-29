@@ -85,8 +85,8 @@ check(JSON.stringify(clips) === JSON.stringify(['idle', 'walk', 'run', 'attack_s
   'клипы Плоторождённого: ' + clips.join(','));
 check((globalThis.__renderCalls || 0) > 0, 'кадры не рендерятся');
 check($('meta').textContent.includes('55'), 'метрики кубов не показаны');
-check(window.document.documentElement.style.getPropertyValue('--accent') === '#FF5C39',
-  'акцент не подхватил цвет Р-3');
+check(window.document.documentElement.style.getPropertyValue('--accent') === '#00FFFF',
+  'акцент не подхватил циан Плоторождённого');
 
 async function switchTo(name) {
   const sel = $('model-select');

@@ -41,7 +41,7 @@ import geo_render as gr                                      # noqa: E402
 
 NAME = "carnis_fleshborn"
 REL = "src/main/resources/assets/carnis/"
-R3 = (255, 92, 57)
+CYAN = (0, 255, 255)   # директива 2026-11-29: Плоторождённый переведён с Р-3 на циан
 TZ_HEX = {"#542836": (84, 40, 54), "#682F40": (104, 47, 64), "#C47E77": (196, 126, 119)}
 # ТЗ §3: имя → (длительность, loop)
 ANIM_CONTRACT = {"idle": (2.5, True), "walk": (1.0, True), "run": (0.6, True),
@@ -175,10 +175,10 @@ def main() -> int:
     if missing:
         iss.append(f"нет hex-якорей ТЗ {missing}")
 
-    # ── 4. эмиссив строго Р-3
+    # ── 4. эмиссив строго циан
     gcols = {p[:3] for p in gp if p[3] > 0}
-    if gcols != {R3}:
-        iss.append(f"цвета свечения {gcols} != строго Р-3")
+    if gcols != {CYAN}:
+        iss.append(f"цвета свечения {gcols} != строго циан")
     if [p[3] > 0 for p in gp] != [p[3] > 0 for p in ep]:
         iss.append("glowmask != _e")
     if any(x[3] > 0 and y[3] == 0 for x, y in zip(gp, bp)):

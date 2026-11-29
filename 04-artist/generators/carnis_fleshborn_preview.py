@@ -36,8 +36,8 @@ def main():
                      f"{res['bones']} костей · атлас {res['ts']}², тексель 1:1 · "
                      f"высота {res['height']:.2f} блока",
            font=font(15), fill=(150, 156, 168))
-    d.text((MX, 80), "Эмиссив строго Р-3 #FF5C39: лицевая расщелина · межпозвоночные синапсы · "
-                     "желоба клинков · альфа 0/255", font=font(15), fill=(255, 140, 110))
+    d.text((MX, 80), "Эмиссив строго ЦИАН #00FFFF: лицевая расщелина · межпозвоночные синапсы · "
+                     "желоба клинков · альфа 0/255", font=font(15), fill=(110, 235, 245))
     y = 106
     # ── герои: в стойке idle и в спринте
     for i, (key, t, tag) in enumerate(((idle_key, 0.0, "ХИЩНАЯ СТОЙКА · idle@0"),
@@ -48,7 +48,7 @@ def main():
         im.paste(place(img, HS), (px, y))
         d.rectangle([px, y, px + HS - 1, y + HS - 1], outline=(58, 62, 72))
         d.rectangle([px + 10, y + 10, px + 30 + 11 * len(tag), y + 42], fill=(18, 19, 24))
-        d.text((px + 18, y + 16), tag, font=font(17, True), fill=(255, 150, 120))
+        d.text((px + 18, y + 16), tag, font=font(17, True), fill=(120, 235, 245))
         d.text((px + 18, y + HS - 32), f"{FB.NAME} · {res['cubes']} кубов · {res['bones']} костей · "
                                        f"Д5 0/0 · Z-fight 0 · floating 0",
                font=font(13), fill=(150, 200, 170))
@@ -86,7 +86,7 @@ def main():
     d.text((MX, y), "ТЕКСТУРЫ 64² (тексель 1:1)", font=font(19, True), fill=(235, 150, 160))
     y += 30
     for k, (timg, cap) in enumerate(((tex, "carnis_fleshborn.png · диффуз"),
-                                     (glow, "carnis_fleshborn_e.png · маска Р-3"))):
+                                     (glow, "carnis_fleshborn_e.png · маска циан"))):
         big = timg.resize((192, 192), Image.NEAREST)
         px = MX + k * 220
         im.paste(big, (px, y))
@@ -99,7 +99,7 @@ def main():
         f"Мёртвых {res['dead']} · Z-fight {res['zfight']} · floating {res['floating']} · микро-сдвигов {res['moved']}",
         f"Габариты В×Ш×Г {res['height']:.2f}×{res['width']:.2f}×{res['depth']:.2f} блока",
         f"Диффуз {res['colors']} цветов · доминанта {res['top']:.1%} (порог 35%) · альфа {res['alpha']}",
-        f"Эмиссив {res['glow_px']} px · цвета {sorted(res['glow_colors'])} — только Р-3",
+        f"Эмиссив {res['glow_px']} px · цвета {sorted(res['glow_colors'])} — только циан",
         f"Ключей {res['keys']} · вне сетки 20 fps {res['off_grid']} · незамкнутых loop {res['open_loop']}",
         "Якоря ТЗ: #542836 борозда · #682F40 волокно · #C47E77 связка",
         "Гейты: geo_pairs_d5 Exit 0 · alpha_audit --require-binary Exit 0 · fleshborn_gate Exit 0",
