@@ -25,12 +25,15 @@
 **Примечание:** бюджет elements поднят с 6–8 до 11 по правке Директора (каждому из 5 шипов нужно
 остриё = 2 elements); приоритет — визуальная очевидность урона. Текс 64 (нативный ossified, паттерн 1:1).
 
-### 1.2 meat_bulb — Мясная Лампа, ДВЕ вариации (по 6 elements), **РАЗМЕР ~1/4 БЛОКА**
-**Директор: луковица небольшая, ~1/4 блока.** Тело bulb = **4×4×4** (0.25 блока), общая высота floor ~5.8,
-ширина с усиками ~5.2. Превью показывает контур полного блока для масштаба.
-- **meat_bulb_floor** (`hanging=false`): стоит на земле — root снизу, bulb+petal сверху, **3 усика свисают вниз**.
-- **meat_bulb_ceiling** (`hanging=true`): свисает с потолка — крепление сверху (y15–16), тело 4×4×4 ниже,
-  petal снизу, **усики вниз**.
+### 1.2 meat_bulb — Мясная Лампа, ДВЕ вариации (по 7 elements), **~1/4 БЛОКА, росток как в v3.18.0**
+**Директор: вид как в 1.18.0 — росток держит луковицу на земле, но вес луковицы сгибает росток; тот же
+росток для потолочной.** Воспроизведён изогнутый росток из смещённых сегментов (как `flesh_bulb_floor`
+jar): основание на земле → стебель нижний → стебель верхний (сдвиг) → изгиб под весом → **луковица
+свисает вбок** + низ луковицы + перемычка. Масштаб 0.4 от jar-floor → ~1/4 блока (h floor 4.8).
+- **meat_bulb_floor** (`hanging=false`): росток на земле, согнут весом, луковица свисает вбок.
+- **meat_bulb_ceiling** (`hanging=true`): **тот же росток зеркально** подвешен к потолку (крепление y16),
+  луковица свисает вниз под весом.
+Превью показывает контур полного блока для масштаба.
 Blockstate `meat_bulb.json`: `hanging=false→floor`, `hanging=true→ceiling`. Item-model = floor.
 Эмиссивные швы циан (glowmask/_e).
 
@@ -52,14 +55,14 @@ Blockstate `meat_bulb.json`: `hanging=false→floor`, `hanging=true→ceiling`. 
 | Блок | model | texture |
 |---|---|---|
 | tendon_spikes | 1bb667ed1bda311b | 226cc002366c529a |
-| meat_bulb_floor | 16af083560eb2d08 | 553debe74de0942f |
-| meat_bulb_ceiling | 269ad67f34f5915b | 553debe74de0942f |
+| meat_bulb_floor | adeac9add043336b | 553debe74de0942f |
+| meat_bulb_ceiling | bd45367b51456080 | 553debe74de0942f |
 
 - Block models: `04-artist/blockmodels/{tendon_spikes,meat_bulb_floor,meat_bulb_ceiling}.json` (+ item)
 - Blockstates: `04-artist/blockstates/{tendon_spikes,meat_bulb}.json`
 - Текстуры: `04-artist/textures/block/{tendon_spikes,meat_bulb}.png` (+ meat `_e`/`_glowmask`)
-- Превью: `{name}_preview.png` + `master_overhaul_step3_overview.png` (SHA 04ebe3e236a86195)
-- Пакет: `04-artist/deliverables/Carnis_MasterOverhaul_STEP3.zip` (19017 B)
+- Превью: `{name}_preview.png` + `master_overhaul_step3_overview.png` (SHA c948f3ba459ba036)
+- Пакет: `04-artist/deliverables/Carnis_MasterOverhaul_STEP3.zip` (19255 B)
 - Генератор: `04-artist/generators/master_overhaul_step3.py`
 
 ## 4. Статус
