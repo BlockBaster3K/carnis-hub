@@ -173,12 +173,12 @@ def build_payload():
     for m in used:
         d = json.loads((BM / f"{m}.json").read_text())
         models[m] = {"elements": d["elements"]}
-    for t in sorted(set(used) | set(ctx_tex)):
-        tex[t] = {"d": b64(TB / f"{t}.png"), "g": b64(TB / f"{t}_glowmask.png")}
-    payload = {"models": models, "tex": tex, "order": ORDER, "scenes": SCENES}
+    # текстуры грузятся вьюером по URL (../textures/block/), не data-URI
+    tex_names = sorted(set(used) | set(ctx_tex))
+    payload = {"models": models, "texNames": tex_names, "order": ORDER, "scenes": SCENES}
     (VIEW / "hive_payload.json").write_text(json.dumps(payload, ensure_ascii=False))
     print("payload:", VIEW / "hive_payload.json",
-          f"({len(models)} моделей, {len(tex)} текстур, {len(SCENES)} сцен)")
+          f"({len(models)} моделей, {len(tex_names)} текстур по URL, {len(SCENES)} сцен)")
 
 
 

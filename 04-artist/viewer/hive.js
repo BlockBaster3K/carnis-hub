@@ -46,33 +46,39 @@ let bounds = new THREE.Box3();
 
 // ─────────────────────────── текстуры / материалы ───────────────────────────
 const tl = new THREE.TextureLoader();
-function pixelTex(dataURI) {
-  const t = tl.load(dataURI);
-  t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter;
-  t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace;
-  return t;
-}
-function textures(name) {
-  if (!texCache[name]) {
-    const e = DATA.tex[name];
-    texCache[name] = { d: pixelTex(e.d), g: pixelTex(e.g) };
-  }
-  return texCache[name];
+let texLoaded = 0, texFailed = 0;
+function loadTex(url, onOk) {
+  tl.load(url, (t) => {
+    t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter;
+    t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace;
+    t.flipY = false;  // MC-текстура: v=0 сверху; сэмплируем y=v*4 без flip
+    texLoaded++; onOk(t);
+  }, undefined, (e) => { texFailed++; console.error('текстура не загружена:', url, e); });
 }
 function material(name) {
   if (!matCache[name]) {
-    const { d, g } = textures(name);
-    matCache[name] = new THREE.MeshStandardMaterial({
-      map: d, emissive: new THREE.Color(0x00ffff), emissiveMap: g,
-      emissiveIntensity: S.glowInt, roughness: 0.85, metalness: 0.0,
-      alphaTest: 0.5, side: THREE.DoubleSide,
+    // Fallback-цвет плоти: блок ВИДЕН сразу и даже при сбое загрузки текстуры.
+    // Диффуз догружается по URL (проверенный паттерн entity.js) и подменяет цвет;
+    // glow — отдельный emissive-проход по _glowmask.png. Без alphaTest: грани
+    // сэмплируют только непрозрачные зоны, отсечение не нужно и не скрывает блок.
+    const m = new THREE.MeshStandardMaterial({
+      color: 0x9a4a52, emissive: 0x000000, emissiveIntensity: 0,
+      roughness: 0.85, metalness: 0.0, side: THREE.DoubleSide,
+    });
+    matCache[name] = m;
+    loadTex(`../textures/block/${name}.png`, (t) => {
+      m.map = t; m.color.set(0xffffff); m.needsUpdate = true;
+    });
+    loadTex(`../textures/block/${name}_glowmask.png`, (t) => {
+      m.emissiveMap = t; m.emissive.set(0x00ffff);
+      m.emissiveIntensity = S.glow ? S.glowInt : 0; m.needsUpdate = true;
     });
   }
   return matCache[name];
 }
 
 // ─────────────────────────── геометрия элементов ───────────────────────────
-// Грань = quad [BL,BR,TR,TL] снаружи блока; UV-угол → (u/16, 1 - v/16).
+// Грань = quad [BL,BR,TR,TL] снаружи блока; UV-угол → (u/16, v/16), flipY=false.
 function faceCorners(f, t, face) {
   const [x0, y0, z0] = f, [x1, y1, z1] = t;
   switch (face) {
@@ -88,7 +94,7 @@ const FACE_NAMES = ['up', 'down', 'north', 'south', 'east', 'west'];
 
 function pushQuad(pos, nor, uv, idx, fc, uvRect) {
   const [u1, v1, u2, v2] = uvRect;
-  const uvs = [[u1, v2], [u2, v2], [u2, v1], [u1, v1]].map(([u, v]) => [u / 16, 1 - v / 16]);
+  const uvs = [[u1, v2], [u2, v2], [u2, v1], [u1, v1]].map(([u, v]) => [u / 16, v / 16]);
   const base = pos.length / 3;
   for (let i = 0; i < 4; i++) {
     pos.push(...fc.c[i]); nor.push(...fc.n); uv.push(...uvs[i]);
@@ -284,6 +290,7 @@ async function main() {
   renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
   // тест-хук для смоук-теста (jsdom): инспекция графа сцены без браузера
   window.__hive = { world: () => world, bounds: () => bounds, state: S,
-                    data: () => DATA, selectScene, setGlow, setLiquid, matCache, geomCache };
+                    data: () => DATA, selectScene, setGlow, setLiquid, matCache, geomCache,
+                    texStatus: () => ({ loaded: texLoaded, failed: texFailed }) };
 }
 main().catch(err => { $('loading').textContent = 'ОШИБКА: ' + err.message; console.error(err); });
