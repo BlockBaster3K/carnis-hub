@@ -37,6 +37,12 @@ function ctxStub() {
 const errs = [];
 // Стабы ставятся ДО разбора: inline-скрипт дашборда рисует уже при загрузке,
 // поэтому.getContext должен существовать к моменту первого show().
+// тексель и зум берём из payload/констант дашборда: редакция 2 подняла блоки
+// до 64², и ожидания «16*6*4» перестали бы что-либо проверять
+const TS = JSON.parse(html.match(/<script id="payload"[^>]*>([\s\S]*?)<\/script>/)[1]).ts;
+const ZDEF = Math.min(Math.max(2, Math.round(224 / TS)),
+                      Math.max(Math.max(1, Math.round(48 / TS)), Math.round(96 / TS)));
+
 const dom = new JSDOM(html, {
   runScripts: 'dangerously', pretendToBeVisual: true,
   beforeParse(window) {
@@ -47,7 +53,7 @@ const dom = new JSDOM(html, {
     Object.defineProperty(window.HTMLImageElement.prototype, 'complete',
       { get: () => true, configurable: true });
     Object.defineProperty(window.HTMLImageElement.prototype, 'naturalWidth',
-      { get: () => 16, configurable: true });
+      { get: () => TS, configurable: true });
     window.addEventListener('error', (e) => errs.push(String(e.error || e.message)));
   },
 });
@@ -87,7 +93,7 @@ for (const btn of nav) {
     const grid = doc.getElementById('gridcv');
     const iso = doc.getElementById('iso');
     const stats = doc.getElementById('stats');
-    check(`[${label}] сетка 4×4 отрисована`, !!grid && grid.width === 16 * 6 * 4,
+    check(`[${label}] сетка 4×4 отрисована`, !!grid && grid.width === TS * ZDEF * 4,
       grid ? `${grid.width}px` : 'нет canvas');
     check(`[${label}] изометрический куб отрисован`, !!iso && iso.width > 0);
     const tileDraws = calls.filter((c) => c[0] === 'drawImage' && c[1].length === 9).length;
@@ -112,7 +118,7 @@ for (const mode of ['glow', 'emissive', 'diffuse']) {
 const g8 = [...doc.querySelectorAll('#grid button')].find((b) => b.dataset.v === '8');
 g8.click();
 await new Promise((r) => setTimeout(r, 20));
-check('сетка 8×8 меняет размер canvas', doc.getElementById('gridcv').width === 16 * 6 * 8,
+check('сетка 8×8 меняет размер canvas', doc.getElementById('gridcv').width === TS * ZDEF * 8,
   `${doc.getElementById('gridcv').width}px`);
 
 const vsel = doc.getElementById('variant');

@@ -3,7 +3,7 @@
 """blocks_iso_preview.py — статичный рендер дашборда тайлинга (PNG для отчёта).
 
 Повторяет АФФИННУЮ математику вкладки «Диорама» один-в-один: грань куба — это
-параллелограмм, текстура 16x16 отображается на него обратным аффинным преобразованием
+параллелограмм, текстура отображается на него обратным аффинным преобразованием
 (PIL Image.transform берёт коэффициенты output->input, поэтому считаем обратную
 матрицу). Порядок отрисовки — по глубине (x+y+z), как в canvas-версии.
 
@@ -15,6 +15,7 @@
 """
 from __future__ import annotations
 
+import math
 import sys
 from pathlib import Path
 
@@ -26,19 +27,22 @@ from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 ART = Path(__file__).resolve().parents[1]
 SRC = ART / "textures" / "block"
 OUT = ART / "previews"
+# Размер текселя читается из самого набора, а не константой: редакция 2 подняла
+# блоки до 64x64 (разрешение Директора), и хардкод 16 резал бы кадр на четверть.
+TS = G.TS
 
 
 def tile(name, frame=0):
     im = Image.open(SRC / f"{name}.png").convert("RGBA")
-    return im.crop((0, frame * 16, 16, (frame + 1) * 16))
+    return im.crop((0, frame * TS, TS, (frame + 1) * TS))
 
 
 def glow(name, frame=0):
     p = SRC / f"{name}_e.png"
     if not p.exists():
-        return Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        return Image.new("RGBA", (TS, TS), (0, 0, 0, 0))
     im = Image.open(p).convert("RGBA")
-    return im.crop((0, frame * 16, 16, (frame + 1) * 16))
+    return im.crop((0, frame * TS, TS, (frame + 1) * TS))
 
 
 def compose(name, frame, mode):
@@ -47,12 +51,12 @@ def compose(name, frame, mode):
         return d
     g = glow(name, frame)
     if mode == "emissive":
-        base = Image.new("RGBA", (16, 16), (0, 0, 0, 255))
+        base = Image.new("RGBA", (TS, TS), (0, 0, 0, 255))
         base.alpha_composite(g)
         return base
-    dark = Image.new("RGBA", (16, 16), (0, 0, 0, 255))
-    for y in range(16):
-        for x in range(16):
+    dark = Image.new("RGBA", (TS, TS), (0, 0, 0, 255))
+    for y in range(TS):
+        for x in range(TS):
             c = d.getpixel((x, y))
             dark.putpixel((x, y), (int(c[0] * .34), int(c[1] * .34), int(c[2] * .34), c[3]))
     dark.alpha_composite(g)
@@ -60,17 +64,17 @@ def compose(name, frame, mode):
 
 
 def face(dst, tex, O, U, V, shade):
-    """Аффинное отображение 16x16 на параллелограмм O + u*U + v*V."""
+    """Аффинное отображение TSxTS на параллелограмм O + u*U + v*V."""
     det = U[0] * V[1] - V[0] * U[1]
     if abs(det) < 1e-9:
         return
     Ox, Oy = O
-    a = 16 * V[1] / det
-    b = -16 * V[0] / det
-    c = -16 * (V[1] * Ox - V[0] * Oy) / det
-    d = -16 * U[1] / det
-    e = 16 * U[0] / det
-    f = 16 * (U[1] * Ox - U[0] * Oy) / det
+    a = TS * V[1] / det
+    b = -TS * V[0] / det
+    c = -TS * (V[1] * Ox - V[0] * Oy) / det
+    d = -TS * U[1] / det
+    e = TS * U[0] / det
+    f = TS * (U[1] * Ox - U[0] * Oy) / det
     pts = [(Ox, Oy), (Ox + U[0], Oy + U[1]),
            (Ox + U[0] + V[0], Oy + U[1] + V[1]), (Ox + V[0], Oy + V[1])]
     xs = [p[0] for p in pts]
@@ -83,8 +87,22 @@ def face(dst, tex, O, U, V, shade):
     # сдвиг системы координат в bbox
     cc = c + a * x0 + b * y0
     ff = f + d * x0 + e * y0
-    warped = tex.resize((16, 16), Image.NEAREST).transform(
-        (w, h), Image.AFFINE, (a, b, cc, d, e, ff), resample=Image.NEAREST)
+    # ФИЛЬТРАЦИЯ ПО МАСШТАБУ. Грань куба диорамы ~26 px при текстуре 64² —
+    # NEAREST выбрасывает 85% текселей и даёт муар вместо фактуры. При уменьшении
+    # берём BILINEAR, при увеличении — NEAREST, чтобы сохранить честные тексели.
+    # MIP-УРОВЕНЬ: сначала усредняем текстуру до размера грани (BOX = площадь),
+    # и только потом аффиним. Один BILINEAR при 64→26 всё равно алиасит, потому
+    # что берёт 4 отсчёта из 64 текселей; предварительное усреднение убирает муар.
+    tgt = max(2, int(round(math.sqrt(abs(det)))))
+    if tgt < TS * 0.9:
+        src = tex.resize((tgt, tgt), Image.BOX)
+        k = tgt
+        rs = Image.BILINEAR
+    else:
+        src, k, rs = tex, TS, Image.NEAREST
+    a, b, cc = a * k / TS, b * k / TS, cc * k / TS
+    d, e, ff = d * k / TS, e * k / TS, ff * k / TS
+    warped = src.transform((w, h), Image.AFFINE, (a, b, cc, d, e, ff), resample=rs)
     mask = Image.new("L", (w, h), 0)
     ImageDraw.Draw(mask).polygon([(p[0] - x0, p[1] - y0) for p in pts], fill=255)
     if shade > 0:
@@ -219,17 +237,19 @@ def main():
                    "calcified_stone", "flesh_membrane_block", "flesh_membrane_block_binary"]
     for mode, fn in (("diffuse", "biome_suite_tiling_4x4.png"),
                      ("glow", "biome_suite_tiling_4x4_glow.png")):
-        SC, PAD, COLS = 6, 24, 3
-        TW = 16 * 4 * SC
+        # масштаб листа считается от текселя: при 64² фиксированный SC=6
+        # раздувал PNG до 4704x6352 (~30 МБ) — за пределами лимита артефактов
+        SC, PAD, COLS = max(2, round(96 / TS)), 24, 3
+        TW = TS * 4 * SC
         rows = (len(sheet_names) + COLS - 1) // COLS
         sh = Image.new("RGB", (COLS * (TW + PAD) + PAD, rows * (TW + PAD + 22) + PAD), (18, 16, 20))
         ds = ImageDraw.Draw(sh)
         for i, n in enumerate(sheet_names):
-            tl = compose(n, 0, mode).resize((16 * SC, 16 * SC), Image.NEAREST)
+            tl = compose(n, 0, mode).resize((TS * SC, TS * SC), Image.NEAREST)
             big = Image.new("RGBA", (TW, TW), (30, 28, 32, 255))
             for yy in range(4):
                 for xx in range(4):
-                    big.alpha_composite(tl, (xx * 16 * SC, yy * 16 * SC))
+                    big.alpha_composite(tl, (xx * TS * SC, yy * TS * SC))
             cx = PAD + (i % COLS) * (TW + PAD)
             cy = PAD + (i // COLS) * (TW + PAD + 22)
             ds.text((cx, cy), n, fill=(235, 230, 225), font=small)

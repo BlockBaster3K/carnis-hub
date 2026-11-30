@@ -35,6 +35,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from blocks_iso_preview import scene as diorama_scene, bounds as dio_bounds  # noqa: E402
 
 ART = Path(__file__).resolve().parents[1]
+# Тексель берём из генератора: редакция 2 подняла блоки до 64x64, и хардкод 16
+# резал бы кадр на четверть и считал бы метрики по угловому лоскуту.
+TS = G.TS
 SRC = ART / "textures" / "block"
 OUT = ART / "viewer" / "blocks.html"
 
@@ -59,11 +62,11 @@ def tex(name):
     if not p.exists():
         return None
     im = Image.open(p).convert("RGBA")
-    frames = im.height // 16
+    frames = im.height // TS
     m = meta(name) or {}
     per = []
     for f in range(frames):
-        fr = im.crop((0, f * 16, 16, (f + 1) * 16))
+        fr = im.crop((0, f * TS, TS, (f + 1) * TS))
         st = G.stats(fr)
         sy, sx = G.seam_ratio(fr)
         per.append({"colors": st["colors"], "top": round(st["top"] * 100, 1),
@@ -72,8 +75,8 @@ def tex(name):
     e = Image.open(SRC / f"{name}_e.png").convert("RGBA") if (SRC / f"{name}_e.png").exists() else None
     glow = []
     if e:
-        for f in range(e.height // 16):
-            fr = e.crop((0, f * 16, 16, (f + 1) * 16))
+        for f in range(e.height // TS):
+            fr = e.crop((0, f * TS, TS, (f + 1) * TS))
             c = Counter(q[:3] for q in fr.get_flattened_data() if q[3] > 0)
             glow.append({"cyan": c.get(G.CYAN, 0), "r3": c.get(G.R3, 0)})
     return {"name": name, "src": uri(name), "glow": uri(name + "_e"),
@@ -209,14 +212,14 @@ HTML = r"""<!doctype html>
 <body>
 <header>
   <h1>CARNIS · <span>BIOME BLOCK SUITE</span> — дашборд тайлинга</h1>
-  <div class="sub">10 блоков · 16×16 · тексель 1:1 · бесшовность конструкцией ·
+  <div class="sub">10 блоков · <span id="tslabel"></span> · тексель 1:1 · бесшовность конструкцией ·
        циан = нервы/синапсы, Р-3 = жар · вкладка на каждый блок</div>
 </header>
 <div class="layout"><nav id="nav"></nav><main id="main"></main></div>
 <script id="payload" type="application/json">__DATA__</script>
 <script>
 const PAYLOAD = JSON.parse(document.getElementById('payload').textContent);
-const BLOCKS = PAYLOAD.blocks, SCENE = PAYLOAD.scene;
+const BLOCKS = PAYLOAD.blocks, SCENE = PAYLOAD.scene, TS = PAYLOAD.ts;
 const CYAN='#00ffff', R3='#ff5c39';
 const IMG = new Map();
 function img(src){
@@ -227,7 +230,11 @@ function img(src){
 function ready(i){ return i && i.complete && i.naturalWidth>0; }
 
 // ───────── состояние вкладки ─────────
-const S = {tab:0, mode:'diffuse', grid:4, zoom:6, variant:-1, frame:0,
+// Масштаб задаётся в пикселях на тексель; при 64² тот же зум, что при 16²,
+// раздул бы холст до 1536 px. Диапазон пересчитывается от размера текселя.
+const ZMIN=Math.max(1,Math.round(48/TS)), ZMAX=Math.max(2,Math.round(224/TS));
+const ZDEF=Math.min(ZMAX,Math.max(ZMIN,Math.round(96/TS)));
+const S = {tab:0, mode:'diffuse', grid:4, zoom:ZDEF, variant:-1, frame:0,
            playing:true, side:'side', binary:false};
 let timer=null;
 
@@ -240,30 +247,30 @@ function checker(ctx,w,h,s){
 }
 function paintTile(ctx, tex, frame, dx, dy, size, mode, glowTex){
   const d=img(tex.src), g=glowTex?img(tex.glow):null;
-  const sy=frame*16;
+  const sy=frame*TS;
   if(mode==='emissive'){
     ctx.fillStyle='#000'; ctx.fillRect(dx,dy,size,size);
-    if(ready(g)) ctx.drawImage(g,0,sy,16,16,dx,dy,size,size);
+    if(ready(g)) ctx.drawImage(g,0,sy,TS,TS,dx,dy,size,size);
     return;
   }
   if(ready(d)){
     if(mode==='glow'){
-      ctx.drawImage(d,0,sy,16,16,dx,dy,size,size);
+      ctx.drawImage(d,0,sy,TS,TS,dx,dy,size,size);
       ctx.fillStyle='rgba(0,0,0,.66)'; ctx.fillRect(dx,dy,size,size);
-      if(ready(g)) ctx.drawImage(g,0,sy,16,16,dx,dy,size,size);
+      if(ready(g)) ctx.drawImage(g,0,sy,TS,TS,dx,dy,size,size);
     } else {
-      ctx.drawImage(d,0,sy,16,16,dx,dy,size,size);
+      ctx.drawImage(d,0,sy,TS,TS,dx,dy,size,size);
     }
   }
 }
 function drawGrid(cv, tex, glowTex){
-  const n=S.grid, z=S.zoom, size=16*z, W=n*size;
+  const n=S.grid, z=S.zoom, size=TS*z, W=n*size;
   cv.width=W; cv.height=W;
   const ctx=cv.getContext('2d'); ctx.imageSmoothingEnabled=false;
   checker(ctx,W,W,Math.max(4,z*2));
   for(let y=0;y<n;y++) for(let x=0;x<n;x++)
     paintTile(ctx,tex,S.frame,x*size,y*size,size,S.mode,glowTex);
-  // сетка границ блока — видно, где шов 0/15
+  // сетка границ блока — видно, где шов 0/(TS-1)
   if(document.getElementById('showseams') && document.getElementById('showseams').checked){
     ctx.strokeStyle='rgba(0,255,255,.28)'; ctx.lineWidth=1;
     for(let i=1;i<n;i++){
@@ -279,15 +286,19 @@ function face(ctx, tex, frame, O,U,V, shade, mode, glowTex){
   ctx.save();
   ctx.transform(U[0],U[1],V[0],V[1],O[0],O[1]);
   ctx.beginPath(); ctx.rect(0,0,1,1); ctx.clip();
-  ctx.imageSmoothingEnabled=false;
+  // при уменьшении (грань меньше текселя) сглаживаем, иначе муар;
+  // при увеличении держим чёткие тексели
+  const area=Math.abs(U[0]*V[1]-V[0]*U[1]);
+  ctx.imageSmoothingEnabled = area < TS*TS*0.9;
+  ctx.imageSmoothingQuality = 'high';   // усреднение вместо 4 отсчётов → без муара
   if(mode==='emissive'){
     ctx.fillStyle='#000'; ctx.fillRect(0,0,1,1);
-    const g=img(tex.glow); if(ready(g)) ctx.drawImage(g,0,frame*16,16,16,0,0,1,1);
+    const g=img(tex.glow); if(ready(g)) ctx.drawImage(g,0,frame*TS,TS,TS,0,0,1,1);
   } else if(ready(d)){
-    ctx.drawImage(d,0,frame*16,16,16,0,0,1,1);
+    ctx.drawImage(d,0,frame*TS,TS,TS,0,0,1,1);
     if(mode==='glow'){
       ctx.fillStyle='rgba(0,0,0,.66)'; ctx.fillRect(0,0,1,1);
-      const g=img(tex.glow); if(ready(g)) ctx.drawImage(g,0,frame*16,16,16,0,0,1,1);
+      const g=img(tex.glow); if(ready(g)) ctx.drawImage(g,0,frame*TS,TS,TS,0,0,1,1);
     }
   }
   ctx.restore();
@@ -345,7 +356,7 @@ function renderBlock(b){
     <label>Сетка</label><div class="seg" id="grid">
       <button data-v="2">2×2</button><button data-v="4">4×4</button>
       <button data-v="8">8×8</button></div>
-    <label>Масштаб</label><input type="range" id="zoom" min="3" max="14" value="${S.zoom}">
+    <label>Масштаб</label><input type="range" id="zoom" min="${ZMIN}" max="${ZMAX}" value="${S.zoom}">
     <label><input type="checkbox" id="showseams"> границы блоков</label>`;
   if(b.kind==='quadrant'){
     bar+=`<label>Вариант</label><select id="variant">
@@ -372,10 +383,10 @@ function renderBlock(b){
     <div class="cols">
       <div class="card"><h3>Бесшовная сетка <span id="glabel">${S.grid}×${S.grid}</span></h3>
         <canvas id="gridcv"></canvas>
-        <div class="legend">Шов 0/15 не должен читаться. Сетка границ — вспомогательная.</div>
+        <div class="legend">Шов 0/${TS-1} не должен читаться. Сетка границ — вспомогательная.</div>
         ${t.frames>1?'<div class="frames" id="frames"></div>':''}
       </div>
-      <div class="card"><h3>Изометрический куб 16³</h3><canvas id="iso"></canvas>
+      <div class="card"><h3>Изометрический куб ${TS}³</h3><canvas id="iso"></canvas>
         <div class="legend">Три грани: верх без затемнения, право −16%, лево −34%.</div>
       </div>
       <div class="card"><h3>Приёмка</h3><div id="stats">${statTable(t)}</div>
@@ -409,7 +420,7 @@ function drawAll(b,t){
       const x=c.getContext('2d'); x.imageSmoothingEnabled=false;
       const d=img(t.src);
       const paint=()=>{x.clearRect(0,0,48,48);
-        if(ready(d)) x.drawImage(d,0,f*16,16,16,0,0,48,48);};
+        if(ready(d)) x.drawImage(d,0,f*TS,TS,TS,0,0,48,48);};
       d.onload=paint; paint();
       c.onclick=()=>{S.frame=f;S.playing=false;syncPlay();drawAll(b,t);markFrame();};
       fr.appendChild(c);
@@ -524,7 +535,7 @@ function renderSummary(){
     if(b.alt) list.push(b.alt);
   }
   main.innerHTML=`<h2>Сводка · все фактуры 4×4</h2>
-    <div class="brief">Каждая плитка — сетка 4×4 из одного блока 16×16.
+    <div class="brief">Каждая плитка — сетка 4×4 из одного блока ${TS}×${TS}.
       Режим и масштаб наследуются с вкладок.</div>
     <div class="bar"><label>Режим</label><div class="seg" id="mode">
       <button data-v="diffuse">Диффуз</button>
@@ -538,7 +549,7 @@ function renderSummary(){
     card.innerHTML='<h3>'+t.name+'</h3>';
     const c=document.createElement('canvas'); card.appendChild(c);
     gal.appendChild(card);
-    const n=4,z=4,size=16*z,Wd=n*size;
+    const n=4,z=Math.max(1,Math.round(64/TS)),size=TS*z,Wd=n*size;
     c.width=Wd;c.height=Wd;
     const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;
     checker(ctx,Wd,Wd,8);
@@ -591,6 +602,7 @@ function tick(){
   }
   timer=setTimeout(tick, 160);
 }
+const _tl=document.getElementById('tslabel'); if(_tl) _tl.textContent=TS+'×'+TS;
 buildNav(); show();
 // перерисовать, когда data:URI додекодировались
 setTimeout(()=>{ if(S.tab==='dio')drawDio(); else if(S.tab==='sum')renderSummary();
@@ -605,7 +617,7 @@ tick();
 def main():
     blocks = build_data()
     scene = diorama_scene()
-    payload = json.dumps({"blocks": blocks, "scene": scene},
+    payload = json.dumps({"blocks": blocks, "scene": scene, "ts": TS},
                          ensure_ascii=False, separators=(",", ":"))
     html = HTML.replace("__DATA__", payload)
     OUT.parent.mkdir(parents=True, exist_ok=True)
