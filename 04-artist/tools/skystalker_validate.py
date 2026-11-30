@@ -80,6 +80,19 @@ def main():
     ck(SPAN_BL[0] <= span <= SPAN_BL[1], f"размах {span:.2f} бл в {SPAN_BL}")
     ck(LEN_BL[0] <= length <= LEN_BL[1], f"длина {length:.2f} бл ~2.2")
 
+    # связность: каждый куб обязан перекрываться хотя бы с одним другим
+    # БЕЗ inflate — как floating_check в master_overhaul_step1_rev2.
+    # Связь, держащаяся только на раздутии, хрупкая: её надо считать парящей.
+    boxes = []
+    for bn, c in cubes:
+        o, sz = c["origin"], c["size"]
+        boxes.append((bn, list(o), [o[k] + sz[k] for k in range(3)]))
+    floating = [bn for bn, l0, h0 in boxes
+                if not any(all(min(h0[k], h1[k]) > max(l0[k], l1[k]) + 1e-6
+                               for k in range(3))
+                           for ob, l1, h1 in boxes if ob != bn)]
+    ck(not floating, f"парящих кубов: {len(floating)} {floating if floating else ''}")
+
     print("2) Per-face UV: полнота, границы, перекрытия")
     faces = ("up", "down", "east", "west", "north", "south")
     rects = []

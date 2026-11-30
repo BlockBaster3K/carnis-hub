@@ -215,22 +215,22 @@
   },
   {
    "name": "carnis_skystalker",
-   "cubes": 56,
-   "bones": 76,
+   "cubes": 58,
+   "bones": 78,
    "atlas": [
     128,
     128
    ],
-   "height": 1.76,
+   "height": 1.75,
    "size": [
-    3.0,
-    1.76,
-    2.25
+    3.05,
+    1.75,
+    2.26
    ],
    "center": [
-    0.02,
-    14.06,
-    0.18
+    0.0,
+    14.02,
+    0.12
    ],
    "box_uv": false,
    "glow": true,

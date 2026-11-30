@@ -36,6 +36,7 @@ GLOW = (0, 255, 255)
 NAMES = ["flesh", "brown", "bone", "blood"]
 MAT = {m: i for i, m in enumerate(NAMES)}
 FPS = 20
+MEMB_CAMBER = {}   # имя листа -> базовая крутка полотна, нужна анимациям
 TARGET_LEN = 2.25  # блоков, морда..гарпун (ТЗ ~2.2)
 
 
@@ -86,10 +87,13 @@ WING = [
     ("spur",         [13.5, 18.2, -5.6], [1.5, 2.4, 1.7], "bone",     "mid"),
     ("radius",       [15.2, 20.4, -6.2], [4.5, 1.9, 2.0], "bone",     "mid"),
     ("phalanx",      [19.2, 20.6, -6.0], [4.8, 1.5, 1.7], "bone",     "tip"),
-    # полотно — основная несущая ПЛОЩАДЬ крыла, а не полоска за фалангами
-    ("memb_inner",   [3.7, 20.9, -6.5],  [8.5, 0.30, 10.5], "membrane", "memb"),
-    ("memb_mid",     [11.7, 20.9, -6.2], [7.5, 0.30, 9.8],  "membrane", "memb"),
-    ("memb_outer",   [18.7, 21.0, -5.8], [5.3, 0.30, 8.2],  "membrane", "memb"),
+    # Полотно. Каждый сегмент на СВОЕМ суставе (плечо / локоть / кисть) — иначе
+    # всё крыло гнётся одной жёсткой пластиной. Панели разнесены по Y шагом 0.3,
+    # чтобы перекрытия по X не давали совпадающих плоскостей (Z-Fighting),
+    # и утоплены по Z за переднюю кромку фаланг.
+    ("memb_root",    [3.4, 20.55, -5.0], [9.2, 0.50, 9.4], "membrane", "memb_root"),
+    ("memb_mid",     [11.4, 20.85, -4.7], [8.5, 0.50, 8.6], "membrane", "memb_mid"),
+    ("memb_tip",     [18.4, 21.15, -4.4], [6.0, 0.50, 7.4], "membrane", "memb_tip"),
 ]
 TALON = [
     ("thigh", [0.9, 13.6, -4.0], [2.5, 3.4, 3.2], "flesh"),
@@ -136,9 +140,23 @@ def build():
         for nm, o, s, mat, grp in WING:
             oo = o if sign > 0 else mirror(o, s)
             parent = {"base": f"wing_{side}_base", "mid": f"wing_{side}_mid",
-                      "tip": f"wing_{side}_tip", "memb": f"membrane_{side}"}[grp]
+                      "tip": f"wing_{side}_tip",
+                      "memb_root": f"wing_{side}_base",
+                      "memb_mid": f"membrane_{side}",
+                      "memb_tip": f"wing_{side}_tip"}[grp]
             inf = 0.02 if mat == "membrane" else None
-            C(cubes, f"wing_{side[0]}_{nm}", oo, s, mat, parent, inf=inf)
+            rot = None; piv = None
+            if mat == "membrane":
+                # крутка по хорде: задняя кромка провисает, к концу крыла сильнее
+                camb = {"memb_root": -3.0, "memb_mid": -5.0, "memb_tip": -7.5}[grp]
+                rot = [camb, 0, 0]
+                piv = [oo[0] + s[0] / 2, oo[1] + s[1], oo[2]]
+                MEMB_CAMBER[f"wing_{side[0]}_{nm}"] = camb
+            C(cubes, f"wing_{side[0]}_{nm}", oo, s, mat, parent, pivot=piv, rot=rot, inf=inf)
+        # наплыв у корня: полотно врастает в корпус, а не «приклеено картонкой»
+        fo = [2.6, 19.6, -5.6]; fs = [3.2, 1.6, 6.0]
+        C(cubes, f"wing_{side[0]}_fairing", fo if sign > 0 else mirror(fo, fs),
+          fs, "flesh", f"wing_{side}_base")
 
     # ---- РЕДУЦИРОВАННЫЕ ПОДЖАТЫЕ ЛАПЫ-КОГТИ ----
     for sign, side in ((1, "r"), (-1, "l")):
@@ -167,7 +185,7 @@ def build():
         if c["mat"] == "membrane":
             continue
         for k in range(3):
-            c["origin"][k] = round(c["origin"][k] + rng.uniform(-0.12, 0.12), 3)
+            c["origin"][k] = round(c["origin"][k] + rng.uniform(-0.05, 0.05), 3)
     # Длина по ТЗ ~2.2 блока. Аффинное сжатие Z сохраняет ВСЕ перекрытия
     # (значит floating_check и анти-D5 разнесение не ломаются), в отличие от
     # ручной подгонки отдельных кубов.
@@ -178,7 +196,94 @@ def build():
         c["size"][2] = round(c["size"][2] * k, 3)
         c["pivot"][2] = round(c["pivot"][2] * k, 3)
     groups = [(n, p, [pv[0], pv[1], round(pv[2] * k, 3)]) for n, p, pv in groups]
+    # финальный проход: развести почти компланарные грани (Д5 их не ловит)
+    resolve_near_coplanar(cubes)
     return cubes, groups, TS
+
+
+def resolve_near_coplanar(cubes, target=0.12, passes=120):
+    """Разводит ПОЧТИ компланарные грани — реальный источник Z-Fighting.
+
+    geo_pairs_d5 считает пару только при |pa-pb| <= 1e-6, поэтому грани,
+    расходящиеся на тысячные доли, проходят Д5 с Exit 0 и мерцают в игре.
+    Здесь пары с зазором < target разводятся сдвигом меньшего куба вдоль
+    спорной оси. Сдвигается и pivot, чтобы крутка полотна не съезжала.
+    """
+    def boxes():
+        out = []
+        for c in cubes:
+            inf = c.get("inf") if c.get("inf") is not None else 0.02
+            o, s = c["origin"], c["size"]
+            out.append(([o[k] - inf for k in range(3)],
+                        [o[k] + s[k] + inf for k in range(3)],
+                        s[0] * s[1] * s[2]))
+        return out
+
+    moved = 0
+    seen = {}
+    for _ in range(passes):
+        bx = boxes(); worst = None
+        for i in range(len(cubes)):
+            for j in range(i + 1, len(cubes)):
+                la, ha, va = bx[i]; lb, hb, vb = bx[j]
+                for ax in range(3):
+                    oa = [k for k in range(3) if k != ax]
+                    du = min(ha[oa[0]], hb[oa[0]]) - max(la[oa[0]], lb[oa[0]])
+                    dv = min(ha[oa[1]], hb[oa[1]]) - max(la[oa[1]], lb[oa[1]])
+                    if du <= 1e-9 or dv <= 1e-9:
+                        continue
+                    for sa in (0, 1):
+                        for sb in (0, 1):
+                            pa = ha[ax] if sa else la[ax]
+                            pb = hb[ax] if sb else lb[ax]
+                            d = abs(pa - pb)
+                            if d >= target:
+                                continue
+                            if worst is None or d < worst[0]:
+                                worst = (d, i, j, ax, pa, pb, va, vb, sa, sb)
+        if worst is None:
+            break
+        d, i, j, ax, pa, pb, va, vb, sa, sb = worst
+        sig = (i, j, ax, sa, sb)
+        seen[sig] = seen.get(sig, 0) + 1
+        k = i if va <= vb else j                    # двигаем меньший куб
+        if seen[sig] % 2 == 0:
+            k = j if k == i else i                  # пара повторилась — двигаем другой
+        pk = pa if k == i else pb
+        other = pb if k == i else pa
+        delta = (target - d + 0.01) * (1 if pk >= other else -1)
+
+        def overlaps(idx):
+            """Куб(idx) ещё связан с моделью? Считаем БЕЗ inflate — как
+            floating_check: связь, держащаяся только на раздутии, хрупкая."""
+            c0 = cubes[idx]; o0, s0 = c0["origin"], c0["size"]
+            l0 = list(o0); h0 = [o0[t] + s0[t] for t in range(3)]
+            for q, c1 in enumerate(cubes):
+                if q == idx:
+                    continue
+                o1, s1 = c1["origin"], c1["size"]
+                l1 = list(o1); h1 = [o1[t] + s1[t] for t in range(3)]
+                if all(min(h0[t], h1[t]) > max(l0[t], l1[t]) + 1e-6 for t in range(3)):
+                    return True
+            return False
+
+        applied = False
+        for cand in (k, j if k == i else i):
+            pc = pa if cand == i else pb
+            oc = pb if cand == i else pa
+            dd = (target - d + 0.01) * (1 if pc >= oc else -1)
+            o0, p0 = cubes[cand]["origin"][ax], cubes[cand]["pivot"][ax]
+            cubes[cand]["origin"][ax] = round(o0 + dd, 4)
+            cubes[cand]["pivot"][ax] = round(p0 + dd, 4)
+            if overlaps(cand):
+                applied = True
+                moved += 1
+                break
+            cubes[cand]["origin"][ax], cubes[cand]["pivot"][ax] = o0, p0
+        if not applied:
+            # ни один сдвиг не сохраняет связность — пары меньше порога не трогаем
+            target = max(0.02, d - 0.001)
+    return moved
 
 
 # ============================== ТЕКСТУРА ==============================
@@ -315,8 +420,13 @@ def glide():
             lambda t: [0, zs * 4.0, zs * flap(t - 0.10) * 0.62], 2.0)}
         a[f"wing_{side}_tip"] = {"rotation": sample(
             lambda t: [0, zs * 6.0, zs * flap(t - 0.20) * 1.22], 2.0)}
-        a[f"membrane_{side}"] = {"rotation": sample(
-            lambda t: [3.0 * math.sin(2 * math.pi * (t / 2.0) - 0.9), 0, 0], 2.0)}
+        # полотно больше не единая пластина: сегменты качаются со сдвигом фазы
+        for nm, amp, ph in (("memb_root", 2.5, 0.6), ("memb_mid", 3.5, 1.0),
+                            ("memb_tip", 4.5, 1.4)):
+            bn = f"wing_{s}_{nm}"; base = MEMB_CAMBER[bn]
+            a[bn] = {"rotation": sample(
+                lambda t, base=base, amp=amp, ph=ph:
+                [base + amp * math.sin(2 * math.pi * (t / 2.0) - ph), 0, 0], 2.0)}
     # хвост-руль: волна по горизонтали и вертикали с фазовым сдвигом по сегментам
     for k, bn in enumerate(("tail_chain_1", "tail_chain_2", "tail_chain_3"), start=1):
         a[bn] = {"rotation": sample(
@@ -339,6 +449,7 @@ def dive():
     """fly_dive — дельтовидная стреловидная поза, корпус носом вниз 52°."""
     a = {}
     for sign, side in ((1, "right"), (-1, "left")):
+        s = side[0]
         zs = -sign
         a[f"wing_{side}_base"] = {"rotation": sample(
             lambda t: [0, -sign * 42.0, zs * (7.0 + 1.6 * math.sin(2 * math.pi * t / 0.8))], 0.8)}
@@ -346,7 +457,9 @@ def dive():
             lambda t: [0, -sign * 20.0, zs * 4.0], 0.8)}
         a[f"wing_{side}_tip"] = {"rotation": sample(
             lambda t: [0, -sign * 12.0, zs * 2.5], 0.8)}
-        a[f"membrane_{side}"] = {"rotation": sample(lambda t: [1.5, 0, 0], 0.8)}
+        for nm in ("memb_root", "memb_mid", "memb_tip"):
+            bn = f"wing_{s}_{nm}"
+            a[bn] = {"rotation": sample(lambda t: [0.8, 0, 0], 0.8)}
     for bn in ("tail_chain_1", "tail_chain_2", "tail_chain_3", "tail_harpoon"):
         a[bn] = {"rotation": sample(lambda t: [0, 0, 0], 0.8)}
     a["torso_main"] = {"rotation": sample(
@@ -379,6 +492,7 @@ def strike():
         u = (t - 0.55) / 0.45
         return 1.0 - (0.5 - 0.5 * math.cos(math.pi * u))
     for sign, side in ((1, "right"), (-1, "left")):
+        s = side[0]
         zs = -sign
         a[f"wing_{side}_base"] = {"rotation": sample(
             lambda t: [0, -sign * 15.0 * (1 - brake(t)) + sign * 28.0 * brake(t),
@@ -387,6 +501,12 @@ def strike():
             lambda t: [0, sign * 12.0 * brake(t), zs * (10.0 + 14.0 * brake(t))], 1.0)}
         a[f"wing_{side}_tip"] = {"rotation": sample(
             lambda t: [0, 0, zs * (6.0 + 18.0 * brake(t - 0.05))], 1.0)}
+        for nm, amp, lag in (("memb_root", 14.0, 0.0), ("memb_mid", 18.0, 0.06),
+                             ("memb_tip", 22.0, 0.12)):
+            bn = f"wing_{s}_{nm}"; base = MEMB_CAMBER[bn]
+            a[bn] = {"rotation": sample(
+                lambda t, base=base, amp=amp, lag=lag:
+                [base + amp * brake(max(0.0, t - lag)), 0, 0], 1.0)}
     # скорпионий хлыст: накопленный поворот ~205° перебрасывает гарпун через спину
     for bn, amp in (("tail_chain_1", 56.0), ("tail_chain_2", 67.0),
                     ("tail_chain_3", 62.0), ("tail_harpoon", 46.0)):
@@ -404,6 +524,7 @@ def death():
         u = min(1.0, t / 1.5)
         return u * u
     for sign, side in ((1, "right"), (-1, "left")):
+        s = side[0]
         zs = -sign
         a[f"wing_{side}_base"] = {"rotation": sample(
             lambda t: [0, -sign * 45.0 * fall(t), zs * (28.0 - 95.0 * fall(t))], 1.5)}
@@ -411,7 +532,10 @@ def death():
             lambda t: [0, -sign * 20.0 * fall(t), zs * (10.0 + 62.0 * fall(t))], 1.5)}
         a[f"wing_{side}_tip"] = {"rotation": sample(
             lambda t: [0, -sign * 16.0 * fall(t), zs * (6.0 + 74.0 * fall(t))], 1.5)}
-        a[f"membrane_{side}"] = {"rotation": sample(lambda t: [26.0 * fall(t), 0, 0], 1.5)}
+        for nm, amp in (("memb_root", 16.0), ("memb_mid", 26.0), ("memb_tip", 38.0)):
+            bn = f"wing_{s}_{nm}"; base = MEMB_CAMBER[bn]
+            a[bn] = {"rotation": sample(
+                lambda t, base=base, amp=amp: [base - amp * fall(t), 0, 0], 1.5)}
     for k, bn in enumerate(("tail_chain_1", "tail_chain_2", "tail_chain_3", "tail_harpoon"), 1):
         a[bn] = {"rotation": sample(
             lambda t, k=k: [10.0 * fall(t) * k * 0.4,

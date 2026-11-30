@@ -152,6 +152,51 @@ def atlas():
     print(out, sheet.size)
 
 
+def wing_detail():
+    """Лист по правке крыла: корень крупно + гибкость полотна по фазам взмаха."""
+    def cell(lab, anim, t, yaw, ppu=8, size=900, crop=None, w=470):
+        im = shot(anim, t, yaw, size=size, ppu=ppu, boost=1.6)
+        if crop:
+            im = im.crop(crop)
+        im = im.resize((w, int(w * im.height / im.width)))
+        c = Image.new("RGBA", (w, im.height + 28), PANEL)
+        c.paste(im, (0, 28), im)
+        ImageDraw.Draw(c).text((8, 7), lab, font=font(15), fill=INK)
+        return c
+
+    rows = [
+        ("КОРЕНЬ КРЫЛА · наплыв вместо «приклеенной картонки»",
+         [cell("бок", None, 0, 90, ppu=15, size=1200, crop=(380, 380, 1120, 900)),
+          cell("3/4", None, 0, 35, ppu=15, size=1200, crop=(380, 380, 1120, 900)),
+          cell("крыло целиком · бок", None, 0, 90),
+          cell("крыло целиком · сверху", None, 0, 0)]),
+        ("ПОЛОТНО ГНЁТСЯ ПОСЕГМЕНТНО · fly_glide · корень/середина/конец на своих суставах",
+         [cell("t=0.00", "fly_glide", 0.0, 90), cell("t=0.60", "fly_glide", 0.6, 90),
+          cell("t=1.20", "fly_glide", 1.2, 90), cell("t=1.80", "fly_glide", 1.8, 90)]),
+    ]
+    W = sum(c.width for c in rows[0][1])
+    H = sum(max(c.height for c in r[1]) + 34 for r in rows) + 56
+    sheet = Image.new("RGBA", (W, H), BG)
+    d = ImageDraw.Draw(sheet)
+    d.text((16, 12), "carnis_skystalker — правка крыла", font=font(21, True), fill=INK)
+    d.text((16, 38), "сегменты на плече/локте/кисти · крутка по хорде · почти-компланарных пар 0 (порог 0.02)",
+           font=font(14), fill=DIM)
+    y = 56
+    for title, cells in rows:
+        d.rectangle([0, y, W, y + 34], fill=(30, 26, 34, 255))
+        d.rectangle([0, y, 5, y + 34], fill=CYAN)
+        d.text((16, y + 8), title, font=font(16, True), fill=CYAN)
+        y += 34
+        x = 0
+        for c in cells:
+            sheet.paste(c, (x, y), c); x += c.width
+        y += max(c.height for c in cells)
+    out = ART / "previews/skystalker_wing_fix.png"
+    sheet.convert("RGB").save(out)
+    print(out, sheet.size)
+
+
 if __name__ == "__main__":
     flight_poses()
     atlas()
+    wing_detail()
