@@ -52,11 +52,18 @@ import java.util.List;
  *  5. Участок живой плоти → Дозорная Игла (SPIRE_FLESH ×2 + SENTINEL_SPIRE НАД плотью);
  *  6. Участок плоти → Шипастая Плета (THORN_WHIP НАД плотью + THORN_WHIP_TIP), не более 3 на улей;
  *  7. Останки (BIOMASS_REMAINS) → поглощение, +20 биомассы (личинка НЕ растворяется);
- *  8. Росток спор → «плотский гриб»: стебель LIVING_FLESH (3 блока) и шляпка
- *     из мясных луковиц (FLESH_BULB, крест + верхушка) — аналог большого гриба
- *     из грибного биома, но из плоти;
- *  9. Нервный мох → куб живой плоти 3×3×3 (объём улья растёт);
- * 10. Жилевые шипы → Шипастая Плета (как строительство плети: тот же лимит и та же дистанция между органами).
+ *  8. Росток спор → Споровый Исполин (Spore Canopy): мощный полый ствол 2×2 из
+ *     живой плоти (6 блоков), венчающийся шапкой 5×5/3×3/1 из мясных луковиц;
+ *     с периметра свисают споровые жгуты. Функции: плотный споровый морок,
+ *     скрывающий наземных мобов от стрел игроков в радиусе 32 (ПВО); аэродром
+ *     Небокрылов под куполом; удушение незащищённого игрока (без шлема/фильтра);
+ *  9. Нервный мох → Синаптический пилон ровно 4 блока (BASE/LOWER/UPPER/CROWN) —
+ *     орган Улья, ретранслятор; аура Скорости для членов Улья;
+ * 10. Жилевые шипы → Рёберный бастион (линия из 5 реберных оград сквозь шипы,
+ *     ось выбирается по числу свободных клеток) — защита периметра;
+ *  4b. Пустулы → Инкубационный котёл 3×3 (борта RIM/CORNER по таблице Artist,
+ *      центр 1×1 — источник желудочного сока вровень), регистрируется как
+ *      бассейн: переваривание, Амальгама, Плоторождённые и Небокрыл.
  *
  * Органы личинки (купель, игла, плеть) соблюдают минимальную дистанцию между
  * органами (config organ_min_spacing, по умолчанию 7, Чебышёв) — как и органы
@@ -77,11 +84,12 @@ public final class BroodLarvaEntity extends Monster implements GeoEntity, Hivemi
     private BlockPos abandonedTarget;
     private long abandonedUntil;
 
-    private enum BuildType { MAW, EYE, DOME, BASIN, SPIRE, WHIP, REMAINS, SPORE, MOSS, SPIKES }
+    private enum BuildType { MAW, EYE, DOME, BASIN, CRUCIBLE, SPIRE, WHIP, REMAINS,
+            SPORE_CANOPY, PYLON, RIB }
 
     private record BuildTask(BuildType type, BlockPos target) { }
 
-    private record MutationTargets(BlockPos spore, BlockPos moss, BlockPos spikes) { }
+    private record MutationTargets(BlockPos moss, BlockPos spikes) { }
 
     public BroodLarvaEntity(EntityType<? extends Monster> type, Level level) { super(type, level); }
 
@@ -161,7 +169,7 @@ public final class BroodLarvaEntity extends Monster implements GeoEntity, Hivemi
                 HiveNetwork.Kind.PILLAR, HiveNetwork.Kind.DOME,
                 HiveNetwork.Kind.SPIRE, HiveNetwork.Kind.WHIP,
                 HiveNetwork.Kind.SYNAPTIC_PYLON, HiveNetwork.Kind.INCUBATION_CRUCIBLE,
-                HiveNetwork.Kind.RIB_BARRICADE }) {
+                HiveNetwork.Kind.RIB_BARRICADE, HiveNetwork.Kind.SPORE_CANOPY }) {
             organs.addAll(index.positions(kind, origin, radius));
         }
         net.minecraft.world.phys.AABB guards = new net.minecraft.world.phys.AABB(origin).inflate(64.0D);
@@ -220,6 +228,14 @@ public final class BroodLarvaEntity extends Monster implements GeoEntity, Hivemi
             BlockPos basin = findBasinSite(server, origin, radius, organs);
             if (basin != null) return new BuildTask(BuildType.BASIN, basin);
         }
+        // 4b) Инкубационный котёл из скопления пустул (компактный бассейн гнезда;
+        //     не строим, если крупный бассейн уже рядом)
+        if (!isKnown(server, HiveNetwork.Kind.INCUBATION_CRUCIBLE, origin, 64)
+                && !com.carnis.mod.world.CarnisWorldData.get(server).hasGastricBasinNear(origin, 48)) {
+            if (organs == null) organs = organPositions(server, origin);
+            BlockPos crucible = findPustuleSite(server, origin, radius, organs);
+            if (crucible != null) return new BuildTask(BuildType.CRUCIBLE, crucible);
+        }
         // 5) Дозорная Игла на живой плоти (3 блока в высоту, над плотью)
         if (!isKnown(server, HiveNetwork.Kind.SPIRE, origin, 64)) {
             if (organs == null) organs = organPositions(server, origin);
@@ -235,16 +251,18 @@ public final class BroodLarvaEntity extends Monster implements GeoEntity, Hivemi
         // 7) Поглощение останков (личинка не растворяется)
         BlockPos remains = HiveNetwork.nearestLoaded(server, HiveNetwork.Kind.REMAINS, origin, radius);
         if (remains != null) return new BuildTask(BuildType.REMAINS, remains);
-        // 8) Меметические мутации в порядке приоритета из javadoc:
-        //    росток спор (8) → нервный мох (9) → шипы → плеть (10).
+        if (organs == null) organs = organPositions(server, origin);
+        // 8) Росток спор → Споровый Исполин (ствол 2×2 h6, шапка 5×5/3×3/1)
+        BlockPos canopy = findSporeCanopySite(server, origin, radius, organs);
+        if (canopy != null) return new BuildTask(BuildType.SPORE_CANOPY, canopy);
+        // 9) Нервный мох → Синаптический пилон (всегда 4 блока)
         MutationTargets mutations = findMutationTargets(server, origin, radius);
-        if (mutations.spore() != null) return new BuildTask(BuildType.SPORE, mutations.spore());
-        if (mutations.moss() != null) return new BuildTask(BuildType.MOSS, mutations.moss());
-        if (mutations.spikes() != null && whipCount(server, origin, radius) < 3) {
-            if (organs == null) organs = organPositions(server, origin);
-            if (respectsOrganSpacing(mutations.spikes(), organs)) {
-                return new BuildTask(BuildType.SPIKES, mutations.spikes());
-            }
+        if (mutations.moss() != null && respectsOrganSpacing(mutations.moss(), organs)) {
+            return new BuildTask(BuildType.PYLON, mutations.moss());
+        }
+        // 10) Жилевые шипы → Рёберный бастион (линия 5)
+        if (mutations.spikes() != null && respectsOrganSpacing(mutations.spikes(), organs)) {
+            return new BuildTask(BuildType.RIB, mutations.spikes());
         }
         return null;
     }
@@ -317,11 +335,106 @@ public final class BroodLarvaEntity extends Monster implements GeoEntity, Hivemi
         return best;
     }
 
-    /** Ближайшие цели меметических мутаций на/вблизи плоти (ростки, мох, шипы). */
+    private static boolean isAirOrReplaceable(ServerLevel server, BlockPos pos) {
+        BlockState state = server.getBlockState(pos);
+        return state.isAir() || state.canBeReplaced();
+    }
+
+    /** Площадка Исполина: 2×2 ствол, шапка 5×5/3×3/1, жгуты по периметру (dy=5). */
+    private boolean isSporeCanopySiteValid(ServerLevel server, BlockPos sprout,
+                                           @Nullable java.util.List<BlockPos> organs) {
+        if (!server.hasChunkAt(sprout)) return false;
+        if (!server.getBlockState(sprout).is(ModBlocks.SPORE_SPROUT.get())) return false;
+        // Ствол 2×2, шесть уровней (уровень ростка + пять выше).
+        for (int dy = 0; dy <= 5; dy++) {
+            for (int dx = 0; dx <= 1; dx++) {
+                for (int dz = 0; dz <= 1; dz++) {
+                    BlockPos cell = sprout.offset(dx, dy, dz);
+                    if (!server.hasChunkAt(cell)) return false;
+                    if (cell.equals(sprout)) continue; // росток — исходный блок
+                    BlockState st = server.getBlockState(cell);
+                    if (!(st.is(ModBlocks.LIVING_FLESH.get()) || st.isAir() || st.canBeReplaced())) return false;
+                }
+            }
+        }
+        // Шапка: 5×5 на dy+6, 3×3 на dy+7, макушка 1×1 на dy+8.
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                BlockPos cell = sprout.offset(dx, 6, dz);
+                if (!server.hasChunkAt(cell) || !isAirOrReplaceable(server, cell)) return false;
+            }
+        }
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                BlockPos cell = sprout.offset(dx, 7, dz);
+                if (!server.hasChunkAt(cell) || !isAirOrReplaceable(server, cell)) return false;
+            }
+        }
+        if (!isAirOrReplaceable(server, sprout.offset(0, 8, 0))) return false;
+        // Свисание споровых жгутов по периметру шапки (dy+5).
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                if (Math.max(Math.abs(dx), Math.abs(dz)) != 2) continue;
+                BlockPos cell = sprout.offset(dx, 5, dz);
+                if (!server.hasChunkAt(cell) || !isAirOrReplaceable(server, cell)) return false;
+            }
+        }
+        return organs == null || respectsOrganSpacing(sprout, organs);
+    }
+
+    /** Ближайший валидный росток спор под Споровый Исполин. */
+    @Nullable private BlockPos findSporeCanopySite(ServerLevel server, BlockPos origin, int radius,
+                                                   java.util.List<BlockPos> organs) {
+        List<BlockPos> flesh = HiveNetwork.get(server).positions(HiveNetwork.Kind.INFECTION, origin, radius);
+        Collections.shuffle(flesh);
+        BlockPos best = null;
+        double bestDistance = Double.MAX_VALUE;
+        for (BlockPos p : flesh) {
+            if (!server.hasChunkAt(p)) continue;
+            if (!server.getBlockState(p).is(ModBlocks.LIVING_FLESH.get())) continue;
+            BlockPos above = p.above();
+            if (!server.hasChunkAt(above)) continue;
+            if (!server.getBlockState(above).is(ModBlocks.SPORE_SPROUT.get())) continue;
+            if (!isSporeCanopySiteValid(server, above, organs)) continue;
+            double d = above.distSqr(origin);
+            if (d < bestDistance) { bestDistance = d; best = above; }
+        }
+        return best;
+    }
+
+    /** Площадка пилона: нервный мох в клетке, над ним три свободные клетки. */
+    private static boolean isPylonSiteValid(ServerLevel server, BlockPos moss) {
+        if (!server.hasChunkAt(moss)) return false;
+        if (!server.getBlockState(moss).is(ModBlocks.NEURAL_MOSS.get())) return false;
+        for (int dy = 1; dy <= 3; dy++) {
+            if (!isAirOrReplaceable(server, moss.above(dy))) return false;
+        }
+        return true;
+    }
+
+    /** Площадка бастиона: пять клеток в ряд сквозь шипы, ниже — твёрдые блоки. */
+    private static BlockPos[] ribLine(ServerLevel server, BlockPos spikes) {
+        int[][] axes = {{1, 0, 0}, {0, 0, 1}};
+        for (int[] axis : axes) {
+            BlockPos[] line = new BlockPos[5];
+            boolean ok = true;
+            for (int i = -2; i <= 2; i++) {
+                BlockPos cell = spikes.offset(axis[0] * i, 0, axis[2] * i);
+                if (!server.hasChunkAt(cell)) { ok = false; break; }
+                if (i != 0 && !isAirOrReplaceable(server, cell)) { ok = false; break; }
+                if (!server.getBlockState(cell.below()).isSolidRender(server, cell.below())) { ok = false; break; }
+                line[i + 2] = cell;
+            }
+            if (ok) return line;
+        }
+        return null;
+    }
+
+    /** Ближайшие цели меметических мутаций на/вблизи плоти (мох, шипы). */
     private MutationTargets findMutationTargets(ServerLevel server, BlockPos origin, int radius) {
         List<BlockPos> flesh = HiveNetwork.get(server).positions(HiveNetwork.Kind.INFECTION, origin, radius);
-        BlockPos bestSpore = null, bestMoss = null, bestSpikes = null;
-        double dSpore = Double.MAX_VALUE, dMoss = Double.MAX_VALUE, dSpikes = Double.MAX_VALUE;
+        BlockPos bestMoss = null, bestSpikes = null;
+        double dMoss = Double.MAX_VALUE, dSpikes = Double.MAX_VALUE;
         for (BlockPos p : flesh) {
             if (!server.hasChunkAt(p)) continue;
             if (!server.getBlockState(p).is(ModBlocks.LIVING_FLESH.get())) continue;
@@ -329,15 +442,57 @@ public final class BroodLarvaEntity extends Monster implements GeoEntity, Hivemi
             if (!server.hasChunkAt(above)) continue;
             BlockState st = server.getBlockState(above);
             double d = above.distSqr(origin);
-            if (st.is(ModBlocks.SPORE_SPROUT.get()) && server.isEmptyBlock(p.above(2)) && server.isEmptyBlock(p.above(3)) && d < dSpore) {
-                bestSpore = above; dSpore = d;
-            } else if (st.is(ModBlocks.NEURAL_MOSS.get()) && d < dMoss) {
+            if (st.is(ModBlocks.NEURAL_MOSS.get()) && isPylonSiteValid(server, above) && d < dMoss) {
                 bestMoss = above; dMoss = d;
-            } else if (st.is(ModBlocks.SINEW_SPIKES.get()) && server.isEmptyBlock(p.above(2)) && d < dSpikes) {
+            } else if (st.is(ModBlocks.SINEW_SPIKES.get()) && ribLine(server, above) != null && d < dSpikes) {
                 bestSpikes = above; dSpikes = d;
             }
         }
-        return new MutationTargets(bestSpore, bestMoss, bestSpikes);
+        return new MutationTargets(bestMoss, bestSpikes);
+    }
+
+    /** Ближайшее скопление пустул для Инкубационного котла (поверх плоти). */
+    @Nullable private BlockPos findPustuleSite(ServerLevel server, BlockPos origin, int radius,
+                                               java.util.List<BlockPos> organs) {
+        List<BlockPos> flesh = HiveNetwork.get(server).positions(HiveNetwork.Kind.INFECTION, origin, radius);
+        Collections.shuffle(flesh);
+        BlockPos best = null;
+        double bestDistance = Double.MAX_VALUE;
+        for (BlockPos p : flesh) {
+            if (!server.hasChunkAt(p)) continue;
+            if (!server.getBlockState(p).is(ModBlocks.LIVING_FLESH.get())) continue;
+            BlockPos above = p.above();
+            if (!server.hasChunkAt(above)) continue;
+            if (!server.getBlockState(above).is(ModBlocks.PUSTULE_CLUSTER.get())) continue;
+            if (!isCrucibleSiteValid(server, above, organs)) continue;
+            double d = above.distSqr(origin);
+            if (d < bestDistance) { bestDistance = d; best = above; }
+        }
+        return best;
+    }
+
+    /** Площадка котла: кольцо 3×3 из плоти/пустул твёрдо лежит на низу, верх открыт. */
+    private boolean isCrucibleSiteValid(ServerLevel server, BlockPos pos,
+                                        @Nullable java.util.List<BlockPos> organs) {
+        BlockState center = server.getBlockState(pos);
+        if (!(center.is(ModBlocks.PUSTULE_CLUSTER.get()) || center.is(ModBlocks.LIVING_FLESH.get())
+                || center.isAir() || center.canBeReplaced())) {
+            return false;
+        }
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                BlockPos cell = pos.offset(dx, 0, dz);
+                if (!server.hasChunkAt(cell)) return false;
+                boolean isCenter = dx == 0 && dz == 0;
+                BlockState ring = server.getBlockState(cell);
+                if (!isCenter && !(ring.is(ModBlocks.LIVING_FLESH.get()) || ring.is(ModBlocks.PUSTULE_CLUSTER.get()))) {
+                    return false;
+                }
+                if (!server.getBlockState(cell.below()).isSolidRender(server, cell.below())) return false;
+                if (!isAirOrReplaceable(server, cell.above())) return false;
+            }
+        }
+        return organs == null || respectsOrganSpacing(pos, organs);
     }
 
     /**
@@ -380,9 +535,10 @@ public final class BroodLarvaEntity extends Monster implements GeoEntity, Hivemi
             case WHIP -> state.is(ModBlocks.LIVING_FLESH.get())
                     && server.isEmptyBlock(pos.above()) && server.isEmptyBlock(pos.above(2));
             case REMAINS -> state.is(ModBlocks.BIOMASS_REMAINS.get());
-            case SPORE -> state.is(ModBlocks.SPORE_SPROUT.get()) && server.isEmptyBlock(pos.above());
-            case MOSS -> state.is(ModBlocks.NEURAL_MOSS.get());
-            case SPIKES -> state.is(ModBlocks.SINEW_SPIKES.get()) && server.isEmptyBlock(pos.above());
+            case SPORE_CANOPY -> isSporeCanopySiteValid(server, pos, null);
+            case PYLON -> isPylonSiteValid(server, pos);
+            case RIB -> ribLine(server, pos) != null;
+            case CRUCIBLE -> isCrucibleSiteValid(server, pos, null);
         };
     }
 
@@ -464,55 +620,121 @@ public final class BroodLarvaEntity extends Monster implements GeoEntity, Hivemi
                         pos.getX() + 0.5D, pos.getY() + 0.8D, pos.getZ() + 0.5D, 16,
                         0.25D, 0.4D, 0.25D, 0.03D);
             }
-            case SPORE -> {
-                // «Плотский гриб» (заказчик 2026-11-30): аналог большого
-                // гриба из грибного биома, но из плоти — стебель из трёх блоков
-                // живой плоти и шляпка из мясных луковиц. Пустые клетки
-                // заполняются, несущие блоки не трогаются.
-                server.setBlockAndUpdate(pos, ModBlocks.LIVING_FLESH.get().defaultBlockState());
-                setIfReplaceable(server, pos.above(), ModBlocks.LIVING_FLESH.get().defaultBlockState());
-                setIfReplaceable(server, pos.above(2), ModBlocks.LIVING_FLESH.get().defaultBlockState());
-                BlockState cap = ModBlocks.FLESH_BULB.get().defaultBlockState()
-                        .setValue(com.carnis.mod.block.FleshBulbBlock.HANGING, false);
-                setIfReplaceable(server, pos.above(3), cap);
-                setIfReplaceable(server, pos.above(3).north(), cap);
-                setIfReplaceable(server, pos.above(3).south(), cap);
-                setIfReplaceable(server, pos.above(3).east(), cap);
-                setIfReplaceable(server, pos.above(3).west(), cap);
-                setIfReplaceable(server, pos.above(4), cap);
-                server.sendParticles(ModParticles.BIOMASS_SPARK.get(),
-                        pos.getX() + 0.5D, pos.getY() + 2.5D, pos.getZ() + 0.5D, 22,
-                        0.4D, 0.5D, 0.4D, 0.03D);
-            }
-            case MOSS -> {
-                // Куб живой плоти 3×3×3 вокруг мха: заполняются только воздух и
-                // заменяемые клетки (земля, травы, снег…), несущие блоки не трогаются.
-                BlockPos center = pos;
-                for (int dx = -1; dx <= 1; dx++) {
-                    for (int dy = -1; dy <= 1; dy++) {
-                        for (int dz = -1; dz <= 1; dz++) {
-                            BlockPos cell = center.offset(dx, dy, dz);
-                            BlockState st = server.getBlockState(cell);
-                            if (!cell.equals(center) && st.is(ModBlocks.LIVING_FLESH.get())) continue;
-                            if (cell.equals(center) || st.isAir() || st.canBeReplaced()) {
-                                server.setBlockAndUpdate(cell, ModBlocks.LIVING_FLESH.get().defaultBlockState());
-                            }
+            case SPORE_CANOPY -> {
+                // Споровый Исполин (ТЗ 2026-11-30, заказчик): мощный полый
+                // ствол 2×2 из живой плоти (6 блоков), шапка 5×5/3×3/1 из
+                // мясных луковиц, с периметра свисают споровые жгуты.
+                // Регистрируется в индексе Улья как купол (аэродром
+                // Небокрылов, ПВО-купол от стрел, удушение без защиты).
+                for (int dx = 0; dx <= 1; dx++) {
+                    for (int dz = 0; dz <= 1; dz++) {
+                        for (int dy = 0; dy <= 5; dy++) {
+                            setIfReplaceable(server, pos.offset(dx, dy, dz),
+                                    ModBlocks.LIVING_FLESH.get().defaultBlockState());
                         }
                     }
                 }
+                server.setBlockAndUpdate(pos, ModBlocks.LIVING_FLESH.get().defaultBlockState());
+                BlockState bulb = ModBlocks.FLESH_BULB.get().defaultBlockState()
+                        .setValue(com.carnis.mod.block.FleshBulbBlock.HANGING, false);
+                for (int dx = -2; dx <= 2; dx++) {
+                    for (int dz = -2; dz <= 2; dz++) {
+                        setIfReplaceable(server, pos.offset(dx, 6, dz), bulb);
+                    }
+                }
+                for (int dx = -1; dx <= 1; dx++) {
+                    for (int dz = -1; dz <= 1; dz++) {
+                        setIfReplaceable(server, pos.offset(dx, 7, dz), bulb);
+                    }
+                }
+                setIfReplaceable(server, pos.offset(0, 8, 0), bulb);
+                // Свисающие жгуты по периметру шапки (head-блоки, AGE 0).
+                for (int dx = -2; dx <= 2; dx++) {
+                    for (int dz = -2; dz <= 2; dz++) {
+                        if (Math.max(Math.abs(dx), Math.abs(dz)) != 2) continue;
+                        setIfReplaceable(server, pos.offset(dx, 5, dz),
+                                ModBlocks.SPORE_TENDRILS.get().defaultBlockState());
+                    }
+                }
+                // Вершина исполина — индексу Улья (охотятся Небокрылы, работает купол).
+                com.carnis.mod.world.HiveNetwork.registerSporeCanopy(server, pos.offset(0, 8, 0));
                 server.sendParticles(ModParticles.BIOMASS_SPARK.get(),
-                        pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, 26,
-                        0.6D, 0.6D, 0.6D, 0.03D);
+                        pos.getX() + 0.5D, pos.getY() + 6.0D, pos.getZ() + 0.5D, 30,
+                        0.8D, 1.0D, 0.8D, 0.04D);
             }
-            case SPIKES -> {
-                // Шипы прорастают в плеть; onPlace выставит наконечник.
-                server.setBlockAndUpdate(pos, ModBlocks.THORN_WHIP.get().defaultBlockState());
-                if (server.isEmptyBlock(pos.above())) {
-                    server.setBlockAndUpdate(pos.above(), ModBlocks.THORN_WHIP_TIP.get().defaultBlockState());
+            case PYLON -> {
+                // Мох → Синаптический пилон ровно 4 блока (BASE/LOWER/UPPER/CROWN),
+                // решение Директора 2026-11-30 «пилон H=4 всегда».
+                server.setBlockAndUpdate(pos, ModBlocks.SYNAPTIC_PYLON.get().defaultBlockState()
+                        .setValue(com.carnis.mod.block.SynapticPylonBlock.PART,
+                                com.carnis.mod.block.SynapticPylonBlock.Part.BASE));
+                setIfReplaceable(server, pos.above(), ModBlocks.SYNAPTIC_PYLON.get().defaultBlockState()
+                        .setValue(com.carnis.mod.block.SynapticPylonBlock.PART,
+                                com.carnis.mod.block.SynapticPylonBlock.Part.LOWER));
+                setIfReplaceable(server, pos.above(2), ModBlocks.SYNAPTIC_PYLON.get().defaultBlockState()
+                        .setValue(com.carnis.mod.block.SynapticPylonBlock.PART,
+                                com.carnis.mod.block.SynapticPylonBlock.Part.UPPER));
+                setIfReplaceable(server, pos.above(3), ModBlocks.SYNAPTIC_PYLON.get().defaultBlockState()
+                        .setValue(com.carnis.mod.block.SynapticPylonBlock.PART,
+                                com.carnis.mod.block.SynapticPylonBlock.Part.CROWN));
+                server.sendParticles(ModParticles.BIOMASS_SPARK.get(),
+                        pos.getX() + 0.5D, pos.getY() + 2.0D, pos.getZ() + 0.5D, 24,
+                        0.35D, 1.2D, 0.35D, 0.04D);
+            }
+            case RIB -> {
+                // Шипы → Рёберный бастион: пять столбцов в ряд сквозь шипы.
+                BlockPos[] line = ribLine(server, pos);
+                if (line != null) {
+                    for (BlockPos cell : line) {
+                        server.setBlockAndUpdate(cell, ModBlocks.RIB_BARRICADE.get().defaultBlockState());
+                    }
                 }
                 server.sendParticles(ModParticles.BIOMASS_SPARK.get(),
-                        pos.getX() + 0.5D, pos.getY() + 0.6D, pos.getZ() + 0.5D, 18,
-                        0.3D, 0.4D, 0.3D, 0.03D);
+                        pos.getX() + 0.5D, pos.getY() + 0.8D, pos.getZ() + 0.5D, 20,
+                        0.9D, 0.4D, 0.9D, 0.03D);
+            }
+            case CRUCIBLE -> {
+                // Пустулы → Инкубационный котёл 3×3: центр — желудочный сок
+                // вровень, кольцо — RIM/CORNER (повороты по таблице Artist),
+                // верх открыт. Котёл — компактный бассейн: в нём копится
+                // переваривание (Амальгама/Плоторождённые/Небокрыл).
+                server.setBlockAndUpdate(pos, ModFluids.GASTRIC_ACID_SOURCE.get()
+                        .defaultFluidState().createLegacyBlock());
+                for (int dx = -1; dx <= 1; dx++) {
+                    for (int dz = -1; dz <= 1; dz++) {
+                        if (dx == 0 && dz == 0) continue;
+                        BlockPos cell = pos.offset(dx, 0, dz);
+                        var crucible = ModBlocks.INCUBATION_CRUCIBLE.get().defaultBlockState();
+                        if (Math.abs(dx) == 1 && Math.abs(dz) == 1) {
+                            // Углы: SE→east, SW→south, NW→west, NE→north (Таблица Artist §2.3).
+                            net.minecraft.core.Direction facing = switch (dx + "_" + dz) {
+                                case "1_1" -> net.minecraft.core.Direction.EAST;
+                                case "-1_1" -> net.minecraft.core.Direction.SOUTH;
+                                case "-1_-1" -> net.minecraft.core.Direction.WEST;
+                                case "1_-1" -> net.minecraft.core.Direction.NORTH;
+                                default -> throw new IllegalStateException("угол котлована вне периметра: " + dx + "," + dz);
+                            };
+                            server.setBlockAndUpdate(cell, crucible
+                                    .setValue(com.carnis.mod.block.IncubationCrucibleBlock.PART,
+                                            com.carnis.mod.block.IncubationCrucibleBlock.Part.CORNER)
+                                    .setValue(com.carnis.mod.block.IncubationCrucibleBlock.FACING, facing));
+                        } else {
+                            // Борта: внешняя нормаль = направление от центра.
+                            net.minecraft.core.Direction facing = dx == 1 ? net.minecraft.core.Direction.EAST
+                                    : dx == -1 ? net.minecraft.core.Direction.WEST
+                                    : dz == 1 ? net.minecraft.core.Direction.SOUTH
+                                    : net.minecraft.core.Direction.NORTH;
+                            server.setBlockAndUpdate(cell, crucible
+                                    .setValue(com.carnis.mod.block.IncubationCrucibleBlock.PART,
+                                            com.carnis.mod.block.IncubationCrucibleBlock.Part.RIM)
+                                    .setValue(com.carnis.mod.block.IncubationCrucibleBlock.FACING, facing));
+                        }
+                    }
+                }
+                com.carnis.mod.world.CarnisWorldData.get(server).addGastricBasin(pos);
+                server.sendParticles(net.minecraft.core.particles.ParticleTypes.BUBBLE_POP,
+                        pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 0.5D,
+                        18, 0.5D, 0.15D, 0.5D, 0.03D);
             }
             case REMAINS -> { /* обрабатывается отдельно — личинка поглощает и работает дальше */ }
         }
