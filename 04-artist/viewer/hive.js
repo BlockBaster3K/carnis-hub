@@ -141,9 +141,9 @@ function boxGeometry(from, to) {
 function placeBlock(name, x, y, z, ry) {
   const g = new THREE.Group();
   g.position.set(x + 8, y, z + 8);
-  g.rotation.y = -ry * DEG;
+  g.rotation.y = -DEG(ry);  // DEG — функция degToRad, вызывать, не умножать!
   const mesh = new THREE.Mesh(blockGeometry(name), material(name));
-  mesh.userData.struct = true;
+  mesh.userData.struct = true; mesh.userData.texName = name;
   mesh.position.set(-8, 0, -8);
   g.add(mesh);
   world.add(g);
@@ -159,7 +159,7 @@ function addGround() {
 }
 function addCeiling(c) {
   const mesh = new THREE.Mesh(boxGeometry(c.from, c.to), material(c.tex));
-  mesh.userData.struct = true;
+  mesh.userData.struct = true; mesh.userData.texName = c.tex;
   world.add(mesh);
 }
 function addLiquid(rects) {

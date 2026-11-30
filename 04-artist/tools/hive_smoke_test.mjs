@@ -75,15 +75,17 @@ const data = H.data();
 check(data && data.order.length === 5, 'payload сцен не 5');
 
 // прогон всех сцен: граф содержит меши, UV в [0,1], переключение не роняет
-let totalMeshes = 0, uvBad = 0, uvChecked = 0;
+let totalMeshes = 0, uvBad = 0, uvChecked = 0, nanMatrices = 0;
 for (const key of data.order) {
   H.selectScene(key);
   await sleep(20);
   const world = H.world();
   let meshes = 0;
+  world.updateMatrixWorld(true);
   world.traverse((o) => {
     if (o.isMesh) {
       meshes++;
+      if (o.matrixWorld.elements.some((v) => !Number.isFinite(v))) nanMatrices++;
       const uv = o.geometry.getAttribute('uv');
       if (uv) for (let i = 0; i < uv.count; i++) {
         const u = uv.getX(i), v = uv.getY(i); uvChecked++;
@@ -98,6 +100,7 @@ for (const key of data.order) {
   console.log(`  ${key}: мешей=${meshes}`);
 }
 check(uvBad === 0, `UV вне [0,1]: ${uvBad}/${uvChecked}`);
+check(nanMatrices === 0, `NaN-матрицы: ${nanMatrices} мешей (баг DEG?)`);
 
 // toggles
 H.setGlow(false);
@@ -112,7 +115,7 @@ H.setLiquid(true);
 if (globalThis.__loop) globalThis.__loop(performance.now());
 check((globalThis.__renderCalls || 0) > 0, 'кадр не отрендерен');
 
-console.log(`\nсцен: ${data.order.length} · мешей всего: ${totalMeshes} · UV проверено: ${uvChecked} (вне [0,1]: ${uvBad}) · кадров: ${globalThis.__renderCalls || 0}`);
+console.log(`\nсцен: ${data.order.length} · мешей всего: ${totalMeshes} · UV проверено: ${uvChecked} (вне [0,1]: ${uvBad}) · NaN-матриц: ${nanMatrices} · кадров: ${globalThis.__renderCalls || 0}`);
 if (errors.length) { console.log('ОШИБКИ:\n  ' + errors.join('\n  ')); }
 if (fails.length || errors.length) {
   console.log(`FAIL: ${fails.length} нарушений`);
