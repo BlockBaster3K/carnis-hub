@@ -1,0 +1,16 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.carnis.mod.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "plugin": "com.carnis.mod.compat.sbl.SmartBrainMixinPlugin",
+  "mixins": [
+    "FleshAmalgamEntitySmartBrainMixin",
+    "HiveSentinelEntitySmartBrainMixin"
+  ],
+  "client": [],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
