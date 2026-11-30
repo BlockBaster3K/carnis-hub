@@ -613,5 +613,11 @@
   "carnis.subtitle.infected_ravager_attack": "Ravager: Attacks",
   "carnis.subtitle.infected_ravager_hurt": "Ravager: Hurt",
   "carnis.subtitle.infected_ravager_death": "Ravager: Dies",
-  "effect.carnis.frenzy_aura": "Frenzy Aura"
+  "effect.carnis.frenzy_aura": "Frenzy Aura",
+  "block.carnis.synaptic_pylon": "Synaptic Pylon",
+  "block.carnis.incubation_crucible": "Incubation Crucible",
+  "block.carnis.rib_barricade": "Rib Barricade",
+  "block.carnis.spore_tendrils": "Spore Tendrils",
+  "block.carnis.spore_tendrils_plant": "Spore Tendrils (body)",
+  "death.attack.carnis_rib_barricade": "%1$s was shredded by a rib barricade"
 }

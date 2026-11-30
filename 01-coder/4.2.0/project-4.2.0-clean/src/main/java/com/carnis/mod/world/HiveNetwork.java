@@ -13,7 +13,8 @@ import java.util.*;
 
 /** Persisted, per-dimension position index. Only known positions are visited; no voxel scans. */
 public final class HiveNetwork extends SavedData {
-    public enum Kind { INFECTION, EYE, POOL, PILLAR, MAW, ALL_SEEING_EYE, DOME, SPIRE, WHIP, HEART, REMAINS }
+    public enum Kind { INFECTION, EYE, POOL, PILLAR, MAW, ALL_SEEING_EYE, DOME, SPIRE, WHIP, HEART, REMAINS,
+                      SYNAPTIC_PYLON, INCUBATION_CRUCIBLE, RIB_BARRICADE }
     private final EnumMap<Kind, Map<Long, Set<Long>>> byChunk = new EnumMap<>(Kind.class);
     private final Set<UUID> deadSentinels = new HashSet<>();
     public HiveNetwork() { for (Kind k : Kind.values()) byChunk.put(k, new HashMap<>()); }
@@ -66,6 +67,9 @@ public final class HiveNetwork extends SavedData {
                 case WHIP -> state.is(ModBlocks.THORN_WHIP.get());
                 case HEART -> state.is(ModBlocks.PULSING_HEART.get());
                 case REMAINS -> state.is(ModBlocks.BIOMASS_REMAINS.get());
+                case SYNAPTIC_PYLON -> state.is(ModBlocks.SYNAPTIC_PYLON.get());
+                case INCUBATION_CRUCIBLE -> state.is(ModBlocks.INCUBATION_CRUCIBLE.get());
+                case RIB_BARRICADE -> state.is(ModBlocks.RIB_BARRICADE.get());
             };
             if (matches && index.put(kind, pos, present)) {
                 index.setDirty();
@@ -186,6 +190,9 @@ public final class HiveNetwork extends SavedData {
                 case WHIP -> state.is(ModBlocks.THORN_WHIP.get());
                 case HEART -> state.is(ModBlocks.PULSING_HEART.get());
                 case REMAINS -> state.is(ModBlocks.BIOMASS_REMAINS.get());
+                case SYNAPTIC_PYLON -> state.is(ModBlocks.SYNAPTIC_PYLON.get());
+                case INCUBATION_CRUCIBLE -> state.is(ModBlocks.INCUBATION_CRUCIBLE.get());
+                case RIB_BARRICADE -> state.is(ModBlocks.RIB_BARRICADE.get());
             };
             if (!valid) { get(level).put(kind, p, false); get(level).setDirty(); continue; }
             double d = p.distSqr(pos); if (d < distance) { best = p; distance = d; }

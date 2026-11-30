@@ -59,6 +59,14 @@ public final class ModDamageTypes {
                 .getHolderOrThrow(PURIFICATION_DART), projectile, shooter);
     }
 
+    public static final ResourceKey<DamageType> RIB_BARRICADE = ResourceKey.create(
+            Registries.DAMAGE_TYPE, new ResourceLocation(CarnisMod.MOD_ID, "rib_barricade"));
+
+    public static DamageSource ribBarricade(Level level) {
+        return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                .getHolderOrThrow(RIB_BARRICADE));
+    }
+
     private ModDamageTypes() {
     }
 

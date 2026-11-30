@@ -72,6 +72,10 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.FLESHBOUND_BOOTS.get());
                         // Materials
                         output.accept(ModItems.CREEPING_TENDRILS.get());
+                        output.accept(ModItems.SYNAPTIC_PYLON.get());
+                        output.accept(ModItems.INCUBATION_CRUCIBLE.get());
+                        output.accept(ModItems.RIB_BARRICADE.get());
+                        output.accept(ModItems.SPORE_TENDRILS.get());
                         output.accept(ModItems.CARNIS_WEB.get());
                         output.accept(ModItems.CARNIS_SPORE.get());
                         output.accept(ModItems.TAINTED_SLUDGE_BUCKET.get());

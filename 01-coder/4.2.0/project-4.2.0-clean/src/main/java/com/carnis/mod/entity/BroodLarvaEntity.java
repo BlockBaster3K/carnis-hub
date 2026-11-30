@@ -159,7 +159,9 @@ public final class BroodLarvaEntity extends Monster implements GeoEntity, Hivemi
                 HiveNetwork.Kind.EYE, HiveNetwork.Kind.ALL_SEEING_EYE,
                 HiveNetwork.Kind.POOL, HiveNetwork.Kind.MAW,
                 HiveNetwork.Kind.PILLAR, HiveNetwork.Kind.DOME,
-                HiveNetwork.Kind.SPIRE, HiveNetwork.Kind.WHIP }) {
+                HiveNetwork.Kind.SPIRE, HiveNetwork.Kind.WHIP,
+                HiveNetwork.Kind.SYNAPTIC_PYLON, HiveNetwork.Kind.INCUBATION_CRUCIBLE,
+                HiveNetwork.Kind.RIB_BARRICADE }) {
             organs.addAll(index.positions(kind, origin, radius));
         }
         net.minecraft.world.phys.AABB guards = new net.minecraft.world.phys.AABB(origin).inflate(64.0D);
@@ -327,7 +329,7 @@ public final class BroodLarvaEntity extends Monster implements GeoEntity, Hivemi
             if (!server.hasChunkAt(above)) continue;
             BlockState st = server.getBlockState(above);
             double d = above.distSqr(origin);
-            if (st.is(ModBlocks.SPORE_SPROUT.get()) && server.isEmptyBlock(p.above()) && server.isEmptyBlock(p.above(2)) && d < dSpore) {
+            if (st.is(ModBlocks.SPORE_SPROUT.get()) && server.isEmptyBlock(p.above(2)) && server.isEmptyBlock(p.above(3)) && d < dSpore) {
                 bestSpore = above; dSpore = d;
             } else if (st.is(ModBlocks.NEURAL_MOSS.get()) && d < dMoss) {
                 bestMoss = above; dMoss = d;

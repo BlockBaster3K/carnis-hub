@@ -197,6 +197,33 @@ public final class ModBlocks {
                     BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).noOcclusion()
                             .strength(1.0F, 2.0F).noLootTable().sound(CarnisSoundTypes.organic())));
 
+    // --- «ИИ мутации личинок» (ТЗ 2026-11-30): четыре крупных структуры Улья ---
+
+    public static final RegistryObject<com.carnis.mod.block.SynapticPylonBlock> SYNAPTIC_PYLON = BLOCKS.register(
+            "synaptic_pylon", () -> new com.carnis.mod.block.SynapticPylonBlock(BlockBehaviour
+                    .Properties.copy(Blocks.CRIMSON_STEM).mapColor(MapColor.COLOR_GREEN)
+                    .strength(2.0F, 4.0F).noOcclusion().sound(CarnisSoundTypes.organic())));
+
+    public static final RegistryObject<com.carnis.mod.block.IncubationCrucibleBlock> INCUBATION_CRUCIBLE = BLOCKS.register(
+            "incubation_crucible", () -> new com.carnis.mod.block.IncubationCrucibleBlock(BlockBehaviour
+                    .Properties.copy(Blocks.CRIMSON_STEM).mapColor(MapColor.COLOR_GREEN)
+                    .strength(2.5F, 5.0F).noOcclusion().sound(CarnisSoundTypes.organic())));
+
+    public static final RegistryObject<com.carnis.mod.block.RibBarricadeBlock> RIB_BARRICADE = BLOCKS.register(
+            "rib_barricade", () -> new com.carnis.mod.block.RibBarricadeBlock(BlockBehaviour
+                    .Properties.copy(Blocks.NETHER_BRICK_FENCE).mapColor(MapColor.QUARTZ)
+                    .strength(2.0F, 4.0F).noOcclusion().sound(CarnisSoundTypes.organic())));
+
+    public static final RegistryObject<com.carnis.mod.block.SporeTendrilsBlock> SPORE_TENDRILS = BLOCKS.register(
+            "spore_tendrils", () -> new com.carnis.mod.block.SporeTendrilsBlock(BlockBehaviour
+                    .Properties.copy(Blocks.WEEPING_VINES).noCollission().noOcclusion()
+                    .randomTicks().sound(CarnisSoundTypes.organic())));
+
+    public static final RegistryObject<com.carnis.mod.block.SporeTendrilsPlantBlock> SPORE_TENDRILS_PLANT = BLOCKS.register(
+            "spore_tendrils_plant", () -> new com.carnis.mod.block.SporeTendrilsPlantBlock(BlockBehaviour
+                    .Properties.copy(Blocks.WEEPING_VINES_PLANT).noCollission().noOcclusion()
+                    .sound(CarnisSoundTypes.organic())));
+
     private ModBlocks() {
     }
 

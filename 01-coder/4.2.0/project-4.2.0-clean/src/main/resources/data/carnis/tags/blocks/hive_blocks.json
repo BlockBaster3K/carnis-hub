@@ -31,6 +31,9 @@
     "carnis:nerve_dome_core",
     "carnis:thorn_whip",
     "carnis:thorn_whip_tip",
-    "carnis:gastric_acid"
+    "carnis:gastric_acid",
+    "carnis:synaptic_pylon",
+    "carnis:incubation_crucible",
+    "carnis:rib_barricade"
   ]
 }

@@ -290,6 +290,16 @@ public final class ModItems {
             "flame_tank", () -> new com.carnis.mod.item.FlameTankItem(
                     new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
+    // --- «ИИ мутации личинок» (ТЗ 2026-11-30) ---
+    public static final RegistryObject<Item> SYNAPTIC_PYLON = ITEMS.register(
+            "synaptic_pylon", () -> new BlockItem(ModBlocks.SYNAPTIC_PYLON.get(), new Item.Properties()));
+    public static final RegistryObject<Item> INCUBATION_CRUCIBLE = ITEMS.register(
+            "incubation_crucible", () -> new BlockItem(ModBlocks.INCUBATION_CRUCIBLE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> RIB_BARRICADE = ITEMS.register(
+            "rib_barricade", () -> new BlockItem(ModBlocks.RIB_BARRICADE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> SPORE_TENDRILS = ITEMS.register(
+            "spore_tendrils", () -> new BlockItem(ModBlocks.SPORE_TENDRILS.get(), new Item.Properties()));
+
     private ModItems() {
     }
 
