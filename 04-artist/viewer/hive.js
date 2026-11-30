@@ -55,15 +55,20 @@ function loadTex(url, onOk) {
     texLoaded++; onOk(t);
   }, undefined, (e) => { texFailed++; console.error('текстура не загружена:', url, e); });
 }
+function isCross(name) {
+  return DATA.models[name] && DATA.models[name].elements.some((e) => e.rotation);
+}
 function material(name) {
   if (!matCache[name]) {
     // Fallback-цвет плоти: блок ВИДЕН сразу и даже при сбое загрузки текстуры.
     // Диффуз догружается по URL (проверенный паттерн entity.js) и подменяет цвет;
-    // glow — отдельный emissive-проход по _glowmask.png. Без alphaTest: грани
-    // сэмплируют только непрозрачные зоны, отсечение не нужно и не скрывает блок.
+    // glow — отдельный emissive-проход по _glowmask.png. Сплошные блоки без
+    // alphaTest; cross-модели (жгуты) — cutout alphaTest 0.5 (пиксель-арт X).
+    const cross = isCross(name);
     const m = new THREE.MeshStandardMaterial({
       color: 0x9a4a52, emissive: 0x000000, emissiveIntensity: 0,
       roughness: 0.85, metalness: 0.0, side: THREE.DoubleSide,
+      alphaTest: cross ? 0.5 : 0, transparent: false,
     });
     matCache[name] = m;
     loadTex(`../textures/block/${name}.png`, (t) => {
@@ -102,14 +107,33 @@ function pushQuad(pos, nor, uv, idx, fc, uvRect) {
   idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
 }
 
+// Поворот элемента (Java rotation: origin/axis/angle) — для cross-моделей (X).
+function rotVec(v, axis, ang) {
+  const a = ang * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  let [x, y, z] = v;
+  if (axis === 'y') { return [x * c + z * s, y, -x * s + z * c]; }
+  if (axis === 'x') { return [x, y * c - z * s, y * s + z * c]; }
+  return [x * c - y * s, x * s + y * c, z];
+}
+function rotPoint(p, rot) {
+  const o = rot.origin;
+  const r = rotVec([p[0] - o[0], p[1] - o[1], p[2] - o[2]], rot.axis, rot.angle);
+  return [r[0] + o[0], r[1] + o[1], r[2] + o[2]];
+}
+
 function blockGeometry(name) {
   if (geomCache[name]) return geomCache[name];
   const pos = [], nor = [], uv = [], idx = [];
   for (const e of DATA.models[name].elements) {
+    const rot = e.rotation;
     for (const face of FACE_NAMES) {
       const fd = e.faces[face];
       if (!fd) continue;
-      pushQuad(pos, nor, uv, idx, faceCorners(e.from, e.to, face), fd.uv);
+      let fc = faceCorners(e.from, e.to, face);
+      if (rot) {
+        fc = { n: rotVec(fc.n, rot.axis, rot.angle), c: fc.c.map((p) => rotPoint(p, rot)) };
+      }
+      pushQuad(pos, nor, uv, idx, fc, fd.uv);
     }
   }
   const g = new THREE.BufferGeometry();

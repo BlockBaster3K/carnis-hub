@@ -82,7 +82,7 @@ SCENES = {
                 "средний (3) → длинный жгут (4). Кончик (tip) несёт светящиеся точки спор.",
         "parts": (strand(0, 0, 1, 64) + strand(20, 6, 2, 64)
                   + strand(40, 0, 3, 64) + strand(60, 6, 4, 64)),
-        "ceiling": {"tex": "spore_tendrils_body", "from": [-10, 64, -10], "to": [76, 70, 22]},
+        "ceiling": {"tex": "crucible_floor", "from": [-10, 64, -10], "to": [76, 70, 22]},
         "ground": False, "liquid": [],
         "cam": [40, 30, 95, 30, 28, 6],
     },
@@ -111,17 +111,19 @@ SCENES = {
                 "24 вокселя (1.5 блока) на эруптивных основаниях плоти. Сухожильные струны "
                 "крест-накрест с зазубренными шипами; капли секреции на остриях светятся. "
                 "Периметр с углом и проёмом ворот.",
+        # Хаотичный периметр (Директор: не упорядоченная ограда): неровные
+        # позиции, наклоны рёбер (разный yaw), разрывы и пролом ворот.
         "parts": [
-            ["rib_barricade_post", 0, 0, 0, 0], ["rib_barricade_side", 0, 0, 0, 90],
-            ["rib_barricade_post", 16, 0, 0, 0], ["rib_barricade_side", 16, 0, 0, 270],
-            # проём ворот между x=16 и x=48 (нет side)
-            ["rib_barricade_post", 48, 0, 0, 0], ["rib_barricade_side", 48, 0, 0, 180],
-            ["rib_barricade_post", 48, 0, 16, 0], ["rib_barricade_side", 48, 0, 16, 0],
-            ["rib_barricade_side", 48, 0, 16, 180],
-            ["rib_barricade_post", 48, 0, 32, 0], ["rib_barricade_side", 48, 0, 32, 0],
+            ["rib_barricade_post", 0, 0, 2, 15], ["rib_barricade_side", 2, 0, 3, 90],
+            ["rib_barricade_post", 17, 0, 0, 100], ["rib_barricade_side", 18, 0, 1, 90],
+            # пролом ворот (нет side между x~18 и x~40)
+            ["rib_barricade_post", 40, 0, -2, 195], ["rib_barricade_side", 41, 0, -1, 90],
+            ["rib_barricade_post", 56, 0, 3, 280], ["rib_barricade_side", 57, 0, 5, 160],
+            ["rib_barricade_post", 60, 0, 19, 330], ["rib_barricade_side", 59, 0, 21, 0],
+            ["rib_barricade_post", 55, 0, 35, 240],
         ],
         "ceiling": None, "ground": True, "liquid": [],
-        "cam": [24, 22, 70, 24, 8, 16],
+        "cam": [28, 24, 78, 28, 8, 16],
     },
     "chamber": {
         "title": "Камера Улья · все структуры в применении",
@@ -129,14 +131,14 @@ SCENES = {
                 "котлован 3×3 с желудочным соком, реберный бастион охраняет котлован, "
                 "споровые жгуты свисают с потолка камеры. Всё свечение — циан #00FFFF.",
         "parts": (tower(-58, -34, 5) + bowl(3, 8, 8)
-                  + [["rib_barricade_post", -8, 0, 64, 0], ["rib_barricade_side", -8, 0, 64, 90],
-                     ["rib_barricade_post", 8, 0, 64, 0], ["rib_barricade_side", 8, 0, 64, 270],
-                     ["rib_barricade_side", 8, 0, 64, 90],
-                     ["rib_barricade_post", 24, 0, 64, 0], ["rib_barricade_side", 24, 0, 64, 270],
-                     ["rib_barricade_side", 24, 0, 64, 90],
-                     ["rib_barricade_post", 40, 0, 64, 0], ["rib_barricade_side", 40, 0, 64, 270]]
+                  + [["rib_barricade_post", -8, 0, 64, 20], ["rib_barricade_side", -7, 0, 65, 90],
+                     ["rib_barricade_post", 9, 0, 63, 110], ["rib_barricade_side", 10, 0, 64, 270],
+                     ["rib_barricade_side", 10, 0, 64, 90],
+                     ["rib_barricade_post", 25, 0, 65, 200], ["rib_barricade_side", 26, 0, 64, 270],
+                     ["rib_barricade_side", 26, 0, 64, 90],
+                     ["rib_barricade_post", 41, 0, 63, 290], ["rib_barricade_side", 42, 0, 64, 270]]
                   + strand(12, 12, 3, 96) + strand(34, 20, 2, 96)),
-        "ceiling": {"tex": "spore_tendrils_body", "from": [2, 96, 2], "to": [50, 102, 34]},
+        "ceiling": {"tex": "crucible_floor", "from": [2, 96, 2], "to": [50, 102, 34]},
         "ground": True, "liquid": [[11, 5, 11, 53, 53]],
         "cam": [10, 42, 130, 5, 30, 20],
     },

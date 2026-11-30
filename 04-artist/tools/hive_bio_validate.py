@@ -71,8 +71,8 @@ def check_model(name):
                 fail("G3", f"{name} el{i}: размер <= 0 по оси {k}")
             if f[k] < -16 or t[k] > 32:
                 fail("G3", f"{name} el{i}: координата вне [-16,32]: {f[k]}..{t[k]}")
-        for face in FACES:
-            uv = e["faces"][face]["uv"]
+        for face, fd in e["faces"].items():
+            uv = fd["uv"]
             if any(v < -0.001 or v > 16.001 for v in uv):
                 fail("G2", f"{name} el{i} {face}: UV вне [0,16]: {uv}")
 
