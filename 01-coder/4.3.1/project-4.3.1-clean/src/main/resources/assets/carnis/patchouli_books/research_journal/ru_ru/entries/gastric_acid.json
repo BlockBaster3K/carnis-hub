@@ -1,0 +1,13 @@
+{
+  "name": "Желудочный сок",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:gastric_acid_bucket",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Едкая пищеварительная жидкость. Жжёт любую живую плоть, включая плоть улья, вселяя в жертву смятение и голод. Вода гасит её — едва-едва."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

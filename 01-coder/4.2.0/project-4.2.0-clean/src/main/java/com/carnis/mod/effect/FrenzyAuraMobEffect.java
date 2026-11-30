@@ -13,9 +13,9 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 public final class FrenzyAuraMobEffect extends MobEffect {
     public FrenzyAuraMobEffect() {
         super(MobEffectCategory.BENEFICIAL, 0xFF5C39);
-        addAttributeModifier(Attributes.MOVEMENT_SPEED, "carnis:frenzy_aura_speed", 0.25D,
+        addAttributeModifier(Attributes.MOVEMENT_SPEED, "1622f7d3-2ed4-4cd3-9f86-5999314dbc31", 0.25D,
                 AttributeModifier.Operation.MULTIPLY_TOTAL);
-        addAttributeModifier(Attributes.ATTACK_DAMAGE, "carnis:frenzy_aura_damage", 0.25D,
+        addAttributeModifier(Attributes.ATTACK_DAMAGE, "df7d9de8-cced-4365-9732-67780013a5f0", 0.25D,
                 AttributeModifier.Operation.MULTIPLY_TOTAL);
     }
 }

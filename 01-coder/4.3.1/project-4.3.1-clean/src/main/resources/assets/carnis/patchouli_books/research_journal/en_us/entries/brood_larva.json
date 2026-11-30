@@ -1,0 +1,13 @@
+{
+  "name": "Brood Larva",
+  "category": "carnis:biocenosis",
+  "icon": "carnis:brood_larva_spawn_egg",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The brood larva costs the nearest heart 80 biomass — at most two may live within 48 blocks. It is our architect: it crawls to an organ and rebuilds it into its improved form. Feed the hive."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}
