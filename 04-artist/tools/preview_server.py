@@ -11,6 +11,7 @@ Bind 0.0.0.0 для live-preview платформы. Без внешних за�
 
 Запуск: .venv/bin/python 04-artist/tools/preview_server.py [порт] [модель]
 По умолчанию показывает flesh_amalgam; модель точки входа — второй аргумент.
+Второй аргумент «blocks» открывает дашборд тайлинга BIOME BLOCK SUITE.
 """
 import http.server
 import socketserver
@@ -23,7 +24,10 @@ PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
 # поэтому какой моб показывается сразу — решает этот параметр. Остальные 43
 # модели всегда доступны в выпадающем списке витрины.
 MODEL = sys.argv[2] if len(sys.argv) > 2 else "flesh_amalgam"
-ENTRY = "/viewer/entity.html?model=" + MODEL
+# «blocks» — дашборд тайлинга BIOME BLOCK SUITE (вкладка на каждый блок).
+# Панель превью открывает корень, поэтому точка входа = текущая сдача.
+ENTRY = ("/viewer/blocks.html" if MODEL == "blocks"
+         else "/viewer/entity.html?model=" + MODEL)
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -31,7 +35,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         super().__init__(*a, directory=str(ROOT), **k)
 
     def do_GET(self):
-        if self.path.split("?")[0] in ("/", "", "/viewer", "/viewer/"):
+        if self.path.split("?")[0] in ("/", ""):
             self.send_response(302)
             self.send_header("Location", ENTRY)
             self.end_headers()

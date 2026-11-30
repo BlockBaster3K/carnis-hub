@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carnis · Дашборд тайлинга BIOME BLOCK SUITE</title>
+<style>
+  :root{
+    --bg:#0d0b0f; --panel:#151217; --panel2:#1d1920; --line:#2e2731;
+    --ink:#e8e2e6; --dim:#9a909c; --cyan:#00ffff; --r3:#ff5c39; --flesh:#a8384a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  header{padding:14px 20px;border-bottom:1px solid var(--line);
+         background:linear-gradient(180deg,#1a1419,#100d12)}
+  h1{margin:0;font-size:17px;letter-spacing:.3px}
+  h1 span{color:var(--cyan)}
+  .sub{color:var(--dim);font-size:12px;margin-top:3px}
+  .layout{display:flex;min-height:calc(100vh - 64px)}
+  nav{width:250px;flex:0 0 250px;border-right:1px solid var(--line);
+      background:var(--panel);padding:10px 0;overflow-y:auto}
+  nav .grp{color:var(--dim);font-size:11px;text-transform:uppercase;
+           letter-spacing:.8px;padding:12px 16px 6px}
+  nav button{display:block;width:100%;text-align:left;background:none;border:0;
+             color:var(--ink);padding:9px 16px;cursor:pointer;font-size:13px;
+             border-left:3px solid transparent}
+  nav button:hover{background:var(--panel2)}
+  nav button.on{background:var(--panel2);border-left-color:var(--cyan);color:#fff}
+  nav button small{display:block;color:var(--dim);font-size:11px}
+  main{flex:1;padding:20px 24px;overflow-x:hidden}
+  h2{margin:0 0 4px;font-size:19px}
+  .brief{color:var(--dim);max-width:820px;margin-bottom:16px;font-size:13px}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;
+       padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+  .bar label{color:var(--dim);font-size:12px;margin-right:2px}
+  .seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .seg button{background:var(--panel2);border:0;color:var(--dim);padding:6px 11px;
+              cursor:pointer;font-size:12px}
+  .seg button.on{background:var(--cyan);color:#06121a;font-weight:600}
+  select,input[type=range]{background:var(--panel2);color:var(--ink);
+        border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:12px}
+  .play{background:var(--panel2);border:1px solid var(--line);color:var(--ink);
+        border-radius:6px;padding:6px 12px;cursor:pointer;font-size:12px}
+  .play.on{border-color:var(--cyan);color:var(--cyan)}
+  .cols{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .card h3{margin:0 0 10px;font-size:13px;color:var(--dim);font-weight:600;
+           text-transform:uppercase;letter-spacing:.6px}
+  canvas{display:block;image-rendering:pixelated;border-radius:4px}
+  table{border-collapse:collapse;font-size:12px}
+  td,th{padding:4px 10px 4px 0;text-align:left;white-space:nowrap}
+  th{color:var(--dim);font-weight:600}
+  .ok{color:#5fd38a}.warn{color:var(--r3)}
+  .chip{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;
+        border:1px solid var(--line);color:var(--dim);margin-right:6px}
+  .chip.c{border-color:#0a6b6b;color:var(--cyan)}
+  .chip.r{border-color:#7a3320;color:var(--r3)}
+  .note{color:var(--dim);font-size:12px;margin-top:10px;max-width:760px}
+  .frames{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .frames canvas{border:1px solid var(--line);cursor:pointer}
+  .frames canvas.on{border-color:var(--cyan)}
+  .legend{color:var(--dim);font-size:12px;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>CARNIS · <span>BIOME BLOCK SUITE</span> — дашборд тайлинга</h1>
+  <div class="sub">10 блоков · 16×16 · тексель 1:1 · бесшовность конструкцией ·
+       циан = нервы/синапсы, Р-3 = жар · вкладка на каждый блок</div>
+</header>
+<div class="layout"><nav id="nav"></nav><main id="main"></main></div>
+<script id="payload" type="application/json">{"blocks":[{"id":"living_flesh","title":"Квадрант Плоти · живая плоть","brief":"Влажные продольные волокна и выпуклые венозные жгуты. Перистальтика 6 кадров, циановые дорожки капилляров идут по оси русла.","kind":"quadrant","main":{"name":"living_flesh_block","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAABgCAYAAAAU0fKgAAAE8UlEQVR4nO2YzW7bRhSFvyqKRFrU8Ed2EYW2Wxlu0SAovCm67KLv0FUfsY8QoIsiiyJIFkESpCgMq1XCOI1kURzJ4U/tpgvqjkhLeYFAd2NK4sycc+89Z2b82c9fnXzwnA6zxSU6TQFQts3Lt29QbYudxm0Ca4ddx+GLb74E4Mnj5/z+z4h7e3do6jTFczp4TodNMSsy8zx5/ByAMz0FYJ6lNOdZymxxCYDndPBdRZxoVNsCoOc4nBwfMYzO+e7bewB8ePaSd6MFOs9ovJ4nRPG0turx4JDQD8znONGG3sV0Zr7XRU4DQOcZN2MQ9ulaNsq2DdyL6Yw40WWeWm0AmjKTTlN0WtLpBR69wONwb7fMw+ISnWcMo3NDNXR99PhtiQAgSmLmWUoUTzkdjgDwXYXvKgNfEu67yiBrCBxd5Og8Q+cZL169qtGZZ6l59l1FL/AYhH1Uq71CIFQ+lhOJXuCZv6ptLZO4HCgRuj6ASRiAalsGNqyqUUMgL54cH3E6HJn+6FrrA+NE83qe0JByAOx3XUI/IE40o/FkrT88p2MojMaTOgLVahP6AYOwz2g8MYmr0vBdZZ6jJC4n0EWOarW5d+cuntMp27jCdba4RNk2Xcs2qwsN1WqXFELXN2ISaBJS+8O9XX759TcePHxU+70Zur7puOpgnWeotsXFYsF1cUVg7fDTjz8A8ODhI3SRs991aZ4cH5mkzbOUrlV6AcBO4zb7ymXXcWqrfr37+TInXRrVJEm5RMpVL6jGZLHgz6SsUnM0nqDsleo8p8NoPEHnGa3mLc70lGn2nlmR8ehNqZHB3p6h2ZRyKNtmEPZNpqWM8rJP1ywgDaaLvCzjzRBDEUqiRhlctb8GlE2h05Snp2emxoOwb6ojaG6W2Eygi5x5ljLPykmqSGS1KJ4amr6rjCOZVhYviJKYi+nM5EJ+E1TyvSh2NUGRG1lXS7speoFnqtbc9ILvqpr7bgpJbFPsDJaKXEITAx2EfVTbWvMEKb9BoFptYyZPT89MWwsdqcjNaIqcRVQ3+UvTCHdYbjTLcQ1Z+XBvF99VNTORqMKvIi5z0La4f3AAUOuBaoikk4sS3TR7v5Kz7IGzxaXhDWXti6trrosrvr97CGC297//+ItZkdG1bBqDsF8OSFewpXG8lkVg7WxE5bVKm9/6wdYPYOsHn4ofbIIqk7aat4BSvtWYLBa8SxfLJG7vC9v7wva+AJ/GfaHKTybwnI5RYzWeLOUsCdd5RkPkLNyVbeO7iq5lmy1+VmRmmz/TUwbhnRUFnWewLJf0uew8UgnxhDjRHA8OefzsZUlTtvePyRkwkh5G57UcSXOZVhbFSd17gcf9gwOUbeM5nZqheE5nfW+UxpCE9gLPyDlOtHHsYXS+fsAQFFESEyUxD5+/MC/0As8YyjwrTcd3FZ7TKf+LIy9WNaHzrHZGMIaSZ4R+YByrhqCKRHKxaYuvwvddtUJQ9QTVtoxwqpNsai5jaVUqYunD6Lwmrq5l1xT59PRs/YQSuj6DsM8wOq/5wSZHipK4VKPA3++6aweJ6hm6aijD6Bxd5CUCOSPcPzjAd5Xx/2rcPCPIxA2BJ2eEONG1zhM9yAFE4M+zFNVqlweM0A/MyjpN12gMx2O8ZM4weguUO7Zs/c2uZZvaVvnKysXV9cZ7w/v//i0pbP1g6wdbP/hU/OB/gP0ioUBcwZYAAAAASUVORK5CYII=","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAABgCAYAAAAU0fKgAAAAW0lEQVR4nO3XQQ6AIAwEQPv/R9eTtwqKBoOZOZK0cNlNiK0nM8vziOjOXl4GzFaksZ3pXnxvd4I+gBc9CpQ+gF+Z2wetG/0XYGlDfVANDnXByQuAT+gD4FCkcQdZ3zvddbrpvgAAAABJRU5ErkJggg==","frames":6,"frametime":5,"interpolate":true,"per":[{"colors":12,"top":13.7,"alpha":[255],"seam":[0.2,0.24],"lonely":0},{"colors":12,"top":13.3,"alpha":[255],"seam":[0.18,0.27],"lonely":0},{"colors":12,"top":13.3,"alpha":[255],"seam":[0.18,0.27],"lonely":0},{"colors":12,"top":13.7,"alpha":[255],"seam":[0.2,0.24],"lonely":0},{"colors":11,"top":12.5,"alpha":[255],"seam":[0.61,0.32],"lonely":0},{"colors":11,"top":12.5,"alpha":[255],"seam":[0.61,0.32],"lonely":0}],"emissive":[{"cyan":8,"r3":0},{"cyan":11,"r3":0},{"cyan":11,"r3":0},{"cyan":8,"r3":0},{"cyan":6,"r3":0},{"cyan":6,"r3":0}]},"variants":[{"name":"living_flesh_0","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAABgCAYAAAAU0fKgAAAE8UlEQVR4nO2YzW7bRhSFvyqKRFrU8Ed2EYW2Wxlu0SAovCm67KLv0FUfsY8QoIsiiyJIFkESpCgMq1XCOI1kURzJ4U/tpgvqjkhLeYFAd2NK4sycc+89Z2b82c9fnXzwnA6zxSU6TQFQts3Lt29QbYudxm0Ca4ddx+GLb74E4Mnj5/z+z4h7e3do6jTFczp4TodNMSsy8zx5/ByAMz0FYJ6lNOdZymxxCYDndPBdRZxoVNsCoOc4nBwfMYzO+e7bewB8ePaSd6MFOs9ovJ4nRPG0turx4JDQD8znONGG3sV0Zr7XRU4DQOcZN2MQ9ulaNsq2DdyL6Yw40WWeWm0AmjKTTlN0WtLpBR69wONwb7fMw+ISnWcMo3NDNXR99PhtiQAgSmLmWUoUTzkdjgDwXYXvKgNfEu67yiBrCBxd5Og8Q+cZL169qtGZZ6l59l1FL/AYhH1Uq71CIFQ+lhOJXuCZv6ptLZO4HCgRuj6ASRiAalsGNqyqUUMgL54cH3E6HJn+6FrrA+NE83qe0JByAOx3XUI/IE40o/FkrT88p2MojMaTOgLVahP6AYOwz2g8MYmr0vBdZZ6jJC4n0EWOarW5d+cuntMp27jCdba4RNk2Xcs2qwsN1WqXFELXN2ISaBJS+8O9XX759TcePHxU+70Zur7puOpgnWeotsXFYsF1cUVg7fDTjz8A8ODhI3SRs991aZ4cH5mkzbOUrlV6AcBO4zb7ymXXcWqrfr37+TInXRrVJEm5RMpVL6jGZLHgz6SsUnM0nqDsleo8p8NoPEHnGa3mLc70lGn2nlmR8ehNqZHB3p6h2ZRyKNtmEPZNpqWM8rJP1ywgDaaLvCzjzRBDEUqiRhlctb8GlE2h05Snp2emxoOwb6ojaG6W2Eygi5x5ljLPykmqSGS1KJ4amr6rjCOZVhYviJKYi+nM5EJ+E1TyvSh2NUGRG1lXS7speoFnqtbc9ILvqpr7bgpJbFPsDJaKXEITAx2EfVTbWvMEKb9BoFptYyZPT89MWwsdqcjNaIqcRVQ3+UvTCHdYbjTLcQ1Z+XBvF99VNTORqMKvIi5z0La4f3AAUOuBaoikk4sS3TR7v5Kz7IGzxaXhDWXti6trrosrvr97CGC297//+ItZkdG1bBqDsF8OSFewpXG8lkVg7WxE5bVKm9/6wdYPYOsHn4ofbIIqk7aat4BSvtWYLBa8SxfLJG7vC9v7wva+AJ/GfaHKTybwnI5RYzWeLOUsCdd5RkPkLNyVbeO7iq5lmy1+VmRmmz/TUwbhnRUFnWewLJf0uew8UgnxhDjRHA8OefzsZUlTtvePyRkwkh5G57UcSXOZVhbFSd17gcf9gwOUbeM5nZqheE5nfW+UxpCE9gLPyDlOtHHsYXS+fsAQFFESEyUxD5+/MC/0As8YyjwrTcd3FZ7TKf+LIy9WNaHzrHZGMIaSZ4R+YByrhqCKRHKxaYuvwvddtUJQ9QTVtoxwqpNsai5jaVUqYunD6Lwmrq5l1xT59PRs/YQSuj6DsM8wOq/5wSZHipK4VKPA3++6aweJ6hm6aijD6Bxd5CUCOSPcPzjAd5Xx/2rcPCPIxA2BJ2eEONG1zhM9yAFE4M+zFNVqlweM0A/MyjpN12gMx2O8ZM4weguUO7Zs/c2uZZvaVvnKysXV9cZ7w/v//i0pbP1g6wdbP/hU/OB/gP0ioUBcwZYAAAAASUVORK5CYII=","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAABgCAYAAAAU0fKgAAAAW0lEQVR4nO3XQQ6AIAwEQPv/R9eTtwqKBoOZOZK0cNlNiK0nM8vziOjOXl4GzFaksZ3pXnxvd4I+gBc9CpQ+gF+Z2wetG/0XYGlDfVANDnXByQuAT+gD4FCkcQdZ3zvddbrpvgAAAABJRU5ErkJggg==","frames":6,"frametime":5,"interpolate":true,"per":[{"colors":12,"top":13.7,"alpha":[255],"seam":[0.2,0.24],"lonely":0},{"colors":12,"top":13.3,"alpha":[255],"seam":[0.18,0.27],"lonely":0},{"colors":12,"top":13.3,"alpha":[255],"seam":[0.18,0.27],"lonely":0},{"colors":12,"top":13.7,"alpha":[255],"seam":[0.2,0.24],"lonely":0},{"colors":11,"top":12.5,"alpha":[255],"seam":[0.61,0.32],"lonely":0},{"colors":11,"top":12.5,"alpha":[255],"seam":[0.61,0.32],"lonely":0}],"emissive":[{"cyan":8,"r3":0},{"cyan":11,"r3":0},{"cyan":11,"r3":0},{"cyan":8,"r3":0},{"cyan":6,"r3":0},{"cyan":6,"r3":0}]},{"name":"living_flesh_1","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAABgCAYAAAAU0fKgAAAEhUlEQVR4nO2Y3Y7TRhTHfxgr8eza448kK0pQpEV0JSiiqBdbVUK9QEJ9gt71DXmESnuBuGkvCkUUJIQI2u6qaJM4tuNdOxa0vXBm4o8sD4BybpydmXPmf77+M7NXfhnd/e9dEnKWpSiRnS5D1+c0nvPDra/xXcnTl39RfPwEwFmW8v1onyvLTxhhflFTVrLIs9aYkhuOi2fvAmBWB08WsV6ULHMAjidTAIZ+QJKVRqUQep0RFTk3HFdDB0iKJUmx1Eii9FzvuMgzPHuXZ+P3pYGH9+9dClV2LRxLkGSZRgIQpec8vH+PML/AmMdJTUEhkZ0uQz9gNOizyDNeTz4ghcCxSvi9wOPRg0MMAMcqJ4Z+oI0NXZ/94Vf4rtRjp/MQKYR2p4xBer4RuhSCXuChNlCBrSoDJYJFntUi61jrXXqBV5sDaqh0GlWKlEElszAiyTKdoaaYasdFnuncnyxiHrjfMAsj5nHSQqBcAzA8excpBMky17mviqqBb2/dbBkCMH1XEqXnLeV5nGjlqs9NMS6biNJzTudhC3LTmNkLPP58+65lIMnWMVGI1Ff9fjZ+j/nr0995E09rys2Iz8KI48mUWZrCZELHvMrQD/A6FuZBfw+gZkR2rbI2uha+K5nHCYs846YsKzX+t2A8mXB4fXR5DBT8aq+E+QVhflFv52maEhV5S1llpVnqaq3XKRvPCPMLOuZVzQmAVh76AafzkOPJFMcSXO2Y7A8GjWZaWVQNUxXP3sWxBKfxXMOuljyAsT8YlIGr+CU7XW4PruG7Uo+rVoayFh49OOTN9GxzEGXXYjTo0ws8PHu3pLhVUKsbfXfnACPJshZ8xxK64tQ3KZYt+ADGJvqepSl/vHqzCVzbwKbBnm0TFTmPj56UsFccqecrvWEq+KpxlCi2nscJt69dL0mlwYcAxmjQB6g1jnJrfPoPUKZTrWt2o+bEKh8ky5x5nGhUt/ZHNfiPj55o90zflZy8imlK9SCBNTPNwkiX8dHzF5iXRVtxpO9KTazjyaS2xutYGIG1w56waxP6hFp9qwpqd4CD/h5G37Zrg5tE8UFg7RBYO/Ts9YZbPtjyAWz5AL4MPti0e7LMyzvyKhYKUVTkREXOWZayPxgwTdPte2H7XgC27wX4It4LRlTk/HTnbn33YqlTGaXn9AKvPKlsW7f+b8fj0oXLYlCF3xTHEty2BJ+Kj/VubEJXx9ksjFpGFM3XEMiupdOpvlIIfT5IIbjhuLVKNZSfm0R2uuXpnGU6paqxfFcSFfm6DmSni2MJ7Yb6R4y6I5wsYt3OysjPD38sDSRZplu4SuXVOwKw8Y6gETTvCOrJVxUVlxqhwGYKdyxRK2FtpHHJuLQOlKgU6tiINSdqA4oPqpwghdB8ACVHbkJqVK2eLOJ1HaygKjofDfqadKuxMYAWUUIZF3VH9l3ZuiPoGOg//m77r26onxNT+Vk9F6sohn5AL/Bq/fB2fKxd+WwWkmXOcPV7Hic6LklWnlR7wsY4ev7isxCb8nryQWfD61hbPtjyAbDlA/gi+OB/UfgJ2niNonoAAAAASUVORK5CYII=","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAABgCAYAAAAU0fKgAAAAbUlEQVR4nO3XQQ6AIAxE0Qn3v/O4cifGtiQ0+N+ORAcWdoiSbWVV3r0DRi1B2h8AnMD2kO3Pcx15dhrwts4E5se5vPuyEPzbqi8xNgsPu8b6YBKSPwF9ADTqg9pR+F8AjrH/amvRBwBaoA+ARi5DjGK+scBXVwAAAABJRU5ErkJggg==","frames":6,"frametime":5,"interpolate":true,"per":[{"colors":11,"top":18.4,"alpha":[255],"seam":[1.19,0.24],"lonely":0},{"colors":12,"top":19.9,"alpha":[255],"seam":[0.79,0.33],"lonely":0},{"colors":12,"top":19.9,"alpha":[255],"seam":[0.79,0.33],"lonely":0},{"colors":11,"top":18.4,"alpha":[255],"seam":[1.19,0.24],"lonely":0},{"colors":10,"top":21.5,"alpha":[255],"seam":[0.7,0.47],"lonely":0},{"colors":10,"top":21.5,"alpha":[255],"seam":[0.7,0.47],"lonely":0}],"emissive":[{"cyan":7,"r3":0},{"cyan":15,"r3":0},{"cyan":15,"r3":0},{"cyan":7,"r3":0},{"cyan":3,"r3":0},{"cyan":3,"r3":0}]},{"name":"living_flesh_2","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAABgCAYAAAAU0fKgAAAFTUlEQVR4nO2XXW/TSBSGn7rZxEMTf6QNSusWGoQQUVcs7AVXFReVuNxLfuX+BKRerJDQIha6hRJUqqZsalqRxnYcBzveReyFmakdwh9AOZJla8ZzPt45550zCzcrxpd2o4kUQwis6hIvuydYZZ26fgWAlWoVgIsowlw2OOj12P55C80oVxglsXrCOAbgXmuTIE3wkk/kxUs+EURjAPxhiNZurgFwOhpyOhriDn2CaEwQjQtKLqKIw4uPPNy+r4wE0RgNYGtjA6NcASBMJ7i+h+t7BNGYRzsPCNKE49Cj5WShukMfAKu6lCl4evQOx7T5nrQaDZarVWzTUGPhJMk8sKpLAHT658oLgJouABh4gXJZAV3RCdNJ5oFtGkgcjIquFhsiU9B1z5TL08oPer0shJazeqm9XFFbGcYxnfMP2bgQLNct9S2B1/xhqCZqusCo6MiwpmXgBQVDQBZCfqIQqxAqrLyEcUyYTgAoyTiBLJEmCYBCPIyzsTyQoyRWXmhd94w//+mqmMJ0ojLNNo3vegHQbq5RkounXfSHIbZpKDBHSTY2/Z+2XjNnagdYrlvYpsEgikj/+0wQjRXg6zUTd+ijyZgVcLlkAtjd28cq61hlnW6/D4Bj16npAse0WbhZMb6s10yVHADXGivYpqEWy5KGrBpbTpODXo+tjQ0Wflu/9aXggRB0+31uGHXgkgeu397k/dsTrt/e5PGTZ5zHIxzTRnOHvuICKfdamxyHXoEL3r89Ud9BmmBUdAwhKDmmTad/nlnP4dFqNOj2+1xEkfIC4PGTZyxXq8qgdq2xgqS0MJ3gDn1c36Nz/oFHOw84Dj0OLz6q5+H2fWXQqi6hHfR6M9GXsnP3DovlErZZ4+H2fZX2EnTNsesZF+SyTRbVwAtUmk+LO/SxTQOt5axilCuEk0R5YQiBY9czLvA95S6gsjFMJ+zu7aPt7u3Tbq4RphNFa1Z1Cau6hOt7nI6GBctBNC6Eq1llHX844qqoMoiibwrne9goBUGaEKTFdM6T5yyRXFAuLaLt3L1DubTIxziiXFosKJFg5iXPVo5dR3vy+kDFKd8SKMl9oyQucERemTYN0rQ1x65/VTpi4AWXxFqu8PToXcbK05K31nJWuaL9VJg3yhW1Y6X8oFHRC2W9XLd4/OQZt1auAvDizSFBmtBuruH6XkZp01wgz4QXbw4B1OLrtzfhbfb+ffcPks//4gBafrGUl90T6vqVApEUsClnOxPG8ZwPmPMBzPngR+GD72Egt/YiiriIIlXOfz1/zb3WJkZFp+Wszu8L8/sCML8v/CD3BU2CN33EQ3Yuzipp2zRw7DpBNKbUbjRxhz75UGYxsFQSpMnl8RbHaIYQtJtrqkDkngfRmK57pspZPo92HqjFhhCXpCrp+3Q0hFzxDLyARzsPeP6qUwhDFljJqi7x9OhdpsS04StHSjzktk2XdJhOaAuRgeiYNmE6KYBY0wU1XTDwAp6/6jBKYlWFSkkcowXRmF9u3lA9ghRDZJwge4SaLlSV2qbBes2k0z9Hc32P5bqlKE1mpuwROucfvukRluvWZYsjJw0hCNPJzBN5lshwStLiNEjqxxnKBl6gWh/NsesMvEC1brP4b5YS6blmVZf4++hYTUimgUs+qOmi0CPky1o76PWUdaUk37E6q1xrrFDTBa7vMfACleLtRjPLg1mNlLQmOWE6B+SZqjl2veA28A0z7+7t0+332drYUGPt5hrhJGHh11rjS5hOCg2GPBfynKA8SxN27t6h654RxjElaT2PtFycl1l3B0OIOR/M+SADcc4HPwIf/A/fTh4vKaGGGgAAAABJRU5ErkJggg==","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAABgCAYAAAAU0fKgAAAAa0lEQVR4nO3UQQ6AMAhEUfD+d6arrgyljVhD/W9pAk2IMyoRM7t9U9VwbmqRiFzrm4Afc4KUssTP9ejVgn2QcsSTcaCNHh2bPkjA7x7gQBsV7IPRYME+AA7xZh/MpbEPf19rABLQBwA6J40NpRpZw9zBsiAAAAAASUVORK5CYII=","frames":6,"frametime":5,"interpolate":true,"per":[{"colors":12,"top":16.4,"alpha":[255],"seam":[0.62,0.4],"lonely":0},{"colors":12,"top":14.5,"alpha":[255],"seam":[0.35,0.22],"lonely":0},{"colors":12,"top":14.5,"alpha":[255],"seam":[0.35,0.22],"lonely":0},{"colors":12,"top":16.4,"alpha":[255],"seam":[0.62,0.4],"lonely":0},{"colors":11,"top":16.0,"alpha":[255],"seam":[0.43,0.29],"lonely":0},{"colors":11,"top":16.0,"alpha":[255],"seam":[0.43,0.29],"lonely":0}],"emissive":[{"cyan":9,"r3":0},{"cyan":14,"r3":0},{"cyan":14,"r3":0},{"cyan":9,"r3":0},{"cyan":5,"r3":0},{"cyan":5,"r3":0}]},{"name":"living_flesh_3","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAABgCAYAAAAU0fKgAAAFTUlEQVR4nO2Y32/bVBTHP3M823e1b5yfCu3o2kpUDNAYDO0J7aHSXnjvE3/i/oRJe0B7odrgZUBVQdOFZVSNlx+OWztOw3hw7q2dFMQrKEeK5Nj3/LjnnO/X5/rGtx99/v77Tpu83G20kELwy+lbWsJjt97kOvkt7GOEcbz0YJws3wO48/GWvj4KzgAwFhdLy766th2GaUIQRVo5iCJ+C/tc/DnNDCx6kbajrz1HkMymHId9nj4/AKBck3RHg2ytEBieIwpe08sZ4SQhjGOkEEjbwTJLbG+0AKiUpV7ru2sYm4269toULslsirQd7WWjUsVzBMPoHIBa1dfrf/r9d4wf2ydsVKpIyyaZTXXoACrBm4269vrk2XeklzP9M/b3HtG4KWgJD2k7hRx0RwN8d02H/eTZd+zvPeLh+ia+5bAjq1dJ3K03SS9n2nveUK3qA7B3/x4vX7zizsdbujeM14cnukS+5WSJE4JwkhSMKDkO+8BVT5hBFHE0L9EwTRj2EmquqxMI8Gu7o/Oxv/eoYNDsJxdUyh7dQV8n8V0U0RIevrsGQKcXFLby+vCEIIroJxcYSvnNeESYTgjTiY5Alao7GiCF0PeUMoDZHfQJJ0khrHES8+mHHzKMzvWzdq9H+1kP33KoOrcAqJQ9TM8RSwaUhHFMmE7YLdeXEHkc9inFJoYUgjCdFB6qzuuOBjSFey2cH65vAmB0B/3CA4WL7qBPmE7YkdVrowOYpZcYfxf+ouS5QEml7C3DGTKYKpSqbOeNHLzt0JvGhHGMKW1H50CF3+71qLlugVCCF69QPZPMpvjuGmEcZ3ygxCndpCU8LLOko0hmU95cjNjauc3jrx/mwpdsNuqY6kZTuPhW5jGZTfHmhLIovrumMVIpS25809x5n18wTBMss0Q4SbjbWsd31+j0AjYbddrdU91EuhNVjYMo4jjsY5klVHOFccz2xgeFCB589RmvD0948NVnQI5U6262Bc+Zw3mhuYbROcN0ueSFMu7Wm8zSS12Rd1FUWLy/90gTypKBIIoI5gqD0ZiW8PSiTi/Q0FaEosRUe1dc4JRuFhDX7v7BOIkLdJ5nMVMp6z1bAFdU9svpW+CKTHzL0UaOgjNMyyxxFhf3Wil7HPd6AITphKZwefr8gKpzS0cWRBHbG62rRlqU7UaD7zttmsJlR1Z12V4fnug1w+j8egNhHOs39I6sUnfdgiJkZe9N4+vR+G9lMBqv+GDFB0UDsOKDvPzH+EBNYlp5ngs1vebReJ2j1XlhdV6A1XkB/h/nhTCOC1gAdBvfba1zFl+x9aKMk3gZzouSN57ng4O3HTxH/D0nagO2ozN+h4xISpapS57BOddx0rKRtqMbx3MEp/GY0Z8p7/pDvvxkl3GSJVcKkcE5PyOohOZJQ9qOprla1dfTy/bGBxiVskQKwW2vvBR+Poq8E8UhtaqPUav6+O6atiotWwNJRbHZqBc6sVKW2qD5cj77KMpSoW5UqryZfx5SfDAYhfzw8xGQAe/p8wOMups1Srt7ispHISfX0P5uvanfkcZRcEYQRVSdW/zYPimEKi278H8YnfP464d6PYAxTBOOwz7lmmS70dCvte6gj7QdfHeNwSgszAj5t5W5d/8e7e4fdHpBVt8cEylCGUbnSzNCP7lgmCaYg1GIgnQeVBvliva4OCOoJH6xvYWh+D6vLG1H773TC5YHrjSjvU4vwLwuy+Ek4dO59+5ogLRsWsLj5YtXepqDORqVwqKoyAD9SbA+pzo1zYWT5J/PC8PonDCd6JLlZbfeRNrOig9WfJBVYcUH/wc++AuvuQBMljnQKQAAAABJRU5ErkJggg==","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAABgCAYAAAAU0fKgAAAAsklEQVR4nO2XUQ+EIAyD2f3//9x7MpcgO7dVBU37ytpBHJ/B2pEAuGtmduhPBS5sXlzZs+3qAZRDANguNTIcW72VJqkLYc2fespJAXl1Z6d3EP9kQ/dLeXD/FsnrnJuDYbPZPAhu0wlxa7dFryDU5F8R/ZM5c9jEg0vM4kEuSDwgJB4sz4MHSu8F2qz3QoQHg64/97N48GbN5kEtpNLU3QVrnnCdaYkH4sFQ4gFtFg9a+wKv1lUMbilcEgAAAABJRU5ErkJggg==","frames":6,"frametime":5,"interpolate":true,"per":[{"colors":12,"top":12.1,"alpha":[255],"seam":[0.58,0.03],"lonely":0},{"colors":12,"top":14.8,"alpha":[255],"seam":[0.71,0.05],"lonely":0},{"colors":12,"top":14.8,"alpha":[255],"seam":[0.71,0.05],"lonely":0},{"colors":12,"top":12.1,"alpha":[255],"seam":[0.58,0.03],"lonely":0},{"colors":12,"top":12.5,"alpha":[255],"seam":[0.4,0.17],"lonely":0},{"colors":12,"top":12.5,"alpha":[255],"seam":[0.4,0.17],"lonely":0}],"emissive":[{"cyan":28,"r3":0},{"cyan":38,"r3":0},{"cyan":38,"r3":0},{"cyan":28,"r3":0},{"cyan":23,"r3":0},{"cyan":23,"r3":0}]}]},{"id":"ossified_flesh","title":"Квадрант Плоти · окостеневшая плоть","brief":"Кальцинированные бляшки-остеодермы в живой плоти, сухой матовый минерал. Циан — микротрещины между пластинами.","kind":"quadrant","main":{"name":"ossified_flesh_block","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACCklEQVR4nIWSzWsTURTFf5nJ12TI5L0pkS6kHZIiSEBcWHcuYwXBXYr/QDfin+JWN0VcCCLJTqRQK+g+4s5dW9LgohAyb5ohmWZCqItxXjN24du8j/vOueeee3MvW42r49EFKooBUIsl6ZIFU5+3OzsI4eh7cPgdUbUx+sMRbqV0A/zv3du8jedtImoOonZNZKSfpFVEFkwerAsajoUsmBkFQsrM7u0+Iwin5BuOhT+bJzI36vSHI7Y36vjTSw0+GYcESiGkJFAKgK+v36OimNydcuUKYPfF86S2YMKXDwc8bq4jqrYmOfo1oL3XAaD75qNWl5cFk/ZeR9clao4OBuE0S7Lfu+GT0VyrXoOlREhJe69Dfzi6djyc6vOqL9IqYpyMQ4KLSYZV1Byaa1X6wxFBONV+qMUStVgmBltF3EoJo93yONrvJZn+GjTofgLQJD/OAy19FezaZfJp1t6rt1rWVr2Ga5cB8GdzpAUqijVJOnSuXU668PDpI+7fu5tkP/tNv3eYIfOnl5yMQ11GpgRZMDUYQAiH7c4O7ZaHimJE1ca1y0iriFosaThW4kUU48/mGNIq6g6kc6D73vL439IeDAZnmUBKnHkrmKgoTlREMSqKMbbqNX6+6+rMQjgcf/6GimJOz8eZNqZlpIZKq0juya21K7dSwp/NOZ1EelBWzQIysZTMrZT4Aye95LosCUI/AAAAAElFTkSuQmCC","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAN0lEQVR4nGNgQAb///9noAnAazDNbCUG0M5yYk0myQUwxf///0dhU8+GYQooCoOhEYBYXUmi0wElbCzUINvPnQAAAABJRU5ErkJggg==","frames":1,"frametime":0,"interpolate":false,"per":[{"colors":11,"top":25.8,"alpha":[255],"seam":[0.34,0.73],"lonely":0}],"emissive":[{"cyan":15,"r3":0}]},"variants":[{"name":"ossified_flesh_0","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACCklEQVR4nIWSzWsTURTFf5nJ12TI5L0pkS6kHZIiSEBcWHcuYwXBXYr/QDfin+JWN0VcCCLJTqRQK+g+4s5dW9LgohAyb5ohmWZCqItxXjN24du8j/vOueeee3MvW42r49EFKooBUIsl6ZIFU5+3OzsI4eh7cPgdUbUx+sMRbqV0A/zv3du8jedtImoOonZNZKSfpFVEFkwerAsajoUsmBkFQsrM7u0+Iwin5BuOhT+bJzI36vSHI7Y36vjTSw0+GYcESiGkJFAKgK+v36OimNydcuUKYPfF86S2YMKXDwc8bq4jqrYmOfo1oL3XAaD75qNWl5cFk/ZeR9clao4OBuE0S7Lfu+GT0VyrXoOlREhJe69Dfzi6djyc6vOqL9IqYpyMQ4KLSYZV1Byaa1X6wxFBONV+qMUStVgmBltF3EoJo93yONrvJZn+GjTofgLQJD/OAy19FezaZfJp1t6rt1rWVr2Ga5cB8GdzpAUqijVJOnSuXU668PDpI+7fu5tkP/tNv3eYIfOnl5yMQ11GpgRZMDUYQAiH7c4O7ZaHimJE1ca1y0iriFosaThW4kUU48/mGNIq6g6kc6D73vL439IeDAZnmUBKnHkrmKgoTlREMSqKMbbqNX6+6+rMQjgcf/6GimJOz8eZNqZlpIZKq0juya21K7dSwp/NOZ1EelBWzQIysZTMrZT4Aye95LosCUI/AAAAAElFTkSuQmCC","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAN0lEQVR4nGNgQAb///9noAnAazDNbCUG0M5yYk0myQUwxf///0dhU8+GYQooCoOhEYBYXUmi0wElbCzUINvPnQAAAABJRU5ErkJggg==","frames":1,"frametime":0,"interpolate":false,"per":[{"colors":11,"top":25.8,"alpha":[255],"seam":[0.34,0.73],"lonely":0}],"emissive":[{"cyan":15,"r3":0}]},{"name":"ossified_flesh_1","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACGklEQVR4nG2SO2sbQRSFP+u1Xol9zC4KxkUitOrSBBMRcGUCRq4SCEgYkyaYNK79M1KnCcFtkLp0tiFlIEiINOks45gQBEKa0YpYWEIoxXrHluwLw7zuOffMubOyV1ift7qKom0ixxOEmeE8HCPSSQC231epf/yCSCcpVyu4ro1SIYNv3wFY2Xnkz0t5B4Cz3lCDY6I4age73A2lQvjRJnH30MsaFG1T74u2qZUoFQLgOvYCUaKUdyjUXuFWthhcXeuqXtbAyxoIM6NJ4ohJmpc9Em5lSx8+f/saADmdLQCEmaHZOEapkIvff1DDkGbjmO2nBVKuY+MKEZEIgUgnkdMZg6vrB0nkdBYZflNEe+B6PkpKLVmOJ3p4WUOTxHe1Z8EtgZISNegvVIwrLKsRZobAtzj9dQHAygvLmsvpDJFOEvgWnf7ong/xs2IzhZmJ1E1npKqH+zqx8eHzAmjBg5u/4WUNvNwqJ50utYNdEq4QxKN6uE/gW7fvNTN6DWiwa+V0gRRLUVzzaXUVgW9QfLOD69ioYcjppwZebnU5nYSSEiXlvQvv5aZeu45NuVqhedkDoHX+l/LjfGTiXmF9vvGuRvuoTnHNp/6zE7Vos0yh8ESTKCm5qH/lrDeMTB5PCHyLhJdbpX1Uj5JG/wA47/Yj6TfK4jkGe1mDwLcYXF2Tal72dFs6/REinaTTH7EBqGH4YIdiklLe4T+GId3R7rWSJwAAAABJRU5ErkJggg==","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAOklEQVR4nGNgIAb8//+fKHXkaSRGEdkuGFyAaG8QUvj//38qhwm5pmHVN0yii4EBt1eo5kW8BtE7IAFhBizUhfU3AgAAAABJRU5ErkJggg==","frames":1,"frametime":0,"interpolate":false,"per":[{"colors":11,"top":21.5,"alpha":[255],"seam":[0.58,1.01],"lonely":0}],"emissive":[{"cyan":15,"r3":0}]},{"name":"ossified_flesh_2","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB7ElEQVR4nHWSv27TUBTGf2mc2LFl6murqGIAiyCWLAypeIIAE50aMXRDLEwMfQEk2DohMVVMjOEJmkdI1m7YqjJElaL4OrYSk1RVGNLr2il80/1zzne+851TeWnbawDRqNN++giA/sUlnZYPQJzOieZ/iBZLZLZCXt8galWano1rGWhAHrwNlQzgmjoyW92L0USjfq9S07MZhmNcUydaLHFN/V5itFjiWgaVNw+9NZDLAxC1KqqtbYRJhqhV87/Kc8Nc/0t+kURJV/0X37X/JTc9m2Cabsm/80CRasVqCsph1zI4D6541dznPLjK41SrAFpRkmvquJYBgGNbDMMxAIPRhO6LZmkqsDFSU73IbMWzvV0c26J/cQlM6LR82rfBw3Cc70kRWtGcwWiCaMw4eLyHY1vE6bwUvH3PCdr7Dq5lMBhNcE0dv/sWRwhiKXGE4NeXb7imzmA0oenZZYL28SHO7gMAfn//SbRY4gix8eGWJEyyfP7BNC2Ndsf3n+AIgSMEMlsRJtkm2fU2smcJ3Y/vcqNVsmjUOTp5z07en5QcHL1G1KrEUhJHU2IpAeif9RC1am62aNRpHx/eeVCEvL4hniX0Tn+UNq90zlb0z3p8+HpC5fTzp3U8S/JKCp2WX5p7ME3zP7UzwTTlL65Y6L4nDgleAAAAAElFTkSuQmCC","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAP0lEQVR4nGNggIH///9jZRMEpCjGqpYk2+gOCLmOPq7HZguGGNWd+v//f/L8h08jUQbSPFSxWMBEF1sGd3IHACaZO8fZXfBSAAAAAElFTkSuQmCC","frames":1,"frametime":0,"interpolate":false,"per":[{"colors":11,"top":27.7,"alpha":[255],"seam":[0.52,0.86],"lonely":0}],"emissive":[{"cyan":21,"r3":0}]},{"name":"ossified_flesh_3","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACDklEQVR4nG2TvYsTURTFf/maZBImyUwYkCAxTIKC2yYIVoIGtRUiIlhpGm33HxC0EwvBbcRKC3ElIFgEFOxskj9hN8UWIoTMe5swmXwQ1mJ2XiZhb/PgvXvPvefc82KPq+UzgOPxFABT1wBoOGUA5NQD4Gh0CsCdF08omibfXr2jbheIW7kM7mwBgFitEf4S4S+R16/BzSYARSOH8JdE49nbl/RPRsTDC7Faq8dWp031ymWKhTzFu7eQU4/WXjUAPp0ghUC6Y0xdI+56c1VophK0Om12IwS5KJLubIGVTQMwnPgXJg0+f1c5/OkjAe7fpm4XiF3NZM+cvK44itWah88fqWIpJxz9+I2VTXM8nlIrGVi5DK43x50tAgAzlVAFYrVWVIbdHhBsyNQ1rGyawT+5NZ0CiIro5PUALKJ8a6+KnHqqs/CXiNWaZNh1t0j4Szqv95FC8Ov9p62uoR5i5QcTRB/NVAJT15RhAKQQHL75uMU/pJYMBQwpBGewb4Bqra7A3dkCK5fZNNM1klHLRvmpLbjjQINOm58fDumfjDB1DeEvaVbsjROLRg7nUgkrm6ZZsfl68GXjOiGQcqImDP1SNHKBiKrbudtcb46T1xl2ezgP7jHs9tR/2aUcu2EY2yKe/8ZoNJwyg+HfrS2FufFmxaZWMtRl+BvrdoGGU1bFdbugctr7TzF1jbpd4D+ZvgWI4oxhMAAAAABJRU5ErkJggg==","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAQUlEQVR4nGNgQAf////HEBvGgGTvYtHARD1nEHIOsvz///9R1ePTTNCf6Apolg4GRwKjrytw2UaSK9DjnqoAaiAAl804yqHHW0sAAAAASUVORK5CYII=","frames":1,"frametime":0,"interpolate":false,"per":[{"colors":11,"top":20.7,"alpha":[255],"seam":[0.23,0.59],"lonely":0}],"emissive":[{"cyan":20,"r3":0}]}]},{"id":"fireproof_flesh","title":"Квадрант Плоти · огнеупорная плоть","brief":"Ороговевший кератин, черепица чешуй, микропоры-термоотводы. Жерла пор горят Р-3 — это жар, а не нерв.","kind":"quadrant","main":{"name":"fireproof_flesh_block","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACGUlEQVR4nG2TzWvbQBDFf3IM8irxJoj6I3JqR6lSaKAHN6aYKuCL/+xccjD44HMLdcGJU4XGwnbqBK1Fm6gHZxcZOhdph3kz8+bNWBft8+y46QMwGA1xpSSKY/phz/gAhG2zVgmLxyfc8h5ZYYew08U6OTzMtPPL55DLwRX9sMcsvgegWqltJbJengn8gPHNhNOWTyHwA9zyHoEfcD2d0A97XA6uSFRCohKupxMGoyGNao2w0yUr7JCoBIBEJVgX7fPMEQ4A45sJKk1pVCqIkiCabbpoVGs4wiFRCcdN33QDYPmNo0zz8+oeaq2I4hhh25y2fKqVmulAWzS7x5USgKJKU6yXZxaPT8AdXt1D2DZhp8tgNOTnrzsA1FqRN1ESOMKhAODVPTMHTefb96+EnS6fPrYBWKxWm+qv3QHMl3Os+ptKFrxtotbK8Ba2bYIAPrw/25JTpan5Whft80wPKx+g/wEDELaNKAkWvx84qnvsOrsUNdCVEpWmBqyBGuzuH2z5tZSFaHZP2OkiSgJ3/8BUbVRruFKaaTvCMfNxpeTH7ZT5ck4x7HS5nk6MznnueVq6olorFqsVwrZZrFZYZyfvsjzfPOc8Hf1Wacppa3M745vJZpF0kPXyTOm1zfw88sldKRElYfaiqFd3+bDcXNrrXmhlXClNgiiOieJ4i16xH/Y2Ghd2cMt7JH/+otbqv9LpE9c2GA35B/RFCtJW1uQRAAAAAElFTkSuQmCC","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAALUlEQVR4nGNgIBH8j7H8/z/G8j9hwaEHyPUCEzUMGQXDC5CTDpgIK6EyQHclABidFJ1AwbBtAAAAAElFTkSuQmCC","frames":1,"frametime":0,"interpolate":false,"per":[{"colors":10,"top":25.4,"alpha":[255],"seam":[0.96,1.21],"lonely":0}],"emissive":[{"cyan":0,"r3":10}]},"variants":[{"name":"fireproof_flesh_0","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACGUlEQVR4nG2TzWvbQBDFf3IM8irxJoj6I3JqR6lSaKAHN6aYKuCL/+xccjD44HMLdcGJU4XGwnbqBK1Fm6gHZxcZOhdph3kz8+bNWBft8+y46QMwGA1xpSSKY/phz/gAhG2zVgmLxyfc8h5ZYYew08U6OTzMtPPL55DLwRX9sMcsvgegWqltJbJengn8gPHNhNOWTyHwA9zyHoEfcD2d0A97XA6uSFRCohKupxMGoyGNao2w0yUr7JCoBIBEJVgX7fPMEQ4A45sJKk1pVCqIkiCabbpoVGs4wiFRCcdN33QDYPmNo0zz8+oeaq2I4hhh25y2fKqVmulAWzS7x5USgKJKU6yXZxaPT8AdXt1D2DZhp8tgNOTnrzsA1FqRN1ESOMKhAODVPTMHTefb96+EnS6fPrYBWKxWm+qv3QHMl3Os+ptKFrxtotbK8Ba2bYIAPrw/25JTpan5Whft80wPKx+g/wEDELaNKAkWvx84qnvsOrsUNdCVEpWmBqyBGuzuH2z5tZSFaHZP2OkiSgJ3/8BUbVRruFKaaTvCMfNxpeTH7ZT5ck4x7HS5nk6MznnueVq6olorFqsVwrZZrFZYZyfvsjzfPOc8Hf1Wacppa3M745vJZpF0kPXyTOm1zfw88sldKRElYfaiqFd3+bDcXNrrXmhlXClNgiiOieJ4i16xH/Y2Ghd2cMt7JH/+otbqv9LpE9c2GA35B/RFCtJW1uQRAAAAAElFTkSuQmCC","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAALUlEQVR4nGNgIBH8j7H8/z/G8j9hwaEHyPUCEzUMGQXDC5CTDpgIK6EyQHclABidFJ1AwbBtAAAAAElFTkSuQmCC","frames":1,"frametime":0,"interpolate":false,"per":[{"colors":10,"top":25.4,"alpha":[255],"seam":[0.96,1.21],"lonely":0}],"emissive":[{"cyan":0,"r3":10}]},{"name":"fireproof_flesh_1","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACGklEQVR4nF2SzU8TQRjGf8Um0yGw6pJ+pC2Q1aWxjRgLHkww4cLdi0f/VC4cmnAgcCDRxG6ygu6m7aZru9CZNqD1UHbo8hznnXm+3sl9/fxlzhI6Z6ccfPjI+eUFe7ttjjsnSCEA0LPZ8lWODg7J7Tdbc1mQhL2QaqVK2AtxHZdSsWzIAEOY4ue1TzwekfvU3jcOwl5IfHOLvb7GfOUZtVJ5oTzVNBstOmen7Gw7ACitiMcjVoJBH4B4PMJ1XOz1NVzH5Sm+//gGwPDPkO6VTzDoI4VYRHiaLYX9/AV6qhcCSWI6kELwvvmWaBiRD6KIo4PDTIGTyS0TNaF75WNbFnGSUCuVKW4UiYYRwaBPNIwAyDm1+lwKgRSCZqPF+eUF9UoVpRUAwaCPbVnIgmRVrgLwuxcihUAWJCvp47TZvd023SvfWE/Xp6capRVKK/Z22+jZjGDQf+wgJQFoNlocd04AqBWLyIIkHo8MmRTC9JFzavV5OrAty1xICeMkwbYsNl5uZOzHSQJAPs0H4P26BmBn20FphZ5qo6S0Ihj0qZXKxo1tWeSX11YrFg1zWthyNClEphuAvCxIcxhEEe7mllGXBfloN0kyZClyrVevMx9puSQpBDvbDp7vUa1USX9txkG9Ul3k9z3U3X2mdT2b4fke8c0tEKIf5qlQvVJdbCH3769hVHf3ZgtxkvCu8QbP98zM3dxabOdB4D/2lyXMSxz3eAAAAABJRU5ErkJggg==","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAKklEQVR4nGNggIL/MZb/GcgATORowgvIdckoGAXDBeDLA/jkmIhViAsAAAANDORoTSYmAAAAAElFTkSuQmCC","frames":1,"frametime":0,"interpolate":false,"per":[{"colors":10,"top":20.7,"alpha":[255],"seam":[0.38,0.78],"lonely":0}],"emissive":[{"cyan":0,"r3":8}]},{"name":"fireproof_flesh_2","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACM0lEQVR4nFWSzU8aQRjGfyDNOAvSBgMoKC1kqbHV+BEPJh566b2XHvun9tIDCQeiSb3ULhHBaoTNYrt1Ztj4QQ/rTuFNNpNM3tn3eZ/fk/ry6fOU57oY9HCkg9fvcXRwmFxzfHrC/vYerU6b1NMj+v6Bj0cf+Nr6Rqqxujod/72jsJSjslIBoHs5QAphv3EYsru5RTabo9Vpc3RwyMgf8uvmmrRbdyks5XDrLrOVPAYwUYTSCqXukEJwMeihjcZEEWltNJWVSnwxMXPTk3JeZABQWrG/vcfVaIiZGABS9eqa9cBEkZ2enBOjSVacpheY7ZVCkKmWyhSXiyitrIpxGNqfNesu3V4Xt+7i9Xvsbm6htMLr96iWymQc6cztPg5DCvk8AJtv39HqtKk+myuFQGlF1sna/ow2Gm00AFejYbz/osSRDheDGOfx6QnjP78BmO03E0Nm7qEQrK1U8Po9mq/rNgMbjSbZbA6l7jg795gYjbl/YByGZLqXA6rFInJR8qZWp9VpAxDcBlam0sqec6YC6WRfRzqM/KFN4JXvx368fAWAH/gEtwHT9AKFpRw773diD0wUxUgWJWZiCG4DTBThrtcoLhc5O/di7s9U3PUajnSsqky1VLYGJmqkECR0NhpNzs4968n3nz8AKOTzFPL5/xirpbKd5K7X5lAl0xMFCREgjnISoNlSWqG0wg98pBAW3/XNNRuNpg3bXJQTA1udNiaK7EqJgtTToyWg7x+QQvAPyuw9WWCAN3IAAAAASUVORK5CYII=","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAN0lEQVR4nGNgYGBg+B9j+Z+BSICulhFZgHHJcUZiDcJr6uADg9+FQwz8j7H8T3GgjsYKhQA9FgDHjhstv1RsdwAAAABJRU5ErkJggg==","frames":1,"frametime":0,"interpolate":false,"per":[{"colors":10,"top":20.7,"alpha":[255],"seam":[0.56,1.03],"lonely":0}],"emissive":[{"cyan":0,"r3":12}]},{"name":"fireproof_flesh_3","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACOklEQVR4nFWTv0/bQBTHP3GDnHPAEFuByAlQt2YpQhEIVagZunTv0rF/KgtDVAYKqKBSCCJASQRYccGJfD61kA6WT+FJJ0vWve973x9X+Pr5y7i9t4tUik+tjwBst3cQpgmAY9uIkgDg9ZLPdntH39s/OqDg1xvj1uYWACdnPwHohaG+1N7bpT6/AIBMJVEca1CZygzAsW3cigvA4M8AqRSNmgfAfHWB9t4ujm0jlUKY5ouvIZWiF4YkMgHIkJUir8vrLq3NLaI4Rir14qQyoWhNFfFqHue/r6lXq4iSQJimBpykBmjwVCZEwxHGh/ctLGERLC5lU1KJVIre/R3R40N24pj6/AIryz65XoEf4MxMY1xed0lkgkwlwjTphSGObWdCmabm2r/ta0r5hmPjFUauLqAbANyKi1txESWBNVUkGo44755jCYuNtXV693cAmQs5N8e2adQ8bm77pDLBq3nIVNILQ6ypIoEfULbKnF509EAjt8exbTbW1nVzNBzptQGSv/+4ue1zetHRNroVF6MXhpn6psn+0QFSKZqrTZyZaZqrTaRS1KtVgsUlTU+DygQj/ylKAmd2jtbmFocnx3g1j3AQZtNKAktYem1taSopvHvzdixMU0dzMih5TYoL0Kh5dK4yN4p5oqRQOiiTDVEcs7LsU7bKhIOQ6PEBgJVln85VF6Pw/EQ0HJHKROcfwJmd0yA/zn7x7fC7tnuyCn69MS48PxH4AZ2r7ouVJ18lZC9zUoeNtXX+A+9EM6wW0F8DAAAAAElFTkSuQmCC","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAALUlEQVR4nGNgGAWM5Gr8H2P5n5oOoTH4H2P5n2Qno2ug2IBRQABQEmBMlFoOAI8wEgkOe7/8AAAAAElFTkSuQmCC","frames":1,"frametime":0,"interpolate":false,"per":[{"colors":10,"top":18.4,"alpha":[255],"seam":[0.94,1.1],"lonely":0}],"emissive":[{"cyan":0,"r3":9}]}]},{"id":"charred_flesh","title":"Квадрант Плоти · обугленная плоть","brief":"Угольная растрескавшаяся корка, мёртвые фибры, сухой пепел. Единичные разломы тления Р-3 дышат по фазе.","kind":"quadrant","main":{"name":"charred_flesh_block","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAABgCAYAAAAU0fKgAAADFklEQVR4nO2YT4vbRhjGf/aM/lly1hsU1GKatL3kUEgI7Cn3XHPLp8xH6D0k4FOghx7SPwm7YFZ0VWztWKNRlIM8s3LjXXZTUkKqASPsYeZ953ne+WnGowffpO1SaZRpqGrDs7sHLIoKX3r021JpClUBMJ9OAEg8wXhdNyjTEEnBfDrhxVnN0SxAm5o49N0ni3xmUQBAaRoST/D9w0eMy21k20rT8Pzt35zVLZPbKZPbKftaHPoASGUaZlFAFvmuU3mSWIq9A/vt1ctXSIBYCjcjaMAn32jKN3/w42FyEVUKCpvpRncZpKFPaRp+O1vvRK1qQxr6lBvNum4oTeNELFTVTaYqRrfiuLUDAAJPuknSbVbHq3MAJyKAMg1p6DPKDm61O+JI4aL1J4ukIIs6R8qNxlovgZ11LlcKZRrm0wmlaYil4Hh1TtTTKQ59UJqqNshYCpYrRWmandSyaeTEmkUByjQsV4psGjkBgV0N9q0/8QTruiHfaPcb4LKT0Vb5vmCzKOB4db6d0OfxoceieM+Juohc1YYCOhGtOFaDfKO7NUtBvk3Xfu9nUKgKl/Od+z9Rni7JyF1nPJ2Qhl1RxVLww73v3AS///mOApC2KE5//cWJBvDs7gEAi6Jyg87/ygFc0QWeRM6nE5emdaKruJBFUXE0C1gAJ0rvOGXdkoknKI1wQh3NAhbFiNfr9/jSc89Itpfz4MmdLppux5/GA7v/bee/4kG3lBG6He8d2G97efB6rdHt+AvkgaW11erz88BG1O3403jwxkgOE+l40NVKyWESX48HT7+N3RvqKh44DawDlgdWgzS0PKg4URcvICv6Xh7YAbYerIjX5sHPp2sKVTH/T3hg7eo7cRMejOz5wG7pjgc3PB8MPBh4MPDgq+LBcF8Y7gvDfeF/f1/4iAcWpIm3u5ku44Hs8+CfTvQLLNs+C1VRmoYs8i/ngW0DDwYeXJcH1zof5L2IfZeAToM+DwDybdpX8mBr4+fjQeDJj1K/EQ/6NtplXfn/Qb7Rzon5dELiiR0mlEYMPGDgwcCDr5oHHwBVIDCxW6vpzQAAAABJRU5ErkJggg==","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAABgCAYAAAAU0fKgAAAAcklEQVR4nO3XQQ6AIAxEUa7FXbj/NepGN0Rii5Oamv92GDvFQJrY2sRGt/lZmCQEkCt6M210e7X1q9gdEi64K16tcxU9c4/8T5N3DAdKd/Bt923uebB6iXnwS8yD0t235c+Dp8D8EECu6M3M/18AAAA4Ha/2dmuyv9Z/AAAAAElFTkSuQmCC","frames":6,"frametime":7,"interpolate":true,"per":[{"colors":10,"top":21.5,"alpha":[255],"seam":[0.96,0.83],"lonely":0},{"colors":10,"top":19.9,"alpha":[255],"seam":[0.84,0.89],"lonely":0},{"colors":10,"top":19.9,"alpha":[255],"seam":[0.84,0.89],"lonely":0},{"colors":10,"top":21.5,"alpha":[255],"seam":[0.96,0.83],"lonely":0},{"colors":8,"top":22.7,"alpha":[255],"seam":[0.99,0.7],"lonely":0},{"colors":8,"top":22.7,"alpha":[255],"seam":[0.99,0.7],"lonely":0}],"emissive":[{"cyan":0,"r3":7},{"cyan":0,"r3":16},{"cyan":0,"r3":16},{"cyan":0,"r3":7},{"cyan":0,"r3":0},{"cyan":0,"r3":0}]},"variants":[{"name":"charred_flesh_0","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAABgCAYAAAAU0fKgAAADFklEQVR4nO2YT4vbRhjGf/aM/lly1hsU1GKatL3kUEgI7Cn3XHPLp8xH6D0k4FOghx7SPwm7YFZ0VWztWKNRlIM8s3LjXXZTUkKqASPsYeZ953ne+WnGowffpO1SaZRpqGrDs7sHLIoKX3r021JpClUBMJ9OAEg8wXhdNyjTEEnBfDrhxVnN0SxAm5o49N0ni3xmUQBAaRoST/D9w0eMy21k20rT8Pzt35zVLZPbKZPbKftaHPoASGUaZlFAFvmuU3mSWIq9A/vt1ctXSIBYCjcjaMAn32jKN3/w42FyEVUKCpvpRncZpKFPaRp+O1vvRK1qQxr6lBvNum4oTeNELFTVTaYqRrfiuLUDAAJPuknSbVbHq3MAJyKAMg1p6DPKDm61O+JI4aL1J4ukIIs6R8qNxlovgZ11LlcKZRrm0wmlaYil4Hh1TtTTKQ59UJqqNshYCpYrRWmandSyaeTEmkUByjQsV4psGjkBgV0N9q0/8QTruiHfaPcb4LKT0Vb5vmCzKOB4db6d0OfxoceieM+Juohc1YYCOhGtOFaDfKO7NUtBvk3Xfu9nUKgKl/Od+z9Rni7JyF1nPJ2Qhl1RxVLww73v3AS///mOApC2KE5//cWJBvDs7gEAi6Jyg87/ygFc0QWeRM6nE5emdaKruJBFUXE0C1gAJ0rvOGXdkoknKI1wQh3NAhbFiNfr9/jSc89Itpfz4MmdLppux5/GA7v/bee/4kG3lBG6He8d2G97efB6rdHt+AvkgaW11erz88BG1O3403jwxkgOE+l40NVKyWESX48HT7+N3RvqKh44DawDlgdWgzS0PKg4URcvICv6Xh7YAbYerIjX5sHPp2sKVTH/T3hg7eo7cRMejOz5wG7pjgc3PB8MPBh4MPDgq+LBcF8Y7gvDfeF/f1/4iAcWpIm3u5ku44Hs8+CfTvQLLNs+C1VRmoYs8i/ngW0DDwYeXJcH1zof5L2IfZeAToM+DwDybdpX8mBr4+fjQeDJj1K/EQ/6NtplXfn/Qb7Rzon5dELiiR0mlEYMPGDgwcCDr5oHHwBVIDCxW6vpzQAAAABJRU5ErkJggg==","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAABgCAYAAAAU0fKgAAAAcklEQVR4nO3XQQ6AIAxEUa7FXbj/NepGN0Rii5Oamv92GDvFQJrY2sRGt/lZmCQEkCt6M210e7X1q9gdEi64K16tcxU9c4/8T5N3DAdKd/Bt923uebB6iXnwS8yD0t235c+Dp8D8EECu6M3M/18AAAA4Ha/2dmuyv9Z/AAAAAElFTkSuQmCC","frames":6,"frametime":7,"interpolate":true,"per":[{"colors":10,"top":21.5,"alpha":[255],"seam":[0.96,0.83],"lonely":0},{"colors":10,"top":19.9,"alpha":[255],"seam":[0.84,0.89],"lonely":0},{"colors":10,"top":19.9,"alpha":[255],"seam":[0.84,0.89],"lonely":0},{"colors":10,"top":21.5,"alpha":[255],"seam":[0.96,0.83],"lonely":0},{"colors":8,"top":22.7,"alpha":[255],"seam":[0.99,0.7],"lonely":0},{"colors":8,"top":22.7,"alpha":[255],"seam":[0.99,0.7],"lonely":0}],"emissive":[{"cyan":0,"r3":7},{"cyan":0,"r3":16},{"cyan":0,"r3":16},{"cyan":0,"r3":7},{"cyan":0,"r3":0},{"cyan":0,"r3":0}]},{"name":"charred_flesh_1","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAABgCAYAAAAU0fKgAAAB8ElEQVR4nO2US4vbMBRGT2KNbdnx5IEhi9DHTDdddD/zR/qvs+w6pZRZBEzGkIdiWyZdOFJkD4VCoYuib2Ms33t17yfrjD7n00t9GQNw1C2lqpjJiKUM2aoaI6VbXFWN5uv7KWI+Se3i5vXQC1rKEIBD06J0ixRBrwDAOFnkJIucodI4JI3D/poIeHp+su/rsmI8DHCfAFtV87I/vdkA4LW5IE67ogvcK4pz3c2fyc6T882DPA4pzjXf1uteETGc2yQemrZn6uQu4KiDN92IUlW9BSkCDk1Lca6pGs1MRpiYx/mEDdj3UlWIVZZwvB5RKrod1J0gj0OIQ5aZtEkbZ6OZjLoOHj68A+C0K+wx5tfEZJFjPDJSumWVJfb72CT/TuaIzShVo23Hp13BaDm9v7gJpapYZUmviDHO9cOOMDQRbr90dCcAcH0aFhKmUioCGzTsYplJtnvFy/5kdzaFxJdPH+2Ca+RRt/YuHM91rwNX4vuPn73WUxFQXrtwf2nTlVsoFQGjKIwuZlYjc+uMD+bmzWRkR1W6pWo04uE+ZsgDKQLbvimorkmGC54HN3keeB54HngeGHkeeB54HngeGHkeeB78Lzwwi655f8qDmYwQj/OJDfznPAD+jgeA5wGeB+B54HnQyfPA8wA8D6pG8wsdBj8QNhHcIQAAAABJRU5ErkJggg==","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAABgCAYAAAAU0fKgAAAAMklEQVR4nO3UMQ0AQAjAQPKu8PL+bcCEAjZyJ6BjIxbqZ71NADjDD4DhB8DwAwAAOK0BbZYKVdaHYNsAAAAASUVORK5CYII=","frames":6,"frametime":7,"interpolate":true,"per":[{"colors":10,"top":30.1,"alpha":[255],"seam":[0.91,0.69],"lonely":0},{"colors":10,"top":30.1,"alpha":[255],"seam":[0.91,0.69],"lonely":0},{"colors":10,"top":30.1,"alpha":[255],"seam":[0.91,0.69],"lonely":0},{"colors":10,"top":30.1,"alpha":[255],"seam":[0.91,0.69],"lonely":0},{"colors":8,"top":31.6,"alpha":[255],"seam":[0.87,0.52],"lonely":0},{"colors":8,"top":31.6,"alpha":[255],"seam":[0.87,0.52],"lonely":0}],"emissive":[{"cyan":0,"r3":2},{"cyan":0,"r3":2},{"cyan":0,"r3":2},{"cyan":0,"r3":2},{"cyan":0,"r3":0},{"cyan":0,"r3":0}]},{"name":"charred_flesh_2","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAABgCAYAAAAU0fKgAAAB70lEQVR4nO2UTWvbQBCGH1kryWtJtgIGHYyxk14LIaf0//+BUsg1wZccTA0R2MrqE/XQzEau8gvKvhfBoNmdeWf28fLVcsh1iOjS9pyqhvU8JAl8xjqaBtP1rOchr+d3Mh0xi9Xfn+J5SDwPrxL29w9fJieBT6YjTNczk+R/VXb9JFa33SQ+ez2/czybyc8Ah18/J7FY+ezvH3j88YhWPkpuk0NOVUPddrZsSTJdzyZdWF/K30di5aMyHVGYmgKIAoVWPvrDl8LURIGyvZddf2Xs7W6Ll6+WA4DperTy+f5tD8DT84HC1GzSBWXXY7qeuu3YpIsrn7xlHA8AWvnc3SQAvLxdKExNpiNyHXJpe9uemBkFCgAlM9XKp6waO65NuiBPNWXVkAS+PUQrn/VoaupUNUSBojC17VvKHE+n/GhB/BF5yzgexCDzxexFddvZlqRKgNl6HnK723J3k9jSZBJS7rjko2koTG1js9vddnJbPDI0T7Vd3cLU1txT1Xwu0tPzYXLIy9vl6ivKdHR1kZevloMYCNjxSN/juPggVQB4URgNsizyMuU5y8OR+HihRCrTEUng2xWVeQOMOSEHAGzSheMBjgeOB44H4HjgeOB44HjgeOB44HjgePApxwPHA8cDxwOR44HjgePBf82DPzlXLKrBc1PpAAAAAElFTkSuQmCC","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAABgCAYAAAAU0fKgAAAAHUlEQVR4nO3BMQEAAADCoPVPbQZ/oAAAAAAAAD4DGGAAAYH9PtUAAAAASUVORK5CYII=","frames":6,"frametime":7,"interpolate":true,"per":[{"colors":8,"top":25.4,"alpha":[255],"seam":[0.76,0.4],"lonely":0},{"colors":8,"top":25.4,"alpha":[255],"seam":[0.76,0.4],"lonely":0},{"colors":8,"top":25.4,"alpha":[255],"seam":[0.76,0.4],"lonely":0},{"colors":8,"top":25.4,"alpha":[255],"seam":[0.76,0.4],"lonely":0},{"colors":8,"top":25.4,"alpha":[255],"seam":[0.76,0.4],"lonely":0},{"colors":8,"top":25.4,"alpha":[255],"seam":[0.76,0.4],"lonely":0}],"emissive":[{"cyan":0,"r3":0},{"cyan":0,"r3":0},{"cyan":0,"r3":0},{"cyan":0,"r3":0},{"cyan":0,"r3":0},{"cyan":0,"r3":0}]},{"name":"charred_flesh_3","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAABgCAYAAAAU0fKgAAACDElEQVR4nO2US2vbQBSFP0tjWQ+rrRsHLUzIa9FFvTTY/3/VQCAEum5TShYG0RpseaTRCHdh34nc/oMyB4xfukf3njv6BncXkwMnvW73zPKU2+srsssCgJfnJ9baoG3HNI6obEemQnd9MF8smC8W9LX/VbpiwBWUtWGjG8raUNaGWZ4SSFFlO0ZD5UykuK9pHPEhGdG0luRkGnx9fATgbjJmGkeUteHb790/xaJMhczyFG07ytowGEWjwyxP3QVlbZy7SOYHGA+P/+3aDoBB8f7dYaObs/ab1rrPo6GiaS2joXIhFklEFkdUtcFVJSp0YRFHbiOV7Wha68YT8+JUF2x0wyxPWa6WFHnCeBhS2c4FK130Q9zohrU27NqOYJanbi6A7DSrBNYPF2B+f+NMytq8rVHU30BlO9KPU9eJaLlaIsEHZX1s5eX5ifVWs9ENG92cFWS9rcghEw3uLiaHsjauzX6Y8nuRJ6y32n2vbOdWq47zv83Yv1t/dpFsQrJTIIcjcmf8b8mdgbNDlsURwa7t2LWda38aR+5dXn2T5WpJokLK2rDeatTrdg8cd52pkCJPALj89BmQh+rYnWxjfn/D9x8/KWuD6j8HYnZ7fXU2ghRmKuThy4PLqWmt5wGeB54HngfgeeB54HngeeB54HngeSCmngeeB54Hngdi6nngeeB54Hkgpv8ZD/4AUvB+b2gLPkwAAAAASUVORK5CYII=","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAABgCAYAAAAU0fKgAAAAHUlEQVR4nO3BMQEAAADCoPVPbQZ/oAAAAAAAAD4DGGAAAYH9PtUAAAAASUVORK5CYII=","frames":6,"frametime":7,"interpolate":true,"per":[{"colors":8,"top":31.2,"alpha":[255],"seam":[0.65,0.76],"lonely":0},{"colors":8,"top":31.2,"alpha":[255],"seam":[0.65,0.76],"lonely":0},{"colors":8,"top":31.2,"alpha":[255],"seam":[0.65,0.76],"lonely":0},{"colors":8,"top":31.2,"alpha":[255],"seam":[0.65,0.76],"lonely":0},{"colors":8,"top":31.2,"alpha":[255],"seam":[0.65,0.76],"lonely":0},{"colors":8,"top":31.2,"alpha":[255],"seam":[0.65,0.76],"lonely":0}],"emissive":[{"cyan":0,"r3":0},{"cyan":0,"r3":0},{"cyan":0,"r3":0},{"cyan":0,"r3":0},{"cyan":0,"r3":0},{"cyan":0,"r3":0}]}]},{"id":"veined_soil","title":"Матрица · жилистая почва","brief":"Серо-коричневый перегной и сеть белесых фибриновых нитей. Циан — точечные синапсы на узлах ветвления.","kind":"single","main":{"name":"veined_soil","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACb0lEQVR4nHWST0iTYRzHPxse5rsHtmnqm0hpDMKCGAiep7CbjikdXsIkKqSQLJwdxD8HNYTw9RJhHbZDwbBDJm2dhOnZkxAFwTLxIO+ctg2ed/Nmh3c+IdkDDw8Pz/P7/vl9f65wV+cpwPjkBNlMGiEEUkpyu/tYhSIAs/PTAPj8AVZME2lXkXYVgDq9uYGzJaXtbLuCtKuYr0ziT+IsLy5x9k94NVUM4NZbmhBejVQiSdQw2PmWI7d3gHVUolwqIisnjE9OILyas4XXIaucILz1uK18QSH7/AGE5gHgbeI1czMLCM1DuVRECK8qfj47TbC9FeGtxxXu6jzVmxvQW5qU/DsP7uPzByiXikq+3tLkEAkBQCQ2yIpp4np2L3ba29dPKpE8521kbJRUIlnz7PQkeO2KarKUNncfPcY9MDTM9tZmzUY9enMjI2OjZDNp9JYmJdsqFJHSVgTW4bGTwsb6Gt3hHqSUSuL21qayAzjs7a21pJx/oVs3nBQAtrc26e3rRwhBJDaoGKzD3+T2DgBUD3K7+0rFxvqaA3AGEokN8v7NCpaVR29udOKrpWLlC1iHx0i7ysDQMADd4R7qrodC+PwBNWU733fRL/kJdrT99VsoQm0qAcqlIrmfv7CsPK6HtyOnUcMgm0mz8/UH1lEJoXkQmgdZOUFWTvjfCl69jDtqGBc+XlQ8NRM/dx8ZG8X9eXWVbCb9TzGg/E/NxBGahxfzpgI5O91Rw0BKGyEEwY42hOY5x6Rf8jtyazH6/AEAPrxLkUokcS8vLhE1DLrDPQjhJXQzyJePn3gaH1UKwJmFl+YCczMLClTaVf4AW/ISqexk7qIAAAAASUVORK5CYII=","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAJElEQVR4nGNgGAW4wf///wfaCUSAoeFK4sBw8guJgLpeJ9M0AE37DvJK4HFIAAAAAElFTkSuQmCC","frames":1,"frametime":0,"interpolate":false,"per":[{"colors":11,"top":11.3,"alpha":[255],"seam":[0.68,0.58],"lonely":0}],"emissive":[{"cyan":5,"r3":0}]},"variants":[]},{"id":"porous_bone_block","title":"Матрица · пористая кость","brief":"Слоистая известковая кость, остеоны и сквозные микропоры. 100% матовая: эмиссив отсутствует, маска чёрная.","kind":"single","main":{"name":"porous_bone_block","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACKklEQVR4nG2TzW7TQBSFP1I3jR3HHjttcIvlWm2QEBtU2kdIXwDRHRu65pnoAnZISKxY0EfgpwipbKriRAmyaOOMndAkKFVZmEySiiuNNGfunTNzzty58+Lw6Y0QFtO47CYMBkOEXUEIi8tuwnxoS9oingdSZqpApn1k2ieR6cKGx48eLhKEmz4AllkmuLdOIiWGXuJnfLFQGPgeAMK2FtYLZ+dRPlkukg1+o2nL1GqrbHhrALjCxhU22pLGatXNSRwH4TicnUcUWu2YKUm4XVfJ4koRYVdm8tI+UmacnUfIXg+AVjtGC3wPQy8h3Coy6SJ7PWSaYZZ1zLLObYNb7Zi93R0lq9Bqx6rg46cvCMchDDf5ddElanUQtqXGfAi3SmO/QQHgajji+MMxrXbM6el3hFvlR7PDVF64XSfcrqvNb9+9n5l4+PwZjf2GWrgajpBJl7u1KoHvqZwjLA4OnvDgfkjge8ikmz/jdFLfCqlvhYpontQRFj2Z8fLoNYHvsbe7o4zUTk6+5ZrETOc0OY2byZijV28UjqImZlknippo8y7LNEPKLAfNNjLtI+wKhl5SjTQYDBkMOqrVtajZyW8w9+YAk+vJP9I+4/EfhqMxpqmTyBRX2KrVC7PT+0pKuOnTasckMsU0dQD00goAK8VlamuOOkh9JmFXmFxP+Pz1lMD31JVXqy5SZghhYZZ1DL2EYRgIe4JM+znB/77utNtum7qx7iHTTOG/jpHhQHutFbsAAAAASUVORK5CYII=","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAEklEQVR4nGNgGAWjYBSMAggAAAQQAAFVN1rQAAAAAElFTkSuQmCC","frames":1,"frametime":0,"interpolate":false,"per":[{"colors":16,"top":15.6,"alpha":[255],"seam":[0.51,0.71],"lonely":0}],"emissive":[{"cyan":0,"r3":0}]},"variants":[]},{"id":"necrotic_log","title":"Матрица · некротическое бревно","brief":"Серая растрескавшаяся кора с багровым мышечным лубом; спил — искажённые годичные кольца и мышечная сердцевина. Циан светится только в трещинах центра спила.","kind":"log","main":{"name":"necrotic_log_side","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABe0lEQVR4nJWTXWrCUBCFP1PJg0lFUErwQWz9AVsFfXMJpWvoErqsrsE1+CSBiAERDAFFJKikiVhR24f0pomxSM/TZe7cM3Nmzk09F4pfme4TAJ7nAyANLU7NMgCTqU271UA3TF5vNQBW2y3jUo7J1CYtEqMYKxLVs1i71WD4cy6OtmFcmkztRPV2q4GqKqiqkiCPonpfQuoe5ET1/+Bqdt0/JWK9o/tL4NQ0dMO8+Fg3TE7NcihP4OUmG+9AyBATv5QYxepzFyfop/dXhPyiOJrh1LQ4AQTT7x5kdMNEN0ya1jqmtWmtKY5mDPIydXsTxlNvD49f41IOz99SnrvsOpVYRd0w6R5kdp0KnudTtzcM8jKLpROscZCPr/Ecdf8Ua7l3dFGVDC832cCJ0eR+ek/1bOJ/7bl3dNHuCsG95wfWPDcVBMaKOlL8h2sFrkIUCwnKcxenpiENrUSiMJKqKrx/LJIdLJZOOP2xIiENLSZTG/HRomuDQLLwzjdEG5/Nq9Hw2gAAAABJRU5ErkJggg==","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAEklEQVR4nGNgGAWjYBSMAggAAAQQAAFVN1rQAAAAAElFTkSuQmCC","frames":1,"frametime":0,"interpolate":false,"per":[{"colors":8,"top":32.0,"alpha":[255],"seam":[0.28,1.12],"lonely":0}],"emissive":[{"cyan":0,"r3":0}]},"top":{"name":"necrotic_log_top","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABYklEQVR4nH2SsUoDQRCGP4+DhCuOSeogp1ikuOLuFYJY+AQWVmLjK1gIPkBKSRd8gBQWYpUHEAkkRQqLoIukTpYrglZayE72LqcDyzG78//z7e3s3d/dfNu1xdoCQL9ZnlIXs+kcAJEYkZiwKnZCu7YYsyRJOiWDLE/VxNqC0B1UxVWiOhORmMDaolbshMnBvua61pYsT8sEVbEznE3nJEkHaYmi+xG44qrYri2T/giAl8Ejb4Mn7epTBLW/GlgMxwC8Pjz/VfJLULqC192P1dcnAJP+SCl2DPzNxXBMO4r+7ezq1UAk1sOji2NWm43m7UYTgLDXpVpfuoJIzGw6x5glYa+r6C6SpKMvYcxya1B9nixPyfJUDRyBtGSHNnCJMUusLZQC4Oz2knajSTuKOLw6LZG6adRB8ifRpzq5Pi/lfneA0G3MpnOyPFVMF+b9oyQUiXUqReItgUOvM/HDFwP8ABUB22jWp7HFAAAAAElFTkSuQmCC","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAANElEQVR4nGNgGAV0AP///8cnzUSJZsIGkGgYbg0wNlmGENCM3wuMjIyEbCY+EGGGjQIMAACwhCDuS1IDbwAAAABJRU5ErkJggg==","frames":1,"frametime":0,"interpolate":false,"per":[{"colors":8,"top":26.2,"alpha":[255],"seam":[0.78,0.53],"lonely":0}],"emissive":[{"cyan":18,"r3":0}]},"variants":[]},{"id":"spore_membrane_leaves","title":"Матрица · споровая мембрана","brief":"Cutout-крона: концентрические поры со сквозными дырами, альфа строго 0/255. Циан — кромки пор.","kind":"single","main":{"name":"spore_membrane_leaves","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB50lEQVR4nG2TzWrbQBSFPxl7NBbjMf5pLRtvXAdD6dbU4Efwwg/Qx/AT9An0GH2ALLIqoatAwItuSkvAGJI0UaA/WB5aSVmoC1cT2fEBwWjuPeeee2fGWUwnWb/dIsftj59or0r05y+fb+8waYoSAgAlKpj0ESUqnLx8gfaqlIpkAO1V7VqJCofI90wcA1BertY2OOp2jhAE59c3zrs3r7PD2PuPnxwnmM9sIBdTrkBJiYljTJLa/+Di0gnms2y5WqNcgUlSygCL0zMHIBdbrtYoKe3Xb7dsjnUm5ZNAjqJQ7mY8HFAUL84q3ESUlqs1wXyWHSYURYvVF6dnzng44Or+Ab+uKY+6HZarNePh4FmV8XDAhy9f99wdwgFYTCdZuIn2AqNuh6v7B9tC0UHe4qjbwVlMJ5mJY8Joa5N8XaPXbHD36zcmSfcExsOBPS2/rnHmJ68y5br2WEyS4OsaSkrCTUS4NZZs0p2YEgK/pgAo+7q225Ryr9LuDiTH2sakKeHWoESFkpKSXrNBv92i12zg1zUAYbTFpI8AnF/fPBtg7qaUP5xvt98BCC4unV6zgXJdm/jW72Q5IYcSAuW6lLTn7RL/DyuYzzLtedbJMSghUKKyuwcA/XaLw1d5jPS0ruDrGtqr8g+PCMNxO9DthgAAAABJRU5ErkJggg==","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAS0lEQVR4nGNgGAbg////cEysepwCuAxCV4MEWFAUMjIywhUhs7HajG4DHlsw1GA1DDksCNmKJM6I21k4XMPIyIjiRZIBsbE1CugIABHKUMEpXqGUAAAAAElFTkSuQmCC","frames":1,"frametime":0,"interpolate":false,"per":[{"colors":8,"top":22.1,"alpha":[0,255],"seam":[0.89,0.11],"lonely":0}],"emissive":[{"cyan":34,"r3":0}]},"variants":[]},{"id":"calcified_stone","title":"Матрица · обызвествлённый камень","brief":"Тёмный камень с вросшими костяными наростами и зубовидными гребнями. Эмиссив ТЗ не задаёт — маска чёрная.","kind":"single","main":{"name":"calcified_stone","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB8UlEQVR4nF2SIWwUQRiFv17OjLm7joEwoktuTQm9NCt6oiGcIIUTpM0JQlMFISEBi8MisUU1V9W0QRCaCgo5RyqKQNRgVlzFSGZn14w8xDI/d/zJZpPJe2/e/94s3bxxa/Zi7xGddguA9x8+EscYg9aaEAJ5nsu5UgpjDHme0wA4ODpfIGutMcaglBKC1lqISimccyilWLqddGchBFGPQK01gACjWJwQAiGE2sH8DZEYAc45APo9I2dxnHM0447xHwHOOZxzxHx8WQFgrZXLlFI0h4M1CfD49GLB4ptXT/BlRWd5GYBBP+XySon4aLhBI0lWSLopvqzY3d7EWgtAmqZ8/f6LJFkBIOmmsspwsIZzjk67VWcACDAmnOc5/Z7BFwXzmPUsA+Dd25cAtYB3vwHwZcXe6D5KKUIIHBydy+4RA7CeZUyn1wB1ja+fPQZgfDKRFqy1GGPY2crqHNotySK6Gp9MaCil2D88E/sxQGMM1lrGJxMJeTq9xhcFvqz4/O1n/ZDurN6djYYbUtXllV3oP9aqtWZ3exNfVnz68kMua0bLAJ12i34PEYnkmMnx6YW0FB9dc2crk93+jZVbo4t5J1FQa03zPya+rHh4b5UQgti01uKcWxB5/vQBvqz+1lgU8gHsH55hrV0gzE9cB+APrbkNI8MehHgAAAAASUVORK5CYII=","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAEklEQVR4nGNgGAWjYBSMAggAAAQQAAFVN1rQAAAAAElFTkSuQmCC","frames":1,"frametime":0,"interpolate":false,"per":[{"colors":10,"top":14.5,"alpha":[255],"seam":[0.4,0.61],"lonely":0}],"emissive":[{"cyan":0,"r3":0}]},"variants":[]},{"id":"flesh_membrane_block","title":"Матрица · мембрана плоти","brief":"Желатиновый амортизатор: просвечивающий волокнистый матрикс и мягкое внутреннее свечение. Translucent — вариант ТЗ; Binary — то же покрытие с альфой строго 0/255.","kind":"membrane","main":{"name":"flesh_membrane_block","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACqElEQVR4nDWSTY7qRhSFP9sFVa7GF1pIoCcsdStRBkFJhq1eQVbw1pBVZSW9AsZR5B4lAsmoHyik6YK2y+CfDGKudCd3cHTuOV/w2w8///783fc6Pxxstt8ZYAh0gAdKoBStW1dVEWC+Pj1F2XrTZvvdBahC/p9BOp0a0foOECABbmJD0SZYzuYhcAX88vGhAmoABSDJKBRJVHo4DPKPo3JVVQORaK1Em0iMMel0OpQ47tzpXKeLL0Ev0IUA+W5fA3U6nV5Fm5vtOh1PWjEmkjgeSzKS1WYtL69ZAkRAAKBcVTXZt7cinc+UK4oOGKYyZrlYNJKMWmAikth8+6aABiiA6/PD4+dqs24U0Liq6rL1xgHX3H3EX5+eFNCIJHfACBi9vGYDoFrO5jUQpvMZbNZNKFqHNztABZz7bft7AKjnh0fbWw+B0J3OoWgdqHQ8GTrvg3Q6DV1RBL/+uFT5bh+Jtde+xtu/Hrg4769A54oiTMeTgVo+PqhsvQkkGQWABQZibZhtt60Y49PptO2dDVIZN32VF6B9/uWnKHSnc9eDYyQZ3QEiyeh+uVhMnPd3QJkfDkdXlgfgX+DTuVMg1logUq4oAqBzp7NOF1+MSJIAMVCn9/etKwqffxyPok0oxljA5ru9TuezFgjCnrZbWBEwAKxIosVa1YcWAEbi2PaUJsAdECtXlkbi+CrJqAYq506f+W7fuLKsJY6r/P29BSIxxgDWeT9y3g/T+awAhqHEsUrns0Ak8cA53+3fV5v1Pv84/gOcXeUvQCRxrMRa5Sof9EC1qz/+DJUry0vfuc+3b/Vqs456Jsi+vd1SH4i1AI1o48WYzp3Ol2y/q1T+cTwteWjz7ZtZ/f3XoP+5A66uqhqgFq27bLv1QLBcLK754dC+vGYXoPoPBHs4gcyWgtwAAAAASUVORK5CYII=","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAATElEQVR4nGNgwAb+//+PVZwoQKJmJqyaKXIBVQwgwVAmbII4NWMxhLABME2MjIzkuQCHxqEAyI5KYjXiVEcoNVIlkf3//5+uGQ4vAAAP/TXZk+c81wAAAABJRU5ErkJggg==","frames":1,"frametime":0,"interpolate":false,"per":[{"colors":8,"top":19.9,"alpha":[150,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,204,205,206,208,210,211,212,213,215,216,217,218,225,227],"seam":[0.42,0.36],"lonely":0}],"emissive":[{"cyan":24,"r3":0}]},"alt":{"name":"flesh_membrane_block_binary","src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB4klEQVR4nHWT0YraUBCGv4iQRMzoElBKDihd9qKh7aX4BH2CfYY+5D6B16Vkr1oSOMFVEM1RYnKVXsSc1e7uQCBzmPnnny8nzs+Hb83y8z16tyPZbngvxHUxdQ3A42JBkma2ttcVqTBEXPcDAY94MrV5PJ/Z9z6ABENEAtRuhy4O3TRHXBdxPcTzGhWGiO875nhqVPTJCvQA9GZ75cKzttVojHge4vtIMHQATFk61+76pq5JXtao6QRTlq2QjIijqJFg2IpJgM7X6P0ebYomfrhnOZuzytJ2BVPXJGkGgDYFj4uFbezi6TlpAMtCTSeQpfQ+Avd/LGfzm9wcT4jr0lejMaaqUGGIKUt+fInRmy0yGLwrZKqKCwvUaEw/ns+cJM2QYNh0RTIYkOQ54nmoMLTNSka3rr5/pWeOpy53LLRgSBxFdpre7TDn86sLc7QO+x357vteg1N3d5iyRBeH7j60gpttC5H2HjSX5yZEgjccxPffMOmb87m7KNae3mzpzvV+3zZfppuqaqF3DsT3HTWdOJ11vdmyylJ0cWgb6spOl8HA5gCrX7+d3jUcna9ZZanNk5f1q/3LOh0LczyhiwM9XRwaoNH5mtXfPzf7mbq2v3GS5yR5ThxFADw9J5i6bv4BWEfbydMi4OcAAAAASUVORK5CYII=","glow":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAATUlEQVR4nGNgwAb+//+PVZwoQKJmJqyaKXIBVQwgATASpQrZRYyMKHqYMBTj0oymkXgDcGgcCoDsqCRWI051hFIjVRLZ////6Zrh8AIArXIv4cIEIzMAAAAASUVORK5CYII=","frames":1,"frametime":0,"interpolate":false,"per":[{"colors":8,"top":19.9,"alpha":[0,255],"seam":[0.4,0.3],"lonely":0}],"emissive":[{"cyan":23,"r3":0}]},"variants":[]}],"scene":[{"x":0,"y":0,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":0,"y":0,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":0,"y":0,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":1,"y":0,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":1,"y":0,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":1,"y":0,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":2,"y":0,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":2,"y":0,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":2,"y":0,"z":2,"side":"porous_bone_block","top":"porous_bone_block"},{"x":3,"y":0,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":3,"y":0,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":3,"y":0,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":4,"y":0,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":4,"y":0,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":4,"y":0,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":5,"y":0,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":5,"y":0,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":5,"y":0,"z":2,"side":"porous_bone_block","top":"porous_bone_block"},{"x":6,"y":0,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":6,"y":0,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":6,"y":0,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":7,"y":0,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":7,"y":0,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":7,"y":0,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":0,"y":1,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":0,"y":1,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":0,"y":1,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":1,"y":1,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":1,"y":1,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":1,"y":1,"z":2,"side":"charred_flesh_block","top":"charred_flesh_block"},{"x":2,"y":1,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":2,"y":1,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":2,"y":1,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":3,"y":1,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":3,"y":1,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":3,"y":1,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":4,"y":1,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":4,"y":1,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":4,"y":1,"z":2,"side":"charred_flesh_block","top":"charred_flesh_block"},{"x":5,"y":1,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":5,"y":1,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":5,"y":1,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":6,"y":1,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":6,"y":1,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":6,"y":1,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":7,"y":1,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":7,"y":1,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":7,"y":1,"z":2,"side":"charred_flesh_block","top":"charred_flesh_block"},{"x":0,"y":2,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":0,"y":2,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":0,"y":2,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":1,"y":2,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":1,"y":2,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":1,"y":2,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":2,"y":2,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":2,"y":2,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":2,"y":2,"z":2,"side":"porous_bone_block","top":"porous_bone_block"},{"x":3,"y":2,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":3,"y":2,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":3,"y":2,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":4,"y":2,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":4,"y":2,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":4,"y":2,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":5,"y":2,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":5,"y":2,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":5,"y":2,"z":2,"side":"porous_bone_block","top":"porous_bone_block"},{"x":6,"y":2,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":6,"y":2,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":6,"y":2,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":7,"y":2,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":7,"y":2,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":7,"y":2,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":0,"y":3,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":0,"y":3,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":0,"y":3,"z":2,"side":"porous_bone_block","top":"porous_bone_block"},{"x":1,"y":3,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":1,"y":3,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":1,"y":3,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":2,"y":3,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":2,"y":3,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":2,"y":3,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":3,"y":3,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":3,"y":3,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":3,"y":3,"z":2,"side":"porous_bone_block","top":"porous_bone_block"},{"x":4,"y":3,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":4,"y":3,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":4,"y":3,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":5,"y":3,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":5,"y":3,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":5,"y":3,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":6,"y":3,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":6,"y":3,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":6,"y":3,"z":2,"side":"porous_bone_block","top":"porous_bone_block"},{"x":7,"y":3,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":7,"y":3,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":7,"y":3,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":0,"y":4,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":0,"y":4,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":0,"y":4,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":1,"y":4,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":1,"y":4,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":1,"y":4,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":2,"y":4,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":2,"y":4,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":2,"y":4,"z":2,"side":"charred_flesh_block","top":"charred_flesh_block"},{"x":3,"y":4,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":3,"y":4,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":3,"y":4,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":4,"y":4,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":4,"y":4,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":4,"y":4,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":5,"y":4,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":5,"y":4,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":5,"y":4,"z":2,"side":"charred_flesh_block","top":"charred_flesh_block"},{"x":6,"y":4,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":6,"y":4,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":6,"y":4,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":7,"y":4,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":7,"y":4,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":7,"y":4,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":0,"y":5,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":0,"y":5,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":0,"y":5,"z":2,"side":"porous_bone_block","top":"porous_bone_block"},{"x":1,"y":5,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":1,"y":5,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":1,"y":5,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":2,"y":5,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":2,"y":5,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":2,"y":5,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":3,"y":5,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":3,"y":5,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":3,"y":5,"z":2,"side":"porous_bone_block","top":"porous_bone_block"},{"x":4,"y":5,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":4,"y":5,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":4,"y":5,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":5,"y":5,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":5,"y":5,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":5,"y":5,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":6,"y":5,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":6,"y":5,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":6,"y":5,"z":2,"side":"porous_bone_block","top":"porous_bone_block"},{"x":7,"y":5,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":7,"y":5,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":7,"y":5,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":0,"y":6,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":0,"y":6,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":0,"y":6,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":1,"y":6,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":1,"y":6,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":1,"y":6,"z":2,"side":"porous_bone_block","top":"porous_bone_block"},{"x":2,"y":6,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":2,"y":6,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":2,"y":6,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":3,"y":6,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":3,"y":6,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":3,"y":6,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":4,"y":6,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":4,"y":6,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":4,"y":6,"z":2,"side":"porous_bone_block","top":"porous_bone_block"},{"x":5,"y":6,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":5,"y":6,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":5,"y":6,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":6,"y":6,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":6,"y":6,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":6,"y":6,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":7,"y":6,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":7,"y":6,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":7,"y":6,"z":2,"side":"porous_bone_block","top":"porous_bone_block"},{"x":0,"y":7,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":0,"y":7,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":0,"y":7,"z":2,"side":"charred_flesh_block","top":"charred_flesh_block"},{"x":1,"y":7,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":1,"y":7,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":1,"y":7,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":2,"y":7,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":2,"y":7,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":2,"y":7,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":3,"y":7,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":3,"y":7,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":3,"y":7,"z":2,"side":"charred_flesh_block","top":"charred_flesh_block"},{"x":4,"y":7,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":4,"y":7,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":4,"y":7,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":5,"y":7,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":5,"y":7,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":5,"y":7,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":6,"y":7,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":6,"y":7,"z":1,"side":"calcified_stone","top":"calcified_stone"},{"x":6,"y":7,"z":2,"side":"charred_flesh_block","top":"charred_flesh_block"},{"x":7,"y":7,"z":0,"side":"calcified_stone","top":"calcified_stone"},{"x":7,"y":7,"z":1,"side":"porous_bone_block","top":"porous_bone_block"},{"x":7,"y":7,"z":2,"side":"veined_soil","top":"veined_soil"},{"x":2,"y":2,"z":3,"side":"living_flesh_block","top":"living_flesh_block"},{"x":3,"y":2,"z":3,"side":"ossified_flesh_block","top":"ossified_flesh_block"},{"x":2,"y":3,"z":3,"side":"fireproof_flesh_block","top":"fireproof_flesh_block"},{"x":3,"y":3,"z":3,"side":"charred_flesh_block","top":"charred_flesh_block"},{"x":3,"y":2,"z":4,"side":"living_flesh_block","top":"living_flesh_block"},{"x":2,"y":3,"z":4,"side":"ossified_flesh_block","top":"ossified_flesh_block"},{"x":3,"y":3,"z":5,"side":"living_flesh_block","top":"living_flesh_block"},{"x":6,"y":5,"z":3,"side":"necrotic_log_side","top":"necrotic_log_top"},{"x":6,"y":5,"z":4,"side":"necrotic_log_side","top":"necrotic_log_top"},{"x":6,"y":5,"z":5,"side":"necrotic_log_side","top":"necrotic_log_top"},{"x":6,"y":5,"z":6,"side":"necrotic_log_side","top":"necrotic_log_top"},{"x":7,"y":5,"z":6,"side":"spore_membrane_leaves","top":"spore_membrane_leaves"},{"x":5,"y":5,"z":6,"side":"spore_membrane_leaves","top":"spore_membrane_leaves"},{"x":6,"y":6,"z":6,"side":"spore_membrane_leaves","top":"spore_membrane_leaves"},{"x":6,"y":4,"z":6,"side":"spore_membrane_leaves","top":"spore_membrane_leaves"},{"x":6,"y":5,"z":7,"side":"spore_membrane_leaves","top":"spore_membrane_leaves"},{"x":1,"y":6,"z":3,"side":"flesh_membrane_block","top":"flesh_membrane_block"},{"x":2,"y":6,"z":3,"side":"flesh_membrane_block","top":"flesh_membrane_block"},{"x":1,"y":5,"z":3,"side":"porous_bone_block","top":"porous_bone_block"},{"x":5,"y":1,"z":3,"side":"fireproof_flesh_block","top":"fireproof_flesh_block"}]}</script>
+<script>
+const PAYLOAD = JSON.parse(document.getElementById('payload').textContent);
+const BLOCKS = PAYLOAD.blocks, SCENE = PAYLOAD.scene;
+const CYAN='#00ffff', R3='#ff5c39';
+const IMG = new Map();
+function img(src){
+  if(!src) return null;
+  if(IMG.has(src)) return IMG.get(src);
+  const i=new Image(); i.src=src; IMG.set(src,i); return i;
+}
+function ready(i){ return i && i.complete && i.naturalWidth>0; }
+
+// ───────── состояние вкладки ─────────
+const S = {tab:0, mode:'diffuse', grid:4, zoom:6, variant:-1, frame:0,
+           playing:true, side:'side', binary:false};
+let timer=null;
+
+// ───────── отрисовка тайлинга ─────────
+function checker(ctx,w,h,s){
+  for(let y=0;y<h;y+=s) for(let x=0;x<w;x+=s){
+    ctx.fillStyle = ((x/s+y/s)&1) ? '#26222a' : '#1b181e';
+    ctx.fillRect(x,y,s,s);
+  }
+}
+function paintTile(ctx, tex, frame, dx, dy, size, mode, glowTex){
+  const d=img(tex.src), g=glowTex?img(tex.glow):null;
+  const sy=frame*16;
+  if(mode==='emissive'){
+    ctx.fillStyle='#000'; ctx.fillRect(dx,dy,size,size);
+    if(ready(g)) ctx.drawImage(g,0,sy,16,16,dx,dy,size,size);
+    return;
+  }
+  if(ready(d)){
+    if(mode==='glow'){
+      ctx.drawImage(d,0,sy,16,16,dx,dy,size,size);
+      ctx.fillStyle='rgba(0,0,0,.66)'; ctx.fillRect(dx,dy,size,size);
+      if(ready(g)) ctx.drawImage(g,0,sy,16,16,dx,dy,size,size);
+    } else {
+      ctx.drawImage(d,0,sy,16,16,dx,dy,size,size);
+    }
+  }
+}
+function drawGrid(cv, tex, glowTex){
+  const n=S.grid, z=S.zoom, size=16*z, W=n*size;
+  cv.width=W; cv.height=W;
+  const ctx=cv.getContext('2d'); ctx.imageSmoothingEnabled=false;
+  checker(ctx,W,W,Math.max(4,z*2));
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++)
+    paintTile(ctx,tex,S.frame,x*size,y*size,size,S.mode,glowTex);
+  // сетка границ блока — видно, где шов 0/15
+  if(document.getElementById('showseams') && document.getElementById('showseams').checked){
+    ctx.strokeStyle='rgba(0,255,255,.28)'; ctx.lineWidth=1;
+    for(let i=1;i<n;i++){
+      ctx.beginPath();ctx.moveTo(i*size+.5,0);ctx.lineTo(i*size+.5,W);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(0,i*size+.5);ctx.lineTo(W,i*size+.5);ctx.stroke();
+    }
+  }
+}
+
+// ───────── изометрическая грань (аффинное отображение текстуры) ─────────
+function face(ctx, tex, frame, O,U,V, shade, mode, glowTex){
+  const d=img(tex.src);
+  ctx.save();
+  ctx.transform(U[0],U[1],V[0],V[1],O[0],O[1]);
+  ctx.beginPath(); ctx.rect(0,0,1,1); ctx.clip();
+  ctx.imageSmoothingEnabled=false;
+  if(mode==='emissive'){
+    ctx.fillStyle='#000'; ctx.fillRect(0,0,1,1);
+    const g=img(tex.glow); if(ready(g)) ctx.drawImage(g,0,frame*16,16,16,0,0,1,1);
+  } else if(ready(d)){
+    ctx.drawImage(d,0,frame*16,16,16,0,0,1,1);
+    if(mode==='glow'){
+      ctx.fillStyle='rgba(0,0,0,.66)'; ctx.fillRect(0,0,1,1);
+      const g=img(tex.glow); if(ready(g)) ctx.drawImage(g,0,frame*16,16,16,0,0,1,1);
+    }
+  }
+  ctx.restore();
+  if(shade>0){
+    ctx.save(); ctx.beginPath();
+    ctx.moveTo(O[0],O[1]); ctx.lineTo(O[0]+U[0],O[1]+U[1]);
+    ctx.lineTo(O[0]+U[0]+V[0],O[1]+U[1]+V[1]); ctx.lineTo(O[0]+V[0],O[1]+V[1]);
+    ctx.closePath(); ctx.fillStyle='rgba(0,0,0,'+shade+')'; ctx.fill(); ctx.restore();
+  }
+}
+function cube(ctx, cx, cy, w, h, D, topTex, sideTex, frame, mode){
+  // верх — ромб; лево/право — параллелограммы. Порядок: лево, право, верх.
+  face(ctx, sideTex, frame, [cx-w,cy], [w,h], [0,D], .34, mode);
+  face(ctx, sideTex, frame, [cx,cy+h], [w,-h], [0,D], .16, mode);
+  face(ctx, topTex,  frame, [cx-w,cy], [w,-h], [w,h], 0,   mode);
+}
+
+// ───────── вкладка блока ─────────
+function currentTex(b){
+  if(b.kind==='quadrant' && S.variant>=0) return b.variants[S.variant];
+  if(b.kind==='log') return S.side==='top' ? b.top : b.main;
+  if(b.kind==='membrane' && S.binary) return b.alt;
+  return b.main;
+}
+function statTable(t){
+  const p=t.per[Math.min(S.frame,t.per.length-1)];
+  const e=t.emissive && t.emissive.length ? t.emissive[Math.min(S.frame,t.emissive.length-1)] : null;
+  const alpha = p.alpha.length>2 ? p.alpha[0]+'…'+p.alpha[p.alpha.length-1]
+                                 : p.alpha.join('/');
+  const seamOk = Math.max(...p.seam)<=1.35;
+  let glow='нет';
+  if(e && (e.cyan||e.r3)){
+    glow = (e.cyan? '<span class="chip c">циан '+e.cyan+' px</span>':'')
+         + (e.r3? '<span class="chip r">Р-3 '+e.r3+' px</span>':'');
+  }
+  return `<table>
+    <tr><th>Текстура</th><td>${t.name}.png</td></tr>
+    <tr><th>Кадров</th><td>${t.frames}${t.frametime?' · frametime '+t.frametime+' ticks':''}${t.interpolate?' · interpolate':''}</td></tr>
+    <tr><th>Цветов</th><td class="${p.colors>=7?'ok':'warn'}">${p.colors} ${p.colors>=7?'≥7 ✓':'<7 ✗'}</td></tr>
+    <tr><th>Топ-краска</th><td class="${p.top<=35?'ok':'warn'}">${p.top}% ${p.top<=35?'≤35% ✓':'>35% ✗'}</td></tr>
+    <tr><th>Альфа</th><td>${alpha}</td></tr>
+    <tr><th>Шов X/Y</th><td class="${seamOk?'ok':'warn'}">${p.seam[0]} / ${p.seam[1]}</td></tr>
+    <tr><th>Одиночки</th><td class="${p.lonely===0?'ok':'warn'}">${p.lonely}</td></tr>
+    <tr><th>Эмиссив</th><td>${glow}</td></tr>
+  </table>`;
+}
+function renderBlock(b){
+  const t=currentTex(b);
+  const main=document.getElementById('main');
+  let bar=`<div class="bar">
+    <label>Режим</label><div class="seg" id="mode">
+      <button data-v="diffuse">Диффуз</button>
+      <button data-v="glow">Свечение</button>
+      <button data-v="emissive">Эмиссив</button></div>
+    <label>Сетка</label><div class="seg" id="grid">
+      <button data-v="2">2×2</button><button data-v="4">4×4</button>
+      <button data-v="8">8×8</button></div>
+    <label>Масштаб</label><input type="range" id="zoom" min="3" max="14" value="${S.zoom}">
+    <label><input type="checkbox" id="showseams"> границы блоков</label>`;
+  if(b.kind==='quadrant'){
+    bar+=`<label>Вариант</label><select id="variant">
+      <option value="-1">канон ТЗ (_block)</option>
+      ${b.variants.map((v,i)=>`<option value="${i}">${v.name}</option>`).join('')}
+    </select>`;
+  }
+  if(b.kind==='log'){
+    bar+=`<label>Грань</label><div class="seg" id="side">
+      <button data-v="side">Кора (_side)</button>
+      <button data-v="top">Спил (_top)</button></div>`;
+  }
+  if(b.kind==='membrane'){
+    bar+=`<label>Альфа</label><div class="seg" id="binary">
+      <button data-v="0">Translucent (ТЗ)</button>
+      <button data-v="1">Binary 0/255</button></div>`;
+  }
+  if(t.frames>1){
+    bar+=`<button class="play" id="play">⏸ пауза</button>
+      <label>кадр <b id="fnum">${S.frame+1}</b>/${t.frames}</label>`;
+  }
+  bar+=`</div>`;
+  main.innerHTML=`<h2>${b.title}</h2><div class="brief">${b.brief}</div>${bar}
+    <div class="cols">
+      <div class="card"><h3>Бесшовная сетка <span id="glabel">${S.grid}×${S.grid}</span></h3>
+        <canvas id="gridcv"></canvas>
+        <div class="legend">Шов 0/15 не должен читаться. Сетка границ — вспомогательная.</div>
+        ${t.frames>1?'<div class="frames" id="frames"></div>':''}
+      </div>
+      <div class="card"><h3>Изометрический куб 16³</h3><canvas id="iso"></canvas>
+        <div class="legend">Три грани: верх без затемнения, право −16%, лево −34%.</div>
+      </div>
+      <div class="card"><h3>Приёмка</h3><div id="stats">${statTable(t)}</div>
+        <div class="note">Палитра — <code>04-artist/PALETTE.md</code>: нервы и синапсы
+        всегда циан <code>#00FFFF</code>; Р-3 <code>#FF5C39</code> только для жара.</div>
+      </div>
+    </div>`;
+  wire(b,t);
+  drawAll(b,t);
+}
+function drawAll(b,t){
+  const gc=document.getElementById('gridcv');
+  if(gc) drawGrid(gc,t,true);
+  const ic=document.getElementById('iso');
+  if(ic){
+    const w=54,h=27,D=54;
+    ic.width=w*2+40; ic.height=h*2+D+40;
+    const ctx=ic.getContext('2d'); ctx.imageSmoothingEnabled=false;
+    ctx.clearRect(0,0,ic.width,ic.height);
+    const topTex = b.kind==='log' ? b.top : t;
+    const sideTex = b.kind==='log' ? b.main : t;
+    cube(ctx, ic.width/2, 20+h, w,h,D, topTex, sideTex, S.frame, S.mode);
+  }
+  const st=document.getElementById('stats'); if(st) st.innerHTML=statTable(t);
+  const gl=document.getElementById('glabel'); if(gl) gl.textContent=S.grid+'×'+S.grid;
+  const fn=document.getElementById('fnum'); if(fn) fn.textContent=S.frame+1;
+  const fr=document.getElementById('frames');
+  if(fr && !fr.childElementCount){
+    for(let f=0;f<t.frames;f++){
+      const c=document.createElement('canvas'); c.width=c.height=48;
+      const x=c.getContext('2d'); x.imageSmoothingEnabled=false;
+      const d=img(t.src);
+      const paint=()=>{x.clearRect(0,0,48,48);
+        if(ready(d)) x.drawImage(d,0,f*16,16,16,0,0,48,48);};
+      d.onload=paint; paint();
+      c.onclick=()=>{S.frame=f;S.playing=false;syncPlay();drawAll(b,t);markFrame();};
+      fr.appendChild(c);
+    }
+    markFrame();
+  }
+}
+function markFrame(){
+  const fr=document.getElementById('frames'); if(!fr) return;
+  [...fr.children].forEach((c,i)=>c.classList.toggle('on',i===S.frame));
+}
+function syncPlay(){
+  const p=document.getElementById('play'); if(!p) return;
+  p.textContent=S.playing?'⏸ пауза':'▶ пуск'; p.classList.toggle('on',S.playing);
+}
+function seg(id,val,cb){
+  const el=document.getElementById(id); if(!el) return;
+  [...el.children].forEach(btn=>{
+    btn.classList.toggle('on', btn.dataset.v==String(val));
+    btn.onclick=()=>{cb(btn.dataset.v);
+      [...el.children].forEach(q=>q.classList.toggle('on',q===btn));};
+  });
+}
+function wire(b,t){
+  seg('mode',S.mode,v=>{S.mode=v;drawAll(b,t);});
+  seg('grid',S.grid,v=>{S.grid=+v;drawAll(b,t);});
+  seg('side',S.side,v=>{S.side=v;S.frame=0;renderBlock(b);});
+  seg('binary',S.binary?1:0,v=>{S.binary=v==='1';S.frame=0;renderBlock(b);});
+  const z=document.getElementById('zoom');
+  if(z) z.oninput=()=>{S.zoom=+z.value;drawAll(b,t);};
+  const ss=document.getElementById('showseams'); if(ss) ss.onchange=()=>drawAll(b,t);
+  const v=document.getElementById('variant');
+  if(v){v.value=String(S.variant);
+    v.onchange=()=>{S.variant=+v.value;S.frame=0;renderBlock(b);};}
+  const p=document.getElementById('play');
+  if(p){syncPlay();p.onclick=()=>{S.playing=!S.playing;syncPlay();};}
+}
+
+// ───────── диорама: изометрический срез ландшафта ─────────
+// Сцена приходит из Python (blocks_iso_preview.scene) — тот же список, что в
+// статичном PNG отчёта. Дублировать композицию в JS нельзя: разъедется.
+const T={};
+function byName(n){
+  if(T[n]) return T[n];
+  for(const b of BLOCKS){
+    for(const t of [b.main,b.top,b.alt,...(b.variants||[])])
+      if(t && t.name===n){T[n]=t;return t;}
+  }
+  return null;
+}
+function diorama(){
+  return SCENE.map(c=>({x:c.x,y:c.y,z:c.z,
+                        t:byName(c.side), top:byName(c.top)}));
+}
+function renderDiorama(){
+  const main=document.getElementById('main');
+  main.innerHTML=`<h2>Диорама · изометрический срез ландшафта</h2>
+    <div class="brief">Срез биома: жилистая почва и обызвествлённый камень внизу,
+      пористая кость, бугор квадранта Плоти, некротическое дерево со споровой
+      кроной и желатиновая мембрана у подножия. Все грани — реальные текстуры
+      сдачи, покадровая анимация плоти и тления работает и здесь.</div>
+    <div class="bar">
+      <label>Режим</label><div class="seg" id="mode">
+        <button data-v="diffuse">Диффуз</button>
+        <button data-v="glow">Свечение</button>
+        <button data-v="emissive">Эмиссив</button></div>
+      <label>Масштаб</label><input type="range" id="zoom" min="14" max="46" value="${Math.max(14,S.dzoom||26)}">
+      <button class="play" id="play">⏸ пауза</button>
+      <label>кадр <b id="fnum">${S.frame+1}</b>/6</label>
+    </div>
+    <div class="card"><canvas id="dio"></canvas>
+      <div class="legend">Верхняя грань ствола — <code>necrotic_log_top</code>,
+        боковые — <code>necrotic_log_side</code>. Порядок отрисовки — по глубине
+        (x+y+z), поэтому перекрытия честные.</div></div>`;
+  seg('mode',S.mode,v=>{S.mode=v;drawDio();});
+  const z=document.getElementById('zoom');
+  z.oninput=()=>{S.dzoom=+z.value;drawDio();};
+  const p=document.getElementById('play');
+  syncPlay(); p.onclick=()=>{S.playing=!S.playing;syncPlay();};
+  drawDio();
+}
+function drawDio(){
+  const cv=document.getElementById('dio'); if(!cv) return;
+  const w=S.dzoom||26, h=Math.round(w/2), D=w;
+  const cells=diorama();
+  let xs=[],ys=[];
+  for(const c of cells){
+    const cx=(c.x-c.y)*w, cy=(c.x+c.y)*h-c.z*D;
+    xs.push(cx-w,cx+w); ys.push(cy,cy+h+D);
+  }
+  const pad=16, x0=Math.min(...xs), y0=Math.min(...ys);
+  cv.width=Math.round(Math.max(...xs)-x0)+pad*2;
+  cv.height=Math.round(Math.max(...ys)-y0)+pad*2;
+  const ctx=cv.getContext('2d'); ctx.imageSmoothingEnabled=false;
+  ctx.clearRect(0,0,cv.width,cv.height);
+  const ox=pad-x0, oy=pad-y0;
+  cells.sort((a,b)=>(a.x+a.y+a.z)-(b.x+b.y+b.z));
+  for(const c of cells){
+    const cx=ox+(c.x-c.y)*w, cy=oy+(c.x+c.y)*h-c.z*D;
+    cube(ctx,cx,cy,w,h,D,c.top||c.t,c.t,S.frame,S.mode);
+  }
+  const fn=document.getElementById('fnum'); if(fn) fn.textContent=S.frame+1;
+}
+
+// ───────── сводка: все фактуры сеткой 4×4 ─────────
+function renderSummary(){
+  const main=document.getElementById('main');
+  const list=[];
+  for(const b of BLOCKS){
+    list.push(b.main);
+    if(b.top) list.push(b.top);
+    if(b.alt) list.push(b.alt);
+  }
+  main.innerHTML=`<h2>Сводка · все фактуры 4×4</h2>
+    <div class="brief">Каждая плитка — сетка 4×4 из одного блока 16×16.
+      Режим и масштаб наследуются с вкладок.</div>
+    <div class="bar"><label>Режим</label><div class="seg" id="mode">
+      <button data-v="diffuse">Диффуз</button>
+      <button data-v="glow">Свечение</button>
+      <button data-v="emissive">Эмиссив</button></div></div>
+    <div class="cols" id="gal"></div>`;
+  seg('mode',S.mode,v=>{S.mode=v;renderSummary();});
+  const gal=document.getElementById('gal');
+  list.forEach(t=>{
+    const card=document.createElement('div'); card.className='card';
+    card.innerHTML='<h3>'+t.name+'</h3>';
+    const c=document.createElement('canvas'); card.appendChild(c);
+    gal.appendChild(card);
+    const n=4,z=4,size=16*z,Wd=n*size;
+    c.width=Wd;c.height=Wd;
+    const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;
+    checker(ctx,Wd,Wd,8);
+    const paint=()=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)
+      paintTile(ctx,t,0,x*size,y*size,size,S.mode,true);};
+    const d=img(t.src); d.onload=paint; paint();
+  });
+}
+
+// ───────── навигация ─────────
+function buildNav(){
+  const nav=document.getElementById('nav');
+  let html='<div class="grp">Обзор</div>';
+  html+=`<button data-tab="dio">Диорама<small>изометрический срез</small></button>`;
+  html+=`<button data-tab="sum">Сводка<small>все фактуры 4×4</small></button>`;
+  html+='<div class="grp">Квадрант Плоти</div>';
+  BLOCKS.forEach((b,i)=>{
+    if(i===4) html+='<div class="grp">Матрица конверсии</div>';
+    html+=`<button data-tab="${i}">${b.title.split('·')[1].trim()}<small>${b.main.name}</small></button>`;
+  });
+  nav.innerHTML=html;
+  [...nav.querySelectorAll('button')].forEach(btn=>{
+    btn.onclick=()=>{
+      const v=btn.dataset.tab;
+      S.tab = v==='dio'?'dio':v==='sum'?'sum':+v;
+      S.frame=0; S.variant=-1; S.side='side'; S.binary=false;
+      show();
+    };
+  });
+}
+function show(){
+  [...document.getElementById('nav').querySelectorAll('button')].forEach(b=>
+    b.classList.toggle('on', b.dataset.tab==String(S.tab)));
+  if(S.tab==='dio') renderDiorama();
+  else if(S.tab==='sum') renderSummary();
+  else renderBlock(BLOCKS[S.tab]);
+}
+function tick(){
+  if(S.playing){
+    let n=6;
+    if(typeof S.tab==='number'){const t=currentTex(BLOCKS[S.tab]);n=t.frames;}
+    if(n>1){
+      S.frame=(S.frame+1)%n;
+      if(S.tab==='dio') drawDio();
+      else if(typeof S.tab==='number'){
+        const b=BLOCKS[S.tab],t=currentTex(b);
+        drawAll(b,t); markFrame();
+      }
+    }
+  }
+  timer=setTimeout(tick, 160);
+}
+buildNav(); show();
+// перерисовать, когда data:URI додекодировались
+setTimeout(()=>{ if(S.tab==='dio')drawDio(); else if(S.tab==='sum')renderSummary();
+                 else {const b=BLOCKS[S.tab];drawAll(b,currentTex(b));} },120);
+tick();
+</script>
+</body>
+</html>
