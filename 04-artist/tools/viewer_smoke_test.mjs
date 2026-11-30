@@ -9,7 +9,8 @@
 // Математика поз проверяется отдельно и точнее: viewer_pose_check.py.
 //
 // Зависимость: npm install jsdom   (положить в /tmp/vtest или рядом с репо)
-// Запуск: node 04-artist/tools/viewer_smoke_test.mjs [путь_к_node_modules]
+// Запуск: node 04-artist/tools/viewer_smoke_test.mjs [модель] [путь_к_node_modules]
+// Модель по умолчанию — carnis_fleshborn; ожидания берутся из viewer/models.json.
 // Коды: 0 — витрина жива, 2 — дефект, 1 — нет jsdom.
 import fs from 'fs';
 import os from 'os';
@@ -20,7 +21,12 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ART = path.resolve(HERE, '..');
 const VIEWER = path.join(ART, 'viewer');
 
-const candidates = [process.argv[2], '/tmp/vtest/node_modules', path.join(ART, '../node_modules')]
+const args = process.argv.slice(2);
+const TARGET = args.find((a) => !a.includes('/') && !a.includes('node_modules')) || 'carnis_fleshborn';
+const MANIFEST = JSON.parse(fs.readFileSync(path.join(VIEWER, 'models.json'), 'utf8')).models;
+const SPEC = MANIFEST.find((m) => m.name === TARGET);
+if (!SPEC) { console.log('модели нет в манифесте: ' + TARGET); process.exit(1); }
+const candidates = [args.find((a) => a.includes('/')), '/tmp/vtest/node_modules', path.join(ART, '../node_modules')]
   .filter(Boolean);
 let JSDOM = null;
 for (const c of candidates) {
@@ -48,7 +54,7 @@ fs.writeFileSync(path.join(tmp, 'entity-run.mjs'),
     .replace("from './OrbitControls.js'", `from ${JSON.stringify(pathToFileURL(path.join(tmp, 'OrbitControls-run.mjs')).href)}`));
 
 const dom = new JSDOM(fs.readFileSync(path.join(VIEWER, 'entity.html'), 'utf8'),
-  { url: 'http://localhost/viewer/entity.html?model=carnis_fleshborn' });
+  { url: 'http://localhost/viewer/entity.html?model=' + TARGET });
 const { window } = dom;
 Object.assign(globalThis, { window, document: window.document, history: window.history,
   location: window.location, innerWidth: 1280, innerHeight: 800, devicePixelRatio: 1,
@@ -79,14 +85,15 @@ const issues = [];
 const check = (cond, msg) => { if (!cond) issues.push(msg); };
 check($('loading').style.display === 'none', 'экран загрузки не скрыт: ' + $('loading').textContent);
 check($('model-select').options.length > 0, 'список моделей пуст');
-check($('model-select').value === 'carnis_fleshborn', 'по умолчанию выбран не Плоторождённый');
+check($('model-select').value === TARGET, 'выбрана не целевая модель: ' + $('model-select').value);
 const clips = [...$('clips').querySelectorAll('button')].map((b) => b.textContent);
-check(JSON.stringify(clips) === JSON.stringify(['idle', 'walk', 'run', 'attack_slash', 'death']),
-  'клипы Плоторождённого: ' + clips.join(','));
+const wantClips = SPEC.clips.map((c) => c.name);
+check(JSON.stringify(clips) === JSON.stringify(wantClips),
+  `клипы ${TARGET}: ${clips.join(',')} != ${wantClips.join(',')}`);
 check((globalThis.__renderCalls || 0) > 0, 'кадры не рендерятся');
-check($('meta').textContent.includes('55'), 'метрики кубов не показаны');
-check(window.document.documentElement.style.getPropertyValue('--accent') === '#00FFFF',
-  'акцент не подхватил циан Плоторождённого');
+check($('meta').textContent.includes(String(SPEC.cubes)), 'метрики кубов не показаны');
+check(window.document.documentElement.style.getPropertyValue('--accent') === SPEC.glow_color,
+  `акцент != цвет свечения ${SPEC.glow_color}`);
 
 async function switchTo(name) {
   const sel = $('model-select');
@@ -100,15 +107,21 @@ check(await switchTo('infected_zombie'), 'легаси box-UV модель не 
 check($('meta').textContent.includes('box-UV'), 'box-UV не распознан');
 check(await switchTo('nerve_moss'), 'статичная модель не загрузилась');
 check($('clips').textContent.includes('анимаций нет'), 'статика не помечена');
-check(await switchTo('carnis_fleshborn'), 'возврат к Плоторождённому не удался');
+check(await switchTo(TARGET), 'возврат к целевой модели не удался');
 
-const dth = [...$('clips').querySelectorAll('button')].find((b) => b.textContent === 'death');
-dth.click();
-for (let i = 0; i < 70; i++) { await sleep(30); frames(); }
-check($('clip-time').textContent === '1.20s', 'death не дошёл до финала: ' + $('clip-time').textContent);
-check($('btn-play').textContent === 'играть', 'death не удержал финальную позу');
+const deathSpec = SPEC.clips.find((c) => c.name === 'death');
+if (deathSpec) {
+  const dth = [...$('clips').querySelectorAll('button')].find((b) => b.textContent === 'death');
+  dth.click();
+  const need = Math.ceil((deathSpec.length + 0.4) / 0.03);
+  for (let i = 0; i < need; i++) { await sleep(30); frames(); }
+  check($('clip-time').textContent === deathSpec.length.toFixed(2) + 's',
+    'death не дошёл до финала: ' + $('clip-time').textContent);
+  check($('btn-play').textContent === 'играть', 'death не удержал финальную позу');
+}
 check(errors.length === 0, 'ошибки страницы: ' + errors.join(' | '));
 
+console.log(`цель: ${TARGET} · ${SPEC.cubes} кубов / ${SPEC.bones} костей · атлас ${SPEC.atlas.join('x')} · свечение ${SPEC.glow_color}`);
 console.log(`моделей в списке: ${$('model-select').options.length} · кадров отрисовано: ${globalThis.__renderCalls}`);
 console.log(`клипы: ${clips.join(', ')} · death: ${$('clip-time').textContent} (${$('btn-play').textContent})`);
 fs.rmSync(tmp, { recursive: true, force: true });

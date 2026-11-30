@@ -9,7 +9,8 @@
 
 Bind 0.0.0.0 для live-preview платформы. Без внешних зависимостей.
 
-Запуск: .venv/bin/python 04-artist/tools/preview_server.py [порт]
+Запуск: .venv/bin/python 04-artist/tools/preview_server.py [порт] [модель]
+По умолчанию показывает flesh_amalgam; модель точки входа — второй аргумент.
 """
 import http.server
 import socketserver
@@ -18,7 +19,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]  # 04-artist/
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
-ENTRY = "/viewer/entity.html?model=carnis_fleshborn"
+# Модель точки входа задаётся вторым аргументом: панель превью открывает корень,
+# поэтому какой моб показывается сразу — решает этот параметр. Остальные 43
+# модели всегда доступны в выпадающем списке витрины.
+MODEL = sys.argv[2] if len(sys.argv) > 2 else "flesh_amalgam"
+ENTRY = "/viewer/entity.html?model=" + MODEL
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -43,5 +48,5 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 socketserver.TCPServer.allow_reuse_address = True
 with socketserver.TCPServer(("0.0.0.0", PORT), Handler) as httpd:
-    print("Витрина 04-artist/ на http://0.0.0.0:%d/ -> /viewer/" % PORT, flush=True)
+    print("Витрина 04-artist/ на http://0.0.0.0:%d/ -> %s" % (PORT, ENTRY), flush=True)
     httpd.serve_forever()
