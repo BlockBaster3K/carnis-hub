@@ -262,7 +262,7 @@ ca773014da512c1045ab4054fbb3c30b379b12953027b1c29a1ae48e4f396a4f  src/main/java/
 8378c8bf35454dc1e6d091ad4a0dcc0ee76b95c6a446f46a8cb7190c5a38b8af  src/main/java/com/carnis/mod/entity/BoneNeedleProjectile.java
 af39e279329890c910768b34b6da109fa63b5021bb0f4c406d769c22a03cbba7  src/main/java/com/carnis/mod/entity/BroodLarvaEntity.java
 617527aa4653bfee579e3ea92789e15385784c10c6da3f882a67fa5966cbb62f  src/main/java/com/carnis/mod/entity/CarnisPiercingArrow.java
-f62f703cb11b61d80c1b3bd57beb8a8bf2bfa05656e005674919e143f4467cce  src/main/java/com/carnis/mod/entity/CarnisSkystalkerEntity.java
+c01b83e39ea96ba28faaa5323bbddd63c20068e33047f055d46bfb7e58ef03b9  src/main/java/com/carnis/mod/entity/CarnisSkystalkerEntity.java
 c79c5d8e255a3393ca6d7ea6ec079d4090a7fb0c69270c75c33055658d606d7a  src/main/java/com/carnis/mod/entity/CarnisSporeBombEntity.java
 dab76610b6284d48c97472556586c03ef56037c8f7d6e11dfd10b27cf498f692  src/main/java/com/carnis/mod/entity/CerebralNexusEntity.java
 cf87e6836587f6b327390a5b51a831db46f100d407e7015f48c8fe4948d5e455  src/main/java/com/carnis/mod/entity/FleshAmalgamEntity.java
@@ -380,7 +380,7 @@ cb01f9aee3b3b78dbdd49a74a1b1f24b79406dc8c86dfc0970d9fc092cb76150  src/main/java/
 4f4dfe813a7481b787cabb624767d8b6d0cac4279d473e3819891924a775ce48  src/main/java/com/carnis/mod/event/ProgressionEvents.java
 d63bfeed2f1e7cc231daab5d9d9e203785c671c13b618f5f3dca29100e796df0  src/main/java/com/carnis/mod/event/PustuleAttackEvents.java
 d86e1853b3d91a3462a40e78f319116f8d6514fce6e1b2636b3109854c832f94  src/main/java/com/carnis/mod/event/SludgeProtectionEvents.java
-ad6c0b70e1cd8ca75e919ee58b7a2abe1a02ce4da91af906c9f84872e4dde829  src/main/java/com/carnis/mod/event/SporeCanopyEvents.java
+48fbccd8b5577ce069a554d531774c6cd509b5ee49571c4885c2264390bd28ba  src/main/java/com/carnis/mod/event/SporeCanopyEvents.java
 c9bfc98bd361ea6faddb3a510e50ead0957e7e0349d575cecf4e4bfc1a71ad66  src/main/java/com/carnis/mod/event/StomachPoolAttractEvents.java
 8ddac6c8018a2d25cadff79bc6a4c6bc5627bae217355ecfc60979984325a05b  src/main/java/com/carnis/mod/event/WaterInfectionEvents.java
 62d320800337962eaaea4f577616e746bd6d8b08a78bc2774745c3eb5ec12e68  src/main/java/com/carnis/mod/fluid/GastricAcidBlock.java

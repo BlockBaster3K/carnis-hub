@@ -13,7 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.living.LivingTickEvent;
+import net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -63,7 +63,7 @@ public final class SporeCanopyEvents {
         long t = server.getGameTime();
         if (t % 10 != 0) return;
 
-        List<BlockPos> cores = HiveNetwork.positions(HiveNetwork.Kind.SPORE_CANOPY, entity.blockPosition(), RADIUS);
+        List<BlockPos> cores = HiveNetwork.get(server).positions(HiveNetwork.Kind.SPORE_CANOPY, entity.blockPosition(), RADIUS);
         if (cores.isEmpty()) return;
 
         // Визуал: споровый морок внутри купола.

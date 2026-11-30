@@ -15,7 +15,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -95,7 +94,6 @@ public final class CarnisSkystalkerEntity extends FlyingMob implements GeoEntity
         targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 8, true, false,
                 target -> target != null && !NeuralMossBlock.isHive(target) && !target.isSpectator()
                         && !(target instanceof Player player && player.isCreative())));
-        targetSelector.addGoal(2, new HurtByTargetGoal(this));
     }
 
     @Override
@@ -111,6 +109,24 @@ public final class CarnisSkystalkerEntity extends FlyingMob implements GeoEntity
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.HIVE_SPAWN_DEATH.get();
+    }
+
+    /**
+     * Ответная ярость: {@code HurtByTargetGoal} требует {@code PathfinderMob}
+     * (FlyingMob им не является), поэтому возмездие реализовано вручную —
+     * кто ранил Небокрыла, тот и становится целью (если цели ещё нет).
+     */
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        boolean wasHurt = super.hurt(source, amount);
+        if (wasHurt && getTarget() == null) {
+            LivingEntity attacker = getLastHurtByMob();
+            if (attacker != null && attacker.isAlive() && !attacker.isSpectator()
+                    && !(attacker instanceof net.minecraft.world.entity.player.Player player && player.isCreative())) {
+                setTarget(attacker);
+            }
+        }
+        return wasHurt;
     }
 
     @Override
@@ -180,7 +196,7 @@ public final class CarnisSkystalkerEntity extends FlyingMob implements GeoEntity
         @Nullable
         private BlockPos canopy() {
             if (!(level() instanceof ServerLevel server)) return null;
-            List<BlockPos> canopies = HiveNetwork.positions(HiveNetwork.Kind.SPORE_CANOPY, blockPosition(), 48);
+            List<BlockPos> canopies = HiveNetwork.get(server).positions(HiveNetwork.Kind.SPORE_CANOPY, blockPosition(), 48);
             return canopies.isEmpty() ? null : canopies.get(0);
         }
 
@@ -261,7 +277,7 @@ public final class CarnisSkystalkerEntity extends FlyingMob implements GeoEntity
                 getNavigation().stop();
                 if (strikeCooldown <= 0 && level() instanceof ServerLevel server) {
                     strikeCooldown = 30;
-                    if (target.hurt(server.damageSources().mobAttack(this),
+                    if (target.hurt(server.damageSources().mobAttack(CarnisSkystalkerEntity.this),
                             (float) getAttributeValue(Attributes.ATTACK_DAMAGE))) {
                         target.setDeltaMovement(target.getDeltaMovement().add(0.0D, 0.45D, 0.0D));
                         target.hasImpulse = true;
