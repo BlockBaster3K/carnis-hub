@@ -1,0 +1,3181 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.flesh_armor",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [
+          0,
+          1.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "bipedHead",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "bipedBody",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "bipedRightArm",
+          "pivot": [
+            -5,
+            22,
+            0
+          ]
+        },
+        {
+          "name": "bipedLeftArm",
+          "pivot": [
+            5,
+            22,
+            0
+          ]
+        },
+        {
+          "name": "bipedRightLeg",
+          "pivot": [
+            -1.9,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "bipedLeftLeg",
+          "pivot": [
+            1.9,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "bipedRightBoot",
+          "pivot": [
+            -1.9,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "bipedLeftBoot",
+          "pivot": [
+            1.9,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "flayed_mask",
+          "parent": "bipedHead",
+          "pivot": [
+            -4,
+            24,
+            -4
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                24,
+                -4
+              ],
+              "size": [
+                8,
+                8,
+                8
+              ],
+              "inflate": 0.3,
+              "uv": {
+                "up": {
+                  "uv": [
+                    56,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    56,
+                    8
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    12
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    8,
+                    12
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    16,
+                    12
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    24,
+                    12
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "cranial_stitches_a",
+          "parent": "bipedHead",
+          "pivot": [
+            -3,
+            32.0,
+            -1
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                32.0,
+                -1
+              ],
+              "size": [
+                6,
+                0.8,
+                2
+              ],
+              "inflate": 0.3213,
+              "uv": {
+                "up": {
+                  "uv": [
+                    16,
+                    33
+                  ],
+                  "uv_size": [
+                    6,
+                    2
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    22,
+                    33
+                  ],
+                  "uv_size": [
+                    6,
+                    2
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    36
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    2,
+                    36
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    26,
+                    35
+                  ],
+                  "uv_size": [
+                    6,
+                    1
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    35
+                  ],
+                  "uv_size": [
+                    6,
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "cranial_stitches_b",
+          "parent": "bipedHead",
+          "pivot": [
+            -1,
+            24,
+            -4.6
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1,
+                24,
+                -4.6
+              ],
+              "size": [
+                2,
+                8,
+                0.8
+              ],
+              "inflate": 0.3226,
+              "uv": {
+                "up": {
+                  "uv": [
+                    51,
+                    36
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    53,
+                    36
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    4,
+                    20
+                  ],
+                  "uv_size": [
+                    1,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    5,
+                    20
+                  ],
+                  "uv_size": [
+                    1,
+                    8
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    0,
+                    20
+                  ],
+                  "uv_size": [
+                    2,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    2,
+                    20
+                  ],
+                  "uv_size": [
+                    2,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "cranial_stitches_c",
+          "parent": "bipedHead",
+          "pivot": [
+            -4.6,
+            26,
+            -1
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.6,
+                26,
+                -1
+              ],
+              "size": [
+                0.8,
+                6,
+                2
+              ],
+              "inflate": 0.3239,
+              "uv": {
+                "up": {
+                  "uv": [
+                    10,
+                    34
+                  ],
+                  "uv_size": [
+                    1,
+                    2
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    11,
+                    34
+                  ],
+                  "uv_size": [
+                    1,
+                    2
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    6,
+                    20
+                  ],
+                  "uv_size": [
+                    2,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    8,
+                    20
+                  ],
+                  "uv_size": [
+                    2,
+                    6
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    10,
+                    20
+                  ],
+                  "uv_size": [
+                    1,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    11,
+                    20
+                  ],
+                  "uv_size": [
+                    1,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "crown_tendrils_1",
+          "parent": "bipedHead",
+          "pivot": [
+            -3,
+            30,
+            3.8
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                30,
+                3.8
+              ],
+              "size": [
+                1,
+                4,
+                1
+              ],
+              "inflate": 0.3052,
+              "uv": {
+                "up": {
+                  "uv": [
+                    63,
+                    35
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    63,
+                    36
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    18,
+                    29
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    19,
+                    29
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    20,
+                    29
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    21,
+                    29
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "crown_tendrils_2",
+          "parent": "bipedHead",
+          "pivot": [
+            0,
+            31,
+            3.8
+          ],
+          "cubes": [
+            {
+              "origin": [
+                0,
+                31,
+                3.8
+              ],
+              "size": [
+                1,
+                4,
+                1
+              ],
+              "inflate": 0.3065,
+              "uv": {
+                "up": {
+                  "uv": [
+                    52,
+                    37
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    53,
+                    37
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    22,
+                    29
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    23,
+                    29
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    24,
+                    29
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    25,
+                    29
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "crown_tendrils_3",
+          "parent": "bipedHead",
+          "pivot": [
+            2,
+            30,
+            3.8
+          ],
+          "cubes": [
+            {
+              "origin": [
+                2,
+                30,
+                3.8
+              ],
+              "size": [
+                1,
+                4,
+                1
+              ],
+              "inflate": 0.3078,
+              "uv": {
+                "up": {
+                  "uv": [
+                    54,
+                    37
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    55,
+                    37
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    26,
+                    29
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    27,
+                    29
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    28,
+                    29
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    29,
+                    29
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "neck_flaps_1",
+          "parent": "bipedHead",
+          "pivot": [
+            -4,
+            20,
+            -3
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                20,
+                -3
+              ],
+              "size": [
+                2,
+                4.5,
+                1
+              ],
+              "inflate": 0.2891,
+              "uv": {
+                "up": {
+                  "uv": [
+                    55,
+                    36
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    57,
+                    36
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    30,
+                    29
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    31,
+                    29
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    62,
+                    24
+                  ],
+                  "uv_size": [
+                    2,
+                    4
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    10,
+                    26
+                  ],
+                  "uv_size": [
+                    2,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "neck_flaps_2",
+          "parent": "bipedHead",
+          "pivot": [
+            2,
+            20,
+            -3
+          ],
+          "cubes": [
+            {
+              "origin": [
+                2,
+                20,
+                -3
+              ],
+              "size": [
+                2,
+                4.5,
+                1
+              ],
+              "inflate": 0.2904,
+              "uv": {
+                "up": {
+                  "uv": [
+                    59,
+                    36
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    61,
+                    36
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    6,
+                    30
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    7,
+                    30
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    4,
+                    28
+                  ],
+                  "uv_size": [
+                    2,
+                    4
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    52,
+                    28
+                  ],
+                  "uv_size": [
+                    2,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "neck_flaps_3",
+          "parent": "bipedHead",
+          "pivot": [
+            -1,
+            20,
+            3
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1,
+                20,
+                3
+              ],
+              "size": [
+                2,
+                4.5,
+                1
+              ],
+              "inflate": 0.2917,
+              "uv": {
+                "up": {
+                  "uv": [
+                    0,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    2,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    8,
+                    30
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    9,
+                    30
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    54,
+                    28
+                  ],
+                  "uv_size": [
+                    2,
+                    4
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    56,
+                    28
+                  ],
+                  "uv_size": [
+                    2,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "flesh_cuirass",
+          "parent": "bipedBody",
+          "pivot": [
+            -4,
+            12,
+            -2
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                12,
+                -2
+              ],
+              "size": [
+                8,
+                12,
+                4
+              ],
+              "inflate": 0.363,
+              "uv": {
+                "up": {
+                  "uv": [
+                    34,
+                    20
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    42,
+                    20
+                  ],
+                  "uv_size": [
+                    8,
+                    4
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    16,
+                    0
+                  ],
+                  "uv_size": [
+                    4,
+                    12
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    20,
+                    0
+                  ],
+                  "uv_size": [
+                    4,
+                    12
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    12
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    8,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    12
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "l_ribs_1",
+          "parent": "bipedBody",
+          "pivot": [
+            -4.6,
+            17,
+            -2.6
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.6,
+                17,
+                -2.6
+              ],
+              "size": [
+                1,
+                1.2,
+                5
+              ],
+              "inflate": 0.3143,
+              "uv": {
+                "up": {
+                  "uv": [
+                    22,
+                    20
+                  ],
+                  "uv_size": [
+                    1,
+                    5
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    23,
+                    20
+                  ],
+                  "uv_size": [
+                    1,
+                    5
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    38,
+                    35
+                  ],
+                  "uv_size": [
+                    5,
+                    1
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    43,
+                    35
+                  ],
+                  "uv_size": [
+                    5,
+                    1
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    56,
+                    37
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    57,
+                    37
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "l_ribs_2",
+          "parent": "bipedBody",
+          "pivot": [
+            -4.6,
+            14.5,
+            -2.6
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.6,
+                14.5,
+                -2.6
+              ],
+              "size": [
+                1,
+                1.2,
+                5
+              ],
+              "inflate": 0.3156,
+              "uv": {
+                "up": {
+                  "uv": [
+                    24,
+                    20
+                  ],
+                  "uv_size": [
+                    1,
+                    5
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    25,
+                    20
+                  ],
+                  "uv_size": [
+                    1,
+                    5
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    48,
+                    35
+                  ],
+                  "uv_size": [
+                    5,
+                    1
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    53,
+                    35
+                  ],
+                  "uv_size": [
+                    5,
+                    1
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    58,
+                    37
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    59,
+                    37
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "l_ribs_3",
+          "parent": "bipedBody",
+          "pivot": [
+            -4.6,
+            19.5,
+            -2.6
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.6,
+                19.5,
+                -2.6
+              ],
+              "size": [
+                1,
+                1.2,
+                5
+              ],
+              "inflate": 0.3169,
+              "uv": {
+                "up": {
+                  "uv": [
+                    26,
+                    20
+                  ],
+                  "uv_size": [
+                    1,
+                    5
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    27,
+                    20
+                  ],
+                  "uv_size": [
+                    1,
+                    5
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    58,
+                    35
+                  ],
+                  "uv_size": [
+                    5,
+                    1
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    6,
+                    36
+                  ],
+                  "uv_size": [
+                    5,
+                    1
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    60,
+                    37
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    61,
+                    37
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "r_ribs_1",
+          "parent": "bipedBody",
+          "pivot": [
+            3.6,
+            17,
+            -2.6
+          ],
+          "cubes": [
+            {
+              "origin": [
+                3.6,
+                17,
+                -2.6
+              ],
+              "size": [
+                1,
+                1.2,
+                5
+              ],
+              "inflate": 0.3182,
+              "uv": {
+                "up": {
+                  "uv": [
+                    28,
+                    20
+                  ],
+                  "uv_size": [
+                    1,
+                    5
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    29,
+                    20
+                  ],
+                  "uv_size": [
+                    1,
+                    5
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    11,
+                    36
+                  ],
+                  "uv_size": [
+                    5,
+                    1
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    26,
+                    36
+                  ],
+                  "uv_size": [
+                    5,
+                    1
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    62,
+                    37
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    63,
+                    37
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "r_ribs_2",
+          "parent": "bipedBody",
+          "pivot": [
+            3.6,
+            14.5,
+            -2.6
+          ],
+          "cubes": [
+            {
+              "origin": [
+                3.6,
+                14.5,
+                -2.6
+              ],
+              "size": [
+                1,
+                1.2,
+                5
+              ],
+              "inflate": 0.3195,
+              "uv": {
+                "up": {
+                  "uv": [
+                    30,
+                    20
+                  ],
+                  "uv_size": [
+                    1,
+                    5
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    31,
+                    20
+                  ],
+                  "uv_size": [
+                    1,
+                    5
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    31,
+                    36
+                  ],
+                  "uv_size": [
+                    5,
+                    1
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    36,
+                    36
+                  ],
+                  "uv_size": [
+                    5,
+                    1
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    0,
+                    38
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    1,
+                    38
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "r_ribs_3",
+          "parent": "bipedBody",
+          "pivot": [
+            3.6,
+            19.5,
+            -2.6
+          ],
+          "cubes": [
+            {
+              "origin": [
+                3.6,
+                19.5,
+                -2.6
+              ],
+              "size": [
+                1,
+                1.2,
+                5
+              ],
+              "inflate": 0.3208,
+              "uv": {
+                "up": {
+                  "uv": [
+                    32,
+                    20
+                  ],
+                  "uv_size": [
+                    1,
+                    5
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    33,
+                    20
+                  ],
+                  "uv_size": [
+                    1,
+                    5
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    41,
+                    36
+                  ],
+                  "uv_size": [
+                    5,
+                    1
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    46,
+                    36
+                  ],
+                  "uv_size": [
+                    5,
+                    1
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    2,
+                    38
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    3,
+                    38
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "spine_1",
+          "parent": "bipedBody",
+          "pivot": [
+            -1,
+            20,
+            2.2
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1,
+                20,
+                2.2
+              ],
+              "size": [
+                2,
+                3,
+                1.2
+              ],
+              "inflate": 0.3221,
+              "uv": {
+                "up": {
+                  "uv": [
+                    4,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    6,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    62,
+                    32
+                  ],
+                  "uv_size": [
+                    1,
+                    3
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    63,
+                    32
+                  ],
+                  "uv_size": [
+                    1,
+                    3
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    4,
+                    32
+                  ],
+                  "uv_size": [
+                    2,
+                    3
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    52,
+                    32
+                  ],
+                  "uv_size": [
+                    2,
+                    3
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "spine_2",
+          "parent": "bipedBody",
+          "pivot": [
+            -1,
+            16.5,
+            2.2
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1,
+                16.5,
+                2.2
+              ],
+              "size": [
+                2,
+                3,
+                1.2
+              ],
+              "inflate": 0.3234,
+              "uv": {
+                "up": {
+                  "uv": [
+                    8,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    10,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    12,
+                    33
+                  ],
+                  "uv_size": [
+                    1,
+                    3
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    13,
+                    33
+                  ],
+                  "uv_size": [
+                    1,
+                    3
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    54,
+                    32
+                  ],
+                  "uv_size": [
+                    2,
+                    3
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    56,
+                    32
+                  ],
+                  "uv_size": [
+                    2,
+                    3
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "spine_3",
+          "parent": "bipedBody",
+          "pivot": [
+            -1,
+            13,
+            2.2
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1,
+                13,
+                2.2
+              ],
+              "size": [
+                2,
+                3,
+                1.2
+              ],
+              "inflate": 0.3247,
+              "uv": {
+                "up": {
+                  "uv": [
+                    12,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    14,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    14,
+                    33
+                  ],
+                  "uv_size": [
+                    1,
+                    3
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    15,
+                    33
+                  ],
+                  "uv_size": [
+                    1,
+                    3
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    58,
+                    32
+                  ],
+                  "uv_size": [
+                    2,
+                    3
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    60,
+                    32
+                  ],
+                  "uv_size": [
+                    2,
+                    3
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "waist_flaps_1",
+          "parent": "bipedBody",
+          "pivot": [
+            -4,
+            8,
+            -2.6
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                8,
+                -2.6
+              ],
+              "size": [
+                2,
+                4.5,
+                1
+              ],
+              "inflate": 0.326,
+              "uv": {
+                "up": {
+                  "uv": [
+                    16,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    18,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    10,
+                    30
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    11,
+                    30
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    58,
+                    28
+                  ],
+                  "uv_size": [
+                    2,
+                    4
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    60,
+                    28
+                  ],
+                  "uv_size": [
+                    2,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "waist_flaps_2",
+          "parent": "bipedBody",
+          "pivot": [
+            2,
+            8,
+            -2.6
+          ],
+          "cubes": [
+            {
+              "origin": [
+                2,
+                8,
+                -2.6
+              ],
+              "size": [
+                2,
+                4.5,
+                1
+              ],
+              "inflate": 0.3273,
+              "uv": {
+                "up": {
+                  "uv": [
+                    20,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    22,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    1,
+                    32
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    62,
+                    28
+                  ],
+                  "uv_size": [
+                    2,
+                    4
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    12,
+                    29
+                  ],
+                  "uv_size": [
+                    2,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "waist_flaps_3",
+          "parent": "bipedBody",
+          "pivot": [
+            -1,
+            8,
+            2.2
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1,
+                8,
+                2.2
+              ],
+              "size": [
+                2,
+                4.5,
+                1
+              ],
+              "inflate": 0.3286,
+              "uv": {
+                "up": {
+                  "uv": [
+                    24,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    26,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    2,
+                    32
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    3,
+                    32
+                  ],
+                  "uv_size": [
+                    1,
+                    4
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    14,
+                    29
+                  ],
+                  "uv_size": [
+                    2,
+                    4
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    16,
+                    29
+                  ],
+                  "uv_size": [
+                    2,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "arm_wrap_R",
+          "parent": "bipedRightArm",
+          "pivot": [
+            -8,
+            12,
+            -2
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8,
+                12,
+                -2
+              ],
+              "size": [
+                4,
+                12,
+                4
+              ],
+              "inflate": 0.2799,
+              "uv": {
+                "up": {
+                  "uv": [
+                    50,
+                    20
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    34,
+                    24
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    24,
+                    0
+                  ],
+                  "uv_size": [
+                    4,
+                    12
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    28,
+                    0
+                  ],
+                  "uv_size": [
+                    4,
+                    12
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    4,
+                    12
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    36,
+                    0
+                  ],
+                  "uv_size": [
+                    4,
+                    12
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "arm_wrap_L",
+          "parent": "bipedLeftArm",
+          "pivot": [
+            4,
+            12,
+            -2
+          ],
+          "cubes": [
+            {
+              "origin": [
+                4,
+                12,
+                -2
+              ],
+              "size": [
+                4,
+                12,
+                4
+              ],
+              "inflate": 0.2812,
+              "uv": {
+                "up": {
+                  "uv": [
+                    38,
+                    24
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    42,
+                    24
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    40,
+                    0
+                  ],
+                  "uv_size": [
+                    4,
+                    12
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    44,
+                    0
+                  ],
+                  "uv_size": [
+                    4,
+                    12
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    48,
+                    0
+                  ],
+                  "uv_size": [
+                    4,
+                    12
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    52,
+                    0
+                  ],
+                  "uv_size": [
+                    4,
+                    12
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "shoulder_carapace",
+          "parent": "bipedLeftArm",
+          "pivot": [
+            3.6,
+            22,
+            -2.6
+          ],
+          "cubes": [
+            {
+              "origin": [
+                3.6,
+                22,
+                -2.6
+              ],
+              "size": [
+                5,
+                3,
+                5
+              ],
+              "inflate": 0.3325,
+              "uv": {
+                "up": {
+                  "uv": [
+                    12,
+                    20
+                  ],
+                  "uv_size": [
+                    5,
+                    5
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    17,
+                    20
+                  ],
+                  "uv_size": [
+                    5,
+                    5
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    5,
+                    3
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    37,
+                    32
+                  ],
+                  "uv_size": [
+                    5,
+                    3
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    42,
+                    32
+                  ],
+                  "uv_size": [
+                    5,
+                    3
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    47,
+                    32
+                  ],
+                  "uv_size": [
+                    5,
+                    3
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "thigh_wrap_R",
+          "parent": "bipedRightLeg",
+          "pivot": [
+            -3.9,
+            4,
+            -2
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.9,
+                4,
+                -2
+              ],
+              "size": [
+                4,
+                8,
+                4
+              ],
+              "inflate": 0.2838,
+              "uv": {
+                "up": {
+                  "uv": [
+                    46,
+                    24
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    50,
+                    24
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    12
+                  ],
+                  "uv_size": [
+                    4,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    36,
+                    12
+                  ],
+                  "uv_size": [
+                    4,
+                    8
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    40,
+                    12
+                  ],
+                  "uv_size": [
+                    4,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    44,
+                    12
+                  ],
+                  "uv_size": [
+                    4,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "thigh_wrap_L",
+          "parent": "bipedLeftLeg",
+          "pivot": [
+            -0.1,
+            4,
+            -2
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -0.1,
+                4,
+                -2
+              ],
+              "size": [
+                4,
+                8,
+                4
+              ],
+              "inflate": 0.2851,
+              "uv": {
+                "up": {
+                  "uv": [
+                    54,
+                    24
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    58,
+                    24
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    48,
+                    12
+                  ],
+                  "uv_size": [
+                    4,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    52,
+                    12
+                  ],
+                  "uv_size": [
+                    4,
+                    8
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    56,
+                    16
+                  ],
+                  "uv_size": [
+                    4,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    60,
+                    16
+                  ],
+                  "uv_size": [
+                    4,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "knee_spur_R",
+          "parent": "bipedRightLeg",
+          "pivot": [
+            -3,
+            4,
+            -3.2
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                4,
+                -3.2
+              ],
+              "size": [
+                2,
+                2,
+                1.4
+              ],
+              "inflate": 0.3164,
+              "uv": {
+                "up": {
+                  "uv": [
+                    28,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    30,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    4,
+                    35
+                  ],
+                  "uv_size": [
+                    1,
+                    2
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    5,
+                    35
+                  ],
+                  "uv_size": [
+                    1,
+                    2
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    28,
+                    33
+                  ],
+                  "uv_size": [
+                    2,
+                    2
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    30,
+                    33
+                  ],
+                  "uv_size": [
+                    2,
+                    2
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "knee_spur_L",
+          "parent": "bipedLeftLeg",
+          "pivot": [
+            0.9,
+            4,
+            -3.2
+          ],
+          "cubes": [
+            {
+              "origin": [
+                0.9,
+                4,
+                -3.2
+              ],
+              "size": [
+                2,
+                2,
+                1.4
+              ],
+              "inflate": 0.3177,
+              "uv": {
+                "up": {
+                  "uv": [
+                    32,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    34,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    16,
+                    35
+                  ],
+                  "uv_size": [
+                    1,
+                    2
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    17,
+                    35
+                  ],
+                  "uv_size": [
+                    1,
+                    2
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    6,
+                    34
+                  ],
+                  "uv_size": [
+                    2,
+                    2
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    8,
+                    34
+                  ],
+                  "uv_size": [
+                    2,
+                    2
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ankle_cuff_R",
+          "parent": "bipedRightBoot",
+          "pivot": [
+            -3.9,
+            0,
+            -2
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.9,
+                0,
+                -2
+              ],
+              "size": [
+                4,
+                4,
+                4
+              ],
+              "inflate": 0.339,
+              "uv": {
+                "up": {
+                  "uv": [
+                    12,
+                    25
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    16,
+                    25
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    20,
+                    25
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    24,
+                    25
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    28,
+                    25
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    6,
+                    26
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ankle_cuff_L",
+          "parent": "bipedLeftBoot",
+          "pivot": [
+            -0.1,
+            0,
+            -2
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -0.1,
+                0,
+                -2
+              ],
+              "size": [
+                4,
+                4,
+                4
+              ],
+              "inflate": 0.3403,
+              "uv": {
+                "up": {
+                  "uv": [
+                    0,
+                    28
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    28
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    36,
+                    28
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    40,
+                    28
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    44,
+                    28
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    48,
+                    28
+                  ],
+                  "uv_size": [
+                    4,
+                    4
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "talon_R1",
+          "parent": "bipedRightBoot",
+          "pivot": [
+            -3.4,
+            0,
+            -3.4
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.4,
+                0,
+                -3.4
+              ],
+              "size": [
+                1,
+                1.2,
+                1.6
+              ],
+              "inflate": 0.3016,
+              "uv": {
+                "up": {
+                  "uv": [
+                    18,
+                    35
+                  ],
+                  "uv_size": [
+                    1,
+                    2
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    19,
+                    35
+                  ],
+                  "uv_size": [
+                    1,
+                    2
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    36,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    38,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    4,
+                    38
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    5,
+                    38
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "talon_R2",
+          "parent": "bipedRightBoot",
+          "pivot": [
+            -1.6,
+            0,
+            -3.4
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.6,
+                0,
+                -3.4
+              ],
+              "size": [
+                1,
+                1.2,
+                1.6
+              ],
+              "inflate": 0.3029,
+              "uv": {
+                "up": {
+                  "uv": [
+                    20,
+                    35
+                  ],
+                  "uv_size": [
+                    1,
+                    2
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    21,
+                    35
+                  ],
+                  "uv_size": [
+                    1,
+                    2
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    40,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    42,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    6,
+                    38
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    7,
+                    38
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "talon_L1",
+          "parent": "bipedLeftBoot",
+          "pivot": [
+            0.4,
+            0,
+            -3.4
+          ],
+          "cubes": [
+            {
+              "origin": [
+                0.4,
+                0,
+                -3.4
+              ],
+              "size": [
+                1,
+                1.2,
+                1.6
+              ],
+              "inflate": 0.3042,
+              "uv": {
+                "up": {
+                  "uv": [
+                    22,
+                    35
+                  ],
+                  "uv_size": [
+                    1,
+                    2
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    23,
+                    35
+                  ],
+                  "uv_size": [
+                    1,
+                    2
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    44,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    46,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    8,
+                    38
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    9,
+                    38
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "talon_L2",
+          "parent": "bipedLeftBoot",
+          "pivot": [
+            2.2,
+            0,
+            -3.4
+          ],
+          "cubes": [
+            {
+              "origin": [
+                2.2,
+                0,
+                -3.4
+              ],
+              "size": [
+                1,
+                1.2,
+                1.6
+              ],
+              "inflate": 0.3055,
+              "uv": {
+                "up": {
+                  "uv": [
+                    24,
+                    35
+                  ],
+                  "uv_size": [
+                    1,
+                    2
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    25,
+                    35
+                  ],
+                  "uv_size": [
+                    1,
+                    2
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    48,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    50,
+                    37
+                  ],
+                  "uv_size": [
+                    2,
+                    1
+                  ]
+                },
+                "north": {
+                  "uv": [
+                    10,
+                    38
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    11,
+                    38
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

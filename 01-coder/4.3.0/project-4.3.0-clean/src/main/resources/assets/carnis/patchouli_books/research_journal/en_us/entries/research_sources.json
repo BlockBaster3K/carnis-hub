@@ -1,0 +1,13 @@
+{
+  "name": "Sources & licence",
+  "category": "carnis:biotechnology",
+  "icon": "carnis:research_journal",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "This journal is field data gathered by the research team. The journal's text and illustrations are released under CC-BY-NC-SA-3.0: use them non-commercially, credit the Carnis project, and share under the same terms."
+    }
+  ],
+  "read_by_default": true
+}

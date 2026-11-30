@@ -1,0 +1,13 @@
+{
+  "name": "Органы чувств Улья",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:synapse_node",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Улей ощущает мир через свою сеть. Синаптический узел замечает существ Улья в радиусе восьми блоков и выдаёт полный редстоун-сигнал; ноль на узле — либо мёртвая сеть, либо очень тихая."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

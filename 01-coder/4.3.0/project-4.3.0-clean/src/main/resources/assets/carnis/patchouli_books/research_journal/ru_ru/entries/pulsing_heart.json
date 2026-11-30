@@ -1,0 +1,21 @@
+{
+  "name": "Пульсирующее сердце",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:pulsing_heart",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Центр колонии пульсирует каждые 100 тиков. Известная ему плоть и жилы дают меру роста в радиусе 32 блоков; сам импульс охватывает 8."
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "carnis:textures/patchouli/scene_hive_heart.jpg"
+      ],
+      "border": true,
+      "title": "Сердце, освещённое изнутри."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

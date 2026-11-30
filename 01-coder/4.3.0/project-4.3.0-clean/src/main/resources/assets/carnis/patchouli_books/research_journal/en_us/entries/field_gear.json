@@ -1,0 +1,21 @@
+{
+  "name": "Field filters",
+  "category": "carnis:biotechnology",
+  "icon": "carnis:respirator",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Two filters you can wear over any other kit. The respirator scrubs 60% of infectious exposure; the neuro helmet frays the Hive's grip on your mind for 25%. They ride in the Curios head slot — only one fits at a time."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "carnis:respirator"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "carnis:neuro_helmet"
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}
