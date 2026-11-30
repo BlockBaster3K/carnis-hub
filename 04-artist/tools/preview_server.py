@@ -11,7 +11,8 @@ Bind 0.0.0.0 для live-preview платформы. Без внешних за�
 
 Запуск: .venv/bin/python 04-artist/tools/preview_server.py [порт] [модель]
 По умолчанию показывает flesh_amalgam; модель точки входа — второй аргумент.
-Второй аргумент «blocks» открывает дашборд тайлинга BIOME BLOCK SUITE.
+Второй аргумент «blocks» открывает дашборд тайлинга BIOME BLOCK SUITE,
+«fx» — FX Preview Dashboard пакета PARTICLES & FX SUITE.
 """
 import http.server
 import socketserver
@@ -25,8 +26,10 @@ PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
 # модели всегда доступны в выпадающем списке витрины.
 MODEL = sys.argv[2] if len(sys.argv) > 2 else "flesh_amalgam"
 # «blocks» — дашборд тайлинга BIOME BLOCK SUITE (вкладка на каждый блок).
+# «fx» — FX Preview Dashboard (вкладка на каждую категорию эффектов).
 # Панель превью открывает корень, поэтому точка входа = текущая сдача.
 ENTRY = ("/viewer/blocks.html" if MODEL == "blocks"
+         else "/viewer/fx.html" if MODEL == "fx"
          else "/viewer/entity.html?model=" + MODEL)
 
 
