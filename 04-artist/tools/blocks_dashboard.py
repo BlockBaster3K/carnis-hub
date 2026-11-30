@@ -9,8 +9,10 @@
 Что показывает вкладка:
   * бесшовная сетка 2x2 / 4x4 / 8x8 — приёмка швов глазами;
   * режимы ДИФФУЗ / ЭМИССИВ / СВЕЧЕНИЕ (диффуз притушен, маска горит);
-  * покадровая анимация перистальтики и тления (кадры и frametime из .mcmeta);
-  * варианты _0.._3 квадранта — то, что реально увидит игрок;
+  * ТРИ варианта текстуры на блок (канон + _v1 + _v2) и режим «случайно, как
+    в игре» — вариант выбирается отдельно для каждой клетки сетки;
+  * кросс-шов: худший стык между РАЗНЫМИ вариантами (главная приёмка ред. 3);
+  * анимаций НЕТ — решение Директора, плотность статики;
   * изометрический куб блока (три грани, честное затенение);
   * числа приёмки: цветов, доля топ-краски, альфа, шов, пикселей эмиссива.
 
@@ -49,98 +51,82 @@ def uri(name):
     return "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode("ascii")
 
 
-def meta(name):
-    p = SRC / f"{name}.png.mcmeta"
-    if not p.exists():
-        return None
-    return json.loads(p.read_text())["animation"]
-
-
 def tex(name):
-    """Запись текстуры: кадры, frametime, числа приёмки по каждому кадру."""
+    """Запись текстуры: числа приёмки. Анимаций нет — кадр всегда один."""
     p = SRC / f"{name}.png"
     if not p.exists():
         return None
     im = Image.open(p).convert("RGBA")
-    frames = im.height // TS
-    m = meta(name) or {}
-    per = []
-    for f in range(frames):
-        fr = im.crop((0, f * TS, TS, (f + 1) * TS))
-        st = G.stats(fr)
-        sy, sx = G.seam_ratio(fr)
-        per.append({"colors": st["colors"], "top": round(st["top"] * 100, 1),
-                    "alpha": st["alpha"], "seam": [round(sx, 2), round(sy, 2)],
-                    "lonely": G.lonely(fr)})
-    e = Image.open(SRC / f"{name}_e.png").convert("RGBA") if (SRC / f"{name}_e.png").exists() else None
-    glow = []
-    if e:
-        for f in range(e.height // TS):
-            fr = e.crop((0, f * TS, TS, (f + 1) * TS))
-            c = Counter(q[:3] for q in fr.get_flattened_data() if q[3] > 0)
-            glow.append({"cyan": c.get(G.CYAN, 0), "r3": c.get(G.R3, 0)})
+    st = G.stats(im)
+    sy, sx = G.seam_ratio(im)
+    e = SRC / f"{name}_e.png"
+    glow = {"cyan": 0, "r3": 0}
+    if e.exists():
+        ei = Image.open(e).convert("RGBA")
+        c = Counter(q[:3] for q in ei.get_flattened_data() if q[3] > 0)
+        glow = {"cyan": c.get(G.CYAN, 0), "r3": c.get(G.R3, 0)}
     return {"name": name, "src": uri(name), "glow": uri(name + "_e"),
-            "frames": frames, "frametime": m.get("frametime", 0),
-            "interpolate": bool(m.get("interpolate", False)),
-            "per": per, "emissive": glow}
+            "colors": st["colors"], "top": round(st["top"] * 100, 1),
+            "alpha": st["alpha"], "seam": [round(sx, 2), round(sy, 2)],
+            "lonely": G.lonely(im), "emissive": glow}
+
+
+def trio(base):
+    """Три варианта блока + худший кросс-шов между ними."""
+    ts = [tex(n) for n in G.variant_names(base)]
+    imgs = [Image.open(SRC / f"{n}.png").convert("RGBA") for n in G.variant_names(base)]
+    return ts, round(G.cross_seam(imgs), 2)
 
 
 def build_data():
-    quad = [
-        ("living_flesh", "Квадрант Плоти · живая плоть",
-         "Влажные продольные волокна и выпуклые венозные жгуты. Перистальтика "
-         "6 кадров, циановые дорожки капилляров идут по оси русла."),
-        ("ossified_flesh", "Квадрант Плоти · окостеневшая плоть",
-         "Кальцинированные бляшки-остеодермы в живой плоти, сухой матовый минерал. "
+    """Вкладка на каждый блок; у каждого — три варианта текстуры (ред. 3)."""
+    spec = [
+        ("living_flesh_block", "Квадрант Плоти · живая плоть",
+         "Три слоя волокон: глубокий слой и размыт, средний жгут, "
+         "внешний поверх остальных с падающей тенью. Циан — капилляры."),
+        ("ossified_flesh_block", "Квадрант Плоти · окостеневшая плоть",
+         "Остеодермы-сколы поверх мышечных тяжей, матовый минерал. "
          "Циан — микротрещины между пластинами."),
-        ("fireproof_flesh", "Квадрант Плоти · огнеупорная плоть",
-         "Ороговевший кератин, черепица чешуй, микропоры-термоотводы. "
-         "Жерла пор горят Р-3 — это жар, а не нерв."),
-        ("charred_flesh", "Квадрант Плоти · обугленная плоть",
-         "Угольная растрескавшаяся корка, мёртвые фибры, сухой пепел. "
-         "Единичные разломы тления Р-3 дышат по фазе."),
+        ("fireproof_flesh_block", "Квадрант Плоти · огнеупорная плоть",
+         "Перекрывающиеся кератиновые складки с чёткой кромкой, "
+         "поры-термоотводы. Жерла горят Р-3 — это жар, а не нерв."),
+        ("charred_flesh_block", "Квадрант Плоти · обугленная плоть",
+         "Угольная корка поверх мёртвых фибр, сухой пепел. "
+         "Разломы тления Р-3 — статичные, без дыхания по фазе."),
+        ("veined_soil", "Матрица · жилистая почва",
+         "Перегной и сеть фибриновых нитей. Циан — синапсы на узлах."),
+        ("porous_bone_block", "Матрица · пористая кость",
+         "Слоистая кость, остеоны, сквозные микропоры. 100% матовая, маска чёрная."),
+        ("spore_membrane_leaves", "Матрица · споровая мембрана",
+         "Cutout-крона: поры со сквозными дырами, альфа строго 0/255. "
+         "Циан — кромки пор."),
+        ("calcified_stone", "Матрица · обызвествлённый камень",
+         "Тёмный камень с костяными наростами. Эмиссив ТЗ не задаёт — маска чёрная."),
     ]
     blocks = []
-    for fam, title, brief in quad:
-        blocks.append({
-            "id": fam, "title": title, "brief": brief, "kind": "quadrant",
-            "main": tex(fam + "_block"),
-            "variants": [tex(f"{fam}_{v}") for v in range(4)],
-        })
-    blocks.append({
-        "id": "veined_soil", "title": "Матрица · жилистая почва",
-        "brief": "Серо-коричневый перегной и сеть белесых фибриновых нитей. "
-                 "Циан — точечные синапсы на узлах ветвления.",
-        "kind": "single", "main": tex("veined_soil"), "variants": []})
-    blocks.append({
-        "id": "porous_bone_block", "title": "Матрица · пористая кость",
-        "brief": "Слоистая известковая кость, остеоны и сквозные микропоры. "
-                 "100% матовая: эмиссив отсутствует, маска чёрная.",
-        "kind": "single", "main": tex("porous_bone_block"), "variants": []})
-    blocks.append({
+    for base, title, brief in spec:
+        vs, cross = trio(base)
+        blocks.append({"id": base, "title": title, "brief": brief,
+                       "kind": "single", "variants": vs, "cross": cross})
+    # бревно: две грани, у каждой свои три варианта
+    sv, sc = trio("necrotic_log_side")
+    tv, tc = trio("necrotic_log_top")
+    i = next(i for i, b in enumerate(blocks) if b["id"] == "porous_bone_block") + 1
+    blocks.insert(i, {
         "id": "necrotic_log", "title": "Матрица · некротическое бревно",
-        "brief": "Серая растрескавшаяся кора с багровым мышечным лубом; спил — "
-                 "искажённые годичные кольца и мышечная сердцевина. "
-                 "Циан светится только в трещинах центра спила.",
-        "kind": "log", "main": tex("necrotic_log_side"),
-        "top": tex("necrotic_log_top"), "variants": []})
-    blocks.append({
-        "id": "spore_membrane_leaves", "title": "Матрица · споровая мембрана",
-        "brief": "Cutout-крона: концентрические поры со сквозными дырами, "
-                 "альфа строго 0/255. Циан — кромки пор.",
-        "kind": "single", "main": tex("spore_membrane_leaves"), "variants": []})
-    blocks.append({
-        "id": "calcified_stone", "title": "Матрица · обызвествлённый камень",
-        "brief": "Тёмный камень с вросшими костяными наростами и зубовидными "
-                 "гребнями. Эмиссив ТЗ не задаёт — маска чёрная.",
-        "kind": "single", "main": tex("calcified_stone"), "variants": []})
+        "brief": "Кора с багровым лубом; спил — рваные годичные кольца и мышечная "
+                 "сердцевина, смещённая у каждого варианта (иначе «мишень» "
+                 "повторяется 64 раза). Циан — трещины центра спила.",
+        "kind": "log", "variants": sv, "tops": tv,
+        "cross": max(sc, tc)})
+    mv, mc = trio("flesh_membrane_block")
+    bv, bc = trio("flesh_membrane_block_binary")
     blocks.append({
         "id": "flesh_membrane_block", "title": "Матрица · мембрана плоти",
-        "brief": "Желатиновый амортизатор: просвечивающий волокнистый матрикс и "
-                 "мягкое внутреннее свечение. Translucent — вариант ТЗ; "
-                 "Binary — то же покрытие с альфой строго 0/255.",
-        "kind": "membrane", "main": tex("flesh_membrane_block"),
-        "alt": tex("flesh_membrane_block_binary"), "variants": []})
+        "brief": "Желатиновый матрикс: глубокий слой просвечивает сквозь внешний. "
+                 "Translucent — вариант ТЗ; Binary — то же с альфой 0/255.",
+        "kind": "membrane", "variants": mv, "alts": bv,
+        "cross": max(mc, bc)})
     return blocks
 
 
@@ -234,9 +220,12 @@ function ready(i){ return i && i.complete && i.naturalWidth>0; }
 // раздул бы холст до 1536 px. Диапазон пересчитывается от размера текселя.
 const ZMIN=Math.max(1,Math.round(48/TS)), ZMAX=Math.max(2,Math.round(224/TS));
 const ZDEF=Math.min(ZMAX,Math.max(ZMIN,Math.round(96/TS)));
-const S = {tab:0, mode:'diffuse', grid:4, zoom:ZDEF, variant:-1, frame:0,
-           playing:true, side:'side', binary:false};
-let timer=null;
+// variant: 0..2 — какой из трёх вариантов показывать; random: раскладывать
+// варианты случайно по клеткам, как это делает игра (главная приёмка ред. 3)
+const S = {tab:0, mode:'diffuse', grid:4, zoom:ZDEF, variant:0, random:true,
+           side:'side', binary:false, seed:12345};
+// детерминированный ГПСЧ: раскладка воспроизводима между перезагрузками
+function rngFor(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
 
 // ───────── отрисовка тайлинга ─────────
 function checker(ctx,w,h,s){
@@ -247,7 +236,7 @@ function checker(ctx,w,h,s){
 }
 function paintTile(ctx, tex, frame, dx, dy, size, mode, glowTex){
   const d=img(tex.src), g=glowTex?img(tex.glow):null;
-  const sy=frame*TS;
+  const sy=0;   // анимаций нет: кадр всегда нулевой
   if(mode==='emissive'){
     ctx.fillStyle='#000'; ctx.fillRect(dx,dy,size,size);
     if(ready(g)) ctx.drawImage(g,0,sy,TS,TS,dx,dy,size,size);
@@ -263,13 +252,18 @@ function paintTile(ctx, tex, frame, dx, dy, size, mode, glowTex){
     }
   }
 }
-function drawGrid(cv, tex, glowTex){
+function drawGrid(cv, tex, glowTex, trio){
   const n=S.grid, z=S.zoom, size=TS*z, W=n*size;
   cv.width=W; cv.height=W;
   const ctx=cv.getContext('2d'); ctx.imageSmoothingEnabled=false;
   checker(ctx,W,W,Math.max(4,z*2));
-  for(let y=0;y<n;y++) for(let x=0;x<n;x++)
-    paintTile(ctx,tex,S.frame,x*size,y*size,size,S.mode,glowTex);
+  const rnd=rngFor(S.seed);
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++){
+    // случайный из трёх в КАЖДОЙ клетке — так игра и раздаёт текстуры,
+    // поэтому шов между РАЗНЫМИ вариантами и есть предмет приёмки
+    const t = (S.random && trio) ? trio[Math.floor(rnd()*3)%3] : tex;
+    paintTile(ctx,t,0,x*size,y*size,size,S.mode,glowTex);
+  }
   // сетка границ блока — видно, где шов 0/(TS-1)
   if(document.getElementById('showseams') && document.getElementById('showseams').checked){
     ctx.strokeStyle='rgba(0,255,255,.28)'; ctx.lineWidth=1;
@@ -282,6 +276,7 @@ function drawGrid(cv, tex, glowTex){
 
 // ───────── изометрическая грань (аффинное отображение текстуры) ─────────
 function face(ctx, tex, frame, O,U,V, shade, mode, glowTex){
+  frame=0;   // статики: покадровых полос больше нет
   const d=img(tex.src);
   ctx.save();
   ctx.transform(U[0],U[1],V[0],V[1],O[0],O[1]);
@@ -317,15 +312,15 @@ function cube(ctx, cx, cy, w, h, D, topTex, sideTex, frame, mode){
 }
 
 // ───────── вкладка блока ─────────
-function currentTex(b){
-  if(b.kind==='quadrant' && S.variant>=0) return b.variants[S.variant];
-  if(b.kind==='log') return S.side==='top' ? b.top : b.main;
-  if(b.kind==='membrane' && S.binary) return b.alt;
-  return b.main;
+function trioOf(b){
+  if(b.kind==='log') return S.side==='top' ? b.tops : b.variants;
+  if(b.kind==='membrane' && S.binary) return b.alts;
+  return b.variants;
 }
-function statTable(t){
-  const p=t.per[Math.min(S.frame,t.per.length-1)];
-  const e=t.emissive && t.emissive.length ? t.emissive[Math.min(S.frame,t.emissive.length-1)] : null;
+function currentTex(b){ return trioOf(b)[S.variant]; }
+function statTable(t,cross){
+  const p=t;
+  const e=t.emissive;
   const alpha = p.alpha.length>2 ? p.alpha[0]+'…'+p.alpha[p.alpha.length-1]
                                  : p.alpha.join('/');
   const seamOk = Math.max(...p.seam)<=1.35;
@@ -336,7 +331,8 @@ function statTable(t){
   }
   return `<table>
     <tr><th>Текстура</th><td>${t.name}.png</td></tr>
-    <tr><th>Кадров</th><td>${t.frames}${t.frametime?' · frametime '+t.frametime+' ticks':''}${t.interpolate?' · interpolate':''}</td></tr>
+    <tr><th>Анимация</th><td class="ok">нет — статика (решение Директора)</td></tr>
+    <tr><th>Кросс-шов</th><td class="${cross<=1.35?'ok':'warn'}">${cross} ${cross<=1.35?'≤1.35 ✓':'>1.35 ✗'} <span class="dim">худший стык разных вариантов</span></td></tr>
     <tr><th>Цветов</th><td class="${p.colors>=7?'ok':'warn'}">${p.colors} ${p.colors>=7?'≥7 ✓':'<7 ✗'}</td></tr>
     <tr><th>Топ-краска</th><td class="${p.top<=35?'ok':'warn'}">${p.top}% ${p.top<=35?'≤35% ✓':'>35% ✗'}</td></tr>
     <tr><th>Альфа</th><td>${alpha}</td></tr>
@@ -358,12 +354,10 @@ function renderBlock(b){
       <button data-v="8">8×8</button></div>
     <label>Масштаб</label><input type="range" id="zoom" min="${ZMIN}" max="${ZMAX}" value="${S.zoom}">
     <label><input type="checkbox" id="showseams"> границы блоков</label>`;
-  if(b.kind==='quadrant'){
-    bar+=`<label>Вариант</label><select id="variant">
-      <option value="-1">канон ТЗ (_block)</option>
-      ${b.variants.map((v,i)=>`<option value="${i}">${v.name}</option>`).join('')}
-    </select>`;
-  }
+  bar+=`<label>Вариант</label><select id="variant">
+      ${trioOf(b).map((v,i)=>`<option value="${i}">${i===0?'канон ТЗ':'вариант '+i} — ${v.name}</option>`).join('')}
+    </select>
+    <label><input type="checkbox" id="rnd" ${S.random?'checked':''}> случайно, как в игре</label>`;
   if(b.kind==='log'){
     bar+=`<label>Грань</label><div class="seg" id="side">
       <button data-v="side">Кора (_side)</button>
@@ -374,22 +368,21 @@ function renderBlock(b){
       <button data-v="0">Translucent (ТЗ)</button>
       <button data-v="1">Binary 0/255</button></div>`;
   }
-  if(t.frames>1){
-    bar+=`<button class="play" id="play">⏸ пауза</button>
-      <label>кадр <b id="fnum">${S.frame+1}</b>/${t.frames}</label>`;
-  }
   bar+=`</div>`;
   main.innerHTML=`<h2>${b.title}</h2><div class="brief">${b.brief}</div>${bar}
     <div class="cols">
       <div class="card"><h3>Бесшовная сетка <span id="glabel">${S.grid}×${S.grid}</span></h3>
         <canvas id="gridcv"></canvas>
-        <div class="legend">Шов 0/${TS-1} не должен читаться. Сетка границ — вспомогательная.</div>
-        ${t.frames>1?'<div class="frames" id="frames"></div>':''}
+        <div class="legend">Шов 0/${TS-1} не должен читаться — в том числе между
+          РАЗНЫМИ вариантами. Сетка границ — вспомогательная.</div>
+        <h3 style="margin-top:14px">Три варианта рядом</h3>
+        <div class="frames" id="trio"></div>
+        <div class="legend">Клик по варианту переключает вкладку на него.</div>
       </div>
       <div class="card"><h3>Изометрический куб ${TS}³</h3><canvas id="iso"></canvas>
         <div class="legend">Три грани: верх без затемнения, право −16%, лево −34%.</div>
       </div>
-      <div class="card"><h3>Приёмка</h3><div id="stats">${statTable(t)}</div>
+      <div class="card"><h3>Приёмка</h3><div id="stats">${statTable(t,b.cross)}</div>
         <div class="note">Палитра — <code>04-artist/PALETTE.md</code>: нервы и синапсы
         всегда циан <code>#00FFFF</code>; Р-3 <code>#FF5C39</code> только для жара.</div>
       </div>
@@ -399,42 +392,35 @@ function renderBlock(b){
 }
 function drawAll(b,t){
   const gc=document.getElementById('gridcv');
-  if(gc) drawGrid(gc,t,true);
+  if(gc) drawGrid(gc,t,true,trioOf(b));
   const ic=document.getElementById('iso');
   if(ic){
     const w=54,h=27,D=54;
     ic.width=w*2+40; ic.height=h*2+D+40;
     const ctx=ic.getContext('2d'); ctx.imageSmoothingEnabled=false;
     ctx.clearRect(0,0,ic.width,ic.height);
-    const topTex = b.kind==='log' ? b.top : t;
-    const sideTex = b.kind==='log' ? b.main : t;
-    cube(ctx, ic.width/2, 20+h, w,h,D, topTex, sideTex, S.frame, S.mode);
+    const topTex = b.kind==='log' ? b.tops[S.variant] : t;
+    const sideTex = b.kind==='log' ? b.variants[S.variant] : t;
+    cube(ctx, ic.width/2, 20+h, w,h,D, topTex, sideTex, 0, S.mode);
   }
-  const st=document.getElementById('stats'); if(st) st.innerHTML=statTable(t);
+  const st=document.getElementById('stats'); if(st) st.innerHTML=statTable(t,b.cross);
   const gl=document.getElementById('glabel'); if(gl) gl.textContent=S.grid+'×'+S.grid;
-  const fn=document.getElementById('fnum'); if(fn) fn.textContent=S.frame+1;
-  const fr=document.getElementById('frames');
-  if(fr && !fr.childElementCount){
-    for(let f=0;f<t.frames;f++){
-      const c=document.createElement('canvas'); c.width=c.height=48;
-      const x=c.getContext('2d'); x.imageSmoothingEnabled=false;
-      const d=img(t.src);
-      const paint=()=>{x.clearRect(0,0,48,48);
-        if(ready(d)) x.drawImage(d,0,f*TS,TS,TS,0,0,48,48);};
-      d.onload=paint; paint();
-      c.onclick=()=>{S.frame=f;S.playing=false;syncPlay();drawAll(b,t);markFrame();};
-      fr.appendChild(c);
-    }
-    markFrame();
-  }
+  drawTrio(b);
 }
-function markFrame(){
-  const fr=document.getElementById('frames'); if(!fr) return;
-  [...fr.children].forEach((c,i)=>c.classList.toggle('on',i===S.frame));
-}
-function syncPlay(){
-  const p=document.getElementById('play'); if(!p) return;
-  p.textContent=S.playing?'⏸ пауза':'▶ пуск'; p.classList.toggle('on',S.playing);
+// полоса трёх вариантов: сравнение фактуры при одинаковой палитре
+function drawTrio(b){
+  const fr=document.getElementById('trio'); if(!fr) return;
+  fr.innerHTML='';
+  trioOf(b).forEach((tt,i)=>{
+    const c=document.createElement('canvas'); c.width=c.height=96;
+    if(i===S.variant) c.classList.add('on');
+    const x=c.getContext('2d'); x.imageSmoothingEnabled=true;
+    x.imageSmoothingQuality='high';
+    const paint=()=>{x.clearRect(0,0,96,96);paintTile(x,tt,0,0,0,96,S.mode,true);};
+    const d=img(tt.src); d.onload=paint; paint();
+    c.onclick=()=>{S.variant=i;renderBlock(b);};
+    fr.appendChild(c);
+  });
 }
 function seg(id,val,cb){
   const el=document.getElementById(id); if(!el) return;
@@ -447,16 +433,16 @@ function seg(id,val,cb){
 function wire(b,t){
   seg('mode',S.mode,v=>{S.mode=v;drawAll(b,t);});
   seg('grid',S.grid,v=>{S.grid=+v;drawAll(b,t);});
-  seg('side',S.side,v=>{S.side=v;S.frame=0;renderBlock(b);});
-  seg('binary',S.binary?1:0,v=>{S.binary=v==='1';S.frame=0;renderBlock(b);});
+  seg('side',S.side,v=>{S.side=v;renderBlock(b);});
+  seg('binary',S.binary?1:0,v=>{S.binary=v==='1';renderBlock(b);});
   const z=document.getElementById('zoom');
   if(z) z.oninput=()=>{S.zoom=+z.value;drawAll(b,t);};
   const ss=document.getElementById('showseams'); if(ss) ss.onchange=()=>drawAll(b,t);
   const v=document.getElementById('variant');
   if(v){v.value=String(S.variant);
-    v.onchange=()=>{S.variant=+v.value;S.frame=0;renderBlock(b);};}
-  const p=document.getElementById('play');
-  if(p){syncPlay();p.onclick=()=>{S.playing=!S.playing;syncPlay();};}
+    v.onchange=()=>{S.variant=+v.value;renderBlock(b);};}
+  const rn=document.getElementById('rnd');
+  if(rn) rn.onchange=()=>{S.random=rn.checked;drawAll(b,t);};
 }
 
 // ───────── диорама: изометрический срез ландшафта ─────────
@@ -466,14 +452,21 @@ const T={};
 function byName(n){
   if(T[n]) return T[n];
   for(const b of BLOCKS){
-    for(const t of [b.main,b.top,b.alt,...(b.variants||[])])
-      if(t && t.name===n){T[n]=t;return t;}
+    for(const arr of [b.variants,b.tops,b.alts]){
+      for(const t of (arr||[])) if(t && t.name===n){T[n]=t;return t;}
+    }
   }
   return null;
 }
+// вариант куба задаётся сценой из Python — тот же список, что в PNG отчёта
+function variantTex(base, v){
+  const suffix = v===0 ? '' : '_v'+v;
+  return byName(base+suffix) || byName(base);
+}
 function diorama(){
   return SCENE.map(c=>({x:c.x,y:c.y,z:c.z,
-                        t:byName(c.side), top:byName(c.top)}));
+                        t:variantTex(c.side,c.variant||0),
+                        top:variantTex(c.top,c.variant||0)}));
 }
 function renderDiorama(){
   const main=document.getElementById('main');
@@ -481,15 +474,13 @@ function renderDiorama(){
     <div class="brief">Срез биома: жилистая почва и обызвествлённый камень внизу,
       пористая кость, бугор квадранта Плоти, некротическое дерево со споровой
       кроной и желатиновая мембрана у подножия. Все грани — реальные текстуры
-      сдачи, покадровая анимация плоти и тления работает и здесь.</div>
+      сдачи; варианты разложены случайно, как это сделает игра. Анимаций нет.</div>
     <div class="bar">
       <label>Режим</label><div class="seg" id="mode">
         <button data-v="diffuse">Диффуз</button>
         <button data-v="glow">Свечение</button>
         <button data-v="emissive">Эмиссив</button></div>
       <label>Масштаб</label><input type="range" id="zoom" min="14" max="46" value="${Math.max(14,S.dzoom||26)}">
-      <button class="play" id="play">⏸ пауза</button>
-      <label>кадр <b id="fnum">${S.frame+1}</b>/6</label>
     </div>
     <div class="card"><canvas id="dio"></canvas>
       <div class="legend">Верхняя грань ствола — <code>necrotic_log_top</code>,
@@ -498,8 +489,6 @@ function renderDiorama(){
   seg('mode',S.mode,v=>{S.mode=v;drawDio();});
   const z=document.getElementById('zoom');
   z.oninput=()=>{S.dzoom=+z.value;drawDio();};
-  const p=document.getElementById('play');
-  syncPlay(); p.onclick=()=>{S.playing=!S.playing;syncPlay();};
   drawDio();
 }
 function drawDio(){
@@ -520,9 +509,8 @@ function drawDio(){
   cells.sort((a,b)=>(a.x+a.y+a.z)-(b.x+b.y+b.z));
   for(const c of cells){
     const cx=ox+(c.x-c.y)*w, cy=oy+(c.x+c.y)*h-c.z*D;
-    cube(ctx,cx,cy,w,h,D,c.top||c.t,c.t,S.frame,S.mode);
+    cube(ctx,cx,cy,w,h,D,c.top||c.t,c.t,0,S.mode);
   }
-  const fn=document.getElementById('fnum'); if(fn) fn.textContent=S.frame+1;
 }
 
 // ───────── сводка: все фактуры сеткой 4×4 ─────────
@@ -530,13 +518,13 @@ function renderSummary(){
   const main=document.getElementById('main');
   const list=[];
   for(const b of BLOCKS){
-    list.push(b.main);
-    if(b.top) list.push(b.top);
-    if(b.alt) list.push(b.alt);
+    for(const t of b.variants) list.push(t);
+    if(b.tops) for(const t of b.tops) list.push(t);
+    if(b.alts) for(const t of b.alts) list.push(t);
   }
   main.innerHTML=`<h2>Сводка · все фактуры 4×4</h2>
-    <div class="brief">Каждая плитка — сетка 4×4 из одного блока ${TS}×${TS}.
-      Режим и масштаб наследуются с вкладок.</div>
+    <div class="brief">Каждая плитка — сетка 4×4 из ОДНОГО варианта ${TS}×${TS};
+      все три варианта каждого блока показаны рядом. Режим наследуется с вкладок.</div>
     <div class="bar"><label>Режим</label><div class="seg" id="mode">
       <button data-v="diffuse">Диффуз</button>
       <button data-v="glow">Свечение</button>
@@ -568,14 +556,14 @@ function buildNav(){
   html+='<div class="grp">Квадрант Плоти</div>';
   BLOCKS.forEach((b,i)=>{
     if(i===4) html+='<div class="grp">Матрица конверсии</div>';
-    html+=`<button data-tab="${i}">${b.title.split('·')[1].trim()}<small>${b.main.name}</small></button>`;
+    html+=`<button data-tab="${i}">${b.title.split('·')[1].trim()}<small>${b.variants[0].name} · 3 варианта</small></button>`;
   });
   nav.innerHTML=html;
   [...nav.querySelectorAll('button')].forEach(btn=>{
     btn.onclick=()=>{
       const v=btn.dataset.tab;
       S.tab = v==='dio'?'dio':v==='sum'?'sum':+v;
-      S.frame=0; S.variant=-1; S.side='side'; S.binary=false;
+      S.variant=0; S.side='side'; S.binary=false;
       show();
     };
   });
@@ -587,27 +575,13 @@ function show(){
   else if(S.tab==='sum') renderSummary();
   else renderBlock(BLOCKS[S.tab]);
 }
-function tick(){
-  if(S.playing){
-    let n=6;
-    if(typeof S.tab==='number'){const t=currentTex(BLOCKS[S.tab]);n=t.frames;}
-    if(n>1){
-      S.frame=(S.frame+1)%n;
-      if(S.tab==='dio') drawDio();
-      else if(typeof S.tab==='number'){
-        const b=BLOCKS[S.tab],t=currentTex(b);
-        drawAll(b,t); markFrame();
-      }
-    }
-  }
-  timer=setTimeout(tick, 160);
-}
+// Анимационного цикла НЕТ: решение Директора — блоки Плоти статичны.
+// Перерисовка только по действию пользователя и по декодированию data:URI.
 const _tl=document.getElementById('tslabel'); if(_tl) _tl.textContent=TS+'×'+TS;
 buildNav(); show();
 // перерисовать, когда data:URI додекодировались
 setTimeout(()=>{ if(S.tab==='dio')drawDio(); else if(S.tab==='sum')renderSummary();
                  else {const b=BLOCKS[S.tab];drawAll(b,currentTex(b));} },120);
-tick();
 </script>
 </body>
 </html>
@@ -622,11 +596,12 @@ def main():
     html = HTML.replace("__DATA__", payload)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(html, encoding="utf-8")
-    n_tex = sum(1 for b in blocks for t in
-                [b.get("main"), b.get("top"), b.get("alt")] + (b.get("variants") or []) if t)
+    n_tex = sum(len(b.get(k) or []) for b in blocks
+                for k in ("variants", "tops", "alts"))
     print(f"{OUT}")
     print(f"  вкладок блоков: {len(blocks)} (+ диорама, сводка)")
-    print(f"  текстур вшито: {n_tex}  кубов диорамы: {len(scene)}"
+    print(f"  текстур вшито: {n_tex} (12 наборов × 3 варианта)"
+          f"  кубов диорамы: {len(scene)}"
           f"  размер: {OUT.stat().st_size} байт")
     return 0
 

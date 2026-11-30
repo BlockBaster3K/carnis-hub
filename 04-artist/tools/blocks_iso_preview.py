@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import math
+import random
 import sys
 from pathlib import Path
 
@@ -32,24 +33,26 @@ OUT = ART / "previews"
 TS = G.TS
 
 
-def tile(name, frame=0):
-    im = Image.open(SRC / f"{name}.png").convert("RGBA")
-    return im.crop((0, frame * TS, TS, (frame + 1) * TS))
+VSUF = ("", "_v1", "_v2")     # три варианта текстуры на блок (ред. 3)
 
 
-def glow(name, frame=0):
-    p = SRC / f"{name}_e.png"
+def tile(name, variant=0):
+    """Текстура варианта. Анимаций нет (решение Директора) — кадр всегда один."""
+    return Image.open(SRC / f"{name}{VSUF[variant % 3]}.png").convert("RGBA")
+
+
+def glow(name, variant=0):
+    p = SRC / f"{name}{VSUF[variant % 3]}_e.png"
     if not p.exists():
         return Image.new("RGBA", (TS, TS), (0, 0, 0, 0))
-    im = Image.open(p).convert("RGBA")
-    return im.crop((0, frame * TS, TS, (frame + 1) * TS))
+    return Image.open(p).convert("RGBA")
 
 
-def compose(name, frame, mode):
-    d = tile(name, frame)
+def compose(name, variant, mode):
+    d = tile(name, variant)
     if mode == "diffuse":
         return d
-    g = glow(name, frame)
+    g = glow(name, variant)
     if mode == "emissive":
         base = Image.new("RGBA", (TS, TS), (0, 0, 0, 255))
         base.alpha_composite(g)
@@ -112,9 +115,9 @@ def face(dst, tex, O, U, V, shade):
         dst.paste(warped, (x0, y0), mask)
 
 
-def cube(dst, cx, cy, w, h, D, top, side, frame, mode):
-    st = compose(side, frame, mode)
-    tt = compose(top, frame, mode)
+def cube(dst, cx, cy, w, h, D, top, side, variant, mode):
+    st = compose(side, variant, mode)
+    tt = compose(top, variant, mode)
     face(dst, st, (cx - w, cy), (w, h), (0, D), .34)
     face(dst, st, (cx, cy + h), (w, -h), (0, D), .16)
     face(dst, tt, (cx - w, cy), (w, -h), (w, h), 0.0)
@@ -128,38 +131,67 @@ def scene():
     вкладка «Диорама» показывают одно и то же и не расходятся при правках.
     """
     out = []
-    add = lambda x, y, z, side, top=None: out.append(
-        {"x": x, "y": y, "z": z, "side": side, "top": top or side})
+
+    def add(x, y, z, side, top=None, variant=0):
+        out.append({"x": x, "y": y, "z": z, "side": side,
+                    "top": top or side, "variant": variant})
     quad = ["living_flesh_block", "ossified_flesh_block",
             "fireproof_flesh_block", "charred_flesh_block"]
     # ── стратиграфия: камень → кость → перегной. Скол показывает все три слоя.
+    # варианты в ландшафте раскладываются псевдослучайно — как это сделает игра
+    vr = lambda x, y, z: (x * 7 + y * 13 + z * 5 + (x * y) % 3) % 3
     for y in range(8):
         for x in range(8):
-            add(x, y, 0, "calcified_stone")
+            add(x, y, 0, "calcified_stone", variant=vr(x, y, 0))
             k = (x * 5 + y * 3) % 6
-            add(x, y, 1, "porous_bone_block" if k < 3 else "calcified_stone")
+            add(x, y, 1, "porous_bone_block" if k < 3 else "calcified_stone",
+                variant=vr(x, y, 1))
             m = (x * 3 + y * 5) % 9
             add(x, y, 2, "veined_soil" if m < 6 else
-                ("porous_bone_block" if m < 8 else "charred_flesh_block"))
+                ("porous_bone_block" if m < 8 else "charred_flesh_block"),
+                variant=vr(x, y, 2))
     # ── бугор Плоти: ступени 4 → 2 → 1, четыре семьи квадранта
     for i, (x, y) in enumerate([(2, 2), (3, 2), (2, 3), (3, 3)]):
-        add(x, y, 3, quad[i])
-    add(3, 2, 4, "living_flesh_block")
-    add(2, 3, 4, "ossified_flesh_block")
-    add(3, 3, 5, "living_flesh_block")
+        add(x, y, 3, quad[i], variant=i % 3)
+    add(3, 2, 4, "living_flesh_block", variant=1)
+    add(2, 3, 4, "ossified_flesh_block", variant=2)
+    add(3, 3, 5, "living_flesh_block", variant=2)
     # ── некротическое дерево: ствол 4 блока, крона крестом (не «столешница»)
     tx, ty = 6, 5
     for z in range(3, 7):
-        add(tx, ty, z, "necrotic_log_side", "necrotic_log_top")
-    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-        add(tx + dx, ty + dy, 6, "spore_membrane_leaves")
-    add(tx, ty, 7, "spore_membrane_leaves")
+        add(tx, ty, z, "necrotic_log_side", "necrotic_log_top", variant=z % 3)
+    for j, (dx, dy) in enumerate(((1, 0), (-1, 0), (0, 1), (0, -1))):
+        add(tx + dx, ty + dy, 6, "spore_membrane_leaves", variant=j % 3)
+    add(tx, ty, 7, "spore_membrane_leaves", variant=1)
     # ── желе-лужа и костяной выступ у подножия
-    add(1, 6, 3, "flesh_membrane_block")
-    add(2, 6, 3, "flesh_membrane_block")
-    add(1, 5, 3, "porous_bone_block")
+    add(1, 6, 3, "flesh_membrane_block", variant=0)
+    add(2, 6, 3, "flesh_membrane_block", variant=1)
+    add(1, 5, 3, "porous_bone_block", variant=2)
     add(5, 1, 3, "fireproof_flesh_block")
     return out
+
+
+def showcase():
+    """Витрина вариантов: 12 блоков × 3 текстуры, отдельной панелью.
+
+    Требование Директора — все виды блоков И все их вариации на объёме.
+    Отдельная сцена, а не хвост ландшафта: в общей сцене painter's algorithm
+    рисовал витрину ПОВЕРХ дерева и бугра Плоти и прятал их.
+    """
+    out = []
+    for i, name in enumerate(SHOWCASE):
+        for v in range(3):
+            # разнесены по обеим осям, чтобы кубы не заслоняли друг друга
+            out.append({"x": v * 2, "y": i * 2, "z": 0,
+                        "side": name, "top": name, "variant": v})
+    return out
+
+
+# Все наборы текстур сдачи: 4 семьи квадранта + 8 наборов Матрицы.
+SHOWCASE = ["living_flesh_block", "ossified_flesh_block", "fireproof_flesh_block",
+            "charred_flesh_block", "veined_soil", "porous_bone_block",
+            "necrotic_log_side", "necrotic_log_top", "spore_membrane_leaves",
+            "calcified_stone", "flesh_membrane_block", "flesh_membrane_block_binary"]
 
 
 def bounds(cells, w):
@@ -174,7 +206,7 @@ def bounds(cells, w):
     return min(xs), min(ys), max(xs), max(ys)
 
 
-def render(mode, w=30, frame=0, cells=None):
+def render(mode, w=30, cells=None):
     h, D = w // 2, w
     cells = cells if cells is not None else scene()
     x0, y0, x1, y1 = bounds(cells, w)
@@ -185,7 +217,7 @@ def render(mode, w=30, frame=0, cells=None):
     for c in sorted(cells, key=lambda c: c["x"] + c["y"] + c["z"]):
         cx = ox + (c["x"] - c["y"]) * w
         cy = oy + (c["x"] + c["y"]) * h - c["z"] * D
-        cube(im, cx, cy, w, h, D, c["top"], c["side"], frame, mode)
+        cube(im, cx, cy, w, h, D, c["top"], c["side"], c.get("variant", 0), mode)
     return im
 
 
@@ -202,30 +234,52 @@ def main():
     d = ImageDraw.Draw(sheet)
     d.text((16, 12), "BIOME BLOCK SUITE · диорама — ДИФФУЗ", fill=(232, 226, 230), font=font)
     d.text((a.width + 30, 12), "СВЕЧЕНИЕ (циан = нервы, Р-3 = жар)", fill=(0, 255, 255), font=font)
-    d.text((16, 40), "срез биома: почва / камень / кость / квадрант Плоти / "
-                     "некротическое дерево / споровая крона / желе",
+    d.text((16, 40), "срез биома + витрина: 12 блоков × 3 варианта справа, "
+                     "в ландшафте варианты разложены случайно",
            fill=(154, 144, 156), font=small)
     sheet.paste(a.convert("RGB"), (10, 62))
     sheet.paste(b.convert("RGB"), (a.width + 24, 62))
     p = OUT / "biome_suite_diorama.png"
     sheet.save(p)
     print(f"{p}  {sheet.size}")
-    # одиночный куб каждой семьи — проверка граней и затенения
-    names = ["living_flesh_block", "ossified_flesh_block", "fireproof_flesh_block",
-             "charred_flesh_block", "veined_soil", "porous_bone_block",
-             "necrotic_log_side", "spore_membrane_leaves", "calcified_stone",
-             "flesh_membrane_block"]
+    # ── витрина вариантов: строка = блок, столбец = вариант. Сеткой, а не
+    # изометрической «лестницей»: в лестнице строки не читаются и варианты
+    # одного блока невозможно сравнить глазами.
+    cw2, ch2, LW = 132, 150, 250
+    vs = Image.new("RGB", (LW + 3 * cw2 + 40, 70 + len(SHOWCASE) * ch2), (13, 11, 15))
+    dv = ImageDraw.Draw(vs)
+    dv.text((16, 12), "ВИТРИНА ВАРИАНТОВ · 12 блоков × 3 текстуры",
+            fill=(232, 226, 230), font=font)
+    dv.text((16, 40), "строка — блок; столбцы — канон / v1 / v2",
+            fill=(154, 144, 156), font=small)
+    for i, n in enumerate(SHOWCASE):
+        cy0 = 70 + i * ch2
+        dv.text((14, cy0 + 52), n, fill=(214, 208, 216), font=small)
+        for v in range(3):
+            cell = Image.new("RGBA", (cw2, ch2), (13, 11, 15, 255))
+            cube(cell, cw2 // 2, 26, 44, 22, 44, n, n, v, "glow")
+            vs.paste(cell.convert("RGB"), (LW + v * cw2, cy0))
+            dv.text((LW + v * cw2 + 8, cy0 + ch2 - 18), f"вариант {v}",
+                    fill=(150, 144, 156), font=small)
+    pv = OUT / "biome_suite_variants.png"
+    vs.save(pv)
+    print(f"{pv}  {vs.size}")
+    # витрина кубов: ВСЕ блоки × ВСЕ три варианта — требование Директора,
+    # чтобы варианты сравнивались на объёме, а не по плоскому тайлу
     w, h, D = 46, 23, 46
-    cw, ch = 150, 150
-    grid = Image.new("RGB", (cw * 5, (ch + 26) * 2), (13, 11, 15))
+    cw, ch = 150, 168
+    COLS = 6
+    pairs = [(n, v) for n in SHOWCASE for v in range(3)]
+    rows = (len(pairs) + COLS - 1) // COLS
+    grid = Image.new("RGB", (cw * COLS, (ch + 26) * rows), (13, 11, 15))
     dg = ImageDraw.Draw(grid)
-    for i, n in enumerate(names):
+    for i, (n, v) in enumerate(pairs):
         cell = Image.new("RGBA", (cw, ch), (21, 18, 23, 255))
-        top = "necrotic_log_top" if n == "necrotic_log_side" else n
-        cube(cell, cw // 2, 30, w, h, D, top, n, 0, "diffuse")
-        cx, cy = (i % 5) * cw, (i // 5) * (ch + 26)
+        cube(cell, cw // 2, 30, w, h, D, n, n, v, "diffuse")
+        cx, cy = (i % COLS) * cw, (i // COLS) * (ch + 26)
         grid.paste(cell.convert("RGB"), (cx, cy))
-        label = n.replace("_block", "").replace("spore_membrane_leaves", "spore_membrane")
+        label = (n.replace("_block", "").replace("spore_membrane_leaves", "spore_membrane")
+                 + f"  v{v}")
         dg.text((cx + 8, cy + ch + 4), label, fill=(200, 194, 202), font=small)
     p2 = OUT / "biome_suite_cubes.png"
     grid.save(p2)
@@ -244,11 +298,15 @@ def main():
         rows = (len(sheet_names) + COLS - 1) // COLS
         sh = Image.new("RGB", (COLS * (TW + PAD) + PAD, rows * (TW + PAD + 22) + PAD), (18, 16, 20))
         ds = ImageDraw.Draw(sh)
+        rnd = random.Random(12345)
         for i, n in enumerate(sheet_names):
-            tl = compose(n, 0, mode).resize((TS * SC, TS * SC), Image.NEAREST)
             big = Image.new("RGBA", (TW, TW), (30, 28, 32, 255))
             for yy in range(4):
                 for xx in range(4):
+                    # случайный из трёх в КАЖДОЙ клетке: игра раздаёт их
+                    # случайно, поэтому шов между разными вариантами — приёмка
+                    tl = compose(n, rnd.randrange(3), mode).resize(
+                        (TS * SC, TS * SC), Image.NEAREST)
                     big.alpha_composite(tl, (xx * TS * SC, yy * TS * SC))
             cx = PAD + (i % COLS) * (TW + PAD)
             cy = PAD + (i // COLS) * (TW + PAD + 22)

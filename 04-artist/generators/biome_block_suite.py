@@ -1,32 +1,37 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""biome_block_suite.py — BIOME BLOCK SUITE, редакция 2: биологический хоррор.
+"""biome_block_suite.py — BIOME BLOCK SUITE, редакция 3: НАСЛОЕННОСТЬ + ВАРИАНТЫ.
 
-ПОЧЕМУ ПЕРЕПИСАНО. Первая редакция квантовала фактуру в 8-16 тонов на 16x16 —
-вышло «мультяшно»: плоские пятна вместо ткани. Эталон jar 3.7.3 — это 64² с
-3000+ оттенков, где плоть читается за счёт ОБЪЁМА: переплетённые жгуты-сухожилия,
-круглое сечение каждого тяжа, мокрый блик на гребне, чёрный провал между ними.
-Директор разрешил 32²/64² для блоков — берём 64², как в релизе.
+ЧТО ЗАБРАКОВАЛ ДИРЕКТОР В РЕДАКЦИИ 2. На сетке 8x8 живой плоти виден один и тот
+же мотив — «розовая палочка»: один доминирующий тяж повторяется 64 раза. И вся
+фактура лежит в ОДНОЙ плоскости: нормали дают объём каждого тяжа, но глубины
+как таковой нет.
 
-ЧТО ДЕЛАЕТ ГЕНЕРАТОР. Это не «раскраска по квантилям», а бекер материала:
-  1. поле ВЫСОТ (жгуты, складки, пластины, поры) — периодический шум с доменным
-     искажением, поэтому бесшовность гарантирована конструкцией;
-  2. НОРМАЛИ из градиента высоты (по модулю 64 → шов не ломает освещение);
-  3. Blinn-Phong: рассеянный свет сверху-слева + зеркальный блик (мокрость);
-  4. AO — затенение провалов относительно размытой высоты;
-  5. АЛЬБЕДО из непрерывной рампы (не кванты) + мелкая фибра/зерно.
-Результат — тысячи оттенков и читаемая ткань, как в эталоне.
+ЧТО СДЕЛАНО В РЕДАКЦИИ 3.
+  1. НАСЛОЕННОСТЬ (strata): каждый блок собирается из ТРЁХ слоёв — глубина,
+     середина, внешняя ткань. Верхний перекрывает нижний по маске покрытия,
+     падает на него тенью (сдвиг по свету + размытие), даёт подповерхностную
+     кромку; нижние слои смещены параллаксом, самый глубокий затемнён,
+     обесцвечен и размыт. В провалах между тяжами виден нижележащий слой.
+  2. ТРИ ВАРИАНТА на блок, КРОСС-БЕСШОВНЫЕ между собой (cross_seamless):
+     кромка всех вариантов приводится к кромке варианта 0, поэтому любой стык
+     A|B даёт ту же пару столбцов, что и внутренний шов варианта 0. Игра
+     раскладывает варианты случайно, и шов не читается.
+  3. АНИМАЦИИ УБРАНЫ полностью (решение Директора): ни phase, ни .mcmeta.
+     Старые .mcmeta снимаются при сборке.
+  4. ТОНАЛЬНАЯ МОДУЛЯЦИЯ вдоль тяжа (tonal): без неё тяж равномерно яркий и
+     узнаётся как повторяющийся мотив.
 
-ПАЛИТРА (Директор + PALETTE.md §0): нервы/синапсы/капилляры — ЦИАН (0,255,255);
-жар (жерла пор, тление углей) — Р-3 (255,92,57). Решение «циан + Р-3 для жара».
+Разрешение 64² (разрешено Директором для блоков). Текстуры существ не тронуты.
+Бесшовность конструкцией: периодический value-noise + целочисленный сдвиг
+координат (произвольный поворот ломает тор — проверено численно).
 
-ЦВЕТОВЫЕ ЭТАЛОНЫ jar 3.7.3 (снято по 4 вариантам каждой семьи):
-  living_flesh    mean (86,34,39)  lum p1/p50/p99 = 13/45/132   3421 цвет
-  ossified_flesh  mean (89,54,47)  кость-вкрапления ivory + серые камешки
-  fireproof_flesh mean (59,50,53)  гладкие серо-фиолетовые складки, розовый отлив
-  charred_flesh   mean (47,34,30)  уголь + ржавчина + багровые карманы тления
+ПАЛИТРА (PALETTE.md §0): нервы/синапсы/капилляры — ЦИАН (0,255,255);
+жар (жерла пор, тление) — Р-3 (255,92,57).
+ЦВЕТОВЫЕ ЭТАЛОНЫ jar 3.7.3 вшиты как FAMILY_STATS, финальный grade() сажает
+тон и контраст в конверт релизной семьи.
 
-СДАЧА «both»: канонические имена ТЗ + перезапись 16 игровых вариантов _0.._3.
+СДАЧА «both»: канонические имена ТЗ (+_v1/_v2) и перезапись игровых _0.._3.
 """
 from __future__ import annotations
 
@@ -190,6 +195,11 @@ R_IVORY = [(96, 88, 72), (130, 120, 98), (166, 155, 128), (198, 188, 160),
            (226, 218, 194), (244, 240, 222)]
 R_KERATIN = [(22, 19, 21), (38, 33, 36), (54, 47, 51), (72, 63, 68),
              (92, 82, 88), (114, 103, 110), (140, 128, 136)]
+# розовый отлив кератина: эталон jar не монохромен, у него серо-фиолетовые
+# складки с розовым. Почти серая рампа даёт всего ~500 цветов (каналы движутся
+# синхронно), поэтому нужна НЕЗАВИСИМАЯ от яркости хроматическая вариация.
+R_KERATIN_PINK = [(30, 18, 22), (52, 32, 38), (74, 46, 53), (98, 62, 70),
+                  (122, 80, 88), (148, 100, 108), (176, 126, 132)]
 R_CHAR = [(6, 5, 6), (16, 13, 13), (28, 22, 21), (44, 32, 28),
           (66, 46, 38), (92, 62, 46), (124, 84, 56), (156, 112, 72)]
 R_RUST = [(48, 22, 12), (86, 40, 18), (124, 62, 26), (162, 92, 40), (196, 128, 66)]
@@ -297,7 +307,17 @@ def despeckle(img, thr=30, passes=6):
         nops = np.stack([np.roll(np.roll(op, dy, 0), dx, 1)
                          for dx in (-1, 0, 1) for dy in (-1, 0, 1)
                          if (dx, dy) != (0, 0)])
-        dist = np.where(nops, np.abs(nl - lum[None]), 1e9)
+        # ДОНОРОМ не может быть сам выброс: кластер из 2-3 соседних «искр»
+        # заменял друг друга ОДНОВРЕМЕННО и проход осциллировал, не сходясь
+        # (у почвы variant 2 держались 3 одиночки при 12 проходах). Берём
+        # только заведомо хорошие соседи — тогда расстояние 0 и сходимость.
+        nbad = np.stack([np.roll(np.roll(bad, dy, 0), dx, 1)
+                         for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+                         if (dx, dy) != (0, 0)])
+        good = nops & ~nbad
+        # если все соседи-выбросы (плотный кластер) — откатываемся к непрозрачным
+        good = np.where(good.any(axis=0), good, nops)
+        dist = np.where(good, np.abs(nl - lum[None]), 1e9)
         pick = np.argmin(dist, axis=0)
         chosen = np.take_along_axis(stack, pick[None, ..., None], axis=0)[0]
         rgb = np.where(bad[..., None], chosen, rgb)
@@ -370,9 +390,13 @@ def voronoi(nx, ny, seed, jitter=0.8, ys=1.0):
             ds = []
             for cx, cy, k in pts:
                 dx = abs(x + .5 - cx)
-                dy = abs(y + .5 - cy) * ys
+                dy = abs(y + .5 - cy)
                 dx = min(dx, TS - dx)
                 dy = min(dy, TS - dy)
+                # АНИЗОТРОПИЯ ПОСЛЕ сворачивания, не до: min(dy*ys, TS-dy*ys)
+                # не равно min(dy,TS-dy)*ys, и на границе 0/63 расстояние
+                # получалось разным — шов рвался (у кости доходил до 2.4).
+                dy *= ys
                 ds.append((math.hypot(dx, dy), k))
             ds.sort()
             cid[y, x], d1[y, x], d2[y, x] = ds[0][1], ds[0][0], ds[1][0]
@@ -386,33 +410,25 @@ def cord_field(seed, angle=34.0, layers=None, warp_amp=13.0):
     """Многомасштабная ВОЛОКНИСТАЯ ткань — основа всей Плоти.
 
     Волокно задаётся АНИЗОТРОПНОЙ РЕШЁТКОЙ (pu вдоль тяжа, pv поперёк), а не
-    растяжением координат. Растяжение v умножало частоту ВДОЛЬ волокна и
-    выводило её за Найквист (40x6=240 циклов на 64 px) — вместо длинных тяжей
-    получалась рябь и зерно. Здесь pu мало (тяж длинный), pv велико (тяж тонкий).
+    растяжением координат: растяжение выводило частоту за Найквист и вместо
+    длинных тяжей давало рябь. Частота поперёк ограничена 32 ячейками на 64 px.
 
-    Частота поперёк ограничена 32 ячейками на 64 px: 2 px на волокно — предел
-    детальности, дальше начинается алиасинг.
+    Основной слой ИЗОТРОПНЫЙ — его изолинии образуют ветвящуюся сеть с узлами
+    (фасции и сосуды). Анизотропный основной слой даёт параллельные извилины
+    («мозговой коралл»), поэтому наклон оставлен только тонкой фибре.
+
+    Четвёртый параметр слоя — полутолщина в ПИКСЕЛЯХ: ширина полосы считается
+    от частоты, иначе на высокочастотном слое полоса тоньше пикселя и фибра
+    рвётся на точки.
     """
     if layers is None:
-        # Основной слой ИЗОТРОПНЫЙ: изолинии такого поля образуют ветвящуюся
-        # сеть с узлами — как фасции и сосуды в эталоне. Анизотропный основной
-        # слой даёт параллельные извилины («мозговой коралл»), это не плоть.
-        # Анизотропия оставлена только тонкому слою — продольной фибре.
-        # ИЕРАРХИЯ: 3-4 доминирующих толстых тяжа + средние + мелкая фибра.
-        # Равновесные слои дают «спагетти» одинаковой толщины — не плоть.
-        # Четвёртый параметр — полутолщина в ПИКСЕЛЯХ, не в единицах шума.
         layers = [(4, 4, 1.00, 4.2, 0), (8, 8, .64, 2.2, 0),
                   (13, 13, .38, 1.3, 0), (6, 26, .28, 1.1, 30)]
-    # искажение КРУПНЫМИ волнами: мелкие октавы warp делают тяжи «червяками»,
-    # эталон же — широкие плавные дуги через всю грань
     Xw, Yw = warp(seed + 31, warp_amp, ((2, 2, 1.0), (4, 4, .45)))
     cord = np.zeros((TS, TS))
     for i, spec in enumerate(layers):
         pu, pv, weight, thick_px = spec[:4]
         pu, pv = _q(pu), _q(pv)
-        # СДВИГ ТОЛЬКО ДЛЯ АНИЗОТРОПНОЙ ФИБРЫ. Изотропный слой (pu==pv) после
-        # сдвига вытягивается по диагонали и даёт параллельные полосы вместо
-        # ветвящейся сети тяжей — проверено глазами. Наклон нужен только фибре.
         if pv > pu * 2:
             didx = (int(spec[4]) if len(spec) > 4 else i) + int(round(angle / 30))
             u, v = pdir(Xw, Yw, didx)
@@ -422,10 +438,6 @@ def cord_field(seed, angle=34.0, layers=None, warp_amp=13.0):
         if pv * 2 <= 32 and pu * 2 <= 32:
             octs.append((pu * 2, pv * 2, .40))
         n = fbm(seed + i * 613, u, v, tuple(octs))
-        # ШИРИНА ПОЛОСЫ СЧИТАЕТСЯ ОТ ЧАСТОТЫ. Градиент шума ~0.3*f/TS на пиксель,
-        # поэтому фиксированная ширина .03 на высокочастотном слое давала полосу
-        # тоньше пикселя: фибра рвалась на точки, фон читался как «статика».
-        # Полутолщина задана в пикселях и пересчитывается под частоту слоя.
         f = max(pu, pv)
         width = max(0.012, thick_px * 0.30 * f / TS)
         band = np.exp(-((n - .5) / width) ** 2)
@@ -440,118 +452,279 @@ def fiber_grain(seed, X, Y, angle=34.0, freq=26):
     return fbm(seed, u, v, ((_q(max(2, freq // 4)), _q(freq), 1.0),))
 
 
+def tonal(seed, lo=0.48, hi=1.0, octaves=((3, 3, 1.0), (7, 7, .55))):
+    """Модуляция яркости ВДОЛЬ тяжа.
+
+    Без неё один тяж получается равномерно ярким и узнаётся как «розовая
+    палочка», повторённая по всей сетке 8x8 — именно это забраковал Директор.
+    Пятнистая модуляция делает каждый участок тяжа непохожим на соседний.
+    """
+    return lo + (hi - lo) * norm(fbm(seed, octaves=octaves))
+
+
+# ─────────────────────────── ВИЗУАЛЬНАЯ НАСЛОЕННОСТЬ ───────────────────────────
+
+
+def shift(a, dx, dy):
+    """Сдвиг по тору (для тени и параллакса)."""
+    return np.roll(np.roll(a, int(round(dy)), 0), int(round(dx)), 1)
+
+
+def shift3(a, dx, dy):
+    return np.dstack([shift(a[:, :, c], dx, dy) for c in range(a.shape[2])])
+
+
+def strata(layers, rim_tint=(150, 40, 44), deep_fog=0.55, deep_blur=1):
+    """Композит слоёв плоти: ГЛУБИНА → СЕРЕДИНА → ВНЕШНЯЯ ткань.
+
+    Требование Директора: «чтобы были видны воображаемые слои — где-то глубоко
+    в плоти слой, потом тот, что повыше, затем внешний поверх остальных».
+    Одного рельефа недостаточно: нормали дают объём каждого тяжа, но вся ткань
+    остаётся в ОДНОЙ плоскости. Наслоенность строится явно:
+
+      * каждый следующий слой ПЕРЕКРЫВАЕТ нижний по маске покрытия `cov` —
+        в провалах между тяжами виден нижележащий слой, а не пустота;
+      * слой ПАДАЕТ ТЕНЬЮ на нижний: маска покрытия сдвинута по направлению
+        света (свет сверху-слева → тень вправо-вниз) и размыта;
+      * КРОМКА слоя просвечивает подповерхностным тёплым — так ткань читается
+        мясистой, а не вырезанной из картона;
+      * ПАРАЛЛАКС: нижние слои смещены относительно верхних, как при взгляде
+        под углом в толщу;
+      * самый глубокий слой затемнён, обесцвечен и размыт (depth of field).
+
+    Возвращает (height, albedo, rough, spec) для бекера.
+    """
+    L0 = layers[0]
+    col = L0["alb"].copy()
+    g = col.mean(axis=2, keepdims=True)
+    col = (col * 0.65 + g * 0.35) * deep_fog
+    col = np.dstack([blur(col[:, :, c], deep_blur) for c in range(3)])
+    h = L0["h"] * 0.35
+    pa = L0.get("parallax", 3)
+    col, h = shift3(col, pa, pa * 1.3), shift(h, pa, pa * 1.3)
+    rough = np.full((TS, TS), float(L0.get("rough", .95)))
+    spec = np.full((TS, TS), float(L0.get("spec", .04)))
+    for L in layers[1:]:
+        cov = np.clip(L["cov"], 0, 1)
+        alb, lh = L["alb"], L["h"]
+        pa = L.get("parallax", 0)
+        if pa:
+            cov, alb, lh = shift(cov, pa, pa * 1.3), shift3(alb, pa, pa * 1.3), shift(lh, pa, pa * 1.3)
+        d = L.get("depth", 1.5)
+        # тень ПАДАЕТ от слоя на нижележащий: сдвиг по свету + мягкий край.
+        # Край тени резче самого покрытия — так перекрытие читается как объём.
+        sh = blur(shift(cov, 1 + d, 1 + d * 1.4), 1)
+        col = col * (1 - L.get("shadow", .55) * sh)[..., None]
+        rim = np.clip(blur(cov, 2) - cov, 0, 1)
+        col = col + rim[..., None] * (np.asarray(rim_tint, float) * L.get("rim", .35))
+        col = col * (1 - cov[..., None]) + alb * cov[..., None]
+        h = h * (1 - cov) + lh * cov
+        rough = rough * (1 - cov) + L.get("rough", .85) * cov
+        spec = spec * (1 - cov) + L.get("spec", .08) * cov
+    return np.clip(h, 0, 1), np.clip(col, 0, 255), rough, spec
+
+
+def layer(alb, cov, h, rough=.85, spec=.08, **kw):
+    d = dict(alb=alb, cov=cov, h=h, rough=rough, spec=spec)
+    d.update(kw)
+    return d
+
+
+# ─────────────────────────── ТЯЖИ: явный рендер волокон ───────────────────────────
+
+
+def strand_path(seed, winding, n=256, amp=7.0):
+    """Замкнутая на торе кривая тяжа.
+
+    Целые числа обмотки (a,b) гарантируют замыкание: p(t+1) = p(t) + (a,b)*TS,
+    то есть на торе это тот же путь. Возмущение — сумма гармоник с ЦЕЛЫМИ
+    частотами, поэтому оно тоже периодично по t. Бесшовность конструкцией.
+    """
+    rng = np.random.default_rng(seed % (2 ** 32))
+    a, b = winding
+    x0, y0 = rng.random() * TS, rng.random() * TS
+    t = np.linspace(0, 1, n, endpoint=False)
+    px = np.zeros(n)
+    py = np.zeros(n)
+    for k in (1, 2, 3, 5):
+        px += (rng.random() - .5) * amp / k * np.sin(2 * np.pi * k * t + rng.random() * 6.283)
+        py += (rng.random() - .5) * amp / k * np.cos(2 * np.pi * k * t + rng.random() * 6.283)
+    return (x0 + a * t * TS + px) % TS, (y0 + b * t * TS + py) % TS
+
+
+def dist_to_path(px, py, chunk=64):
+    """Расстояние до кривой по ТОРУ (векторно, чанками по памяти)."""
+    best = np.full((TS, TS), 1e18)
+    for s in range(0, len(px), chunk):
+        cx, cy = px[s:s + chunk], py[s:s + chunk]
+        dx = np.abs(GX[None] - cx[:, None, None])
+        dy = np.abs(GY[None] - cy[:, None, None])
+        dx = np.minimum(dx, TS - dx)
+        dy = np.minimum(dy, TS - dy)
+        best = np.minimum(best, (dx * dx + dy * dy).min(axis=0))
+    return np.sqrt(best)
+
+
+WINDINGS = [(1, 0), (0, 1), (1, 1), (1, -1), (2, 1), (1, 2), (2, -1), (1, -2),
+            (3, 1), (1, -3), (3, -2), (2, 3)]
+
+
+def strand_layer(seed, count, width, height, stops, t_lo, t_hi,
+                 rough=.7, spec=.2, amp=7.0, striation=True, base_h=0.0):
+    """Слой из ПЕРЕКРЫВАЮЩИХСЯ тяжей круглого сечения.
+
+    Почему не изолинии шума: поле cord_field сливает все волокна операцией max
+    в одну плоскую сеть — тяжи не пересекаются и не заслоняют друг друга, поэтому
+    объём не читается («розовые макароны»). Здесь каждый тяж рисуется отдельной
+    кривой ПО ПОРЯДКУ, от дальнего к ближнему: ближний заслоняет дальний и
+    отбрасывает на него тень. Именно так устроен эталон jar.
+
+    Сечение круглое: profile = sqrt(1-(d/r)²) — даёт и высоту, и яркость гребня.
+    Радиус гуляет по пространству, поэтому тяж не выглядит макарониной.
+    Вдоль тяжа идёт продольная штриховка (фибра), поперёк — тонкая рябь.
+    """
+    rng = np.random.default_rng((seed + 999) % (2 ** 32))
+    col = np.zeros((TS, TS, 3))
+    cov = np.zeros((TS, TS))
+    hh = np.full((TS, TS), base_h)
+    rr = np.full((TS, TS), float(rough))
+    ss = np.full((TS, TS), float(spec))
+    wmod = 0.72 + 0.56 * norm(fbm(seed + 13, octaves=((3, 3, 1.0), (6, 6, .5))))
+    # направления РАЗВОДЯТСЯ перестановкой, а не случайным выбором: rng может
+    # выдать (2,3) три раза из восьми, и все тяжи лягут параллельно — фактура
+    # читается как диагональная штриховка, а не как клубок волокон
+    order = rng.permutation(len(WINDINGS))
+    for i in range(count):
+        wd = WINDINGS[int(order[i % len(WINDINGS)])]
+        px, py = strand_path(seed + i * 7717, wd, amp=amp)
+        d = dist_to_path(px, py)
+        r = np.maximum(1.2, width * wmod)
+        prof = np.sqrt(np.clip(1.0 - (d / r) ** 2, 0, 1))
+        c = smoothstep(.02, .30, prof)          # резкая кромка → читается перекрытие
+        if c.max() < 1e-6:
+            continue
+        # продольная фибра: анизотропная решётка вдоль направления тяжа
+        didx = int(rng.integers(len(DIRS)))
+        su, sv = pdir(GX, GY, didx)
+        stri = norm(fbm(seed + i * 313, su, sv, ((3, 30, 1.0), (6, 32, .5)))) if striation \
+            else np.full((TS, TS), .5)
+        # тон гуляет и ВДОЛЬ тяжа, и поперёк: равномерно окрашенный тяж
+        # читается как резиновый шланг, а не как мышечный пучок
+        along = norm(fbm(seed + i * 57, su, sv, ((2, 12, 1.0), (4, 24, .5))))
+        tone = t_lo + (t_hi - t_lo) * np.clip(
+            .26 + .46 * prof + .40 * (stri - .5) + .34 * (along - .5), 0, 1)
+        salb = ramp(stops, tone)
+        sh = blur(shift(c, 2, 3), 1)
+        col = col * (1 - .55 * sh)[..., None]
+        col = col * (1 - c[..., None]) + salb * c[..., None]
+        cov = np.maximum(cov, c)
+        hh = hh * (1 - c) + (base_h + height * prof) * c
+        rr = rr * (1 - c) + np.clip(rough - .22 * prof + .18 * (stri - .5), .18, 1) * c
+        ss = ss * (1 - c) + (spec + .18 * prof ** 3) * c
+    return col, cov, hh, rr, ss
+
+
 # ─────────────────────────── ЧАСТЬ 1: КВАДРАНТ ПЛОТИ ───────────────────────────
 
 
-def living_flesh(seed, phase=0.0, variant=0):
-    """Влажная плоть: густая волокнистая ткань, мокрые блики, тёмные провалы."""
-    breath = math.sin(2 * math.pi * phase)
-    ang = 34 + variant * 11
-    cord, Xw, Yw = cord_field(seed, angle=ang, warp_amp=13.0)
-    # ПЕРИСТАЛЬТИКА — БЕГУЩАЯ ВОЛНА, а не «дыхание» синусом.
-    # sin(2π·phase) на 6 кадрах даёт 0,+.87,+.87,0,−.87,−.87 — кадры 2/3 и 5/6
-    # совпадают побайтово, анимация дёргается вдвое реже заявленного. Волна с
-    # пространственным сдвигом различает все 6 кадров и замыкается на торе.
-    # период волны = TS (не 2·TS): иначе на границе 0/63 фаза рвётся
-    # и шов перестаёт быть бесшовным
-    wave = np.sin(2 * math.pi * (phase + (GX + GY) / float(TS)))
-    cord = np.clip(cord * (1.0 + 0.09 * wave), 0, 1)
-    # провалы между тяжами — не чёрная дыра, а тёмная ткань со своей фиброй
-    cav_fib, _, _ = cord_field(seed + 900, angle=ang + 60, warp_amp=8.0,
-                               layers=[(6, 18, 1.0, 1.7, 0),
-                                       (10, 28, .65, 1.2, 22)])
-    grain = fiber_grain(seed + 811, Xw, Yw, ang, freq=34)
-    # плотность ткани гуляет крупными пятнами: есть густые участки и спокойные
-    # тёмные заводи, как в эталоне. Без этого тайл выглядит частой сеткой.
-    dens = 0.72 + 0.38 * norm(fbm(seed + 1201, octaves=((2, 2, 1.0), (4, 4, .5))))
-    cord = np.clip(cord * dens, 0, 1)
-    # ШИРОКОЕ тело тяжа даёт объём, УЗКОЕ ядро — яркий гребень. Эталон именно
-    # такой: круглый тяж с тонкой светлой жилой поверх и тёмным провалом рядом.
-    core = np.clip(cord, 0, 1) ** 3
-    # мелкая продольная фибра ПОВЕРХ ткани: эталон густо прошит тонкими
-    # нитями, без них фактура читается замыленной. Живёт в альбедо, не в рельефе.
-    fine, _, _ = cord_field(seed + 1500, angle=ang + 8, warp_amp=6.0,
-                            layers=[(6, 26, 1.0, 1.4, 0), (10, 30, .7, 1.1, 18),
-                                    (14, 32, .5, 0.9, 6)])
-    # МИКРОФИБРА: эталон прошит густой мелкой нитью, градиент люма у него
-    # 14.3 против наших 10.4 — не хватало именно этого масштаба. Держим в
-    # альбедо (не в рельефе), иначе освещение заискрится.
-    micro, _, _ = cord_field(seed + 1700, angle=ang + 40, warp_amp=4.0,
-                             layers=[(18, 32, 1.0, 0.8, 12), (24, 32, .7, 0.7, 30)])
-    # заводи МЕЖДУ тяжами тёмные (у эталона p5 люма ~20), но не чёрная дыра:
-    # в них живёт своя тонкая фибра. Светлый фон делал всю грань «мясным фаршем».
-    base = (0.02 + 0.20 * cav_fib + 0.05 * (grain - .5)
-            + 0.17 * fine + 0.13 * micro)
-    tt = np.clip(base + 0.56 * cord + 0.34 * core, 0, 0.97)
-    alb = ramp(R_LIVING, tt)
-    h = 0.14 + 0.13 * cav_fib + 0.50 * cord + 0.02 * grain + 0.05 * wave
+def living_flesh(seed, variant=0):
+    """Живая плоть: три слоя перекрывающихся тяжей — глубина, середина, поверхность."""
+    dseed = seed - variant * 7919
+    # ГЛУБИНА: густой клубок тонких тёмных волокон. Общая для вариантов семьи —
+    # одинаковый субстрат делает кросс-бесшовное смешивание мягким.
+    dalb, dcov, dh, _, _ = strand_layer(
+        dseed + 900, count=26, width=1.9, height=.20, stops=R_LIVING,
+        t_lo=.04, t_hi=.34, rough=.95, spec=.04, amp=9.0, base_h=.04)
+    dfib = norm(fbm(dseed + 950, octaves=((14, 14, 1.0), (28, 28, .5))))
+    # фон глубины — тёмная мышечная масса, тяжи поверх неё
+    dalb = dalb * dcov[..., None] + ramp(R_LIVING, .05 + .14 * dfib) * (1 - dcov[..., None])
+    deep = layer(dalb, np.ones((TS, TS)), dh + .06 * dfib * (1 - dcov),
+                 rough=.95, spec=.03, parallax=3)
 
-    rough = np.clip(0.74 - 0.42 * core, .22, .95)
-    spec = 0.08 + 0.34 * core          # мокрый блик по гребню тяжа
+    # СЕРЕДИНА: тяжи среднего калибра
+    malb, mcov, mh, mr, ms = strand_layer(
+        seed + 300, count=16, width=2.7, height=.30, stops=R_LIVING,
+        t_lo=.16, t_hi=.66, rough=.80, spec=.12, amp=8.0, base_h=.26)
+    mid = layer(malb, mcov, mh, rough=mr, spec=ms,
+                depth=1.8, shadow=.62, rim=.34, parallax=1)
+
+    # ПОВЕРХНОСТЬ: несколько ТОЛСТЫХ венозных жгутов, мокрые
+    oalb, ocov, oh, orr, os = strand_layer(
+        seed, count=8, width=4.3, height=.40, stops=R_LIVING,
+        t_lo=.28, t_hi=.96, rough=.66, spec=.20, amp=6.5, base_h=.50)
     if variant % 2 == 1:
         cid, d1, _d2, tone = voronoi(4, 4, seed + 4001, jitter=.8)
         nod = np.zeros((TS, TS))
         for k, tv in tone.items():
-            if tv < .74:
+            if tv < .76:
                 continue
             nod = np.maximum(nod, np.clip(1.0 - d1 / 5.0, 0, 1) * (cid == k))
         nod = smoothstep(.20, .90, nod)
-        h = h + 0.22 * nod
-        alb = alb * (1 - nod[..., None] * .30) + nod[..., None] * np.array([188, 116, 112])
-        rough = np.clip(rough - .35 * nod, .10, 1)
-        spec = spec + .30 * nod
+        oh = oh + .20 * nod
+        oalb = oalb * (1 - nod[..., None] * .30) + nod[..., None] * np.array([188, 116, 112])
+        ocov = np.maximum(ocov, nod)
+    outer = layer(oalb, ocov, oh, rough=orr, spec=os,
+                  depth=2.8, shadow=.70, rim=.44)
 
-    img = bake(h, alb, rough=rough, spec=spec, bump=1.05, ao=.88,
-               ambient=.33, spec_tint=(255, 214, 208), sheen=.04)
+    h, alb, rough, spec = strata([deep, mid, outer])
+    # МИКРОРЕЛЬЕФ + ФИБРА. Без них тяжи выглядят резиновыми шлангами: гладкая
+    # поверхность и ровный тон. Мелкая продольная нить живёт и в альбедо, и в
+    # высоте (малая амплитуда) — normales ловят её, но крупный объём не ломается.
+    fu, fv = pdir(GX, GY, 1 + variant % 4)
+    microf = norm(fbm(seed + 1900, fu, fv, ((4, 18, 1.0), (8, 22, .5))))
+    grain = norm(fbm(seed + 1950, octaves=((14, 14, 1.0), (22, 22, .5))))
+    alb = alb * (0.92 + 0.17 * microf)[..., None]
+    h = h + .028 * microf + .016 * grain
+    img = bake(h, alb, rough=rough, spec=spec, bump=.95, ao=.90, ambient=.32,
+               spec_tint=(255, 214, 208), sheen=.04)
     img = grade(img, "living")
-    ridge = (cord > .84) & (cord >= np.roll(cord, 1, 1)) & (cord >= np.roll(cord, -1, 1))
-    ridge &= norm(fbm(seed + 55, octaves=((5, 5, 1.0),))) > .58
+    ridge = (ocov > .6) & (oh >= np.roll(oh, 1, 1)) & (oh >= np.roll(oh, -1, 1))
+    ridge &= norm(fbm(seed + 91, octaves=((5, 5, 1.0),))) > .66
     return img, mask_from(ridge, CYAN)
 
 
 def ossified_flesh(seed, variant=0):
-    """Плоть с вросшими костяными осколками и редкими серыми камешками.
+    """Окостеневшая плоть: ivory-сколы поверх тяжей поверх глубокой ткани."""
+    dseed = seed - variant * 7919
+    dalb, dcov, dh, _, _ = strand_layer(
+        dseed + 1600, count=24, width=1.8, height=.18, stops=R_FLESH,
+        t_lo=.04, t_hi=.32, rough=.95, spec=.04, amp=9.0, base_h=.04)
+    deep = layer(dalb, np.ones((TS, TS)), dh, rough=.95, spec=.03, parallax=3)
 
-    Эталон jar — не решётка шариков: это угловатые вытянутые сколы ivory,
-    утопленные в густую красную ткань, с тёмной каймой по краю и редкими
-    округлыми серыми конкрециями. Форму скола рвём шумом, иначе читается горошек.
-    """
-    cord, Xw, Yw = cord_field(seed, angle=28 + variant * 15, warp_amp=12.0)
-    grain = fiber_grain(seed + 811, Xw, Yw, 28 + variant * 15)
-    cavity = norm(fbm(seed + 97, Xw, Yw, ((6, 6, 1.0), (14, 14, .6))))
-    fine, _, _ = cord_field(seed + 1600, angle=28 + variant * 15, warp_amp=6.0,
-                            layers=[(6, 26, 1.0, 1.4, 0), (10, 30, .7, 1.1, 18)])
-    h = 0.16 + 0.16 * cavity + 0.52 * cord + 0.03 * grain
-    alb = ramp(R_FLESH, np.clip(.05 + .22 * cavity + .14 * fine
-                                + .56 * cord + .30 * cord ** 3, 0, 1))
-    rough = np.clip(.66 - .40 * cord, .15, 1)
-    spec = .24 + .42 * cord
+    malb, mcov, mh, mr, ms = strand_layer(
+        seed + 100, count=16, width=2.5, height=.28, stops=R_FLESH,
+        t_lo=.14, t_hi=.70, rough=.82, spec=.12, amp=8.0, base_h=.24)
+    mid = layer(malb, mcov, mh, rough=mr, spec=ms,
+                depth=1.8, shadow=.60, rim=.34, parallax=1)
 
-    cid, d1, d2, tone = voronoi(7, 7, seed + 4200, jitter=.98, ys=.78)
-    erode = norm(fbm(seed + 4250, Xw, Yw, ((9, 9, 1.0), (20, 20, .5))))
+    # ВНЕШНИЙ — угловатые сколы остеодерм разного калибра
+    cid, d1, _d2, tone = voronoi(6, 6, seed + 4200, jitter=.98, ys=.80)
+    erode = norm(fbm(seed + 4300, octaves=((9, 9, 1.0), (19, 19, .5))))
     shard = np.zeros((TS, TS))
     grey = np.zeros((TS, TS), bool)
+    mineral = norm(fbm(seed + 4350, octaves=((5, 5, 1.0), (11, 11, .5))))
     for k, tv in tone.items():
-        if tv < .56:
+        if tv < .62:
             continue
         m = (cid == k)
-        # радиус скола гуляет по азимуту и по размеру → угловатые сколы разной величины
         size = 0.34 + 0.62 * tv
-        rr = np.clip(1.0 - (d1 * (0.55 + 1.15 * erode)) / (TS / 7 * size), 0, 1) * m
+        rr = np.clip(1.0 - (d1 * (0.55 + 1.15 * erode)) / (TS / 6 * size), 0, 1) * m
         shard = np.maximum(shard, smoothstep(.14, .58, rr))
         grey |= m & (tv > .94)
-    mineral = norm(fbm(seed + 4300, octaves=((14, 14, 1.0), (30, 30, .5))))
-    bone_alb = ramp(R_IVORY, .22 + .62 * mineral)
-    bone_alb[grey] = ramp(R_STONE, .30 + .45 * mineral)[grey]
-    # тёмная кайма по краю скола — он втоплен в плоть
-    rim = smoothstep(.05, .35, shard) * (1 - smoothstep(.35, .70, shard))
-    alb = alb * (1 - shard[..., None]) + bone_alb * shard[..., None]
-    alb = alb * (1 - rim[..., None] * .55)
-    h = h * (1 - shard * .62) + shard * (.50 + .16 * mineral) - rim * .16
-    rough = rough * (1 - shard) + shard * .90
-    spec = spec * (1 - shard) + shard * .08
+    balb = ramp(R_IVORY, np.clip(.30 + .42 * mineral + .22 * shard, 0, 1))
+    balb = np.where(grey[..., None], ramp(R_BONE, .22 + .30 * mineral), balb)
+    outer = layer(balb, shard, .54 + .20 * mineral + .16 * shard,
+                  rough=.90, spec=.07, depth=2.8, shadow=.70, rim=.22)
 
-    img = grade(bake(h, alb, rough=rough, spec=spec, bump=1.15, ao=.85, ambient=.32),
+    h, alb, rough, spec = strata([deep, mid, outer], rim_tint=(120, 44, 34))
+    # минеральная крошка на сколах: гладкие ivory-плато давали малый внутренний
+    # градиент, и любой тяж на кромке раздувал отношение шва до 2.4
+    ou, ov = pdir(GX, GY, 2 + variant % 3)
+    microo = norm(fbm(seed + 4900, ou, ov, ((5, 17, 1.0), (9, 21, .5))))
+    grito = norm(fbm(seed + 4950, octaves=((13, 13, 1.0), (21, 21, .5))))
+    alb = alb * (0.90 + 0.20 * microo)[..., None] * (0.93 + 0.14 * grito)[..., None]
+    h = h + .030 * microo + .022 * grito
+    img = grade(bake(h, alb, rough=rough, spec=spec, bump=1.05, ao=.88, ambient=.32),
                 "ossified")
     seam = (shard > .08) & (shard < .28)
     seam &= norm(fbm(seed + 77, octaves=((7, 7, 1.0),))) > .62
@@ -559,114 +732,124 @@ def ossified_flesh(seed, variant=0):
 
 
 def fireproof_flesh(seed, variant=0):
-    """Ороговевший кератин: гладкие текучие складки брони, розовый отлив.
+    """Огнеупорная плоть: перекрывающиеся кератиновые складки, поры-термоотводы.
 
-    Эталон fireproof_flesh — плавные толстые складки задубевшей кожи, а не
-    чешуйки и не чёрные дыры. Поры-термоотводы мелкие и неглубокие: жар в них
-    виден, но ткань не продырявлена в ноль.
+    Эталон jar — текучие складки с ЧЁТКИМИ кромками, а не размытые пятна.
+    Поэтому складки рисуются как широкие плоские тяжи (strand_layer): ближний
+    лист заслоняет дальний и отбрасывает тень, кромка резкая.
     """
-    Xw, Yw = warp(seed + 11, 19.0, ((2, 2, 1.0), (4, 4, .55)))
-    u, v = pdir(Xw, Yw, 1 + variant % 3)
-    # дробный масштаб координат (u*1.3) ломает тор — убран
-    fold = fbm(seed + 211, u, v, ((3, 3, 1.0), (6, 6, .40)))
-    fold2 = fbm(seed + 311, u, v, ((5, 5, 1.0), (10, 10, .4)))
-    grain = norm(fbm(seed + 411, u, v, ((24, 8, 1.0), (30, 16, .5))))
-    # гребни складок: узкая изолиния даёт чёткий край, а не размытый бугор
-    ridge = np.exp(-((fold - .5) / .045) ** 2)
-    stri = norm(fbm(seed + 511, u, v, ((6, 28, 1.0),)))
-    h = .24 + .50 * fold + .14 * fold2 + .16 * ridge + .035 * grain
-    alb = ramp(R_KERATIN, np.clip(.22 + .56 * fold + .16 * fold2 + .22 * ridge
-                                  + .10 * (stri - .5), 0, 1))
-    crease = smoothstep(.52, .12, fold)
-    alb = alb * (1 - crease[..., None] * .22) + crease[..., None] * np.array([104, 58, 68])
+    dseed = seed - variant * 7919
+    dalb, dcov, dh, _, _ = strand_layer(
+        dseed + 2100, count=18, width=2.2, height=.16, stops=R_KERATIN,
+        t_lo=.06, t_hi=.34, rough=.95, spec=.05, amp=9.0, base_h=.04)
+    deep = layer(dalb, np.ones((TS, TS)), dh, rough=.95, spec=.04, parallax=3)
 
-    cid, d1, _d2, tone = voronoi(6, 6, seed + 4500, jitter=.95)
-    vent = np.zeros((TS, TS))
+    malb, mcov, mh, mr, ms = strand_layer(
+        seed + 300, count=11, width=4.6, height=.24, stops=R_KERATIN,
+        t_lo=.18, t_hi=.68, rough=.74, spec=.14, amp=8.5, base_h=.24)
+    mid = layer(malb, mcov, mh, rough=mr, spec=ms,
+                depth=1.8, shadow=.60, rim=.28, parallax=1)
+
+    # ВНЕШНИЙ — широкие плоские листы кератина
+    oalb, ocov, oh, orr, os = strand_layer(
+        seed, count=7, width=7.4, height=.26, stops=R_KERATIN,
+        t_lo=.26, t_hi=.94, rough=.62, spec=.18, amp=7.0, base_h=.50)
+    ku, kv = pdir(GX, GY, 2 + variant % 3)
+    microk = norm(fbm(seed + 2900, ku, kv, ((4, 18, 1.0), (8, 22, .5))))
+    gritk = norm(fbm(seed + 2950, octaves=((14, 14, 1.0), (22, 22, .5))))
+    # розовый отлив гуляет независимо от яркости: почти серая рампа даёт мало
+    # цветов, эталон же серо-фиолетовый с розовым
+    tint = smoothstep(.25, .80, norm(fbm(seed + 2970, octaves=((3, 3, 1.0), (7, 7, .5)))))
+    pink = ramp(R_KERATIN_PINK, np.clip(.24 + .50 * microk + .26 * ocov, 0, .95))
+    oalb = oalb * (1 - tint[..., None] * .55) + pink * (tint[..., None] * .55)
+    cid, d1, _d2, tone = voronoi(6, 6, seed + 555, jitter=.95)
+    pore = np.zeros((TS, TS))
     for k, tv in tone.items():
-        if tv < .80:
+        if tv < .72:
             continue
-        vent = np.maximum(vent, np.clip(1.0 - d1 / 1.9, 0, 1) * (cid == k))
-    vent = smoothstep(.20, .90, vent)
-    h = h - .16 * vent
-    alb = alb * (1 - vent[..., None] * .55)
+        pore = np.maximum(pore, np.clip(1.0 - d1 / 2.2, 0, 1) * (cid == k))
+    pore = smoothstep(.25, .80, pore)
+    oh = oh - .24 * pore
+    oalb = oalb * (1 - pore[..., None] * .50)
+    outer = layer(oalb, ocov, oh, rough=orr, spec=os,
+                  depth=2.6, shadow=.66, rim=.32)
 
-    img = grade(bake(h, alb, rough=.52, spec=.30, bump=1.25, ao=.75, ambient=.34,
-                     spec_tint=(232, 218, 230), sheen=.12), "fireproof")
-    return img, mask_from(vent > .55, R3)
+    h, alb, rough, spec = strata([deep, mid, outer], rim_tint=(126, 74, 86))
+    alb = alb * (0.90 + 0.20 * microk)[..., None] * (0.93 + 0.14 * gritk)[..., None]
+    h = h + .030 * microk + .022 * gritk
+    img = bake(h, alb, rough=rough, spec=spec, bump=.90, ao=.88, ambient=.32,
+               spec_tint=(226, 208, 220))
+    img = grade(img, "fireproof", strength=.9)
+    return img, mask_from(smoothstep(.55, .95, pore) > .55, R3)
 
 
-def charred_flesh(seed, phase=0.0, variant=0):
-    """Угольная корка: рваные слои пепла, ржавые потёки, карманы тления.
+def charred_flesh(seed, variant=0):
+    """Обугленная плоть: корка поверх мёртвых тяжей поверх багровых карманов."""
+    dseed = seed - variant * 7919
+    dalb, dcov, dh, _, _ = strand_layer(
+        dseed + 800, count=22, width=1.9, height=.20, stops=R_CHAR,
+        t_lo=.06, t_hi=.36, rough=.95, spec=.04, amp=9.0, base_h=.04)
+    pocket = smoothstep(.62, .92, norm(fbm(dseed + 811, octaves=((3, 3, 1.0), (6, 6, .5)))))
+    dalb = dalb * (1 - pocket[..., None] * .85) + pocket[..., None] * np.array([92, 16, 22])
+    deep = layer(dalb, np.ones((TS, TS)), dh - .16 * pocket,
+                 rough=.95, spec=.04, parallax=3)
 
-    Эталон — не кладка из полигонов, а хаотичная слоистая корка: сквозь уголь
-    просвечивает та же волокнистая ткань, по трещинам идут ржавые потёки,
-    местами провалы багровой плоти. Поэтому основа — ткань, а трещины — тонкие
-    изолинии шума, а не границы клеток Voronoi (они дают «булыжник»).
-    """
-    breath = math.sin(2 * math.pi * phase)
-    ang = 40 + variant * 13
-    tissue, Xw, Yw = cord_field(seed, angle=ang, warp_amp=12.0)
+    malb, mcov, mh, mr, ms = strand_layer(
+        seed + 200, count=15, width=2.6, height=.26, stops=R_CHAR,
+        t_lo=.12, t_hi=.58, rough=.92, spec=.06, amp=8.0, base_h=.24)
+    mid = layer(malb, mcov, mh, rough=mr, spec=ms,
+                depth=1.8, shadow=.60, rim=.26, parallax=1)
+
+    Xw, Yw = warp(seed + 511, 11.0)
     grit = norm(fbm(seed + 511, Xw, Yw, ((16, 16, 1.0), (30, 30, .55))))
-    fiber = fiber_grain(seed + 611, Xw, Yw, ang, freq=28)
-
-    # трещины: тонкая сеть изолиний, рваная шумом
     cn = fbm(seed + 4700, Xw, Yw, ((6, 6, 1.0), (11, 11, .5)))
     tear = norm(fbm(seed + 4750, Xw, Yw, ((12, 12, 1.0), (24, 24, .5))))
-    crack = np.exp(-((cn - .5) / (.030 + .022 * tear)) ** 2)
-    crack = smoothstep(.35, .95, crack)
-
-    # слои корки: крупные пятна обугливания, не клетки
-    slab = smoothstep(.35, .75, norm(fbm(seed + 4800, Xw, Yw,
-                                         ((3, 3, 1.0), (6, 6, .5)))))
-    h = .18 + .34 * tissue + .20 * slab + .10 * grit + .04 * fiber - .30 * crack
-    alb = ramp(R_CHAR, np.clip(.08 + .34 * tissue + .22 * slab + .20 * grit, 0, 1))
-
-    # серый пепел на выступах
+    crack = smoothstep(.35, .95, np.exp(-((cn - .5) / (.030 + .022 * tear)) ** 2))
+    slab = smoothstep(.35, .75, norm(fbm(seed + 4800, Xw, Yw, ((3, 3, 1.0), (6, 6, .5)))))
+    oalb = ramp(R_CHAR, np.clip(.10 + .26 * slab + .26 * grit, 0, .88))
     ash = smoothstep(.50, .95, slab) * smoothstep(.40, .90, grit)
-    alb = alb * (1 - ash[..., None] * .70) + ash[..., None] * np.array([56, 62, 59])
-    # ржавые потёки по трещинам
+    oalb = oalb * (1 - ash[..., None] * .70) + ash[..., None] * np.array([56, 62, 59])
     rust = smoothstep(.48, .92, norm(fbm(seed + 711, Xw, Yw, ((4, 4, 1.0), (9, 9, .5)))))
     rust = np.clip(rust * (0.35 + 0.85 * crack), 0, 1)
-    alb = alb * (1 - rust[..., None] * .88) + rust[..., None] * ramp(R_RUST, .25 + .5 * grit)
-    # карманы тления
-    pocket = smoothstep(.66, .94, norm(fbm(seed + 811, octaves=((3, 3, 1.0), (6, 6, .5)))))
-    ember = norm(fbm(seed + 911, octaves=((3, 3, 1.0), (6, 6, .4))))
-    alb = alb * (1 - pocket[..., None] * .9) + pocket[..., None] * np.array([76, 12, 18])
-    h = h - .22 * pocket
-    # жар под коркой просвечивает и в диффузе: без этого все 6 кадров угля
-    # совпадали побайтово и плёнка была фиктивной
-    # бегущая волна тления по грани: симметричный sin даёт одинаковые кадры
-    # 2/3 и 5/6, плёнка дёргается вдвое реже заявленного
-    glowph = 0.5 + 0.5 * np.sin(2 * math.pi * (phase + (GX - GY) / float(TS)))
-    warm = pocket * (0.35 + 0.65 * ember) * glowph
-    alb = alb + warm[..., None] * np.array([34, 9, 4])
+    oalb = oalb * (1 - rust[..., None] * .88) + rust[..., None] * ramp(R_RUST, .25 + .5 * grit)
+    oh = .54 + .24 * slab + .10 * grit - .34 * crack
+    outer = layer(oalb, smoothstep(.24, .58, slab), oh,
+                  rough=.88, spec=.12, depth=2.7, shadow=.66, rim=.20)
 
-    img = grade(bake(h, alb, rough=.88, spec=.12, bump=1.25, ao=.90, ambient=.28,
+    h, alb, rough, spec = strata([deep, mid, outer], rim_tint=(122, 44, 26), deep_fog=.62)
+    img = grade(bake(h, alb, rough=rough, spec=spec, bump=1.15, ao=.90, ambient=.30,
                      spec_tint=(210, 182, 164)), "charred")
-    sel = ((crack > .55) | (pocket > .6)) & (ember > .84 - .10 * glowph)
+    ember = norm(fbm(seed + 911, octaves=((3, 3, 1.0), (6, 6, .4))))
+    sel = ((crack > .55) | (pocket > .6)) & (ember > .84)
     return img, mask_from(sel, R3)
-
-
 # ─────────────────────────── ЧАСТЬ 2: МАТРИЦА КОНВЕРСИИ ───────────────────────────
 
 
-def veined_soil(seed):
-    """Перегной с сетью фибриновых нитей и синапсами на узлах."""
-    Xw, Yw = warp(seed + 23, 7.0)
-    clod = norm(fbm(seed + 101, Xw, Yw, ((5, 5, 1.0), (11, 11, .6), (24, 24, .35))))
-    grit = norm(fbm(seed + 202, Xw, Yw, ((30, 30, 1.0), (56, 56, .5))))
-    h = .22 + .46 * clod + .18 * grit
-    alb = ramp(R_SOIL, np.clip(.16 + .62 * clod + .24 * grit, 0, 1))
+def veined_soil(seed, variant=0):
+    """Перегной: глубина грунта → фибриновая сеть → комки поверхности."""
+    dseed = seed - variant * 7919 + 100
+    dgr = norm(fbm(dseed, octaves=((12, 12, 1.0), (26, 26, .5))))
+    deep = layer(ramp(R_SOIL, np.clip(.06 + .28 * dgr, 0, .5)),
+                 np.ones((TS, TS)), .12 + .16 * dgr, rough=.95, spec=.04, parallax=3)
 
-    # фибрин: тонкие ветвящиеся нити поверх перегноя
-    th, _, _ = cord_field(seed + 303, angle=18, warp_amp=9.0,
-                          layers=[(4, 12, 1.0, 1.6, 0), (7, 20, .65, 1.2, 30)])
+    th, Xw, Yw = cord_field(seed + 200, angle=20 + variant * 17, warp_amp=11.0,
+                            layers=[(6, 6, 1.0, 1.9, 0), (11, 11, .6, 1.2, 0),
+                                    (7, 26, .45, 1.0, 22)])
+    th = th * tonal(seed + 255, .55, 1.0)
     thread = smoothstep(.22, .78, th)
-    alb = alb * (1 - thread[..., None]) + ramp(R_FIBRIN, .25 + .6 * grit) * thread[..., None]
-    h = h + .22 * thread
-    img = bake(h, alb, rough=.90, spec=.10, bump=1.35, ao=.95, ambient=.28,
+    mid = layer(ramp(R_FIBRIN, np.clip(.18 + .58 * th, 0, .9)), thread,
+                .34 + .26 * th, rough=.86, spec=.10,
+                depth=1.6, shadow=.48, rim=.18, parallax=1)
+
+    gr = norm(fbm(seed + 300, Xw, Yw, ((14, 14, 1.0), (28, 28, .5))))
+    clump = smoothstep(.40, .82, norm(fbm(seed + 350, Xw, Yw, ((4, 4, 1.0), (8, 8, .5)))))
+    oalb = ramp(R_SOIL, np.clip(.14 + .46 * gr + .22 * clump, 0, .9))
+    outer = layer(oalb, clump, .54 + .26 * gr + .14 * clump,
+                  rough=.90, spec=.09, depth=2.4, shadow=.58, rim=.16)
+
+    h, alb, rough, spec = strata([deep, mid, outer], rim_tint=(96, 84, 66), deep_fog=.60)
+    img = bake(h, alb, rough=rough, spec=spec, bump=1.30, ao=.95, ambient=.28,
                spec_tint=(226, 220, 206))
-    # узел = нить имеет соседей с двух осей (разветвление), затем прореживание
     nb = sum(np.roll(thread, d, a) > .55 for a in (0, 1) for d in (-1, 1))
     nodes = (thread > .55) & (nb >= 3)
     nodes &= norm(fbm(seed + 404, octaves=((3, 3, 1.0),))) > .70
@@ -684,124 +867,175 @@ def veined_soil(seed):
     return img, mask_from(sel, CYAN)
 
 
-def porous_bone(seed):
-    """Слоистая кость: остеоны, каверны. Полностью матовая, эмиссива нет."""
-    Xw, Yw = warp(seed + 27, 6.0, ((3, 3, 1.0),))
-    u, v = pdir(Xw, Yw, 4)
-    layer = fbm(seed + 111, u, v, ((3, 8, 1.0), (6, 16, .45)))
-    grain = norm(fbm(seed + 222, Xw, Yw, ((26, 26, 1.0), (52, 52, .5))))
-    h = .34 + .34 * layer + .10 * grain
-    alb = ramp(R_BONE, np.clip(.20 + .58 * layer + .22 * grain, 0, 1))
+def porous_bone(seed, variant=0):
+    """Пористая кость: костный мозг в глубине → слои → остеоны и каверны."""
+    u, v = pdir(*warp(seed + 21, 9.0), 4)
+    dseed = seed - variant * 7919 + 400
+    dm = norm(fbm(dseed, octaves=((9, 9, 1.0), (20, 20, .5))))
+    deep = layer(ramp(R_BONE, np.clip(.04 + .22 * dm, 0, .4)),
+                 np.ones((TS, TS)), .10 + .14 * dm, rough=.98, spec=.02, parallax=3)
 
+    lay = norm(fbm(seed + 111, u, v, ((3, 8, 1.0), (6, 16, .45))))
+    lay = lay * (0.55 + 0.45 * norm(fbm(seed + 133, octaves=((4, 4, 1.0), (9, 9, .5)))))
+    mid = layer(ramp(R_BONE, np.clip(.20 + .46 * lay, 0, .75)),
+                smoothstep(.18, .66, lay), .34 + .26 * lay,
+                rough=.97, spec=.04, depth=1.6, shadow=.46, rim=.14, parallax=1)
+
+    grain = norm(fbm(seed + 222, u, v, ((26, 26, 1.0), (32, 32, .5))))
     cid, d1, _d2, tone = voronoi(5, 5, seed + 333, jitter=.98)
     er = norm(fbm(seed + 355, octaves=((9, 9, 1.0), (20, 20, .5))))
     pore = np.zeros((TS, TS))
     for k, tv in tone.items():
         if tv < .40:
             continue
-        rad = 2.0 + 5.0 * tv                     # каверны разного калибра
+        rad = 2.0 + 5.0 * tv
         pore = np.maximum(pore, np.clip(1.0 - d1 * (0.7 + 0.7 * er) / rad, 0, 1) * (cid == k))
-    pore = smoothstep(.12, .80, pore)
-    h = h - .40 * pore
-    alb = alb * (1 - pore[..., None] * .62)
-    # остеоны: концентрические кольца
-    for cx, cy in ((17.3, 21.1), (46.8, 45.4), (33.0, 9.0)):
-        dx = np.minimum((GX - cx) % TS, (cx - GX) % TS)
-        dy = np.minimum((GY - cy) % TS, (cy - GY) % TS)
-        r = np.hypot(dx, dy)
-        ring = (np.sin(r * 1.5) * .5 + .5) * smoothstep(11.0, 4.0, r) * .35
-        h = h + ring * .10
-        alb = alb * (1 + ring[..., None] * .12)
-    alb = np.clip(alb, 0, 255) * 0.78          # кость в био-хорроре не кремовая
-    img = bake(np.clip(h, 0, 1), alb, rough=.97, spec=.05,
-               bump=1.35, ao=.95, ambient=.30, spec_tint=(230, 226, 212))
+    pore = smoothstep(.20, .75, pore)
+    oalb = ramp(R_BONE, np.clip(.28 + .40 * lay + .22 * grain, 0, .9))
+    oalb = oalb * (1 - pore[..., None] * .72)
+    outer = layer(oalb, smoothstep(.16, .60, lay + .2 * grain),
+                  .56 + .22 * lay + .10 * grain - .34 * pore,
+                  rough=.97, spec=.05, depth=2.4, shadow=.56, rim=.12)
+
+    h, alb, rough, spec = strata([deep, mid, outer], rim_tint=(104, 96, 78), deep_fog=.58)
+    alb = alb * 0.80
+    img = bake(h, alb, rough=rough, spec=spec, bump=1.35, ao=.95, ambient=.30,
+               spec_tint=(230, 226, 212))
     return img, empty_mask()
 
 
-def necrotic_log(seed):
-    """Ствол: серая кора с багровым лубом; спил — кольца и мышечная сердцевина."""
-    Xw, Yw = warp(seed + 31, 8.0)
-    cid, d1, d2, tone = voronoi(5, 3, seed + 41, jitter=.85, ys=.55)
-    edge = d2 - d1
-    plate = smoothstep(0.0, 2.2, edge)
-    grain = fiber_grain(seed + 51, Xw, Yw, 88, freq=22)
-    h = .24 + .44 * plate + .14 * grain
-    alb = ramp(R_BARK, np.clip(.18 + .56 * plate + .26 * grain, 0, 1))
-    fiss = (1.0 - plate)
-    bast = smoothstep(.15, .70, fiss) * smoothstep(
-        .22, .62, norm(fbm(seed + 61, octaves=((5, 3, 1.0), (10, 6, .5)))))
-    alb = alb * (1 - bast[..., None]) + ramp(R_BAST, .25 + .55 * grain) * bast[..., None]
-    h = h - .20 * bast
-    side = bake(h, alb, rough=.92, spec=.10, bump=1.40, ao=.95, ambient=.28,
+def necrotic_log(seed, variant=0):
+    """Некротическое бревно: багровый луб в глубине → слои коры → плиты коры.
+
+    Спил: мышечная сердцевина в глубине → годичные кольца → радиальные трещины.
+    """
+    ang = 12 + variant * 19
+    dseed = seed - variant * 7919 + 60
+    dbast = norm(fbm(dseed, octaves=((5, 5, 1.0), (11, 11, .5))))
+    deep = layer(ramp(R_BAST, np.clip(.10 + .40 * dbast, 0, .7)),
+                 np.ones((TS, TS)), .10 + .16 * dbast, rough=.94, spec=.05, parallax=3)
+
+    Xw, Yw = warp(seed + 31, 10.0)
+    lu, lv = pdir(Xw, Yw, 4)
+    plate = norm(fbm(seed + 111, lu, lv, ((3, 9, 1.0), (6, 18, .45))))
+    mid = layer(ramp(R_BARK, np.clip(.14 + .44 * plate, 0, .7)),
+                smoothstep(.18, .64, plate), .32 + .26 * plate,
+                rough=.92, spec=.08, depth=1.7, shadow=.50, rim=.22, parallax=1)
+
+    cn = fbm(seed + 222, lu, lv, ((4, 10, 1.0), (8, 20, .5)))
+    tear = norm(fbm(seed + 233, lu, lv, ((10, 10, 1.0), (22, 22, .5))))
+    fiss = smoothstep(.30, .95, np.exp(-((cn - .5) / (.035 + .025 * tear)) ** 2))
+    grit = norm(fbm(seed + 344, Xw, Yw, ((18, 18, 1.0), (32, 32, .5))))
+    oalb = ramp(R_BARK, np.clip(.18 + .44 * plate + .18 * grit, 0, .9))
+    bast = smoothstep(.15, .70, fiss) * smoothstep(.22, .62, norm(
+        fbm(seed + 61, octaves=((5, 3, 1.0), (10, 6, .5)))))
+    oalb = oalb * (1 - bast[..., None] * .85) + bast[..., None] * ramp(R_BAST, .25 + .5 * grit)
+    oh = .56 + .24 * plate + .10 * grit - .32 * fiss
+    outer = layer(oalb, smoothstep(.20, .62, plate), oh,
+                  rough=.92, spec=.10, depth=2.6, shadow=.60, rim=.24)
+    h, alb, rough, spec = strata([deep, mid, outer], rim_tint=(110, 34, 34), deep_fog=.60)
+    side = bake(h, alb, rough=rough, spec=spec, bump=1.40, ao=.95, ambient=.28,
                 spec_tint=(214, 200, 190))
 
     # ── спил
-    warp_r = fbm(seed + 71, octaves=((4, 4, 1.0), (8, 8, .5)))
-    dx = np.minimum((GX - 32) % TS, (32 - GX) % TS)
-    dy = np.minimum((GY - 32) % TS, (32 - GY) % TS)
-    ang = np.arctan2(dy, dx)
-    r = np.hypot(dx, dy) + 5.0 * (warp_r - .5) + 1.6 * np.sin(3 * ang)
-    band = np.sin(r * .95) * .5 + .5
-    ring_grain = norm(fbm(seed + 81, octaves=((22, 22, 1.0), (44, 44, .5))))
-    ht = .38 + .22 * band + .10 * ring_grain
-    at = ramp(R_RING, np.clip(.22 + .56 * band + .22 * ring_grain, 0, 1))
-    core = smoothstep(13.0, 7.0, r)
-    at = at * (1 - core[..., None]) + ramp(R_BAST, .30 + .55 * ring_grain) * core[..., None]
-    ht = ht * (1 - core * .4) + core * .52
-    # радиальные трещины
-    crack = np.zeros((TS, TS), bool)
-    for k in range(5):
-        a0 = 2 * math.pi * k / 5 + .35
-        for t in np.arange(7, 30, .5):
-            x = int(round(32 + t * math.cos(a0))) % TS
-            y = int(round(32 + t * math.sin(a0))) % TS
-            crack[y, x] = True
-    ht[crack] -= .22
-    at[crack] *= .45
-    top = bake(np.clip(ht, 0, 1), np.clip(at, 0, 255), rough=.90, spec=.12,
-               bump=1.30, ao=.90, ambient=.30)
-    core_crack = (core > .35) & (np.abs(np.sin(ang * 5 + r * .35)) > .93)
-    gm = mask_from(core_crack, CYAN)
-    return side, empty_mask(), top, gm
+    # центр сердцевины СВОЙ у каждого варианта и смещён от центра грани:
+    # концентрические кольца из одной точки дают «мишень», узнаваемую 64 раза
+    rngc = np.random.default_rng((seed + 7777) % (2 ** 32))
+    ccx = TS / 2 + (rngc.random() - .5) * 22.0
+    ccy = TS / 2 + (rngc.random() - .5) * 22.0
+    # ТОР: радиус и азимут считаются по свёрнутым дельтам. Без сворачивания
+    # sqrt((GX-ccx)^2+...) не периодичен, и при смещённом центре шов спила
+    # доходил до 1.41 (порог 1.35). Со сворачиванием кольца продолжаются в
+    # соседний тайл, а не обрываются на кромке.
+    dxr = GX - ccx
+    dyr = GY - ccy
+    dxr -= TS * np.round(dxr / TS)
+    dyr -= TS * np.round(dyr / TS)
+    r = np.sqrt(dxr ** 2 + dyr ** 2)
+    a2 = np.arctan2(dyr, dxr)
+    # кольца рваные: две масштаба искажения + азимутальная модуляция
+    wob = (fbm(seed + 700, octaves=((3, 3, 1.0), (6, 6, .5))) * 7.0
+           + fbm(seed + 730, octaves=((9, 9, 1.0),)) * 2.5
+           + np.sin(a2 * 3 + seed % 7) * 1.8)
+    rr = r + wob
+    core = smoothstep(15.0, 5.0, rr)
+    dcore = smoothstep(17.0, 4.0, rr)
+    tdeep = layer(ramp(R_BAST, np.clip(.18 + .44 * dcore, 0, .8)),
+                  np.ones((TS, TS)), .12 + .18 * dcore, rough=.92, spec=.06, parallax=2)
+    band = np.sin(rr * .82 + np.sin(a2 * 2) * .6) * .5 + .5
+    ring = smoothstep(.30, .88, band) * (0.62 + 0.38 * norm(
+        fbm(seed + 740, octaves=((4, 4, 1.0), (9, 9, .5)))))
+    tmid = layer(ramp(R_RING, np.clip(.20 + .50 * ring, 0, .85)),
+                 smoothstep(.15, .65, ring), .34 + .24 * ring,
+                 rough=.90, spec=.10, depth=1.5, shadow=.44, rim=.18, parallax=1)
+    radial = smoothstep(.55, .95, np.abs(np.sin(a2 * 5 + wob * .3)))
+    crack_t = radial * smoothstep(6.0, 26.0, rr)
+    talb = ramp(R_RING, np.clip(.24 + .46 * ring + .16 * core, 0, .9))
+    talb = talb * (1 - core[..., None] * .80) + core[..., None] * ramp(R_BAST, .30 + .45 * ring)
+    talb = talb * (1 - crack_t[..., None] * .55)
+    touter = layer(talb, smoothstep(.18, .62, ring + .3 * core),
+                   .56 + .22 * ring + .16 * core - .30 * crack_t,
+                   rough=.90, spec=.12, depth=2.3, shadow=.54, rim=.22)
+    ht, at, rt, st = strata([tdeep, tmid, touter], rim_tint=(118, 40, 40), deep_fog=.62)
+    top = bake(ht, at, rough=rt, spec=st, bump=1.30, ao=.90, ambient=.30)
+    core_crack = (core > .35) & (np.abs(np.sin(a2 * 5 + rr * .35)) > .93)
+    return side, empty_mask(), top, mask_from(core_crack, CYAN)
 
 
-def spore_membrane_leaves(seed):
-    """Мембранная крона: концентрические поры, сквозные дыры. Альфа 0/255."""
-    Xw, Yw = warp(seed + 37, 9.0)
-    memb = norm(fbm(seed + 101, Xw, Yw, ((5, 5, 1.0), (11, 11, .55), (22, 22, .3))))
-    vein, _, _ = cord_field(seed + 202, angle=52, warp_amp=8.0,
-                            layers=[(4, 12, 1.0, 1.9, 0), (8, 22, .6, 1.3, 26)])
-    h = .30 + .40 * memb + .26 * vein
-    alb = ramp(R_MEMB, np.clip(.16 + .62 * memb + .30 * vein, 0, 1))
+def spore_membrane_leaves(seed, variant=0):
+    """Споровая мембрана (Cutout): глубина → волокна → кромки сквозных пор.
 
-    cid, d1, _d2, tone = voronoi(4, 4, seed + 303, jitter=.88)
-    hole = np.zeros((TS, TS))
-    rim = np.zeros((TS, TS))
+    Раскладка дыр ОБЩАЯ для вариантов: альфа обязана быть 0/255, смешивать её
+    нельзя, а разная раскладка дала бы видимый прямоугольный стык на кромке.
+    Разнообразие вариантов даёт ткань мембраны, а не расположение дыр.
+    """
+    base = seed - variant * 7919
+    dseed = base + 500
+    dmem = norm(fbm(dseed, octaves=((8, 8, 1.0), (18, 18, .5))))
+    deep = layer(ramp(R_MEMB, np.clip(.06 + .28 * dmem, 0, .5)),
+                 np.ones((TS, TS)), .12 + .16 * dmem, rough=.80, spec=.10, parallax=3)
+
+    fib, Xw, Yw = cord_field(seed + 101, angle=52 + variant * 21, warp_amp=9.0,
+                             layers=[(6, 6, 1.0, 2.2, 0), (12, 12, .6, 1.4, 0),
+                                     (7, 26, .45, 1.1, 20)])
+    fib = fib * tonal(seed + 188, .55, 1.0)
+    mid = layer(ramp(R_MEMB, np.clip(.14 + .50 * fib, 0, .8)),
+                smoothstep(.18, .62, fib), .34 + .26 * fib,
+                rough=.62, spec=.22, depth=1.6, shadow=.46, rim=.30, parallax=1)
+
+    cid, d1, _d2, tone = voronoi(5, 5, base + 303, jitter=.9)
+    hole = np.zeros((TS, TS), bool)
     for k, tv in tone.items():
-        if tv < .42:
+        if tv < .52:
             continue
-        m = (cid == k)
-        hole = np.maximum(hole, np.clip(1.0 - d1 / 4.2, 0, 1) * m)
-        rim = np.maximum(rim, np.clip(1.0 - np.abs(d1 - 6.0) / 2.4, 0, 1) * m)
-    hole = smoothstep(.30, .62, hole)
-    rim = smoothstep(.35, .85, rim)
-    alb = alb * (1 - rim[..., None] * .5) + rim[..., None] * np.array([190, 110, 104])
-    h = h + .18 * rim - .30 * hole
-    alpha = np.where(hole > .5, 0.0, 255.0)
-    img = bake(h, alb, rough=.42, spec=.42, bump=1.20, ao=.80, ambient=.30,
+        hole |= (cid == k) & (d1 < 2.6 + 2.4 * tv)
+    rim = np.clip(1.0 - d1 / 7.0, 0, 1) * (~hole)
+    rim = smoothstep(.30, .95, rim)
+    oalb = ramp(R_MEMB, np.clip(.22 + .44 * fib + .26 * rim, 0, .95))
+    outer = layer(oalb, smoothstep(.16, .58, fib + .3 * rim),
+                  .56 + .24 * fib + .18 * rim,
+                  rough=.42, spec=.42, depth=2.3, shadow=.52, rim=.36)
+    h, alb, rough, spec = strata([deep, mid, outer], rim_tint=(150, 60, 56), deep_fog=.62)
+    alpha = np.where(hole, 0.0, 255.0)
+    img = bake(h, alb, rough=rough, spec=spec, bump=1.20, ao=.80, ambient=.30,
                spec_tint=(255, 226, 220), alpha=alpha, sheen=.08)
-    gm = ((rim > .80) & (alpha > 0)
-          & (norm(fbm(seed + 577, octaves=((5, 5, 1.0),))) > .60))
-    return img, mask_from(gm, CYAN), int((alpha == 0).sum())
+    gm = ((rim > .80) & (~hole)
+          & (norm(fbm(base + 577, octaves=((5, 5, 1.0),))) > .60))
+    return img, mask_from(gm, CYAN), int(hole.sum())
 
 
-def calcified_stone(seed):
-    """Тёмный камень с вросшими костяными наростами и зубовидными гребнями."""
-    Xw, Yw = warp(seed + 41, 7.0)
-    rock = norm(fbm(seed + 101, Xw, Yw, ((5, 5, 1.0), (12, 12, .6), (26, 26, .35))))
-    grit = norm(fbm(seed + 202, Xw, Yw, ((34, 34, 1.0), (58, 58, .5))))
-    h = .26 + .44 * rock + .16 * grit
-    alb = ramp(R_STONE, np.clip(.16 + .60 * rock + .26 * grit, 0, 1))
+def calcified_stone(seed, variant=0):
+    """Обызвествлённый камень: порода в глубине → трещины → костяные наросты."""
+    dseed = seed - variant * 7919 + 200
+    dr = norm(fbm(dseed, octaves=((7, 7, 1.0), (16, 16, .5))))
+    deep = layer(ramp(R_STONE, np.clip(.06 + .26 * dr, 0, .5)),
+                 np.ones((TS, TS)), .12 + .16 * dr, rough=.96, spec=.04, parallax=3)
+
+    Xw, Yw = warp(seed + 31, 9.0)
+    rock = norm(fbm(seed + 111, Xw, Yw, ((5, 5, 1.0), (12, 12, .5), (26, 26, .3))))
+    mid = layer(ramp(R_STONE, np.clip(.16 + .48 * rock, 0, .8)),
+                smoothstep(.16, .62, rock), .32 + .26 * rock,
+                rough=.93, spec=.08, depth=1.6, shadow=.48, rim=.14, parallax=1)
 
     cid, d1, _d2, tone = voronoi(3, 3, seed + 303, jitter=.92)
     er = norm(fbm(seed + 315, octaves=((8, 8, 1.0), (18, 18, .5))))
@@ -811,26 +1045,42 @@ def calcified_stone(seed):
             continue
         grow = np.maximum(grow, np.clip(1.0 - d1 * (0.7 + 0.6 * er) / 14.0, 0, 1) * (cid == k))
     grow = smoothstep(.12, .58, grow)
-    # зубовидные гребни на наростах
-    # целое число периодов на 64 px — иначе гребни рвутся на шве
-    teeth = (np.sin(2 * np.pi * (5 * GX + 3 * GY) / TS) * .5 + .5) * grow
-    mineral = norm(fbm(seed + 404, octaves=((18, 18, 1.0), (36, 36, .5))))
-    alb = alb * (1 - grow[..., None]) + ramp(R_BONE, .28 + .58 * mineral) * grow[..., None]
-    h = h * (1 - grow * .5) + grow * (.60 + .18 * mineral + .10 * teeth)
-    img = bake(h, alb, rough=.93, spec=.09, bump=1.45, ao=.95, ambient=.28)
+    # гребни модулированы шумом, иначе читается регулярная диагональная решётка
+    teeth = (np.sin(2 * np.pi * (5 * GX + 3 * GY) / TS
+                    + 4.0 * fbm(seed + 377, octaves=((3, 3, 1.0),))) * .5 + .5) * grow
+    teeth *= 0.45 + 0.55 * norm(fbm(seed + 388, octaves=((6, 6, 1.0),)))
+    oalb = ramp(R_BONE, np.clip(.26 + .40 * grow + .24 * teeth, 0, .9))
+    outer = layer(oalb, grow, .54 + .26 * grow + .18 * teeth,
+                  rough=.90, spec=.10, depth=2.6, shadow=.60, rim=.16)
+    h, alb, rough, spec = strata([deep, mid, outer], rim_tint=(92, 88, 76), deep_fog=.58)
+    img = bake(h, alb, rough=rough, spec=spec, bump=1.45, ao=.95, ambient=.28)
     return img, empty_mask()
 
 
-def flesh_membrane_block(seed, binary=False):
-    """Желатиновый амортизатор: просвечивающий волокнистый матрикс."""
+def flesh_membrane_block(seed, variant=0, binary=False):
+    """Желе: светящаяся глубина → волокнистый матрикс → поверхностная плёнка."""
+    dseed = seed - variant * 7919 + 202
+    dvol = norm(fbm(dseed, octaves=((3, 3, 1.0), (7, 7, .5))))
+    deep = layer(ramp(R_JELLY, np.clip(.14 + .50 * dvol, 0, .8)),
+                 np.ones((TS, TS)), .14 + .18 * dvol, rough=.55, spec=.20, parallax=3)
+
     Xw, Yw = warp(seed + 45, 10.0)
-    fib, _, _ = cord_field(seed + 101, angle=64, warp_amp=9.0,
+    fib, _, _ = cord_field(seed + 101, angle=64 + variant * 18, warp_amp=9.0,
                            layers=[(4, 11, 1.0, 2.3, 0), (7, 19, .65, 1.6, 24),
                                    (11, 28, .40, 1.1, -16)])
-    vol = norm(fbm(seed + 202, Xw, Yw, ((3, 3, 1.0), (7, 7, .5))))
-    h = .26 + .40 * vol + .34 * fib
-    alb = ramp(R_JELLY, np.clip(.14 + .56 * vol + .40 * fib, 0, 1))
-    cid, d1, _d2, tone = voronoi(3, 3, seed + 303, jitter=.75)
+    fib = fib * tonal(seed + 199, .55, 1.0)
+    mid = layer(ramp(R_JELLY, np.clip(.16 + .52 * fib, 0, .85)),
+                smoothstep(.18, .62, fib), .34 + .28 * fib,
+                rough=.34, spec=.44, depth=1.6, shadow=.42, rim=.40, parallax=1)
+
+    vol = norm(fbm(seed + 222, Xw, Yw, ((3, 3, 1.0), (7, 7, .5))))
+    film = smoothstep(.35, .80, vol)
+    oalb = ramp(R_JELLY, np.clip(.20 + .46 * vol + .34 * fib, 0, .95))
+    outer = layer(oalb, film, .56 + .26 * vol + .18 * fib,
+                  rough=.22, spec=.62, depth=2.2, shadow=.46, rim=.44)
+    h, alb, rough, spec = strata([deep, mid, outer], rim_tint=(168, 62, 70), deep_fog=.68)
+
+    cid, d1, _d2, tone = voronoi(3, 3, seed - variant * 7919 + 303, jitter=.75)
     core = np.clip(1.0 - d1 / 17.0, 0, 1)
     alpha = np.clip(150 + 62 * core + 26 * vol, 140, 240)
     if binary:
@@ -838,23 +1088,94 @@ def flesh_membrane_block(seed, binary=False):
         alpha = np.full((TS, TS), 255.0)
         for k in pick:
             alpha[(cid == k) & (d1 < 5.2)] = 0.0
-        # дырка не должна оставлять одинокий пиксель: убираем висячие тексели
-        # по тору (иначе Cutout даёт «соринку» на кромке)
         op = alpha > 0
         for _ in range(2):
             nb = sum(np.roll(np.roll(op, dy, 0), dx, 1).astype(int)
-                     for dx in (-1, 0, 1) for dy in (-1, 0, 1)
-                     if (dx, dy) != (0, 0))
+                     for dx in (-1, 0, 1) for dy in (-1, 0, 1) if (dx, dy) != (0, 0))
             lone = op & (nb <= 1)
             hole = (~op) & (nb <= 1)
             if not lone.any() and not hole.any():
                 break
             op = np.where(lone, False, np.where(hole, True, op))
         alpha = np.where(op, 255.0, 0.0)
-    img = bake(h, alb, rough=.22, spec=.62, bump=1.05, ao=.65, ambient=.36,
+    img = bake(h, alb, rough=rough, spec=spec, bump=1.05, ao=.65, ambient=.36,
                spec_tint=(255, 232, 232), alpha=alpha, sheen=.14)
     gm = mask_from((core > .62) & (fib > .72) & (alpha > 0), CYAN)
     return img, gm
+
+
+# ─────────────────── КРОСС-БЕСШОВНЫЕ ВАРИАНТЫ ───────────────────
+
+NVAR = 3
+FADE = 7                      # ширина кромочной полосы смешивания, px
+SPLIT = 4                     # радиус разделения на низкую/высокую частоту
+
+
+def border_mask(fade=FADE):
+    """Периодическая маска: 1 на кромке тайла, 0 глубже `fade` px.
+
+    Функция периодична как дискретная: на x=0 и x=TS-1 значение одинаково,
+    поэтому при тайлинге переход через шов непрерывен (…2,1,1,1,2…).
+    """
+    d = np.minimum(np.minimum(GX, TS - 1 - GX), np.minimum(GY, TS - 1 - GY))
+    return 1.0 - smoothstep(0, fade, d)
+
+
+def cross_seamless(imgs, masks, binary_alpha=None, fade=FADE):
+    """Привести N вариантов к ОБЩЕЙ кромке — варианты стыкуются между собой.
+
+    Требование Директора: «между собой все 3 варианта тоже должны оставаться
+    бесшовными, я не должен понимать где именно шов». Обычная периодичность
+    каждого тайла этого НЕ даёт: правый край варианта A и левый край B не
+    связаны, и на стыке видна ступенька.
+
+    Решение: кромка всех вариантов приводится к кромке варианта 0. Тогда любой
+    стык A|B даёт ту же пару столбцов, что и внутренний шов самого варианта 0,
+    то есть заведомо бесшовную. Внутрь маска плавно сходит на нет за `fade` px,
+    поэтому переход не читается, а середина тайла остаётся полностью своей.
+
+    Альфа бинарных текстур (Cutout) не смешивается — иначе появятся
+    полупрозрачные тексели; для них кромка переключается жёстко по маске > .5.
+    """
+    if len(imgs) < 2:
+        return imgs, masks
+    m = border_mask(fade)[..., None]
+    b = np.asarray(imgs[0].convert("RGBA")).astype(float)
+    bm = [np.asarray(g.convert("RGBA")).astype(float) for g in masks]
+
+    def lo_hi(rgb):
+        lo = np.dstack([blur(rgb[:, :, c], SPLIT) for c in range(3)])
+        return lo, rgb - lo
+
+    b_lo, _ = lo_hi(b[:, :, :3])
+    out_i, out_m = [imgs[0]], [masks[0]]
+    hard = (m[:, :, 0] > .5)
+    for k in range(1, len(imgs)):
+        a = np.asarray(imgs[k].convert("RGBA")).astype(float)
+        a_lo, a_hi = lo_hi(a[:, :, :3])
+        # ЧАСТОТНОЕ РАЗДЕЛЕНИЕ. Ступенька на стыке — явление НИЗКОЙ частоты
+        # (перепад яркости), а мелкая деталь по разные стороны шва читается как
+        # обычная фактура. Поэтому к кромке варианта 0 приводим только низкую
+        # частоту, а высокую оставляем свою у каждого варианта.
+        #
+        # Прямое смешивание картинок (как в первой попытке) делало всю кромку
+        # идентичной — на сетке 8x8 появлялась видимая сетка полос каждые 64 px.
+        # Здесь полоса несёт СВОЮ мелкую деталь каждого тайла и не узнаётся.
+        rgb = (a_lo * (1 - m) + b_lo * m) + a_hi
+        ba = binary_alpha[k] if binary_alpha else False
+        if ba:
+            al = np.where(hard, b[:, :, 3], a[:, :, 3])
+        else:
+            al = a[:, :, 3] * (1 - m[:, :, 0]) + b[:, :, 3] * m[:, :, 0]
+        # больше проходов и ниже порог: смешивание низкой частоты рождает
+        # новые одиночные выбросы на кромке (у почвы variant 2 их было 3)
+        out_i.append(despeckle(Image.fromarray(
+            np.dstack([np.clip(rgb, 0, 255), al]).round().astype(np.uint8), "RGBA"),
+            thr=24, passes=12))
+        g = np.asarray(masks[k].convert("RGBA")).astype(float)
+        gm = np.where(hard[..., None], bm[0], g)
+        out_m.append(Image.fromarray(gm.round().astype(np.uint8), "RGBA"))
+    return out_i, out_m
 
 
 # ─────────────────────────── метрики приёмки ───────────────────────────
@@ -885,6 +1206,30 @@ def seam_ratio(img):
     return out
 
 
+def cross_seam(imgs):
+    """Худший стык между РАЗНЫМИ вариантами (все упорядоченные пары, обе оси).
+
+    Именно это проверяет требование «не должен понимать где именно шов» при
+    случайной раскладке вариантов игрой.
+    """
+    lums = []
+    for im in imgs:
+        a = np.asarray(im.convert("RGBA")).astype(float)
+        lums.append(a[:, :, 0] * .299 + a[:, :, 1] * .587 + a[:, :, 2] * .114)
+    worst = 0.0
+    for i, A in enumerate(lums):
+        inner = max([abs(A[:, k] - A[:, k + 1]).mean() for k in range(TS - 1)]
+                    + [abs(A[k, :] - A[k + 1, :]).mean() for k in range(TS - 1)])
+        for j, B in enumerate(lums):
+            if i == j:
+                continue
+            sx = abs(A[:, -1] - B[:, 0]).mean()
+            sy = abs(A[-1, :] - B[0, :]).mean()
+            if inner > 1e-9:
+                worst = max(worst, sx / inner, sy / inner)
+    return worst
+
+
 def lonely(img, thr=30):
     """Одиночные пиксели-выбросы («шахматка»). Векторно по тору."""
     a = np.asarray(img.convert("RGBA")).astype(float)
@@ -906,8 +1251,6 @@ def lonely(img, thr=30):
 
 QUADRANT = {"living_flesh": living_flesh, "ossified_flesh": ossified_flesh,
             "fireproof_flesh": fireproof_flesh, "charred_flesh": charred_flesh}
-ANIMATED = {"living_flesh": 6, "charred_flesh": 6}
-FRAMETIME = {"living_flesh": 5, "charred_flesh": 7}
 
 
 def save(img, name):
@@ -922,85 +1265,103 @@ def save_mask(gm, name):
     save(gm, name + "_glowmask")
 
 
-def strip(frames, name, frametime):
-    s = Image.new("RGBA", (TS, TS * len(frames)), (0, 0, 0, 0))
-    for i, f in enumerate(frames):
-        s.paste(f, (0, i * TS))
-    save(s, name)
-    meta = {"animation": {"frametime": frametime, "interpolate": True,
-                          "frames": list(range(len(frames)))}}
-    (OUT / f"{name}.png.mcmeta").write_text(json.dumps(meta, indent=2) + "\n")
-    return s
+def variant_names(base):
+    """Канон + два дополнительных варианта (требование Директора: 3 текстуры)."""
+    return [base, base + "_v1", base + "_v2"]
 
 
 def build(verbose=True):
+    OUT.mkdir(parents=True, exist_ok=True)
+    # АНИМАЦИЙ БОЛЬШЕ НЕТ (решение Директора). Снимаем .mcmeta прошлой редакции,
+    # иначе игра продолжит анимировать статичные текстуры по старому описанию.
+    for p in OUT.glob("*.mcmeta"):
+        p.unlink()
     rows = []
+
     for fam, fn in QUADRANT.items():
-        nf = ANIMATED.get(fam, 1)
-        for v in range(4):
-            seed = SEED + v * 31 + list(QUADRANT).index(fam) * 101
-            name = f"{fam}_{v}"
-            if nf > 1:
-                dfs, gms = [], []
-                for k in range(nf):
-                    d, g = fn(seed, phase=k / nf, variant=v)
-                    dfs.append(d)
-                    gms.append(g)
-                strip(dfs, name, FRAMETIME[fam])
-                strip(gms, name + "_e", FRAMETIME[fam])
-                strip(gms, name + "_glowmask", FRAMETIME[fam])
-                d, g = dfs[0], gms[0]
-            else:
-                d, g = fn(seed, variant=v)
-                save(d, name)
-                save_mask(g, name)
-            if v == 0:
-                canon = fam + "_block"
-                if nf > 1:
-                    strip(dfs, canon, FRAMETIME[fam])
-                    strip(gms, canon + "_e", FRAMETIME[fam])
-                    strip(gms, canon + "_glowmask", FRAMETIME[fam])
-                else:
-                    save(d, canon)
-                    save_mask(g, canon)
-                rows.append((canon, d, g))
-    for name, fn in (("veined_soil", veined_soil), ("porous_bone_block", porous_bone),
+        base_seed = SEED + list(QUADRANT).index(fam) * 101
+        imgs, masks, binary = [], [], []
+        for v in range(NVAR):
+            d, g = fn(base_seed + v * 7919, variant=v)
+            imgs.append(d)
+            masks.append(g)
+            binary.append(False)
+        imgs, masks = cross_seamless(imgs, masks, binary)
+        names = variant_names(fam + "_block")
+        for nm, d, g in zip(names, imgs, masks):
+            save(d, nm)
+            save_mask(g, nm)
+        # игровые слоты _0.._3 — drop-in без правок blockstate/Java.
+        # Слотов в blockstate четыре, текстур по ТЗ три: _3 повторяет канон.
+        for slot, src in enumerate((0, 1, 2, 0)):
+            save(imgs[src], f"{fam}_{slot}")
+            save_mask(masks[src], f"{fam}_{slot}")
+        rows.append((names[0], imgs, masks))
+
+    for base, fn in (("veined_soil", veined_soil), ("porous_bone_block", porous_bone),
                      ("calcified_stone", calcified_stone)):
-        d, g = fn(SEED + 5000 + len(rows) * 17)
-        save(d, name)
-        save_mask(g, name)
-        rows.append((name, d, g))
-    s, sg, t, tg = necrotic_log(SEED + 5300)
-    save(s, "necrotic_log_side")
-    save_mask(sg, "necrotic_log_side")
-    save(t, "necrotic_log_top")
-    save_mask(tg, "necrotic_log_top")
-    rows += [("necrotic_log_side", s, sg), ("necrotic_log_top", t, tg)]
-    lv, lg, holes = spore_membrane_leaves(SEED + 5600)
-    save(lv, "spore_membrane_leaves")
-    save_mask(lg, "spore_membrane_leaves")
-    rows.append(("spore_membrane_leaves", lv, lg))
-    jm, jg = flesh_membrane_block(SEED + 5900, binary=False)
-    save(jm, "flesh_membrane_block")
-    save_mask(jg, "flesh_membrane_block")
-    rows.append(("flesh_membrane_block", jm, jg))
-    jb, jbg = flesh_membrane_block(SEED + 5900, binary=True)
-    save(jb, "flesh_membrane_block_binary")
-    save_mask(jbg, "flesh_membrane_block_binary")
-    rows.append(("flesh_membrane_block_binary", jb, jbg))
+        s0 = SEED + 5000 + len(rows) * 17
+        imgs, masks = [], []
+        for v in range(NVAR):
+            d, g = fn(s0 + v * 7919, variant=v)
+            imgs.append(d)
+            masks.append(g)
+        imgs, masks = cross_seamless(imgs, masks, [False] * NVAR)
+        for nm, d, g in zip(variant_names(base), imgs, masks):
+            save(d, nm)
+            save_mask(g, nm)
+        rows.append((base, imgs, masks))
+
+    # бревно: две грани, каждая со своими тремя вариантами
+    s0 = SEED + 5300
+    sides, sgms, tops, tgms = [], [], [], []
+    for v in range(NVAR):
+        s, sg, t, tg = necrotic_log(s0 + v * 7919, variant=v)
+        sides.append(s); sgms.append(sg); tops.append(t); tgms.append(tg)
+    sides, sgms = cross_seamless(sides, sgms, [False] * NVAR)
+    tops, tgms = cross_seamless(tops, tgms, [False] * NVAR)
+    for nm, d, g in zip(variant_names("necrotic_log_side"), sides, sgms):
+        save(d, nm); save_mask(g, nm)
+    for nm, d, g in zip(variant_names("necrotic_log_top"), tops, tgms):
+        save(d, nm); save_mask(g, nm)
+    rows.append(("necrotic_log_side", sides, sgms))
+    rows.append(("necrotic_log_top", tops, tgms))
+
+    s0 = SEED + 5600
+    imgs, masks = [], []
+    for v in range(NVAR):
+        d, g, _holes = spore_membrane_leaves(s0 + v * 7919, variant=v)
+        imgs.append(d); masks.append(g)
+    imgs, masks = cross_seamless(imgs, masks, [True] * NVAR)
+    for nm, d, g in zip(variant_names("spore_membrane_leaves"), imgs, masks):
+        save(d, nm); save_mask(g, nm)
+    rows.append(("spore_membrane_leaves", imgs, masks))
+
+    for base, binary in (("flesh_membrane_block", False),
+                         ("flesh_membrane_block_binary", True)):
+        s0 = SEED + 5900
+        imgs, masks = [], []
+        for v in range(NVAR):
+            d, g = flesh_membrane_block(s0 + v * 7919, variant=v, binary=binary)
+            imgs.append(d); masks.append(g)
+        imgs, masks = cross_seamless(imgs, masks, [binary] * NVAR)
+        for nm, d, g in zip(variant_names(base), imgs, masks):
+            save(d, nm); save_mask(g, nm)
+        rows.append((base, imgs, masks))
 
     if verbose:
-        print(f"{'блок':32} {'цв':>5} {'топ%':>6} {'альфа':>12} {'шов X/Y':>11} "
-              f"{'одиноч':>6} {'эмиссив':>14}")
-        for name, d, g in rows:
+        print(f"{'блок':30} {'цв':>5} {'топ%':>6} {'альфа':>12} {'шов':>6} "
+              f"{'кросс':>6} {'одиноч':>6} {'эмиссив':>12}")
+        for name, imgs, masks in rows:
+            d, g = imgs[0], masks[0]
             st = stats(d)
             sy, sx = seam_ratio(d)
             gc = Counter(p[:3] for p in g.get_flattened_data() if p[3] > 0)
             gs = " ".join(f"{'CYAN' if k == CYAN else 'R-3' if k == R3 else k}:{v}"
                           for k, v in gc.items()) or "нет"
-            print(f"{name:32} {st['colors']:5} {st['top']*100:6.2f} "
-                  f"{str(st['alpha'])[:12]:>12} {sx:4.2f}/{sy:<4.2f} "
-                  f"{lonely(d):6} {gs:>14}")
+            print(f"{name:30} {st['colors']:5} {st['top']*100:6.2f} "
+                  f"{str(st['alpha'])[:12]:>12} {max(sx,sy):5.2f} "
+                  f"{cross_seam(imgs):6.2f} {lonely(d):6} {gs:>12}")
     return rows
 
 

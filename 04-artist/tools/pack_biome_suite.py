@@ -25,6 +25,11 @@ DEST = ART / "deliverables" / "Carnis_BiomeBlockSuite.zip"
 PREFIX = "assets/carnis/textures/block/"
 FIXED = (1980, 1, 1, 0, 0, 0)
 
+def variant_names(base):
+    """Канон + два дополнительных варианта (ред. 3, требование Директора)."""
+    return [base, base + "_v1", base + "_v2"]
+
+
 QUADRANT = ("living_flesh", "ossified_flesh", "fireproof_flesh", "charred_flesh")
 ANIMATED = ("living_flesh", "charred_flesh")
 MATRIX = ("veined_soil", "porous_bone_block", "calcified_stone",
@@ -34,20 +39,21 @@ MATRIX = ("veined_soil", "porous_bone_block", "calcified_stone",
 
 def suite_files():
     """Только файлы этой сдачи — посторонние жидкости в пакете не нужны."""
+    # Ред. 3: канон + _v1 + _v2 на каждый набор; игровые _0.._3 квадранта
+    # перезаписываются вариантами (0,1,2,0), чтобы blockstate/Java не править.
+    # .mcmeta больше нет — анимации отменены решением Директора.
     bases = []
     for fam in QUADRANT:
-        bases.append(fam + "_block")
+        bases += variant_names(fam + "_block")
         bases += [f"{fam}_{v}" for v in range(4)]
-    bases += list(MATRIX)
+    for m in MATRIX:
+        bases += variant_names(m)
     out = []
     for b in bases:
         for suffix in ("", "_e", "_glowmask"):
             png = SRC / f"{b}{suffix}.png"
             if png.exists():
                 out.append(png)
-            meta = SRC / f"{b}{suffix}.png.mcmeta"
-            if meta.exists():
-                out.append(meta)
     return sorted(out, key=lambda p: p.name)
 
 

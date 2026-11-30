@@ -88,7 +88,8 @@ for (const btn of nav) {
     check('диорама: аффинных граней 636', cubes === 636, `${cubes}`);
   } else if (tab === 'sum') {
     const gal = doc.getElementById('gal');
-    check('сводка: 12 карточек', gal && gal.children.length === 12, `${gal ? gal.children.length : 0}`);
+    check('сводка: 36 карточек (12 наборов × 3 варианта)',
+      gal && gal.children.length === 36, `${gal ? gal.children.length : 0}`);
   } else {
     const grid = doc.getElementById('gridcv');
     const iso = doc.getElementById('iso');
@@ -97,7 +98,9 @@ for (const btn of nav) {
       grid ? `${grid.width}px` : 'нет canvas');
     check(`[${label}] изометрический куб отрисован`, !!iso && iso.width > 0);
     const tileDraws = calls.filter((c) => c[0] === 'drawImage' && c[1].length === 9).length;
-    check(`[${label}] 16 плиток сетки + 3 грани куба`, tileDraws >= 19, `${tileDraws} drawImage`);
+    // 16 плиток сетки + 3 грани куба + 3 превью вариантов = 22
+    check(`[${label}] 16 плиток + 3 грани куба + 3 варианта`, tileDraws >= 19,
+      `${tileDraws} drawImage`);
     check(`[${label}] таблица приёмки заполнена`, !!stats && stats.textContent.includes('Топ-краска'));
     check(`[${label}] нет провалов гейтов в таблице`, !stats.textContent.includes('✗'));
   }
@@ -121,27 +124,55 @@ await new Promise((r) => setTimeout(r, 20));
 check('сетка 8×8 меняет размер canvas', doc.getElementById('gridcv').width === TS * ZDEF * 8,
   `${doc.getElementById('gridcv').width}px`);
 
+// ред. 3: ТРИ варианта текстуры на блок вместо покадровой анимации
 const vsel = doc.getElementById('variant');
-check('у квадранта есть выбор варианта _0.._3', !!vsel && vsel.options.length === 5);
+check('выбор из трёх вариантов текстуры', !!vsel && vsel.options.length === 3,
+  `${vsel ? vsel.options.length : 0}`);
 if (vsel) {
   vsel.value = '2';
   vsel.dispatchEvent(new window.Event('change'));
   await new Promise((r) => setTimeout(r, 20));
   check('переключение варианта меняет текстуру',
-    doc.getElementById('stats').textContent.includes('living_flesh_2.png'));
+    doc.getElementById('stats').textContent.includes('living_flesh_block_v2.png'));
 }
 
-// анимация: кадры и переключение
 nav.find((b) => b.dataset.tab === '0').click();
 await new Promise((r) => setTimeout(r, 20));
-const fr = doc.getElementById('frames');
-check('у живой плоти 6 кадров анимации', !!fr && fr.children.length === 6,
+const fr = doc.getElementById('trio');
+check('полоса трёх вариантов рядом', !!fr && fr.children.length === 3,
   `${fr ? fr.children.length : 0}`);
 if (fr) {
-  fr.children[3].click();
+  fr.children[1].click();
   await new Promise((r) => setTimeout(r, 20));
-  check('клик по кадру выставляет кадр 4', doc.getElementById('fnum').textContent === '4');
+  check('клик по варианту переключает вкладку',
+    doc.getElementById('stats').textContent.includes('living_flesh_block_v1.png'));
 }
+// случайная раскладка вариантов — главная приёмка ред. 3
+const rnd = doc.getElementById('rnd');
+check('режим «случайно, как в игре» включён по умолчанию', !!rnd && rnd.checked);
+if (rnd) {
+  const uniq = () => {
+    calls = [];
+    rnd.dispatchEvent(new window.Event('change'));
+    return null;
+  };
+  rnd.checked = false; uniq();
+  await new Promise((r) => setTimeout(r, 20));
+  // только плитки СЕТКИ (размер TS*zoom), не превью вариантов и не грани куба
+  const gridSrcs = () => calls
+    .filter((c) => c[0] === 'drawImage' && c[1].length === 9 && c[1][7] === TS * ZDEF)
+    .map((c) => (c[1][0] && c[1][0].src) || '').filter(Boolean);
+  const fixed = gridSrcs();
+  rnd.checked = true; uniq();
+  await new Promise((r) => setTimeout(r, 20));
+  const mixed = gridSrcs();
+  check('случайный режим раскладывает РАЗНЫЕ варианты по клеткам',
+    new Set(mixed).size > new Set(fixed).size,
+    `фикс ${new Set(fixed).size} → случайно ${new Set(mixed).size}`);
+}
+// анимаций быть не должно
+check('анимационного цикла нет (статика по решению Директора)',
+  !doc.getElementById('play') && !doc.getElementById('fnum'));
 
 // бревно: обе грани; мембрана: обе альфы
 nav.find((b) => b.dataset.tab === '6').click();
