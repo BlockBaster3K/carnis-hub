@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=false": {
+      "model": "carnis:block/spore_tendrils_body"
+    },
+    "tip=true": {
+      "model": "carnis:block/spore_tendrils_tip"
+    }
+  }
+}
