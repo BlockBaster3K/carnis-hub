@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CARNIS · Био-архитектура Улья — диорама применения</title>
+<style>
+  :root { --accent:#00ffff; --bg:#12101a; --panel:#1c1826; --txt:#e8dcd8; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--txt);
+    font-family:"DejaVu Sans",ui-monospace,Consolas,monospace; overflow:hidden; }
+  #app { position:fixed; inset:0; }
+  canvas { display:block; }
+  #hud { position:fixed; top:14px; left:14px; z-index:10; width:340px; max-height:calc(100vh - 28px);
+    overflow-y:auto; background:rgba(28,24,38,.9); border:1px solid #332b40; border-radius:10px;
+    padding:13px 15px; backdrop-filter:blur(6px); }
+  #hud::-webkit-scrollbar { width:7px; } #hud::-webkit-scrollbar-thumb { background:#4a3f5a; border-radius:4px; }
+  #hud h1 { margin:0 0 2px; font-size:15px; letter-spacing:.5px; color:var(--accent); }
+  #hud .sub { font-size:11px; color:#a89aa8; margin-bottom:9px; line-height:1.55; }
+  .tabs { display:flex; flex-direction:column; gap:5px; }
+  button { background:#2a2438; color:var(--txt); border:1px solid #4a3f5a; border-radius:6px;
+    padding:7px 10px; font-size:12px; cursor:pointer; font-family:inherit; transition:.15s; text-align:left; }
+  button:hover { border-color:var(--accent); color:#fff; }
+  button.active { background:var(--accent); color:#0a1416; border-color:var(--accent); font-weight:bold; }
+  button small { display:block; font-size:9.5px; font-weight:normal; opacity:.75; margin-top:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:5px; margin-top:7px; }
+  .row button { flex:1; text-align:center; font-size:11px; padding:6px 7px; }
+  .lbl { font-size:9.5px; text-transform:uppercase; letter-spacing:1px; color:#8a7a90; margin-top:12px; }
+  #desc { font-size:11px; color:#c8b8c0; line-height:1.6; margin-top:9px;
+    border-top:1px solid #332b40; padding-top:9px; }
+  #desc b { color:var(--accent); font-weight:normal; }
+  .meta { font-size:10px; color:#9a8a98; line-height:1.6; margin-top:8px; }
+  input[type=range] { width:100%; margin:6px 0 0; accent-color:var(--accent); cursor:pointer; }
+  .note { font-size:9.5px; color:#7a6a80; line-height:1.5; margin-top:5px; }
+  #status { position:fixed; bottom:13px; left:14px; z-index:10; font-size:11px; color:#a89aa8;
+    background:rgba(28,24,38,.85); padding:7px 11px; border-radius:6px; }
+  #status b { color:var(--accent); }
+  #hint { position:fixed; bottom:13px; right:14px; z-index:10; font-size:10.5px; color:#7a6a80; text-align:right; line-height:1.6; }
+  #loading { position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+    background:var(--bg); z-index:50; color:var(--accent); font-size:13px; letter-spacing:2px; text-align:center; padding:20px; }
+  a { color:var(--accent); }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./three.module.js" } }
+</script>
+</head>
+<body>
+<div id="loading">ЗАГРУЗКА ДИОРАМЫ…</div>
+<div id="app"></div>
+<div id="hud">
+  <h1>БИО-АРХИТЕКТУРА УЛЬЯ · Ч.1</h1>
+  <div class="sub">Диорама применения · 4 структуры / 11 Java-моделей<br>
+    свечение циан #00FFFF · текстуры 64×64</div>
+  <div class="tabs" id="tabs"></div>
+  <div id="desc"></div>
+  <div class="lbl">Отображение</div>
+  <div class="row">
+    <button id="btn-glow" class="active">свечение</button>
+    <button id="btn-rotate" class="active">вращение</button>
+    <button id="btn-wire">каркас</button>
+    <button id="btn-liquid" class="active">сок</button>
+  </div>
+  <div class="lbl">Яркость свечения: <span id="glow-val">1.8</span></div>
+  <input type="range" id="glow-int" min="0" max="40" value="18">
+  <div class="lbl">Ракурс</div>
+  <div class="row">
+    <button data-view="hero" class="active">¾</button>
+    <button data-view="front">спереди</button>
+    <button data-view="top">сверху</button>
+    <button id="btn-reset">сброс</button>
+  </div>
+  <div class="meta" id="meta"></div>
+  <div class="note">Свечение блоков в jar требует клиентского хука (OptionalGlowLayer —
+    entity-only). Вьюер симулирует emissive-проход по _glowmask.png. См. хэндофф §4.</div>
+  <div class="note" style="margin-top:8px">Офлайн-рендер: <a href="../previews/diorama_chamber.png" target="_blank">PNG камеры</a>
+    · <a href="./blocks.html">тайлинг блоков</a> · <a href="./entity.html">витрина существ</a></div>
+</div>
+<div id="status">сцена: <b id="scene-name">—</b> · <span id="scene-count"></span></div>
+<div id="hint">ЛКМ — вращение · колесо — зум · ПКМ — панорама<br>1–5 — сцены · G — свечение · R — вращение</div>
+<script type="module" src="./hive.js"></script>
+</body>
+</html>

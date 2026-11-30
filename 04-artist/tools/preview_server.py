@@ -30,6 +30,7 @@ MODEL = sys.argv[2] if len(sys.argv) > 2 else "flesh_amalgam"
 # Панель превью открывает корень, поэтому точка входа = текущая сдача.
 ENTRY = ("/viewer/blocks.html" if MODEL == "blocks"
          else "/viewer/fx.html" if MODEL == "fx"
+         else "/viewer/hive.html" if MODEL == "hive"
          else "/viewer/entity.html?model=" + MODEL)
 
 
