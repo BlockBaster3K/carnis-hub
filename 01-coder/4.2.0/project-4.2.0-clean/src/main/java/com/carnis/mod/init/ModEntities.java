@@ -49,6 +49,11 @@ public final class ModEntities {
                     com.carnis.mod.entity.BroodLarvaEntity::new, MobCategory.MONSTER)
                     .sized(0.7F, 0.45F).clientTrackingRange(8).build("carnis:brood_larva"));
 
+    public static final RegistryObject<EntityType<com.carnis.mod.entity.CarnisSkystalkerEntity>> SKYSTALKER = ENTITY_TYPES.register(
+            "carnis_skystalker", () -> EntityType.Builder.<com.carnis.mod.entity.CarnisSkystalkerEntity>of(
+                    com.carnis.mod.entity.CarnisSkystalkerEntity::new, MobCategory.MONSTER)
+                    .sized(1.1F, 0.9F).clientTrackingRange(10).build("carnis:carnis_skystalker"));
+
     public static final RegistryObject<EntityType<com.carnis.mod.entity.BiomassMaggotEntity>> BIOMASS_MAGGOT =
             ENTITY_TYPES.register("biomass_maggot", () -> EntityType.Builder
                     .<com.carnis.mod.entity.BiomassMaggotEntity>of(com.carnis.mod.entity.BiomassMaggotEntity::new, MobCategory.MONSTER)

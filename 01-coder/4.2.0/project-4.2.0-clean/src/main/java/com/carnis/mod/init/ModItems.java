@@ -34,7 +34,11 @@ public final class ModItems {
     public static final RegistryObject<ForgeSpawnEggItem> PARASITIC_TENDRIL_SPAWN_EGG = ITEMS.register(
             "parasitic_tendril_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.PARASITIC_TENDRIL,
                     0xFFFFFF, 0xd8a178, new Item.Properties()));
+    public static final RegistryObject<ForgeSpawnEggItem> SKYSTALKER_SPAWN_EGG = ITEMS.register(
+            "skystalker_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.SKYSTALKER,
+                    0x6E3A2E, 0x00FFFF, new Item.Properties()));
     public static final RegistryObject<ForgeSpawnEggItem> HIVE_SENTINEL_SPAWN_EGG = ITEMS.register(
+
             "hive_sentinel_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.HIVE_SENTINEL,
                     0xFFFFFF, 0x99ca75, new Item.Properties()));
     public static final RegistryObject<ForgeSpawnEggItem> CEREBRAL_NEXUS_SPAWN_EGG = ITEMS.register(

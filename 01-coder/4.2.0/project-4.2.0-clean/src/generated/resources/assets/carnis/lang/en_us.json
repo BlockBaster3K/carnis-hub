@@ -619,5 +619,6 @@
   "block.carnis.rib_barricade": "Rib Barricade",
   "block.carnis.spore_tendrils": "Spore Tendrils",
   "block.carnis.spore_tendrils_plant": "Spore Tendrils (body)",
-  "death.attack.carnis_rib_barricade": "%1$s was shredded by a rib barricade"
+  "death.attack.carnis_rib_barricade": "%1$s was shredded by a rib barricade",
+  "entity.carnis.carnis_skystalker": "Skystalker"
 }

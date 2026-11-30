@@ -14,7 +14,8 @@ import java.util.*;
 /** Persisted, per-dimension position index. Only known positions are visited; no voxel scans. */
 public final class HiveNetwork extends SavedData {
     public enum Kind { INFECTION, EYE, POOL, PILLAR, MAW, ALL_SEEING_EYE, DOME, SPIRE, WHIP, HEART, REMAINS,
-                      SYNAPTIC_PYLON, INCUBATION_CRUCIBLE, RIB_BARRICADE }
+                      SYNAPTIC_PYLON, INCUBATION_CRUCIBLE, RIB_BARRICADE,
+                      SPORE_CANOPY }
     private final EnumMap<Kind, Map<Long, Set<Long>>> byChunk = new EnumMap<>(Kind.class);
     private final Set<UUID> deadSentinels = new HashSet<>();
     public HiveNetwork() { for (Kind k : Kind.values()) byChunk.put(k, new HashMap<>()); }
@@ -70,6 +71,8 @@ public final class HiveNetwork extends SavedData {
                 case SYNAPTIC_PYLON -> state.is(ModBlocks.SYNAPTIC_PYLON.get());
                 case INCUBATION_CRUCIBLE -> state.is(ModBlocks.INCUBATION_CRUCIBLE.get());
                 case RIB_BARRICADE -> state.is(ModBlocks.RIB_BARRICADE.get());
+                // SPORE_CANOPY блоком не привязан — регистрируется личинкой при сборке исполина.
+                case SPORE_CANOPY -> false;
             };
             if (matches && index.put(kind, pos, present)) {
                 index.setDirty();
@@ -193,6 +196,7 @@ public final class HiveNetwork extends SavedData {
                 case SYNAPTIC_PYLON -> state.is(ModBlocks.SYNAPTIC_PYLON.get());
                 case INCUBATION_CRUCIBLE -> state.is(ModBlocks.INCUBATION_CRUCIBLE.get());
                 case RIB_BARRICADE -> state.is(ModBlocks.RIB_BARRICADE.get());
+                case SPORE_CANOPY -> true;
             };
             if (!valid) { get(level).put(kind, p, false); get(level).setDirty(); continue; }
             double d = p.distSqr(pos); if (d < distance) { best = p; distance = d; }
@@ -243,6 +247,24 @@ public final class HiveNetwork extends SavedData {
     /** Статический фасад для движка распространения плоти. */
     public static boolean heartAlive(ServerLevel level) {
         return get(level).hasLiveHeart(level);
+    }
+
+    /** Зарегистрировать вершину Спорового Исполина (купол) в индексе Улья. */
+    public static void registerSporeCanopy(ServerLevel level, BlockPos core) {
+        HiveNetwork index = get(level);
+        if (index.put(Kind.SPORE_CANOPY, core.immutable(), true)) index.setDirty();
+    }
+
+    /** Удалить запись Исполина (купол разрушен/протух). @return true, если запись была. */
+    public static boolean removeSporeCanopy(ServerLevel level, BlockPos core) {
+        HiveNetwork index = get(level);
+        if (index.put(Kind.SPORE_CANOPY, core.immutable(), false)) { index.setDirty(); return true; }
+        return false;
+    }
+
+    /** Есть ли рядом с точкой купол Спорового Исполина. */
+    public static boolean sporeCanopyNear(ServerLevel level, BlockPos pos, int radius) {
+        return !get(level).positions(Kind.SPORE_CANOPY, pos, radius).isEmpty();
     }
 
     public static boolean shielded(ServerLevel level, BlockPos pos) {

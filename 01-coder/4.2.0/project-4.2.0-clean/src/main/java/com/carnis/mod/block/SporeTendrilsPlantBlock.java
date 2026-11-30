@@ -39,6 +39,7 @@ public class SporeTendrilsPlantBlock extends GrowingPlantBodyBlock {
     protected boolean canAttachTo(BlockState state) {
         return state.is(ModBlocks.LIVING_FLESH.get())
                 || state.is(ModBlocks.OSSIFIED_FLESH.get())
-                || state.is(ModBlocks.FIREPROOF_FLESH.get());
+                || state.is(ModBlocks.FIREPROOF_FLESH.get())
+                || state.is(ModBlocks.FLESH_BULB.get());
     }
 }

@@ -90,6 +90,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.FLESH_AMALGAM_SPAWN_EGG.get());
                         output.accept(ModItems.FLESHBORN_SPAWN_EGG.get());
                         output.accept(ModItems.HIVE_SENTINEL_SPAWN_EGG.get());
+                        output.accept(ModItems.SKYSTALKER_SPAWN_EGG.get());
                         output.accept(ModItems.CEREBRAL_NEXUS_SPAWN_EGG.get());
                         // Existing additional items remain accessible.
                         output.accept(ModItems.INFECTED_SPIDER_SPAWN_EGG.get());

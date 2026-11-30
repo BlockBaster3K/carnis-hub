@@ -619,5 +619,6 @@
   "block.carnis.rib_barricade": "Рёберный бастион",
   "block.carnis.spore_tendrils": "Споровые жгуты",
   "block.carnis.spore_tendrils_plant": "Споровые жгуты (сегмент)",
-  "death.attack.carnis_rib_barricade": "%1$s искромсали рёберным бастионом"
+  "death.attack.carnis_rib_barricade": "%1$s искромсали рёберным бастионом",
+  "entity.carnis.carnis_skystalker": "Небокрыл Улья"
 }

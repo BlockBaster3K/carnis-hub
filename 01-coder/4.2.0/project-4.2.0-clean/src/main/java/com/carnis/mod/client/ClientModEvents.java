@@ -40,6 +40,7 @@ public final class ClientModEvents {
         event.registerEntityRenderer(ModEntities.CEREBRAL_NEXUS.get(), com.carnis.mod.client.renderer.CerebralNexusRenderer::new);
         event.registerEntityRenderer(ModEntities.BIOMASS_MAGGOT.get(), com.carnis.mod.client.renderer.BiomassMaggotRenderer::new);
         event.registerEntityRenderer(ModEntities.BROOD_LARVA.get(), com.carnis.mod.client.renderer.BroodLarvaRenderer::new);
+        event.registerEntityRenderer(ModEntities.SKYSTALKER.get(), com.carnis.mod.client.renderer.CarnisSkystalkerRenderer::new);
         event.registerEntityRenderer(ModEntities.PARASITIC_TENDRIL.get(), com.carnis.mod.client.renderer.ParasiticTendrilRenderer::new);
         event.registerEntityRenderer(ModEntities.INFECTED_ZOMBIE.get(), com.carnis.mod.client.renderer.InfectedZombieRenderer::new);
         event.registerEntityRenderer(ModEntities.INFECTED_SKELETON.get(), com.carnis.mod.client.renderer.InfectedSkeletonRenderer::new);

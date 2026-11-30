@@ -34,6 +34,7 @@ public final class ModEntityEvents {
         event.put(ModEntities.CEREBRAL_NEXUS.get(), com.carnis.mod.entity.CerebralNexusEntity.createAttributes().build());
         event.put(ModEntities.BIOMASS_MAGGOT.get(), com.carnis.mod.entity.BiomassMaggotEntity.createAttributes().build());
         event.put(ModEntities.BROOD_LARVA.get(), com.carnis.mod.entity.BroodLarvaEntity.createAttributes().build());
+        event.put(ModEntities.SKYSTALKER.get(), com.carnis.mod.entity.CarnisSkystalkerEntity.createAttributes().build());
         event.put(ModEntities.PARASITIC_TENDRIL.get(), com.carnis.mod.entity.ParasiticTendrilEntity.createAttributes().build());
         event.put(ModEntities.INFECTED_ZOMBIE.get(), InfectedZombieEntity.createAttributes().build());
         event.put(ModEntities.INFECTED_SKELETON.get(), InfectedSkeletonEntity.createAttributes().build());

@@ -209,6 +209,7 @@ public final class GastricBasins {
 
         // Та же купель — источник Плоторождённых (обычная единица Улья, часто).
         FleshbornBirths.onBasinDigestion(server, basin);
+        SkystalkerBirths.onBasinDigestion(server, basin);
     }
 
     /**
