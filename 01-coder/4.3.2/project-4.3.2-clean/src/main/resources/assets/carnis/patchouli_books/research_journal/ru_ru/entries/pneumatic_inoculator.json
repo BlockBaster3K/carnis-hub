@@ -1,0 +1,17 @@
+{
+  "name": "Пневмоинокулятор",
+  "category": "carnis:biotechnology",
+  "icon": "carnis:pneumatic_inoculator",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Дротик несёт вирусный штамм или очищающий состав. На расстоянии учитывайте падение снаряда и укрытия; магазин расходует подходящие дротики. Очищающий состав снижает заражение игрока на 35."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "carnis:pneumatic_inoculator"
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

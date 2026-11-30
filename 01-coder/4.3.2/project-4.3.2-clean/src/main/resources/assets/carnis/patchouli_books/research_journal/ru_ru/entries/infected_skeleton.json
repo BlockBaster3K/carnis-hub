@@ -1,0 +1,13 @@
+{
+  "name": "Заражённый скелет",
+  "category": "carnis:aberrations",
+  "icon": "carnis:infected_skeleton_spawn_egg",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Костяной серп заменяет оружие. Проросший нерв и ядро в рёбрах излучают красный свет; удар лезвием может задеть соседние цели. 28 здоровья и 4,5 урона. Не принимать пустую глазницу за отсутствие зрения."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

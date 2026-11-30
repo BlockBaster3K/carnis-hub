@@ -1,0 +1,21 @@
+{
+  "name": "Заражённый крипер",
+  "category": "carnis:aberrations",
+  "icon": "carnis:infected_creeper_spawn_egg",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Раздутые мешки колышутся до разрыва. Вместо обычного взрыва он выбрасывает споры, травит живых и оставляет жилы на прочных гранях. Признак детонации — бешеное дрожание нервных усиков. 24 здоровья."
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "carnis:textures/patchouli/entity_infected_creeper.jpg"
+      ],
+      "border": true,
+      "title": "Перед разрывом."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}
