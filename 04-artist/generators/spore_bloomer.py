@@ -7,8 +7,8 @@
 купол-венчик с пульсирующим споровым ядром и лепестками-клапанами.
 
 Канон: format_version 1.12.0 (per-face UV), тексель 1:1, палитра Carnis Flesh Ramp.
-Свечение СТРОГО Р-3 #FF5C39 (ТЗ): жерло vent_chimney, швы желёз, кончики усов —
-это НЕ-нервное свечение (споровый выброс/жар), разрешённое PALETTE.md §0.
+Свечение СТРОГО ЦИАН #00FFFF (Директор, ревизия): жерло vent_chimney, швы желёз,
+кончики усов — единый циан-стандарт Улья (PALETTE.md §0), как у прочей флоры/узлов.
 Габариты: подошва ≤16×16 (1 блок, Y=0), высота ~60 вокселей; купол нависает.
 Бюджет: 42–52 куба. D5-чистая геометрия (0 видимых пар + 0 мёртвых кубов).
 
@@ -31,7 +31,7 @@ import geo_render as gr            # noqa: E402
 
 NAME = "spore_bloomer"
 W = H = 64
-R3 = (255, 92, 57)                 # ТЗ: свечение строго Р-3 (не-нервное)
+CYAN = (0, 255, 255)                 # Директор: свечение строго циан #00FFFF (стандарт Улья)
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONTB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
@@ -104,12 +104,12 @@ CUBES = [
     ("spore_core_bulb", [-3, 40, -3],    [6, 5, 6], 0.0,  "bulb", ""),
     ("spore_core_bulb", [-3.5, 44, -3.5],[7, 5, 7], 0.02, "bulb", ""),
     ("spore_core_bulb", [-2.5, 48.5, -2.5],[5, 4, 5],0.02,"bulb", ""),
-    # gland_lobe_1..4 — дольки споровых желёз (швы светятся Р-3)
+    # gland_lobe_1..4 — дольки споровых желёз (швы светятся циан)
     ("gland_lobe_1", [-4.5, 44, -1.5],[2, 4, 3], 0.03, "gland", "gland_seam"),
     ("gland_lobe_2", [2.5, 44, -1.5], [2, 4, 3], 0.03, "gland", "gland_seam"),
     ("gland_lobe_3", [-1.5, 44, -4.5],[3, 4, 2], 0.03, "gland", "gland_seam"),
     ("gland_lobe_4", [-1.5, 44, 2.5], [3, 4, 2], 0.03, "gland", "gland_seam"),
-    # vent_chimney — жерло выброса (Y52.5–60), светится Р-3
+    # vent_chimney — жерло выброса (Y52.5–60), светится циан
     ("vent_chimney", [-1.5, 52.5, -1.5],[3, 6, 3], 0.0,  "vent", "vent_glow"),
     ("vent_chimney", [-2, 58, -2],      [4, 2, 4], 0.02, "vent", "vent_glow"),
     # canopy petals — лепестки купола (base→tip), нависают
@@ -121,7 +121,7 @@ CUBES = [
     ("canopy_petal_w_tip", [-10, 40.5, -2.5],[3, 1, 5],0.0,"petal", ""),
     ("canopy_petal_e",     [3.5, 39, -3],  [4, 1, 6], 0.0, "petal", ""),
     ("canopy_petal_e_tip", [7, 40.5, -2.5],[3, 1, 5], 0.0, "petal", ""),
-    # hanging_filaments — 4 свисающих уса (кончики светятся Р-3)
+    # hanging_filaments — 4 свисающих уса (кончики светятся циан)
     ("hanging_filament_1",     [2.5, 30.5, 2.5],[1, 8, 1], 0.0, "filament", ""),
     ("hanging_filament_1_tip", [2.5, 26.5, 2.5],[1, 4, 1], 0.0, "filament", "fil_tip"),
     ("hanging_filament_2",     [-3.5, 30.5, 2.5],[1, 8, 1],0.0, "filament", ""),
@@ -222,16 +222,16 @@ def paint(cubes, uvmap):
                         t -= 0.16 * vn
                     tone[py, px] = max(0.0, min(1.0, t))
                     rampid[py, px] = rid
-                    # Р-3 свечение (ТЗ): жерло, швы желёз, кончики усов
+                    # ЦИАН-свечение (Директор): жерло, швы желёз, кончики усов
                     if tag == "vent_glow":
                         if f == "up" or (f in ("north", "south", "east", "west") and yy < max(1, h * 0.5)):
-                            gp[px, py] = R3 + (255,)
+                            gp[px, py] = CYAN + (255,)
                     elif tag == "gland_seam":
                         if f in ("north", "south", "east", "west") and (xx < 1 or xx >= w - 1):
-                            gp[px, py] = R3 + (255,)
+                            gp[px, py] = CYAN + (255,)
                     elif tag == "fil_tip":
                         if f == "down" or (f in ("north", "south", "east", "west") and yy >= h - 2):
-                            gp[px, py] = R3 + (255,)
+                            gp[px, py] = CYAN + (255,)
     tex = F.flesh_tex(tone, rampid, W, H, names=rnames)
     return tex, glow
 
@@ -415,12 +415,12 @@ def build_previews(bones, cubes, tex, glow, anim):
         d1.paste(im.convert("RGB"), (i * S, 28))
         dr.text((i * S + 6, 28 + S + 4), f"yaw {i*45}°", font=font(12), fill=(200, 190, 192))
     y2 = 28 + S + 28
-    for x, lab, im in ((0, "диффуз 64×64", atlas), (268, "глоумаска Р-3 #FF5C39", gmask),
+    for x, lab, im in ((0, "диффуз 64×64", atlas), (268, "глоумаска ЦИАН #00FFFF", gmask),
                        (536, "ядро + жерло (зум)", core_im)):
         d1.paste(im.convert("RGB"), (x, y2))
         dr.text((x + 4, y2 + 258), lab, font=font(13), fill=(210, 200, 202))
     dr.text((10, H1 - 18), "42 куба · 26 костей · 60 вокселей (3.75 бл) · подошва 1×1 · "
-            "D5=0/0 · Carnis Flesh Ramp · свечение Р-3 (жерло/железы/усики)",
+            "D5=0/0 · Carnis Flesh Ramp · свечение ЦИАН (жерло/железы/усики)",
             font=font(12), fill=(150, 140, 145))
     d1.save(pv / f"{NAME}_preview.png")
     # ── Дашборд 2: раскрытие купола (spore_eruption) + idle + death ──
@@ -474,7 +474,7 @@ def pack_deliverable():
             zi.external_attr = 0o644 << 16
             z.writestr(zi, src.read_bytes())
         man = (f"spore_bloomer | BlockEntity/GeckoLib | 42 cubes | 64x64 per-face UV | "
-               f"height ~60 vox | footprint 1x1 | glow R-3 #FF5C39 (vent/glands/filaments) | "
+               f"height ~60 vox | footprint 1x1 | glow CYAN #00FFFF (vent/glands/filaments) | "
                f"clips: idle 3.5s loop, spore_eruption 2.0s, death 1.5s | D5=0/0\n")
         zi = zipfile.ZipInfo("MANIFEST.txt", date_time=fixed)
         z.writestr(zi, man.encode("utf-8"))
@@ -542,7 +542,7 @@ def main():
                     contract_ok = False
     print(f"анимации: {list(anim['animations'])}, 20fps/loop контракт: {'OK' if contract_ok else 'FAIL'}")
     ok = (not overflow) and over == 0 and not visible and not dead and \
-        gop == {R3} and set(alphas) <= {0, 255} and len(cnt) >= 24 and contract_ok
+        gop == {CYAN} and set(alphas) <= {0, 255} and len(cnt) >= 24 and contract_ok
     # превью-дашборды + пакет сдачи
     p1, p2 = build_previews(bones, cubes, tex, glow, anim)
     print(f"превью: {p1.name}, {p2.name}")

@@ -2336,10 +2336,10 @@
    ],
    "box_uv": false,
    "glow": true,
-   "glow_color": "#FF5C39",
+   "glow_color": "#00FFFF",
    "glow_px": 241,
    "glow_colors": [
-    "#FF5C39"
+    "#00FFFF"
    ],
    "clips": [
     {
