@@ -14,5 +14,8 @@
   "item_render_order": [
     "cutout",
     "glow"
-  ]
+  ],
+  "textures": {
+    "particle": "carnis:block/rib_barricade_post"
+  }
 }

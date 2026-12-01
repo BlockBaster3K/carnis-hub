@@ -94,6 +94,22 @@ public final class SporeSproutBlock extends BushBlock implements EntityBlock {
             level.addParticle(ParticleTypes.CRIMSON_SPORE,
                     pos.getX() + random.nextDouble(), pos.getY() + .4D, pos.getZ() + random.nextDouble(), 0, .01D, 0);
         }
+        // 4.4.0: если из этого ростка вырос Споровый Исполин — жерло купола
+        // непрерывно выдыхает миазму и дрейфующие споры.
+        if (level.isClientSide && level.getBlockEntity(pos) instanceof SporeSproutBlockEntity sprout && sprout.isCanopy()) {
+            double ventX = pos.getX() + 0.5D, ventY = pos.getY() + SporeSproutBlockEntity.CANOPY_VENT_DY + 0.15D,
+                    ventZ = pos.getZ() + 0.5D;
+            if (random.nextInt(2) == 0) {
+                level.addParticle(ModParticles.MIASMA_CLOUD.get(),
+                        ventX + (random.nextDouble() - 0.5D) * 0.35D, ventY, ventZ + (random.nextDouble() - 0.5D) * 0.35D,
+                        (random.nextDouble() - 0.5D) * 0.012D, 0.028D + random.nextDouble() * 0.02D, (random.nextDouble() - 0.5D) * 0.012D);
+            }
+            if (random.nextInt(3) == 0) {
+                level.addParticle(ModParticles.SPORE_DRIFT.get(),
+                        ventX + (random.nextDouble() - 0.5D) * 0.5D, ventY + 0.2D, ventZ + (random.nextDouble() - 0.5D) * 0.5D,
+                        (random.nextDouble() - 0.5D) * 0.05D, 0.02D + random.nextDouble() * 0.02D, (random.nextDouble() - 0.5D) * 0.05D);
+            }
+        }
     }
 
     @Override

@@ -132,6 +132,10 @@ public final class ClientModEvents {
                 com.carnis.mod.client.particle.BiomassSparkParticle.Provider::new);
         event.registerSpriteSet(com.carnis.mod.init.ModParticles.PURIFIER_FLAME.get(),
                 com.carnis.mod.client.particle.BiomassSparkParticle.Provider::new);
+        event.registerSpriteSet(com.carnis.mod.init.ModParticles.MIASMA_CLOUD.get(),
+                com.carnis.mod.client.particle.MiasmaCloudParticle.Provider::new);
+        event.registerSpriteSet(com.carnis.mod.init.ModParticles.SPORE_DRIFT.get(),
+                com.carnis.mod.client.particle.SporeDriftParticle.Provider::new);
     }
 
     @SubscribeEvent

@@ -17,6 +17,14 @@ public final class ModParticles {
     public static final RegistryObject<SimpleParticleType> PURIFIER_FLAME =
             PARTICLES.register("purifier_flame", () -> new SimpleParticleType(false));
 
+    /** Жерло Спорового Исполина: медленный подъём плотной миазмы. */
+    public static final RegistryObject<SimpleParticleType> MIASMA_CLOUD =
+            PARTICLES.register("miasma_cloud", () -> new SimpleParticleType(false));
+
+    /** Жерло Спорового Исполина: вяло дрейфующая спора. */
+    public static final RegistryObject<SimpleParticleType> SPORE_DRIFT =
+            PARTICLES.register("spore_drift", () -> new SimpleParticleType(false));
+
     private ModParticles() { }
 
     public static void register(IEventBus bus) {

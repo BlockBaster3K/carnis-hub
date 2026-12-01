@@ -345,37 +345,43 @@ public final class BroodLarvaEntity extends Monster implements GeoEntity, Hivemi
                                            @Nullable java.util.List<BlockPos> organs) {
         if (!server.hasChunkAt(sprout)) return false;
         if (!server.getBlockState(sprout).is(ModBlocks.SPORE_SPROUT.get())) return false;
-        // Ствол 2×2, шесть уровней (уровень ростка + пять выше).
-        for (int dy = 0; dy <= 5; dy++) {
+        // Ствол 2×2 (уровень 1..5) со сквозным полым каналом 1×1 строго по оси ростка
+        // (клетка (0, dy, 0) остаётся открытой от ростка до жерла).
+        for (int dy = 1; dy <= 5; dy++) {
             for (int dx = 0; dx <= 1; dx++) {
                 for (int dz = 0; dz <= 1; dz++) {
                     BlockPos cell = sprout.offset(dx, dy, dz);
                     if (!server.hasChunkAt(cell)) return false;
-                    if (cell.equals(sprout)) continue; // росток — исходный блок
                     BlockState st = server.getBlockState(cell);
-                    if (!(st.is(ModBlocks.LIVING_FLESH.get()) || st.isAir() || st.canBeReplaced())) return false;
+                    if (dx == 0 && dz == 0) {
+                        // Воздуховод канала: только открытая клетка.
+                        if (!isAirOrReplaceable(server, cell)) return false;
+                    } else if (!(st.is(ModBlocks.LIVING_FLESH.get()) || st.isAir() || st.canBeReplaced())) {
+                        return false;
+                    }
                 }
             }
         }
-        // Шапка: 5×5 на dy+6, 3×3 на dy+7, макушка 1×1 на dy+8.
-        for (int dx = -2; dx <= 2; dx++) {
-            for (int dz = -2; dz <= 2; dz++) {
-                BlockPos cell = sprout.offset(dx, 6, dz);
-                if (!server.hasChunkAt(cell) || !isAirOrReplaceable(server, cell)) return false;
+        // Чаша: кольцо 5×5 на dy+6 и dy+7 (периметр — плоть; центр 3×3 открыт — жерло).
+        for (int dy : new int[]{6, 7}) {
+            for (int dx = -2; dx <= 2; dx++) {
+                for (int dz = -2; dz <= 2; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != 2) continue; // только периметр
+                    BlockPos cell = sprout.offset(dx, dy, dz);
+                    if (!server.hasChunkAt(cell) || !isAirOrReplaceable(server, cell)) return false;
+                }
+            }
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    BlockPos cell = sprout.offset(dx, dy, dz);
+                    if (!server.hasChunkAt(cell) || !isAirOrReplaceable(server, cell)) return false;
+                }
             }
         }
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dz = -1; dz <= 1; dz++) {
-                BlockPos cell = sprout.offset(dx, 7, dz);
-                if (!server.hasChunkAt(cell) || !isAirOrReplaceable(server, cell)) return false;
-            }
-        }
-        if (!isAirOrReplaceable(server, sprout.offset(0, 8, 0))) return false;
-        // Свисание споровых жгутов по периметру шапки (dy+5).
-        for (int dx = -2; dx <= 2; dx++) {
-            for (int dz = -2; dz <= 2; dz++) {
-                if (Math.max(Math.abs(dx), Math.abs(dz)) != 2) continue;
-                BlockPos cell = sprout.offset(dx, 5, dz);
+        // Макушка (dy+8): зубцы по углам, центр открыт — жерло уходит в ростк.
+        for (int dx = -2; dx <= 2; dx += 4) {
+            for (int dz = -2; dz <= 2; dz += 4) {
+                BlockPos cell = sprout.offset(dx, 8, dz);
                 if (!server.hasChunkAt(cell) || !isAirOrReplaceable(server, cell)) return false;
             }
         }
@@ -485,7 +491,10 @@ public final class BroodLarvaEntity extends Monster implements GeoEntity, Hivemi
                 if (!server.hasChunkAt(cell)) return false;
                 boolean isCenter = dx == 0 && dz == 0;
                 BlockState ring = server.getBlockState(cell);
-                if (!isCenter && !(ring.is(ModBlocks.LIVING_FLESH.get()) || ring.is(ModBlocks.PUSTULE_CLUSTER.get()))) {
+                // Кольцо: плоть/пустула, либо заменяемая флора (росток/мох/трава) —
+                // котёл «вырастает» из скопления и поглощает флору вокруг себя.
+                if (!isCenter && !(ring.is(ModBlocks.LIVING_FLESH.get()) || ring.is(ModBlocks.PUSTULE_CLUSTER.get()))
+                        && !ring.canBeReplaced()) {
                     return false;
                 }
                 if (!server.getBlockState(cell.below()).isSolidRender(server, cell.below())) return false;
@@ -621,46 +630,58 @@ public final class BroodLarvaEntity extends Monster implements GeoEntity, Hivemi
                         0.25D, 0.4D, 0.25D, 0.03D);
             }
             case SPORE_CANOPY -> {
-                // Споровый Исполин (ТЗ 2026-11-30, заказчик): мощный полый
-                // ствол 2×2 из живой плоти (6 блоков), шапка 5×5/3×3/1 из
-                // мясных луковиц, с периметра свисают споровые жгуты.
+                // Споровый Исполин (ТЗ заказчика 2026-12-01): росток не исчезает,
+                // а вырастает в мощную конструкцию. Ствол 2×2 из живой плоти
+                // (5 уровней) со сквозным полым каналом 1×1 строго по оси
+                // ростка; вершина — чаша/купол 5×5 из плоти (два ряда по
+                // периметру), по углам dy+8 — зубцы; центр чаши и ствола
+                // остаётся открытым жерлом, сквозь которое виден свечащийся
+                // росток. Без луковиц и жгутов наверху — стены и вершина чистые.
                 // Регистрируется в индексе Улья как купол (аэродром
                 // Небокрылов, ПВО-купол от стрел, удушение без защиты).
                 for (int dx = 0; dx <= 1; dx++) {
                     for (int dz = 0; dz <= 1; dz++) {
-                        for (int dy = 0; dy <= 5; dy++) {
+                        for (int dy = 1; dy <= 5; dy++) {
+                            if (dx == 0 && dz == 0) continue; // сквозной канал 1×1 — ось исполина
                             setIfReplaceable(server, pos.offset(dx, dy, dz),
                                     ModBlocks.LIVING_FLESH.get().defaultBlockState());
                         }
                     }
                 }
-                server.setBlockAndUpdate(pos, ModBlocks.LIVING_FLESH.get().defaultBlockState());
-                BlockState bulb = ModBlocks.FLESH_BULB.get().defaultBlockState()
-                        .setValue(com.carnis.mod.block.FleshBulbBlock.HANGING, false);
-                for (int dx = -2; dx <= 2; dx++) {
-                    for (int dz = -2; dz <= 2; dz++) {
-                        setIfReplaceable(server, pos.offset(dx, 6, dz), bulb);
+                // Чаша: периметр 5×5, два ряда (dy+6..dy+7); центр 3×3 — открытое жерло.
+                BlockState flesh = ModBlocks.LIVING_FLESH.get().defaultBlockState();
+                for (int dy : new int[]{6, 7}) {
+                    for (int dx = -2; dx <= 2; dx++) {
+                        for (int dz = -2; dz <= 2; dz++) {
+                            if (Math.max(Math.abs(dx), Math.abs(dz)) == 2) {
+                                setIfReplaceable(server, pos.offset(dx, dy, dz), flesh);
+                            }
+                            // Центр 3×3 чаши не трогаем — жерло держится на валидации площадки.
+                        }
                     }
                 }
-                for (int dx = -1; dx <= 1; dx++) {
-                    for (int dz = -1; dz <= 1; dz++) {
-                        setIfReplaceable(server, pos.offset(dx, 7, dz), bulb);
+                // Зубцы чаши по углам — чистая вершина 5×5.
+                for (int dx = -2; dx <= 2; dx += 4) {
+                    for (int dz = -2; dz <= 2; dz += 4) {
+                        setIfReplaceable(server, pos.offset(dx, 8, dz), flesh);
                     }
                 }
-                setIfReplaceable(server, pos.offset(0, 8, 0), bulb);
-                // Свисающие жгуты по периметру шапки (head-блоки, AGE 0).
-                for (int dx = -2; dx <= 2; dx++) {
-                    for (int dz = -2; dz <= 2; dz++) {
-                        if (Math.max(Math.abs(dx), Math.abs(dz)) != 2) continue;
-                        setIfReplaceable(server, pos.offset(dx, 5, dz),
-                                ModBlocks.SPORE_TENDRILS.get().defaultBlockState());
-                    }
+                // Канал 1×1 внутри ствола остаётся открытым; сам росток — основание исполина.
+                if (server.getBlockEntity(pos) instanceof com.carnis.mod.block.entity.SporeSproutBlockEntity sprout) {
+                    sprout.setCanopy(true);
                 }
                 // Вершина исполина — индексу Улья (охотятся Небокрылы, работает купол).
                 com.carnis.mod.world.HiveNetwork.registerSporeCanopy(server, pos.offset(0, 8, 0));
                 server.sendParticles(ModParticles.BIOMASS_SPARK.get(),
-                        pos.getX() + 0.5D, pos.getY() + 6.0D, pos.getZ() + 0.5D, 30,
+                        pos.getX() + 0.5D, pos.getY() + 6.5D, pos.getZ() + 0.5D, 30,
                         0.8D, 1.0D, 0.8D, 0.04D);
+                // Выдох жерла при рождении: миазма и споры.
+                server.sendParticles(com.carnis.mod.init.ModParticles.MIASMA_CLOUD.get(),
+                        pos.getX() + 0.5D, pos.getY() + 8.2D, pos.getZ() + 0.5D, 12,
+                        0.35D, 0.25D, 0.35D, 0.03D);
+                server.sendParticles(com.carnis.mod.init.ModParticles.SPORE_DRIFT.get(),
+                        pos.getX() + 0.5D, pos.getY() + 8.4D, pos.getZ() + 0.5D, 16,
+                        0.45D, 0.3D, 0.45D, 0.05D);
             }
             case PYLON -> {
                 // Мох → Синаптический пилон ровно 4 блока (BASE/LOWER/UPPER/CROWN),
@@ -704,6 +725,9 @@ public final class BroodLarvaEntity extends Monster implements GeoEntity, Hivemi
                     for (int dz = -1; dz <= 1; dz++) {
                         if (dx == 0 && dz == 0) continue;
                         BlockPos cell = pos.offset(dx, 0, dz);
+                        // Не затираем несменяемые блоки/контейнеры: только плоть/пустула/флора.
+                        BlockState target = server.getBlockState(cell);
+                        if (!target.canBeReplaced() && !target.is(ModBlocks.LIVING_FLESH.get())) continue;
                         var crucible = ModBlocks.INCUBATION_CRUCIBLE.get().defaultBlockState();
                         if (Math.abs(dx) == 1 && Math.abs(dz) == 1) {
                             // Углы: SE→east, SW→south, NW→west, NE→north (Таблица Artist §2.3).

@@ -43,6 +43,16 @@ public final class FleshBulbEmissiveBaker {
     private static final float TEX = 32.0F;
     private static final String[] FACES = {"up", "down", "north", "south", "east", "west"};
 
+    private static final ResourceLocation EMISSIVE_HANG =
+            new ResourceLocation(CarnisMod.MOD_ID, "textures/block/flesh_bulb_e.png");
+    private static final ResourceLocation EMISSIVE_FLOOR =
+            new ResourceLocation(CarnisMod.MOD_ID, "textures/block/flesh_bulb_floor_e.png");
+
+    /** Эмиссив-атлас для варианта модели (hanging → flesh_bulb_e, floor → flesh_bulb_floor_e). */
+    public static ResourceLocation emissiveTexture(boolean hanging) {
+        return hanging ? EMISSIVE_HANG : EMISSIVE_FLOOR;
+    }
+
     private static ResourceManager cachedManager;
     private static boolean resolved;
     private static float[][] hanging;

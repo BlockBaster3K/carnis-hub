@@ -15,17 +15,18 @@ import net.minecraft.resources.ResourceLocation;
 
 /**
  * Циан-шов Луковицы (§3.16 мастер-оверхолла): статичная модель художника
- * остаётся MODEL-шейпом, поверх неё этот BER дорисовывает атлас
- * {@code block/flesh_bulb_e.png} (прозрачный фон, 17 циан-пикселей) в полный
- * яркость — шов светится в темноте. Геометрия печётся в рантайме из тех же
+ * остаётся MODEL-шейпом, поверх неё этот BER дорисовывает атлас варианта
+ * ({@code flesh_bulb_e.png} / {@code flesh_bulb_floor_e.png}, прозрачный фон,
+ * вертикальный шов 2 px) в полный яркость — шов светится в темноте. Геометрия печётся в рантайме из тех же
  * JSON-моделей, что и сам блок (см. {@link FleshBulbEmissiveBaker}), поэтому
  * шов физически не может «отстать» от модели: совпадают элементы, фейсы и
  * мировой трансформ блока, смещение наружу +0.0025 (как в схеме шва).
  */
 public final class FleshBulbEmissiveRenderer implements BlockEntityRenderer<FleshBulbBlockEntity> {
-    private static final ResourceLocation EMISSIVE =
-            new ResourceLocation(CarnisMod.MOD_ID, "textures/block/flesh_bulb_e.png");
-    private static final RenderType TYPE = RenderType.entityTranslucent(EMISSIVE);
+    private static final RenderType TYPE_HANG = RenderType.entityTranslucent(
+            FleshBulbEmissiveBaker.emissiveTexture(true));
+    private static final RenderType TYPE_FLOOR = RenderType.entityTranslucent(
+            FleshBulbEmissiveBaker.emissiveTexture(false));
 
     public FleshBulbEmissiveRenderer(BlockEntityRendererProvider.Context context) { }
 
@@ -36,7 +37,7 @@ public final class FleshBulbEmissiveRenderer implements BlockEntityRenderer<Fles
         boolean pulsing = be.getBlockState().getValue(FleshBulbBlock.PULSING);
         float[][] quads = FleshBulbEmissiveBaker.quads(hanging, pulsing);
         if (quads.length == 0) return;
-        VertexConsumer out = buffers.getBuffer(TYPE);
+        VertexConsumer out = buffers.getBuffer(hanging ? TYPE_HANG : TYPE_FLOOR);
         var matrix = pose.last().pose();
         var normal = pose.last().normal();
         for (float[] quad : quads) {
