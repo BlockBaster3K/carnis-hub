@@ -12,9 +12,11 @@
 
 Стейджинг в `01-coder/4.5.0/project-4.5.0-clean/` на базе 4.4.0 (mod_version 4.4.0→4.5.0).
 **ВЫПУЩЕНО 2026-12-01** по прямой команде владельца («Сделай релиз, я пока что протещу то, что есть. И отправь потом ссылку»):
-пакет → CI `build-jar` → тег `v4.5.0` → GitHub Release `carnis-4.5.0.jar`
-(https://github.com/BlockBaster3K/carnis-hub/releases/tag/v4.5.0).
-**В игре НЕ проверялось.**
+пакет → CI `build-jar` (run 46661032966 ✓) → CI закоммитил jar в `main` (`0f788b1`),
+тег `v4.5.0` → GitHub Release `carnis-4.5.0.jar` (31 890 486 Б, sha256
+`defe5bcf0ed148bd171f1e86c2d7550af627be25ea373f594609a4f2124185bd`) ·
+https://github.com/BlockBaster3K/carnis-hub/releases/tag/v4.5.0
+R14 ✓ (jar против принятого пакета). **В игре НЕ проверялось.**
 Владелец: «Новые блоки до сих пор не добавлены» — добавлены 5 блоков по списку:
 
 - **игрок/мир:** `calcified_stone` — Окаменевшая Порода (пещерный камень; кирка,
