@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "minecraft:player"
+  ],
+  "slots": [
+    "head",
+    "legs",
+    "body",
+    "feet",
+    "back"
+  ],
+  "replace": false
+}

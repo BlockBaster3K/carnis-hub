@@ -1,0 +1,30 @@
+{
+  "parent": "carnis:serum_used",
+  "display": {
+    "icon": {
+      "item": "carnis:antibiotics"
+    },
+    "title": {
+      "translate": "advancements.carnis.antibiotics_used.title"
+    },
+    "description": {
+      "translate": "advancements.carnis.antibiotics_used.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "antibiotics_used": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "carnis:antibiotics"
+          ]
+        }
+      }
+    }
+  }
+}

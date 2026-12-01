@@ -1,0 +1,17 @@
+{
+  "name": "Био-очиститель",
+  "category": "carnis:biotechnology",
+  "icon": "carnis:bio_purifier",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Поток огня стерилизует живую и окостеневшую плоть, оставляя обугленную ткань. Термический удар обычно влияет на заражённый участок. Действующий нервный столп блокирует новый термошок."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "carnis:bio_purifier"
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

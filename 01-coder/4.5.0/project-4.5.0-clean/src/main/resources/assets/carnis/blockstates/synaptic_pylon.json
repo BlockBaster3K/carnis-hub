@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=base": {
+      "model": "carnis:block/pylon_base"
+    },
+    "part=lower": {
+      "model": "carnis:block/pylon_lower"
+    },
+    "part=upper": {
+      "model": "carnis:block/pylon_upper"
+    },
+    "part=crown": {
+      "model": "carnis:block/pylon_crown"
+    }
+  }
+}
