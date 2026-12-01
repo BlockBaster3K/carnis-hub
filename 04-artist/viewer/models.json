@@ -2316,6 +2316,54 @@
    "format": "1.12.0"
   },
   {
+   "name": "spore_bloomer",
+   "cubes": 42,
+   "bones": 26,
+   "atlas": [
+    64,
+    64
+   ],
+   "height": 3.76,
+   "size": [
+    1.25,
+    3.76,
+    1.25
+   ],
+   "center": [
+    0.23,
+    30.06,
+    0.23
+   ],
+   "box_uv": false,
+   "glow": true,
+   "glow_color": "#FF5C39",
+   "glow_px": 241,
+   "glow_colors": [
+    "#FF5C39"
+   ],
+   "clips": [
+    {
+     "key": "animation.spore_bloomer.idle",
+     "name": "idle",
+     "length": 3.5,
+     "loop": true
+    },
+    {
+     "key": "animation.spore_bloomer.spore_eruption",
+     "name": "spore_eruption",
+     "length": 2.0,
+     "loop": false
+    },
+    {
+     "key": "animation.spore_bloomer.death",
+     "name": "death",
+     "length": 1.5,
+     "loop": false
+    }
+   ],
+   "format": "1.12.0"
+  },
+  {
    "name": "spore_sprout",
    "cubes": 8,
    "bones": 9,
