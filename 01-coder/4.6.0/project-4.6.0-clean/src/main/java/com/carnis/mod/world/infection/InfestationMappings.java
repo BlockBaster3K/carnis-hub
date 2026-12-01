@@ -7,6 +7,12 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.registries.ForgeRegistries;
 
+import com.carnis.mod.config.CarnisConfig;
+import com.carnis.mod.world.CarnisWorldData;
+import net.minecraft.util.RandomSource;
+
+import javax.annotation.Nullable;
+
 /**
  * Семейства блоков для заражения Улём и блоки «Буферной зоны» 4.5.0
  * (правила владельца 2026-12-01).
@@ -36,8 +42,23 @@ import net.minecraftforge.registries.ForgeRegistries;
  * кирпич, т.е. камень, а не грязь).
  */
 public final class InfestationMappings {
-    /** Редкий шанс «перерождения» заражения (правила 3–5 владельца): 5%. */
-    public static final float RARE_FLESH_CHANCE = 0.05F;
+    /*
+     * 2026-12-01, финальная резолюция владельца:
+     * — редкий шанс и костяная доля камня — в Common-конфиге
+     *   (carnis-common.toml): infection_rare_flesh_chance = 0.05,
+     *   calcified_to_bone_ratio = 0.5;
+     * — плоть по адаптации: по умолчанию живая; если активна термическая
+     *   адаптация (FIRE >= порога, т.е. в системе Улья активна защита от
+     *   огня) — fireproof_flesh; если активна боевая адаптация защиты
+     *   (MELEE/RANGED/EXPLOSIVE >= порога) — ossified_flesh; charred_flesh
+     *   в генерации не участвует никогда;
+     * — порог «активна» = 300 очков: та же отметка, на которой
+     *   damageMitigation достигает 0.5 и VERY_HIGH_FIRE_ADAPTATION.
+     * PILLARING (строительство игрока) и DARK (тьма) защите/окостенению
+     * не относятся и по адаптации НЕ дают окремнелую плоть.
+     */
+    /** Порог «адаптация активна» (очки). */
+    public static final long ADAPTATION_ACTIVE_THRESHOLD = 300L;
 
     private InfestationMappings() { }
 
@@ -112,5 +133,65 @@ public final class InfestationMappings {
             if (path.contains(needle)) return true;
         }
         return false;
+    }
+
+    private static boolean adaptationActive(long points) {
+        return points >= ADAPTATION_ACTIVE_THRESHOLD;
+    }
+
+    private static long combatAdaptation(CarnisWorldData data) {
+        return Math.max(data.getAdaptation(CarnisWorldData.AdaptationType.MELEE),
+                Math.max(data.getAdaptation(CarnisWorldData.AdaptationType.RANGED),
+                        data.getAdaptation(CarnisWorldData.AdaptationType.EXPLOSIVE)));
+    }
+
+    /**
+     * Какая плоть спавнится Улём (directive владельца 2026-12-01):
+     * по умолчанию живая; термическая адаптация → fireproof; боевая
+     * адаптация защиты/окостенения → ossified. Конtexto worldgen без
+     * ServerLevel (data == null) — живая (адаптации не прочитать).
+     */
+    public static BlockState fleshFor(@Nullable CarnisWorldData data) {
+        if (data == null) return ModBlocks.LIVING_FLESH.get().defaultBlockState();
+        if (adaptationActive(data.getAdaptation(CarnisWorldData.AdaptationType.FIRE))) {
+            return ModBlocks.FIREPROOF_FLESH.get().defaultBlockState();
+        }
+        if (adaptationActive(combatAdaptation(data))) {
+            return ModBlocks.OSSIFIED_FLESH.get().defaultBlockState();
+        }
+        return ModBlocks.LIVING_FLESH.get().defaultBlockState();
+    }
+
+    /**
+     * Цель заражения блока по правилам владельца (2026-12-01), применяется
+     * в момент заражения. Редкий шанс и костяная доля — из общего конфига.
+     * Незнакомые семейства превращаются в плоть по адаптации.
+     */
+    public static BlockState conversionTarget(@Nullable CarnisWorldData data, RandomSource random, BlockState host) {
+        float rare = CarnisConfig.COMMON.infectionRareFleshChance.get().floatValue();
+        float toBone = CarnisConfig.COMMON.calcifiedToBoneRatio.get().floatValue();
+        InfestationMappings.Family family = familyOf(host);
+        Block mapped = blockOf(family);
+        if (mapped == null) return fleshFor(data);
+        switch (family) {
+            case DIRT:
+                if (random.nextFloat() < rare) return fleshFor(data);
+                break;
+            case STONE:
+                if (random.nextFloat() < rare) {
+                    return random.nextFloat() < toBone
+                            ? ModBlocks.POROUS_BONE_BLOCK.get().defaultBlockState()
+                            : fleshFor(data);
+                }
+                break;
+            case BONE:
+                if (random.nextFloat() < rare) {
+                    return ModBlocks.OSSIFIED_FLESH.get().defaultBlockState();
+                }
+                break;
+            default:
+                break;
+        }
+        return mapped.defaultBlockState();
     }
 }

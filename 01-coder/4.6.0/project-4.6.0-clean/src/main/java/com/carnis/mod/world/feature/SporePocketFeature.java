@@ -19,6 +19,9 @@ public final class SporePocketFeature extends Feature<NoneFeatureConfiguration> 
     @Override public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
         RandomSource random = context.random();
+        // Адаптации Улья в миргене не прочитать: плоть по умолчанию живая.
+        com.carnis.mod.world.CarnisWorldData data = level instanceof net.minecraft.server.level.ServerLevel serverLevel
+                ? com.carnis.mod.world.CarnisWorldData.get(serverLevel) : null;
         BlockPos origin = context.origin();
         int radius = 2 + random.nextInt(2);
         // Include a one-cell margin in the same chunk for support and fluid checks.
@@ -62,7 +65,11 @@ public final class SporePocketFeature extends Feature<NoneFeatureConfiguration> 
         BlockState bulb = ModBlocks.FLESH_BULB.get().defaultBlockState()
                 .setValue(FleshBulbBlock.HANGING, true).setValue(FleshBulbBlock.PULSING, false);
         if (!bulb.canSurvive(level, ceiling) || !level.setBlock(ceiling, bulb, 2)) return false;
-        for (BlockPos pos : patch) level.setBlock(pos, ModBlocks.LIVING_FLESH.get().defaultBlockState(), 2);
+        // 2026-12-01, правило владельца: мирген использует ту же таблицу конверсии.
+        for (BlockPos pos : patch) {
+            BlockState floorState = level.getBlockState(pos);
+            level.setBlock(pos, com.carnis.mod.world.infection.InfestationMappings.conversionTarget(data, random, floorState), 2);
+        }
         for (BlockPos ground : patch) {
             BlockPos pos = ground.above();
             if (random.nextInt(3) != 0) OrganicFeatureUtil.placeVein(level, origin, pos, MIN_Y, MAX_Y);

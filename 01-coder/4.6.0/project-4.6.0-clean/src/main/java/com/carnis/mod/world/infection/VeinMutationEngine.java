@@ -15,7 +15,6 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.MultifaceBlock;
@@ -114,7 +113,7 @@ public final class VeinMutationEngine {
         if (now - old.since() < MUTATION_TICKS) return;
         CarnisWorldData data = CarnisWorldData.get(level);
         if (!data.tryConsumeBiomassPoints(BIOMASS_COST)) return;
-        BlockState replacement = conversionTarget(data, level.getRandom(), host);
+        BlockState replacement = InfestationMappings.conversionTarget(data, level.getRandom(), host);
         if (level.setBlockAndUpdate(hostPos, replacement)) {
             map.remove(key);
             ModMessages.sendToPlayersInLevel(level);
@@ -232,7 +231,7 @@ public final class VeinMutationEngine {
         if (!eligibleHost(level, hostPos, host)) return false;
         CarnisWorldData data = CarnisWorldData.get(level);
         if (!data.tryConsumeBiomassPoints(BIOMASS_COST)) return false;
-        BlockState replacement = conversionTarget(data, level.getRandom(), host);
+        BlockState replacement = InfestationMappings.conversionTarget(data, level.getRandom(), host);
         if (level.setBlockAndUpdate(hostPos, replacement)) {
             HiveNetwork.observe(level, hostPos, replacement, true);
             com.carnis.mod.network.ModMessages.sendToPlayersInLevel(level);
@@ -257,7 +256,7 @@ public final class VeinMutationEngine {
         if (!isFullyEnclosed(level, hostPos)) return false;
         CarnisWorldData data = CarnisWorldData.get(level);
         if (!data.tryConsumeBiomassPoints(BIOMASS_COST)) return false;
-        BlockState replacement = conversionTarget(data, level.getRandom(), host);
+        BlockState replacement = InfestationMappings.conversionTarget(data, level.getRandom(), host);
         if (level.setBlockAndUpdate(hostPos, replacement)) {
             // Тихо заражаем; модель дометок — transition block entity — рисует
             // переход сама, отдельной анимации не нужно.
@@ -310,48 +309,6 @@ public final class VeinMutationEngine {
     private static boolean forbidden(BlockState state) {
         return state.is(BlockTags.FIRE) || state.is(BlockTags.PORTALS)
                 || state.getBlock() instanceof LiquidBlock || !state.getFluidState().isEmpty();
-    }
-
-    /** Плоть по огненной адаптации (как во всех трёх прежних местах конверсии). */
-    private static BlockState fleshFor(CarnisWorldData data) {
-        return data.getFireAdaptation() >= 300L
-                ? ModBlocks.OSSIFIED_FLESH.get().defaultBlockState()
-                : ModBlocks.LIVING_FLESH.get().defaultBlockState();
-    }
-
-    /**
-     * Цель заражения блока по правилам владельца (2026-12-01): семейство блока
-     * определяет результат, с редким шансом (5%) заражение перерождается:
-     *  — в «Оскверненную Землю»: плоть по адаптации;
-     *  — в «Окаменевшую Породу»: «Пористый Костяной Блок» либо плоть по
-     *    адаптации (50/50);
-     *  — в «Пористый Костяной Блок»: окремнелая плоть.
-     * Незнакомые семейства превращаются в плоть по адаптации (прежнее поведение).
-     */
-    private static BlockState conversionTarget(CarnisWorldData data, RandomSource random, BlockState host) {
-        InfestationMappings.Family family = InfestationMappings.familyOf(host);
-        Block mapped = InfestationMappings.blockOf(family);
-        if (mapped == null) return fleshFor(data);
-        switch (family) {
-            case DIRT:
-                if (random.nextFloat() < InfestationMappings.RARE_FLESH_CHANCE) return fleshFor(data);
-                break;
-            case STONE:
-                if (random.nextFloat() < InfestationMappings.RARE_FLESH_CHANCE) {
-                    return random.nextBoolean()
-                            ? ModBlocks.POROUS_BONE_BLOCK.get().defaultBlockState()
-                            : fleshFor(data);
-                }
-                break;
-            case BONE:
-                if (random.nextFloat() < InfestationMappings.RARE_FLESH_CHANCE) {
-                    return ModBlocks.OSSIFIED_FLESH.get().defaultBlockState();
-                }
-                break;
-            default:
-                break;
-        }
-        return mapped.defaultBlockState();
     }
 
     private static boolean loaded(ServerLevel level, BlockPos pos) {

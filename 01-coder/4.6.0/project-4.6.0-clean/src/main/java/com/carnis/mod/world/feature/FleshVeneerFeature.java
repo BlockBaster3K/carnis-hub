@@ -1,6 +1,5 @@
 package com.carnis.mod.world.feature;
 
-import com.carnis.mod.init.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -11,9 +10,11 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 /**
- * Покров плоти Зачахших пещер (carnis:festered_caves): любой естественный
- * камень, прикасающийся к открытому воздуху пещеры, покрывается живой или
- * окостеневшей плотью — «слаборазвитый организм» обречённо покрывает всё,
+ * Покров Зачахших пещер (carnis:festered_caves): любой естественный
+ * камень, прикасающийся к открытому воздуху пещеры, превращается по той же
+ * таблице конверсии, что и заражение в игре (2026-12-01, правило владельца):
+ * камень -> calcified_stone, редко porous_bone_block либо живая плоть —
+ * «слаборазвитый организм» обречённо покрывает всё,
  * до чего достаёт. Охватывает весь чанк (стены, потолки, пол), руды и
  * неприродные блоки не трогает; вода и лава не трогаются (только соседство
  * с чистым воздухом считается «открытой поверхностью»).
@@ -25,7 +26,6 @@ public final class FleshVeneerFeature extends Feature<NoneFeatureConfiguration> 
     private static final int MIN_Y = -58;
     private static final int MAX_Y = 40;
     private static final double CONVERT_CHANCE = 0.80D;
-    private static final int OSSIFIED_ROLL = 5; // каждый пятый — окостеневшая плоть
     private static final int MAX_VEINS = 48;
     private static final int VEIN_ATTEMPTS = 384;
 
@@ -35,6 +35,10 @@ public final class FleshVeneerFeature extends Feature<NoneFeatureConfiguration> 
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
         RandomSource random = context.random();
+        // Адаптации Улья в миргене не прочитать (WorldGenRegion — не ServerLevel):
+        // плоть по умолчанию живая.
+        com.carnis.mod.world.CarnisWorldData data = level instanceof net.minecraft.server.level.ServerLevel serverLevel
+                ? com.carnis.mod.world.CarnisWorldData.get(serverLevel) : null;
         BlockPos origin = context.origin();
         int minX = origin.getX() & ~15;
         int minZ = origin.getZ() & ~15;
@@ -48,10 +52,11 @@ public final class FleshVeneerFeature extends Feature<NoneFeatureConfiguration> 
                     if (!OrganicFeatureUtil.naturalStone(state)) continue;
                     if (!touchesAir(level, cursor)) continue;
                     if (random.nextDouble() >= CONVERT_CHANCE) continue;
-                    BlockState flesh = random.nextInt(OSSIFIED_ROLL) == 0
-                            ? ModBlocks.OSSIFIED_FLESH.get().defaultBlockState()
-                            : ModBlocks.LIVING_FLESH.get().defaultBlockState();
-                    if (level.setBlock(cursor, flesh, 2)) converted++;
+                    // 2026-12-01, правило владельца: мирген использует ту же
+                    // таблицу конверсии, что и заражение (камень -> calcified_stone,
+                    // редко porous_bone_block либо плоть по адаптации).
+                    BlockState replacement = com.carnis.mod.world.infection.InfestationMappings.conversionTarget(data, random, state);
+                    if (level.setBlock(cursor, replacement, 2)) converted++;
                 }
             }
         }

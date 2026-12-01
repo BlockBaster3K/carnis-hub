@@ -34,6 +34,11 @@
     "carnis:gastric_acid",
     "carnis:synaptic_pylon",
     "carnis:incubation_crucible",
-    "carnis:rib_barricade"
+    "carnis:rib_barricade",
+    "carnis:calcified_stone",
+    "carnis:veined_soil",
+    "carnis:necrotic_log",
+    "carnis:spore_membrane_leaves",
+    "carnis:porous_bone_block"
   ]
 }

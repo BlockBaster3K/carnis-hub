@@ -32,6 +32,9 @@ public final class WeakHeartFeature extends Feature<NoneFeatureConfiguration> {
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
         RandomSource random = context.random();
+        // Орган (слабое сердце): таблицу конверсии не применяем; плоть — по адаптации по directive 2026-12-01.
+        com.carnis.mod.world.CarnisWorldData adaptationData = level instanceof net.minecraft.server.level.ServerLevel serverLevel
+                ? com.carnis.mod.world.CarnisWorldData.get(serverLevel) : null;
         BlockPos origin = context.origin();
         if (origin.getY() < MIN_Y - SEARCH || origin.getY() > MAX_Y + SEARCH) return false;
         List<BlockPos> sites = new ArrayList<>();
@@ -48,15 +51,13 @@ public final class WeakHeartFeature extends Feature<NoneFeatureConfiguration> {
         }
         if (sites.isEmpty()) return false;
         BlockPos heartPos = sites.get(random.nextInt(sites.size()));
-        BlockState ossified = ModBlocks.OSSIFIED_FLESH.get().defaultBlockState();
-        BlockState living = ModBlocks.LIVING_FLESH.get().defaultBlockState();
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
                 BlockPos pad = heartPos.below().offset(dx, 0, dz);
                 BlockState state = level.getBlockState(pad);
                 if (!OrganicFeatureUtil.naturalStone(state) && !state.is(ModBlocks.LIVING_FLESH.get())
                         && !state.is(ModBlocks.OSSIFIED_FLESH.get())) continue;
-                BlockState flesh = random.nextInt(6) == 0 ? ossified : living;
+                BlockState flesh = com.carnis.mod.world.infection.InfestationMappings.fleshFor(adaptationData);
                 level.setBlock(pad, flesh, 2);
             }
         }

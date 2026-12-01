@@ -6,6 +6,9 @@ public final class CarnisConfig {
     public static final Server SERVER;
     public static final ForgeConfigSpec SERVER_SPEC;
 
+    public static final Common COMMON;
+    public static final ForgeConfigSpec COMMON_SPEC;
+
     public static final Client CLIENT;
     public static final ForgeConfigSpec CLIENT_SPEC;
 
@@ -14,12 +17,47 @@ public final class CarnisConfig {
         SERVER = new Server(serverBuilder);
         SERVER_SPEC = serverBuilder.build();
 
+        ForgeConfigSpec.Builder commonBuilder = new ForgeConfigSpec.Builder();
+        COMMON = new Common(commonBuilder);
+        COMMON_SPEC = commonBuilder.build();
+
         ForgeConfigSpec.Builder clientBuilder = new ForgeConfigSpec.Builder();
         CLIENT = new Client(clientBuilder);
         CLIENT_SPEC = clientBuilder.build();
     }
 
     private CarnisConfig() {
+    }
+
+    /**
+     * Общие (клиент+сервер) настройки: только то, что нужно обеим сторонам —
+     * шансы конверсии заражения улья (резолюция владельца 2026-12-01).
+     */
+    public static final class Common {
+        public final ForgeConfigSpec.DoubleValue infectionRareFleshChance;
+        public final ForgeConfigSpec.DoubleValue calcifiedToBoneRatio;
+
+        private Common(ForgeConfigSpec.Builder builder) {
+            builder.comment("Common settings, applied on both client and server.")
+                    .push("common");
+
+            builder.comment("Настройки конверсии заражения улья (правила владельца 2026-12-01).")
+                    .push("infection");
+
+            infectionRareFleshChance = builder
+                    .comment("Редкий шанс перерождения заражения: veined_soil -> плоть, "
+                            + "calcified_stone -> porous_bone_block либо плоть, "
+                            + "porous_bone_block -> ossified_flesh. Срабатывает в момент заражения.")
+                    .defineInRange("infection_rare_flesh_chance", 0.05D, 0.0D, 1.0D);
+
+            calcifiedToBoneRatio = builder
+                    .comment("Доля редкого исхода calcified_stone, которая становится "
+                            + "porous_bone_block вместо плоти (0.5 = 50/50).")
+                    .defineInRange("calcified_to_bone_ratio", 0.5D, 0.0D, 1.0D);
+
+            builder.pop();
+            builder.pop();
+        }
     }
 
     public static final class Server {

@@ -158,13 +158,10 @@ public final class VeinTierEngine {
 
     /** Жила t4, получившая ещё импульс, становится блоком плоти. */
     private static void absorb(ServerLevel level, BlockPos pos, BlockState state) {
-        // Тот же выбор, что у движка мутаций: после долгой огневой адаптации
-        // плоть окремневает. Иначе поглощение давало бы живую плоть там, где
-        // всё вокруг уже окремнело.
-        BlockState replacement = com.carnis.mod.world.CarnisWorldData.get(level)
-                .getFireAdaptation() >= 300L
-                ? ModBlocks.OSSIFIED_FLESH.get().defaultBlockState()
-                : ModBlocks.LIVING_FLESH.get().defaultBlockState();
+        // Та же плоть, что ставит движок мутаций по адаптации Улья
+        // (по умолчанию живая; огневая или боевая адаптация — fireproof/ossified).
+        BlockState replacement = com.carnis.mod.world.infection.InfestationMappings
+                .fleshFor(com.carnis.mod.world.CarnisWorldData.get(level));
         level.setBlock(pos, replacement,
                 net.minecraft.world.level.block.Block.UPDATE_ALL);
         level.levelEvent(2001, pos, net.minecraft.world.level.block.Block.getId(state));

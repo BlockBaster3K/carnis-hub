@@ -55,6 +55,11 @@ public final class CarnisMod {
         modEventBus.addListener(this::onCommonSetup);
 
         ModLoadingContext.get().registerConfig(
+                ModConfig.Type.COMMON,
+                CarnisConfig.COMMON_SPEC,
+                "carnis-common.toml"
+        );
+        ModLoadingContext.get().registerConfig(
                 ModConfig.Type.SERVER,
                 CarnisConfig.SERVER_SPEC,
                 "carnis-server.toml"

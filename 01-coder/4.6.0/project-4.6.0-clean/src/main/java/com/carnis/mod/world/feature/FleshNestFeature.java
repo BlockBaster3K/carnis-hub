@@ -23,6 +23,9 @@ public final class FleshNestFeature extends Feature<NoneFeatureConfiguration> {
     @Override public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
         RandomSource random = context.random();
+        // Адаптации Улья в миргене не прочитать: живая плоть по умолчанию.
+        com.carnis.mod.world.CarnisWorldData adaptationData = level instanceof net.minecraft.server.level.ServerLevel serverLevel
+                ? com.carnis.mod.world.CarnisWorldData.get(serverLevel) : null;
         BlockPos origin = context.origin();
         // The center is fixed inside the placement chunk, leaving a one-block border.
         BlockPos center = new BlockPos((origin.getX() & ~15) + 7, origin.getY(), (origin.getZ() & ~15) + 7);
@@ -37,8 +40,7 @@ public final class FleshNestFeature extends Feature<NoneFeatureConfiguration> {
                 if (d > 1.0D || x == 0 && y == 0 && z == 0) continue;
                 BlockPos pos = center.offset(x, y, z);
                 if (d >= .50D) {
-                    BlockState flesh = random.nextInt(5) == 0 ? ModBlocks.OSSIFIED_FLESH.get().defaultBlockState()
-                            : ModBlocks.LIVING_FLESH.get().defaultBlockState();
+                    BlockState flesh = com.carnis.mod.world.infection.InfestationMappings.fleshFor(adaptationData);
                     if (level.setBlock(pos, flesh, 2)) tissue.add(pos.immutable());
                 } else level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
             }

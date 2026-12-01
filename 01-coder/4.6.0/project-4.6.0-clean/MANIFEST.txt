@@ -2,7 +2,7 @@ Carnis 4.6.0 staging (НЕ выпущена) — source + assets.
 Хэши сгенерированы автоматически 2026-12-01; MANIFEST описывает текущее staging-дерево 4.6.0.
 
 c1e9553847b14d129799c1badbce17e0ed4f55d83ef53852ab83ca917eaf5c69  LICENSE
-410d32a1ab301098941d6140a67673099d9ef9fc83e6fe5e2b1f33c4fb04a333  README.md
+c5ffe10318716f37b6fcaf59ebfd35f72d0947261f487da1860615cebd00f498  README.md
 1e1df3e49ae374902021cf30780bf807d54a4cdca14be3f5fd3e710dada5e4f3  build.gradle
 b9a31ca1cde9210e973eac60745599474f43f25afeaf8fc6f11817830bb91e6e  gradle.properties
 528eb15e310da192945a2a072d2288c13d53d950eca33e824eb548d1d169b5b0  settings.gradle
@@ -57,7 +57,7 @@ ff115a891ac169cc95ad3848e0c04796b5457446987109edb278680a2d0e6059  src/generated/
 689dd2c8f77f521948bead172706457c6dae7c20390e1ea9a085365cd2388b07  src/generated/resources/assets/carnis/models/item/sinew_shield.json
 bff66c9a34f24fc514b0fa3739e3b4d7e1676411544037568f433bd0e40a928d  src/generated/resources/assets/carnis/models/item/synapse_node.json
 000f177efd8949805baadd8c974ad3000f6b6abd2a2556419fdf1e4030bc874d  src/generated/resources/data/carnis/loot_tables/blocks/charred_flesh.json
-f22ca9196b4029714003766c02a875f2984939837e4417df1c0f55163451767d  src/main/java/com/carnis/mod/CarnisMod.java
+39f6ffc7d75133beb7ffc4ec64dd06c1893f34004b8ab8d80e34723b624ca7a8  src/main/java/com/carnis/mod/CarnisMod.java
 cd1e1d98c29b748e95956e475cc6899b7f0189ffb2deae6c47f6cf3c3e947d1b  src/main/java/com/carnis/mod/block/AbyssalMawBlock.java
 8f7ecb30d845403d247819fb6d7c1ae2bd28b2c73fdf50148f7a9dfee7c28b68  src/main/java/com/carnis/mod/block/AcidFleshBlock.java
 2097bea9eb77068b38701f7f2ff8e4bb6a84c4bcdd08ca196aff42431c90c3fc  src/main/java/com/carnis/mod/block/AllSeeingEyeBlock.java
@@ -243,7 +243,7 @@ c405240e5e3e586b762e80a91329facb41546cdf0750dfe1047438442195b215  src/main/java/
 f136afcf801ce2ab639d67185293d4fdfe0f5033de3ed1ac0c2f304ec0c353fc  src/main/java/com/carnis/mod/compat/SmartBrainLibBridge.java
 16c4fd42b789799e2cf1ce3222497f4d8f99ff814c88e70bdca1d095aeb1d39b  src/main/java/com/carnis/mod/compat/WornPieces.java
 af7dba85b0cfd219d8008ed4a4a27477647960180b1e3ecee82c7610ef12d5b1  src/main/java/com/carnis/mod/compat/sbl/SmartBrainMixinPlugin.java
-d409ac8e5658072cfab4fb78c0eedf444e5074fd8c51ce16f498e78efa0e908f  src/main/java/com/carnis/mod/config/CarnisConfig.java
+ddc435d8891ee983999b36fe370eb16b4cacff85e1c31e31fdffcb1534147915  src/main/java/com/carnis/mod/config/CarnisConfig.java
 f8e17deb9f3367d544863f26c1c8997636100f90be4be7bf74664a7ea9a4f41f  src/main/java/com/carnis/mod/datagen/DataGenerators.java
 af91f5f7dbcd11ddf0aa1077c63d71d79413e81403fbfd151c4ff042616ca5e9  src/main/java/com/carnis/mod/datagen/ModBlockStateProvider.java
 48249bb75d135aa8e4b59c06d3e9868094ca8ebb7de20aa97ec0a918a7b80173  src/main/java/com/carnis/mod/datagen/ModBlockTagsProvider.java
@@ -454,23 +454,23 @@ e2b87f07e4e0d679b4824f0a1004f6bc9621732f125a3cbc18b5c8c80db694db  src/main/java/
 3384e90f6a48efe6f68a94205edb30c34f699581ca2c9e3472e0cdf2b396c805  src/main/java/com/carnis/mod/world/CarnisWorldData.java
 e8a17c76138278d7c92facc223db1d5685d6b0d443d9de63af4cb1541bdc3a13  src/main/java/com/carnis/mod/world/FleshbornBirths.java
 a7aaab9fe3b10474ea645d7ff266fc0a2eeb9da7229efad7dbb9631f146b28dd  src/main/java/com/carnis/mod/world/GastricBasins.java
-b0dbb58b60233dd49689eaa859330fad4880186b8c86b46a668980fc0ce2a9cd  src/main/java/com/carnis/mod/world/GestationCystFeature.java
+b9eab274a01af8310dda5f6f955c3edeac06e88bba555de67392fd4019820dbc  src/main/java/com/carnis/mod/world/GestationCystFeature.java
 07ec70c3f05086e8939045ffbccb0979626e2406b2d485f0245b968a9b99fce6  src/main/java/com/carnis/mod/world/HiveNetwork.java
 58f9dbe0356c3b18d5699bdc638f9a117e5c2aec01d7f7796b5475f9a5fa4d6e  src/main/java/com/carnis/mod/world/HiveSacrifices.java
 34b3c26844c77e5a34b3b3eb3a0853453f97538a8da2e2b5767569d56616bc9a  src/main/java/com/carnis/mod/world/ModConfiguredFeatures.java
 1dc68922782d43fb88db8a10aca5af0126766c46324355c90ca8a3fed2494911  src/main/java/com/carnis/mod/world/ModPlacedFeatures.java
 2d605b21542ed7559df5783337a1c3a4ce370065ad3e2d89c36b5728b2ab8ee0  src/main/java/com/carnis/mod/world/SkystalkerBirths.java
 ae52a2ed83c1effd5b988e6d7f75d3a955ac977beb6ef332990ae22ce43315dc  src/main/java/com/carnis/mod/world/SubstratePlacer.java
-1923a1fbdb554595c07ede976e95d62abd82b8988ffe470dca8fe2546650f3eb  src/main/java/com/carnis/mod/world/feature/FleshNestFeature.java
-5a4a3a43b2c17f8c3561e7e8aea79030a4f8e1dc98abd047747d7f9a605eaa7f  src/main/java/com/carnis/mod/world/feature/FleshVeneerFeature.java
+5d992282165a0603361cbdee5a2df3e6aa8ebf678854a7d43a03c5b2376be89a  src/main/java/com/carnis/mod/world/feature/FleshNestFeature.java
+e38601775f1a4a5bdd5fb4c579d470383285fa1da449b3c2291d4f0f1b2b59d7  src/main/java/com/carnis/mod/world/feature/FleshVeneerFeature.java
 ee7b7d17c8d3087fdc510869fffed83c4dad254b1a417a6ee7bae39b3826f7a9  src/main/java/com/carnis/mod/world/feature/OrganicFeatureUtil.java
-3f87a5f10d44e182abb22814bf2e3d31b4904763a6965bdc7c909dc5debb86e7  src/main/java/com/carnis/mod/world/feature/SporePocketFeature.java
-21337afb51f4e7ad394464ff0b3fa5b9d7e235d2c213ff2b44e86278f23eaec6  src/main/java/com/carnis/mod/world/feature/WeakHeartFeature.java
+516208457cda4e1ef0f24073589c669f8134172f9fbf639cd60b0ef83aeff209  src/main/java/com/carnis/mod/world/feature/SporePocketFeature.java
+8dc2b0b1435edef5300f3b55a6ca12be115c9ec6f0ba8aa2ce0df03ccb43d6a6  src/main/java/com/carnis/mod/world/feature/WeakHeartFeature.java
 8e3b8504a883d751bc3d19a7c19b66230dfb7378a78ce2f2899710b1a05cfa25  src/main/java/com/carnis/mod/world/infection/FleshFeeding.java
 794dbd6d1ec0832edb0b5536fac40fb3f67a57821f11b7c3d4cc1a445d9b4c06  src/main/java/com/carnis/mod/world/infection/InfectionTickQueue.java
-dd70445b64077445da6f9ef3a0ebeb9ff112abc70c3a9aa29c15fc95e6443a1d  src/main/java/com/carnis/mod/world/infection/InfestationMappings.java
-23a3370df41d2f66e7a82d22c63c01f83dc21ff79ba5a79919cdcbfddc896e92  src/main/java/com/carnis/mod/world/infection/VeinMutationEngine.java
-2f20599706080120562ab154d577814677c1af95f0d78b34ff804f5af6c9b862  src/main/java/com/carnis/mod/world/infection/VeinTierEngine.java
+fa3f15e74b65eaaea23be22f77f5b6737d4ecee54570dc3219c13fcc26033fed  src/main/java/com/carnis/mod/world/infection/InfestationMappings.java
+ec8d8b3e727968ad953d4a9749a2f58654eaf27a04f12c8f81608a35ff0344dc  src/main/java/com/carnis/mod/world/infection/VeinMutationEngine.java
+c6747e4e738c7b8ac689ad37a80f26929298a3d1aba9d27eed07338309df6dc3  src/main/java/com/carnis/mod/world/infection/VeinTierEngine.java
 bdad4bca6e806f4b248942fb50d878e03cdc243ec983c2b2457d37c5330598f5  src/main/resources/META-INF/mods.toml
 7882082857fdb11e02f158ebc3a6d3f970e2ac60d54813f0e903ee97b2293749  src/main/resources/assets/carnis/animations/armor/fleshbound_armor.animation.json
 24683873d08217e725b400c4fb808b25ed97b764f6085e1e97216b63b1a904c8  src/main/resources/assets/carnis/animations/armor/neuro_armor.animation.json
@@ -1855,7 +1855,7 @@ b6d5528296d38c1335d4e92fd63151aadaaa8b3cf571137aed7a7f09c0281d89  src/main/resou
 ce1d1410ce539a83ec8dce337ecee21b386608816308a9456b2ba3148784c624  src/main/resources/data/carnis/recipes/viral_dart.json
 3791da5220f57c24a4bcee169747dfab95ffd660fdc9aff7601382b2d2eb3881  src/main/resources/data/carnis/tags/blocks/burrowable.json
 293c73b1a5dabe3e90b4c8df6de74c7fda630f0413cd932496cdea187a288184  src/main/resources/data/carnis/tags/blocks/carnis_blocks.json
-611e4d721ef48e4039b4d60546c699e210ed60860c8ac4503e98e86ed6159644  src/main/resources/data/carnis/tags/blocks/hive_blocks.json
+a943ba9cb2b1e5b150d969f02f0e33b9e50702eba730b1932a4f178a2b1126ea  src/main/resources/data/carnis/tags/blocks/hive_blocks.json
 4a881794d96b22b538d5e04664c190b432c6cf695f45298735d3eefece21a038  src/main/resources/data/carnis/tags/blocks/infectious_surfaces.json
 0d0f35da4965b43f54b9f29a4332fb97648f6e4b97db3389d968fe3e7fd80abc  src/main/resources/data/carnis/tags/entity_types/hive_members.json
 f9cd110b94ad57ff075c86dc8b54743ea0a1e36e7bfd0c8377683faa7ddae281  src/main/resources/data/carnis/tags/entity_types/hive_mobs.json

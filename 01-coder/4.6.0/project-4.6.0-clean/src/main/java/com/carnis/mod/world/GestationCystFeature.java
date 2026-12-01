@@ -20,6 +20,10 @@ public final class GestationCystFeature extends Feature<NoneFeatureConfiguration
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
+        // Адаптации Улья в миргене не прочитать (WorldGenRegion — не ServerLevel):
+        // по умолчанию живая плоть по directive владельца 2026-12-01.
+        com.carnis.mod.world.CarnisWorldData adaptationData = level instanceof net.minecraft.server.level.ServerLevel serverLevel
+                ? com.carnis.mod.world.CarnisWorldData.get(serverLevel) : null;
         BlockPos center = context.origin();
         if (center.getY() < -50 || center.getY() > 0
                 || !level.getBlockState(center).is(Blocks.DEEPSLATE)) {
@@ -56,7 +60,7 @@ public final class GestationCystFeature extends Feature<NoneFeatureConfiguration
                     int distance = x * x + y * y + z * z;
                     if (distance > RADIUS * RADIUS) continue;
                     BlockState replacement = distance >= INNER_RADIUS * INNER_RADIUS
-                            ? ModBlocks.OSSIFIED_FLESH.get().defaultBlockState()
+                            ? com.carnis.mod.world.infection.InfestationMappings.fleshFor(adaptationData)
                             : Blocks.AIR.defaultBlockState();
                     level.setBlock(center.offset(x, y, z), replacement, 2);
                 }
@@ -68,8 +72,8 @@ public final class GestationCystFeature extends Feature<NoneFeatureConfiguration
         level.setBlock(center.offset(0, -2, 0), ModBlocks.NERVE_PILLAR.get().defaultBlockState(), 2);
         BlockPos moss = center.offset(2, -2, 0);
         BlockPos sprout = center.offset(-2, -2, 0);
-        level.setBlock(moss.below(), ModBlocks.LIVING_FLESH.get().defaultBlockState(), 2);
-        level.setBlock(sprout.below(), ModBlocks.LIVING_FLESH.get().defaultBlockState(), 2);
+        level.setBlock(moss.below(), com.carnis.mod.world.infection.InfestationMappings.fleshFor(adaptationData), 2);
+        level.setBlock(sprout.below(), com.carnis.mod.world.infection.InfestationMappings.fleshFor(adaptationData), 2);
         if (ModBlocks.NEURAL_MOSS.get().defaultBlockState().canSurvive(level, moss))
             level.setBlock(moss, ModBlocks.NEURAL_MOSS.get().defaultBlockState(), 2);
         if (ModBlocks.SPORE_SPROUT.get().defaultBlockState().canSurvive(level, sprout))
