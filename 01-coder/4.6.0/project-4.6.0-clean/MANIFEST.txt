@@ -454,7 +454,7 @@ e2b87f07e4e0d679b4824f0a1004f6bc9621732f125a3cbc18b5c8c80db694db  src/main/java/
 3384e90f6a48efe6f68a94205edb30c34f699581ca2c9e3472e0cdf2b396c805  src/main/java/com/carnis/mod/world/CarnisWorldData.java
 e8a17c76138278d7c92facc223db1d5685d6b0d443d9de63af4cb1541bdc3a13  src/main/java/com/carnis/mod/world/FleshbornBirths.java
 a7aaab9fe3b10474ea645d7ff266fc0a2eeb9da7229efad7dbb9631f146b28dd  src/main/java/com/carnis/mod/world/GastricBasins.java
-b9eab274a01af8310dda5f6f955c3edeac06e88bba555de67392fd4019820dbc  src/main/java/com/carnis/mod/world/GestationCystFeature.java
+5b8993b5cdc35aa80a26d86b6276f790740abfe0d581c6c276e5aa3030ba2f74  src/main/java/com/carnis/mod/world/GestationCystFeature.java
 07ec70c3f05086e8939045ffbccb0979626e2406b2d485f0245b968a9b99fce6  src/main/java/com/carnis/mod/world/HiveNetwork.java
 58f9dbe0356c3b18d5699bdc638f9a117e5c2aec01d7f7796b5475f9a5fa4d6e  src/main/java/com/carnis/mod/world/HiveSacrifices.java
 34b3c26844c77e5a34b3b3eb3a0853453f97538a8da2e2b5767569d56616bc9a  src/main/java/com/carnis/mod/world/ModConfiguredFeatures.java
@@ -465,10 +465,10 @@ ae52a2ed83c1effd5b988e6d7f75d3a955ac977beb6ef332990ae22ce43315dc  src/main/java/
 e38601775f1a4a5bdd5fb4c579d470383285fa1da449b3c2291d4f0f1b2b59d7  src/main/java/com/carnis/mod/world/feature/FleshVeneerFeature.java
 ee7b7d17c8d3087fdc510869fffed83c4dad254b1a417a6ee7bae39b3826f7a9  src/main/java/com/carnis/mod/world/feature/OrganicFeatureUtil.java
 516208457cda4e1ef0f24073589c669f8134172f9fbf639cd60b0ef83aeff209  src/main/java/com/carnis/mod/world/feature/SporePocketFeature.java
-8dc2b0b1435edef5300f3b55a6ca12be115c9ec6f0ba8aa2ce0df03ccb43d6a6  src/main/java/com/carnis/mod/world/feature/WeakHeartFeature.java
+0f19cd5d3953a0240b7b53eb56f6ead060cf35f6e134ee7e74cd99d3bcd4ac86  src/main/java/com/carnis/mod/world/feature/WeakHeartFeature.java
 8e3b8504a883d751bc3d19a7c19b66230dfb7378a78ce2f2899710b1a05cfa25  src/main/java/com/carnis/mod/world/infection/FleshFeeding.java
 794dbd6d1ec0832edb0b5536fac40fb3f67a57821f11b7c3d4cc1a445d9b4c06  src/main/java/com/carnis/mod/world/infection/InfectionTickQueue.java
-fa3f15e74b65eaaea23be22f77f5b6737d4ecee54570dc3219c13fcc26033fed  src/main/java/com/carnis/mod/world/infection/InfestationMappings.java
+6e95eca3d2c1f5ea62ceb46aa57972459e364b5844da45bf4326c7f62db9733c  src/main/java/com/carnis/mod/world/infection/InfestationMappings.java
 ec8d8b3e727968ad953d4a9749a2f58654eaf27a04f12c8f81608a35ff0344dc  src/main/java/com/carnis/mod/world/infection/VeinMutationEngine.java
 c6747e4e738c7b8ac689ad37a80f26929298a3d1aba9d27eed07338309df6dc3  src/main/java/com/carnis/mod/world/infection/VeinTierEngine.java
 bdad4bca6e806f4b248942fb50d878e03cdc243ec983c2b2457d37c5330598f5  src/main/resources/META-INF/mods.toml

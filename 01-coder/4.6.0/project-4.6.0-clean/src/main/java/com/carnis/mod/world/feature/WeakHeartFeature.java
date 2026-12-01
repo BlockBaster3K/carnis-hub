@@ -32,7 +32,7 @@ public final class WeakHeartFeature extends Feature<NoneFeatureConfiguration> {
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
         RandomSource random = context.random();
-        // Орган (слабое сердце): таблицу конверсии не применяем; плоть — по адаптации по directive 2026-12-01.
+        // Орган (слабое сердце): таблицу конверсии не применяем; плоть — по адаптации (резолюция 2026-12-01).
         com.carnis.mod.world.CarnisWorldData adaptationData = level instanceof net.minecraft.server.level.ServerLevel serverLevel
                 ? com.carnis.mod.world.CarnisWorldData.get(serverLevel) : null;
         BlockPos origin = context.origin();

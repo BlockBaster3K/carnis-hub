@@ -21,7 +21,7 @@ public final class GestationCystFeature extends Feature<NoneFeatureConfiguration
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
         // Адаптации Улья в миргене не прочитать (WorldGenRegion — не ServerLevel):
-        // по умолчанию живая плоть по directive владельца 2026-12-01.
+        // по умолчанию живая плоть (резолюция владельца 2026-12-01).
         com.carnis.mod.world.CarnisWorldData adaptationData = level instanceof net.minecraft.server.level.ServerLevel serverLevel
                 ? com.carnis.mod.world.CarnisWorldData.get(serverLevel) : null;
         BlockPos center = context.origin();

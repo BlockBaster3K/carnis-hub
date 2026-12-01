@@ -148,8 +148,8 @@ public final class InfestationMappings {
     /**
      * Какая плоть спавнится Улём (directive владельца 2026-12-01):
      * по умолчанию живая; термическая адаптация → fireproof; боевая
-     * адаптация защиты/окостенения → ossified. Конtexto worldgen без
-     * ServerLevel (data == null) — живая (адаптации не прочитать).
+     * адаптация защиты/окостенения → ossified. В миргене без ServerLevel
+     * (data == null) — живая (адаптации не прочитать).
      */
     public static BlockState fleshFor(@Nullable CarnisWorldData data) {
         if (data == null) return ModBlocks.LIVING_FLESH.get().defaultBlockState();
