@@ -65,68 +65,98 @@ def interior_mask(m):
 
 
 # ───────────────────────────Rotation-safe наборы───────────────────────────
-def calcified_stone(seed, v):
-    cells = 6 + v
-    veins, cid, d1, vt = net(seed + 11, cells)
-    grain = B.norm(B.fbm(seed + 400, octaves=((RES // 3, RES // 3, 1), (RES * 2 // 3, RES * 2 // 3, .5))))
-    mottle = B.norm(B.fbm(seed + 600, octaves=((5, 5, 1), (10, 10, .5))))
-    base = B.ramp(B.R_STONE, np.clip(0.3 + 0.4 * mottle + 0.2 * grain, 0, 1))
-    mineral = B.ramp(B.R_IVORY, 0.4 + 0.3 * grain)
-    alb = base * (1 - veins[..., None] * .5) + mineral * (veins[..., None] * .5)
-    h = np.clip(0.3 + 0.3 * veins + 0.25 * grain + 0.15 * mottle, 0, 1)
+# ОБЩАЯ тор-периодичная база (сеть + главный цвет) у 3 вариантов → стык
+# непрерывен как у земли; варианты различаются мелким зерном/плотностью,
+# которые затухают у кромки (FQS.edge_fade_mask). См. flesh_quadrant_seamless.
+def shared_matrix_fields(name, fs):
+    if name == "calcified_stone":
+        n = net(fs + 11, 7)
+    elif name == "porous_bone_block":
+        n = net(fs + 21, 7, warp_amp=4.0, thr=(2.6, 0.6))
+    elif name == "veined_soil":
+        n = net(fs + 31, 7)
+    else:
+        n = net(fs + 41, 7)
+    grain = B.norm(B.fbm(fs + 400, octaves=((RES // 3, RES // 3, 1), (RES * 2 // 3, RES * 2 // 3, .5))))
+    mottle = B.norm(B.fbm(fs + 600, octaves=((5, 5, 1), (10, 10, .5))))
+    return n, grain, mottle
+
+
+def _vd(seed, ef):
+    """Вариант-деталь: мелкое зерно + региональная плотность (затухают у кромки)."""
+    fg = B.norm(B.fbm(seed + 400, octaves=((RES // 2, RES // 2, 1),)))
+    dens = (B.norm(B.fbm(seed + 900, octaves=((4, 4, 1), (8, 8, .5)))) - 0.5) * 0.5
+    return fg, dens
+
+
+def calcified_stone(seed, v, sh):
+    (veins, cid, d1, vt), grain, mottle = sh
+    ef = FQS.edge_fade_mask(10)
+    fg, dens = _vd(seed, ef)
+    veins_v = np.clip(veins * (1 + dens * ef) + (fg - .5) * .15 * ef, 0, 1)
+    g2 = np.clip(grain + (fg - .5) * .3 * ef, 0, 1)
+    base = B.ramp(B.R_STONE, np.clip(0.3 + 0.4 * mottle + 0.2 * g2, 0, 1))
+    mineral = B.ramp(B.R_IVORY, 0.4 + 0.3 * g2)
+    alb = base * (1 - veins_v[..., None] * .5) + mineral * (veins_v[..., None] * .5)
+    h = np.clip(0.3 + 0.3 * veins_v + 0.25 * g2 + 0.15 * mottle, 0, 1)
     img = B.bake(h, alb, rough=0.9, spec=0.06, bump=1.3, ao=0.95, ambient=0.3)
     return np.asarray(img.convert("RGBA")).astype(float), None
 
 
-def porous_bone(seed, v):
-    cells = 6 + v
-    pores, cid, d1, vt = net(seed + 21, cells, warp_amp=4.0, thr=(2.6, 0.6))
-    grain = B.norm(B.fbm(seed + 400, octaves=((RES // 3, RES // 3, 1), (RES * 2 // 3, RES * 2 // 3, .5))))
+def porous_bone(seed, v, sh):
+    (pores, cid, d1, vt), grain, mottle = sh
+    ef = FQS.edge_fade_mask(10)
+    fg, dens = _vd(seed, ef)
     lay = B.norm(B.fbm(seed + 111, octaves=((4, 4, 1), (9, 9, .5))))
+    lay = mottle * (1 - ef) + lay * ef                     # главный тон общий у кромки
     hole = np.zeros((RES, RES))
     for k, tv in vt.items():
         if tv < .45:
             continue
         rad = 3.0 + 6.0 * tv
         hole = np.maximum(hole, np.clip(1.0 - d1 / rad, 0, 1) * (cid == k))
-    hole = B.smoothstep(.2, .7, hole)
-    alb = B.ramp(B.R_BONE, np.clip(0.3 + 0.4 * lay + 0.2 * grain, 0, 1))
+    hole = B.smoothstep(.2, .7, hole)                      # поры — общая сеть (torus)
+    g2 = np.clip(grain + (fg - .5) * .3 * ef, 0, 1)
+    alb = B.ramp(B.R_BONE, np.clip(0.3 + 0.4 * lay + 0.2 * g2, 0, 1))
     alb = alb * (1 - hole[..., None] * .7)
-    h = np.clip(0.4 + 0.25 * lay + 0.15 * grain - 0.35 * hole, 0, 1)
+    h = np.clip(0.4 + 0.25 * lay + 0.15 * g2 - 0.35 * hole, 0, 1)
     img = B.bake(h, alb, rough=0.95, spec=0.05, bump=1.3, ao=0.95, ambient=0.3)
     return np.asarray(img.convert("RGBA")).astype(float), None
 
 
-def veined_soil(seed, v):
-    cells = 6 + v
-    veins, cid, d1, vt = net(seed + 31, cells)
-    gr = B.norm(B.fbm(seed + 300, octaves=((14, 14, 1), (28, 28, .5))))
-    clump = B.smoothstep(.4, .8, B.norm(B.fbm(seed + 350, octaves=((4, 4, 1), (8, 8, .5)))))
+def veined_soil(seed, v, sh):
+    (veins, cid, d1, vt), grain, mottle = sh
+    ef = FQS.edge_fade_mask(10)
+    fg, dens = _vd(seed, ef)
+    veins_v = np.clip(veins * (1 + dens * ef) + (fg - .5) * .15 * ef, 0, 1)
+    gr = np.clip(grain + (fg - .5) * .35 * ef, 0, 1)
+    clump = B.smoothstep(.4, .8, mottle)
     alb = B.ramp(B.R_SOIL, np.clip(0.15 + 0.45 * gr + 0.22 * clump, 0, 1))
     fib = B.ramp(B.R_FIBRIN, 0.4 + 0.4 * gr)
-    alb = alb * (1 - veins[..., None] * .7) + fib * (veins[..., None] * .7)
-    h = np.clip(0.3 + 0.3 * veins + 0.25 * gr + 0.15 * clump, 0, 1)
+    alb = alb * (1 - veins_v[..., None] * .7) + fib * (veins_v[..., None] * .7)
+    h = np.clip(0.3 + 0.3 * veins_v + 0.25 * gr + 0.15 * clump, 0, 1)
     img = B.bake(h, alb, rough=0.92, spec=0.07, bump=1.3, ao=0.95, ambient=0.28)
     a = np.asarray(img.convert("RGBA")).astype(float)
-    nodes = (veins > .6) & (B.norm(B.fbm(seed + 404, octaves=((4, 4, 1),))) > .72) & interior_mask(14)
+    nodes = (veins_v > .6) & (B.norm(B.fbm(seed + 404, octaves=((4, 4, 1),))) > .72) & interior_mask(14)
     return a, nodes
 
 
-def spore_leaves(seed, v):
-    cells = 6 + v
-    veins, cid, d1, vt = net(seed + 41, cells)
-    grain = B.norm(B.fbm(seed + 400, octaves=((RES // 3, RES // 3, 1),)))
-    mottle = B.norm(B.fbm(seed + 600, octaves=((6, 6, 1), (12, 12, .5))))
-    alb = B.ramp(B.R_MEMB, np.clip(0.3 + 0.4 * mottle + 0.2 * grain, 0, 1))
-    pale = B.ramp(B.R_MEMB, 0.85 + 0.15 * grain)
-    alb = alb * (1 - veins[..., None] * .7) + pale * (veins[..., None] * .7)
-    h = np.clip(0.3 + 0.4 * veins + 0.2 * grain, 0, 1)
+def spore_leaves(seed, v, sh):
+    (veins, cid, d1, vt), grain, mottle = sh
+    ef = FQS.edge_fade_mask(10)
+    fg, dens = _vd(seed, ef)
+    veins_v = np.clip(veins * (1 + dens * ef) + (fg - .5) * .15 * ef, 0, 1)
+    g2 = np.clip(grain + (fg - .5) * .3 * ef, 0, 1)
+    alb = B.ramp(B.R_MEMB, np.clip(0.3 + 0.4 * mottle + 0.2 * g2, 0, 1))
+    pale = B.ramp(B.R_MEMB, 0.85 + 0.15 * g2)
+    alb = alb * (1 - veins_v[..., None] * .7) + pale * (veins_v[..., None] * .7)
+    h = np.clip(0.3 + 0.4 * veins_v + 0.2 * g2, 0, 1)
     img = B.bake(h, alb, rough=0.6, spec=0.2, bump=1.1, ao=0.9, ambient=0.3)
     a = np.asarray(img.convert("RGBA")).astype(float)
     # cutout-дыры только в интерьере (кромка непрозрачна → бесшовность)
     holes = (B.norm(B.fbm(seed + 900, octaves=((5, 5, 1), (10, 10, .5)))) > 0.78) & interior_mask(16)
     a[holes, 3] = 0
-    spores = (veins > .7) & (B.norm(B.fbm(seed + 91, octaves=((7, 7, 1),))) > .7) & interior_mask(14)
+    spores = (veins_v > .7) & (B.norm(B.fbm(seed + 91, octaves=((7, 7, 1),))) > .7) & interior_mask(14)
     return a, spores
 
 
@@ -169,19 +199,25 @@ def log_side(seed, v):
 
 
 def log_top(seed, v):
-    # Одиночный спил: НЕРАВНОМЕРНЫЕ годичные кольца (смещённый центр, модуляция
-    # шага), тонкая тёмная поздняя древесина, радиальные трещины с лубом.
-    rng = np.random.default_rng((seed + 3) % (2 ** 32))
+    # Спил: НЕРАВНОМЕРНЫЕ годичные кольца. Структура колец (центр/шаг/трещины)
+    # ОБЩАЯ у 3 вариантов (тор-база) → кросс-бесшовность; варианты — зерно и
+    # плотность поздней древесины, затухающие у кромки (как остальные блоки).
+    fs = SEED + 5300 + 50000
+    rng = np.random.default_rng((fs + 3) % (2 ** 32))
     cx = RES / 2 + (rng.random() - .5) * 16
     cy = RES / 2 + (rng.random() - .5) * 16
     r = np.sqrt((B.GX - cx) ** 2 + (B.GY - cy) ** 2)
     ang = np.arctan2(B.GY - cy, B.GX - cx)
-    wob = (B.fbm(seed + 5, octaves=((4, 4, 1), (8, 8, .5))) - .5) * 10
-    step = (B.fbm(seed + 6, octaves=((2, 2, 1),)) - .5) * 5
-    phase = (r + wob) * 0.14 + step
+    wob = (B.fbm(fs + 5, octaves=((4, 4, 1), (8, 8, .5))) - .5) * 10
+    step = (B.fbm(fs + 6, octaves=((2, 2, 1),)) - .5) * 5
+    ef = FQS.edge_fade_mask(10)
+    dens = (B.norm(B.fbm(seed + 900, octaves=((3, 3, 1),))) - .5) * 0.35 * ef
+    phase = (r + wob) * (0.14 + dens) + step
     f = phase - np.floor(phase)
     late = B.smoothstep(0.16, 0.03, f)                 # тонкая тёмная полоса кольца
-    grain = B.norm(B.fbm(seed + 7, octaves=((24, 24, 1), (48, 48, .5))))
+    grain_s = B.norm(B.fbm(fs + 7, octaves=((24, 24, 1), (48, 48, .5))))
+    grain_v = B.norm(B.fbm(seed + 7, octaves=((24, 24, 1), (48, 48, .5))))
+    grain = grain_s * (1 - ef) + grain_v * ef
     crack = (np.abs(np.sin(ang * 4 + wob * 0.15)) < 0.05) & (r > 10)
     pith = B.smoothstep(5.0, 2.0, r)                   # сердцевина
     t = np.clip(0.20 + 0.38 * (1 - late) + 0.18 * grain - 0.25 * pith, 0, 1) * 0.8
@@ -233,13 +269,14 @@ def build():
     TB.mkdir(parents=True, exist_ok=True)
     for name, fn in ROT_SAFE.items():
         fi = list(ROT_SAFE).index(name)
+        sh = shared_matrix_fields(name, SEED + 5000 + fi * 17 + 50000)
         bases, feats = [], []
         for v in range(3):
-            a, g = fn(SEED + 5000 + fi * 17 + v * 7919, v)
+            a, g = fn(SEED + 5000 + fi * 17 + v * 7919, v, sh)
             bases.append(a); feats.append(g)
         harm = FQS.seamless_variants(bases)
         save_set(name, harm, feats)
-        print(f"{name:24s} rotation-safe 128²")
+        print(f"{name:24s} rotation-safe 128² (общая база)")
     # бревно: side НАПРАВЛЕННЫЙ (низ→верх), кросс-бесшовный только сдвигом;
     # top — годичные кольца радиально симметричны → rotation-safe уместен.
     for part, fn in (("necrotic_log_side", log_side), ("necrotic_log_top", log_top)):

@@ -19,12 +19,23 @@ const FAMS = [
   { key: 'fireproof', name: 'fireproof_flesh_block', ru: 'Огнеупорная' },
   { key: 'charred',   name: 'charred_flesh_block',   ru: 'Обугленная' },
 ];
+// MATRIX-блоки для полного рельефа («Скопление биома»). Бревно НАПРАВЛЕННОЕ:
+// бок — вертикальная кора (без поворота), торец — годичные кольца.
+const MATRIX = [
+  { key: 'stone',  name: 'calcified_stone',        ru: 'Окаменевшая порода' },
+  { key: 'bone',   name: 'porous_bone_block',      ru: 'Пористый костный блок' },
+  { key: 'soil',   name: 'veined_soil',            ru: 'Оскверненная земля' },
+  { key: 'leaves', name: 'spore_membrane_leaves',  ru: 'Споровая крона', cutout: true },
+  { key: 'log',    name: 'necrotic_log_side', top: 'necrotic_log_top',
+    ru: 'Некротическая древесина', directional: true },
+];
+const ALLBLOCKS = [...FAMS, ...MATRIX];
 const VSUF = ['', '_v1', '_v2'];
 const SCENES = [
   { key: 'quadrant',  title: 'Пол квадранта',  sub: '4 семьи, случайные повороты' },
   { key: 'variants',  title: 'Варианты',       sub: '4 семьи × 3 текстуры рядом' },
   { key: 'wall',      title: 'Стена',          sub: 'боковые грани, вперемешку' },
-  { key: 'biome',     title: 'Скопление биома', sub: 'рельеф, все 4 семьи' },
+  { key: 'biome',     title: 'Скопление биома', sub: 'рельеф: порода/кость/почва + плоть + деревья' },
   { key: 'living',    title: 'Живая плоть',    sub: 'одна семья, 7×7' },
   { key: 'ossified',  title: 'Окостенелая',    sub: 'одна семья, 7×7' },
   { key: 'fireproof', title: 'Огнеупорная',    sub: 'одна семья, 7×7' },
@@ -55,13 +66,14 @@ const rim = new THREE.DirectionalLight(0x6a7aff, 0.4); rim.position.set(-90, 60,
 const cyanFill = new THREE.PointLight(0x00ffff, 0.9, 500, 1.6); cyanFill.position.set(40, 70, 60); scene.add(cyanFill);
 
 // ─────────────────────────── состояние ───────────────────────────
-const S = { glow: true, glowInt: 1.8, rotate: true, spin: true, scene: 'quadrant', seed: 1337 };
+const S = { glow: true, glowInt: 1.8, rotate: true, spin: true, scene: 'biome', seed: 1337 };
 let world = new THREE.Group(); scene.add(world);
 let bounds = new THREE.Box3();
 const matCache = {};                 // `${fam}_${v}` -> material
 const geomCache = {};                // `${k}_${flip}` -> rotated box geometry
 let texLoaded = 0, texFailed = 0;
-const TEX_TOTAL = FAMS.length * 3 * 2;   // диффуз + glowmask на каждый вариант
+// диффуз + glowmask на каждый вариант каждого блока; у бревна ещё торец
+const TEX_TOTAL = ALLBLOCKS.reduce((n, b) => n + 3 * 2 * (b.top ? 2 : 1), 0);
 function texStatus() {
   const el = $('tex-status');
   if (el) el.textContent = `текстуры: ${texLoaded}/${TEX_TOTAL}` + (texFailed ? ` (сбой ${texFailed})` : '');
@@ -77,24 +89,36 @@ function loadTex(url, onOk) {
     texLoaded++; texStatus(); onOk(t);
   }, undefined, (e) => { texFailed++; texStatus(); console.error('текстура не загружена:', url, e); });
 }
+function makeMat(fallback, cutout) {
+  return new THREE.MeshStandardMaterial({
+    color: fallback, roughness: 0.85, metalness: 0.0,
+    emissive: 0x000000, emissiveIntensity: 0,
+    transparent: !!cutout, alphaTest: cutout ? 0.5 : 0,
+  });
+}
+function loadBlockMat(key, base, fallback, cutout) {
+  const m = makeMat(fallback, cutout);
+  matCache[key] = m;
+  loadTex(`../textures/block/${base}.png`, (t) => {
+    m.map = t; m.color.set(0xffffff); m.needsUpdate = true;
+  });
+  loadTex(`../textures/block/${base}_glowmask.png`, (t) => {
+    m.emissiveMap = t; m.emissive.set(0x00ffff);
+    m.emissiveIntensity = S.glow ? S.glowInt : 0; m.needsUpdate = true;
+  });
+  return m;
+}
 function buildMaterials() {
-  // Fallback-цвет плоти: блок виден сразу, диффуз догружается по URL и подменяет
-  // цвет; glow — отдельный emissive-проход по _glowmask.png (паттерн hive.js).
-  for (const f of FAMS) {
+  // Fallback-цвет: блок виден сразу, диффуз догружается по URL и подменяет цвет;
+  // glow — отдельный emissive-проход по _glowmask.png. Листва — cutout (alphaTest).
+  const FALLBACK = { living: 0x9a4a52, ossified: 0x8a4a48, fireproof: 0xa05a60,
+    charred: 0x4a3230, stone: 0x44434a, bone: 0x9a8f78, soil: 0x5a4a3c,
+    leaves: 0x8a4442, log: 0x4a423c };
+  for (const f of ALLBLOCKS) {
     for (let v = 0; v < 3; v++) {
-      const base = f.name + VSUF[v];
-      const m = new THREE.MeshStandardMaterial({
-        color: 0x9a4a52, roughness: 0.85, metalness: 0.0,
-        emissive: 0x000000, emissiveIntensity: 0,
-      });
-      matCache[`${f.key}_${v}`] = m;
-      loadTex(`../textures/block/${base}.png`, (t) => {
-        m.map = t; m.color.set(0xffffff); m.needsUpdate = true;
-      });
-      loadTex(`../textures/block/${base}_glowmask.png`, (t) => {
-        m.emissiveMap = t; m.emissive.set(0x00ffff);
-        m.emissiveIntensity = S.glow ? S.glowInt : 0; m.needsUpdate = true;
-      });
+      loadBlockMat(`${f.key}_${v}`, f.name + VSUF[v], FALLBACK[f.key] || 0x9a4a52, f.cutout);
+      if (f.top)   // торец бревна — отдельные материалы для верхней/нижней грани
+        loadBlockMat(`${f.key}_top_${v}`, f.top + VSUF[v], FALLBACK[f.key] || 0x4a423c, false);
     }
   }
 }
@@ -155,12 +179,38 @@ function sceneBlocks(key, seed) {
     for (let y = 0; y < 6; y++) for (let x = 0; x < 12; x++)
       blocks.push({ x, y, z: 0, fam: (x + Math.floor(y / 2)) % 4, ...rnd() });
   } else if (key === 'biome') {
-    for (let z = 0; z < 12; z++) for (let x = 0; x < 12; x++) {
-      const h = Math.max(0, Math.round(1.6 + 1.7 * Math.sin(x * 0.55) * Math.cos(z * 0.48)
-        + 0.9 * Math.sin((x + z) * 0.35)));
-      const fam = (x < 6 ? 0 : 1) + (z < 6 ? 0 : 2);
-      for (let y = 0; y <= h; y++) blocks.push({ x, y, z, fam, ...rnd() });
+    // ПОЛНЫЙ рельеф: стратиграфия (камень→кость→почва), бугор Плоти (4 семьи),
+    // некротические деревья (ствол-бревно + споровая крона). Как в статичном
+    // рендере blocks_iso_preview, но живьём и крупнее.
+    const W = 13, D = 13;
+    const STONE = 4, BONE = 5, SOIL = 6, LEAVES = 7, LOG = 8;
+    const height = (x, z) => Math.max(0, Math.round(
+      1.6 + 1.7 * Math.sin(x * 0.5) * Math.cos(z * 0.45) + 0.9 * Math.sin((x + z) * 0.32)));
+    for (let z = 0; z < D; z++) for (let x = 0; x < W; x++) {
+      const h = height(x, z);
+      for (let y = 0; y <= h; y++) {
+        let fam;
+        if (y === 0) fam = STONE;
+        else if (y === 1) fam = ((x * 5 + z * 3) % 6 < 3) ? BONE : STONE;
+        else fam = ((x * 3 + z * 5) % 9 < 6) ? SOIL : (((x + z) % 3) ? BONE : STONE);
+        blocks.push({ x, y, z, fam, ...rnd() });
+      }
     }
+    // бугор Плоти: ступени из 4 семейств
+    [[5, 5], [6, 5], [5, 6], [6, 6]].forEach(([x, z], i) =>
+      blocks.push({ x, y: height(x, z) + 1, z, fam: i, ...rnd() }));
+    blocks.push({ x: 6, y: height(6, 5) + 2, z: 5, fam: 0, ...rnd() });
+    blocks.push({ x: 5, y: height(5, 6) + 2, z: 6, fam: 1, ...rnd() });
+    // некротическое дерево №1: ствол 4 блока + крона крестом
+    const tree = (tx, tz, th) => {
+      const tb = height(tx, tz) + 1;
+      for (let y = tb; y < tb + th; y++) blocks.push({ x: tx, y, z: tz, fam: LOG, ...rnd() });
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dz]) =>
+        blocks.push({ x: tx + dx, y: tb + th - 1, z: tz + dz, fam: LEAVES, ...rnd() }));
+      blocks.push({ x: tx, y: tb + th, z: tz, fam: LEAVES, ...rnd() });
+    };
+    tree(10, 4, 4);
+    tree(3, 10, 3);
   } else {
     const fi = FAMS.findIndex(f => f.key === key);
     for (let z = 0; z < 7; z++) for (let x = 0; x < 7; x++)
@@ -175,11 +225,20 @@ function buildScene(key) {
   const blocks = sceneBlocks(key, S.seed);
   const isVar = key === 'variants';   // витрина: вариант фиксирован, без поворота
   for (const b of blocks) {
-    const f = FAMS[b.fam];
-    const k = (S.spin && !isVar) ? b.k : 0;
-    const flip = (S.spin && !isVar) ? b.flip : false;
+    const f = ALLBLOCKS[b.fam];
+    const directional = !!f.directional;   // бревно: низ→верх, без поворота
+    const k = (S.spin && !isVar && !directional) ? b.k : 0;
+    const flip = (S.spin && !isVar && !directional) ? b.flip : false;
     const v = isVar ? b.variant : (S.spin ? b.variant : 0);
-    const mesh = new THREE.Mesh(boxGeom(k, flip), matCache[`${f.key}_${v}`]);
+    let mesh;
+    if (f.top) {
+      // Бревно: 4 боковые грани — кора, верх/низ — спил. Группы BoxGeometry:
+      // [+x, -x, +y, -y, +z, -z].
+      const side = matCache[`${f.key}_${v}`], top = matCache[`${f.key}_top_${v}`];
+      mesh = new THREE.Mesh(boxGeom(k, flip), [side, side, top, top, side, side]);
+    } else {
+      mesh = new THREE.Mesh(boxGeom(k, flip), matCache[`${f.key}_${v}`]);
+    }
     mesh.position.set(b.x * B + B / 2, b.y * B + B / 2, b.z * B + B / 2);
     world.add(mesh);
   }
@@ -285,7 +344,7 @@ function wireUI() {
 async function main() {
   buildMaterials();
   wireUI();
-  selectScene('quadrant');
+  selectScene('biome');   // «Скопление биома» — сцена по умолчанию (оценка Директора)
   $('loading').style.display = 'none';
   renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
   window.__quadrant = { world: () => world, bounds: () => bounds, state: S,

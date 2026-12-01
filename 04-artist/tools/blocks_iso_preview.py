@@ -281,8 +281,17 @@ def main():
         cx, cy = (i % COLS) * cw, (i // COLS) * (ch + 26)
         grid.paste(cell.convert("RGB"), (cx, cy))
         label = (n.replace("_block", "").replace("spore_membrane_leaves", "spore_membrane")
-                 + f"  v{v}")
-        dg.text((cx + 8, cy + ch + 4), label, fill=(200, 194, 202), font=small)
+                 .replace("flesh_membrane_binary", "membrane_bin")
+                 .replace("flesh_membrane", "membrane")
+                 .replace("necrotic_log_", "log_") + f" v{v}")
+        lf = small
+        try:
+            while dg.textlength(label, font=lf) > cw - 12 and lf.size > 9:
+                lf = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+                                        lf.size - 1)
+        except OSError:
+            pass
+        dg.text((cx + 8, cy + ch + 4), label, fill=(200, 194, 202), font=lf)
     p2 = OUT / "biome_suite_cubes.png"
     grid.save(p2)
     print(f"{p2}  {grid.size}")

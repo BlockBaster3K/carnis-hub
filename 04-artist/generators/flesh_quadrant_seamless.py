@@ -47,50 +47,77 @@ def ridge(n, w):
     return np.exp(-((n - 0.5) / w) ** 2)
 
 
-# Плотность жил по вариантам (целые частоты → torus цел). Ширина гребня в px
-# константа (~2px) → одинаковая резкость; различие только плотность/рисунок.
-SURF_F = [5, 6, 7]
-VEIN_PX = 2.0
+# НАСЫЩЕННО-КРАСНАЯ мышца — эталон взят с моделей существ (carnis_fleshborn,
+# flesh_amalgam, cerebral_nexus): доминирующие (128,32,48),(144,32,48),(160,48,48).
+# Прежняя R_FLESH была буровато-розовой (g,b слишком высоки) — Директор заметил.
+R_MUSCLE = [(44, 10, 18), (68, 16, 28), (94, 22, 38), (120, 30, 46),
+            (146, 40, 52), (170, 56, 60), (194, 80, 78)]
+# бледный жир/соединительная ткань (мраморность) — розовато-белый, не серый
+R_FAT = [(150, 96, 96), (176, 122, 118), (200, 152, 146), (222, 184, 176),
+         (238, 212, 202)]
 
 
-def marble_network(seed, variant):
-    """Связная мраморная сеть жира: границы Voronoi-долей (мышечных пучков),
-    органически искаженные. В отличие от замкнутых петель ridge, границы клеток
-    дают ВЕТВЯЩУЮСЯ соединённую сеть — как жировые прожилки на референсе."""
-    cells = 7 + variant                      # плотность долей по вариантам
+def marble_network(seed, variant, cells=None):
+    """Связная мраморная сеть жира: границы Voronoi-долей (мышечных пучков).
+
+    МЕЛКИЕ доли (cells ~11-15 на 128px → ~8-11px) → сеть мелкозернистая и
+    изотропная, как грунт: стык тайлов не читается (требование Директора «как
+    земля, переходов не видно»). Тонкая сеть → больше красной мышцы видно."""
+    if cells is None:
+        cells = 11 + variant * 2             # 11/13/15 — плотность по вариантам
     cid, d1, d2, _vt = B.voronoi(cells, cells, seed + 31, jitter=.96, ys=1.0)
-    warp = (B.fbm(seed + 77, octaves=((7, 7, 1), (14, 14, .5))) - .5) * 7.0
+    warp = (B.fbm(seed + 77, octaves=((7, 7, 1), (14, 14, .5))) - .5) * 6.0
     edge = (d2 - d1) + warp                  # мало у границ долей
-    net = B.smoothstep(3.6, 0.8, edge)       # мягкая связная сеть
-    # вторичные тонкие жилки внутри долей
-    fine = ridge(B.norm(B.fbm(seed + 200, octaves=((cells * 2, cells * 2, 1),))), 0.10) * 0.5
-    return np.clip(net + fine, 0, 1)
+    net = B.smoothstep(1.3, 0.3, edge)       # ОЧЕНЬ тонкая сеть → красная мышца доминирует
+    return net
 
 
-def iso_cords(seed, variant):
-    vein = marble_network(seed, variant)
-    grain = B.norm(B.fbm(seed + 400, octaves=((RES // 3, RES // 3, 1), (RES * 2 // 3, RES * 2 // 3, .5))))
-    mottle = B.norm(B.fbm(seed + 600, octaves=((6, 6, 1), (12, 12, .5))))
+def edge_fade_mask(fade):
+    """0 у кромки, 1 в интерьере (дальше fade). Детали вариантов затухают к
+    кромке → кромки всех вариантов = общая база → стык непрерывен как у земли."""
+    yy, xx = np.mgrid[0:TS, 0:TS]
+    d = np.minimum(np.minimum(yy, TS - 1 - yy), np.minimum(xx, TS - 1 - xx)).astype(float)
+    return B.smoothstep(0.0, fade, d)
+
+
+def shared_fields(fi):
+    """ОБЩАЯ тор-периодичная база 3 вариантов семьи: главная сеть + зерно +
+    пятна. Фиксированный seed → одинакова у всех вариантов → непрерывна на стыках
+    (как грунт). Детали вариантов кладутся сверху и затухают у кромок."""
+    fs = SEED + fi * 101 + 50000
+    net = marble_network(fs, 0, cells=13)
+    grain = B.norm(B.fbm(fs + 400, octaves=((RES // 3, RES // 3, 1), (RES * 2 // 3, RES * 2 // 3, .5))))
+    mottle = B.norm(B.fbm(fs + 600, octaves=((6, 6, 1), (12, 12, .5))))
+    return net, grain, mottle
+
+
+def iso_cords(seed, variant, shared):
+    net, grain, mottle = shared
+    ef = edge_fade_mask(10)
+    # вторичные жилки + региональная плотность — ТОЛЬКО вариант, затухают у кромки
+    fine = ridge(B.norm(B.fbm(seed + 200, octaves=((26, 26, 1),))), 0.10) * 0.18
+    dens = (B.norm(B.fbm(seed + 900, octaves=((4, 4, 1), (8, 8, .5)))) - 0.5) * 0.5
+    vein = np.clip(net * (1 + dens * ef) + fine * ef, 0, 1)
     ns = B.norm(B.fbm(seed, octaves=((5, 5, 1), (9, 9, .5))))
     nm = grain
     h = np.clip(0.30 + 0.40 * vein + 0.16 * grain + 0.10 * mottle, 0, 1)
-    return ns, nm, grain, mottle, vein, h
+    return ns, nm, grain, mottle, vein, h, ef
 
 
-def family_base(seed, family, variant):
-    ns, nm, grain, mottle, vein, h = iso_cords(seed, variant)
-    specks = B.norm(B.fbm(seed + 800, octaves=((RES // 3, RES // 3, 1),))) > 0.94
+def family_base(seed, family, variant, shared):
+    ns, nm, grain, mottle, vein, h, ef = iso_cords(seed, variant, shared)
+    specks = (B.norm(B.fbm(seed + 800, octaves=((RES // 3, RES // 3, 1),))) > 0.94) * ef
     if family == "living_flesh":
-        muscle = B.ramp(B.R_FLESH, np.clip(0.28 + 0.30 * mottle + 0.18 * grain, 0, 1) * 0.8)
-        pale = B.ramp(B.R_LIVING, 0.80 + 0.20 * grain)
+        muscle = B.ramp(R_MUSCLE, np.clip(0.30 + 0.34 * mottle + 0.20 * grain, 0, 1))
+        pale = B.ramp(R_FAT, 0.30 + 0.45 * grain)
         alb = muscle * (1 - vein[..., None]) + pale * (vein[..., None])
-        alb = alb * (1 - specks[..., None] * 0.65)
-        img = B.bake(h, alb, rough=0.42, spec=0.30, bump=1.15, ao=0.9, ambient=0.32,
-                     sheen=0.20, spec_tint=(255, 236, 230))
+        alb = alb * (1 - specks[..., None] * 0.60)
+        img = B.bake(h, alb, rough=0.42, spec=0.24, bump=1.15, ao=0.9, ambient=0.34,
+                     sheen=0.18, spec_tint=(255, 228, 224))
         glow_feat = (vein > 0.75) & (B.norm(B.fbm(seed + 91, octaves=((6, 6, 1),))) > 0.7)
     elif family == "ossified_flesh":
-        muscle = B.ramp(B.R_FLESH, np.clip(0.20 + 0.30 * mottle + 0.16 * grain, 0, 1) * 0.75)
-        pale = B.ramp(B.R_FLESH, 0.80 + 0.20 * grain)
+        muscle = B.ramp(R_MUSCLE, np.clip(0.24 + 0.32 * mottle + 0.18 * grain, 0, 1))
+        pale = B.ramp(R_FAT, 0.25 + 0.40 * grain)
         alb = muscle * (1 - vein[..., None]) + pale * (vein[..., None])
         cid, d1, _d2, vtone = B.voronoi(7, 7, seed + 4200, jitter=.98, ys=1.0)
         erode = B.norm(B.fbm(seed + 4300, octaves=((12, 12, 1), (26, 26, .5))))
@@ -103,6 +130,7 @@ def family_base(seed, family, variant):
             rr = np.clip(1.0 - (d1 * (0.55 + 1.15 * erode)) / (TS / 7 * size), 0, 1) * m
             shard = np.maximum(shard, B.smoothstep(.14, .58, rr))
             grey |= m & (tv > .94)
+        shard = shard * ef                                   # variant → затухает у кромки
         balb = B.ramp(B.R_IVORY, np.clip(.30 + .42 * mineral + .22 * shard, 0, 1))
         balb = np.where(grey[..., None], B.ramp(B.R_BONE, .22 + .30 * mineral), balb)
         alb = alb * (1 - shard[..., None] * .9) + balb * (shard[..., None] * .9)
@@ -110,23 +138,25 @@ def family_base(seed, family, variant):
         img = B.bake(h, alb, rough=0.6, spec=0.2, bump=1.1, ao=0.88, ambient=0.33)
         glow_feat = (shard > .08) & (shard < .30) & (B.norm(B.fbm(seed + 77, octaves=((9, 9, 1),))) > .62)
     elif family == "fireproof_flesh":
-        # мокрый кератин: розово-красные складки с блеском (реф. image-25)
-        muscle = B.ramp(B.R_KERATIN_PINK, np.clip(0.24 + 0.34 * mottle + 0.16 * grain, 0, 1))
-        pale = B.ramp(B.R_KERATIN_PINK, 0.85 + 0.15 * grain)
+        # мокрая красная плоть со складками и блеском (реф. image-25) — краснее
+        muscle = B.ramp(R_MUSCLE, np.clip(0.34 + 0.34 * mottle + 0.18 * grain, 0, 1))
+        muscle = muscle * 0.72 + B.ramp(B.R_KERATIN_PINK, 0.5 + 0.3 * grain) * 0.28
+        pale = B.ramp(R_FAT, 0.35 + 0.40 * grain)
         alb = muscle * (1 - vein[..., None] * .8) + pale * (vein[..., None] * .8)
         alb = alb * (1 - specks[..., None] * 0.5)
-        img = B.bake(h, alb, rough=0.38, spec=0.36, bump=1.1, ao=0.9, ambient=0.30,
-                     sheen=0.25, spec_tint=(255, 220, 224))
+        img = B.bake(h, alb, rough=0.38, spec=0.30, bump=1.1, ao=0.9, ambient=0.34,
+                     sheen=0.22, spec_tint=(255, 224, 224))
         glow_feat = (vein > 0.8) & (B.norm(B.fbm(seed + 55, octaves=((7, 7, 1),))) > 0.72)
     else:  # charred_flesh — тёмно-багровый с чёрными провалами (реф. image-26)
         crevice = 1 - vein                                   # провалы между жилами
-        muscle = B.ramp(B.R_CHAR, np.clip(0.20 + 0.34 * mottle + 0.16 * grain, 0, 1))
+        muscle = B.ramp(R_MUSCLE, np.clip(0.10 + 0.22 * mottle + 0.12 * grain, 0, 1))
+        muscle = muscle * 0.55 + B.ramp(B.R_CHAR, 0.2 + 0.3 * grain) * 0.45
         rust = B.smoothstep(.5, .9, vein) * (B.norm(B.fbm(seed + 600, octaves=((5, 5, 1),))) > .45)
         alb = muscle * (1 - rust[..., None] * .6) + B.ramp(B.R_RUST, .4 + .3 * nm) * (rust[..., None] * .6)
         alb = alb * (1 - crevice[..., None] * 0.35)
         h = np.clip(h - 0.2 * crevice, 0, 1)
-        img = B.bake(h, alb, rough=0.5, spec=0.28, bump=1.1, ao=0.92, ambient=0.30,
-                     sheen=0.18, spec_tint=(255, 200, 180))
+        img = B.bake(h, alb, rough=0.5, spec=0.24, bump=1.1, ao=0.92, ambient=0.32,
+                     sheen=0.16, spec_tint=(255, 204, 188))
         glow_feat = (rust > 0.4) & (B.norm(B.fbm(seed + 66, octaves=((7, 7, 1),))) > 0.68)
     return np.asarray(img.convert("RGBA")).astype(float), glow_feat
 
@@ -145,17 +175,20 @@ def edge_profile(a, sigma):
 
 
 def seamless_any_rotation(a, E, fade, sigma):
-    # Гармонизация ПОЛНОГО RGB к общему палиндрому E: и тон, и жилы на кромке
-    # совпадают у всех вариантов/поворотов → шов не читается. Интерьер изотропный,
-    # поэтому патчворка нет; fade узкий, чтобы не было рамки.
+    # СДВИГ текстуры к общему палиндрому E (НЕ blend к 1D-профилю). Кромка
+    # совпадает у всех вариантов/поворотов, но 2D-рисунок СОХРАНЯЕТСЯ: сдвиг —
+    # поколоночный/построчный офсет (E - край), плавно затухающий в интерьер.
+    # Это убирает зеркальные «бабочки» и «мыльную» рамку старой гармонизации.
     a = a.copy(); H, W, _ = a.shape
     yy, xx = np.mgrid[0:H, 0:W]
     wts = np.stack([np.clip(1 - yy / fade, 0, 1), np.clip(1 - (H - 1 - yy) / fade, 0, 1),
                     np.clip(1 - xx / fade, 0, 1), np.clip(1 - (W - 1 - xx) / fade, 0, 1)])
-    dom = wts.argmax(0); w = wts.max(0) ** 1.5; tgt = np.zeros((H, W, 3))
-    for k, coord in ((0, xx), (1, xx), (2, yy), (3, yy)):
-        m = dom == k; tgt[m] = E[coord[m]]
-    a[:, :, :3] = np.clip(a[:, :, :3] * (1 - w[..., None]) + tgt * w[..., None], 0, 255)
+    dom = wts.argmax(0); w = wts.max(0) ** 1.5
+    offs = [E - a[0, :, :3], E - a[-1, :, :3], E - a[:, 0, :3], E - a[:, -1, :3]]
+    off = np.zeros((H, W, 3))
+    for k, (o, coord) in enumerate(zip(offs, (xx, xx, yy, yy))):
+        m = dom == k; off[m] = o[coord[m]]
+    a[:, :, :3] = np.clip(a[:, :, :3] + off * w[..., None], 0, 255)
     return a
 
 
@@ -173,43 +206,38 @@ def variant_names(base):
 
 
 def seamless_variants(bases, fade=None):
-    """Общая гармонизация кромок для набора вариантов (rotation-safe).
+    """Кросс-бесшовность набора вариантов через ОБЩУЮ тор-базу (без симметризации).
 
-    bases — список float RGBA (TS×TS×4). Общий E — чёткая палиндромная кромка.
-    Возвращает список float RGBA с бесшовными кромками (любой поворот/отражение).
+    Варианты уже построены на общей тор-периодичной базе (сеть/цвет), а их
+    детали затухают у кромки → кромки идентичны → сдвиг бесшовен как у земли.
+    Поворот незаметен благодаря мелкозернистой изотропной базе. Палиндромная
+    симметризация НЕ нужна (она давала зеркальные «бабочки»).
     """
     _hd()
-    if fade is None:
-        fade = max(8, int(TS * 0.10))
-    ref = np.dstack([B.blur(bases[0][:, :, c], 1) for c in range(3)])[0]
-    half = ref[:TS // 2]
-    E = np.concatenate([half, half[::-1]], axis=0)
-    return [np.clip(seamless_any_rotation(a, E, fade, 2), 0, 255) for a in bases]
+    return [np.clip(a, 0, 255) for a in bases]
 
 
 def family_images(fam, fi):
     _hd()
-    fade = max(8, int(TS * 0.10)); sigma = max(2, TS // 16)
+    shared = shared_fields(fi)
     bases, feats = [], []
     for v in range(3):
         seed = SEED + fi * 101 + v * 7919
-        a, feat = family_base(seed, fam, v)
+        a, feat = family_base(seed, fam, v, shared)
         bases.append(a); feats.append(feat)
-    # Общий E — ЧЁТКАЯ палиндромная кромка (зеркало первой половины одной реальной
-    # кромки), той же детализации, что интерьер → без «мыльной» рамки на сетке.
-    ref = np.dstack([B.blur(bases[0][:, :, c], 1) for c in range(3)])[0]
-    half = ref[:TS // 2]
-    E = np.concatenate([half, half[::-1]], axis=0)
-    imgs = [Image.fromarray(np.clip(seamless_any_rotation(a, E, fade, sigma), 0, 255)
-                            .astype(np.uint8), "RGBA") for a in bases]
-    glows = [make_glow(f, fade) for f in feats]
+    # Кромки всех вариантов идентичны (общая тор-база + затухшие детали) →
+    # сдвиг бесшовен КАК У ЗЕМЛИ. Поворот: база мелкозернистая изотропная →
+    # стык незаметен (как грунт). БЕЗ палиндромной симметризации — она давала
+    # зеркальные «бабочки»; теперь их нет (требование Директора «как земля»).
+    imgs = [Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGBA") for a in bases]
+    glows = [make_glow(f, 10) for f in feats]
     return imgs, glows
 
 
 def build():
     _hd()
     TB.mkdir(parents=True, exist_ok=True)
-    fade = max(8, int(TS * 0.10)); sigma = max(2, TS // 16)
+    fade = max(4, int(TS * 0.05)); sigma = max(2, TS // 16)
     for fi, fam in enumerate(FAMILIES):
         imgs, glows = family_images(fam, fi)
         names = variant_names(fam + "_block")
