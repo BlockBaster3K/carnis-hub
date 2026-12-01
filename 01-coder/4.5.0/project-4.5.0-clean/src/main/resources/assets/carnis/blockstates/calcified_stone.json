@@ -1,7 +1,222 @@
 {
   "variants": {
-    "": {
-      "model": "carnis:block/calcified_stone"
-    }
+    "": [
+      {
+        "model": "carnis:block/calcified_stone"
+      },
+      {
+        "model": "carnis:block/calcified_stone",
+        "y": 90
+      },
+      {
+        "model": "carnis:block/calcified_stone",
+        "y": 180
+      },
+      {
+        "model": "carnis:block/calcified_stone",
+        "y": 270
+      },
+      {
+        "model": "carnis:block/calcified_stone",
+        "x": 90
+      },
+      {
+        "model": "carnis:block/calcified_stone",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "carnis:block/calcified_stone",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "carnis:block/calcified_stone",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "carnis:block/calcified_stone",
+        "x": 180
+      },
+      {
+        "model": "carnis:block/calcified_stone",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "carnis:block/calcified_stone",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "carnis:block/calcified_stone",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "carnis:block/calcified_stone",
+        "x": 270
+      },
+      {
+        "model": "carnis:block/calcified_stone",
+        "x": 270,
+        "y": 90
+      },
+      {
+        "model": "carnis:block/calcified_stone",
+        "x": 270,
+        "y": 180
+      },
+      {
+        "model": "carnis:block/calcified_stone",
+        "x": 270,
+        "y": 270
+      },
+      {
+        "model": "carnis:block/calcified_stone_v1"
+      },
+      {
+        "model": "carnis:block/calcified_stone_v1",
+        "y": 90
+      },
+      {
+        "model": "carnis:block/calcified_stone_v1",
+        "y": 180
+      },
+      {
+        "model": "carnis:block/calcified_stone_v1",
+        "y": 270
+      },
+      {
+        "model": "carnis:block/calcified_stone_v1",
+        "x": 90
+      },
+      {
+        "model": "carnis:block/calcified_stone_v1",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "carnis:block/calcified_stone_v1",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "carnis:block/calcified_stone_v1",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "carnis:block/calcified_stone_v1",
+        "x": 180
+      },
+      {
+        "model": "carnis:block/calcified_stone_v1",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "carnis:block/calcified_stone_v1",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "carnis:block/calcified_stone_v1",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "carnis:block/calcified_stone_v1",
+        "x": 270
+      },
+      {
+        "model": "carnis:block/calcified_stone_v1",
+        "x": 270,
+        "y": 90
+      },
+      {
+        "model": "carnis:block/calcified_stone_v1",
+        "x": 270,
+        "y": 180
+      },
+      {
+        "model": "carnis:block/calcified_stone_v1",
+        "x": 270,
+        "y": 270
+      },
+      {
+        "model": "carnis:block/calcified_stone_v2"
+      },
+      {
+        "model": "carnis:block/calcified_stone_v2",
+        "y": 90
+      },
+      {
+        "model": "carnis:block/calcified_stone_v2",
+        "y": 180
+      },
+      {
+        "model": "carnis:block/calcified_stone_v2",
+        "y": 270
+      },
+      {
+        "model": "carnis:block/calcified_stone_v2",
+        "x": 90
+      },
+      {
+        "model": "carnis:block/calcified_stone_v2",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "carnis:block/calcified_stone_v2",
+        "x": 90,
+        "y": 180
+      },
+      {
+        "model": "carnis:block/calcified_stone_v2",
+        "x": 90,
+        "y": 270
+      },
+      {
+        "model": "carnis:block/calcified_stone_v2",
+        "x": 180
+      },
+      {
+        "model": "carnis:block/calcified_stone_v2",
+        "x": 180,
+        "y": 90
+      },
+      {
+        "model": "carnis:block/calcified_stone_v2",
+        "x": 180,
+        "y": 180
+      },
+      {
+        "model": "carnis:block/calcified_stone_v2",
+        "x": 180,
+        "y": 270
+      },
+      {
+        "model": "carnis:block/calcified_stone_v2",
+        "x": 270
+      },
+      {
+        "model": "carnis:block/calcified_stone_v2",
+        "x": 270,
+        "y": 90
+      },
+      {
+        "model": "carnis:block/calcified_stone_v2",
+        "x": 270,
+        "y": 180
+      },
+      {
+        "model": "carnis:block/calcified_stone_v2",
+        "x": 270,
+        "y": 270
+      }
+    ]
   }
 }
