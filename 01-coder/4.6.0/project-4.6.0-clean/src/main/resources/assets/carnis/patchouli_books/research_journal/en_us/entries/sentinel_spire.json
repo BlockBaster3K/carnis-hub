@@ -1,0 +1,13 @@
+{
+  "name": "Sentinel Spire",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:sentinel_spire",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The sentry, distilled: a silent pulse every five seconds sears, slows and marks every hostile creature within 32 blocks. The hive does not miss."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

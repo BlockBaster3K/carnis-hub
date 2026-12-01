@@ -1,0 +1,13 @@
+{
+  "name": "Нейро-броня",
+  "category": "carnis:biotechnology",
+  "icon": "carnis:neuro_resonator_helmet",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Вплетённые сухожилия связывают доспех с нервной системой носителя. Каждая защищённая часть уменьшает заражающую экспозицию на четверть. Полный комплект скрывает носителя от Ока, но не обещает невидимости всем."
+    }
+  ],
+  "advancement": "carnis:neuro_resonator_set"
+}

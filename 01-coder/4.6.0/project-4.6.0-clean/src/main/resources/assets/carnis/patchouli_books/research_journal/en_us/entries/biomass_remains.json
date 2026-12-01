@@ -1,0 +1,13 @@
+{
+  "name": "Biomass Remains",
+  "category": "carnis:biocenosis",
+  "icon": "carnis:biomass_remains",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A host dying on solid ground leaves loose remains. They slow outsiders and Hive creatures alike. No sample was obtained in water or without support."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

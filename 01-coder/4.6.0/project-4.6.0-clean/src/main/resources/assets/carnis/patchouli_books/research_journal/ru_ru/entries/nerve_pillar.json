@@ -1,0 +1,13 @@
+{
+  "name": "Нервный столп",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:nerve_pillar",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Столп рассеивает новый термический шок в радиусе 32 блоков и вдвое сокращает оставшийся шок чанка. Щит сокращает поджог форм Улья, но не делает плоть несгораемой."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}
