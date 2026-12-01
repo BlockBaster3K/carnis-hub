@@ -113,3 +113,15 @@
 `package=01-coder/4.6.1/project-4.6.1-clean.zip` (тот же, что у 4.6.0;
 push коммита с вердиктом не попадает в paths триггера CI, автовыбор не
 используется).
+
+> **Итог (добавлено после фактического прогона):** ручной
+> workflow_dispatch `build-jar`, run **46769546743**, completed/success
+> (Assert version, Animation keyframes, R14 — зелёные). Тег
+> **`v4.6.1`** → `f869b3ea` (коммит CI с jar в `main`); релиз
+> **v4.6.1 «Carnis 4.6.1»** опубликован 2026-12-01T23:30:35Z:
+> https://github.com/BlockBaster3K/carnis-hub/releases/tag/v4.6.1 ·
+> jar `carnis-4.6.1.jar` 33 623 037 Б · sha256
+> `555ce40d21424382179242064aa9fc8890cc7a4991fb4ac1242eb42f51ce2552`
+> (hash посчитан по blob `06-build/jars/carnis-4.6.1.jar` в `main` — те же
+> байты, что загружены в релиз; CI-шаг «Verify jar matches accepted package
+> (R14)» зелёный). Push-run 46769458033 отменён concurrency, как и у 4.6.0.
