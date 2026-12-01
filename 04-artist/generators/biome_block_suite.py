@@ -94,6 +94,19 @@ GRID = np.meshgrid(np.arange(TS, dtype=float), np.arange(TS, dtype=float))
 GX, GY = GRID
 
 
+def use_ts(ts):
+    """Смена разрешения текстуры (ревизия Директора: 128² для детализации).
+
+    Перестраивает координатную сетку; решётки value-noise (_LAT) не зависят от
+    TS (sample масштабирует координаты X*px/TS), поэтому периодичность по новому
+    TS сохраняется. Вызывать ДО генерации; возвращать 64 для старых наборов.
+    """
+    global TS, GRID, GX, GY
+    TS = int(ts)
+    GRID = np.meshgrid(np.arange(TS, dtype=float), np.arange(TS, dtype=float))
+    GX, GY = GRID
+
+
 def fbm(seed, X=None, Y=None, octaves=((4, 4, 1.0), (8, 8, .5), (16, 16, .25))):
     X = GX if X is None else X
     Y = GY if Y is None else Y
@@ -147,8 +160,8 @@ def pdir(X, Y, idx):
 
 
 def _q(n, c=None):
-    """Частота решётки: целая, в пределах Найквиста (<=32 при TS=64)."""
-    return max(1, min(32, int(round(n))))
+    """Частота решётки: целая, в пределах Найквиста (<=TS/2)."""
+    return max(1, min(TS // 2, int(round(n))))
 
 
 def blur(a, r=2):
@@ -1193,13 +1206,14 @@ def seam_ratio(img):
     """Шов против внутренних границ: seam / max(interior). Порог <= 1.35."""
     a = np.asarray(img.convert("RGBA")).astype(float)
     lum = a[:, :, 0] * .299 + a[:, :, 1] * .587 + a[:, :, 2] * .114
+    H, W = lum.shape          # размер из изображения (набор смешанный: 64/128)
     out = []
     for axis in (0, 1):
         if axis == 1:
-            inner = [abs(lum[:, i] - lum[:, i + 1]).mean() for i in range(TS - 1)]
+            inner = [abs(lum[:, i] - lum[:, i + 1]).mean() for i in range(W - 1)]
             seam = abs(lum[:, 0] - lum[:, -1]).mean()
         else:
-            inner = [abs(lum[i, :] - lum[i + 1, :]).mean() for i in range(TS - 1)]
+            inner = [abs(lum[i, :] - lum[i + 1, :]).mean() for i in range(H - 1)]
             seam = abs(lum[0, :] - lum[-1, :]).mean()
         mx = max(inner) if inner else 0.0
         out.append(seam / mx if mx > 1e-9 else 1.0)
@@ -1218,8 +1232,9 @@ def cross_seam(imgs):
         lums.append(a[:, :, 0] * .299 + a[:, :, 1] * .587 + a[:, :, 2] * .114)
     worst = 0.0
     for i, A in enumerate(lums):
-        inner = max([abs(A[:, k] - A[:, k + 1]).mean() for k in range(TS - 1)]
-                    + [abs(A[k, :] - A[k + 1, :]).mean() for k in range(TS - 1)])
+        H, W = A.shape        # размер из изображения (набор смешанный: 64/128)
+        inner = max([abs(A[:, k] - A[:, k + 1]).mean() for k in range(W - 1)]
+                    + [abs(A[k, :] - A[k + 1, :]).mean() for k in range(H - 1)])
         for j, B in enumerate(lums):
             if i == j:
                 continue
@@ -1235,7 +1250,7 @@ def lonely(img, thr=30):
     a = np.asarray(img.convert("RGBA")).astype(float)
     lum = a[:, :, 0] * .299 + a[:, :, 1] * .587 + a[:, :, 2] * .114
     op = a[:, :, 3] > 0
-    mind = np.full((TS, TS), 1e9)
+    mind = np.full(lum.shape, 1e9)   # размер из изображения (64/128)
     for dx in (-1, 0, 1):
         for dy in (-1, 0, 1):
             if dx == 0 and dy == 0:
@@ -1296,44 +1311,21 @@ def build(verbose=True):
             save_mask(masks[src], f"{fam}_{slot}")
         rows.append((names[0], imgs, masks))
 
-    for base, fn in (("veined_soil", veined_soil), ("porous_bone_block", porous_bone),
-                     ("calcified_stone", calcified_stone)):
-        s0 = SEED + 5000 + len(rows) * 17
-        imgs, masks = [], []
-        for v in range(NVAR):
-            d, g = fn(s0 + v * 7919, variant=v)
-            imgs.append(d)
-            masks.append(g)
-        imgs, masks = cross_seamless(imgs, masks, [False] * NVAR)
-        for nm, d, g in zip(variant_names(base), imgs, masks):
-            save(d, nm)
-            save_mask(g, nm)
+    # MATRIX HD (ревизия Директора по референсам image-24/25/26): 5 блоков 128².
+    # Камень/кость/почва/листва — rotation-safe (общая палиндромная кромка);
+    # БРЕВНО НАПРАВЛЕННОЕ (низ→верх при любом повороте) — НЕ гармонизируется
+    # под поворот (явное исключение Директора). Делегируем matrix_hd, чтобы
+    # повторный прогон не возвращал прежние 64² версии. Прежние генераторы
+    # MATRIX остаются в файле для справки.
+    import matrix_hd as MHD
+    MHD.build()
+    for base in ("veined_soil", "porous_bone_block", "calcified_stone",
+                 "necrotic_log_side", "necrotic_log_top", "spore_membrane_leaves"):
+        names = variant_names(base)
+        imgs = [Image.open(OUT / f"{nm}.png").convert("RGBA") for nm in names]
+        masks = [Image.open(OUT / f"{nm}_e.png").convert("RGBA") for nm in names]
         rows.append((base, imgs, masks))
-
-    # бревно: две грани, каждая со своими тремя вариантами
-    s0 = SEED + 5300
-    sides, sgms, tops, tgms = [], [], [], []
-    for v in range(NVAR):
-        s, sg, t, tg = necrotic_log(s0 + v * 7919, variant=v)
-        sides.append(s); sgms.append(sg); tops.append(t); tgms.append(tg)
-    sides, sgms = cross_seamless(sides, sgms, [False] * NVAR)
-    tops, tgms = cross_seamless(tops, tgms, [False] * NVAR)
-    for nm, d, g in zip(variant_names("necrotic_log_side"), sides, sgms):
-        save(d, nm); save_mask(g, nm)
-    for nm, d, g in zip(variant_names("necrotic_log_top"), tops, tgms):
-        save(d, nm); save_mask(g, nm)
-    rows.append(("necrotic_log_side", sides, sgms))
-    rows.append(("necrotic_log_top", tops, tgms))
-
-    s0 = SEED + 5600
-    imgs, masks = [], []
-    for v in range(NVAR):
-        d, g, _holes = spore_membrane_leaves(s0 + v * 7919, variant=v)
-        imgs.append(d); masks.append(g)
-    imgs, masks = cross_seamless(imgs, masks, [True] * NVAR)
-    for nm, d, g in zip(variant_names("spore_membrane_leaves"), imgs, masks):
-        save(d, nm); save_mask(g, nm)
-    rows.append(("spore_membrane_leaves", imgs, masks))
+    use_ts(64)          # последующие наборы (мембраны) — разрешение jar 64²
 
     for base, binary in (("flesh_membrane_block", False),
                          ("flesh_membrane_block_binary", True)):

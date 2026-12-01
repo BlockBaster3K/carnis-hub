@@ -17,35 +17,39 @@ from __future__ import annotations
 
 import math
 import random
-import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "generators"))
-import biome_block_suite as G  # noqa: E402
-
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 ART = Path(__file__).resolve().parents[1]
 SRC = ART / "textures" / "block"
 OUT = ART / "previews"
-# Размер текселя читается из самого набора, а не константой: редакция 2 подняла
-# блоки до 64x64 (разрешение Директора), и хардкод 16 резал бы кадр на четверть.
-TS = G.TS
+# РАБОЧЕЕ разрешение рендера. HD-ревизия: квадрант и MATRIX — 128² (разрешено
+# Директором), мембраны остались 64². Все тайлы приводятся к TS при загрузке
+# (64² апскейлится NEAREST — честные тексели, без выдуманной детализации).
+TS = 128
 
 
 VSUF = ("", "_v1", "_v2")     # три варианта текстуры на блок (ред. 3)
 
 
+def _norm(im):
+    if im.size != (TS, TS):
+        im = im.resize((TS, TS), Image.NEAREST)
+    return im
+
+
 def tile(name, variant=0):
     """Текстура варианта. Анимаций нет (решение Директора) — кадр всегда один."""
-    return Image.open(SRC / f"{name}{VSUF[variant % 3]}.png").convert("RGBA")
+    return _norm(Image.open(SRC / f"{name}{VSUF[variant % 3]}.png").convert("RGBA"))
 
 
 def glow(name, variant=0):
     p = SRC / f"{name}{VSUF[variant % 3]}_e.png"
     if not p.exists():
         return Image.new("RGBA", (TS, TS), (0, 0, 0, 0))
-    return Image.open(p).convert("RGBA")
+    return _norm(Image.open(p).convert("RGBA"))
 
 
 def compose(name, variant, mode):
@@ -57,11 +61,9 @@ def compose(name, variant, mode):
         base = Image.new("RGBA", (TS, TS), (0, 0, 0, 255))
         base.alpha_composite(g)
         return base
-    dark = Image.new("RGBA", (TS, TS), (0, 0, 0, 255))
-    for y in range(TS):
-        for x in range(TS):
-            c = d.getpixel((x, y))
-            dark.putpixel((x, y), (int(c[0] * .34), int(c[1] * .34), int(c[2] * .34), c[3]))
+    arr = np.asarray(d).copy()
+    arr[:, :, :3] = (arr[:, :, :3].astype(float) * .34).astype(np.uint8)
+    dark = Image.fromarray(arr, "RGBA")
     dark.alpha_composite(g)
     return dark
 
@@ -90,12 +92,12 @@ def face(dst, tex, O, U, V, shade):
     # сдвиг системы координат в bbox
     cc = c + a * x0 + b * y0
     ff = f + d * x0 + e * y0
-    # ФИЛЬТРАЦИЯ ПО МАСШТАБУ. Грань куба диорамы ~26 px при текстуре 64² —
-    # NEAREST выбрасывает 85% текселей и даёт муар вместо фактуры. При уменьшении
+    # ФИЛЬТРАЦИЯ ПО МАСШТАБУ. Грань куба диорамы ~30 px при текстуре 128² —
+    # NEAREST выбрасывает ~94% текселей и даёт муар вместо фактуры. При уменьшении
     # берём BILINEAR, при увеличении — NEAREST, чтобы сохранить честные тексели.
     # MIP-УРОВЕНЬ: сначала усредняем текстуру до размера грани (BOX = площадь),
-    # и только потом аффиним. Один BILINEAR при 64→26 всё равно алиасит, потому
-    # что берёт 4 отсчёта из 64 текселей; предварительное усреднение убирает муар.
+    # и только потом аффиним. Один BILINEAR при 128→30 всё равно алиасит, потому
+    # что берёт 4 отсчёта из 128 текселей; предварительное усреднение убирает муар.
     tgt = max(2, int(round(math.sqrt(abs(det)))))
     if tgt < TS * 0.9:
         src = tex.resize((tgt, tgt), Image.BOX)
@@ -291,9 +293,9 @@ def main():
                    "calcified_stone", "flesh_membrane_block", "flesh_membrane_block_binary"]
     for mode, fn in (("diffuse", "biome_suite_tiling_4x4.png"),
                      ("glow", "biome_suite_tiling_4x4_glow.png")):
-        # масштаб листа считается от текселя: при 64² фиксированный SC=6
-        # раздувал PNG до 4704x6352 (~30 МБ) — за пределами лимита артефактов
-        SC, PAD, COLS = max(2, round(96 / TS)), 24, 3
+        # масштаб листа считается от текселя: при 128² SC=1 даёт честный 1:1
+        # (тексель = пиксель), лист остаётся компактным (~1600×2200)
+        SC, PAD, COLS = max(1, round(96 / TS)), 24, 3
         TW = TS * 4 * SC
         rows = (len(sheet_names) + COLS - 1) // COLS
         sh = Image.new("RGB", (COLS * (TW + PAD) + PAD, rows * (TW + PAD + 22) + PAD), (18, 16, 20))
