@@ -1,0 +1,13 @@
+{
+  "name": "Источники и лицензия",
+  "category": "carnis:biotechnology",
+  "icon": "carnis:research_journal",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Этот журнал — полевые данные исследовательской группы. Текст и иллюстрации журнала распространяются по CC-BY-NC-SA-3.0: некоммерческое использование с указанием авторства и на тех же условиях."
+    }
+  ],
+  "read_by_default": true
+}

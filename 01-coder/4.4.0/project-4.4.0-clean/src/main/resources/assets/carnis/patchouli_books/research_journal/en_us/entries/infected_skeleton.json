@@ -1,0 +1,13 @@
+{
+  "name": "Infected Skeleton",
+  "category": "carnis:aberrations",
+  "icon": "carnis:infected_skeleton_spawn_egg",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A bone scythe replaces its weapon. A sprouting nerve and a ribcage core burn red; a sweep can strike nearby targets. 28 health, 4.5 attack. An empty eye socket does not mean it cannot see."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}
