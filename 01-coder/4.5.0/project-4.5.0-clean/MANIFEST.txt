@@ -1,8 +1,7 @@
-Carnis 4.5.0 staging (НЕ выпущена) — source + assets.
-Хэши сгенерированы автоматически 2026-12-01; MANIFEST описывает текущее staging-дерево.
+Carnis 4.5.0 release package — source + assets.
 
 c1e9553847b14d129799c1badbce17e0ed4f55d83ef53852ab83ca917eaf5c69  LICENSE
-da36f3a0f2fd91ce0ac3633d1a7963a9edc3cfe349ab236741d5f1581b34399e  README.md
+33e13166d2e4da8cdefe1cad631e1e71276c5394ca70ed83a9c50ad7cd16e23c  README.md
 1e1df3e49ae374902021cf30780bf807d54a4cdca14be3f5fd3e710dada5e4f3  build.gradle
 7d80f8c8dca2a4159142b998f6c869e10854eafcb93a5c279bc2ad5a778a4051  gradle.properties
 528eb15e310da192945a2a072d2288c13d53d950eca33e824eb548d1d169b5b0  settings.gradle
