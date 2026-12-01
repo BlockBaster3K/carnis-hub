@@ -2,7 +2,7 @@
   "parent": "minecraft:block/cube_column",
   "textures": {
     "end": "carnis:block/necrotic_log_top_v1",
-    "side": "carnis:block/necrotic_log_v1",
-    "particle": "carnis:block/necrotic_log_v1"
+    "side": "carnis:block/necrotic_log_side_v1",
+    "particle": "carnis:block/necrotic_log_side_v1"
   }
 }

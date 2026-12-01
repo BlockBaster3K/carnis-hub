@@ -149,6 +149,10 @@ public final class ClientModEvents {
                     com.carnis.mod.init.ModFluids.GASTRIC_ACID_SOURCE.get(), net.minecraft.client.renderer.RenderType.translucent());
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(
                     com.carnis.mod.init.ModFluids.GASTRIC_ACID_FLOWING.get(), net.minecraft.client.renderer.RenderType.translucent());
+            // §6 (image-27): мембрана спор — альфа 0/255 → cutout (неровные края).
+            // flesh_membrane_block в ветке 4.6.0 отсутствует — не выставляем (см. отчёт).
+            net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(
+                    com.carnis.mod.init.ModBlocks.SPORE_MEMBRANE_LEAVES.get(), net.minecraft.client.renderer.RenderType.cutout());
         });
     }
 
