@@ -1,5 +1,4 @@
-Carnis 4.6.0 staging (НЕ выпущена) — source + assets.
-Хэши сгенерированы автоматически 2026-12-01; MANIFEST описывает текущее staging-дерево 4.6.0.
+Carnis 4.6.0 staging package (НЕ релиз) — source + assets.
 
 c1e9553847b14d129799c1badbce17e0ed4f55d83ef53852ab83ca917eaf5c69  LICENSE
 c5ffe10318716f37b6fcaf59ebfd35f72d0947261f487da1860615cebd00f498  README.md
