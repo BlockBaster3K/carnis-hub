@@ -16,6 +16,7 @@ import net.minecraft.util.RandomSource;
 public final class MiasmaCloudParticle extends TextureSheetParticle {
     private final RandomSource particleRandom = RandomSource.create();
     private final int maxAge;
+    private final SpriteSet sprites;
     private int ticks;
 
     private MiasmaCloudParticle(ClientLevel level, double x, double y, double z,
@@ -30,8 +31,9 @@ public final class MiasmaCloudParticle extends TextureSheetParticle {
         this.maxAge = 46 + particleRandom.nextInt(18);
         this.lifetime = maxAge;
         this.quadSize = 0.55F + particleRandom.nextFloat() * 0.3F;
+        this.sprites = sprites;
         setAlpha(0.6F);
-        pickSprite(sprites);
+        setSpriteFromAge(sprites);
     }
 
     @Override
@@ -52,6 +54,7 @@ public final class MiasmaCloudParticle extends TextureSheetParticle {
             // Тающее растворение к концу жизни.
             setAlpha(Math.max(0.0F, 0.6F * (maxAge - ticks) / 12.0F));
         }
+        setSpriteFromAge(sprites);
     }
 
     public static final class Provider implements ParticleProvider<SimpleParticleType> {

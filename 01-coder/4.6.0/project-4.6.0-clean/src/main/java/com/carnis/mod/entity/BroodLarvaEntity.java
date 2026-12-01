@@ -52,11 +52,13 @@ import java.util.List;
  *  5. Участок живой плоти → Дозорная Игла (SPIRE_FLESH ×2 + SENTINEL_SPIRE НАД плотью);
  *  6. Участок плоти → Шипастая Плета (THORN_WHIP НАД плотью + THORN_WHIP_TIP), не более 3 на улей;
  *  7. Останки (BIOMASS_REMAINS) → поглощение, +20 биомассы (личинка НЕ растворяется);
- *  8. Росток спор → Споровый Исполин (Spore Canopy): мощный полый ствол 2×2 из
- *     живой плоти (6 блоков), венчающийся шапкой 5×5/3×3/1 из мясных луковиц;
- *     с периметра свисают споровые жгуты. Функции: плотный споровый морок,
- *     скрывающий наземных мобов от стрел игроков в радиусе 32 (ПВО); аэродром
- *     Небокрылов под куполом; удушение незащищённого игрока (без шлема/фильтра);
+ *  8. Росток спор → Споровик (Spore Bloomer): росток полностью перезаписывается
+ *     анимированным ГеккоЛиб-блок-сущностью `spore_bloomer` (гриб художника,
+ *     циан-свечение). Процедурный столб из плоти убран (ТЗ 2026-12-01).
+ *     Функции: плотный споровый морок, скрывающий наземных мобов от стрел
+ *     игроков в радиусе 32 (ПВО); аэродром Небокрылов под куполом; удушение
+ *     незащищённого игрока (без шлема/фильтра); эрупция раз в 120–200 тиков
+ *     бьёт врагов Улья в радиусе 12 блоков («Споровое удушье», Wither I);
  *  9. Нервный мох → Синаптический пилон ровно 4 блока (BASE/LOWER/UPPER/CROWN) —
  *     орган Улья, ретранслятор; аура Скорости для членов Улья;
  * 10. Жилевые шипы → Рёберный бастион (линия из 5 реберных оград сквозь шипы,
@@ -85,7 +87,7 @@ public final class BroodLarvaEntity extends Monster implements GeoEntity, Hivemi
     private long abandonedUntil;
 
     private enum BuildType { MAW, EYE, DOME, BASIN, CRUCIBLE, SPIRE, WHIP, REMAINS,
-            SPORE_CANOPY, PYLON, RIB }
+            SPORE_BLOOMER, PYLON, RIB }
 
     private record BuildTask(BuildType type, BlockPos target) { }
 
@@ -252,9 +254,9 @@ public final class BroodLarvaEntity extends Monster implements GeoEntity, Hivemi
         BlockPos remains = HiveNetwork.nearestLoaded(server, HiveNetwork.Kind.REMAINS, origin, radius);
         if (remains != null) return new BuildTask(BuildType.REMAINS, remains);
         if (organs == null) organs = organPositions(server, origin);
-        // 8) Росток спор → Споровый Исполин (ствол 2×2 h6, шапка 5×5/3×3/1)
-        BlockPos canopy = findSporeCanopySite(server, origin, radius, organs);
-        if (canopy != null) return new BuildTask(BuildType.SPORE_CANOPY, canopy);
+        // 8) Росток спор → Споровик (единая анимированная сущность гриба)
+        BlockPos bloomerSite = findSporeBloomerSite(server, origin, radius, organs);
+        if (bloomerSite != null) return new BuildTask(BuildType.SPORE_BLOOMER, bloomerSite);
         // 9) Нервный мох → Синаптический пилон (всегда 4 блока)
         MutationTargets mutations = findMutationTargets(server, origin, radius);
         if (mutations.moss() != null && respectsOrganSpacing(mutations.moss(), organs)) {
@@ -340,57 +342,24 @@ public final class BroodLarvaEntity extends Monster implements GeoEntity, Hivemi
         return state.isAir() || state.canBeReplaced();
     }
 
-    /** Площадка Исполина: 2×2 ствол, шапка 5×5/3×3/1, жгуты по периметру (dy=5). */
-    private boolean isSporeCanopySiteValid(ServerLevel server, BlockPos sprout,
-                                           @Nullable java.util.List<BlockPos> organs) {
+    /**
+     * Площадка Споровика: росток спор с тремя свободными клетками над ним
+     * (визуал гриба вырастает на ~3.8 блока). Старый росток при мутации
+     * перезаписывается блоком Споровика целиком.
+     */
+    private boolean isSporeBloomerSiteValid(ServerLevel server, BlockPos sprout,
+                                            @Nullable java.util.List<BlockPos> organs) {
         if (!server.hasChunkAt(sprout)) return false;
         if (!server.getBlockState(sprout).is(ModBlocks.SPORE_SPROUT.get())) return false;
-        // Ствол 2×2 (уровень 1..5) со сквозным полым каналом 1×1 строго по оси ростка
-        // (клетка (0, dy, 0) остаётся открытой от ростка до жерла).
-        for (int dy = 1; dy <= 5; dy++) {
-            for (int dx = 0; dx <= 1; dx++) {
-                for (int dz = 0; dz <= 1; dz++) {
-                    BlockPos cell = sprout.offset(dx, dy, dz);
-                    if (!server.hasChunkAt(cell)) return false;
-                    BlockState st = server.getBlockState(cell);
-                    if (dx == 0 && dz == 0) {
-                        // Воздуховод канала: только открытая клетка.
-                        if (!isAirOrReplaceable(server, cell)) return false;
-                    } else if (!(st.is(ModBlocks.LIVING_FLESH.get()) || st.isAir() || st.canBeReplaced())) {
-                        return false;
-                    }
-                }
-            }
-        }
-        // Чаша: кольцо 5×5 на dy+6 и dy+7 (периметр — плоть; центр 3×3 открыт — жерло).
-        for (int dy : new int[]{6, 7}) {
-            for (int dx = -2; dx <= 2; dx++) {
-                for (int dz = -2; dz <= 2; dz++) {
-                    if (Math.max(Math.abs(dx), Math.abs(dz)) != 2) continue; // только периметр
-                    BlockPos cell = sprout.offset(dx, dy, dz);
-                    if (!server.hasChunkAt(cell) || !isAirOrReplaceable(server, cell)) return false;
-                }
-            }
-            for (int dx = -1; dx <= 1; dx++) {
-                for (int dz = -1; dz <= 1; dz++) {
-                    BlockPos cell = sprout.offset(dx, dy, dz);
-                    if (!server.hasChunkAt(cell) || !isAirOrReplaceable(server, cell)) return false;
-                }
-            }
-        }
-        // Макушка (dy+8): зубцы по углам, центр открыт — жерло уходит в ростк.
-        for (int dx = -2; dx <= 2; dx += 4) {
-            for (int dz = -2; dz <= 2; dz += 4) {
-                BlockPos cell = sprout.offset(dx, 8, dz);
-                if (!server.hasChunkAt(cell) || !isAirOrReplaceable(server, cell)) return false;
-            }
+        for (int dy = 1; dy <= 3; dy++) {
+            if (!isAirOrReplaceable(server, sprout.above(dy))) return false;
         }
         return organs == null || respectsOrganSpacing(sprout, organs);
     }
 
-    /** Ближайший валидный росток спор под Споровый Исполин. */
-    @Nullable private BlockPos findSporeCanopySite(ServerLevel server, BlockPos origin, int radius,
-                                                   java.util.List<BlockPos> organs) {
+    /** Ближайший валидный росток спор под Споровик. */
+    @Nullable private BlockPos findSporeBloomerSite(ServerLevel server, BlockPos origin, int radius,
+                                                    java.util.List<BlockPos> organs) {
         List<BlockPos> flesh = HiveNetwork.get(server).positions(HiveNetwork.Kind.INFECTION, origin, radius);
         Collections.shuffle(flesh);
         BlockPos best = null;
@@ -401,7 +370,7 @@ public final class BroodLarvaEntity extends Monster implements GeoEntity, Hivemi
             BlockPos above = p.above();
             if (!server.hasChunkAt(above)) continue;
             if (!server.getBlockState(above).is(ModBlocks.SPORE_SPROUT.get())) continue;
-            if (!isSporeCanopySiteValid(server, above, organs)) continue;
+            if (!isSporeBloomerSiteValid(server, above, organs)) continue;
             double d = above.distSqr(origin);
             if (d < bestDistance) { bestDistance = d; best = above; }
         }
@@ -544,7 +513,7 @@ public final class BroodLarvaEntity extends Monster implements GeoEntity, Hivemi
             case WHIP -> state.is(ModBlocks.LIVING_FLESH.get())
                     && server.isEmptyBlock(pos.above()) && server.isEmptyBlock(pos.above(2));
             case REMAINS -> state.is(ModBlocks.BIOMASS_REMAINS.get());
-            case SPORE_CANOPY -> isSporeCanopySiteValid(server, pos, null);
+            case SPORE_BLOOMER -> isSporeBloomerSiteValid(server, pos, null);
             case PYLON -> isPylonSiteValid(server, pos);
             case RIB -> ribLine(server, pos) != null;
             case CRUCIBLE -> isCrucibleSiteValid(server, pos, null);
@@ -629,59 +598,17 @@ public final class BroodLarvaEntity extends Monster implements GeoEntity, Hivemi
                         pos.getX() + 0.5D, pos.getY() + 0.8D, pos.getZ() + 0.5D, 16,
                         0.25D, 0.4D, 0.25D, 0.03D);
             }
-            case SPORE_CANOPY -> {
-                // Споровый Исполин (ТЗ заказчика 2026-12-01): росток не исчезает,
-                // а вырастает в мощную конструкцию. Ствол 2×2 из живой плоти
-                // (5 уровней) со сквозным полым каналом 1×1 строго по оси
-                // ростка; вершина — чаша/купол 5×5 из плоти (два ряда по
-                // периметру), по углам dy+8 — зубцы; центр чаши и ствола
-                // остаётся открытым жерлом, сквозь которое виден свечащийся
-                // росток. Без луковиц и жгутов наверху — стены и вершина чистые.
-                // Регистрируется в индексе Улья как купол (аэродром
-                // Небокрылов, ПВО-купол от стрел, удушение без защиты).
-                for (int dx = 0; dx <= 1; dx++) {
-                    for (int dz = 0; dz <= 1; dz++) {
-                        for (int dy = 1; dy <= 5; dy++) {
-                            if (dx == 0 && dz == 0) continue; // сквозной канал 1×1 — ось исполина
-                            setIfReplaceable(server, pos.offset(dx, dy, dz),
-                                    ModBlocks.LIVING_FLESH.get().defaultBlockState());
-                        }
-                    }
-                }
-                // Чаша: периметр 5×5, два ряда (dy+6..dy+7); центр 3×3 — открытое жерло.
-                BlockState flesh = ModBlocks.LIVING_FLESH.get().defaultBlockState();
-                for (int dy : new int[]{6, 7}) {
-                    for (int dx = -2; dx <= 2; dx++) {
-                        for (int dz = -2; dz <= 2; dz++) {
-                            if (Math.max(Math.abs(dx), Math.abs(dz)) == 2) {
-                                setIfReplaceable(server, pos.offset(dx, dy, dz), flesh);
-                            }
-                            // Центр 3×3 чаши не трогаем — жерло держится на валидации площадки.
-                        }
-                    }
-                }
-                // Зубцы чаши по углам — чистая вершина 5×5.
-                for (int dx = -2; dx <= 2; dx += 4) {
-                    for (int dz = -2; dz <= 2; dz += 4) {
-                        setIfReplaceable(server, pos.offset(dx, 8, dz), flesh);
-                    }
-                }
-                // Канал 1×1 внутри ствола остаётся открытым; сам росток — основание исполина.
-                if (server.getBlockEntity(pos) instanceof com.carnis.mod.block.entity.SporeSproutBlockEntity sprout) {
-                    sprout.setCanopy(true);
-                }
-                // Вершина исполина — индексу Улья (охотятся Небокрылы, работает купол).
-                com.carnis.mod.world.HiveNetwork.registerSporeCanopy(server, pos.offset(0, 8, 0));
-                server.sendParticles(ModParticles.BIOMASS_SPARK.get(),
-                        pos.getX() + 0.5D, pos.getY() + 6.5D, pos.getZ() + 0.5D, 30,
-                        0.8D, 1.0D, 0.8D, 0.04D);
-                // Выдох жерла при рождении: миазма и споры.
-                server.sendParticles(com.carnis.mod.init.ModParticles.MIASMA_CLOUD.get(),
-                        pos.getX() + 0.5D, pos.getY() + 8.2D, pos.getZ() + 0.5D, 12,
-                        0.35D, 0.25D, 0.35D, 0.03D);
-                server.sendParticles(com.carnis.mod.init.ModParticles.SPORE_DRIFT.get(),
-                        pos.getX() + 0.5D, pos.getY() + 8.4D, pos.getZ() + 0.5D, 16,
-                        0.45D, 0.3D, 0.45D, 0.05D);
+            case SPORE_BLOOMER -> {
+                // Споровик (ТЗ заказчика 2026-12-01): росток НЕ остаётся под структурой —
+                // он полностью перезаписывается ГеккоЛиб-блоком spore_bloomer.
+                // Регистрируется в индексе Улья как купол (SporeBloomerBlock.onPlace →
+                // HiveNetwork.observe): аэродром Небокрылов, ПВО-купол от стрел,
+                // удушение незащищённого игрока (SporeCanopyEvents).
+                server.setBlockAndUpdate(pos, ModBlocks.SPORE_BLOOMER.get().defaultBlockState());
+                server.playSound(null, pos, ModSounds.ACID_SPLASH.get(), SoundSource.BLOCKS, 1.2F, 0.8F);
+                server.sendParticles(ModParticles.BIO_SPLATTER.get(),
+                        pos.getX() + 0.5D, pos.getY() + 0.9D, pos.getZ() + 0.5D, 24,
+                        0.45D, 0.5D, 0.45D, 0.12D);
             }
             case PYLON -> {
                 // Мох → Синаптический пилон ровно 4 блока (BASE/LOWER/UPPER/CROWN),

@@ -75,9 +75,42 @@
   по image-27; `SPORE_MEMBRANE_LEAVES` → CUTOUT render layer;
   `MiasmaCloudParticle.getLightColor()` → `0xF000F0`; `_e == _glowmask`
   проверено, нервы — чистый `#00FFFF`, Р-3 не в нервных ассетах; 5 чужих
-  `.mcmeta` не тронуты. `flesh_membrane_block{,_binary}` в 4.6.0 нет —
-  render-layer для них не выставляется, текстуры лежат инертным заделом.
-  Zip пересобран той же staging-линией (новый sha256 в самом zip).
+  `.mcmeta` не тронуты.
+- **интеграция текстур Художника, решения владельца (2026-12-01):**
+  зарегистрированы **7 типов частиц художника** (ParticleFXSuite, SHA-256
+  `8c44e500cf6c67bdc3cafa2bb1179e1a60f7edbd9dd2586bb878efa7fd4dfb10`):
+  `acid_bubble`, `bio_splatter`, `caustic_pop`, `psychic_shockwave`,
+  `synapse_spark` (новые типы + провайдеры + регистрация); `miasma_cloud`
+  и `spore_drift` — `particles/*.json` переведены с односпрайтовых на
+  анимированные кадры художника (`_0.._7` / `spore_drift_fade_0..3`),
+  `setSpriteFromAge` в тикерах. Все 7 — fullbright `0xF000F0`, translucent.
+  10-стадийный HUD-оверлей инфекции в 4.6.0 уже реализован
+  (`InfectionVeinsOverlay`, BANDS=10, 12 кадров, `vein_overlay_s01…s10.png`
+  на месте) — ранняя запись «не реализован» устарела, код не менялся.
+  Удалён дубль `nerve_moss.png` (+`nerve_moss_glowmask.png`) —
+  используется `neural_moss.png`. `hive_membrane.png` перезаписан артом
+  художника `flesh_membrane_block.png` (без правок пикселей); нового блока
+  нет, render-layer не выставлялся. `flesh_membrane_block{,_binary}` как
+  отдельные блоки в 4.6.0 по-прежнему отсутствуют.
+- **мир/код: Споровый Исполин → ГеккоЛиб-блок `spore_bloomer` (ТЗ
+  2026-12-01, «ЗАМЕНА ПРОЦЕДУРНОГО ГРИБА НА GECKOLIB-БЛОК»):** удалён
+  процедурный генератор столба из живой плоти (ствол 2×2 + чаша 5×5 +
+  зубцы) из `BroodLarvaEntity`; баг «старый росток остаётся на земле под
+  структурой» устранён конструктивно — при мутации на `spore_sprout`
+  росток полностью перезаписывается блоком `spore_bloomer`
+  (`SporeBloomerBlock`/`SporeBloomerBlockEntity`, `GeoBlockEntity`,
+  анимации `idle`/`spore_eruption`/`death`, свечение слоем
+  `OptionalGlowLayer` по циан-маске `spore_bloomer_glowmask.png`,
+  #00FFFF). Звук всплеска `acid_splash` + частицы `bio_splatter` при
+  постановке. Тик Споровика: каждые 120–200 тиков — `spore_eruption`; на
+  18-м тике анимации над жерлом шлейф `miasma_cloud`+`spore_drift` и
+  «Споровое удушье» (Wither I, 5 с; игрокам без шлема/респиратора — 3 с)
+  врагам Улья в радиусе 12 блоков. Блок встаёт в индекс Улья как
+  `SPORE_CANOPY` (ПВО-морок, удушение у `SporeCanopyEvents`), при ломании
+  снимается с учёта. `spore_sprout` (флора) сохранён; мёртвая ветка
+  canopy-флага в ростке удалена. В игре НЕ проверялось; локально не
+  компилировалось (JDK нет); выпуск — только по отдельной команде владельца.
+  Жёстких правок чужих ассетов нет.
   **НЕ релиз:** вердикта Ревизора нет, в игре НЕ проверялась; сдача —
   `00-board/reports/integrator_all_textures_2026-12-01.md`.
 

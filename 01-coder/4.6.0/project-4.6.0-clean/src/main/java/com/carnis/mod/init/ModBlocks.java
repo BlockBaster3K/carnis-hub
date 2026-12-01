@@ -7,6 +7,7 @@ import com.carnis.mod.block.CreepingTendrilsBlock;
 import com.carnis.mod.block.PustuleClusterBlock;
 import com.carnis.mod.block.StomachPoolBlock;
 import com.carnis.mod.block.SporeSproutBlock;
+import com.carnis.mod.block.SporeBloomerBlock;
 import com.carnis.mod.block.NeuralMossBlock;
 import com.carnis.mod.block.HiveEyeBlock;
 import com.carnis.mod.block.PulsingHeartBlock;
@@ -71,6 +72,11 @@ public final class ModBlocks {
     public static final RegistryObject<Block> SPORE_SPROUT = BLOCKS.register(
             "spore_sprout", () -> new SporeSproutBlock(
                     BlockBehaviour.Properties.copy(Blocks.STONE).noOcclusion().strength(0.2F)
+                            .sound(CarnisSoundTypes.organic())));
+
+    public static final RegistryObject<Block> SPORE_BLOOMER = BLOCKS.register(
+            "spore_bloomer", () -> new SporeBloomerBlock(
+                    BlockBehaviour.Properties.of().noOcclusion().strength(0.8F)
                             .sound(CarnisSoundTypes.organic())));
     public static final RegistryObject<Block> CARNIS_WEB = BLOCKS.register("carnis_web",
             () -> new com.carnis.mod.block.CarnisWebBlock(BlockBehaviour.Properties.copy(Blocks.COBWEB)

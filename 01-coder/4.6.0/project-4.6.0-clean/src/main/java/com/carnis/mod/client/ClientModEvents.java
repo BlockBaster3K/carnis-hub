@@ -85,6 +85,7 @@ public final class ClientModEvents {
         event.registerBlockEntityRenderer(ModBlockEntities.PUSTULE_CLUSTER.get(), com.carnis.mod.client.renderer.PustuleClusterRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.NEURAL_MOSS.get(), com.carnis.mod.client.renderer.NeuralMossRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SPORE_SPROUT.get(), com.carnis.mod.client.renderer.SporeSproutRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.SPORE_BLOOMER.get(), com.carnis.mod.client.renderer.SporeBloomerRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ALL_SEEING_EYE.get(), com.carnis.mod.client.renderer.AllSeeingEyeRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SENTINEL_SPIRE.get(), com.carnis.mod.client.renderer.SentinelSpireRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.NERVE_DOME_CORE.get(), com.carnis.mod.client.renderer.NerveDomeRenderer::new);
@@ -136,6 +137,16 @@ public final class ClientModEvents {
                 com.carnis.mod.client.particle.MiasmaCloudParticle.Provider::new);
         event.registerSpriteSet(com.carnis.mod.init.ModParticles.SPORE_DRIFT.get(),
                 com.carnis.mod.client.particle.SporeDriftParticle.Provider::new);
+        event.registerSpriteSet(com.carnis.mod.init.ModParticles.ACID_BUBBLE.get(),
+                com.carnis.mod.client.particle.AcidBubbleParticle.Provider::new);
+        event.registerSpriteSet(com.carnis.mod.init.ModParticles.BIO_SPLATTER.get(),
+                com.carnis.mod.client.particle.BioSplatterParticle.Provider::new);
+        event.registerSpriteSet(com.carnis.mod.init.ModParticles.CAUSTIC_POP.get(),
+                com.carnis.mod.client.particle.CausticPopParticle.Provider::new);
+        event.registerSpriteSet(com.carnis.mod.init.ModParticles.PSYCHIC_SHOCKWAVE.get(),
+                com.carnis.mod.client.particle.PsychicShockwaveParticle.Provider::new);
+        event.registerSpriteSet(com.carnis.mod.init.ModParticles.SYNAPSE_SPARK.get(),
+                com.carnis.mod.client.particle.SynapseSparkParticle.Provider::new);
     }
 
     @SubscribeEvent
@@ -150,7 +161,10 @@ public final class ClientModEvents {
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(
                     com.carnis.mod.init.ModFluids.GASTRIC_ACID_FLOWING.get(), net.minecraft.client.renderer.RenderType.translucent());
             // §6 (image-27): мембрана спор — альфа 0/255 → cutout (неровные края).
-            // flesh_membrane_block в ветке 4.6.0 отсутствует — не выставляем (см. отчёт).
+            // Отдельного блока flesh_membrane_block в 4.6.0 по-прежнему нет —
+            // cutout выставлен только мембране спор. Текстура мембранного
+            // блока (hive_membrane) 2026-12-01 перезаписана артом художника
+            // flesh_membrane_block.png (решение владельца; см. README).
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(
                     com.carnis.mod.init.ModBlocks.SPORE_MEMBRANE_LEAVES.get(), net.minecraft.client.renderer.RenderType.cutout());
         });

@@ -152,6 +152,9 @@ public final class ModItems {
 
     public static final RegistryObject<Item> SPORE_SPROUT = ITEMS.register(
             "spore_sprout", () -> new BlockItem(ModBlocks.SPORE_SPROUT.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> SPORE_BLOOMER = ITEMS.register(
+            "spore_bloomer", () -> new BlockItem(ModBlocks.SPORE_BLOOMER.get(), new Item.Properties()));
     public static final RegistryObject<Item> CARNIS_WEB = ITEMS.register(
             "carnis_web", () -> new BlockItem(ModBlocks.CARNIS_WEB.get(), new Item.Properties()));
     public static final RegistryObject<Item> CARNIS_SPORE = ITEMS.register(

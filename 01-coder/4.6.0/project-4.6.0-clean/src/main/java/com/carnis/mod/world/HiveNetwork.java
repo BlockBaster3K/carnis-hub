@@ -71,8 +71,8 @@ public final class HiveNetwork extends SavedData {
                 case SYNAPTIC_PYLON -> state.is(ModBlocks.SYNAPTIC_PYLON.get());
                 case INCUBATION_CRUCIBLE -> state.is(ModBlocks.INCUBATION_CRUCIBLE.get());
                 case RIB_BARRICADE -> state.is(ModBlocks.RIB_BARRICADE.get());
-                // SPORE_CANOPY блоком не привязан — регистрируется личинкой при сборке исполина.
-                case SPORE_CANOPY -> false;
+                // SPORE_CANOPY привязан к блоку Споровика (ТЗ 2026-12-01: исполин стал GeckoLib-блоком).
+                case SPORE_CANOPY -> state.is(ModBlocks.SPORE_BLOOMER.get());
             };
             if (matches && index.put(kind, pos, present)) {
                 index.setDirty();
@@ -196,7 +196,7 @@ public final class HiveNetwork extends SavedData {
                 case SYNAPTIC_PYLON -> state.is(ModBlocks.SYNAPTIC_PYLON.get());
                 case INCUBATION_CRUCIBLE -> state.is(ModBlocks.INCUBATION_CRUCIBLE.get());
                 case RIB_BARRICADE -> state.is(ModBlocks.RIB_BARRICADE.get());
-                case SPORE_CANOPY -> true;
+                case SPORE_CANOPY -> state.is(ModBlocks.SPORE_BLOOMER.get());
             };
             if (!valid) { get(level).put(kind, p, false); get(level).setDirty(); continue; }
             double d = p.distSqr(pos); if (d < distance) { best = p; distance = d; }
@@ -247,12 +247,6 @@ public final class HiveNetwork extends SavedData {
     /** Статический фасад для движка распространения плоти. */
     public static boolean heartAlive(ServerLevel level) {
         return get(level).hasLiveHeart(level);
-    }
-
-    /** Зарегистрировать вершину Спорового Исполина (купол) в индексе Улья. */
-    public static void registerSporeCanopy(ServerLevel level, BlockPos core) {
-        HiveNetwork index = get(level);
-        if (index.put(Kind.SPORE_CANOPY, core.immutable(), true)) index.setDirty();
     }
 
     /** Удалить запись Исполина (купол разрушен/протух). @return true, если запись была. */

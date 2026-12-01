@@ -25,6 +25,26 @@ public final class ModParticles {
     public static final RegistryObject<SimpleParticleType> SPORE_DRIFT =
             PARTICLES.register("spore_drift", () -> new SimpleParticleType(false));
 
+    /** Художник, пакет ParticleFXSuite (4.6.0): поднимающийся пузырь желудочной кислоты. */
+    public static final RegistryObject<SimpleParticleType> ACID_BUBBLE =
+            PARTICLES.register("acid_bubble", () -> new SimpleParticleType(false));
+
+    /** Художник, пакет ParticleFXSuite (4.6.0): брызги биомассы (мутация/всплески). */
+    public static final RegistryObject<SimpleParticleType> BIO_SPLATTER =
+            PARTICLES.register("bio_splatter", () -> new SimpleParticleType(false));
+
+    /** Художник, пакет ParticleFXSuite (4.6.0): каустическая вспышка (короткое яркое "лоп"). */
+    public static final RegistryObject<SimpleParticleType> CAUSTIC_POP =
+            PARTICLES.register("caustic_pop", () -> new SimpleParticleType(false));
+
+    /** Художник, пакет ParticleFXSuite (4.6.0): псионическая ударная волна (расходящееся кольцо). */
+    public static final RegistryObject<SimpleParticleType> PSYCHIC_SHOCKWAVE =
+            PARTICLES.register("psychic_shockwave", () -> new SimpleParticleType(false));
+
+    /** Художник, пакет ParticleFXSuite (4.6.0): искра синапса (короткая искровая дуга). */
+    public static final RegistryObject<SimpleParticleType> SYNAPSE_SPARK =
+            PARTICLES.register("synapse_spark", () -> new SimpleParticleType(false));
+
     private ModParticles() { }
 
     public static void register(IEventBus bus) {

@@ -4,6 +4,7 @@ import com.carnis.mod.CarnisMod;
 import com.carnis.mod.block.entity.HiveEyeBlockEntity;
 import com.carnis.mod.block.entity.PulsingHeartBlockEntity;
 import com.carnis.mod.block.entity.SporeSproutBlockEntity;
+import com.carnis.mod.block.entity.SporeBloomerBlockEntity;
 import com.carnis.mod.block.entity.NeuralMossBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -55,6 +56,10 @@ public final class ModBlockEntities {
     public static final RegistryObject<BlockEntityType<SporeSproutBlockEntity>> SPORE_SPROUT =
             BLOCK_ENTITY_TYPES.register("spore_sprout", () -> BlockEntityType.Builder.of(
                     SporeSproutBlockEntity::new, ModBlocks.SPORE_SPROUT.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<SporeBloomerBlockEntity>> SPORE_BLOOMER =
+            BLOCK_ENTITY_TYPES.register("spore_bloomer", () -> BlockEntityType.Builder.of(
+                    SporeBloomerBlockEntity::new, ModBlocks.SPORE_BLOOMER.get()).build(null));
 
     public static final RegistryObject<BlockEntityType<com.carnis.mod.block.entity.AbyssalMawBlockEntity>> ABYSSAL_MAW =
             BLOCK_ENTITY_TYPES.register("abyssal_maw", () -> BlockEntityType.Builder.of(

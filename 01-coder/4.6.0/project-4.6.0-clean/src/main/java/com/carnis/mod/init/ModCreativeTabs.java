@@ -44,6 +44,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.SINEW_SPIKES.get());
                         output.accept(ModItems.PUSTULE_CLUSTER.get());
                         output.accept(ModItems.SPORE_SPROUT.get());
+                        output.accept(ModItems.SPORE_BLOOMER.get());
                         output.accept(ModItems.FLESH_BULB.get());
                         output.accept(ModItems.ACID_FLESH.get());
                         output.accept(ModItems.SPIRE_FLESH.get());

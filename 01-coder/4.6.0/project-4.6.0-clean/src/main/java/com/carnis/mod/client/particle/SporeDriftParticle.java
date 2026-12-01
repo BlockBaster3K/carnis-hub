@@ -15,6 +15,7 @@ import net.minecraft.util.RandomSource;
  */
 public final class SporeDriftParticle extends TextureSheetParticle {
     private final RandomSource particleRandom = RandomSource.create();
+    private final SpriteSet sprites;
     private final float phase;
     private int ticks;
 
@@ -30,8 +31,9 @@ public final class SporeDriftParticle extends TextureSheetParticle {
         this.hasPhysics = false;
         this.lifetime = 80 + particleRandom.nextInt(30);
         this.quadSize = 0.14F + particleRandom.nextFloat() * 0.08F;
+        this.sprites = sprites;
         setAlpha(0.95F);
-        pickSprite(sprites);
+        setSpriteFromAge(sprites);
     }
 
     @Override
@@ -51,6 +53,7 @@ public final class SporeDriftParticle extends TextureSheetParticle {
         // Медленная синусоида по горизонтали — спора не падает, а реет.
         this.xd += Math.sin(ticks * 0.16D + phase) * 0.0009D;
         this.zd += Math.cos(ticks * 0.14D + phase) * 0.0009D;
+        setSpriteFromAge(sprites);
     }
 
     public static final class Provider implements ParticleProvider<SimpleParticleType> {
