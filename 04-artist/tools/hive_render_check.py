@@ -69,7 +69,7 @@ def raster_tri(img, zbuf, scr, uvs, tex, color, opacity):
     sub_z[closer] = zz[closer]
 
 
-def render(scene_json, out, yaw=35, canvas=760):
+def render(scene_json, out, yaw=35, canvas=760, elev=0.5):
     data = json.loads(Path(scene_json).read_text())
     cy, sy = np.cos(np.radians(yaw)), np.sin(np.radians(yaw))
     tris = []
@@ -84,7 +84,7 @@ def render(scene_json, out, yaw=35, canvas=760):
         rx = world[:, 0] * cy + world[:, 2] * sy
         rz = -world[:, 0] * sy + world[:, 2] * cy
         sx = (rx - rz) * 0.866
-        syy = (rx + rz) * 0.5 - world[:, 1]
+        syy = (rx + rz) * elev - world[:, 1]
         depth = rx + rz + world[:, 1]
         op = 0.55 if m.get("liquid") else 1.0
         for i in range(0, len(idx), 3):
@@ -100,7 +100,7 @@ def render(scene_json, out, yaw=35, canvas=760):
         pos = np.array(m["positions"]).reshape(-1, 3)
         w = (M[:3, :3] @ pos.T).T + M[:3, 3]
         rx = w[:, 0] * cy + w[:, 2] * sy; rz = -w[:, 0] * sy + w[:, 2] * cy
-        struct_pts.append(np.column_stack([(rx - rz) * 0.866, (rx + rz) * 0.5 - w[:, 1]]))
+        struct_pts.append(np.column_stack([(rx - rz) * 0.866, (rx + rz) * elev - w[:, 1]]))
     allpts = np.vstack(struct_pts) if struct_pts else np.vstack([t[0][:, :2] for t in tris])
     mn = allpts.min(0); mx = allpts.max(0)
     scale = min(9.0, (canvas - 40) / max(mx[0] - mn[0], mx[1] - mn[1], 1e-6))
@@ -119,4 +119,5 @@ def render(scene_json, out, yaw=35, canvas=760):
 
 
 if __name__ == "__main__":
-    render(sys.argv[1], sys.argv[2])
+    elev = float(sys.argv[3]) if len(sys.argv) > 3 else 0.5
+    render(sys.argv[1], sys.argv[2], elev=elev)
