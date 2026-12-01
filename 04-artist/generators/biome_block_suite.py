@@ -1278,15 +1278,13 @@ def build(verbose=True):
         p.unlink()
     rows = []
 
-    for fam, fn in QUADRANT.items():
-        base_seed = SEED + list(QUADRANT).index(fam) * 101
-        imgs, masks, binary = [], [], []
-        for v in range(NVAR):
-            d, g = fn(base_seed + v * 7919, variant=v)
-            imgs.append(d)
-            masks.append(g)
-            binary.append(False)
-        imgs, masks = cross_seamless(imgs, masks, binary)
+    # КВАДРАНТ (ревизия Директора «каша при случайных поворотах»): изотропная
+    # сеть тяжей из torus-fbm + общий палиндромный профиль кромок. Делегируем
+    # flesh_quadrant_seamless, чтобы повторный прогон не возвращал прежние
+    # направленные текстуры. Прежние генераторы QUADRANT остаются для справки.
+    import flesh_quadrant_seamless as FQS
+    for fam in QUADRANT:
+        imgs, masks = FQS.family_images(fam, list(QUADRANT).index(fam))
         names = variant_names(fam + "_block")
         for nm, d, g in zip(names, imgs, masks):
             save(d, nm)
