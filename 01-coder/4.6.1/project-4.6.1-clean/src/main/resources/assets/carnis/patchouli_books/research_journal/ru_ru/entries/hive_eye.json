@@ -1,0 +1,13 @@
+{
+  "name": "Око Улья",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:hive_eye",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Сенсор замечает чужаков в пределах 18 блоков и передаёт тревогу свободным мобам Улья в радиусе 28 блоков. Ослепление глаза покупает короткую тишину."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

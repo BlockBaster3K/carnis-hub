@@ -1,0 +1,13 @@
+{
+  "name": "Stomach Pool",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:stomach_pool",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Acid dissolves items and living tissue. Livestock perished within it yields 20 biomass to the nearest heart — 30 for a cow. Five damage per second keeps the unprepared out. The Hive's whips and spikes do not touch prey reserved by this pool or the Abyssal Maw — it must reach the organ."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}
