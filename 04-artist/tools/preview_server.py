@@ -31,6 +31,7 @@ MODEL = sys.argv[2] if len(sys.argv) > 2 else "flesh_amalgam"
 ENTRY = ("/viewer/blocks.html" if MODEL == "blocks"
          else "/viewer/fx.html" if MODEL == "fx"
          else "/viewer/hive.html" if MODEL == "hive"
+         else "/viewer/quadrant.html" if MODEL == "quadrant"
          else "/viewer/entity.html?model=" + MODEL)
 
 
