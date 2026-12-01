@@ -63,11 +63,11 @@ const check = (cond, msg) => { if (!cond) fails.push(msg); };
 
 check($('loading').style.display === 'none', 'экран загрузки не скрыт');
 const tabs = window.document.querySelectorAll('#tabs button');
-check(tabs.length === 7, `вкладок ${tabs.length} != 7`);
+check(tabs.length === 8, `вкладок ${tabs.length} != 8`);
 check(!!window.__quadrant, 'тест-хук __quadrant отсутствует');
 
 const Q = window.__quadrant;
-const KEYS = ['quadrant', 'wall', 'biome', 'living', 'ossified', 'fireproof', 'charred'];
+const KEYS = ['quadrant', 'variants', 'wall', 'biome', 'living', 'ossified', 'fireproof', 'charred'];
 
 // прогон всех сцен: граф содержит меши, UV в [0,1], переключение не роняет
 let totalMeshes = 0, uvBad = 0, uvChecked = 0, nanMatrices = 0;
@@ -124,5 +124,5 @@ if (fails.length || errors.length) {
   fails.forEach((f) => console.log('  ' + f));
   process.exit(2);
 }
-console.log('OK: диорама квадранта жива, все 7 сцен собираются, UV корректны, свечение/повороты/перемешивание работают');
+console.log('OK: диорама квадранта жива, все 8 сцен собираются, UV корректны, свечение/повороты/перемешивание работают');
 process.exit(0);

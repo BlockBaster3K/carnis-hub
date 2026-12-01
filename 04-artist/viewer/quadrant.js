@@ -22,6 +22,7 @@ const FAMS = [
 const VSUF = ['', '_v1', '_v2'];
 const SCENES = [
   { key: 'quadrant',  title: 'Пол квадранта',  sub: '4 семьи, случайные повороты' },
+  { key: 'variants',  title: 'Варианты',       sub: '4 семьи × 3 текстуры рядом' },
   { key: 'wall',      title: 'Стена',          sub: 'боковые грани, вперемешку' },
   { key: 'biome',     title: 'Скопление биома', sub: 'рельеф, все 4 семьи' },
   { key: 'living',    title: 'Живая плоть',    sub: 'одна семья, 7×7' },
@@ -139,6 +140,17 @@ function sceneBlocks(key, seed) {
       for (let z = 0; z < patch; z++) for (let x = 0; x < patch; x++)
         blocks.push({ x: px + x, y: 0, z: pz + z, fam: fi, ...rnd() });
     });
+  } else if (key === 'variants') {
+    // Витрина: строка = семья, столбцы = канон / v1 частый / v2 крупный.
+    // Каждый патч 3×3 — ОДИН вариант без поворота, чтобы текстура читалась.
+    const patch = 3, gap = 2;
+    FAMS.forEach((f, fi) => {
+      for (let v = 0; v < 3; v++) {
+        const px = v * (patch + gap), pz = fi * (patch + gap);
+        for (let z = 0; z < patch; z++) for (let x = 0; x < patch; x++)
+          blocks.push({ x: px + x, y: 0, z: pz + z, fam: fi, variant: v, k: 0, flip: false });
+      }
+    });
   } else if (key === 'wall') {
     for (let y = 0; y < 6; y++) for (let x = 0; x < 12; x++)
       blocks.push({ x, y, z: 0, fam: (x + Math.floor(y / 2)) % 4, ...rnd() });
@@ -161,9 +173,12 @@ function buildScene(key) {
   scene.remove(world);
   world = new THREE.Group(); scene.add(world);
   const blocks = sceneBlocks(key, S.seed);
+  const isVar = key === 'variants';   // витрина: вариант фиксирован, без поворота
   for (const b of blocks) {
     const f = FAMS[b.fam];
-    const k = S.spin ? b.k : 0, flip = S.spin ? b.flip : false, v = S.spin ? b.variant : 0;
+    const k = (S.spin && !isVar) ? b.k : 0;
+    const flip = (S.spin && !isVar) ? b.flip : false;
+    const v = isVar ? b.variant : (S.spin ? b.variant : 0);
     const mesh = new THREE.Mesh(boxGeom(k, flip), matCache[`${f.key}_${v}`]);
     mesh.position.set(b.x * B + B / 2, b.y * B + B / 2, b.z * B + B / 2);
     world.add(mesh);
@@ -181,9 +196,11 @@ function buildScene(key) {
   const sc = SCENES.find(s => s.key === key);
   $('scene-name').textContent = sc.title;
   $('scene-count').textContent = `${blocks.length} блоков · ${SCENES.indexOf(sc) + 1}/${SCENES.length}`;
-  $('desc').innerHTML = `<b>${sc.title}</b><br>${sc.sub}. ${S.spin
-    ? 'Каждый блок повёрнут случайно — шов не читается.'
-    : 'Эталонная раскладка (повороты выключены).'}`;
+  const extra = isVar
+    ? 'Строка — семья; столбцы слева направо: <b>канон</b> / <b>v1 частый</b> (мелкие густые жилы, светлее) / <b>v2 крупный</b> (жирные редкие жилы, темнее). Все варианты кросс-бесшовны любой стороной.'
+    : (S.spin ? 'Каждый блок: случайный вариант + поворот — шов не читается.'
+              : 'Эталонная раскладка (повороты выключены, вариант 0).');
+  $('desc').innerHTML = `<b>${sc.title}</b><br>${sc.sub}. ${extra}`;
   $('meta').innerHTML = `варианты: канон/_v1/_v2 · повороты: ${S.spin ? 'случайные' : 'выкл'} · seed ${S.seed}`;
 }
 

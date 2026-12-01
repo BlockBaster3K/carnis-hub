@@ -45,28 +45,49 @@ def ridge(n, w):
     return np.exp(-((n - 0.5) / w) ** 2)
 
 
-def iso_cords(seed):
-    """Три масштаба изотропных тяжей (глубина/середина/поверхность) + тон."""
-    ns = B.norm(B.fbm(seed, octaves=((3, 3, 1), (5, 5, .5))))
-    nm = B.norm(B.fbm(seed + 200, octaves=((5, 5, 1), (9, 9, .5))))
-    nd = B.norm(B.fbm(seed + 400, octaves=((9, 9, 1), (16, 16, .5))))
-    surf = ridge(ns, 0.12)
-    mid = ridge(nm, 0.10)
-    deep = ridge(nd, 0.09)
+# СТИЛИ ВАРИАНТОВ (ревизия Директора «не вижу разнообразия»). Три варианта должны
+# быть ЯВНО различимы, но оставаться одной семьёй (та же палитра) и кросс-бесшовными
+# (общий палиндромный профиль кромок E). Различаем ПЛОТНОСТЬ/ТОЛЩИНУ жил и ТОН:
+#   v0 канон   — средняя плотность, сбалансированный тон;
+#   v1 частый  — заметно мельче/гуще жилы, чуть светлее;
+#   v2 крупный — реже/жирнее жилы, чуть темнее и контрастнее.
+# Частоты ЦЕЛЫЕ → torus-периодичность fbm не ломается. (surf,mid,deep)=(base,detail).
+CORD_STYLES = [
+    ((3, 5), (5, 9), (9, 16), 1.00),
+    ((5, 8), (8, 13), (13, 21), 0.78),
+    ((2, 3), (3, 6), (6, 10), 1.35),
+]
+TONE_STYLES = [(0.00, 1.00), (0.07, 0.88), (-0.06, 1.18)]   # (сдвиг, контраст)
+
+
+def v_tone(tone, variant):
+    shift, contrast = TONE_STYLES[variant]
+    return np.clip((tone - 0.5) * contrast + 0.5 + shift, 0, 1)
+
+
+def iso_cords(seed, variant):
+    """Три масштаба изотропных тяжей; плотность/толщина зависят от варианта."""
+    (sf, sd), (mf, md), (df, dd), wm = CORD_STYLES[variant]
+    ns = B.norm(B.fbm(seed, octaves=((sf, sf, 1), (sd, sd, .5))))
+    nm = B.norm(B.fbm(seed + 200, octaves=((mf, mf, 1), (md, md, .5))))
+    nd = B.norm(B.fbm(seed + 400, octaves=((df, df, 1), (dd, dd, .5))))
+    surf = ridge(ns, 0.12 * wm)
+    mid = ridge(nm, 0.10 * wm)
+    deep = ridge(nd, 0.09 * wm)
     h = np.clip(0.14 + 0.22 * deep + 0.32 * mid + 0.46 * surf, 0, 1)
     return ns, nm, nd, surf, mid, deep, h
 
 
 def family_base(seed, family, variant):
-    ns, nm, nd, surf, mid, deep, h = iso_cords(seed)
+    ns, nm, nd, surf, mid, deep, h = iso_cords(seed, variant)
     if family == "living_flesh":
-        tone = np.clip(0.16 + 0.42 * surf + 0.22 * mid + 0.10 * deep + 0.10 * ns, 0, 1)
+        tone = v_tone(np.clip(0.16 + 0.42 * surf + 0.22 * mid + 0.10 * deep + 0.10 * ns, 0, 1), variant)
         alb = B.ramp(B.R_LIVING, tone)
         img = B.bake(h, alb, rough=0.80, spec=0.08, bump=0.9, ao=0.9,
                      ambient=0.34, spec_tint=(255, 214, 208))
         glow_feat = (surf > 0.72) & (B.norm(B.fbm(seed + 91, octaves=((5, 5, 1),))) > 0.66)
     elif family == "ossified_flesh":
-        tone = np.clip(0.14 + 0.40 * surf + 0.22 * mid + 0.10 * deep + 0.10 * ns, 0, 1)
+        tone = v_tone(np.clip(0.14 + 0.40 * surf + 0.22 * mid + 0.10 * deep + 0.10 * ns, 0, 1), variant)
         alb = B.ramp(B.R_FLESH, tone)
         # ivory-сколы остеодерм: izotropic voronoi cells поверх тяжей
         cid, d1, _d2, vtone = B.voronoi(6, 6, seed + 4200, jitter=.98, ys=1.0)
@@ -90,13 +111,13 @@ def family_base(seed, family, variant):
         glow_feat = (shard > .08) & (shard < .30) & (B.norm(B.fbm(seed + 77, octaves=((7, 7, 1),))) > .6)
     elif family == "fireproof_flesh":
         # кератиновые складки: тёмные изотропные тяжи, поры-термоотводы
-        tone = np.clip(0.18 + 0.46 * surf + 0.24 * mid + 0.10 * deep + 0.08 * ns, 0, 1)
+        tone = v_tone(np.clip(0.18 + 0.46 * surf + 0.24 * mid + 0.10 * deep + 0.08 * ns, 0, 1), variant)
         alb = B.ramp(B.R_KERATIN_PINK, tone)
         img = B.bake(h, alb, rough=0.86, spec=0.05, bump=0.95, ao=0.9,
                      ambient=0.30, spec_tint=(230, 200, 205))
         glow_feat = (surf > 0.78) & (B.norm(B.fbm(seed + 55, octaves=((6, 6, 1),))) > 0.7)
     else:  # charred_flesh
-        tone = np.clip(0.16 + 0.44 * surf + 0.22 * mid + 0.12 * deep + 0.10 * ns, 0, 1)
+        tone = v_tone(np.clip(0.16 + 0.44 * surf + 0.22 * mid + 0.12 * deep + 0.10 * ns, 0, 1), variant)
         alb = B.ramp(B.R_CHAR, tone)
         # ржавые прожилки обугливания по гребням
         rust = B.smoothstep(.55, .9, surf) * (B.norm(B.fbm(seed + 600, octaves=((4, 4, 1),))) > .5)
