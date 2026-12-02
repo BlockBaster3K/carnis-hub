@@ -1,0 +1,21 @@
+{
+  "name": "Амальгама плоти",
+  "category": "carnis:aberrations",
+  "icon": "carnis:flesh_amalgam_spawn_egg",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Титанический симбиот возникает из слияния заражённых форм у сердца. Костяные пластины и кислота меняются вместе с адаптацией Улья. Ослабленный, он поглощает останки и малые формы; берегитесь ударной волны и едкой желчи."
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "carnis:textures/patchouli/entity_flesh_amalgam.jpg"
+      ],
+      "border": true,
+      "title": "То, что стоит в соборе."
+    }
+  ],
+  "advancement": "carnis:amalgam_down"
+}

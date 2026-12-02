@@ -1,0 +1,13 @@
+{
+  "name": "How the Hive spreads",
+  "category": "carnis:biocenosis",
+  "icon": "carnis:flesh_veins",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Veins spread across supported faces; incomplete faces may resist growth. Sludge contaminates players and reacts with water and lava. Infection spreads by a queued process — standing inside a loading zone buys nothing but time."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

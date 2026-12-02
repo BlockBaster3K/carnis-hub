@@ -1,0 +1,13 @@
+{
+  "name": "Neuro armour",
+  "category": "carnis:biotechnology",
+  "icon": "carnis:neuro_resonator_helmet",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Woven tendons connect the armour to the wearer's nervous system. Each protected piece reduces infectious exposure by a quarter. A full set hides its wearer from the Eye — but does not promise invisibility to all."
+    }
+  ],
+  "advancement": "carnis:neuro_resonator_set"
+}

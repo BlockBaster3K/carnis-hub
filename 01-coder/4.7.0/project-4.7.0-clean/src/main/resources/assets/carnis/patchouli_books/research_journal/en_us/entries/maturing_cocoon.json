@@ -1,0 +1,13 @@
+{
+  "name": "Maturing Cocoon",
+  "category": "carnis:biocenosis",
+  "icon": "carnis:flesh_bulb",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The Flesh Bulb attaches to ceilings or floors. After 60–90 seconds its heartbeat quickens and the sac bursts, releasing tendrils. Time passes only in loaded areas."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

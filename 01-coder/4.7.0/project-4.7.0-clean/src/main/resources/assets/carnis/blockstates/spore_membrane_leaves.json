@@ -1,0 +1,312 @@
+{
+  "variants": {
+    "distance=1,persistent=false,waterlogged=false": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=1,persistent=false,waterlogged=true": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=1,persistent=true,waterlogged=false": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=1,persistent=true,waterlogged=true": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=2,persistent=false,waterlogged=false": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=2,persistent=false,waterlogged=true": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=2,persistent=true,waterlogged=false": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=2,persistent=true,waterlogged=true": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=3,persistent=false,waterlogged=false": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=3,persistent=false,waterlogged=true": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=3,persistent=true,waterlogged=false": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=3,persistent=true,waterlogged=true": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=4,persistent=false,waterlogged=false": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=4,persistent=false,waterlogged=true": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=4,persistent=true,waterlogged=false": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=4,persistent=true,waterlogged=true": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=5,persistent=false,waterlogged=false": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=5,persistent=false,waterlogged=true": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=5,persistent=true,waterlogged=false": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=5,persistent=true,waterlogged=true": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=6,persistent=false,waterlogged=false": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=6,persistent=false,waterlogged=true": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=6,persistent=true,waterlogged=false": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=6,persistent=true,waterlogged=true": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=7,persistent=false,waterlogged=false": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=7,persistent=false,waterlogged=true": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=7,persistent=true,waterlogged=false": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ],
+    "distance=7,persistent=true,waterlogged=true": [
+      {
+        "model": "carnis:block/spore_membrane_leaves"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v1"
+      },
+      {
+        "model": "carnis:block/spore_membrane_leaves_v2"
+      }
+    ]
+  }
+}

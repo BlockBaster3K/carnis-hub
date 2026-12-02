@@ -1,0 +1,21 @@
+{
+  "loader": "forge:composite",
+  "parent": "minecraft:block/block",
+  "children": {
+    "cutout": {
+      "parent": "carnis:block/pylon_upper_cutout",
+      "render_type": "minecraft:cutout"
+    },
+    "glow": {
+      "parent": "carnis:block/pylon_upper_glow",
+      "render_type": "minecraft:translucent"
+    }
+  },
+  "item_render_order": [
+    "cutout",
+    "glow"
+  ],
+  "textures": {
+    "particle": "carnis:block/pylon_upper"
+  }
+}
