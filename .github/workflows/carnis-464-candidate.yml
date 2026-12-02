@@ -70,9 +70,7 @@ jobs:
           gradle --no-daemon --console=plain --stacktrace runGameTestServer 2>&1 | tee /tmp/gametest-with.log
           rc=${PIPESTATUS[0]}
           if [ "$rc" -ne 0 ]; then
-            grep -E -i 'caused by:|exception|error|failed|failure|expected|gametest|fatal' /tmp/gametest-with.log | tail -60 | while IFS= read -r line; do
-              echo "::error title=Game test with SBL::${line//'%'/'%25'}"
-            done
+            python3 "$GITHUB_WORKSPACE/tools/gametest_diagnostics.py" /tmp/gametest-with.log "with SBL"
           fi
           exit "$rc"
       - name: Game tests without SmartBrainLib
@@ -85,8 +83,6 @@ jobs:
           gradle --no-daemon --console=plain --stacktrace -PwithoutSbl=true runGameTestServer 2>&1 | tee /tmp/gametest-without.log
           rc=${PIPESTATUS[0]}
           if [ "$rc" -ne 0 ]; then
-            grep -E -i 'caused by:|exception|error|failed|failure|expected|gametest|fatal' /tmp/gametest-without.log | tail -60 | while IFS= read -r line; do
-              echo "::error title=Game test without SBL::${line//'%'/'%25'}"
-            done
+            python3 "$GITHUB_WORKSPACE/tools/gametest_diagnostics.py" /tmp/gametest-without.log "without SBL"
           fi
           exit "$rc"
