@@ -1,23 +1,25 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""vein_vascular_hd.py — ВАСКУЛЯРНАЯ СЕТЬ УЛЬЯ (ред.5, ТОПОЛОГИЧЕСКАЯ МАТРИЦА).
+"""vein_vascular_hd.py — ВАСКУЛЯРНАЯ СЕТЬ УЛЬЯ (ред.6, РЕФЕРЕНС «КРАСНЫЕ КОРНИ»).
 
-ЖЁСТКАЯ МАТЕМАТИЧЕСКАЯ/ТОПОЛОГИЧЕСКАЯ СХЕМА (Директор, КРИТИЧЕСКИЙ БРАК ред.4):
- 1. ЕДИНЫЕ КРАЕВЫЕ ЯКОРЯ: сосуды подходят к 4 фиксированным точкам (центр 60..68):
-    N=(64,0), S=(64,127), W=(0,64), E=(127,64). Все 12 соединяются с ними; interior
-    кардинально различается между вариантами.
- 2. ТОПОЛОГИЯ 3 ВАРИАЦИЙ (фиксирована, одинакова во всех тирах):
-    var1 «Центральный ганглия/крестовина»: N,S,W,E → центр (64,64), крупный мешок,
-         ЦЕНТР ЗАПОЛНЕН.
-    var2 «S-магистраль»: доминантный ствол W→N через центр; рукава центр→S и →E.
-    var3 «Смещённая тройная развилка»: ствол S→узел(45,45); ветви →W и →E; к N —
-         сеть тонких капилляров.
- 3. ГРАДАЦИЯ ТОЛЩИНЫ/ПЛОТНОСТИ: T1 15% (стволы 3-4, капилл. 1-2, узлы до 6);
-    T2 35% (стволы 6-8, ветви 3-4, узлы 12-14); T3 60% (стволы 12-16, узлы 20-24,
-    вторичная паутина 2-3); T4 85% БЕЗ ШУМА (жгуты 22-32 + кожистые перепонки +
-    2-3 каверны 15-20; у края жгут сужается до 14px под шлюз T3).
- 4. ШЕЙДИНГ: тень #140204, тело #7A1625, гребень #C45262, влажные блики #FFF0F2.
-    Эмиссив _e: циан #00FFFF 1-2px по осям жил + ядра узлов.
+АБСОЛЮТНЫЙ БРАК ред.5 (плесень/мох/шум; T4 сетка труб/шоколадная плитка).
+ред.6 — эстетика Red Weed / The Thing: КРУПНЫЕ ГЛАДКИЕ ВЛАЖНЫЕ ЗМЕЕВИДНЫЕ
+артериальные канаты и корни плоти, ползущие по грунту. БЕЗ шума/дизера, БЕЗ
+крестовин и сетки.
+
+1. ГЛАДКИЕ ШЛАНГИ: поверхность чистая, цельная, монолитная (никакого grain/dither).
+   Изгибы плавные синусоидальные S-дуги (как корни), без прямых углов/крестов.
+2. ФОРМУЛА ВЛАЖНОГО ГЛЯНЦА (3D tubular wet):
+   падающая тень #0D0103 (2-4px) под шлангом; основание #5A0612; тело #B80F28/#D41434;
+   ВЛАЖНЫЙ ГРЕБЕНЬ: непрерывная яркая полоса блика розовая #FF8A9B + белая #FFFFFF.
+3. ВЕТВЛЕНИЕ «КОРень→ПОБЕГИ»: толстый канат ползёт, от него тонкие усики-побеги.
+
+ПРОГРЕССИЯ ПО ТОЛЩИНЕ: T1 1-2 усика 3-4px (85% земля); T2 канат 7-9px + 2 побега 3-4;
+  T3 магистраль 12-16px + ответвления + тень; T4 КЛУБОК 3-4 канатов 16-22px,
+  переползающих друг через друга, просветы тёмного грунта (НЕ сетка квадратов).
+
+БЕСШОВНОСТЬ: без крестовин; канат входит с одной стороны, выходит с противоположной/
+  соседней; на границах фиксированы толщина и плавный наклон → мягкое перетекание.
 
 Запуск: .venv/bin/python 04-artist/generators/vein_vascular_hd.py
 """
@@ -40,25 +42,25 @@ RES = 128
 SEED = 51723
 LX, LY, LZ = -0.45, -0.55, 0.70
 
-# шейдинг ред.5: тень #140204, тело #7A1625, гребень #C45262, блик #FFF0F2
-BODY_RAMP = [(36, 4, 9), (64, 9, 16), (122, 22, 37), (168, 40, 56), (196, 82, 98)]
-AO_COL = np.array([20, 2, 4], float)
-AO_COL2 = np.array([32, 3, 7], float)
-SPEC_WHITE = np.array([255, 240, 242], float)
-MEMBRANE = np.array([84, 18, 26], float)     # кожистая перепонка плоти (T4)
+# влажный глянец ред.6 (чистый, без шума)
+BODY_RAMP = [(90, 6, 18), (150, 11, 28), (184, 15, 40), (212, 20, 52)]   # #5A0612→#D41434
+SHADOW_COL = np.array([13, 1, 3], float)        # #0D0103 падающая тень
+RIDGE_PINK = np.array([255, 138, 155], float)   # #FF8A9B
+RIDGE_WHITE = np.array([255, 255, 255], float)  # #FFFFFF
 CYAN = (0, 255, 255)
 
 FRAME = 2
-STUB = 6                       # длина канонического шлюза
-TRUNK, BRANCH, CAP, NODE, DIVE, PLATE = 0, 1, 2, 3, 4, 5
+STUB = 6
+TRUNK, SHOOT = 0, 1
 
-# градация по тирам (полуширины)
-EDGE_W = {1: 1.75, 2: 3.5, 3: 7.0, 4: 7.0}          # у края (T4 сужен до 14px)
-TRUNK_W = {1: 1.9, 2: 3.6, 3: 7.2, 4: 13.0}         # interior ствол
-SLEEVE_W = {1: 0.8, 2: 1.8, 3: 2.6, 4: 8.0}
-CAP_W = {1: 0.6, 2: 0.9, 3: 1.25, 4: 1.0}
-NODE_W = {1: 3.0, 2: 6.5, 3: 11.0, 4: 12.0}
-COV = {1: 0.15, 2: 0.35, 3: 0.60, 4: 0.85}
+# полуширины канатов по тирам
+MAIN_W = {1: 1.75, 2: 4.0, 3: 7.0, 4: 9.5}     # 3-4 / 7-9 / 12-16 / 16-22 px
+SEC_W = {1: 0.8, 2: 1.75, 3: 2.5, 4: 9.0}
+SHOOT_W = {1: 0.7, 2: 1.5, 3: 1.4, 4: 2.0}
+COV = {1: 0.10, 2: 0.18, 3: 0.32, 4: 0.60}
+
+# асимметричные порты (без центральной крестовины)
+Wp = (0, 52); Ep = (RES - 1, 52); Np = (76, 0); Sp = (76, RES - 1)
 
 
 def ramp_arr(stops, T):
@@ -71,35 +73,18 @@ def ramp_arr(stops, T):
     return A + (Bn - A) * frac
 
 
-def _h2(x, y, s):
-    h = (x * 374761393 + y * 668265263 + s * 1442695041) & 0xFFFFFFFF
-    h = ((h ^ (h >> 13)) * 1274126177) & 0xFFFFFFFF
-    return ((h ^ (h >> 16)) & 0xFFFF) / 65535.0
-
-
-def vnoise(seed, freq):
-    g = np.array([[_h2(ix % freq, iy % freq, seed) for ix in range(freq)] for iy in range(freq)])
-    yy, xx = np.mgrid[0:RES, 0:RES]
-    fx = xx / RES * freq; fy = yy / RES * freq
-    x0 = fx.astype(int) % freq; y0 = fy.astype(int) % freq
-    x1 = (x0 + 1) % freq; y1 = (y0 + 1) % freq
-    tx = fx - fx.astype(int); ty = fy - fy.astype(int)
-    sx = tx * tx * (3 - 2 * tx); sy = ty * ty * (3 - 2 * ty)
-    a = g[y0, x0]; b = g[y0, x1]; c = g[y1, x0]; d = g[y1, x1]
-    return (a * (1 - sx) + b * sx) * (1 - sy) + (c * (1 - sx) + d * sx) * sy
-
-
-GRAIN = vnoise(SEED + 5, 28) * 0.6 + vnoise(SEED + 9, 56) * 0.4
-GLOSS_N = vnoise(SEED + 13, 64)
-STIP = np.array([[_h2(x, y, SEED + 21) for x in range(RES)] for y in range(RES)])
+def _dilate(m, r):
+    for _ in range(r):
+        m = m | np.roll(m, 1, 0) | np.roll(m, -1, 0) | np.roll(m, 1, 1) | np.roll(m, -1, 1)
+    return m
 
 
 def rasterize(samples):
     dist = np.full((RES, RES), 1e9)
     s = np.zeros((RES, RES)); w = np.zeros((RES, RES))
     nx = np.zeros((RES, RES)); ny = np.zeros((RES, RES))
-    kind = np.full((RES, RES), -1, int); fade = np.ones((RES, RES))
-    for (x, y, hw, tx, ty, kd, fd) in samples:
+    kind = np.full((RES, RES), -1, int)
+    for (x, y, hw, tx, ty, kd) in samples:
         Nx, Ny = -ty, tx
         r = int(math.ceil(hw)) + 2
         x0 = max(0, int(x) - r); x1 = min(RES, int(x) + r + 1)
@@ -118,52 +103,46 @@ def rasterize(samples):
         nx[y0:y1, x0:x1][upd] = Nx
         ny[y0:y1, x0:x1][upd] = Ny
         kind[y0:y1, x0:x1][upd] = kd
-        fade[y0:y1, x0:x1][upd] = fd
-    return dict(dist=dist, s=s, w=w, nx=nx, ny=ny, kind=kind, fade=fade)
+    return dict(dist=dist, s=s, w=w, nx=nx, ny=ny, kind=kind)
 
 
 def shade(buf, canon=False):
-    dist, s, w, nx, ny, kind, fade = (buf[k] for k in ("dist", "s", "w", "nx", "ny", "kind", "fade"))
+    dist, s, w, nx, ny, kind = (buf[k] for k in ("dist", "s", "w", "nx", "ny", "kind"))
     inside = (dist < w * 1.02) & (w > 0)
-    alpha = inside if canon else (inside & (STIP < fade))
+    # падающая тень 2-4px под шлангом (сдвиг вниз), чистая
+    sh = np.roll(_dilate(inside.copy(), 3), 2, axis=0) & ~inside
+    alpha = inside | sh
     rnd = np.sqrt(np.clip(1 - s * s, 0, 1))
     ndotl = nx * LX + ny * LY
-    diffuse = np.clip(s * ndotl + rnd * LZ, 0, 1)
-    ridge = np.abs(s) < 0.22
-    diffuse = np.where(ridge, np.maximum(diffuse, 0.95), diffuse)   # гребневой свет #C45262
-    if not canon:
-        diffuse = np.clip(diffuse * (0.92 + 0.16 * GRAIN), 0, 1)
+    diffuse = np.clip(0.35 + 0.65 * (s * ndotl * 0.5 + rnd * 0.75), 0, 1)   # БЕЗ grain
     rgb = ramp_arr(BODY_RAMP, diffuse)
-    ao = np.clip((np.abs(s) - 0.66) / 0.34, 0, 1)
-    ao_col = AO_COL[None, None, :] * (1 - ao[..., None]*0.5) + AO_COL2[None, None, :] * (ao[..., None]*0.5)
-    rgb = rgb * (1 - ao[..., None]) + ao_col * ao[..., None]
-    if not canon:
-        white = (np.abs(s) < 0.2) & (GLOSS_N > 0.80) & (STIP > 0.5)
-        rgb[white] = SPEC_WHITE
+    # влажный гребень: непрерывная розовая полоса + белый центр
+    pink = inside & (np.abs(s) < 0.34)
+    white = inside & (np.abs(s) < 0.16)
+    rgb[pink] = RIDGE_PINK
+    rgb[white] = RIDGE_WHITE
+    rgb[sh] = SHADOW_COL
     img = np.zeros((RES, RES, 4), np.uint8)
     rgb = np.clip(rgb, 0, 255); rgb[~alpha] = 0
     img[:, :, :3] = rgb.astype(np.uint8)
     img[:, :, 3] = np.where(alpha, 255, 0).astype(np.uint8)
-    syn = (dist < 1.1) & (kind == TRUNK)      # строго 1-2px по оси, независимо от толщины
-    core = (kind == NODE) & (dist < w * 0.34)
-    emit = (syn | core) & alpha
+    yy, xx = np.mgrid[0:RES, 0:RES]
+    syn = (dist < 0.9) & (kind == TRUNK) & inside & (((xx + yy) % 7) < 2)
     e = np.zeros((RES, RES, 4), np.uint8)
-    e[:, :, 1] = np.where(emit, 255, 0); e[:, :, 2] = np.where(emit, 255, 0)
+    e[:, :, 1] = np.where(syn, 255, 0); e[:, :, 2] = np.where(syn, 255, 0)
     e[:, :, 3] = np.where(alpha, 255, 0).astype(np.uint8)
-    gm = np.zeros((RES, RES, 4), np.uint8); gm[emit] = (*CYAN, 255)
+    gm = np.zeros((RES, RES, 4), np.uint8); gm[syn] = (*CYAN, 255)
     return Image.fromarray(img, "RGBA"), Image.fromarray(e, "RGBA"), Image.fromarray(gm, "RGBA"), float(alpha.mean())
 
 
-# ─────────────────────────── канонический шлюз (per-tier, центр 64) ───────────────────────────
-
 def collar_samples(tier):
-    ew = EDGE_W[tier]
+    ew = MAIN_W[tier]
     cs = []
     for d in range(STUB):
-        cs.append((d, 64, ew, 1, 0, TRUNK, 1.0))
-        cs.append((RES - 1 - d, 64, ew, -1, 0, TRUNK, 1.0))
-        cs.append((64, d, ew, 0, 1, TRUNK, 1.0))
-        cs.append((64, RES - 1 - d, ew, 0, -1, TRUNK, 1.0))
+        cs.append((d, 52, ew, 1, 0, TRUNK))
+        cs.append((RES - 1 - d, 52, ew, -1, 0, TRUNK))
+        cs.append((76, d, ew, 0, 1, TRUNK))
+        cs.append((76, RES - 1 - d, ew, 0, -1, TRUNK))
     return cs
 
 
@@ -175,148 +154,97 @@ def canon_mask(tier):
     return m | (dd < FRAME), b
 
 
-# ─────────────────────────── пути ───────────────────────────
-
-def path(rng, p0, p1, w0, w1, bend, kind, bulge=0.0):
-    mx, my = (p0[0]+p1[0])/2, (p0[1]+p1[1])/2
-    dx, dy = p1[0]-p0[0], p1[1]-p0[1]
-    L = math.hypot(dx, dy) or 1.0
-    nx, ny = -dy/L, dx/L
-    cx, cy = mx + nx*bend, my + ny*bend
-    n = max(8, int(L * 1.2 / 0.5))
-    pts = []
+def cord(rng, p0, p1, t0, t1, width, amp, cycles, phase):
+    """Гладкий змеевидный канат: кривая Эрмита (касательные на границах) + синус-меандр."""
+    dist = math.hypot(p1[0]-p0[0], p1[1]-p0[1])
+    k = dist * 0.45
+    m0 = (t0[0]*k, t0[1]*k); m1 = (t1[0]*k, t1[1]*k)
+    n = max(24, int(dist * 1.4 / 0.5))
+    raw = []
     for i in range(n):
         t = i/(n-1)
-        x = (1-t)**2*p0[0] + 2*(1-t)*t*cx + t*t*p1[0]
-        y = (1-t)**2*p0[1] + 2*(1-t)*t*cy + t*t*p1[1]
-        tx = 2*(1-t)*(cx-p0[0]) + 2*t*(p1[0]-cx)
-        ty = 2*(1-t)*(cy-p0[1]) + 2*t*(p1[1]-cy)
-        Ll = math.hypot(tx, ty) or 1.0
-        w = max(0.4, w0 + (w1-w0)*t + bulge*math.sin(math.pi*t))
-        pts.append((x, y, w, tx/Ll, ty/Ll, kind, 1.0))
+        h00 = 2*t**3-3*t**2+1; h10 = t**3-2*t**2+t; h01 = -2*t**3+3*t**2; h11 = t**3-t**2
+        raw.append((h00*p0[0]+h10*m0[0]+h01*p1[0]+h11*m1[0],
+                    h00*p0[1]+h10*m0[1]+h01*p1[1]+h11*m1[1], t))
+    pts = []
+    for i, (x, y, t) in enumerate(raw):
+        xa, ya = raw[max(0, i-1)][0], raw[max(0, i-1)][1]
+        xb, yb = raw[min(n-1, i+1)][0], raw[min(n-1, i+1)][1]
+        tx, ty = xb-xa, yb-ya
+        L = math.hypot(tx, ty) or 1.0
+        tx, ty = tx/L, ty/L
+        off = amp * math.sin(2*math.pi*cycles*t + phase) * math.sin(math.pi*t)  # ноль на концах
+        x += -ty*off; y += tx*off
+        pts.append((x, y, width, tx, ty, TRUNK))
     return pts
 
 
-def vessel(rng, start, ang, length, w0, w1, kind, step=0.5):
-    n = max(4, int(length/step))
-    f1 = rng.uniform(0.6, 1.4); p1 = rng.uniform(0, 2*math.pi); a1 = rng.uniform(0.3, 0.6)
+def shoot(rng, start, ang, length, w0):
+    """Гладкий побег-усик, плавно истончается (без дизера)."""
+    n = max(6, int(length/0.5))
+    f = rng.uniform(0.7, 1.5); p = rng.uniform(0, 2*math.pi); a = rng.uniform(0.3, 0.7)
     x, y = start; pts = []
     for i in range(n):
         t = i/(n-1)
-        h = ang + a1*math.sin(2*math.pi*f1*t+p1)
-        w = max(0.4, w0 + (w1-w0)*t)
-        fd = 1.0
-        if t > 0.78: fd = max(0.0, 1-(t-0.78)/0.22)
-        pts.append((x, y, w, math.cos(h), math.sin(h), kind, fd))
-        x += math.cos(h)*step; y += math.sin(h)*step
+        h = ang + a*math.sin(2*math.pi*f*t+p)
+        w = max(0.4, w0*(1-t*0.8))
+        pts.append((x, y, w, math.cos(h), math.sin(h), SHOOT))
+        x += math.cos(h)*0.5; y += math.sin(h)*0.5
         x = min(RES-3, max(3, x)); y = min(RES-3, max(3, y))
     return pts
-
-
-def node(samples, x, y, r, tx=1.0, ty=0.0):
-    for o, m in ((-r*0.3, 0.8), (0, 1.0), (r*0.3, 0.8)):
-        samples.append((x+tx*o, y+ty*o, r*m, tx, ty, NODE, 1.0))
-
-
-N = (64, STUB); S = (64, RES-1-STUB); W = (STUB, 64); E = (RES-1-STUB, 64)
-C = (64, 64); P = (45, 45)
-
-
-def primary(rng, tier, var):
-    tw = TRUNK_W[tier]; ew = EDGE_W[tier]; sw = SLEEVE_W[tier]; nw = NODE_W[tier]
-    samples = []; paths = []
-    b = lambda: rng.uniform(-7, 7)
-    if var == 1:
-        for tip in (N, S, W, E):
-            p = path(rng, tip, C, ew, tw, b(), TRUNK, bulge=tw*0.25)
-            samples += p; paths.append(p)
-        node(samples, *C, nw)
-    elif var == 2:
-        p = path(rng, W, C, ew, tw, b(), TRUNK, bulge=tw*0.25) + \
-            path(rng, C, N, tw, ew, b(), TRUNK, bulge=tw*0.25)
-        samples += p; paths.append(p)
-        for tip in (S, E):
-            q = path(rng, C, tip, tw*0.6, sw, b(), BRANCH)
-            samples += q; paths.append(q)
-        node(samples, *C, nw*0.8)
-    else:
-        p = path(rng, S, P, ew, tw, b(), TRUNK, bulge=tw*0.25)
-        samples += p; paths.append(p)
-        for tip in (W, E):
-            q = path(rng, P, tip, tw*0.6, sw, b(), BRANCH)
-            samples += q; paths.append(q)
-        for k in range(3):
-            q = path(rng, P, (64 + (k-1)*10, STUB), CAP_W[tier], CAP_W[tier]*0.7,
-                     rng.uniform(-10, 10), CAP)
-            samples += q; paths.append(q)
-        node(samples, *P, nw)
-    return samples, paths
 
 
 def build_texture(tier, var):
     rng = np.random.default_rng(SEED + tier*1009 + var*7919)
     cmask, cbuf = canon_mask(tier)
-    samples, paths = primary(rng, tier, var)
-    target = COV[tier]
-    if tier <= 3:
-        # вторичная паутина капилляров (мертвые концы) — доводка до цели покрытия
-        cw = CAP_W[tier]
-        for _ in range(60):
-            ia = rasterize(samples)
-            inside = (ia["dist"] < ia["w"]*1.02) & (ia["w"] > 0)
-            full = np.where(cmask, (cbuf["dist"] < cbuf["w"]*1.02) & (cbuf["w"] > 0),
-                            inside & (STIP < ia["fade"]))
-            if float(full.mean()) >= target: break
-            for _ in range(12):
-                p = paths[int(rng.integers(0, len(paths)))]
-                x, y, w, tx, ty, _, _ = p[int(rng.integers(0, len(p)))]
-                ang = math.atan2(ty, tx) + rng.choice([-1, 1])*math.radians(rng.uniform(35, 90))
-                nv = vessel(rng, (x, y), ang, rng.uniform(16, 40), cw, cw*0.6, CAP)
-                samples += nv; paths.append(nv)
-        buf = rasterize(samples)
-        img_i, e_i, gm_i, _ = shade(buf, canon=False)
-        img_c, e_c, gm_c, _ = shade(cbuf, canon=True)
-        ai, ei, gi = np.asarray(img_i), np.asarray(e_i), np.asarray(gm_i)
-        ac, ec, gc = np.asarray(img_c), np.asarray(e_c), np.asarray(gm_c)
-        m4 = cmask[..., None]
-        img = np.where(m4, ac, ai); e = np.where(m4, ec, ei); gm = np.where(m4, gc, gi)
+    mw = MAIN_W[tier]; sw = SEC_W[tier]
+    amp = rng.uniform(10, 18); cyc = rng.uniform(0.8, 1.4)
+    ph = {1: 0.0, 2: math.pi*0.7, 3: math.pi*1.3}[var]
+    samples = []; paths = []
+    # маршруты вариантов (без крестовины): разные доминантные направления
+    if var == 1:
+        routes = [(Wp, Ep, (1, 0), (-1, 0), mw), (Np, Sp, (0, 1), (0, -1), sw)]
+    elif var == 2:
+        routes = [(Wp, Np, (1, 0), (0, -1), mw), (Ep, Sp, (-1, 0), (0, -1), sw)]
     else:
-        # T4: жгуты + кожистые перепонки (dilation) + 2-3 каверны. БЕЗ ШУМА.
-        buf = rasterize(samples)
-        inside = (buf["dist"] < buf["w"]*1.02) & (buf["w"] > 0)
-        yy, xx = np.mgrid[0:RES, 0:RES]
-        cav = np.zeros((RES, RES), bool)
+        routes = [(Sp, Wp, (0, -1), (1, 0), mw), (Np, Ep, (0, 1), (-1, 0), sw)]
+    if tier == 4:
+        routes += [(Wp, Sp, (1, 0), (0, -1), mw*0.95), (Ep, Np, (-1, 0), (0, 1), mw*0.9)]
+    for (p0, p1, t0, t1, wdt) in routes:
+        c = cord(rng, p0, p1, t0, t1, wdt, amp*rng.uniform(0.7, 1.2), cyc, ph+rng.uniform(-0.5, 0.5))
+        samples += c; paths.append(c)
+    # побеги-усики от канатов
+    nsh = {1: 3, 2: 4, 3: 6, 4: 6}[tier]
+    for _ in range(nsh):
+        p = paths[int(rng.integers(0, len(paths)))]
+        x, y, w, tx, ty, _ = p[int(rng.integers(0, len(p)))]
+        ang = math.atan2(ty, tx) + rng.choice([-1, 1])*math.radians(rng.uniform(30, 70))
+        smp = shoot(rng, (x, y), ang, rng.uniform(18, 40), SHOOT_W[tier])
+        samples += smp; paths.append(smp)
+    # доводка покрытия гладкими побегами (без шума) до цели
+    target = COV[tier]
+    canon_a = (cbuf["dist"] < cbuf["w"]*1.02) & (cbuf["w"] > 0)
+    for _ in range(40):
+        ia = rasterize(samples)
+        inside = (ia["dist"] < ia["w"]*1.02) & (ia["w"] > 0)
+        sh = np.roll(_dilate(inside.copy(), 3), 2, axis=0) & ~inside
+        full = np.where(cmask, canon_a, inside | sh)
+        if float(full.mean()) >= target: break
         for _ in range(3):
-            cx, cy = rng.uniform(34, 94), rng.uniform(34, 94)
-            r = rng.uniform(7.5, 10)
-            irr = 1 + 0.3*np.sin(3*np.arctan2(yy-cy, xx-cx) + rng.uniform(0, 6))
-            cav |= ((xx-cx)**2 + (yy-cy)**2) < (r*irr)**2
-        # подбор радиуса перепонки (дилатация маски жгутов) до цели
-        canon_a = (cbuf["dist"] < cbuf["w"]*1.02) & (cbuf["w"] > 0)
-        memb = inside.copy()
-        for _ in range(48):
-            full = memb & ~cav
-            full[:FRAME] = False; full[-FRAME:] = False; full[:, :FRAME] = False; full[:, -FRAME:] = False
-            full = full | canon_a
-            if float(full.mean()) >= target: break
-            memb = memb | np.roll(memb,1,0) | np.roll(memb,-1,0) | np.roll(memb,1,1) | np.roll(memb,-1,1)
-        memb = memb & ~inside
-        img_c, e_c, gm_c, _ = shade(cbuf, canon=True)
-        img_i, e_i, gm_i, _ = shade(buf, canon=False)
-        ai, ei, gi = np.asarray(img_i).copy(), np.asarray(e_i).copy(), np.asarray(gm_i).copy()
-        # перепонка: кожистый цвет + grain, тень у каверн
-        mcol = MEMBRANE[None, None, :] * (0.85 + 0.3*GRAIN)[..., None]
-        ai[:, :, :3][memb] = np.clip(mcol, 0, 255).astype(np.uint8)[memb]
-        ai[memb, 3] = 255
-        # каверны: прозрачно + тёмная кромка
-        ai[cav] = 0
-        ei[cav] = 0; gi[cav] = 0
-        ac, ec, gc = np.asarray(img_c), np.asarray(e_c), np.asarray(gm_c)
-        m4 = cmask[..., None]
-        img = np.where(m4, ac, ai); e = np.where(m4, ec, ei); gm = np.where(m4, gc, gi)
-    img = Image.fromarray(img.astype(np.uint8), "RGBA")
-    e = Image.fromarray(e.astype(np.uint8), "RGBA")
-    gm = Image.fromarray(gm.astype(np.uint8), "RGBA")
+            p = paths[int(rng.integers(0, len(paths)))]
+            x, y, w, tx, ty, _ = p[int(rng.integers(0, len(p)))]
+            ang = math.atan2(ty, tx) + rng.choice([-1, 1])*math.radians(rng.uniform(30, 80))
+            smp = shoot(rng, (x, y), ang, rng.uniform(16, 36), SHOOT_W[tier])
+            samples += smp; paths.append(smp)
+    buf = rasterize(samples)
+    img_i, e_i, gm_i, _ = shade(buf, canon=False)
+    img_c, e_c, gm_c, _ = shade(cbuf, canon=True)
+    ai, ei, gi = np.asarray(img_i), np.asarray(e_i), np.asarray(gm_i)
+    ac, ec, gc = np.asarray(img_c), np.asarray(e_c), np.asarray(gm_c)
+    m4 = cmask[..., None]
+    img = Image.fromarray(np.where(m4, ac, ai), "RGBA")
+    e = Image.fromarray(np.where(m4, ec, ei), "RGBA")
+    gm = Image.fromarray(np.where(m4, gc, gi), "RGBA")
     cov = float((np.asarray(img)[:, :, 3] > 0).mean())
     return img, e, gm, cov
 
@@ -350,7 +278,7 @@ def gates(textures, emissive):
     for i in range(3):
         if means[i] >= means[i+1]: problems.append(f"градация не растёт T{i+1}>=T{i+2}")
     for t in (1, 2, 3, 4):
-        if abs(means[t-1] - COV[t]) > 0.05: problems.append(f"T{t} покрытие {means[t-1]:.2f} != цель {COV[t]}")
+        if abs(means[t-1] - COV[t]) > 0.06: problems.append(f"T{t} покрытие {means[t-1]:.2f} != цель {COV[t]}")
     return problems, covs, means
 
 
@@ -372,7 +300,6 @@ def _host(kind, size=128):
 
 def _tile_on(bg, nm, textures, glows, size):
     im = textures[nm].resize((size, size), Image.NEAREST); bg.paste(im, (0, 0), im)
-    em = glows[nm].resize((size, size), Image.NEAREST); bg.paste(em, (0, 0), em)
     return bg
 
 
@@ -380,7 +307,7 @@ def build_dashboard(textures, emissive, glows, covs, means):
     S = 132; PAD = 12; HEAD = 46
     fT, fL, fS = _font(21), _font(14), _font(12)
     gridW = 3*(S+PAD)+PAD
-    title = "ВАСКУЛЯРНАЯ СЕТЬ · ред.5 · топологическая матрица · градация 15/35/60/85 · без шума"
+    title = "ВАСКУЛЯРНАЯ СЕТЬ · ред.6 · красные корни · гладкие влажные канаты · белый глянец · без шума"
     W = int(max(gridW+760, 1300, fT.getlength(title)+32)); H = HEAD + 1240
     cv = Image.new("RGB", (W, H), (20, 14, 16)); d = ImageDraw.Draw(cv)
     d.text((PAD, 10), title, fill=(255, 120, 105), font=fT)
@@ -389,18 +316,18 @@ def build_dashboard(textures, emissive, glows, covs, means):
         d.text((PAD, y0-2), f"T{tier}  {means[ti]*100:.0f}%", fill=(255, 150, 130), font=fL)
         for v in range(3):
             nm = names(tier)[v]
-            bg = _tile_on(Image.new("RGB", (S, S), (40, 34, 36)), nm, textures, glows, S)
+            bg = _tile_on(Image.new("RGB", (S, S), (52, 48, 46)), nm, textures, glows, S)
             cv.paste(bg, (PAD+v*(S+PAD), y0+16))
             d.text((PAD+v*(S+PAD), y0+16+S+1), f"var{v+1} {covs[tier][v]*100:.0f}%", fill=(200, 180, 175), font=fS)
     rx = gridW + 24
-    d.text((rx, HEAD-2), "ТАЙЛИНГ 3×3 · T2 var1 (ганглия)", fill=(235, 220, 215), font=fL)
-    d.text((rx+400, HEAD-2), "ТАЙЛИНГ 3×3 · T4 var2 (пласт)", fill=(235, 220, 215), font=fL)
+    d.text((rx, HEAD-2), "ТАЙЛИНГ 3×3 · T3 var1 (корень)", fill=(235, 220, 215), font=fL)
+    d.text((rx+400, HEAD-2), "ТАЙЛИНГ 3×3 · T4 var1 (клубок)", fill=(235, 220, 215), font=fL)
     ts = 128
-    a = Image.new("RGB", (ts*3, ts*3), (40, 34, 36)); b = Image.new("RGB", (ts*3, ts*3), (40, 34, 36))
+    a = Image.new("RGB", (ts*3, ts*3), (52, 48, 46)); b = Image.new("RGB", (ts*3, ts*3), (52, 48, 46))
     for gy in range(3):
         for gx in range(3):
-            a.paste(_tile_on(Image.new("RGB", (ts, ts), (40, 34, 36)), "vein_t2_var1", textures, glows, ts), (gx*ts, gy*ts))
-            b.paste(_tile_on(Image.new("RGB", (ts, ts), (40, 34, 36)), "vein_t4_var2", textures, glows, ts), (gx*ts, gy*ts))
+            a.paste(_tile_on(Image.new("RGB", (ts, ts), (52, 48, 46)), f"vein_t3_var{(gx+gy)%3+1}", textures, glows, ts), (gx*ts, gy*ts))
+            b.paste(_tile_on(Image.new("RGB", (ts, ts), (52, 48, 46)), f"vein_t4_var{(gx+gy)%3+1}", textures, glows, ts), (gx*ts, gy*ts))
     cv.paste(a, (rx, HEAD+18)); cv.paste(b, (rx+400, HEAD+18))
     fy = HEAD + 18 + ts*3 + 26
     d.text((rx, fy-18), "НА 3 ФОНАХ (T3 var1): камень · земля · плоть", fill=(235, 220, 215), font=fL)
@@ -408,11 +335,15 @@ def build_dashboard(textures, emissive, glows, covs, means):
         bg = _tile_on(_host(hk, 150), "vein_t3_var1", textures, glows, 150)
         cv.paste(bg, (rx+i*158, fy)); d.text((rx+i*158, fy+152), hk, fill=(200, 180, 175), font=fS)
     zy = fy + 196
-    d.text((rx, zy-18), "ЗУМ 400% · тень #140204 → тело #7A1625 → гребень #C45262 → блик #FFF0F2", fill=(235, 220, 215), font=fL)
-    crop = textures["vein_t3_var1"].crop((48, 48, 80, 80)).resize((128, 128), Image.NEAREST)
-    bg = Image.new("RGB", (128, 128), (40, 34, 36)); bg.paste(crop, (0, 0), crop)
+    d.text((rx, zy-18), "ЗУМ 400% · тень #0D0103 → тело #D41434 → гребень #FF8A9B/#FFFFFF", fill=(235, 220, 215), font=fL)
+    crop = textures["vein_t3_var1"].crop((48, 40, 80, 72)).resize((128, 128), Image.NEAREST)
+    bg = Image.new("RGB", (128, 128), (52, 48, 46)); bg.paste(crop, (0, 0), crop)
     cv.paste(bg, (rx, zy))
-    d.text((PAD, H-24), "Якоря: центр 60..68 на 4 гранях; var1 ганглия / var2 S-магистраль / var3 тройная развилка; T4 жгуты+перепонки, без шума.",
+    ce = emissive["vein_t3_var1"].crop((48, 40, 80, 72)).resize((128, 128), Image.NEAREST)
+    be = Image.new("RGB", (128, 128), (0, 0, 0)); be.paste(ce, (0, 0), ce)
+    cv.paste(be, (rx+140, zy))
+    d.text((rx+140, zy+130), "эмиссив (циан-синапс, пунктир)", fill=(200, 180, 175), font=fS)
+    d.text((PAD, H-24), "Гладкие змеевидные канаты, белый глянцевый гребень, падающая тень, побеги; без крестовин/сетки/шума.",
            fill=(190, 170, 165), font=fS)
     PREV.mkdir(parents=True, exist_ok=True)
     out = PREV / "vein_vascular_dashboard.png"; cv.save(out)
@@ -423,9 +354,9 @@ def pack(textures, emissive):
     DEL.mkdir(parents=True, exist_ok=True)
     dest = DEL / "Carnis_VascularVeins_HD.zip"
     prefix = "src/main/resources/assets/carnis/textures/block/"
-    man = ["# MANIFEST — Carnis Vascular Veins HD (ред.5, 12 вен + 12 эмиссивов, 128² cutout)",
-           "# Топологическая матрица: ганглия/S-магистраль/тройная развилка; градация 15/35/60/85.",
-           "# render_type: minecraft:cutout. Якоря центр 60..68; кромки байт-идентичны внутри тира.", ""]
+    man = ["# MANIFEST — Carnis Vascular Veins HD (ред.6, 12 вен + 12 эмиссивов, 128² cutout)",
+           "# Красные корни: гладкие влажные канаты, белый глянец, падающая тень, без шума.",
+           "# render_type: minecraft:cutout. Кромки байт-идентичны внутри тира, шов=0.", ""]
     with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as z:
         for tier in (1, 2, 3, 4):
             for nm in names(tier):

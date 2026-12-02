@@ -85,7 +85,6 @@ def infected(host, tier, v, glow=None):
         ga[:, :, 3] = (ga[:, :, 3].astype(float) * 0.75).astype(np.uint8)
         out.alpha_composite(Image.fromarray(ga, "RGBA"))
     out.alpha_composite(vein_tile(tier, v))
-    out.alpha_composite(vein_glow(tier, v))   # циан-синапсы
     return out
 
 
