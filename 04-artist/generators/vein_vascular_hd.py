@@ -1,34 +1,29 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""vein_vascular_hd.py — УНИВЕРСАЛЬНАЯ ВАСКУЛЯРНАЯ СЕТЬ УЛЬЯ (ред.3, правка Директора).
+"""vein_vascular_hd.py — ВАСКУЛЯРНАЯ СЕТЬ УЛЬЯ (ред.4, КРИТИЧЕСКИЙ РЕДИЗАЙН).
 
-12 текстур 128×128, Alpha Cutout: 4 тира заражения × 3 универсальные вариации.
-Имена: vein_t{1..4}_var{1..3}.png + эмиссив vein_t{1..4}_var{1..3}_e.png.
+ЛИКВИДАЦИЯ «ОБОЙНОГО СИНДРОМА» (Директор): ред.3 давала повторяющиеся замкнутые
+овалы/ромбы/решётку при тайлинге. ред.4 строит ОРГАНИЧЕСКУЮ ДРЕВОВИДНУЮ сеть
+(фрактальное ветвление, как корни/молнии), НЕ геометрический орнамент.
 
-ПРАВКА ДИРЕКТОРА (ред.3):
-  * швы больше не «палки»: канонический воротник — ИЗОГНУТЫЕ S-продолжения вен
-    (свой изгиб на каждый шлюз, плавное сужение к interior), а не прямые обрубки;
-    interior-магистрали растут ИЗ кончиков воротника с совпадающей касательной/шириной;
-  * T3/T4 — связная сосудистая система (магистрали шлюз→шлюз, иерархические ветви,
-    венозные мешки), а не случайная штриховка; T4 — ковёр ЖГУТОВ с тёмными
-    межжгутовыми каналами, а не красное поле;
-  * убран периметральный stipple-«ров» — контент подходит к кромке, сетка не читается.
+3 ПРАВИЛА:
+ 1. ЗАПРЕТ замкнутых колец/петель: interior — ациклическое ДЕРЕВО (ствол входит →
+    делится на 2-3 ветви → ветви истончаются к краям / уходят в аневризмы).
+ 2. МАССИВНЫЕ АРТЕРИИ: 1 (макс 2) мощных вздутых ствола 8-14 px, бугристая комковатая
+    форма, крупные узлы-аневризмы до 16-20 px; капилляры 1-2 px — редкое обрамление.
+ 3. СОЧНЫЙ КОНТРАСТ + МОКРЫЕ БЛИКИ: глубокая контактная тень #120103 (2-3 px),
+    тело #8A1424, прерывистый лососевый блик #E88D9B + точечный почти-белый #FFF0F2
+    вдоль хребта → вена мокрая, натянутая, блестящая.
 
-ТИРЫ (плотность покрытия):
-  T1 капиллярное проникновение ~10–15% (нити 1–3 px);
-  T2 развивающаяся сеть       ~25–35% (протоки 3–5 px, первые узлы);
-  T3 магистральные жгуты      ~50–60% (стволы 6–10 px, аневризмы до 14 px);
-  T4 гипертрофированный миокард ~75–85% (ковёр жгутов + венозные мешки).
+СТЫКОВКА БЕЗ ОБОЕВ: асимметричные точки входа/выхода — ОДИН коннектор на грань:
+  лево/право @ Y=40, верх/низ @ X=85 (не центр, не трети). Магистраль входит слева
+  и уходит вверх по диагонали/дуге; НЕТ центральной крестовины под 90°. Канонический
+  воротник байт-идентичен у всех 12 → кромки совпадают → универсальная стыковка,
+  но interior-дерево не образует решётку/петель при тайлинге.
 
-ОБЪЁМНЫЙ ШЕЙДИНГ (цилиндр, 5 ступеней): контактная AO-тень → тёмный скат → тело →
-хребтовый валик → влажные блики. Палитра — АНАЛОГ живой плоти (кровавый crimson).
-
-СТЫКОВКА: общие краевые шлюзы {36,64,92} на 4 гранях; канонический воротник
-(байт-идентичен у всех 12) → кромки совпадают → любая вариация любого тира
-стыкуется с любой без швов. Альфа бинарна {0,255} (стандарт alpha_audit).
-
-ЭМИССИВ _e.png: циан #00FFFF только по осевым линиям МАГИСТРАЛЕЙ (1–2 px) + ядра
-узлов; бока/кромка чёрные; вне вены прозрачно.
+ТИРЫ: T1 одиночный ствол 4-6 px + 2-3 капилляра (80% камень); T2 магистраль 8-10 px
+  + варикозный узел + рукава 4-5 px; T3 ствол 12-14 px + кавернозный мешок 18 px;
+  T4 сросшиеся мышечные пласты + толстые вены с рваными кавернами-окнами.
 
 Запуск: .venv/bin/python 04-artist/generators/vein_vascular_hd.py
 """
@@ -52,36 +47,34 @@ SEED = 51723
 
 LX, LY, LZ = -0.45, -0.55, 0.70
 
-BODY_RAMP = [(46, 6, 12), (68, 9, 17), (96, 14, 25), (124, 20, 34),
-             (156, 32, 47), (190, 58, 70)]
-AO_COL = np.array([16, 2, 5], float)
-AO_COL2 = np.array([26, 3, 8], float)
-GLOSS_COL = np.array([240, 196, 194], float)
+# сочный контраст (ред.4): тело #8A1424, тень #120103, блики #E88D9B / #FFF0F2
+BODY_RAMP = [(58, 8, 16), (98, 15, 26), (138, 20, 36), (172, 31, 47), (204, 47, 62)]
+AO_COL = np.array([18, 1, 3], float)          # #120103 глубокая контактная тень
+AO_COL2 = np.array([30, 2, 6], float)
+SPEC_SALMON = np.array([232, 141, 155], float)  # #E88D9B влажный блик
+SPEC_WHITE = np.array([255, 240, 242], float)   # #FFF0F2 точечный почти-белый
 CYAN = (0, 255, 255)
 
-GATES = (36, 64, 92)
-FRAME = 2                  # каноническая рамка (байт-идентична)
-MARGIN = 3                 # interior-центры не ближе этого к кромке
-STUB_LEN = 16.0            # длина канонического изогнутого продолжения
-STUB_W0 = 2.4              # полуширина у кромки (~5 px диаметр)
-STUB_W1 = 1.7              # полуширина у interior-кончика
-STUB_BEND = {36: 5.5, 64: -3.0, 92: 4.0}   # боковой изгиб каждого шлюза (px)
+# асимметричные коннекторы: ОДИН на грань (не центр/трети)
+H_Y = 40                 # лево/право
+V_X = 85                 # верх/низ
+FRAME = 2
+STUB_LEN = 14.0
+STUB_W0 = 3.0
+STUB_W1 = 2.2
+STUB_BEND = 3.0
 
-TRUNK, BRANCH, CAP, NODE, DIVE = 0, 1, 2, 3, 4
+TRUNK, BRANCH, CAP, NODE, DIVE, PLATE = 0, 1, 2, 3, 4, 5
 
 TIERS = {
-    1: dict(cov=(0.10, 0.15), through=1, trunk_w=(0.8, 1.2),
-            tip_len=(16, 30), tip_w=(0.6, 1.0), branches=(0, 1), br_len=(8, 16),
-            tertiary=0, sacs=0, sac_w=(0, 0), inter=0, dive=0),
-    2: dict(cov=(0.25, 0.35), through=2, trunk_w=(2.0, 2.8),
-            tip_len=(32, 50), tip_w=(1.5, 2.2), branches=(2, 3), br_len=(20, 36),
-            tertiary=2, sacs=3, sac_w=(3.0, 4.2), inter=4, dive=0),
-    3: dict(cov=(0.50, 0.60), through=4, trunk_w=(3.6, 5.0),
-            tip_len=(44, 64), tip_w=(2.4, 3.4), branches=(3, 4), br_len=(28, 50),
-            tertiary=3, sacs=5, sac_w=(5.2, 7.0), inter=11, dive=1),
-    4: dict(cov=(0.75, 0.85), through=6, trunk_w=(4.8, 6.0),
-            tip_len=(50, 72), tip_w=(3.0, 4.2), branches=(4, 6), br_len=(34, 62),
-            tertiary=4, sacs=9, sac_w=(6.2, 8.4), inter=24, dive=2),
+    1: dict(cov=(0.06, 0.16), main_w=(2.0, 3.0), sec_w=(0.6, 1.0), ter_w=(0.6, 1.0),
+            node_w=(0, 0), nodes=0, caps=3, cap_w=(0.5, 0.9), fractal=1, plates=0),
+    2: dict(cov=(0.10, 0.22), main_w=(4.5, 5.5), sec_w=(2.5, 3.2), ter_w=(2.5, 3.2),
+            node_w=(5.5, 6.5), nodes=1, caps=3, cap_w=(0.6, 1.0), fractal=2, plates=0),
+    3: dict(cov=(0.16, 0.32), main_w=(6.5, 7.5), sec_w=(3.0, 4.0), ter_w=(3.0, 4.0),
+            node_w=(9.0, 9.5), nodes=2, caps=4, cap_w=(0.7, 1.1), fractal=3, plates=0),
+    4: dict(cov=(0.68, 0.86), main_w=(9.0, 11.0), sec_w=(7.0, 9.0), ter_w=(7.0, 9.0),
+            node_w=(8.0, 10.0), nodes=3, caps=0, cap_w=(0, 0), fractal=2, plates=16),
 }
 
 
@@ -95,8 +88,6 @@ def ramp_arr(stops, T):
     Bn = np.array(stops, float)[i + 1]
     return A + (Bn - A) * frac
 
-
-# ─────────────────────────── шумовые поля ───────────────────────────
 
 def _h2(x, y, s):
     h = (x * 374761393 + y * 668265263 + s * 1442695041) & 0xFFFFFFFF
@@ -120,8 +111,6 @@ GRAIN = vnoise(SEED + 5, 28) * 0.6 + vnoise(SEED + 9, 56) * 0.4
 GLOSS_N = vnoise(SEED + 13, 64)
 STIP = np.array([[_h2(x, y, SEED + 21) for x in range(RES)] for y in range(RES)])
 
-
-# ─────────────────────────── растеризация ───────────────────────────
 
 def rasterize(samples):
     dist = np.full((RES, RES), 1e9)
@@ -156,29 +145,33 @@ def rasterize(samples):
 def shade(buf, canon=False):
     dist, s, w, nx, ny, kind, fade = (buf[k] for k in ("dist", "s", "w", "nx", "ny", "kind", "fade"))
     inside = (dist < w * 1.02) & (w > 0)
-    if canon:
-        alpha = inside
-    else:
-        alpha = inside & (STIP < fade)   # бинарный stipple только на кончиках/нырянии
+    alpha = inside if canon else (inside & (STIP < fade))
     rnd = np.sqrt(np.clip(1 - s * s, 0, 1))
     ndotl = nx * LX + ny * LY
     diffuse = np.clip(s * ndotl + rnd * LZ, 0, 1)
     if not canon:
-        diffuse = np.clip(diffuse * (0.9 + 0.18 * GRAIN), 0, 1)
+        diffuse = np.clip(diffuse * (0.92 + 0.16 * GRAIN), 0, 1)
     rgb = ramp_arr(BODY_RAMP, diffuse)
-    ao = np.clip((np.abs(s) - 0.72) / 0.28, 0, 1)
-    ao_col = AO_COL[None, None, :] * (1 - ao[..., None] * 0.5) + AO_COL2[None, None, :] * (ao[..., None] * 0.5)
+    # глубокая контактная тень 2-3 px по silhouette (|s| высок)
+    ao = np.clip((np.abs(s) - 0.66) / 0.34, 0, 1)
+    ao_col = AO_COL[None, None, :] * (1 - ao[..., None]*0.5) + AO_COL2[None, None, :] * (ao[..., None]*0.5)
     rgb = rgb * (1 - ao[..., None]) + ao_col * ao[..., None]
     dive = (kind == DIVE)
     rgb[dive] = rgb[dive] * 0.42
-    gloss = (diffuse > 0.88) & (GLOSS_N > 0.78) & (np.abs(s) < 0.55) & (~dive) & (not canon)
-    rgb[gloss] = GLOSS_COL
+    # МОКРЫЙ блик: прерывистая лососевая линия по хребту + точечный почти-белый
+    if canon:
+        spec = (np.abs(s) < 0.22) & (~dive)
+        rgb[spec] = SPEC_SALMON
+    else:
+        spec = (np.abs(s) < 0.26) & (GLOSS_N > 0.45) & (~dive)
+        rgb[spec] = SPEC_SALMON
+        white = (np.abs(s) < 0.2) & (GLOSS_N > 0.80) & (STIP > 0.5) & (~dive)
+        rgb[white] = SPEC_WHITE
     img = np.zeros((RES, RES, 4), np.uint8)
     rgb = np.clip(rgb, 0, 255)
     rgb[~alpha] = 0
     img[:, :, :3] = rgb.astype(np.uint8)
     img[:, :, 3] = np.where(alpha, 255, 0).astype(np.uint8)
-    # эмиссив: циан ТОЛЬКО по осевым линиям магистралей (TRUNK) + ядра узлов
     syn = (np.abs(s) < 0.17) & (w >= 2.0) & (kind == TRUNK) & (~dive)
     core = (kind == NODE) & (dist < w * 0.34)
     emit = (syn | core) & alpha
@@ -191,49 +184,38 @@ def shade(buf, canon=False):
     return Image.fromarray(img, "RGBA"), Image.fromarray(e, "RGBA"), Image.fromarray(gm, "RGBA"), float(alpha.mean())
 
 
-# ─────────────────────────── канонический воротник (изогнутые продолжения) ───────────────────────────
+# ─────────────────────────── канонический воротник (1 асимметричный коннектор/грань) ───────────────────────────
 
-def _stub_local(a):
-    """Локальные сэмплы продолжения: +x вглубь тайла, +y вдоль грани.
-    Перпендикулярен кромке при t=0 (C1-стык), плавно изгибается к кончику."""
-    B = STUB_BEND[a]
+def _stub_local():
     pts = []
     n = int(STUB_LEN / 0.5) + 1
     for i in range(n):
         t = i / (n - 1)
         x = t * STUB_LEN
-        y = B * t * t
+        y = STUB_BEND * t * t
         w = STUB_W0 + (STUB_W1 - STUB_W0) * t
-        dxdt = STUB_LEN
-        dydt = 2 * B * t
-        L = math.hypot(dxdt, dydt)
-        pts.append((x, y, w, dxdt / L, dydt / L))
+        L = math.hypot(STUB_LEN, 2 * STUB_BEND * t)
+        pts.append((x, y, w, STUB_LEN / L, 2 * STUB_BEND * t / L))
     return pts
 
 
 def collar_samples():
     cs = []
-    for a in GATES:
-        for (x, y, w, tx, ty) in _stub_local(a):
-            cs.append((x, a + y, w, tx, ty, TRUNK, 1.0))                    # лево
-            cs.append((RES - 1 - x, a + y, w, -tx, ty, TRUNK, 1.0))         # право (mirror x)
-            cs.append((a + y, x, w, ty, tx, TRUNK, 1.0))                    # верх
-            cs.append((a + y, RES - 1 - x, w, ty, -tx, TRUNK, 1.0))         # низ
+    for (x, y, w, tx, ty) in _stub_local():
+        cs.append((x, H_Y + y, w, tx, ty, TRUNK, 1.0))
+        cs.append((RES - 1 - x, H_Y + y, w, -tx, ty, TRUNK, 1.0))
+        cs.append((V_X + y, x, w, ty, tx, TRUNK, 1.0))
+        cs.append((V_X + y, RES - 1 - x, w, ty, -tx, TRUNK, 1.0))
     return cs
 
 
 def collar_tips():
-    """Кончики воротника: (pos, angle_into_tile, width) — сиды interior-вен."""
-    tips = []
-    for a in GATES:
-        loc = _stub_local(a)
-        x, y, w, tx, ty = loc[-1]
-        ang = math.atan2(ty, tx)
-        tips.append(((x, a + y), ang, w))
-        tips.append(((RES - 1 - x, a + y), math.pi - ang, w))
-        tips.append(((a + y, x), math.atan2(tx, ty), w))
-        tips.append(((a + y, RES - 1 - x), math.atan2(-tx, ty), w))
-    return tips
+    x, y, w, tx, ty = _stub_local()[-1]
+    ang = math.atan2(ty, tx)
+    return [((x, H_Y + y), ang, w),
+            ((RES - 1 - x, H_Y + y), math.pi - ang, w),
+            ((V_X + y, x), math.atan2(tx, ty), w),
+            ((V_X + y, RES - 1 - x), math.atan2(-tx, ty), w)]
 
 
 _COL_BUF = rasterize(collar_samples())
@@ -243,7 +225,7 @@ _dd = np.minimum(np.minimum(np.arange(RES), RES - 1 - np.arange(RES))[:, None],
 CANON_MASK = CANON_MASK | (_dd < FRAME)
 
 
-# ─────────────────────────── рост сосудов (гладкая кривизна) ───────────────────────────
+# ─────────────────────────── рост сосудов ───────────────────────────
 
 def _reflect(x, y, ang, hw):
     lo = FRAME + hw; hi = RES - 1 - FRAME - hw
@@ -256,197 +238,126 @@ def _reflect(x, y, ang, hw):
     return x, y, ang
 
 
-def vessel(rng, start, ang, length, w0, w1, kind, bulge=0.0,
-           dive_span=None, tip_fade=True, step=0.5):
-    """Гладкий сосуд: курс = базовый угол + сумма двух синусов (плавный меандр)."""
+def vessel(rng, start, ang, length, w0, w1, kind, bulge=0.0, tip_fade=True, step=0.5):
     n = max(4, int(length / step))
     f1 = rng.uniform(0.6, 1.4); f2 = rng.uniform(1.8, 3.2)
-    p1 = rng.uniform(0, 2 * math.pi); p2 = rng.uniform(0, 2 * math.pi)
-    a1 = rng.uniform(0.22, 0.5); a2 = rng.uniform(0.08, 0.2)
-    x, y = start
-    pts = []
+    p1 = rng.uniform(0, 2*math.pi); p2 = rng.uniform(0, 2*math.pi)
+    a1 = rng.uniform(0.5, 0.9); a2 = rng.uniform(0.15, 0.3)
+    x, y = start; pts = []
     for i in range(n):
         t = i / (n - 1)
-        curv = a1 * math.sin(2 * math.pi * f1 * t + p1) + a2 * math.sin(2 * math.pi * f2 * t + p2)
-        h = ang + curv
-        w = max(0.4, w0 + (w1 - w0) * t + bulge * math.sin(math.pi * t))
-        kd = kind; fd = 1.0
-        if dive_span and dive_span[0] <= t <= dive_span[1]:
-            kd = DIVE
-            mid = (dive_span[0] + dive_span[1]) / 2
-            fd = min(1.0, 0.35 + 0.65 * abs(t - mid) / max((dive_span[1] - dive_span[0]) / 2, 1e-3))
+        h = ang + a1*math.sin(2*math.pi*f1*t+p1) + a2*math.sin(2*math.pi*f2*t+p2)
+        w = max(0.4, w0 + (w1-w0)*t + bulge*math.sin(math.pi*t))
+        fd = 1.0
         if tip_fade and t > 0.78:
-            fd = min(fd, max(0.0, 1 - (t - 0.78) / 0.22))
-        pts.append((x, y, w, math.cos(h), math.sin(h), kd, fd))
-        x += math.cos(h) * step; y += math.sin(h) * step
+            fd = max(0.0, 1 - (t-0.78)/0.22)
+        pts.append((x, y, w, math.cos(h), math.sin(h), kind, fd))
+        x += math.cos(h)*step; y += math.sin(h)*step
         x, y, ang = _reflect(x, y, ang, w)
     return pts
 
 
-def through_vein(rng, p0, a0, p1, a1, w_tip, w_max, dive_span=None):
-    """Магистраль шлюз→шлюз: кривая Эрмита с касательными воротника + меандр."""
-    dist = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
-    k = dist * rng.uniform(0.38, 0.5)
-    m0 = (math.cos(a0) * k, math.sin(a0) * k)
-    m1 = (-math.cos(a1) * k, -math.sin(a1) * k)   # приход снаружи → касательная наружу
-    n = max(16, int(dist * 1.3 / 0.5))
-    wob_f = rng.uniform(1.0, 2.2); wob_p = rng.uniform(0, 2 * math.pi)
-    wob_a = rng.uniform(2.5, 5.5)
+def artery(rng, p0, a0, p1, a1, w_end, w_max, lump=0.22, kind=TRUNK):
+    """Массивный бугристый ствол: кривая Эрмита + комковатая ширина + меандр."""
+    dist = math.hypot(p1[0]-p0[0], p1[1]-p0[1])
+    k = dist * rng.uniform(0.36, 0.5)
+    m0 = (math.cos(a0)*k, math.sin(a0)*k)
+    m1 = (-math.cos(a1)*k, -math.sin(a1)*k)
+    n = max(16, int(dist*1.3/0.5))
+    wf = rng.uniform(1.5, 3.0); wp = rng.uniform(0, 2*math.pi)
+    wob_f = rng.uniform(0.8, 1.6); wob_p = rng.uniform(0, 2*math.pi); wob_a = rng.uniform(9, 16)
     raw = []
     for i in range(n):
-        t = i / (n - 1)
-        h00 = 2*t**3 - 3*t**2 + 1; h10 = t**3 - 2*t**2 + t
-        h01 = -2*t**3 + 3*t**2; h11 = t**3 - t**2
-        x = h00*p0[0] + h10*m0[0] + h01*p1[0] + h11*m1[0]
-        y = h00*p0[1] + h10*m0[1] + h01*p1[1] + h11*m1[1]
-        raw.append((x, y, t))
+        t = i/(n-1)
+        h00 = 2*t**3-3*t**2+1; h10 = t**3-2*t**2+t; h01 = -2*t**3+3*t**2; h11 = t**3-t**2
+        raw.append((h00*p0[0]+h10*m0[0]+h01*p1[0]+h11*m1[0],
+                    h00*p0[1]+h10*m0[1]+h01*p1[1]+h11*m1[1], t))
     pts = []
     for i, (x, y, t) in enumerate(raw):
         xa, ya = raw[max(0, i-1)][0], raw[max(0, i-1)][1]
         xb, yb = raw[min(n-1, i+1)][0], raw[min(n-1, i+1)][1]
-        tx, ty = xb - xa, yb - ya
+        tx, ty = xb-xa, yb-ya
         L = math.hypot(tx, ty) or 1.0
-        tx, ty = tx / L, ty / L
-        # латеральный меандр (перпендикулярно касательной), ноль на концах
-        off = wob_a * math.sin(math.pi * t) * math.sin(2 * math.pi * wob_f * t + wob_p)
-        x += -ty * off; y += tx * off
-        w = w_tip + (w_max - w_tip) * (math.sin(math.pi * t) ** 0.75)
-        kd = TRUNK; fd = 1.0
-        if dive_span and dive_span[0] <= t <= dive_span[1]:
-            kd = DIVE
-            mid = (dive_span[0] + dive_span[1]) / 2
-            fd = min(1.0, 0.35 + 0.65 * abs(t - mid) / max((dive_span[1] - dive_span[0]) / 2, 1e-3))
-        pts.append((x, y, w, tx, ty, kd, fd))
+        tx, ty = tx/L, ty/L
+        off = wob_a*math.sin(math.pi*t)*math.sin(2*math.pi*wob_f*t+wob_p)
+        x += -ty*off; y += tx*off
+        envelope = math.sin(math.pi*t)**0.7
+        w = w_end + (w_max-w_end)*envelope*(1 + lump*math.sin(2*math.pi*wf*t+wp))
+        w = max(w_end*0.9, w)
+        pts.append((x, y, w, tx, ty, kind, 1.0))
     return pts
-
-
-def _pairs(rng, tips, count):
-    """Пары кончиков на РАЗНЫХ гранях для сквозных магистралей."""
-    idx = list(range(len(tips)))
-    rng.shuffle(idx)
-    pairs = []
-    used = set()
-    for i in idx:
-        if len(pairs) >= count: break
-        if i in used: continue
-        gi = i // 3  # gate index within edge? tips ordered gate-major; edge = (i%4)
-        ei = i % 4
-        best = None
-        for j in idx:
-            if j == i or j in used: continue
-            ej = j % 4
-            if ej == ei: continue
-            d = math.hypot(tips[i][0][0]-tips[j][0][0], tips[i][0][1]-tips[j][0][1])
-            if best is None or d > best[1]:
-                best = (j, d)
-        if best is None: continue
-        j = best[0]
-        used.add(i); used.add(j)
-        pairs.append((i, j))
-    return pairs, used
 
 
 def build_texture(tier, var):
     cfg = TIERS[tier]
-    rng = np.random.default_rng(SEED + tier * 1009 + var * 7919)
-    tips = collar_tips()
+    rng = np.random.default_rng(SEED + tier*1009 + var*7919)
+    tips = collar_tips()   # [L, R, T, B]
     samples = []
-    trunks = []
-    pairs, used = _pairs(rng, tips, cfg["through"])
-    dive_left = cfg["dive"]
-    for (i, j) in pairs:
-        p0, a0, w0 = tips[i]; p1, a1, w1 = tips[j]
-        wm = rng.uniform(*cfg["trunk_w"])
-        ds = None
-        if dive_left > 0 and rng.random() < 0.6:
-            c = rng.uniform(0.35, 0.62); ds = (c - 0.1, c + 0.1); dive_left -= 1
-        p = through_vein(rng, p0, a0, p1, a1, STUB_W1, wm, dive_span=ds)
-        samples += p; trunks.append(p)
-    # ветви от магистралей (иерархия)
-    for p in trunks:
-        nb = int(rng.integers(cfg["branches"][0], cfg["branches"][1] + 1))
-        for _ in range(nb):
-            idx = int(rng.integers(len(p)//5, len(p)*4//5))
-            bx, by, bw, btx, bty, _, _ = p[idx]
-            ba = math.atan2(bty, btx) + rng.choice([-1, 1]) * math.radians(rng.uniform(30, 60))
-            bl = rng.uniform(*cfg["br_len"])
-            bw0 = max(bw * 0.55, 0.8)
-            br = vessel(rng, (bx, by), ba, bl, bw0, 0.7, BRANCH, bulge=bw0*0.2)
-            samples += br
-            for _ in range(cfg["tertiary"]):
-                if len(br) < 6: continue
-                k = int(rng.integers(len(br)//3, len(br)*2//3))
-                cx, cy, cw, ctx, cty, _, _ = br[k]
-                ca = math.atan2(cty, ctx) + rng.choice([-1, 1]) * math.radians(rng.uniform(30, 60))
-                samples += vessel(rng, (cx, cy), ca, rng.uniform(12, 26),
-                                  max(cw*0.6, 0.5), 0.45, CAP)
-    # деревья из неиспользованных кончиков воротника
-    for i, (pos, ang, w) in enumerate(tips):
-        if i in used: continue
-        L = rng.uniform(*cfg["tip_len"]); tw = rng.uniform(*cfg["tip_w"])
-        p = vessel(rng, pos, ang, L, w, tw, TRUNK if tier >= 3 else BRANCH,
-                   bulge=tw*0.25, tip_fade=(tier <= 2))
-        samples += p
-        nb = int(rng.integers(cfg["branches"][0], cfg["branches"][1] + 1))
-        for _ in range(nb):
-            if len(p) < 6: continue
-            idx = int(rng.integers(len(p)//4, len(p)-1))
-            bx, by, bw, btx, bty, _, _ = p[idx]
-            ba = math.atan2(bty, btx) + rng.choice([-1, 1]) * math.radians(rng.uniform(30, 60))
-            samples += vessel(rng, (bx, by), ba, rng.uniform(*cfg["br_len"]),
-                              max(bw*0.6, 0.6), 0.55, BRANCH)
-    # варикозные мешки на магистралях
-    if cfg["sacs"] and trunks:
-        for _ in range(cfg["sacs"]):
-            p = trunks[int(rng.integers(0, len(trunks)))]
-            idx = int(rng.integers(len(p)//5, len(p)*4//5))
-            x, y, w, tx, ty, _, _ = p[idx]
-            nw = rng.uniform(*cfg["sac_w"])
-            for o, m in ((-1.5, 0.8), (0.0, 1.0), (1.5, 0.8)):
-                samples.append((x + tx*o, y + ty*o, nw*m, tx, ty, NODE, 1.0))
-    # T4: связующие жгуты между ветвями (ковёр, не шум)
-    if cfg["inter"] and trunks:
-        for _ in range(cfg["inter"]):
-            p = trunks[int(rng.integers(0, len(trunks)))]
-            idx = int(rng.integers(0, len(p)))
-            x, y, w, tx, ty, _, _ = p[idx]
-            ang = math.atan2(ty, tx) + rng.choice([-1, 1]) * math.radians(rng.uniform(40, 90))
-            samples += vessel(rng, (x, y), ang, rng.uniform(30, 58),
-                              rng.uniform(2.0, 3.2), rng.uniform(1.3, 2.2), BRANCH,
-                              bulge=0.6, tip_fade=False)
-    # адаптивная доводка покрытия: связанные жгуты из существующих сосудов заполняют
-    # пустоты до цели тира (без плавающего шума — всё растёт из сети)
-    lo, hi = cfg["cov"]; target = (lo + hi) / 2
-    canon_alpha = (_COL_BUF["dist"] < _COL_BUF["w"] * 1.02) & (_COL_BUF["w"] > 0)
-    fw = {1: (0.6, 1.1), 2: (1.2, 2.0), 3: (1.8, 2.8), 4: (2.4, 3.6)}[tier]
-    fl = {1: (12, 24), 2: (20, 38), 3: (28, 52), 4: (34, 62)}[tier]
-    for _ in range(60):
-        ia = rasterize(samples)
-        inside = (ia["dist"] < ia["w"] * 1.02) & (ia["w"] > 0)
-        full = np.where(CANON_MASK, canon_alpha, inside & (STIP < ia["fade"]))
-        if float(full.mean()) >= target:
-            break
-        pos = np.array([(p[0], p[1]) for p in samples])
-        empty = np.argwhere(~full)
-        for _ in range(6):
-            if len(empty) and rng.random() < 0.7:
-                # прицельно в пустоту (углы/периферия): ближайший сосуд → растём туда
-                ex, ey = empty[int(rng.integers(0, len(empty)))]
-                d2 = (pos[:, 0]-ex)**2 + (pos[:, 1]-ey)**2
-                k = int(np.argmin(d2))
-                x, y = pos[k]
-                ang = math.atan2(ey-y, ex-x) + rng.normal(0, 0.3)
-                L = min(math.sqrt(d2[k]) + rng.uniform(8, 18), fl[1])
-            else:
-                base = samples[int(rng.integers(0, len(samples)))]
-                x, y, w, tx, ty, _, _ = base
-                ang = math.atan2(ty, tx) + rng.choice([-1, 1]) * math.radians(rng.uniform(35, 100))
-                L = rng.uniform(*fl)
-            samples += vessel(rng, (x, y), ang, L,
-                              rng.uniform(*fw), rng.uniform(fw[0]*0.6, fw[1]*0.7),
-                              BRANCH, bulge=0.5, tip_fade=(tier <= 3))
-    # композит: interior + канонический воротник/рамка
+    # МАГИСТРАЛЬ: лево → верх (асимметричная диагональ, НЕ центральная крестовина)
+    wm = rng.uniform(*cfg["main_w"])
+    main = artery(rng, tips[0][0], tips[0][1], tips[2][0], tips[2][1], STUB_W1, wm)
+    samples += main
+    # рукава-ветви дерева: из магистрали → право и → низ (ациклическое дерево)
+    i_sec = int(len(main)*rng.uniform(0.75, 0.9))
+    i_ter = int(len(main)*rng.uniform(0.08, 0.2))
+    sx, sy, sw, stx, sty, _, _ = main[i_sec]
+    sec = artery(rng, (sx, sy), math.atan2(sty, stx)+rng.choice([-1, 1])*0.6,
+                 tips[1][0], tips[1][1], STUB_W1, rng.uniform(*cfg["sec_w"]), kind=BRANCH)
+    samples += sec
+    tx, ty, tw, ttx, tty, _, _ = main[i_ter]
+    ter = artery(rng, (tx, ty), math.atan2(tty, ttx)+rng.choice([-1, 1])*0.6,
+                 tips[3][0], tips[3][1], STUB_W1, rng.uniform(*cfg["ter_w"]), kind=BRANCH)
+    samples += ter
+    # варикозные узлы-аневризмы на магистрали
+    for _ in range(cfg["nodes"]):
+        idx = int(rng.integers(len(main)//4, len(main)*3//4))
+        x, y, w, txx, tyy, _, _ = main[idx]
+        nw = rng.uniform(*cfg["node_w"])
+        for o, m in ((-2, 0.8), (0, 1.0), (2, 0.8)):
+            samples.append((x+txx*o, y+tyy*o, nw*m, txx, tyy, NODE, 1.0))
+    # редкие капилляры-обрамление у ствола (мертвые концы, не петли)
+    for _ in range(cfg["caps"]):
+        idx = int(rng.integers(0, len(main)))
+        x, y, w, txx, tyy, _, _ = main[idx]
+        ang = math.atan2(tyy, txx) + rng.choice([-1, 1])*math.radians(rng.uniform(40, 80))
+        samples += vessel(rng, (x, y), ang, rng.uniform(10, 22),
+                          rng.uniform(*cfg["cap_w"]), 0.4, CAP)
+    # фрактальные ветви (корни/молнии): мертвые концы, ациклические, обрамляют ствол
+    spine_paths = [main, sec, ter]
+    for _ in range(cfg.get("fractal", 0) * 7):
+        p = spine_paths[int(rng.integers(0, len(spine_paths)))]
+        idx = int(rng.integers(0, len(p)))
+        x, y, w, txx, tyy, _, _ = p[idx]
+        ang = math.atan2(tyy, txx) + rng.choice([-1, 1])*math.radians(rng.uniform(30, 65))
+        bw = max(w*rng.uniform(0.4, 0.6), 0.7)
+        br = vessel(rng, (x, y), ang, rng.uniform(18, 40), bw, 0.5, BRANCH)
+        samples += br
+        # внучатая ветвь
+        if len(br) > 6:
+            k = int(rng.integers(len(br)//3, len(br)*2//3))
+            cx, cy, cw, ctx, cty, _, _ = br[k]
+            ca = math.atan2(cty, ctx) + rng.choice([-1, 1])*math.radians(rng.uniform(30, 60))
+            samples += vessel(rng, (cx, cy), ca, rng.uniform(10, 24), max(cw*0.6, 0.5), 0.4, CAP)
+    # T4: сросшиеся мышечные пласты (широкие полосы) + рваные каверны-окна
+    if cfg["plates"]:
+        for _ in range(cfg["plates"]):
+            a = rng.uniform(0, 2*math.pi)
+            cx, cy = rng.uniform(30, 98), rng.uniform(30, 98)
+            p0 = (cx - math.cos(a)*60, cy - math.sin(a)*60)
+            p1 = (cx + math.cos(a)*60, cy + math.sin(a)*60)
+            samples += artery(rng, p0, a, p1, a, rng.uniform(8, 10), rng.uniform(11, 15),
+                              lump=0.3, kind=PLATE)
+        # каверны-окна: вычитаем irregлярные blobs (рваные дыры к блоку)
+        yy, xx = np.mgrid[0:RES, 0:RES]
+        cav = np.zeros((RES, RES), bool)
+        for _ in range(3):
+            cx, cy = rng.uniform(32, 96), rng.uniform(32, 96)
+            r = rng.uniform(4, 7)
+            irr = 1 + 0.35*np.sin(3*np.arctan2(yy-cy, xx-cx) + rng.uniform(0, 6))
+            cav |= ((xx-cx)**2 + (yy-cy)**2) < (r*irr)**2
     buf_int = rasterize(samples)
+    if cfg["plates"]:
+        buf_int["fade"][cav] = 0.0   # рваные каверны-окна на уровне пикселей
     img_i, e_i, gm_i, _ = shade(buf_int, canon=False)
     img_c, e_c, gm_c, _ = shade(_COL_BUF, canon=True)
     ai, ei, gi = np.asarray(img_i), np.asarray(e_i), np.asarray(gm_i)
@@ -463,8 +374,6 @@ def names(tier):
     return [f"vein_t{tier}_var{v}" for v in (1, 2, 3)]
 
 
-# ─────────────────────────── гейты ───────────────────────────
-
 def gates(textures, emissive):
     problems = []; covs = {}; ref = None
     for tier in (1, 2, 3, 4):
@@ -475,35 +384,32 @@ def gates(textures, emissive):
                 problems.append(f"{nm}: альфа не бинарна")
             empty = a[:, :, 3] == 0
             if np.any(a[:, :, :3][empty] != 0):
-                problems.append(f"{nm}: мусор RGB на прозрачных пикселях")
-            op = a[:, :, 3] > 0
-            tc.append(float(op.mean()))
+                problems.append(f"{nm}: мусор RGB на прозрачных")
+            tc.append(float((a[:, :, 3] > 0).mean()))
             e = np.asarray(emissive[nm])
             ec = e[:, :, :3][e[:, :, 3] > 0]
             other = ec[~(((ec[:, 0] == 0) & (ec[:, 1] == 255) & (ec[:, 2] == 255)) | ((ec[:, 0] == 0) & (ec[:, 1] == 0) & (ec[:, 2] == 0)))]
             if len(other):
-                problems.append(f"{nm}: эмиссив не циан/чёрный ({len(other)} px)")
+                problems.append(f"{nm}: эмиссив не циан/чёрный")
             ed = (a[:, 0], a[:, -1], a[0], a[-1])
             if ref is None: ref = ed
             else:
                 for k in range(4):
                     if not np.array_equal(ed[k], ref[k]):
-                        problems.append(f"{nm}: кромка {k} != эталон (стыковка сломана)")
+                        problems.append(f"{nm}: кромка {k} != эталон")
             if not np.array_equal(ed[0], ed[1]): problems.append(f"{nm}: col0!=col127")
             if not np.array_equal(ed[2], ed[3]): problems.append(f"{nm}: row0!=row127")
         covs[tier] = tc
     means = [np.mean(covs[t]) for t in (1, 2, 3, 4)]
     for i in range(3):
-        if means[i] >= means[i + 1]:
+        if means[i] >= means[i+1]:
             problems.append(f"градация не растёт T{i+1}>=T{i+2}")
     for t in (1, 2, 3, 4):
         lo, hi = TIERS[t]["cov"]
-        if not (lo - 0.03 <= means[t - 1] <= hi + 0.03):
+        if not (lo - 0.03 <= means[t-1] <= hi + 0.03):
             problems.append(f"T{t} покрытие {means[t-1]:.2f} вне цели {lo}-{hi}")
     return problems, covs, means
 
-
-# ─────────────────────────── дашборд ───────────────────────────
 
 def _font(sz):
     for p in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -533,72 +439,48 @@ def _tile_on(bg, nm, textures, glows, size):
 def build_dashboard(textures, emissive, glows, covs, means):
     S = 132; PAD = 12; HEAD = 46
     fT, fL, fS = _font(21), _font(14), _font(12)
-    gridW = 3 * (S + PAD) + PAD
-    gridH = 4 * (S + PAD + 16) + PAD
-    title = "ВАСКУЛЯРНАЯ СЕТЬ УЛЬЯ · ред.3 · связные жгуты · изогнутые шлюзы · циан-осевые"
-    W = int(max(gridW + 700, 1240, fT.getlength(title) + 32))
-    H = HEAD + 1180
+    gridW = 3*(S+PAD)+PAD
+    title = "ВАСКУЛЯРНАЯ СЕТЬ · ред.4 · древовидная · массивные артерии · мокрые блики · без обоев"
+    W = int(max(gridW+760, 1300, fT.getlength(title)+32))
+    H = HEAD + 1240
     cv = Image.new("RGB", (W, H), (20, 14, 16)); d = ImageDraw.Draw(cv)
     d.text((PAD, 10), title, fill=(255, 120, 105), font=fT)
-    x0 = PAD
     for ti, tier in enumerate((1, 2, 3, 4)):
-        y0 = HEAD + ti * (S + PAD + 16)
-        d.text((x0, y0 - 2), f"T{tier}  {means[ti]*100:.0f}%", fill=(255, 150, 130), font=fL)
+        y0 = HEAD + ti*(S+PAD+16)
+        d.text((PAD, y0-2), f"T{tier}  {means[ti]*100:.0f}%", fill=(255, 150, 130), font=fL)
         for v in range(3):
             nm = names(tier)[v]
             bg = _tile_on(Image.new("RGB", (S, S), (40, 34, 36)), nm, textures, glows, S)
-            cv.paste(bg, (x0 + v * (S + PAD), y0 + 16))
-            d.text((x0 + v * (S + PAD), y0 + 16 + S + 1), f"var{v+1} {covs[tier][v]*100:.0f}%", fill=(200, 180, 175), font=fS)
+            cv.paste(bg, (PAD+v*(S+PAD), y0+16))
+            d.text((PAD+v*(S+PAD), y0+16+S+1), f"var{v+1} {covs[tier][v]*100:.0f}%", fill=(200, 180, 175), font=fS)
     rx = gridW + 24
-    # кросс-тир 2×2 + same-tier 2×2 (демонстрация шва)
-    d.text((rx, HEAD - 2), "КРОСС-ТИР 2×2 (T1|T2 / T3|T4)", fill=(235, 220, 215), font=fL)
-    d.text((rx + 320, HEAD - 2), "ОДИН ТИР 2×2 (T3 var1|var2 / var3|var1)", fill=(235, 220, 215), font=fL)
-    tile = 150
-    dock = Image.new("RGB", (tile*2, tile*2), (40, 34, 36))
-    for (gx, gy), tier in [((0, 0), 1), ((1, 0), 2), ((0, 1), 3), ((1, 1), 4)]:
-        sub = _tile_on(Image.new("RGB", (tile, tile), (40, 34, 36)), names(tier)[0], textures, glows, tile)
-        dock.paste(sub, (gx*tile, gy*tile))
-    cv.paste(dock, (rx, HEAD + 18))
-    dock2 = Image.new("RGB", (tile*2, tile*2), (40, 34, 36))
-    for (gx, gy), nm in [((0, 0), "vein_t3_var1"), ((1, 0), "vein_t3_var2"),
-                         ((0, 1), "vein_t3_var3"), ((1, 1), "vein_t3_var1")]:
-        sub = _tile_on(Image.new("RGB", (tile, tile), (40, 34, 36)), nm, textures, glows, tile)
-        dock2.paste(sub, (gx*tile, gy*tile))
-    cv.paste(dock2, (rx + 320, HEAD + 18))
-    # тайлинг 3×3: T4 и микс T3 — проверка «палок» на швах
-    ty = HEAD + 18 + tile*2 + 26
-    d.text((rx, ty - 18), "ТАЙЛИНГ 3×3 · T4 var1 (ковёр)", fill=(235, 220, 215), font=fL)
-    d.text((rx + 320, ty - 18), "ТАЙЛИНГ 3×3 · T3 микс вариаций", fill=(235, 220, 215), font=fL)
+    # тайлинг 4×4 микс — проверка отсутствия обоев/петель
+    d.text((rx, HEAD-2), "ТАЙЛИНГ 4×4 · T3 микс (нет решётки/петель)", fill=(235, 220, 215), font=fL)
+    d.text((rx+400, HEAD-2), "ТАЙЛИНГ 4×4 · T4 пласты", fill=(235, 220, 215), font=fL)
     ts = 96
-    t4 = Image.new("RGB", (ts*3, ts*3), (40, 34, 36))
-    t3 = Image.new("RGB", (ts*3, ts*3), (40, 34, 36))
-    for gy in range(3):
-        for gx in range(3):
-            sub = _tile_on(Image.new("RGB", (ts, ts), (40, 34, 36)), "vein_t4_var1", textures, glows, ts)
-            t4.paste(sub, (gx*ts, gy*ts))
-            nm = names(3)[(gx + gy) % 3]
-            sub = _tile_on(Image.new("RGB", (ts, ts), (40, 34, 36)), nm, textures, glows, ts)
-            t3.paste(sub, (gx*ts, gy*ts))
-    cv.paste(t4, (rx, ty)); cv.paste(t3, (rx + 320, ty))
+    t3 = Image.new("RGB", (ts*4, ts*4), (40, 34, 36))
+    t4 = Image.new("RGB", (ts*4, ts*4), (40, 34, 36))
+    for gy in range(4):
+        for gx in range(4):
+            nm = names(3)[(gx+gy*2) % 3]
+            t3.paste(_tile_on(Image.new("RGB", (ts, ts), (40, 34, 36)), nm, textures, glows, ts), (gx*ts, gy*ts))
+            nm4 = names(4)[(gx*2+gy) % 3]
+            t4.paste(_tile_on(Image.new("RGB", (ts, ts), (40, 34, 36)), nm4, textures, glows, ts), (gx*ts, gy*ts))
+    cv.paste(t3, (rx, HEAD+18)); cv.paste(t4, (rx+400, HEAD+18))
     # 3 фона
-    fy = ty + ts*3 + 26
-    d.text((rx, fy - 18), "НА 3 ФОНАХ (T3): камень · земля · плоть", fill=(235, 220, 215), font=fL)
+    fy = HEAD + 18 + ts*4 + 26
+    d.text((rx, fy-18), "НА 3 ФОНАХ (T3): камень · земля · плоть", fill=(235, 220, 215), font=fL)
     for i, hk in enumerate(("stone", "dirt", "flesh")):
-        bg = _host(hk, 150)
-        bg = _tile_on(bg, "vein_t3_var1", textures, glows, 150)
-        cv.paste(bg, (rx + i * 158, fy))
-        d.text((rx + i * 158, fy + 152), hk, fill=(200, 180, 175), font=fS)
-    # зум
+        bg = _tile_on(_host(hk, 150), "vein_t3_var1", textures, glows, 150)
+        cv.paste(bg, (rx+i*158, fy))
+        d.text((rx+i*158, fy+152), hk, fill=(200, 180, 175), font=fS)
+    # зум мокрого блика
     zy = fy + 196
-    d.text((rx, zy - 18), "ЗУМ 400% · цилиндр: AO-тень → тело → валик → блик", fill=(235, 220, 215), font=fL)
-    crop = textures["vein_t4_var1"].crop((40, 40, 72, 72)).resize((128, 128), Image.NEAREST)
+    d.text((rx, zy-18), "ЗУМ 400% · тень #120103 → тело #8A1424 → блик #E88D9B/#FFF0F2", fill=(235, 220, 215), font=fL)
+    crop = textures["vein_t3_var1"].crop((40, 40, 72, 72)).resize((128, 128), Image.NEAREST)
     bg = Image.new("RGB", (128, 128), (40, 34, 36)); bg.paste(crop, (0, 0), crop)
     cv.paste(bg, (rx, zy))
-    crop_e = emissive["vein_t4_var1"].crop((40, 40, 72, 72)).resize((128, 128), Image.NEAREST)
-    bg2 = Image.new("RGB", (128, 128), (0, 0, 0)); bg2.paste(crop_e, (0, 0), crop_e)
-    cv.paste(bg2, (rx + 140, zy))
-    d.text((rx + 140, zy + 130), "эмиссив (циан-осевая)", fill=(200, 180, 175), font=fS)
-    d.text((PAD, H - 24), "Стыковка: изогнутые канонические шлюзы {36,64,92} → кромки байт-идентичны, шов=0, без «палок». Альфа бинарна.",
+    d.text((PAD, H-24), "Стыковка: 1 асимметричный коннектор/грань (Y40/X85), кромки байт-идентичны; interior-дерево без петель → нет обоев.",
            fill=(190, 170, 165), font=fS)
     PREV.mkdir(parents=True, exist_ok=True)
     out = PREV / "vein_vascular_dashboard.png"
@@ -610,20 +492,20 @@ def pack(textures, emissive):
     DEL.mkdir(parents=True, exist_ok=True)
     dest = DEL / "Carnis_VascularVeins_HD.zip"
     prefix = "src/main/resources/assets/carnis/textures/block/"
-    man = ["# MANIFEST — Carnis Vascular Veins HD (12 вен + 12 эмиссивов, 128² cutout, ред.3)",
-           "# 4 тира × 3 вариации; связные жгуты; изогнутые шлюзы; циан-осевые #00FFFF.",
-           "# render_type: minecraft:cutout. Стыковка: кромки байт-идентичны, шов=0.", ""]
+    man = ["# MANIFEST — Carnis Vascular Veins HD (ред.4, 12 вен + 12 эмиссивов, 128² cutout)",
+           "# Древовидная сеть, массивные артерии, мокрые блики, без обоев. Циан-осевые #00FFFF.",
+           "# render_type: minecraft:cutout. Кромки байт-идентичны, шов=0.", ""]
     with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as z:
         for tier in (1, 2, 3, 4):
             for nm in names(tier):
                 for im, suf in ((textures[nm], ""), (emissive[nm], "_e")):
                     data = io.BytesIO(); im.save(data, "PNG"); b = data.getvalue()
-                    zi = zipfile.ZipInfo(prefix + nm + suf + ".png", date_time=(1980, 1, 1, 0, 0, 0))
+                    zi = zipfile.ZipInfo(prefix+nm+suf+".png", date_time=(1980, 1, 1, 0, 0, 0))
                     zi.external_attr = 0o644 << 16; zi.compress_type = zipfile.ZIP_DEFLATED
                     z.writestr(zi, b)
                     man.append(f"{prefix}{nm}{suf}.png  sha256={hashlib.sha256(b).hexdigest()}")
         zi = zipfile.ZipInfo("MANIFEST.txt", date_time=(1980, 1, 1, 0, 0, 0)); zi.external_attr = 0o644 << 16
-        z.writestr(zi, "\n".join(man) + "\n")
+        z.writestr(zi, "\n".join(man)+"\n")
     return dest, dest.stat().st_size, hashlib.sha256(dest.read_bytes()).hexdigest()
 
 
