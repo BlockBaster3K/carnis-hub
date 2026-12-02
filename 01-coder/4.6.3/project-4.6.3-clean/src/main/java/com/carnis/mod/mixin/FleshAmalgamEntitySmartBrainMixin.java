@@ -27,6 +27,9 @@ import net.tslat.smartbrainlib.api.core.sensor.ExtendedSensor;
 import net.tslat.smartbrainlib.api.core.sensor.vanilla.NearbyLivingEntitySensor;
 import net.tslat.smartbrainlib.api.core.sensor.vanilla.NearbyPlayersSensor;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
 
@@ -110,10 +113,13 @@ public abstract class FleshAmalgamEntitySmartBrainMixin implements SmartBrainOwn
         return new SmartBrainProvider((FleshAmalgamEntity) (Object) this);
     }
 
-    // Тик мозга в S-AI шаге: без SBL метод не существует, с SBL
-    // заменяет пустой Mob.customServerAiStep().
-    protected void customServerAiStep() {
-        ServerLevel level = (ServerLevel) ((FleshAmalgamEntity) (Object) this).level();
-        ((Brain<FleshAmalgamEntity>) ((FleshAmalgamEntity) (Object) this).getBrain()).tick(level, (FleshAmalgamEntity) (Object) this);
+    // Тик мозга в S-AI шаге: @Inject гарантирует корректный SRG-маппинг
+    // customServerAiStep (m_8024_) в production-сборке.
+    @Inject(method = "customServerAiStep", at = @At("TAIL"))
+    private void carnis$tickSmartBrain(CallbackInfo ci) {
+        FleshAmalgamEntity self = (FleshAmalgamEntity) (Object) this;
+        if (self.level() instanceof ServerLevel level) {
+            ((Brain<FleshAmalgamEntity>) self.getBrain()).tick(level, self);
+        }
     }
 }
