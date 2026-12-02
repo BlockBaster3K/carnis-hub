@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "carnis:block/calcified_stone",
+    "particle": "carnis:block/calcified_stone"
+  }
+}

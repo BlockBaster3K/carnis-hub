@@ -1,0 +1,13 @@
+{
+  "name": "About this journal",
+  "category": "carnis:biotechnology",
+  "icon": "carnis:research_journal",
+  "sortnum": 99,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Field notes on a living hive: four stages of parasitism, organs with agendas, and what the expedition learned the hard way. Pages unlock as the Hive reveals itself to you."
+    }
+  ],
+  "read_by_default": true
+}

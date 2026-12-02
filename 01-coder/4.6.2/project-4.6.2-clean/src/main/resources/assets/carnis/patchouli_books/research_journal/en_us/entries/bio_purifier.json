@@ -1,0 +1,17 @@
+{
+  "name": "Bio-Purifier",
+  "category": "carnis:biotechnology",
+  "icon": "carnis:bio_purifier",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A stream of fire sterilizes living and ossified flesh, leaving charred tissue. Thermal shock usually affects the infected area. An active nerve pillar blocks new thermal shock."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "carnis:bio_purifier"
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

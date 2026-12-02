@@ -1,0 +1,23 @@
+{
+  "parent": "carnis:hive_first_block",
+  "display": {
+    "icon": {
+      "item": "carnis:nerve_pillar"
+    },
+    "title": {
+      "translate": "advancements.carnis.cave_explorer.title"
+    },
+    "description": {
+      "translate": "advancements.carnis.cave_explorer.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cave_explorer": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
