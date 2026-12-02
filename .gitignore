@@ -30,3 +30,4 @@ __pycache__/
 *.key
 id_ed25519*
 ssh-keys/
+.venv/

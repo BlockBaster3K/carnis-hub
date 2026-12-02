@@ -52,7 +52,7 @@ const fleshMat = [];                // [v] -> material (diffuse + cyan glow)
 const veinMat = [];                 // [tier-1][v] -> cutout overlay material
 let dirtMat = null;
 let texLoaded = 0, texFailed = 0;
-const TEX_TOTAL = 18;               // 3 плоти × (diffuse+glow) + 12 вен
+const TEX_TOTAL = 30;               // 3 плоти × (diffuse+glow) + 12 вен × (diffuse+glow)
 function texStatus() {
   const el = $('tex-status');
   if (el) el.textContent = `текстуры: ${texLoaded}/${TEX_TOTAL}` + (texFailed ? ` (сбой ${texFailed})` : '');
@@ -107,12 +107,15 @@ function buildMaterials() {
   for (let ti = 0; ti < 4; ti++) {
     veinMat[ti] = [];
     for (let v = 0; v < 3; v++) {
-      const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.72, metalness: 0,
-        alphaTest: 0.5, transparent: false, side: THREE.FrontSide });
+      const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.62, metalness: 0,
+        alphaTest: 0.5, transparent: false, side: THREE.FrontSide,
+        emissive: 0x000000, emissiveIntensity: 0 });
       veinMat[ti][v] = m;
-      const suf = v === 0 ? '' : `_${v}`;
-      loadTex(`../textures/block/flesh_veins_t${ti + 1}${suf}.png`, (t) => {
-        m.map = t; m.needsUpdate = true;
+      const nm = `vein_t${ti + 1}_var${v + 1}`;
+      loadTex(`../textures/block/${nm}.png`, (t) => { m.map = t; m.needsUpdate = true; });
+      loadTex(`../textures/block/${nm}_glowmask.png`, (t) => {
+        m.emissiveMap = t; m.emissive.set(0x00ffff);
+        m.emissiveIntensity = S.glow ? S.glowInt : 0; m.needsUpdate = true;
       });
     }
   }
@@ -290,6 +293,7 @@ function viewPreset(kind) {
 function setGlow(on) {
   S.glow = on; $('btn-glow').classList.toggle('active', on);
   for (const m of fleshMat) m.emissiveIntensity = on ? S.glowInt : 0;
+  for (const row of veinMat) for (const m of row) m.emissiveIntensity = on ? S.glowInt : 0;
 }
 function setRotate(on) { S.rotate = on; $('btn-rotate').classList.toggle('active', on); controls.autoRotate = on; }
 function setSpin(on) { S.spin = on; $('btn-spin').classList.toggle('active', on); buildScene(S.scene); }
@@ -313,7 +317,8 @@ function wireUI() {
   $('btn-reset').onclick = frameCamera;
   $('glow-int').oninput = (e) => {
     S.glowInt = e.target.value / 10; $('glow-val').textContent = S.glowInt.toFixed(1);
-    if (S.glow) for (const m of fleshMat) m.emissiveIntensity = S.glowInt;
+    if (S.glow) { for (const m of fleshMat) m.emissiveIntensity = S.glowInt;
+      for (const row of veinMat) for (const m of row) m.emissiveIntensity = S.glowInt; }
   };
   document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => {
     document.querySelectorAll('[data-view]').forEach(x => x.classList.remove('active'));

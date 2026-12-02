@@ -102,9 +102,15 @@ def shared_fields(fi):
     return net, grain, mottle
 
 
-def iso_cords(seed, variant, shared):
+def iso_cords(seed, variant, shared, family="living_flesh"):
     net, grain, mottle = shared
     ef = edge_fade_mask(10)
+    # ВИДИМОЕ РАЗЛИЧИЕ ВАРИАНТОВ (Директор): у living_flesh своя мраморная сеть
+    # в интерьере — разный масштаб долей (v0 мелкая/густая, v2 крупная) и свой сид.
+    # Кромка (ef→0) остаётся на ОБЩЕЙ базе → варианты по-прежнему кросс-бесшовны.
+    if family == "living_flesh":
+        net_v = marble_network(seed + 31, variant, cells=15 - variant * 3)  # 15/12/9
+        net = net * (1 - ef) + net_v * ef
     # вторичные жилки + региональная плотность — ТОЛЬКО вариант, затухают у кромки
     fine = ridge(B.norm(B.fbm(seed + 200, octaves=((26, 26, 1),))), 0.10) * 0.18
     dens = (B.norm(B.fbm(seed + 900, octaves=((4, 4, 1), (8, 8, .5)))) - 0.5) * 0.5
@@ -116,7 +122,7 @@ def iso_cords(seed, variant, shared):
 
 
 def family_base(seed, family, variant, shared):
-    ns, nm, grain, mottle, vein, h, ef = iso_cords(seed, variant, shared)
+    ns, nm, grain, mottle, vein, h, ef = iso_cords(seed, variant, shared, family)
     specks = (B.norm(B.fbm(seed + 800, octaves=((RES // 3, RES // 3, 1),))) > 0.94) * ef
     if family == "living_flesh":
         # КРОВАВАЯ ревизия: мышца и фасция в палитре вен заражения (мясо, не розовое).

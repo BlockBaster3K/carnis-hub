@@ -53,8 +53,14 @@ def flesh_glow(v):
 
 
 def vein_tile(tier, v):
-    suf = "" if v == 0 else f"_{v}"
-    return ISO._norm(Image.open(SRC / f"flesh_veins_t{tier}{suf}.png").convert("RGBA"))
+    return ISO._norm(Image.open(SRC / f"vein_t{tier}_var{v + 1}.png").convert("RGBA"))
+
+
+def vein_glow(tier, v):
+    p = SRC / f"vein_t{tier}_var{v + 1}_glowmask.png"
+    if not p.exists():
+        return Image.new("RGBA", (TS, TS), (0, 0, 0, 0))
+    return ISO._norm(Image.open(p).convert("RGBA"))
 
 
 def dirt_tile():
@@ -79,6 +85,7 @@ def infected(host, tier, v, glow=None):
         ga[:, :, 3] = (ga[:, :, 3].astype(float) * 0.75).astype(np.uint8)
         out.alpha_composite(Image.fromarray(ga, "RGBA"))
     out.alpha_composite(vein_tile(tier, v))
+    out.alpha_composite(vein_glow(tier, v))   # циан-синапсы
     return out
 
 
