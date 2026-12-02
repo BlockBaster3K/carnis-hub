@@ -1,4 +1,4 @@
-# ПРОМПТ — ИНТЕГРАТОР: Synaptic Relay Pylon (РЕД.2 «Нейронные песочные часы»), GeckoLib BlockEntity
+# ПРОМПТ — ИНТЕГРАТОР: Synaptic Relay Pylon (РЕД.3 «Нейронные песочные часы», без левитации), GeckoLib BlockEntity
 
 **Роль:** Интегратор · **От:** Carnis Artist · **Приоритет:** 1
 **Ветка:** `arena/cd54bfab-carnis-hub` (Директор укажет её тебе; работай от неё)
@@ -7,8 +7,10 @@
 > Связующий орган Улья между **сердцем/мозговым нексусом** (низ, корни) и **Оком Разума/Всевидящим
 > Оком** (верх, единый приёмный глаз-линза). Форма — **песочные часы** (широкий низ → узкая талия →
 > широкий верх), **без временной метафоры** (нет циферблата/маятника). 2 блока высотой, footprint 1×1.
+> **Ред.3: никакая часть не левитирует** — сплошные ступенчатые стены по всем 4 сторонам (нет висящих
+> колец), глаз-линза на сплошной костяной крышке, жгут закреплён снизу в ядре и сверху в крышке.
 > Механика разрыва связи (sever) по правому клику и восстановления. Модель/текстура/анимации
-> **утверждены Artist (ред.2)** — твоя зона: регистрация, рендер, контроллер, состояние эмиссива.
+> **утверждены Artist (ред.3)** — твоя зона: регистрация, рендер, контроллер, состояние эмиссива.
 > ⚠️ Ред.1 («напольные часы», 33 куба, кость `rib_cage`/`clock_crown`/`dial_core`) **заменена** —
 > используй только эту ревизию.
 
@@ -18,14 +20,14 @@
 
 **Папка:** `04-artist/deliverables/Carnis_SynapticRelay_HANDOFF/`
 **Zip:** `04-artist/deliverables/Carnis_SynapticRelay_HANDOFF.zip`
-- 8 файлов (+README.md, +MANIFEST.txt) · 10 записей · 472285 байт
-- **SHA-256:** `7e9965a45abffdf9badab13fbb90d807784064122af83b9786f826e6823ab2a7`
+- 8 файлов (+README.md, +MANIFEST.txt) · 10 записей · 486835 байт
+- **SHA-256:** `92c26a3a98654f77e8c450491d52bb20a33ce9f4dc5c31a59de07d6b3b3fd0f9`
 - Раскладка = jar-пути `assets/carnis/…`, **не переименовывать**. `MANIFEST.txt` — SHA-256 каждого файла.
 
 **Канонические исходники в репо:**
 | Что | Путь |
 |---|---|
-| Гео (1.12.0, 72 куба) | `04-artist/models/synaptic_relay_pylon.geo.json` |
+| Гео (1.12.0, 68 кубов) | `04-artist/models/synaptic_relay_pylon.geo.json` |
 | Анимации (4 клипа) | `04-artist/animations/synaptic_relay_pylon.animation.json` |
 | Текстура 64×64 | `04-artist/textures/synaptic_relay_pylon.png` |
 | Эмиссив / маска | `04-artist/textures/synaptic_relay_pylon_e.png`, `…_glowmask.png` |
@@ -54,12 +56,13 @@ cp -r /tmp/srp/assets/carnis/* 01-coder/3.7.3/src/main/resources/assets/carnis/
 ---
 
 ## 2. Что уже сделано Artist (не перерисовывать)
-- **Гео:** GeckoLib **1.12.0**, per-face UV, **72 куба** (бюджет 56–72, ×2), **inflate 0.02** на всех,
+- **Гео:** GeckoLib **1.12.0**, per-face UV, **68 кубов** (бюджет 56–72, ×2), **inflate 0.02** на всех,
   64×64, base Y=0, высота ~32.9 (2 блока), footprint 14.1×14.1 (≤16). D5: 0 видимых пар / 0 мёртвых кубов.
-- **Форма песочных часов:** нижний пузырь (рёбра+мясо) → талия → верхний пузырь (кость/хитин) →
-  единый глаз-линза. **Нет** кольца точек-циферблата и маятника.
+- **Форма песочных часов:** нижний пузырь → талия → верхний пузырь → единый глаз-линза.
+  **Нет** кольца точек-циферблата и маятника. **Стены сплошные ступенчатые (опора по всем сторонам),
+  глаз на сплошной крышке, жгут закреплён с обоих концов — 0 левитирующих кубов.**
 - **Иерархия костей** (готова под разрыв):
-  `root → base_roots / lower_bulb / waist / upper_bulb(→crown_eye) / neural_cord_anchor(→cord_upper, cord_lower)`.
+  `root → base_roots / lower_bulb / waist / upper_bulb(→crown_eye: cap+iris+lens) / neural_cord_anchor(→cord_upper, cord_lower)`.
 - **Текстура:** кость `#E8DEC8`/трещины `#4A3C31`, плоть `#8B1C24`/`#4A0E13`, циан `#00FFFF→#00A8FF`.
   Альфа бинарна {0,255}. Glowmask — **чистый циан (0,255,255)**: глаз-линза/жгут/узлы.
 - **Анимации:** `idle_active` (loop 2.5s), `deactivate` (one-shot 0.6s), `idle_severed` (loop 3.0s),
@@ -124,8 +127,8 @@ RESTORING: play activate (ONE-SHOT) → по завершении → ACTIVE
 .venv/bin/python 02-reviewer/tools/geo_pairs_d5.py 04-artist/models/synaptic_relay_pylon.geo.json
 node 04-artist/tools/viewer_smoke_test.mjs /tmp/vtest/node_modules
 ```
-**Что уже проверено Artist:** D5=0/0; UV 87.8% без пересечений; 943 цвета/топ 3.9%/альфа {0,255};
-glowmask чистый циан (390 px); alpha_audit 0 нарушений; контракт-чек (формат/иерархия/бюджет 72/
+**Что уже проверено Artist:** D5=0/0; UV 92.7% без пересечений; 1037 цветов/топ 2.9%/альфа {0,255};
+glowmask чистый циан (512 px); **0 левитирующих кубов**; alpha_audit 0 нарушений; контракт-чек (формат/иерархия/бюджет 68/
 per-face UV/inflate/64×64/эмиссив/4 ключа/нет «часовых» точек) пройден; live-витрина :8005, smoke «ВИТРИНА ЖИВА».
 Глазная приёмка: `04-artist/previews/synaptic_relay_pylon_preview.png` / `_anim.png`,
 live `04-artist/viewer/entity.html?model=synaptic_relay_pylon`.

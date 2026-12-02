@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Синаптический Ретранслятор (synaptic_relay_pylon) — РЕД.2 «Нейронные песочные часы».
+"""Синаптический Ретранслятор (synaptic_relay_pylon) — РЕД.3 «Нейронные песочные часы» (без левитации).
 
-Директор (ред.2): убрать «часы» (кольцо точек-циферблата + маятник). Форма = ПЕСОЧНЫЕ ЧАСЫ
+Директор (ред.3): НИКАКАЯ часть не левитирует — сплошные ступенчатые стены по всем 4 сторонам\n(нет висящих колец), глаз-линза на сплошной костяной крышке, жгут закреплён снизу в ядре и сверху в крышке.\nДиректор (ред.2): убрать «часы» (кольцо точек-циферблата + маятник). Форма = ПЕСОЧНЫЕ ЧАСЫ
 (широкий низ → узкая талия → широкий верх), БЕЗ временной метафоры. Бюджет кубов ×2 (56–72).
 Контекст: связующий орган между сердцем Улья/мозговым нексусом (низ, корни) и Оком Разума/
 Всевидящим Оком (верх, единый приёмный глаз-линза). Механика разрыва связи сохранена.
@@ -45,57 +45,52 @@ SPEC = []  # (bone, name, origin, size, inflate, mat)
 def add(bone, name, o, s, mat, inf=0.02):
     SPEC.append((bone, name, list(o), list(s), inf, mat))
 
-def band(bone, tag, y, r, h, thick, mat):
-    """Квадратное кольцо (4 стены) — пояс песочных часов на высоте y, полуширина r."""
-    add(bone, f"{tag}_n", [-r, y, -r], [2*r, h, thick], mat)
-    add(bone, f"{tag}_s", [-r, y, r-thick], [2*r, h, thick], mat)
-    add(bone, f"{tag}_e", [r-thick, y, -r+thick], [thick, h, 2*r-2*thick], mat)
-    add(bone, f"{tag}_w", [-r, y, -r+thick], [thick, h, 2*r-2*thick], mat)
+def wall_stack(bone, tag, profile, thick, mat):
+    """СПЛОШНАЯ ступенчатая стена по 4 сторонам (без зазоров по Y) — опора, не левитация.
+    profile: список (y0, y1, r). Каждый сегмент опирается на предыдущий (нет висящих колец)."""
+    for j,(y0,y1,r) in enumerate(profile):
+        h = round(y1-y0, 4)
+        add(bone, f"{tag}{j}_n", [-r, y0, -r], [2*r, h, thick], mat)
+        add(bone, f"{tag}{j}_s", [-r, y0, r-thick], [2*r, h, thick], mat)
+        add(bone, f"{tag}{j}_e", [r-thick, y0, -r+thick], [thick, h, 2*r-2*thick], mat)
+        add(bone, f"{tag}{j}_w", [-r, y0, -r+thick], [thick, h, 2*r-2*thick], mat)
 
-# ---- base_roots: кальцинированный диск + когти + корневые tendrils (к сердцу/нексусу) ----
-add("base_roots", "root_flare", [-7, 0, -7], [14, 1.6, 14], "bone")
-add("base_roots", "muscle_core", [-3, 1.6, -3], [6, 4, 6], "muscle")
+# ---- base_roots: кальцинированный диск + когти + корни (к сердцу/нексусу), всё на земле ----
+add("base_roots", "root_flare", [-6, 0, -6], [12, 1.6, 12], "bone")
+add("base_roots", "muscle_core", [-3, 1.6, -3], [6, 4, 6], "muscle")   # верх Y5.6 — якорь жгута снизу
 for i,(sx,sz) in enumerate([(1,-1),(-1,-1),(1,1),(-1,1)]):
-    add("base_roots", f"claw_{i}", [sx*4-1.5 if sx>0 else sx*4-1.5, 0, sz*5-1.5], [3, 3.4, 3], "bone")
-    add("base_roots", f"tendril_{i}", [sx*6-1, 0.4, sz*6-1], [2, 2.2, 2], "muscle")
+    add("base_roots", f"claw_{i}", [sx*4-1.5, 0, sz*5-1.5], [3, 3.4, 3], "bone")
+    add("base_roots", f"tendril_{i}", [sx*6-1, 0, sz*6-1], [2, 2.2, 2], "muscle")
 
-# ---- lower_bulb: широкий низ → талия (мясистые рёбра + мембраны) ----
-band("lower_bulb", "lo0", 1.8, 7.0, 2.0, 1.3, "bone")
-band("lower_bulb", "lo1", 4.6, 6.3, 2.0, 1.3, "bone")
-band("lower_bulb", "lo2", 7.4, 5.2, 2.0, 1.3, "bone")
-band("lower_bulb", "lo3", 10.2, 3.8, 2.0, 1.3, "bone")
-# мембранные панели между рёбрами (плоть)
-for i,(o,s) in enumerate([([-5.6,3.0,-6.4],[11.2,4.6,0.8]),([-5.6,3.0,5.6],[11.2,4.6,0.8]),
-                          ([-6.4,3.0,-5.6],[0.8,4.6,11.2]),([5.6,3.0,-5.6],[0.8,4.6,11.2])]):
+# ---- lower_bulb: сплошной широкий низ → талия (ступенчатые стены + мясистые мембраны) ----
+wall_stack("lower_bulb", "lo", [(1.6,4.4,7.0),(4.4,7.2,6.0),(7.2,10.0,4.8),(10.0,13.2,3.4)], 1.3, "bone")
+for i,(o,s) in enumerate([([-5,3,-6.3],[10,5,0.9]),([-5,3,5.4],[10,5,0.9]),
+                          ([5.4,3,-5],[0.9,5,10]),([-6.3,3,-5],[0.9,5,10])]):
     add("lower_bulb", f"mem_lo_{i}", o, s, "flesh")
 
-# ---- waist: узкий перешеек + нервный обхват ----
-band("waist", "wa", 13.2, 2.4, 3.0, 1.2, "bone")
-add("waist", "nerve_wrap_a", [-2.6, 13.8, -0.6], [1.2, 2.0, 1.2], "node")
-add("waist", "nerve_wrap_b", [1.4, 14.4, -0.6], [1.2, 2.0, 1.2], "node")
+# ---- waist: сплошной узкий перешеек + нервные ганглии (обхватывают стену) ----
+wall_stack("waist", "wa", [(13.2,16.8,2.4)], 1.2, "bone")
+add("waist", "nerve_wrap_a", [-2.9, 13.6, -0.6], [1.3, 2.6, 1.2], "node")
+add("waist", "nerve_wrap_b", [1.6, 14.2, -0.6], [1.3, 2.6, 1.2], "node")
 
-# ---- upper_bulb: талия → широкий верх → сборка к венцу (кость/хитин) ----
-band("upper_bulb", "up0", 16.6, 3.0, 2.0, 1.3, "bone")
-band("upper_bulb", "up1", 19.4, 4.6, 2.0, 1.3, "bone")
-band("upper_bulb", "up2", 22.2, 6.0, 2.0, 1.3, "chitin")
-band("upper_bulb", "up3", 25.0, 6.6, 2.0, 1.3, "chitin")
-band("upper_bulb", "up4", 27.8, 5.4, 2.0, 1.3, "chitin")
-for i,(o,s) in enumerate([([-5.9,20.0,-6.2],[11.8,5.2,0.7]),([-5.9,20.0,5.5],[11.8,5.2,0.7]),
-                          ([-6.2,20.0,-5.9],[0.7,5.2,11.8]),([5.5,20.0,-5.9],[0.7,5.2,11.8])]):
+# ---- upper_bulb: сплошной талия → широкий верх → венец (кость/хитин) ----
+wall_stack("upper_bulb", "ua", [(16.8,19.6,3.0),(19.6,22.4,4.6)], 1.3, "bone")
+wall_stack("upper_bulb", "ub", [(22.4,25.2,6.0),(25.2,27.6,6.4),(27.6,29.6,4.6)], 1.3, "chitin")
+for i,(o,s) in enumerate([([-5.5,20,-6.0],[11,6,0.8]),([-5.5,20,5.2],[11,6,0.8]),
+                          ([5.2,20,-5.5],[0.8,6,11]),([-6.0,20,-5.5],[0.8,6,11])]):
     add("upper_bulb", f"mem_up_{i}", o, s, "chitin")
 
-# ---- crown_eye: ЕДИНЫЙ приёмный глаз-линза (к Оку Разума), без кольца точек ----
-band("crown_eye", "chalice", 29.6, 3.6, 1.6, 1.2, "bone")
-add("crown_eye", "iris_ring", [-2.8, 30.4, -2.8], [5.6, 0.8, 5.6], "cyan_lens")
-add("crown_eye", "lens", [-2.2, 30.8, -2.2], [4.4, 1.8, 4.4], "cyan_lens")
+# ---- crown_eye: СПЛОШНАЯ костяная крышка на венце + глаз-линза НА ней (не висит) ----
+add("crown_eye", "cap", [-3.8, 29.6, -3.8], [7.6, 0.8, 7.6], "bone")       # опирается на венец U4
+add("crown_eye", "iris_ring", [-2.8, 30.4, -2.8], [5.6, 0.6, 5.6], "cyan_lens")  # на крышке
+add("crown_eye", "lens", [-2.2, 30.9, -2.2], [4.4, 1.7, 4.4], "cyan_lens")       # на iris
 
-# ---- neural_cord_anchor + cord_upper/lower: нервный жгут через талию (разрываемый) ----
-add("neural_cord_anchor", "ganglion", [-1.4, 21.0, -1.4], [2.8, 2.0, 2.8], "node")
-add("cord_upper", "cord_u_main", [-0.7, 16.5, -0.7], [1.4, 5.0, 1.4], "cyan_cord")
-add("cord_upper", "cord_u_taper", [-0.5, 15.2, -0.5], [1.0, 1.5, 1.0], "cyan_cord")
-add("cord_lower", "cord_l_main", [-0.6, 9.4, -0.6], [1.2, 5.9, 1.2], "cyan_cord")
-add("cord_upper", "sig_node_u", [-0.9, 18.4, -0.9], [1.8, 1.4, 1.8], "node")
-add("cord_lower", "sig_node_l", [-0.9, 11.6, -0.9], [1.8, 1.4, 1.8], "node")
+# ---- нервный жгут: закреплён СНИЗУ в muscle_core (Y5.6) и СВЕРХУ в крышке (Y29.6) ----
+add("neural_cord_anchor", "ganglion", [-1.3, 14.0, -1.3], [2.6, 2.8, 2.6], "node")  # ганглий на талии
+add("cord_upper", "cord_u_main", [-0.7, 15.0, -0.7], [1.4, 14.6, 1.4], "cyan_cord")  # Y15..29.6 → крышка
+add("cord_upper", "sig_node_u", [-0.95, 20.5, -0.95], [1.9, 1.6, 1.9], "node")
+add("cord_lower", "cord_l_main", [-0.6, 5.6, -0.6], [1.2, 9.6, 1.2], "cyan_cord")    # Y5.6..15.2 → ядро
+add("cord_lower", "sig_node_l", [-0.95, 9.0, -0.95], [1.9, 1.6, 1.9], "node")
 
 EMISSIVE_MATS = {"cyan_lens", "cyan_cord", "node"}
 
@@ -177,15 +172,23 @@ def pack_grouped(cubes):
     groups = {}
     for c in cubes:
         groups.setdefault((c["mat"], tuple(c["size"])), []).append(c["idx"])
-    rects = []; rep_of = {}; idx_group = {}
+    rects = []; rep_of = {}; idx_group = {}; ground = set()
     for key, idxs in groups.items():
         ridx = idxs[0]; rep_of[key] = ridx
         c = cubes[ridx]; fs = gr.face_sizes(c["size"])
+        if c["origin"][1] < 0.5:           # наземные кубы: нижние грани → общий регион земли
+            ground.add((ridx,"down"))
         for f in gr.FACES:
+            if (ridx,f) in ground: continue
             rects.append(((ridx,f), fs[f][0], fs[f][1]))
         for i in idxs: idx_group[i] = key
+    if ground: rects.append((("ground","down"), 12, 3))
     placed, used, overflow = gr.pack_uv(rects, W, H)
-    over = gr.uv_overlap(placed)
+    if ground:
+        g = placed[("ground","down")]
+        for k in ground: placed[k] = g
+    uniq = {k:v for k,v in placed.items() if k not in ground and k != ("ground","down")}
+    over = gr.uv_overlap(uniq)
     uvmap = {}
     for c in cubes:
         ridx = rep_of[idx_group[c["idx"]]]
@@ -273,7 +276,7 @@ def dashboard(bones,cubes,tex,glow,path,ncubes):
     labels=[f"yaw {y}°" for y in range(0,360,45)]+["crown eye zoom","diffuse 64×64","glowmask CYAN"]
     cols=5; rows=(len(panels)+cols-1)//cols; lab=22
     dash=Image.new("RGB",(cols*S,rows*(S+lab)+26),(14,12,18)); d=ImageDraw.Draw(dash)
-    d.text((8,5),f"{NAME} rev2 | hourglass relay | {ncubes} cubes | D5=0/0 | bone/flesh/cyan | glow CYAN #00FFFF",fill=(235,225,225),font=L.font(15))
+    d.text((8,5),f"{NAME} rev3 | hourglass relay (no levitation) | {ncubes} cubes | D5=0/0 | bone/flesh/cyan | glow CYAN #00FFFF",fill=(235,225,225),font=L.font(15))
     for i,im in enumerate(panels):
         x=(i%cols)*S; y=26+(i//cols)*(S+lab)
         dash.paste(im,(x,y)); d.text((x+6,y+S+4),labels[i],fill=(180,170,175),font=L.font(12))
