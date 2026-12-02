@@ -54,6 +54,8 @@ PACKS = [
     "Carnis_HiveBioarchitecture.zip",
     "Carnis_HivePlus_FleshQuadrants.zip",
     "Carnis_BiomeBlockSuite.zip",
+    # Вены заражения HD (12 текстур, кровавая палитра плоти) — ревизия Директора.
+    "Carnis_FleshVeins_HD.zip",
 ]
 
 

@@ -56,6 +56,17 @@ R_MUSCLE = [(44, 10, 18), (68, 16, 28), (94, 22, 38), (120, 30, 46),
 R_FAT = [(150, 96, 96), (176, 122, 118), (200, 152, 146), (222, 184, 176),
          (238, 212, 202)]
 
+# ── КРОВАВАЯ ПЛОТЬ (Директор, ревизия «мясо»): living_flesh перекрашен в тот же
+# цвет, что и вены заражения (реф. flesh_veins_cutout_seamless.zip + скрин image-28).
+# Якоря — палитра вен (24,2,4)/(69,9,17)/(110,16,29)/(139,20,37): глубокий crimson,
+# G≈0.13-0.19·R, B≈0.23-0.29·R. Сеть соединительной ткани — НЕ белый жир, а
+# приглушённая красная фасция (мясо, а не розовая мраморность). Только living_flesh;
+# ossified/fireproof/charred остаются на R_MUSCLE/R_FAT (вне скоупа ревизии).
+R_MUSCLE_BLOOD = [(26, 3, 6), (48, 6, 12), (69, 9, 17), (92, 13, 23),
+                  (112, 17, 29), (138, 22, 38), (166, 32, 48)]
+R_SINEW_BLOOD = [(92, 28, 32), (108, 38, 40), (124, 50, 50), (140, 64, 60),
+                 (156, 80, 74)]
+
 
 def marble_network(seed, variant, cells=None):
     """Связная мраморная сеть жира: границы Voronoi-долей (мышечных пучков).
@@ -108,12 +119,13 @@ def family_base(seed, family, variant, shared):
     ns, nm, grain, mottle, vein, h, ef = iso_cords(seed, variant, shared)
     specks = (B.norm(B.fbm(seed + 800, octaves=((RES // 3, RES // 3, 1),))) > 0.94) * ef
     if family == "living_flesh":
-        muscle = B.ramp(R_MUSCLE, np.clip(0.30 + 0.34 * mottle + 0.20 * grain, 0, 1))
-        pale = B.ramp(R_FAT, 0.30 + 0.45 * grain)
+        # КРОВАВАЯ ревизия: мышца и фасция в палитре вен заражения (мясо, не розовое).
+        muscle = B.ramp(R_MUSCLE_BLOOD, np.clip(0.30 + 0.34 * mottle + 0.20 * grain, 0, 1))
+        pale = B.ramp(R_SINEW_BLOOD, 0.28 + 0.42 * grain)
         alb = muscle * (1 - vein[..., None]) + pale * (vein[..., None])
         alb = alb * (1 - specks[..., None] * 0.60)
-        img = B.bake(h, alb, rough=0.42, spec=0.24, bump=1.15, ao=0.9, ambient=0.34,
-                     sheen=0.18, spec_tint=(255, 228, 224))
+        img = B.bake(h, alb, rough=0.42, spec=0.22, bump=1.15, ao=0.9, ambient=0.34,
+                     sheen=0.13, spec_tint=(255, 206, 200))
         glow_feat = (vein > 0.75) & (B.norm(B.fbm(seed + 91, octaves=((6, 6, 1),))) > 0.7)
     elif family == "ossified_flesh":
         muscle = B.ramp(R_MUSCLE, np.clip(0.24 + 0.32 * mottle + 0.18 * grain, 0, 1))
