@@ -144,3 +144,26 @@ slime.setSlimeSize(source.getSize());
 сходятся на `Mob`; `EntityType.RAVAGER` в 1.20.1) подтверждены компилятором
 в следующих прогонах CI. В игре по-прежнему НЕ проверялось ничего
 (ни заражение, ни перенос размера, ни A/B-варианты).
+
+---
+
+## Итог выпуска 4.6.3 (2026-12-02)
+
+**Релиз выпущен по прямой команде владельца.**
+
+| Что | Факт |
+|---|---|
+| Первый CI (run 46878513998) | `Build` ❌ — `Slime#getSlimeSize()` (см. выше); диагноз из `ci-log/46878513998-build` |
+| Починка | `InfectionHandler.finish()`: `source.getSlimeSize()` → `source.getSize()`; коммит `0cb08f7` |
+| Пакет | zip 45 186 928 Б, sha256 `a3bdd791e77394aa858d62cdb8c08cf23eba1513363d5494b9583e7de28e2fe2`; манифесты 0 расхождений; вердикт перепривязан |
+| CI (run 46880102281, push) | **все шаги success**: Build, Normalize, Verify overlay, R14, Publish |
+| Коммит jar в `main` | `8d12008` `build: carnis-4.6.3.jar из 01-coder/4.6.3/project-4.6.3-clean.zip (run 46880102281)` |
+| Тег | `v4.6.3` → `8d120080d115c7de6ec15377bb6692a8ff18e9b0` (проверено `git cat-file -e`: JAR в коммите тега есть) |
+| Релиз | https://github.com/BlockBaster3K/carnis-hub/releases/tag/v4.6.3 · `carnis-4.6.3.jar` 33 627 478 Б · sha256 `066adf71388000dcaeacbe7c4589aba5fd0cbc186eff8ccb74961b93eddba4e3` (совпадает с blob `06-build/jars/carnis-4.6.3.jar` в `main`) |
+| JAR | `mods.toml version=4.6.3`, `Implementation-Version: 4.6.3`, timestamp 0, 2232 записи / 515 class, GeckoLib 4.4.4; байткод `InfectionHandler` вызывает `Slime.m_33632_()I` (getSize) и `InfectedSlimeBaseEntity.setSlimeSize(I)V` |
+| R14 локально | `tools/release_jar_check.py`: 1355/1355 ассетов совпали по sha256, 0 расхождений, лишних только 47 датаген, код 0 |
+
+**В игре по-прежнему НЕ проверялось ничего** (ни заражение, ни A/B,
+ни перенос размера слизня) — решение владельца на выпуск принято с этим
+пониманием. Ветка `arena/183bee1c-carnis-hub` запушена; `main` получил
+только коммит JAR от CI (как в 4.6.0–4.6.2), пакет живёт в ветке задачи.
