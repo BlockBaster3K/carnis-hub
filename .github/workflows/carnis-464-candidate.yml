@@ -1,7 +1,5 @@
 name: Carnis compile-only
 on:
-  push:
-    branches: [arena/183bee1c-carnis-hub]
   workflow_dispatch:
 permissions:
   contents: read

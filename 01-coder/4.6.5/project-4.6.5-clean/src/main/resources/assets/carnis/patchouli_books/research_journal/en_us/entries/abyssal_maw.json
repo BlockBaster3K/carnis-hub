@@ -1,0 +1,13 @@
+{
+  "name": "Abyssal Maw",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:abyssal_maw",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The old pool, reborn: twice the biomass for every beast it swallows — 60 for a cow, 40 otherwise — and it births a brood larva of its own every two minutes. Nearby water sours into gastric acid."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}
