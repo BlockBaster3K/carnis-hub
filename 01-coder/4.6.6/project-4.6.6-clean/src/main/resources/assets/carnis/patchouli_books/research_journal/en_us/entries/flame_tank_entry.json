@@ -1,0 +1,17 @@
+{
+  "name": "Flame Tank",
+  "category": "carnis:biotechnology",
+  "icon": "carnis:flame_tank",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A pressurised retardant charge worn on the back. While it hangs there, fire finds nothing to hold: the carrier gains fire resistance. Charged from a lava bucket; the bucket comes back empty, as buckets do."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "carnis:flame_tank"
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

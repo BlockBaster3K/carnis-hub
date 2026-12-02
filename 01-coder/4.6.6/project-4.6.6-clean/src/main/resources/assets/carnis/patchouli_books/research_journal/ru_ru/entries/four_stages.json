@@ -1,0 +1,13 @@
+{
+  "name": "Четыре стадии",
+  "category": "carnis:biocenosis",
+  "icon": "carnis:carnis_spore",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "До 10 секунд — инкубация; до 25 — вены и опухоли; до 30 — разрыв и заражение почвы. Затем монстр мутирует, а мирный хозяин разлагается. На третьей стадии рана способна убить до превращения."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

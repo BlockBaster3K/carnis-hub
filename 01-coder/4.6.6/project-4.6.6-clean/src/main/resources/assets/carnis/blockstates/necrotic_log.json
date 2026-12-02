@@ -1,0 +1,46 @@
+{
+  "variants": {
+    "axis=x": [
+      {
+        "model": "carnis:block/necrotic_log_horizontal",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "carnis:block/necrotic_log_horizontal_v1",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "carnis:block/necrotic_log_horizontal_v2",
+        "x": 90,
+        "y": 90
+      }
+    ],
+    "axis=y": [
+      {
+        "model": "carnis:block/necrotic_log"
+      },
+      {
+        "model": "carnis:block/necrotic_log_v1"
+      },
+      {
+        "model": "carnis:block/necrotic_log_v2"
+      }
+    ],
+    "axis=z": [
+      {
+        "model": "carnis:block/necrotic_log_horizontal",
+        "x": 90
+      },
+      {
+        "model": "carnis:block/necrotic_log_horizontal_v1",
+        "x": 90
+      },
+      {
+        "model": "carnis:block/necrotic_log_horizontal_v2",
+        "x": 90
+      }
+    ]
+  }
+}

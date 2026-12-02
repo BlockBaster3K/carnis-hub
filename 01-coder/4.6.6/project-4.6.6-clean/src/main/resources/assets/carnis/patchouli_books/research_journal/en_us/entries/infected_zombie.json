@@ -1,0 +1,21 @@
+{
+  "name": "Infected Zombie",
+  "category": "carnis:aberrations",
+  "icon": "carnis:infected_zombie_spawn_egg",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Its right arm has grown into a bone blade; tendrils frame its torn head. Near remains it stops and consumes biomass. While feeding, its gaze holds one direction. 35 health, 4.5 attack."
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "carnis:textures/patchouli/entity_infected_zombie.jpg"
+      ],
+      "border": true,
+      "title": "The blade arm."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

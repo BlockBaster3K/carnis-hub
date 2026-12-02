@@ -1,0 +1,21 @@
+{
+  "name": "Заражённый паук",
+  "category": "carnis:aberrations",
+  "icon": "carnis:infected_spider_spawn_egg",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Раздутое брюшко — инкубатор паразита; хитин отбелён вокруг мешка. Плевок наносит 2 урона, замедляет II на 100 тиков и добавляет 5 экспозиции при попадании. 20 здоровья, 3 урона."
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "carnis:textures/patchouli/entity_infected_spider.jpg"
+      ],
+      "border": true,
+      "title": "Мешок-инкубатор."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}
