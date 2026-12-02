@@ -1,0 +1,13 @@
+{
+  "name": "Слоты аксессуаров",
+  "category": "carnis:biotechnology",
+  "icon": "carnis:neuro_helmet",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "С 3.12.0 полевой набор носится в слотах Curios: голова (фильтры), спина (баллон), ноги и ступни (линия нейро-резонатора). Всё, что в слоте Curios, переживает смерть: тело уходит с тем, что было надето."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

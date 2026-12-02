@@ -1,0 +1,13 @@
+{
+  "name": "The Hive line",
+  "category": "carnis:biotechnology",
+  "icon": "carnis:purifier_lamp",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Hive membrane shelters the colony. Synapse nodes register Hive creatures within eight blocks and hand a full redstone signal; incubation cysts quietly damage uninfected intruders. A lamp marks the clean border."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

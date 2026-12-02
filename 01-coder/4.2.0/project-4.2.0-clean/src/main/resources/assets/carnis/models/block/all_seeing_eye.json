@@ -1,0 +1,74 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "carnis:block/all_seeing_eye",
+    "stalk": "carnis:block/all_seeing_eye",
+    "iris": "carnis:block/all_seeing_eye_iris"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        11,
+        11
+      ],
+      "faces": {
+        "down": {
+          "texture": "#stalk"
+        },
+        "up": {
+          "texture": "#stalk"
+        },
+        "north": {
+          "texture": "#stalk"
+        },
+        "south": {
+          "texture": "#stalk"
+        },
+        "west": {
+          "texture": "#stalk"
+        },
+        "east": {
+          "texture": "#stalk"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        9,
+        3
+      ],
+      "to": [
+        13,
+        16,
+        13
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iris"
+        },
+        "up": {
+          "texture": "#iris"
+        },
+        "north": {
+          "texture": "#iris"
+        },
+        "south": {
+          "texture": "#iris"
+        },
+        "west": {
+          "texture": "#iris"
+        },
+        "east": {
+          "texture": "#iris"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Нервный купол",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:nerve_dome_core",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Столп, возрождённый куполом: 24 блока убежища. Мобы улья внутри регенерируют и закалены; чужаки копают вполовину медленнее. Четыре плиты панциря поднимаются при установке."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

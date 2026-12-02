@@ -1,0 +1,20 @@
+{
+  "name": "Линия очищения",
+  "category": "carnis:biotechnology",
+  "icon": "carnis:purification_serum",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Очищающая сыворотка снижает заражение на 35. Лампа очистителя обозначает безопасное место работы; флакон ненадолго восстанавливает тело. Сухожильный щит и окостенелая коса защищают оператора. Сдерживание и восстановление — разные средства."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "carnis:ossified_scythe",
+      "link_recipe": true,
+      "title": "Окостенелая коса",
+      "text": "Крафт: см. страницу косы."
+    }
+  ],
+  "advancement": "carnis:serum_used"
+}

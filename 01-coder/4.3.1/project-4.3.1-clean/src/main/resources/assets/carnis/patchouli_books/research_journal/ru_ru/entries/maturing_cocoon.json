@@ -1,0 +1,13 @@
+{
+  "name": "Кокон созревания",
+  "category": "carnis:biocenosis",
+  "icon": "carnis:flesh_bulb",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Мясная луковица держится на потолке или на полу. Через 60–90 секунд её сердцебиение учащается, мешок лопается и выпускает щупальца. Счёт идёт только в загруженной области."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

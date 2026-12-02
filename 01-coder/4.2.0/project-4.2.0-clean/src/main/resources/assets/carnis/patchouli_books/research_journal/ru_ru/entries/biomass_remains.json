@@ -1,0 +1,13 @@
+{
+  "name": "Останки биомассы",
+  "category": "carnis:biocenosis",
+  "icon": "carnis:biomass_remains",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "На твёрдом полу гибель хозяина оставляет рыхлые останки. Они замедляют и чужаков, и существ Улья. В воде и без опоры образец получить не удалось."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

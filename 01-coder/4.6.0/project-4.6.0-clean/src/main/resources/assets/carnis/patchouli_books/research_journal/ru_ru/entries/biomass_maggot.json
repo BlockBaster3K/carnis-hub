@@ -1,0 +1,13 @@
+{
+  "name": "Личинка биомассы",
+  "category": "carnis:biocenosis",
+  "icon": "carnis:biomass_maggot_spawn_egg",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Личинка ищет останки в радиусе 16 блоков. Два приёма пищи пробуждают инстинкт зарывания; час на плоти не требуется — достаточно минуты. Она выбирает рыхлую землю или плоть, но не камень."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

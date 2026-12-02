@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:magma_cream"
+    },
+    {
+      "item": "carnis:living_flesh"
+    },
+    {
+      "item": "carnis:living_flesh"
+    }
+  ],
+  "result": {
+    "item": "carnis:acid_flesh",
+    "count": 2
+  }
+}

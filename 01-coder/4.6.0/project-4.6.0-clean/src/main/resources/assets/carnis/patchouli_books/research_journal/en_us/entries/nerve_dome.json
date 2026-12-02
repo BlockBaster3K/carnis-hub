@@ -1,0 +1,13 @@
+{
+  "name": "Nerve Dome",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:nerve_dome_core",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The pillar, reborn as a dome: 24 blocks of sanctuary. Hive mobs within are regenerated and hardened; strangers dig at half pace. Four shell plates rise when it is placed."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

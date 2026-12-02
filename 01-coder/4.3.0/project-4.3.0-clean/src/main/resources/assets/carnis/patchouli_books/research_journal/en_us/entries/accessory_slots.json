@@ -1,0 +1,13 @@
+{
+  "name": "Accessory slots",
+  "category": "carnis:biotechnology",
+  "icon": "carnis:neuro_helmet",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Since 3.12.0 the field kit rides in Curios slots: head (filters), back (flame tank), legs and feet (neuro-resonator line). Anything in a Curios slot survives death — your body keeps what your body kept."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

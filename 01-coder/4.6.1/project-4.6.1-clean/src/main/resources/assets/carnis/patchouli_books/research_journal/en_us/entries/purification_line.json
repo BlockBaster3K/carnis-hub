@@ -1,0 +1,20 @@
+{
+  "name": "The Purification line",
+  "category": "carnis:biotechnology",
+  "icon": "carnis:purification_serum",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Purification serum reduces infection by 35. A lamp marks a clean worksite; a vial restores the body briefly. A sinew shield and ossified scythe keep the operator alive. Containment and restoration are different tools."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "carnis:ossified_scythe",
+      "link_recipe": true,
+      "title": "Ossified Scythe",
+      "text": "Crafting: see the scythe page."
+    }
+  ],
+  "advancement": "carnis:serum_used"
+}

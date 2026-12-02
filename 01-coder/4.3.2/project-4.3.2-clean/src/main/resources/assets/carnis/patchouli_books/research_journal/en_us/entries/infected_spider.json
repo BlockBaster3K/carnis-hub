@@ -1,0 +1,21 @@
+{
+  "name": "Infected Spider",
+  "category": "carnis:aberrations",
+  "icon": "carnis:infected_spider_spawn_egg",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The swollen abdomen houses the parasite's nursery; chitin has whitened over the sac. It spits 2 damage, applies Slowness II for 100 ticks and adds 5 exposure on a successful hit. 20 health, 3 attack."
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "carnis:textures/patchouli/entity_infected_spider.jpg"
+      ],
+      "border": true,
+      "title": "The nursery sac."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

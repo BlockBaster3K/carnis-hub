@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "carnis:block/abyssal_maw",
+    "particle": "carnis:block/abyssal_maw"
+  }
+}

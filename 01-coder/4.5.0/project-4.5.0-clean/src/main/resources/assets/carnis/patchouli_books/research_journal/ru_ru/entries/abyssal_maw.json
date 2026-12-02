@@ -1,0 +1,13 @@
+{
+  "name": "Бездная пасть",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:abyssal_maw",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Старый бассейн, возрождённый: вдвое больше биомассы за каждую тварь — 60 за корову, 40 иначе — и рождает собственную личинку-отпрыска каждые две минуты. Вода поблизости скисает в желудочный сок."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

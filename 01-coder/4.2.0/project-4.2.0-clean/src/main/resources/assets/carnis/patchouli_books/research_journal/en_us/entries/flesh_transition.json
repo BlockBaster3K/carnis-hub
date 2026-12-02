@@ -1,0 +1,13 @@
+{
+  "name": "Flesh Transition",
+  "category": "carnis:biocenosis",
+  "icon": "carnis:living_flesh",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Transition is not a block — it is a state of the flesh itself. When a flesh block sits next to a higher-tier flesh block, the faces towards that neighbour take on the higher tier: the facing face copies the neighbours texture exactly, and the four adjacent faces grow a smooth fringe the same height as the grass foliage on the sides of a grass block. If there are several neighbours (living flesh between ossified and fireproof, for example), the transitions overlay every affected face at once. Priority: ossified > fireproof > living > charred — it is always the lower tier that gives way. If no higher-tier neighbour is present, the block looks ordinary. For spreading into non-flesh blocks, flesh veins still exist."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

@@ -1,0 +1,56 @@
+{
+  "variants": {
+    "facing=south,part=rim": {
+      "model": "carnis:block/crucible_rim",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=west,part=rim": {
+      "model": "carnis:block/crucible_rim",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=north,part=rim": {
+      "model": "carnis:block/crucible_rim",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=east,part=rim": {
+      "model": "carnis:block/crucible_rim",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=east,part=corner": {
+      "model": "carnis:block/crucible_rim_corner",
+      "y": 0,
+      "uvlock": true
+    },
+    "facing=south,part=corner": {
+      "model": "carnis:block/crucible_rim_corner",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west,part=corner": {
+      "model": "carnis:block/crucible_rim_corner",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north,part=corner": {
+      "model": "carnis:block/crucible_rim_corner",
+      "y": 270,
+      "uvlock": true
+    },
+    "facing=south,part=floor": {
+      "model": "carnis:block/crucible_floor"
+    },
+    "facing=west,part=floor": {
+      "model": "carnis:block/crucible_floor"
+    },
+    "facing=north,part=floor": {
+      "model": "carnis:block/crucible_floor"
+    },
+    "facing=east,part=floor": {
+      "model": "carnis:block/crucible_floor"
+    }
+  }
+}

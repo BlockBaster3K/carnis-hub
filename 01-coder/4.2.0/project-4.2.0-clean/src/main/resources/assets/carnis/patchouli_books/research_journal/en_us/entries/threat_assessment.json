@@ -1,0 +1,13 @@
+{
+  "name": "Threat assessment",
+  "category": "carnis:aberrations",
+  "icon": "carnis:hive_sentinel_spawn_egg",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Zombie: 35 health, 4.5 attack; skeleton: 28 and 4.5; creeper: 24; spider: 20 and 3. Three zombies near a heart at 300 biomass can fuse. A weakened Amalgam consumes remains and lesser forms."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

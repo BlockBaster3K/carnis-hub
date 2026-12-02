@@ -1,0 +1,17 @@
+{
+  "name": "Pneumatic Inoculator",
+  "category": "carnis:biotechnology",
+  "icon": "carnis:pneumatic_inoculator",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A dart carries a viral strain or a purifying compound. Account for projectile drop and cover; firing consumes a suitable carried dart. The purifying compound reduces player infection by 35."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "carnis:pneumatic_inoculator"
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

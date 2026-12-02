@@ -1,0 +1,105 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "carnis:block/thorn_whip",
+    "whip": "carnis:block/thorn_whip"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "down": {
+          "texture": "#whip"
+        },
+        "up": {
+          "texture": "#whip"
+        },
+        "north": {
+          "texture": "#whip"
+        },
+        "south": {
+          "texture": "#whip"
+        },
+        "west": {
+          "texture": "#whip"
+        },
+        "east": {
+          "texture": "#whip"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        5,
+        7
+      ],
+      "to": [
+        6,
+        8,
+        9
+      ],
+      "faces": {
+        "down": {
+          "texture": "#whip"
+        },
+        "up": {
+          "texture": "#whip"
+        },
+        "north": {
+          "texture": "#whip"
+        },
+        "south": {
+          "texture": "#whip"
+        },
+        "west": {
+          "texture": "#whip"
+        },
+        "east": {
+          "texture": "#whip"
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        9,
+        7
+      ],
+      "to": [
+        12,
+        12,
+        9
+      ],
+      "faces": {
+        "down": {
+          "texture": "#whip"
+        },
+        "up": {
+          "texture": "#whip"
+        },
+        "north": {
+          "texture": "#whip"
+        },
+        "south": {
+          "texture": "#whip"
+        },
+        "west": {
+          "texture": "#whip"
+        },
+        "east": {
+          "texture": "#whip"
+        }
+      }
+    }
+  ]
+}

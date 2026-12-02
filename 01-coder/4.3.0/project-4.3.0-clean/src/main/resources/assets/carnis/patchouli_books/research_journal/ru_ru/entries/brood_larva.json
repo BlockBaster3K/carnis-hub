@@ -1,0 +1,13 @@
+{
+  "name": "Личинка-отпрыск",
+  "category": "carnis:biocenosis",
+  "icon": "carnis:brood_larva_spawn_egg",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Личинка-отпрыск обходится ближайшему сердцу в 80 биомассы; не более двух могут жить в 48 блоках. Это зодчий улья: доползает до органа и перестраивает его в улучшенную форму. Кормите улей."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

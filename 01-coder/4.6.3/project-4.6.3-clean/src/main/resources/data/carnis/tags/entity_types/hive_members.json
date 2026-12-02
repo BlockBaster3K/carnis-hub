@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "carnis:parasitic_tendril",
+    "carnis:biomass_maggot",
+    "carnis:hive_sentinel",
+    "carnis:cerebral_nexus",
+    "carnis:infected_zombie",
+    "carnis:infected_skeleton",
+    "carnis:infected_creeper",
+    "carnis:infected_spider",
+    "carnis:flesh_amalgam",
+    "carnis:infected_enderman",
+    "carnis:infected_enderman_b",
+    "carnis:infected_slime",
+    "carnis:infected_slime_b",
+    "carnis:infected_vindicator",
+    "carnis:infected_vindicator_b",
+    "carnis:infected_pillager",
+    "carnis:infected_pillager_b",
+    "carnis:infected_witch",
+    "carnis:infected_witch_b",
+    "carnis:infected_evoker",
+    "carnis:infected_evoker_b",
+    "carnis:infected_ravager",
+    "carnis:infected_ravager_b",
+    "carnis:fleshborn"
+  ]
+}

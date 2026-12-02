@@ -1,0 +1,13 @@
+{
+  "name": "Дозорная игла",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:sentinel_spire",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Страж, сведённый в камень: безмолвный импульс каждые пять секунд жжёт, замедляет и метит каждого враждебного в 32 блоках. Улей не промахивается."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

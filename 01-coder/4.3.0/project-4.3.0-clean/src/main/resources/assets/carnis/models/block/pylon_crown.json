@@ -1,0 +1,14 @@
+{
+  "loader": "forge:composite",
+  "parent": "minecraft:block/block",
+  "parts": [
+    {
+      "parent": "carnis:block/pylon_crown_cutout",
+      "render_type": "minecraft:cutout"
+    },
+    {
+      "parent": "carnis:block/pylon_crown_glow",
+      "render_type": "minecraft:translucent"
+    }
+  ]
+}

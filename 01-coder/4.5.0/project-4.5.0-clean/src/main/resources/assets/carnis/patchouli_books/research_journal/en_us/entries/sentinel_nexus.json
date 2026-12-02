@@ -1,0 +1,13 @@
+{
+  "name": "Sentinel & Nexus",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:hive_sentinel_spawn_egg",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A psychic anchor draws livestock into a trance and guides it to a pool. With four organs and 200 biomass the heart can become a Cerebral Nexus — two daughter hearts appear on known flesh 48–64 blocks away."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

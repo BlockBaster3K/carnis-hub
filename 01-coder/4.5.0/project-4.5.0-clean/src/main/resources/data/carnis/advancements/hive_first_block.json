@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "carnis:hive_membrane"
+    },
+    "background": "carnis:textures/gui/advancements/backgrounds/flesh_bg.png",
+    "title": {
+      "translate": "advancements.carnis.hive_first_block.title"
+    },
+    "description": {
+      "translate": "advancements.carnis.hive_first_block.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "hive_first_block": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "carnis:hive_membrane"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

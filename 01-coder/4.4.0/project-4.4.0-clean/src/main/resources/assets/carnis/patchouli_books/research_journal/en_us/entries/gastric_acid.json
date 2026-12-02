@@ -1,0 +1,13 @@
+{
+  "name": "Gastric Acid",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:gastric_acid_bucket",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A caustic digestive fluid. It burns all living flesh — hive included — leaving the victim confused and hungry. Water puts it out, barely."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Всевидящее око",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:all_seeing_eye",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Око, усиленное: тот же взгляд, втрое больший радиус — 48 блоков. Союзники улья ускорены и усилены; чужаки ослаблены, а при полной тревоге — замедлены."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

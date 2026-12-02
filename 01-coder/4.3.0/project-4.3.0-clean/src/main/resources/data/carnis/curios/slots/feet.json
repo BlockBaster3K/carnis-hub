@@ -1,0 +1,6 @@
+{
+  "order": 130,
+  "validators": [
+    "curios:tag"
+  ]
+}

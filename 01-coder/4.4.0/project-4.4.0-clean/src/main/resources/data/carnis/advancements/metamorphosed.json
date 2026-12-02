@@ -1,0 +1,23 @@
+{
+  "parent": "carnis:infection_stage_3",
+  "display": {
+    "icon": {
+      "item": "carnis:infected_zombie_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.carnis.metamorphosed.title"
+    },
+    "description": {
+      "translate": "advancements.carnis.metamorphosed.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "metamorphosed": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

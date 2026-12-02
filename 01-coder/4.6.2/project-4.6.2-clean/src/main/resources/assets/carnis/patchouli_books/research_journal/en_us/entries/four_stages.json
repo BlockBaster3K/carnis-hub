@@ -1,0 +1,13 @@
+{
+  "name": "Four stages",
+  "category": "carnis:biocenosis",
+  "icon": "carnis:carnis_spore",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Up to 10 seconds — incubation; up to 25 — veins and growths; up to 30 — rupture and soil infection. Then a monster mutates and a peaceful host decomposes. In the third stage the wound can kill before transformation."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}
