@@ -46,6 +46,8 @@ const cyanFill = new THREE.PointLight(0x00ffff, 0.55, 600, 1.8); cyanFill.positi
 
 // ─────────────────────────── состояние ───────────────────────────
 const S = { glow: true, glowInt: 1.6, rotate: true, spin: true, scene: 'diorama', seed: 20261128 };
+const VEIN_GLOW_SCALE = 0.15;   // вены: мягкий влажный блик, НЕ свечение нервов (ред.8)
+const veinGlow = () => S.glow ? S.glowInt * VEIN_GLOW_SCALE : 0;
 let world = new THREE.Group(); scene.add(world);
 let bounds = new THREE.Box3();
 const fleshMat = [];                // [v] -> material (diffuse + cyan glow)
@@ -114,8 +116,8 @@ function buildMaterials() {
       const nm = `vein_t${ti + 1}_var${v + 1}`;
       loadTex(`../textures/block/${nm}.png`, (t) => { m.map = t; m.needsUpdate = true; });
       loadTex(`../textures/block/${nm}_glowmask.png`, (t) => {
-        m.emissiveMap = t; m.emissive.set(0xffffff);   // natural wet highlight glow (ред.7), not cyan
-        m.emissiveIntensity = S.glow ? S.glowInt : 0; m.needsUpdate = true;
+        m.emissiveMap = t; m.emissive.set(0xffffff);   // natural wet highlight (ред.8), not cyan
+        m.emissiveIntensity = veinGlow(); m.needsUpdate = true;
       });
     }
   }
@@ -293,7 +295,7 @@ function viewPreset(kind) {
 function setGlow(on) {
   S.glow = on; $('btn-glow').classList.toggle('active', on);
   for (const m of fleshMat) m.emissiveIntensity = on ? S.glowInt : 0;
-  for (const row of veinMat) for (const m of row) m.emissiveIntensity = on ? S.glowInt : 0;
+  for (const row of veinMat) for (const m of row) m.emissiveIntensity = veinGlow();
 }
 function setRotate(on) { S.rotate = on; $('btn-rotate').classList.toggle('active', on); controls.autoRotate = on; }
 function setSpin(on) { S.spin = on; $('btn-spin').classList.toggle('active', on); buildScene(S.scene); }
@@ -318,7 +320,7 @@ function wireUI() {
   $('glow-int').oninput = (e) => {
     S.glowInt = e.target.value / 10; $('glow-val').textContent = S.glowInt.toFixed(1);
     if (S.glow) { for (const m of fleshMat) m.emissiveIntensity = S.glowInt;
-      for (const row of veinMat) for (const m of row) m.emissiveIntensity = S.glowInt; }
+      for (const row of veinMat) for (const m of row) m.emissiveIntensity = veinGlow(); }
   };
   document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => {
     document.querySelectorAll('[data-view]').forEach(x => x.classList.remove('active'));
