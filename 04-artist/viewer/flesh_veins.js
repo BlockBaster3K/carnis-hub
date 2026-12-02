@@ -114,7 +114,7 @@ function buildMaterials() {
       const nm = `vein_t${ti + 1}_var${v + 1}`;
       loadTex(`../textures/block/${nm}.png`, (t) => { m.map = t; m.needsUpdate = true; });
       loadTex(`../textures/block/${nm}_glowmask.png`, (t) => {
-        m.emissiveMap = t; m.emissive.set(0x00ffff);
+        m.emissiveMap = t; m.emissive.set(0xffffff);   // natural wet highlight glow (ред.7), not cyan
         m.emissiveIntensity = S.glow ? S.glowInt : 0; m.needsUpdate = true;
       });
     }
