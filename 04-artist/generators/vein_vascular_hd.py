@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""vein_vascular_hd.py — ВАСКУЛЯРНАЯ СЕТЬ УЛЬЯ (ред.12, 64×64, бесшовная, ЭВОЛЮЦИЯ).
+"""vein_vascular_hd.py — ВАСКУЛЯРНАЯ СЕТЬ УЛЬЯ (ред.13, 64×64, бесшовная, ЭВОЛЮЦИЯ).
 
-ред.12 (Директор): liked T1/T2 сохранены; старая плотная неравномерная T4 УБРАНА;
-диапазон T1..T3 растянут в 4 равномерных тира (9/16/23/30%) с промежуточным T3;
-распределение вен выровнено по блоку (узкое кромочное затухание, без «редкой рамки»).
+ред.13 (Директор): тиры 3/4 и их вариации были неразличимы. Нынешнюю T4 убрали;
+T1→T2, T2→T3, T3→T4; новый T1 = как старый T1, но заполнения ещё меньше (~5%).
+Тиры 3/4 разнесены (17% vs 25%); вариации явно различимы масштабом/извилистостью
+интерьерной сети (var1 крупная, var2 средняя, var3 мелкая извилистая).
 
 Директор (ред.11):
   * Каждая вариация — линия эволюции: T1 → T2 → T3 → T4 наращивает сеть поверх того
@@ -53,9 +54,9 @@ AO_COL = np.array([28, 3, 7], float)
 DROP_COL = np.array([38, 4, 9], float)
 HL_COL = np.array([198, 62, 76], float)
 
-# ред.12: старую плотную T4 убрали; liked T1/T2 сохранены; диапазон T1..T3 растянут
-# в 4 равномерных тира (+~7% на шаг) с промежуточным T3; T4 = бывшая T3 (~30%).
-COV_TARGET = {1: 0.09, 2: 0.16, 3: 0.23, 4: 0.30}
+# ред.13: нынешнюю T4 убрали; T1→T2, T2→T3, T3→T4; новый T1 = как старый T1, но реже.
+# Тиры 3/4 теперь разнесены сильнее (17% vs 25%), вариации различимы масштабом сети.
+COV_TARGET = {1: 0.05, 2: 0.09, 3: 0.17, 4: 0.25}
 COV_TOL = 0.03
 
 
@@ -106,8 +107,12 @@ def base_field():
 
 def variant_field(var):
     """Интерьерная сеть варианта (свой масштаб долей/сид) — затухает к кромке."""
-    cells = 6 + var                           # 7/8/9 → разный масштаб долей (как ред.11)
-    return ridge_net(cells, SEED + var * 101 + 31, jitter=.97, warp_amp=5.0, w=2.0)
+    # Вариант-сеть ТОЖЕ грубая (как base) → её ядра связные толстые сосуды на любом
+    # тире (не крап), но сид/масштаб/извилистость свои → вариации легко различимы:
+    # var1 крупная спокойная, var2 средняя, var3 мельче и извилистее.
+    cells = 1 + var                           # 2/3/4 → немного своих магистралей
+    warp = 4 + var * 2                        # 6/8/10
+    return ridge_net(cells, SEED + var * 101 + 31, jitter=.97, warp_amp=warp, w=3.0)
 
 
 def combined_field(tier, var):
@@ -116,8 +121,8 @@ def combined_field(tier, var):
     if _FADE is None:
         _FADE = edge_fade()
     f = base_field().copy()
-    vw = {1: 0.85, 2: 0.9, 3: 0.95, 4: 1.0}[tier]
-    f = np.maximum(f, variant_field(var) * _FADE * vw)
+    # Полная амплитуда вариант-сети на всех тирах → вариации различимы даже на редких.
+    f = np.maximum(f, variant_field(var) * _FADE)
     return f
 
 
@@ -165,10 +170,28 @@ def find_thr(F, target):
     return (lo + hi) / 2
 
 
+def find_thr_tier(tier, target):
+    """Общий порог тира по СРЕДНЕМУ покрытию трёх вариаций → плотность у вариаций
+    близка, а рисунок разный; кромка (base>=thr) идентична у всех вариантов."""
+    Fs = [combined_field(tier, v) for v in (1, 2, 3)]
+    lo, hi = 0.0, 1.0
+    for _ in range(26):
+        mid = (lo + hi) / 2
+        cov = 0.0
+        for F in Fs:
+            inside = F >= mid
+            alpha = inside | np.roll(np.roll(inside, 1, 0), 1, 1)
+            cov += alpha.mean()
+        cov /= 3
+        if cov > target: lo = mid
+        else: hi = mid
+    return (lo + hi) / 2
+
+
 def build_texture(tier, var, thr=None):
     F = combined_field(tier, var)
     if thr is None:
-        thr = find_thr(F, COV_TARGET[tier])
+        thr = find_thr_tier(tier, COV_TARGET[tier])
     img, e, cov = shade_field(F, thr)
     return img, e, e.copy(), cov
 
@@ -245,7 +268,7 @@ def build_dashboard(textures, emissive, glows, covs, means):
     S = 128; PAD = 12; HEAD = 46
     fT, fL, fS = _font(21), _font(14), _font(12)
     gridW = 3 * (S + PAD) + PAD
-    title = "ВАСКУЛЯРНАЯ СЕТЬ · ред.12 · 64×64 · 4 равномерных тира · гребни как у плоти · открытый фон"
+    title = "ВАСКУЛЯРНАЯ СЕТЬ · ред.13 · 64×64 · 4 разнесённых тира · вариации различимы · гребни как у плоти"
     W = int(max(gridW + 760, 1300, fT.getlength(title) + 32)); H = HEAD + 1100
     cv = Image.new("RGB", (W, H), (20, 14, 16)); d = ImageDraw.Draw(cv)
     d.text((PAD, 10), title, fill=(255, 120, 105), font=fT)
@@ -288,8 +311,8 @@ def pack(textures, emissive):
     DEL.mkdir(parents=True, exist_ok=True)
     dest = DEL / "Carnis_VascularVeins_HD.zip"
     prefix = "src/main/resources/assets/carnis/textures/block/"
-    man = ["# MANIFEST — Carnis Vascular Veins (ред.12, 12 вен + 12 эмиссивов, 64×64 cutout)",
-           "# 4 равномерных тира (эволюция); общая torus-кромка; выпуклые капиллярные гребни как у плоти.",
+    man = ["# MANIFEST — Carnis Vascular Veins (ред.13, 12 вен + 12 эмиссивов, 64×64 cutout)",
+           "# 4 разнесённых тира (эволюция); вариации различимы; общая torus-кромка; гребни как у плоти.",
            "# render_type: minecraft:cutout. Эмиссив = натуральные влажные блики (не циан).", ""]
     with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as z:
         for tier in (1, 2, 3, 4):
@@ -309,8 +332,8 @@ def build(verbose=True):
     TB.mkdir(parents=True, exist_ok=True)
     textures = {}; emissive = {}; glows = {}
     for tier in (1, 2, 3, 4):
-        # Общий порог тира (от var1) → кромка идентична у всех вариантов тира.
-        thr = find_thr(combined_field(tier, 1), COV_TARGET[tier])
+        # Общий порог тира (по среднему 3 вариаций) → кромка идентична, плотность близка.
+        thr = find_thr_tier(tier, COV_TARGET[tier])
         for v, nm in enumerate(names(tier), start=1):
             img, e, gm, cov = build_texture(tier, v, thr)
             img.save(TB / f"{nm}.png"); e.save(TB / f"{nm}_e.png"); gm.save(TB / f"{nm}_glowmask.png")

@@ -54,7 +54,7 @@ PACKS = [
     "Carnis_HiveBioarchitecture.zip",
     "Carnis_HivePlus_FleshQuadrants.zip",
     "Carnis_BiomeBlockSuite.zip",
-    # Васкулярная сеть Улья HD (ред.12, 12 вен + 12 эмиссивов, 4 равномерных тира, гребни как у плоти).
+    # Васкулярная сеть Улья HD (ред.13, 12 вен + 12 эмиссивов, 4 разнесённых тира, вариации различимы).
     "Carnis_VascularVeins_HD.zip",
 ]
 
