@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""vein_vascular_hd.py — ВАСКУЛЯРНАЯ СЕТЬ УЛЬЯ (ред.11, 64×64, бесшовная, ЭВОЛЮЦИЯ).
+"""vein_vascular_hd.py — ВАСКУЛЯРНАЯ СЕТЬ УЛЬЯ (ред.12, 64×64, бесшовная, ЭВОЛЮЦИЯ).
+
+ред.12 (Директор): liked T1/T2 сохранены; старая плотная неравномерная T4 УБРАНА;
+диапазон T1..T3 растянут в 4 равномерных тира (9/16/23/30%) с промежуточным T3;
+распределение вен выровнено по блоку (узкое кромочное затухание, без «редкой рамки»).
 
 Директор (ред.11):
   * Каждая вариация — линия эволюции: T1 → T2 → T3 → T4 наращивает сеть поверх того
@@ -49,7 +53,9 @@ AO_COL = np.array([28, 3, 7], float)
 DROP_COL = np.array([38, 4, 9], float)
 HL_COL = np.array([198, 62, 76], float)
 
-COV_TARGET = {1: 0.09, 2: 0.16, 3: 0.30, 4: 0.55}
+# ред.12: старую плотную T4 убрали; liked T1/T2 сохранены; диапазон T1..T3 растянут
+# в 4 равномерных тира (+~7% на шаг) с промежуточным T3; T4 = бывшая T3 (~30%).
+COV_TARGET = {1: 0.09, 2: 0.16, 3: 0.23, 4: 0.30}
 COV_TOL = 0.03
 
 
@@ -82,8 +88,8 @@ def ridge_net(cells, seed, jitter=0.95, warp_amp=4.0, w=1.0):
 def edge_fade():
     yy, xx = np.mgrid[0:RES, 0:RES]
     d = np.minimum(np.minimum(yy, RES - 1 - yy), np.minimum(xx, RES - 1 - xx)).astype(float)
-    # Затухание начинается глубже кромки, чтобы и нормали (градиент) на кромке
-    # были вариант-независимы → RGBA-кромка байт-идентична у всех вариантов тира.
+    # Затухание вариант-детали к кромке (как ред.11): нормали на кромке
+    # вариант-независимы → RGBA-кромка байт-идентична у всех вариантов тира.
     return B.smoothstep(EDGE + 2, EDGE + 8, d)
 
 
@@ -100,13 +106,8 @@ def base_field():
 
 def variant_field(var):
     """Интерьерная сеть варианта (свой масштаб долей/сид) — затухает к кромке."""
-    cells = 6 + var                           # 7/8/9 → разный масштаб долей
+    cells = 6 + var                           # 7/8/9 → разный масштаб долей (как ред.11)
     return ridge_net(cells, SEED + var * 101 + 31, jitter=.97, warp_amp=5.0, w=2.0)
-
-
-def capillary_field(var):
-    """Тонкая капиллярная сеть (появляется на T3/T4) — вариантная, затухает к кромке."""
-    return ridge_net(13 + var * 2, SEED + var * 53 + 91, jitter=.98, warp_amp=3.0, w=1.3)
 
 
 def combined_field(tier, var):
@@ -116,16 +117,13 @@ def combined_field(tier, var):
         _FADE = edge_fade()
     f = base_field().copy()
     vw = {1: 0.85, 2: 0.9, 3: 0.95, 4: 1.0}[tier]
-    cw = {1: 0.0, 2: 0.25, 3: 0.65, 4: 1.0}[tier]
     f = np.maximum(f, variant_field(var) * _FADE * vw)
-    if cw > 0:
-        f = np.maximum(f, capillary_field(var) * _FADE * cw)
     return f
 
 
 def shade_field(F, thr):
     inside = F >= thr
-    span = max(1e-6, float(F.max()) - thr)
+    span = max(1e-6, 1.0 - thr)   # фикс. диапазон поля → кромка вариант-независима
     t = np.clip((F - thr) / span, 0, 1)
     h = np.sqrt(t)                                   # округлое выпуклое сечение
     gy, gx = np.gradient(h)
@@ -247,7 +245,7 @@ def build_dashboard(textures, emissive, glows, covs, means):
     S = 128; PAD = 12; HEAD = 46
     fT, fL, fS = _font(21), _font(14), _font(12)
     gridW = 3 * (S + PAD) + PAD
-    title = "ВАСКУЛЯРНАЯ СЕТЬ · ред.11 · 64×64 · эволюция T1→T4 · гребни как у плоти · открытый фон"
+    title = "ВАСКУЛЯРНАЯ СЕТЬ · ред.12 · 64×64 · 4 равномерных тира · гребни как у плоти · открытый фон"
     W = int(max(gridW + 760, 1300, fT.getlength(title) + 32)); H = HEAD + 1100
     cv = Image.new("RGB", (W, H), (20, 14, 16)); d = ImageDraw.Draw(cv)
     d.text((PAD, 10), title, fill=(255, 120, 105), font=fT)
@@ -290,8 +288,8 @@ def pack(textures, emissive):
     DEL.mkdir(parents=True, exist_ok=True)
     dest = DEL / "Carnis_VascularVeins_HD.zip"
     prefix = "src/main/resources/assets/carnis/textures/block/"
-    man = ["# MANIFEST — Carnis Vascular Veins (ред.11, 12 вен + 12 эмиссивов, 64×64 cutout)",
-           "# 3 линии эволюции T1→T4; общая torus-кромка; выпуклые капиллярные гребни как у плоти.",
+    man = ["# MANIFEST — Carnis Vascular Veins (ред.12, 12 вен + 12 эмиссивов, 64×64 cutout)",
+           "# 4 равномерных тира (эволюция); общая torus-кромка; выпуклые капиллярные гребни как у плоти.",
            "# render_type: minecraft:cutout. Эмиссив = натуральные влажные блики (не циан).", ""]
     with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as z:
         for tier in (1, 2, 3, 4):
