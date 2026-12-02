@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CARNIS · Кровавая плоть + Вены заражения — 3D-витрина</title>
+<style>
+  :root { --accent:#ff5c4a; --bg:#161012; --panel:#241a1c; --txt:#e8dcd8; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--txt);
+    font-family:"DejaVu Sans",ui-monospace,Consolas,monospace; overflow:hidden; }
+  #app { position:fixed; inset:0; }
+  canvas { display:block; }
+  #hud { position:fixed; top:14px; left:14px; z-index:10; width:340px; max-height:calc(100vh - 28px);
+    overflow-y:auto; background:rgba(36,26,28,.93); border:1px solid #4a2c30; border-radius:10px;
+    padding:13px 15px; backdrop-filter:blur(6px); }
+  #hud::-webkit-scrollbar { width:7px; } #hud::-webkit-scrollbar-thumb { background:#6a3f44; border-radius:4px; }
+  #hud h1 { margin:0 0 2px; font-size:15px; letter-spacing:.5px; color:var(--accent); }
+  #hud .sub { font-size:11px; color:#b09a9a; margin-bottom:9px; line-height:1.55; }
+  .tabs { display:flex; flex-direction:column; gap:5px; }
+  button { background:#302226; color:var(--txt); border:1px solid #6a3f44; border-radius:6px;
+    padding:7px 10px; font-size:12px; cursor:pointer; font-family:inherit; transition:.15s; text-align:left; }
+  button:hover { border-color:var(--accent); color:#fff; }
+  button.active { background:var(--accent); color:#1a0c0a; border-color:var(--accent); font-weight:bold; }
+  button small { display:block; font-size:9.5px; font-weight:normal; opacity:.8; margin-top:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:5px; margin-top:7px; }
+  .row button { flex:1; text-align:center; font-size:11px; padding:6px 7px; }
+  .lbl { font-size:9.5px; text-transform:uppercase; letter-spacing:1px; color:#9a7a7e; margin-top:12px; }
+  #desc { font-size:11px; color:#d0b8b8; line-height:1.6; margin-top:9px;
+    border-top:1px solid #4a2c30; padding-top:9px; }
+  #desc b { color:var(--accent); font-weight:normal; }
+  .meta { font-size:10px; color:#a88a8e; line-height:1.6; margin-top:8px; }
+  input[type=range] { width:100%; margin:6px 0 0; accent-color:var(--accent); cursor:pointer; }
+  .note { font-size:9.5px; color:#8a6a6e; line-height:1.5; margin-top:5px; }
+  #status { position:fixed; bottom:13px; left:14px; z-index:10; font-size:11px; color:#b09a9a;
+    background:rgba(36,26,28,.9); padding:7px 11px; border-radius:6px; }
+  #status b { color:var(--accent); }
+  #hint { position:fixed; bottom:13px; right:14px; z-index:10; font-size:10.5px; color:#8a6a6e; text-align:right; line-height:1.6; }
+  #loading { position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+    background:var(--bg); z-index:50; color:var(--accent); font-size:13px; letter-spacing:2px; text-align:center; padding:20px; }
+  a { color:var(--accent); }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./three.module.js" } }
+</script>
+</head>
+<body>
+<div id="loading">ЗАГРУЗКА ВИТРИНЫ…</div>
+<div id="app"></div>
+<div id="hud">
+  <h1>КРОВАВАЯ ПЛОТЬ + ВЕНЫ ЗАРАЖЕНИЯ</h1>
+  <div class="sub">Живая плоть (3 варианта) · вены 12 шт (4 тира × 3 варианта)<br>
+    128² · cutout · кровавая палитра · свечение нервов циан #00FFFF</div>
+  <div class="tabs" id="tabs"></div>
+  <div id="desc"></div>
+  <div class="lbl">Отображение</div>
+  <div class="row">
+    <button id="btn-glow" class="active">свечение плоти</button>
+    <button id="btn-rotate" class="active">вращение</button>
+    <button id="btn-spin" class="active">случ. варианты</button>
+  </div>
+  <div class="row">
+    <button id="btn-shuffle">перемешать</button>
+  </div>
+  <div class="lbl">Яркость свечения: <span id="glow-val">1.6</span></div>
+  <input type="range" id="glow-int" min="0" max="40" value="16">
+  <div class="lbl">Ракурс</div>
+  <div class="row">
+    <button data-view="hero" class="active">¾</button>
+    <button data-view="front">спереди</button>
+    <button data-view="top">сверху</button>
+    <button id="btn-reset">сброс</button>
+  </div>
+  <div class="meta" id="meta"></div>
+  <div class="note">Вены — cutout-оверлей на гранях блока (как sculk_vein). Все 12 делят
+    общие краевые якоря → вены непрерывно переходят через границы соседних блоков
+    в любом порядке тиров/вариантов. Поворот вен не поддержан (директива ТЗ).</div>
+  <div class="note" style="margin-top:8px">Статичные листы:
+    <a href="../previews/flesh_veins_hd_preview.png" target="_blank">дашборд вен</a> ·
+    <a href="../previews/flesh_veins_in_context.png" target="_blank">вены в контексте</a> ·
+    <a href="./quadrant.html">квадрант плоти</a></div>
+</div>
+<div id="status">сцена: <b id="scene-name">—</b> · <span id="scene-count"></span> · <span id="tex-status">текстуры: 0/18</span></div>
+<div id="hint">ЛКМ — вращение · колесо — зум · ПКМ — панорама<br>1–5 — сцены · G — свечение · R — вращение · S — перемешать</div>
+<script type="module" src="./flesh_veins.js"></script>
+</body>
+</html>

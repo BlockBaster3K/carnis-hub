@@ -32,6 +32,7 @@ ENTRY = ("/viewer/blocks.html" if MODEL == "blocks"
          else "/viewer/fx.html" if MODEL == "fx"
          else "/viewer/hive.html" if MODEL == "hive"
          else "/viewer/quadrant.html" if MODEL == "quadrant"
+         else "/viewer/flesh_veins.html" if MODEL == "flesh_veins"
          else "/viewer/entity.html?model=" + MODEL)
 
 
