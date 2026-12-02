@@ -1,4 +1,4 @@
-Carnis 4.6.6 — исходники и ресурсы.
+Carnis 4.6.6 release package — source + assets.
 
 c1e9553847b14d129799c1badbce17e0ed4f55d83ef53852ab83ca917eaf5c69  LICENSE
 f0fd37d25c310832230d072b123638244731ed13d31eef8a797786e7cd89d8be  README.md
