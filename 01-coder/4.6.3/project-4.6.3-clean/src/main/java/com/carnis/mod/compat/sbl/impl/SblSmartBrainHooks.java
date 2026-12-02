@@ -1,4 +1,4 @@
-package com.carnis.mod.mixin;
+package com.carnis.mod.compat.sbl.impl;
 
 import com.carnis.mod.compat.sbl.SblBrainHooks;
 import net.minecraft.world.entity.LivingEntity;
@@ -17,6 +17,11 @@ import net.tslat.smartbrainlib.util.BrainUtils;
  * classes or from the always-loaded compat package.
  */
 public final class SblSmartBrainHooks implements SblBrainHooks {
+    @Override
+    public boolean isOwner(LivingEntity entity) {
+        return entity instanceof SmartBrainOwner;
+    }
+
     @SuppressWarnings({"rawtypes", "unchecked"})
     @Override
     public Brain.Provider<?> createBrainProvider(LivingEntity entity) {
@@ -38,7 +43,8 @@ public final class SblSmartBrainHooks implements SblBrainHooks {
 
     @Override
     public void clearAttackTarget(LivingEntity entity) {
-        if (entity instanceof SmartBrainOwner && entity.getBrain() != null) {
+        if (isOwner(entity) && entity.getBrain() != null && entity.getBrain().checkMemory(
+                MemoryModuleType.ATTACK_TARGET, net.minecraft.world.entity.ai.memory.MemoryStatus.REGISTERED)) {
             BrainUtils.clearMemory(entity, MemoryModuleType.ATTACK_TARGET);
         }
     }

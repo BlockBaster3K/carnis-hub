@@ -1,10 +1,10 @@
-name: Carnis 4.6.4 candidate
+name: Carnis SmartBrain regression validation
 on:
   push:
     branches: [arena/183bee1c-carnis-hub]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -60,38 +60,9 @@ jobs:
           name: carnis-4.6.4-candidate
           path: 01-coder/4.6.3/project-4.6.3-clean/build/libs/carnis-4.6.4.jar
           if-no-files-found: error
-      - name: Publish explicitly approved prerelease
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          # Do not move existing tags or replace any release assets.
-          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v4.6.4" >/tmp/tag-check.json 2>/tmp/tag-check.err; then
-            echo "::error::v4.6.4 tag already exists; refusing to replace it"
-            exit 1
-          else
-            grep -q 'HTTP 404' /tmp/tag-check.err || { cat /tmp/tag-check.err; exit 1; }
-          fi
-          if gh release view v4.6.4 >/tmp/release-check.txt 2>/tmp/release-check.err; then
-            echo "::error::v4.6.4 release already exists; refusing to replace it"
-            exit 1
-          else
-            grep -q 'release not found' /tmp/release-check.err || { cat /tmp/release-check.err; exit 1; }
-          fi
-          JAR=01-coder/4.6.3/project-4.6.3-clean/build/libs/carnis-4.6.4.jar
-          (cd "$(dirname "$JAR")" && sha256sum "$(basename "$JAR")") > /tmp/SHA256SUMS.txt
-          cat > /tmp/notes-464.md <<'NOTES'
-          Предварительный выпуск Carnis 4.6.4 для Minecraft 1.20.1 / Forge.
-
-          - Новые текстуры FleshVeins и living_flesh, cutout и полнояркие эмиссивные маски; переходы плоти сохранены.
-          - Обновление интеграции SmartBrainLib; библиотека остаётся необязательной.
-          - Старый временный tier-tint убран, чтобы сохранить цвета новых текстур.
-
-          **Ограничения:** отдельного положительного вердикта ревизора для 4.6.4 и проверки в игре нет. Сборка Gradle/Forge, тесты ресурсов, проверка анимаций и сверка JAR с исходниками прошли в этом workflow. Нагрузку BlockEntity и вид свечения на всех гранях следует проверить в клиенте. Исходные эмиссивные маски жил содержат ненулевой RGB под нулевой альфой; утверждённые изображения сохранены без изменения.
-
-          Для запуска требуется Forge и GeckoLib; SmartBrainLib необязателен. Публичный релиз 4.6.3 не изменён.
-          NOTES
-          gh release create v4.6.4 "$JAR" /tmp/SHA256SUMS.txt --target "$GITHUB_SHA" \
-            --title "Carnis 4.6.4 (предварительный выпуск)" --notes-file /tmp/notes-464.md --prerelease
-          gh release view v4.6.4 --json url,isPrerelease,tagName,targetCommitish,assets
+      - name: Game tests with SmartBrainLib
+        working-directory: 01-coder/4.6.3/project-4.6.3-clean
+        run: gradle --no-daemon --console=plain --stacktrace runGameTestServer
+      - name: Game tests without SmartBrainLib
+        working-directory: 01-coder/4.6.3/project-4.6.3-clean
+        run: gradle --no-daemon --console=plain --stacktrace -PwithoutSbl=true runGameTestServer

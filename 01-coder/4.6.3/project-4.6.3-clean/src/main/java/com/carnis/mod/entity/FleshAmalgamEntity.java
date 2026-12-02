@@ -159,7 +159,7 @@ public final class FleshAmalgamEntity extends HiveEntity
 
     @Override
     protected void registerGoals() {
-        if (com.carnis.mod.compat.SmartBrainLibBridge.isSblLoaded()) {
+        if (com.carnis.mod.compat.sbl.SmartBrainIntegration.isActive(this)) {
             // SBL-пилот (директива владельца 2026-11-28): мозг ведёт выбор цели,
             // преследование, ближний бой, блуждание и взгляд. Ванильные цели,
             // дублирующие это (FloatGoal/MeleeAttackGoal/stroll/взгляд/выбор цели),
@@ -185,22 +185,19 @@ public final class FleshAmalgamEntity extends HiveEntity
         );
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
 
-        if (!com.carnis.mod.compat.SmartBrainLibBridge.isSblLoaded()) {
-            targetSelector.addGoal(
-                    1,
-                    new NearestAttackableTargetGoal<>(
-                            this,
-                            Player.class,
-                            true,
-                            target -> target instanceof Player
-                                    && HiveSwarmCoordinator.validTarget(this, target)
-                    )
-            );
-            targetSelector.addGoal(
-                    2,
-                    new HurtByTargetGoal(this).setAlertOthers()
-            );
-        }
+        // If the SBL library is present but its mixin/brain did not initialize,
+        // retain the complete vanilla target selection instead of an inert mob.
+        targetSelector.addGoal(
+                1,
+                new NearestAttackableTargetGoal<>(
+                        this,
+                        Player.class,
+                        true,
+                        target -> target instanceof Player
+                                && HiveSwarmCoordinator.validTarget(this, target)
+                )
+        );
+        targetSelector.addGoal(2, new HurtByTargetGoal(this).setAlertOthers());
     }
 
 
@@ -260,7 +257,7 @@ public final class FleshAmalgamEntity extends HiveEntity
 
     @Override
     protected void customServerAiStep() {
-        if (com.carnis.mod.compat.SmartBrainLibBridge.isSblLoaded()) {
+        if (com.carnis.mod.compat.sbl.SmartBrainIntegration.isActive(this)) {
             com.carnis.mod.compat.sbl.SmartBrainIntegration.tickBrain(this);
             var brainTarget = getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.ATTACK_TARGET);
             if (brainTarget.isPresent() && !HiveSwarmCoordinator.validTarget(this, brainTarget.get())) {

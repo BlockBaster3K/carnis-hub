@@ -18,12 +18,25 @@ public final class SmartBrainIntegration {
     private static final Logger LOGGER =
             LoggerFactory.getLogger(SmartBrainIntegration.class);
     private static final String IMPLEMENTATION =
-            "com.carnis.mod.mixin.SblSmartBrainHooks";
+            "com.carnis.mod.compat.sbl.impl.SblSmartBrainHooks";
 
     private static volatile SblBrainHooks hooks;
     private static volatile boolean failed;
 
     private SmartBrainIntegration() { }
+
+    /** Loading the library is not proof that the mixin and its brain are active.
+     * A vanilla Brain has no ATTACK_TARGET memory and getMemory would throw. */
+    public static boolean isActive(LivingEntity entity) {
+        if (!SmartBrainLibBridge.isSblLoaded() || entity.getBrain() == null
+                || !entity.getBrain().checkMemory(
+                        net.minecraft.world.entity.ai.memory.MemoryModuleType.ATTACK_TARGET,
+                        net.minecraft.world.entity.ai.memory.MemoryStatus.REGISTERED)) {
+            return false;
+        }
+        SblBrainHooks implementation = hooks();
+        return implementation != null && implementation.isOwner(entity);
+    }
 
     public static Brain.Provider<?> createBrainProvider(LivingEntity entity) {
         SblBrainHooks implementation = hooks();
@@ -33,9 +46,8 @@ public final class SmartBrainIntegration {
     }
 
     public static void tickBrain(LivingEntity entity) {
-        SblBrainHooks implementation = hooks();
-        if (implementation != null) {
-            implementation.tickBrain(entity);
+        if (isActive(entity)) {
+            hooks().tickBrain(entity);
         }
     }
 

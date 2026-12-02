@@ -12,6 +12,8 @@ import net.minecraft.world.entity.ai.Brain;
  * no SBL class is resolved on a client/server without the library.
  */
 public interface SblBrainHooks {
+    boolean isOwner(LivingEntity entity);
+
     Brain.Provider<?> createBrainProvider(LivingEntity entity);
 
     void tickBrain(LivingEntity entity);

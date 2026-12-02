@@ -53,7 +53,7 @@ public final class HiveSentinelEntity extends Monster implements GeoEntity, Hive
         // SBL-пилот: при загруженном SmartBrainLib выбор цели ведёт мозг
         // (target memory + mob.setTarget через TargetOrRetaliate), ванильная
         // цель только дублирует его. Без SBL — ровно поведение 3.12.0.
-        if (com.carnis.mod.compat.SmartBrainLibBridge.isSblLoaded()) return;
+        if (com.carnis.mod.compat.sbl.SmartBrainIntegration.isActive(this)) return;
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
     }
     @Override public void tick() {

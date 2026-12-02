@@ -13,7 +13,7 @@ with ZipFile(jar) as z:
         'com/carnis/mod/client/renderer/FleshVeinsRenderer.class',
         'com/carnis/mod/client/renderer/FleshTransitionRenderer.class',
         'com/carnis/mod/compat/sbl/SmartBrainIntegration.class',
-        'com/carnis/mod/mixin/SblSmartBrainHooks.class',
+        'com/carnis/mod/compat/sbl/impl/SblSmartBrainHooks.class',
         'com/carnis/mod/mixin/FleshAmalgamEntitySmartBrainMixin.class',
     ]
     assert all(p in names for p in required), [p for p in required if p not in names]
