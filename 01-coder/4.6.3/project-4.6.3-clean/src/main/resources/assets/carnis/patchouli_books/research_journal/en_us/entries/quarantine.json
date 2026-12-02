@@ -1,0 +1,13 @@
+{
+  "name": "Quarantine protocol",
+  "category": "carnis:biotechnology",
+  "icon": "carnis:serum_used",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Serum reduces infection by 35 points. Antibiotics block positive exposure for 3600 ticks. On an anvil, combine any armour with one neural binding matrix for 5 levels. Four woven or resonator pieces reach 100% reduction."
+    }
+  ],
+  "advancement": "carnis:serum_used"
+}

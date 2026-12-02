@@ -1,0 +1,13 @@
+{
+  "name": "Thorn Whip",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:thorn_whip",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A living lash grown over flesh: every three seconds it strikes hostile creatures within 4 blocks for 2.5 damage, hurling them aside and slowing them. The exception is prey reserved by the Stomach Pool or the Abyssal Maw — the lash does not touch it while it walks to the organ. Plant it deep."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

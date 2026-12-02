@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "all": "carnis:block/spore_membrane_leaves_v2",
+    "particle": "carnis:block/spore_membrane_leaves"
+  }
+}
