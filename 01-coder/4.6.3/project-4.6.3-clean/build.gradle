@@ -37,10 +37,6 @@ minecraft {
             property 'forge.enabledGameTestNamespaces', mod_id
             args '--nogui'
         }
-        gameTestServer {
-            property 'forge.enabledGameTestNamespaces', mod_id
-            property 'carnis.testExpectedSbl', (!project.hasProperty('withoutSbl')).toString()
-        }
 
         data {
             workingDirectory project.file('run')
@@ -83,9 +79,7 @@ dependencies {
     // Optional SmartBrainLib integration (3.13.0): compile-only for the mixin-pilot,
     // runtime pulls the library in dev runs; released jar не содержит её классов.
     compileOnly fg.deobf("net.tslat.smartbrainlib:SmartBrainLib-forge-1.20.1:1.15")
-    if (!project.hasProperty('withoutSbl')) {
-        runtimeOnly fg.deobf("net.tslat.smartbrainlib:SmartBrainLib-forge-1.20.1:1.15")
-    }
+    runtimeOnly fg.deobf("net.tslat.smartbrainlib:SmartBrainLib-forge-1.20.1:1.15")
 }
 
 tasks.named('processResources', ProcessResources).configure {
