@@ -9,7 +9,7 @@
 **Статус:** стейджинг готов и упакован; релиз **НЕ запускался** — прямая
 команда владельца на выпуск не давалась.
 Вердикт: `00-board/reports/reviewer_4.6.3_verdict.md` («# ПРИНЯТО» как
-кандидата; zip sha256 `589b3cf8…`).
+кандидата; актуальный zip sha256 `a3bdd791…`).
 
 ## Что было не так (диагноз)
 
@@ -98,3 +98,49 @@ CI зелёный ≠ «в игре работает».
 нет. Выпуск — только по прямой команде владельца (`workflow_dispatch`
 `build-jar`, `package=01-coder/4.6.3/project-4.6.3-clean.zip`), после
 живого теста или с его понимания «в игре НЕ проверялась».
+
+---
+
+## Дополнение 2026-12-02 (Интегратор, выпуск 4.6.3): дефект компиляции и починка
+
+**Первый фактический прогон javac (CI run 46878513998, workflow_dispatch,
+ветка `arena/183bee1c-carnis-hub`) упала на `compileJava`.** Риск, честно
+помеченный в вердикте («отдельной javac-компиляции 4.6.3 не было»),
+материализовался:
+
+```
+InfectionHandler.java:203: error: cannot find symbol
+        slime.setSlimeSize(source.getSlimeSize());
+                                   ^
+  symbol:   method getSlimeSize()
+  location: variable source of type Slime
+```
+
+Ванильный `net.minecraft.world.entity.monster.Slime` в mappings 1.20.1 не
+имеет `getSlimeSize()`: размер возвращает `getSize()` (а задаёт
+`setSize(int, boolean)`). Метод `getSlimeSize()` есть только у
+`InfectedSlimeBaseEntity` — то есть путаница «наш метод → ванильный Slime».
+
+**Починка (минимальная, одна строка):**
+
+```java
+slime.setSlimeSize(source.getSize());
+```
+
+Порядок «перенос размера → масштабирование здоровья» сохранён: `getSize()`
+ванильного слизня (1/2/4) передаётся в `InfectedSlimeBaseEntity#setSlimeSize`
+**до** `converted.setHealth(...)`, как и задумывалось.
+
+**Пересборка пакета** `tools/package_4.6.3.py` (правила прежние):
+новый zip 45 186 928 Б, sha256
+`a3bdd791e77394aa858d62cdb8c08cf23eba1513363d5494b9583e7de28e2fe2`
+(был `589b3cf8…`, 45 186 933 Б). Внутренний MANIFEST.txt пересобран,
+внешний манифест обновлён: 2015 строк, 0 расхождений; zip↔каталог побайтно
+0 расхождений; `unzip -t` чист; `tools/animation_keyframe_check.py` —
+74 файла / 3278 каналов OK.
+
+Остальные потенциальные места риска из вердикта (тернар разнотипных
+`EntityType<…>` в `createInfectedConversion` — выбран if/return, типы
+сходятся на `Mob`; `EntityType.RAVAGER` в 1.20.1) подтверждены компилятором
+в следующих прогонах CI. В игре по-прежнему НЕ проверялось ничего
+(ни заражение, ни перенос размера, ни A/B-варианты).

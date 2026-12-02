@@ -200,7 +200,7 @@ public final class InfectionHandler {
         // применяются в setSlimeSize и меняют getMaxHealth()).
         if (host instanceof net.minecraft.world.entity.monster.Slime source
                 && converted instanceof InfectedSlimeBaseEntity slime) {
-            slime.setSlimeSize(source.getSlimeSize());
+            slime.setSlimeSize(source.getSize());
         }
         converted.moveTo(host.getX(), host.getY(), host.getZ(), host.getYRot(), host.getXRot());
         converted.setHealth(Math.max(0.01F, Math.min(1.0F, host.getHealth() / host.getMaxHealth())) * converted.getMaxHealth());

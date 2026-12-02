@@ -383,7 +383,7 @@ e91f20ad9078ce583691ad2a2ac1f80a6bdc6e7cb3e72994c196c9cb52c074a2  src/main/java/
 843f6203344d868e67b651dafbf4c06fdbf7da6d10ee9a798cdb6c1530f398bd  src/main/java/com/carnis/mod/event/IncubationEvents.java
 f20c5cc34b637eaa5bb31e6bbd5256906b751a0ce2ccd0f0363e39a2026994f4  src/main/java/com/carnis/mod/event/InfectedSpiderEvents.java
 2dc3e3ddc1c5a5ba58e851f9c2bee729297c61b372493c96c7e6721c2fbe1c9c  src/main/java/com/carnis/mod/event/InfectionEvents.java
-aba771a20d3819a1ac2cdb9572e0439bd35049824c87af636dffe4033eebde3e  src/main/java/com/carnis/mod/event/InfectionHandler.java
+4f81f8c9c62345c92e637a1ac186a097574eba77a85c4f00d250216386a921ec  src/main/java/com/carnis/mod/event/InfectionHandler.java
 7d2a8c541d81a1ca2fb4971961d0e2dee00170f380f2a8b0e6fd131ec6969639  src/main/java/com/carnis/mod/event/LegacyRegistryMappings.java
 cb01f9aee3b3b78dbdd49a74a1b1f24b79406dc8c86dfc0970d9fc092cb76150  src/main/java/com/carnis/mod/event/ModEntityEvents.java
 782ef2710094c222783f65172c5e3d857de6be49ff0e55fcd761e2289b7901be  src/main/java/com/carnis/mod/event/NeuroArmorEventHandler.java
