@@ -50,7 +50,7 @@
 <div id="hud">
   <h1>КРОВАВАЯ ПЛОТЬ + ВЕНЫ ЗАРАЖЕНИЯ</h1>
   <div class="sub">Живая плоть (3 варианта) · вены 12 шт (4 тира × 3 варианта)<br>
-    128² · cutout · кровавая палитра · свечение нервов циан #00FFFF</div>
+    64×64 · cutout · сосудистое дерево · открытый фон · блики вен натуральные; нервы плоти циан</div>
   <div class="tabs" id="tabs"></div>
   <div id="desc"></div>
   <div class="lbl">Отображение</div>
@@ -72,15 +72,15 @@
     <button id="btn-reset">сброс</button>
   </div>
   <div class="meta" id="meta"></div>
-  <div class="note">Вены — cutout-оверлей на гранях блока (как sculk_vein). Все 12 делят
-    общие краевые якоря → вены непрерывно переходят через границы соседних блоков
-    в любом порядке тиров/вариантов. Поворот вен не поддержан (директива ТЗ).</div>
+  <div class="note">Вены — cutout-оверлей на гранях блока (как sculk_vein). Магистрали
+    соединяют краевые порты → тайлинг бесшовный; фон между сосудами открыт.
+    Поворот вен не поддержан (директива ТЗ).</div>
   <div class="note" style="margin-top:8px">Статичные листы:
-    <a href="../previews/flesh_veins_hd_preview.png" target="_blank">дашборд вен</a> ·
-    <a href="../previews/flesh_veins_in_context.png" target="_blank">вены в контексте</a> ·
+    <a href="../previews/vein_vascular_dashboard.png" target="_blank">дашборд вен</a> ·
+    <a href="../previews/flesh_veins_iso_showcase.png" target="_blank">вены в контексте</a> ·
     <a href="./quadrant.html">квадрант плоти</a></div>
 </div>
-<div id="status">сцена: <b id="scene-name">—</b> · <span id="scene-count"></span> · <span id="tex-status">текстуры: 0/18</span></div>
+<div id="status">сцена: <b id="scene-name">—</b> · <span id="scene-count"></span> · <span id="tex-status">текстуры: 0/30</span></div>
 <div id="hint">ЛКМ — вращение · колесо — зум · ПКМ — панорама<br>1–5 — сцены · G — свечение · R — вращение · S — перемешать</div>
 <script type="module" src="./flesh_veins.js"></script>
 </body>

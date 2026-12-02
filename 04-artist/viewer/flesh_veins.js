@@ -3,7 +3,7 @@
 // Показывает НА ОБЪЁМЕ: новую живую плоть (3 варианта, кровавое мясо) и вены
 // заражения (12 текстур: 4 тира × 3 варианта) как cutout-оверлей на гранях блока.
 // Сцены: варианты плоти · вены на плоти · вены на грунте · бесшовный пол · диорама.
-// Вены НЕ вращаются (директива ТЗ); все 12 коннектятся через общие краевые якоря.
+// Вены НЕ вращаются (директива ТЗ); магистрали соединяют краевые порты, тайлинг бесшовный.
 import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
 
@@ -46,7 +46,7 @@ const cyanFill = new THREE.PointLight(0x00ffff, 0.55, 600, 1.8); cyanFill.positi
 
 // ─────────────────────────── состояние ───────────────────────────
 const S = { glow: true, glowInt: 1.6, rotate: true, spin: true, scene: 'diorama', seed: 20261128 };
-const VEIN_GLOW_SCALE = 0.15;   // вены: мягкий влажный блик, НЕ свечение нервов (ред.8)
+const VEIN_GLOW_SCALE = 0.15;   // вены: мягкий влажный блик, НЕ свечение нервов (ред.10)
 const veinGlow = () => S.glow ? S.glowInt * VEIN_GLOW_SCALE : 0;
 let world = new THREE.Group(); scene.add(world);
 let bounds = new THREE.Box3();
@@ -116,7 +116,7 @@ function buildMaterials() {
       const nm = `vein_t${ti + 1}_var${v + 1}`;
       loadTex(`../textures/block/${nm}.png`, (t) => { m.map = t; m.needsUpdate = true; });
       loadTex(`../textures/block/${nm}_glowmask.png`, (t) => {
-        m.emissiveMap = t; m.emissive.set(0xffffff);   // natural wet highlight (ред.8), not cyan
+        m.emissiveMap = t; m.emissive.set(0xffffff);   // natural wet highlight (ред.10), not cyan
         m.emissiveIntensity = veinGlow(); m.needsUpdate = true;
       });
     }

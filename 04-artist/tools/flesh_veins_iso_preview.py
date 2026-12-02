@@ -128,7 +128,7 @@ def showcase():
     fT, fL, fS = _font(24), _font(20), _font(14)
     title = "КРОВАВАЯ ПЛОТЬ + ВЕНЫ · варианты на объёме"
     subtitle = "плоть — 3 варианта мяса · T1…T4 — вены на грунте (градация заражения)"
-    footer = "Вены — cutout-оверлей; все 12 коннектятся через границы блоков. Свечение нервов циан."
+    footer = "Вены — cutout-оверлей; магистрали соединяют краевые порты, тайлинг бесшовный. Нервы плоти циан."
     gridW = left + 3 * cellW + 24
     W = int(max(gridW, fT.getlength(title) + 32, fS.getlength(subtitle) + 32, fS.getlength(footer) + 32))
     H = top + 5 * cellH + 40
