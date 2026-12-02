@@ -1,13 +1,16 @@
-# ПРОМПТ — ИНТЕГРАТОР: Synaptic Relay Pylon (Neural Chronometer), GeckoLib BlockEntity
+# ПРОМПТ — ИНТЕГРАТОР: Synaptic Relay Pylon (РЕД.2 «Нейронные песочные часы»), GeckoLib BlockEntity
 
 **Роль:** Интегратор · **От:** Carnis Artist · **Приоритет:** 1
 **Ветка:** `arena/cd54bfab-carnis-hub` (Директор укажет её тебе; работай от неё)
 **Начинай сразу.** Документ самодостаточен; все пути от корня репозитория.
 
-> Стационарный BlockEntity Улья, 2 блока высотой, «биологические напольные часы»: кость/хитин +
-> мышца + циан-нерв. Ретранслятор связи для Mind Eye / All-Seeing Eye. Механика разрыва нерва
-> (sever) по правому клику и восстановления. Модель/текстура/анимации **утверждены Artist** —
-> твоя зона: регистрация, рендер, анимационный контроллер, состояние эмиссива.
+> Связующий орган Улья между **сердцем/мозговым нексусом** (низ, корни) и **Оком Разума/Всевидящим
+> Оком** (верх, единый приёмный глаз-линза). Форма — **песочные часы** (широкий низ → узкая талия →
+> широкий верх), **без временной метафоры** (нет циферблата/маятника). 2 блока высотой, footprint 1×1.
+> Механика разрыва связи (sever) по правому клику и восстановления. Модель/текстура/анимации
+> **утверждены Artist (ред.2)** — твоя зона: регистрация, рендер, контроллер, состояние эмиссива.
+> ⚠️ Ред.1 («напольные часы», 33 куба, кость `rib_cage`/`clock_crown`/`dial_core`) **заменена** —
+> используй только эту ревизию.
 
 ---
 
@@ -15,14 +18,14 @@
 
 **Папка:** `04-artist/deliverables/Carnis_SynapticRelay_HANDOFF/`
 **Zip:** `04-artist/deliverables/Carnis_SynapticRelay_HANDOFF.zip`
-- 8 файлов (+README.md, +MANIFEST.txt) · 10 записей · 428791 байт
-- **SHA-256:** `460511b810a6d077c88d763927adf28fcf4c76ff858278bd7faecad87098c4dd`
+- 8 файлов (+README.md, +MANIFEST.txt) · 10 записей · 472285 байт
+- **SHA-256:** `7e9965a45abffdf9badab13fbb90d807784064122af83b9786f826e6823ab2a7`
 - Раскладка = jar-пути `assets/carnis/…`, **не переименовывать**. `MANIFEST.txt` — SHA-256 каждого файла.
 
 **Канонические исходники в репо:**
 | Что | Путь |
 |---|---|
-| Гео (1.12.0, 33 куба) | `04-artist/models/synaptic_relay_pylon.geo.json` |
+| Гео (1.12.0, 72 куба) | `04-artist/models/synaptic_relay_pylon.geo.json` |
 | Анимации (4 клипа) | `04-artist/animations/synaptic_relay_pylon.animation.json` |
 | Текстура 64×64 | `04-artist/textures/synaptic_relay_pylon.png` |
 | Эмиссив / маска | `04-artist/textures/synaptic_relay_pylon_e.png`, `…_glowmask.png` |
@@ -45,18 +48,20 @@ cp -r /tmp/srp/assets/carnis/* 01-coder/3.7.3/src/main/resources/assets/carnis/
 - `animations/block/synaptic_relay_pylon.animation.json`
 - `textures/block/synaptic_relay_pylon.png` (+`_e.png`, `_glowmask.png`)
 
-Идентификатор гео: `geometry.carnis.synaptic_relay_pylon`. Текстуру в рендерере ссылай как
-`carnis:textures/block/synaptic_relay_pylon.png` (путь поправь под свою конвенцию BER, если она иная).
+Идентификатор гео: `geometry.carnis.synaptic_relay_pylon`. Текстуру ссылай как
+`carnis:textures/block/synaptic_relay_pylon.png` (поправь под свою конвенцию BER, если иная).
 
 ---
 
 ## 2. Что уже сделано Artist (не перерисовывать)
-- **Гео:** GeckoLib **1.12.0**, per-face UV, **33 куба** (бюджет 28–36), **inflate 0.02** на всех,
-  64×64, base Y=0, высота ~32.8 (2 блока), footprint 13×13 (≤16). D5: 0 видимых пар / 0 мёртвых кубов.
+- **Гео:** GeckoLib **1.12.0**, per-face UV, **72 куба** (бюджет 56–72, ×2), **inflate 0.02** на всех,
+  64×64, base Y=0, высота ~32.9 (2 блока), footprint 14.1×14.1 (≤16). D5: 0 видимых пар / 0 мёртвых кубов.
+- **Форма песочных часов:** нижний пузырь (рёбра+мясо) → талия → верхний пузырь (кость/хитин) →
+  единый глаз-линза. **Нет** кольца точек-циферблата и маятника.
 - **Иерархия костей** (готова под разрыв):
-  `root → base_roots / rib_cage / clock_crown(→dial_core) / neural_cord_anchor(→cord_upper, cord_lower)`.
+  `root → base_roots / lower_bulb / waist / upper_bulb(→crown_eye) / neural_cord_anchor(→cord_upper, cord_lower)`.
 - **Текстура:** кость `#E8DEC8`/трещины `#4A3C31`, плоть `#8B1C24`/`#4A0E13`, циан `#00FFFF→#00A8FF`.
-  Альфа бинарна {0,255}. Glowmask — **чистый циан (0,255,255)**, только линза/нить/узлы циферблата.
+  Альфа бинарна {0,255}. Glowmask — **чистый циан (0,255,255)**: глаз-линза/жгут/узлы.
 - **Анимации:** `idle_active` (loop 2.5s), `deactivate` (one-shot 0.6s), `idle_severed` (loop 3.0s),
   `activate` (one-shot 1.2s). Ключи `animation.synaptic_relay_pylon.<name>`.
 
@@ -66,22 +71,22 @@ cp -r /tmp/srp/assets/carnis/* 01-coder/3.7.3/src/main/resources/assets/carnis/
 
 ### 3.1 Регистрация блока + BlockEntity
 - Зарегистрируй блок `synaptic_relay_pylon` + `BlockEntityType` (GeoBlockEntity).
-- **2 блока высотой, footprint 1×1.** Реализуй высоту одним из способов (на твоё усмотрение/Директора):
+- **2 блока высотой, footprint 1×1.** Реализуй высоту (на твоё усмотрение/Директора):
   (а) мультиблок-постановка (нижний блок ставит верхнюю часть / `BlockState` HALF), либо
-  (б) один блок с визуальной моделью 2 блока и `VoxelShape` высотой 2, коллизия/селект на 2 блока.
-  Гео уже высотой ~32.8 вокселя от Y=0 — рендерится от основания нижнего блока.
+  (б) один блок с визуальной моделью 2 блока и `VoxelShape`/коллизией/селектом на 2 блока.
+  Гео высотой ~32.9 вокселя от Y=0 — рендерится от основания нижнего блока.
 - `RenderType` — **cutout / alphaTest** (альфа бинарна). Выставь в `ClientModEvents.onClientSetup`
   через `ItemBlockRenderTypes.setRenderLayer(..., RenderType.cutout())`.
 
 ### 3.2 GeoBlockEntity-рендерер
 - GeckoLib `GeoBlockEntity` + `GeoBlockRenderer`: модель `geometry.carnis.synaptic_relay_pylon`,
   текстура `synaptic_relay_pylon.png`, анимации `synaptic_relay_pylon.animation.json`.
-- **Эмиссив:** подключи `_e.png`/`_glowmask.png` как emissive-карту (GeckoLib emissive /
-  `OptionalGlowLayer` / emissive RenderType). Цвет циан, интенсивность умеренная.
+- **Эмиссив:** `_e.png`/`_glowmask.png` как emissive-карта (GeckoLib emissive / `OptionalGlowLayer` /
+  emissive RenderType). Цвет циан, интенсивность умеренная.
 
 ### 3.3 Анимационный контроллер (state machine)
 ```
-ACTIVE   : play idle_active (LOOP)
+ACTIVE   : play idle_active (LOOP)  — дыхание пузырей + пульс глаза + покачивание жгута
   └─ Right-Click (use) → SEVERING
 SEVERING : play deactivate (ONE-SHOT, hold_on_last_frame) → по завершении → SEVERED
 SEVERED  : play idle_severed (LOOP)
@@ -89,23 +94,23 @@ SEVERED  : play idle_severed (LOOP)
 RESTORING: play activate (ONE-SHOT) → по завершении → ACTIVE
 ```
 - Триггер разрыва — **правый клик** по блоку (`use`/`onUse`), если блок ACTIVE.
-- Триггер восстановления — по твоему механизму «reconnect» (сетевой сигнал Улья / предмет /
-  команда). Если механизм не определён — **поставь задачу Директору**, не изобретай на месте.
+- Триггер восстановления — по твоему механизму «reconnect» (сетевой сигнал Улья / предмет / команда).
+  Если механизм не определён — **поставь задачу Директору**, не изобретай на месте.
 - One-shot клипы держат последний кадр (`hold_on_last_frame`), затем переход в loop-состояние.
-- Маятник качается поворотом `neural_cord_anchor` (±15° roll) — уже в `idle_active`.
 - Разрыв анимирует `cord_upper` (вверх/скручивается) и `cord_lower` (падает/висит) независимо.
+- Жгут **не маятник**: покачивание органическое (±4°), не ритмичное tick-tock.
 
 ### 3.4 Эмиссив по состоянию (ВАЖНО)
 - **ACTIVE / RESTORING:** эмиссив ВКЛЮЧЁН (циан).
-- **SEVERED / SEVERING (после угасания):** эмиссив **ВЫКЛЮЧЕН**. Геометрия/анимация сама по себе
-  не гасит маску — отключай emissive-слой/интенсивность в рендерере для состояния SEVERED
-  (или подменяй emissive-карту на пустую). В `idle_severed` линза уже scale→0.05 (визуально погасшая).
+- **SEVERED / SEVERING (после угасания):** эмиссив **ВЫКЛЮЧЕН**. Геометрия/анимация сама не гасит
+  маску — отключай emissive-слой/интенсивность в рендерере для SEVERED (или подменяй карту на пустую).
+  В `idle_severed` глаз уже scale→0.05 (визуально погасший).
 
 ---
 
 ## 4. Палитра и свечение — решение Директора, не менять
 - Нервы/синапсы — **циан `#00FFFF`** (`04-artist/PALETTE.md` §0). Р-3 для нервов запрещён.
-- Кость/плоть/хитин НЕ светятся. Эмиссив только: линза `dial_core`, нить `cord_upper/lower`, узлы циферблата.
+- Кость/плоть/хитин НЕ светятся. Эмиссив только: глаз-линза `crown_eye`, жгут `cord_upper/lower`, узлы/ганглии.
 - Legacy-гейт `glow_check.py` требует Р-3 и конфликтует с директивой — приоритет у Директора;
   конфликт флагать; accept-скрипты Ревизора **не редактировать**.
 
@@ -119,9 +124,9 @@ RESTORING: play activate (ONE-SHOT) → по завершении → ACTIVE
 .venv/bin/python 02-reviewer/tools/geo_pairs_d5.py 04-artist/models/synaptic_relay_pylon.geo.json
 node 04-artist/tools/viewer_smoke_test.mjs /tmp/vtest/node_modules
 ```
-**Что уже проверено Artist:** D5=0/0; UV 48.9% без пересечений; 767 цветов/топ 2.4%/альфа {0,255};
-glowmask чистый циан; alpha_audit 0 нарушений; контракт-чек (формат/иерархия/бюджет/per-face UV/
-inflate/64×64/эмиссив/4 ключа) пройден; live-витрина :8005, 4 клипа, smoke «ВИТРИНА ЖИВА».
+**Что уже проверено Artist:** D5=0/0; UV 87.8% без пересечений; 943 цвета/топ 3.9%/альфа {0,255};
+glowmask чистый циан (390 px); alpha_audit 0 нарушений; контракт-чек (формат/иерархия/бюджет 72/
+per-face UV/inflate/64×64/эмиссив/4 ключа/нет «часовых» точек) пройден; live-витрина :8005, smoke «ВИТРИНА ЖИВА».
 Глазная приёмка: `04-artist/previews/synaptic_relay_pylon_preview.png` / `_anim.png`,
 live `04-artist/viewer/entity.html?model=synaptic_relay_pylon`.
 
