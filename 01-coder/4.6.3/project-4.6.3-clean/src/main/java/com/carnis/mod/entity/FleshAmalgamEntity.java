@@ -260,6 +260,13 @@ public final class FleshAmalgamEntity extends HiveEntity
 
     @Override
     protected void customServerAiStep() {
+        if (com.carnis.mod.compat.SmartBrainLibBridge.isSblLoaded()) {
+            com.carnis.mod.compat.sbl.SmartBrainIntegration.tickBrain(this);
+            var brainTarget = getBrain().getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.ATTACK_TARGET);
+            if (brainTarget.isPresent() && !HiveSwarmCoordinator.validTarget(this, brainTarget.get())) {
+                getBrain().eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType.ATTACK_TARGET);
+            }
+        }
         LivingEntity target = getTarget();
         if (target != null && !HiveSwarmCoordinator.validTarget(this, target)) setTarget(null);
         super.customServerAiStep();

@@ -44,7 +44,12 @@ import javax.annotation.Nullable;
  * исчезает. Жила t4, у которой появился свой росток, поглощает блок:
  * {@code flesh_block} вместо жилы. Это и есть «t5».
  */
-public final class FleshVeinsBlock extends MultifaceBlock {
+public final class FleshVeinsBlock extends MultifaceBlock implements net.minecraft.world.level.block.EntityBlock {
+    @Override
+    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new com.carnis.mod.block.entity.FleshVeinsBlockEntity(pos, state);
+    }
+
     /** Тир жилы: 1..4 — тонкая … поглотившая. */
     public static final IntegerProperty TIER = IntegerProperty.create("tier", 1, 4);
     /** Рисунок жилы: 0..2, выбирается при установке. */

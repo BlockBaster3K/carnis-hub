@@ -41,36 +41,50 @@ public final class HiveStructureRenderer implements BlockEntityRenderer<HiveStru
             if (be.getLevel() == null) {
                 return;
             }
-            java.util.List<HiveGlowBakery.QuadSet> sets = HiveGlowBakery.glow(be.getBlockState());
-            if (sets.isEmpty()) {
-                return;
-            }
-            var matrix = pose.last().pose();
-            var normal = pose.last().normal();
-            for (HiveGlowBakery.QuadSet set : sets) {
-                if (set.quads.length == 0) {
-                    continue;
-                }
-                VertexConsumer out = buffers.getBuffer(RenderType.entityTranslucent(set.texture));
-                for (float[] quad : set.quads) {
-                    float nx = quad[20], ny = quad[21], nz = quad[22];
-                    for (int i = 0; i < 4; i++) {
-                        int b = i * 5;
-                        out.vertex(matrix, quad[b], quad[b + 1], quad[b + 2])
-                                .color(1.0F, 1.0F, 1.0F, 1.0F)
-                                .uv(quad[b + 3], quad[b + 4])
-                                .overlayCoords(OverlayTexture.NO_OVERLAY)
-                                .uv2(LightTexture.FULL_BRIGHT)
-                                .normal(normal, nx, ny, nz)
-                                .endVertex();
-                    }
-                }
-            }
+            draw(HiveGlowBakery.glow(be.getBlockState()), pose, buffers);
         } catch (Throwable t) {
             if (!failureLogged) {
                 failureLogged = true;
                 CarnisMod.LOGGER.error("HiveGlow: эмиссивный проход структур Улья упал и отключён "
                         + "до следующей перезагрузки ресурсов; блоки остаются видимыми без свечения", t);
+            }
+        }
+    }
+
+    /** Same fullbright pass for models whose baked UVs/weighted variants matter. */
+    public static void renderBakedGlow(net.minecraft.world.level.Level level,
+                                       net.minecraft.core.BlockPos pos,
+                                       net.minecraft.world.level.block.state.BlockState state,
+                                       PoseStack pose, MultiBufferSource buffers) {
+        try {
+            draw(HiveGlowBakery.bakedGlow(level, pos, state), pose, buffers);
+        } catch (Throwable t) {
+            if (!failureLogged) {
+                failureLogged = true;
+                CarnisMod.LOGGER.error("HiveGlow: baked emissive pass failed; base model remains visible", t);
+            }
+        }
+    }
+
+    private static void draw(java.util.List<HiveGlowBakery.QuadSet> sets,
+                             PoseStack pose, MultiBufferSource buffers) {
+        var matrix = pose.last().pose();
+        var normal = pose.last().normal();
+        for (HiveGlowBakery.QuadSet set : sets) {
+            if (set.quads.length == 0) continue;
+            VertexConsumer out = buffers.getBuffer(RenderType.entityTranslucent(set.texture));
+            for (float[] quad : set.quads) {
+                float nx = quad[20], ny = quad[21], nz = quad[22];
+                for (int i = 0; i < 4; i++) {
+                    int b = i * 5;
+                    out.vertex(matrix, quad[b], quad[b + 1], quad[b + 2])
+                            .color(1.0F, 1.0F, 1.0F, 1.0F)
+                            .uv(quad[b + 3], quad[b + 4])
+                            .overlayCoords(OverlayTexture.NO_OVERLAY)
+                            .uv2(LightTexture.FULL_BRIGHT)
+                            .normal(normal, nx, ny, nz)
+                            .endVertex();
+                }
             }
         }
     }

@@ -1,0 +1,62 @@
+name: Carnis 4.6.4 candidate
+on:
+  push:
+    branches: [arena/183bee1c-carnis-hub]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resource and repository checks
+        run: |
+          python3 02-reviewer/tools/repo_tree_guard.py
+          python3 tools/sound_orphans_alias_test.py
+          python3 tools/sound_orphans_allowlist_test.py
+          python3 -m unittest discover -s 01-coder/4.6.3/project-4.6.3-clean/tests -v
+          sha256sum -c <<'CHECKSUMS'
+          39de4db0d9938af9dba8b1f6b637988003410dd7daf85b17df8284c49a513079  01-coder/4.6.3/project-4.6.3-clean/src/main/resources/assets/carnis/sounds/block/heartbeat_loop.ogg
+          17f42e3076ee1d0bc8212ea4d817d43ac3e78ebbee8d6c7544e87b4832f7e905  01-coder/4.6.3/project-4.6.3-clean/src/main/resources/assets/carnis/sounds/block/heart_pulse.ogg
+          CHECKSUMS
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.1.1'
+          cache-disabled: true
+      - name: Prepare pinned SmartBrainLib
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q /tmp/sbl-src
+          cd /tmp/sbl-src
+          git remote add origin https://github.com/Tslat/SmartBrainLib.git
+          git fetch --depth 1 origin cec6c7835b5bf24d65196c58cfdc4b1158a1a9f1
+          git checkout -q --detach FETCH_HEAD
+          export CURSEFORGE_TOKEN=ci-not-a-key modrinthKey=ci-not-a-key
+          bash gradlew --no-daemon --console=plain :Forge:jar -x test
+          SBL_JAR=$(find Forge/build/libs -maxdepth 1 -name 'SmartBrainLib-forge-1.20.1-*.jar' ! -name '*-sources.jar' | sort | head -1)
+          test -n "$SBL_JAR"
+          SBL_M2="$HOME/.m2/repository/net/tslat/smartbrainlib/SmartBrainLib-forge-1.20.1/1.15"
+          mkdir -p "$SBL_M2"
+          cp "$SBL_JAR" "$SBL_M2/SmartBrainLib-forge-1.20.1-1.15.jar"
+          printf '%s\n' '<project xmlns="http://maven.apache.org/POM/4.0.0">' '<modelVersion>4.0.0</modelVersion>' '<groupId>net.tslat.smartbrainlib</groupId>' '<artifactId>SmartBrainLib-forge-1.20.1</artifactId>' '<version>1.15</version>' '<packaging>jar</packaging>' '</project>' > "$SBL_M2/SmartBrainLib-forge-1.20.1-1.15.pom"
+      - name: Build 4.6.4 from checked-out sources
+        working-directory: 01-coder/4.6.3/project-4.6.3-clean
+        run: gradle --no-daemon --console=plain --stacktrace -Pmod_version=4.6.4 build
+      - name: Verify JAR resources
+        shell: bash
+        run: |
+          python3 tools/animation_keyframe_check.py --jar 01-coder/4.6.3/project-4.6.3-clean/build/libs/carnis-4.6.4.jar
+          python3 tools/verify_464_candidate.py 01-coder/4.6.3/project-4.6.3-clean/build/libs/carnis-4.6.4.jar
+          sha256sum 01-coder/4.6.3/project-4.6.3-clean/build/libs/carnis-4.6.4.jar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carnis-4.6.4-candidate
+          path: 01-coder/4.6.3/project-4.6.3-clean/build/libs/carnis-4.6.4.jar
+          if-no-files-found: error

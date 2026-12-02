@@ -3,7 +3,6 @@ package com.carnis.mod.mixin;
 import com.carnis.mod.entity.FleshAmalgamEntity;
 import com.carnis.mod.entity.ai.HiveSwarmCoordinator;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
@@ -63,7 +62,8 @@ public abstract class FleshAmalgamEntitySmartBrainMixin implements SmartBrainOwn
         return ObjectArrayList.<ExtendedSensor<FleshAmalgamEntity>>of(
                 new NearbyPlayersSensor<FleshAmalgamEntity>(),
                 new NearbyLivingEntitySensor<FleshAmalgamEntity>()
-                        .setPredicate((target, entity) -> HiveSwarmCoordinator.validTarget(entity, target)));
+                        .setPredicate((target, entity) -> HiveSwarmCoordinator.validTarget(entity, target)),
+                new net.tslat.smartbrainlib.api.core.sensor.vanilla.HurtBySensor<FleshAmalgamEntity>());
     }
 
     @Override
@@ -110,10 +110,4 @@ public abstract class FleshAmalgamEntitySmartBrainMixin implements SmartBrainOwn
         return new SmartBrainProvider((FleshAmalgamEntity) (Object) this);
     }
 
-    // Тик мозга в S-AI шаге: без SBL метод не существует, с SBL
-    // заменяет пустой Mob.customServerAiStep().
-    protected void customServerAiStep() {
-        ServerLevel level = (ServerLevel) ((FleshAmalgamEntity) (Object) this).level();
-        ((Brain<FleshAmalgamEntity>) ((FleshAmalgamEntity) (Object) this).getBrain()).tick(level, (FleshAmalgamEntity) (Object) this);
-    }
 }

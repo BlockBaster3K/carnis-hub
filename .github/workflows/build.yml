@@ -38,6 +38,8 @@ concurrency:
 
 jobs:
   build:
+    # This session uses the non-publishing candidate workflow; never move main/tags here.
+    if: github.ref != 'refs/heads/arena/183bee1c-carnis-hub'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

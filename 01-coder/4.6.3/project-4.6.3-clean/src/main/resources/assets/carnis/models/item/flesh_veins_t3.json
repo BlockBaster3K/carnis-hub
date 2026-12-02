@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "carnis:block/flesh_veins_t3"
+    "layer0": "carnis:block/vein_t3_var1"
   }
 }

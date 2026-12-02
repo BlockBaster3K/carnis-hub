@@ -81,6 +81,7 @@ public final class ClientModEvents {
         event.registerBlockEntityRenderer(ModBlockEntities.STOMACH_POOL.get(), com.carnis.mod.client.renderer.StomachPoolRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ABYSSAL_MAW.get(), com.carnis.mod.client.renderer.StomachPoolRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.NERVE_PILLAR.get(), com.carnis.mod.client.renderer.NervePillarRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.FLESH_VEINS.get(), com.carnis.mod.client.renderer.FleshVeinsRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.FLESH_TRANSITION.get(), com.carnis.mod.client.renderer.FleshTransitionRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.PUSTULE_CLUSTER.get(), com.carnis.mod.client.renderer.PustuleClusterRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.NEURAL_MOSS.get(), com.carnis.mod.client.renderer.NeuralMossRenderer::new);
@@ -100,31 +101,6 @@ public final class ClientModEvents {
                 ModEntities.FLESHBORN.get(),
                 FleshbornRenderer::new
         );
-    }
-
-    /**
-     * Оттенок жилы по тиру: t1 — бледный, t4 — насыщенный.
-     *
-     * <p>Временная мера 3.11.0 (решение заказчика 2026-11-28): 12 текстур
-     * жил визуально неразличимы в игре, а новые текстуры не заказывались.
-     * Тинт работает только с присланными текстурами ({@code tintindex=0} в
-     * моделях граней) и откатывается удалением обработчика и атрибута.
-     */
-    @SubscribeEvent
-    public static void onRegisterBlockColors(net.minecraftforge.client.event.RegisterColorHandlersEvent.Block event) {
-        event.register((state, level, pos, tintIndex) -> {
-            if (tintIndex != 0 || state == null) {
-                return 0xFFFFFF;
-            }
-            int tier = state.hasProperty(com.carnis.mod.block.FleshVeinsBlock.TIER)
-                    ? state.getValue(com.carnis.mod.block.FleshVeinsBlock.TIER) : 1;
-            return switch (tier) {
-                case 1 -> 0xC7BFBF;
-                case 2 -> 0xE0B8B8;
-                case 3 -> 0xF78C8C;
-                default -> 0xFF5959;
-            };
-        }, com.carnis.mod.init.ModBlocks.FLESH_VEINS.get());
     }
 
     @SubscribeEvent
@@ -152,6 +128,8 @@ public final class ClientModEvents {
     @SubscribeEvent
     public static void onClientSetup(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(
+                    com.carnis.mod.init.ModBlocks.FLESH_VEINS.get(), net.minecraft.client.renderer.RenderType.cutout());
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(
                     com.carnis.mod.init.ModFluids.SLUDGE_SOURCE.get(), net.minecraft.client.renderer.RenderType.translucent());
             net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(

@@ -107,6 +107,61 @@ public final class HiveGlowBakery {
         return result;
     }
 
+    /**
+     * Variant of the Hive bakery for vanilla-baked models. Reuses the exact
+     * selected quads, UV lock and x/y rotations rather than approximating them
+     * from JSON. Reset the seed for every face, just as ModelBlockRenderer does.
+     * The handoff's *_e images are pixel-aligned with their diffuse sprites.
+     */
+    public static List<QuadSet> bakedGlow(net.minecraft.world.level.Level level,
+                                          net.minecraft.core.BlockPos pos, BlockState state) {
+        var model = Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
+        var random = net.minecraft.util.RandomSource.create();
+        long seed = state.getSeed(pos);
+        Map<ResourceLocation, List<float[]>> byTexture = new java.util.LinkedHashMap<>();
+        for (net.minecraft.core.Direction side : net.minecraft.core.Direction.values()) {
+            if (net.minecraft.world.level.block.Block.shouldRenderFace(state, level, pos, side, pos.relative(side))) {
+                random.setSeed(seed);
+                addBakedQuads(byTexture, model.getQuads(state, side, random));
+            }
+        }
+        random.setSeed(seed);
+        addBakedQuads(byTexture, model.getQuads(state, null, random));
+        List<QuadSet> sets = new ArrayList<>();
+        byTexture.forEach((texture, quads) -> sets.add(new QuadSet(texture, quads.toArray(new float[0][]))));
+        return sets;
+    }
+
+    private static void addBakedQuads(Map<ResourceLocation, List<float[]>> byTexture,
+                                      List<net.minecraft.client.renderer.block.model.BakedQuad> quads) {
+        for (var quad : quads) {
+            var sprite = quad.getSprite();
+            ResourceLocation id = sprite.contents().name();
+            String path = id.getPath();
+            if (!id.getNamespace().equals(CarnisMod.MOD_ID)
+                    || !(path.matches("block/vein_t[1-4]_var[1-3]")
+                         || path.matches("block/living_flesh_[0-3]"))) continue;
+            ResourceLocation texture = new ResourceLocation(id.getNamespace(), "textures/" + path + "_e.png");
+            int[] data = quad.getVertices();
+            int stride = data.length / 4;
+            var direction = quad.getDirection();
+            float nx = direction.getStepX(), ny = direction.getStepY(), nz = direction.getStepZ();
+            float[] result = new float[23];
+            for (int i = 0; i < 4; i++) {
+                int src = i * stride, dst = i * 5;
+                // A smaller offset than FleshTransitionRenderer's overlay keeps
+                // transitions in front of the base living-flesh glow.
+                result[dst] = Float.intBitsToFloat(data[src]) + nx * 0.0005F;
+                result[dst + 1] = Float.intBitsToFloat(data[src + 1]) + ny * 0.0005F;
+                result[dst + 2] = Float.intBitsToFloat(data[src + 2]) + nz * 0.0005F;
+                result[dst + 3] = sprite.getUOffset(Float.intBitsToFloat(data[src + 4])) / 16.0F;
+                result[dst + 4] = sprite.getVOffset(Float.intBitsToFloat(data[src + 5])) / 16.0F;
+            }
+            result[20] = nx; result[21] = ny; result[22] = nz;
+            byTexture.computeIfAbsent(texture, ignored -> new ArrayList<>()).add(result);
+        }
+    }
+
     // ------------------------------------------------------------------ resolve
 
     /** Ключ варианта по конвенции vanilla: имена свойств в порядке возрастания. */

@@ -30,7 +30,8 @@ public final class ModItemModelProvider extends ItemModelProvider {
         flatBlockItem(ModBlocks.SPORE_SPROUT);
         // Flesh bulb, moss, spikes, and remains item models are hand-authored in main resources.
         flatBlockItem(ModBlocks.CREEPING_TENDRILS);
-        flatBlockItem(ModBlocks.FLESH_VEINS);
+        singleTexture("flesh_veins", new ResourceLocation("minecraft", "item/generated"),
+                "layer0", new ResourceLocation(CarnisMod.MOD_ID, "block/vein_t1_var1"));
 
         blockItem(ModBlocks.HIVE_MEMBRANE);
         blockItem(ModBlocks.SYNAPSE_NODE);

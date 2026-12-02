@@ -94,6 +94,10 @@ public final class ModBlockEntities {
                     ModBlocks.LIVING_FLESH.get(), ModBlocks.CHARRED_FLESH.get(),
                     ModBlocks.FIREPROOF_FLESH.get(), ModBlocks.OSSIFIED_FLESH.get()).build(null));
 
+    public static final RegistryObject<BlockEntityType<com.carnis.mod.block.entity.FleshVeinsBlockEntity>> FLESH_VEINS =
+            BLOCK_ENTITY_TYPES.register("flesh_veins", () -> BlockEntityType.Builder.of(
+                    com.carnis.mod.block.entity.FleshVeinsBlockEntity::new, ModBlocks.FLESH_VEINS.get()).build(null));
+
     private ModBlockEntities() {
     }
 

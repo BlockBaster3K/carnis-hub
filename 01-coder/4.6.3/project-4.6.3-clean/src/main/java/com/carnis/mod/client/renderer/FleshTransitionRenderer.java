@@ -61,6 +61,9 @@ public class FleshTransitionRenderer implements BlockEntityRenderer<FleshTransit
         if (level == null) return;
         net.minecraft.core.BlockPos pos = be.getBlockPos();
         BlockState state = level.getBlockState(pos);
+        if (state.is(com.carnis.mod.init.ModBlocks.LIVING_FLESH.get())) {
+            HiveStructureRenderer.renderBakedGlow(level, pos, state, pose, buffers);
+        }
         int own = FleshTransitions.fleshRank(state);
         if (own == 0) return;
         Matrix4f matrix = pose.last().pose();
