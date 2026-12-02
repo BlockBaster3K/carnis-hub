@@ -6,7 +6,7 @@ permissions:
   contents: write
 jobs:
   release:
-    if: github.event.head_commit.message == 'chore: bump version to 4.6.5'
+    if: github.event.head_commit.message == 'publish-4.6.5'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
