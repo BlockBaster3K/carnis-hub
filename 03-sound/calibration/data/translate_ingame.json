@@ -1,0 +1,1378 @@
+[
+ {
+  "event": "hive.heartbeat",
+  "file": "block/hive_heartbeat.ogg",
+  "lufs_m_max": -16.158754116849565,
+  "l_small": -23.42249564600687,
+  "delta_small_db": 7.263741529157304,
+  "below150_pct": 91.11983343570556
+ },
+ {
+  "event": "block.synapse_node.pulse",
+  "file": "block/synapse_node_pulse_01.ogg",
+  "lufs_m_max": -16.016716553422924,
+  "l_small": -23.259732495730045,
+  "delta_small_db": 7.243015942307121,
+  "below150_pct": 90.2829778942568
+ },
+ {
+  "event": "hive.spawn_death",
+  "file": "hive/hive_spawn_death_02.ogg",
+  "lufs_m_max": -12.674890486566229,
+  "l_small": -18.65097772356633,
+  "delta_small_db": 5.976087237000103,
+  "below150_pct": 84.46441377331966
+ },
+ {
+  "event": "hive.zone_stinger_release",
+  "file": "hive/zone_stinger_release.ogg",
+  "lufs_m_max": -19.408703142085983,
+  "l_small": -25.12821067590585,
+  "delta_small_db": 5.719507533819868,
+  "below150_pct": 85.96303206556442
+ },
+ {
+  "event": "hive.spawn_death",
+  "file": "hive/hive_spawn_death_01.ogg",
+  "lufs_m_max": -12.272449845319029,
+  "l_small": -17.938111632777595,
+  "delta_small_db": 5.665661787458566,
+  "below150_pct": 86.76199215144536
+ },
+ {
+  "event": "hive.spawn_death",
+  "file": "hive/hive_spawn_death_04.ogg",
+  "lufs_m_max": -13.321539931050113,
+  "l_small": -18.522709807371744,
+  "delta_small_db": 5.2011698763216305,
+  "below150_pct": 88.29180515685823
+ },
+ {
+  "event": "hive.zone_stinger_deep",
+  "file": "hive/zone_stinger_deep.ogg",
+  "lufs_m_max": -18.502384824199115,
+  "l_small": -23.64860100826878,
+  "delta_small_db": 5.146216184069665,
+  "below150_pct": 87.66795450124077
+ },
+ {
+  "event": "hive.spawn_death",
+  "file": "hive/hive_spawn_death_03.ogg",
+  "lufs_m_max": -14.84562195809668,
+  "l_small": -19.86988630471031,
+  "delta_small_db": 5.024264346613629,
+  "below150_pct": 87.16074638201461
+ },
+ {
+  "event": "hive.amalgam_slam",
+  "file": "hive/amalgam_slam_01.ogg",
+  "lufs_m_max": -12.110457426496271,
+  "l_small": -16.287746968684537,
+  "delta_small_db": 4.177289542188266,
+  "below150_pct": 79.41527076271365
+ },
+ {
+  "event": "hive.spawn_hurt_critical",
+  "file": "hive/hive_spawn_hurt_critical_01.ogg",
+  "lufs_m_max": -18.744921966502115,
+  "l_small": -22.831926058584354,
+  "delta_small_db": 4.087004092082239,
+  "below150_pct": 68.78209786188366
+ },
+ {
+  "event": "hive.zone_stinger_intensify",
+  "file": "hive/zone_stinger_intensify.ogg",
+  "lufs_m_max": -20.263860349972628,
+  "l_small": -24.3020966769477,
+  "delta_small_db": 4.0382363269750705,
+  "below150_pct": 65.18890469383042
+ },
+ {
+  "event": "digestor_churn",
+  "file": "block/digestor_churn.ogg",
+  "lufs_m_max": -17.08046970237321,
+  "l_small": -20.88499340511159,
+  "delta_small_db": 3.804523702738379,
+  "below150_pct": 67.01429711628728
+ },
+ {
+  "event": "hive.amalgam_slam",
+  "file": "hive/amalgam_slam_02.ogg",
+  "lufs_m_max": -12.352018911177966,
+  "l_small": -16.029195853220877,
+  "delta_small_db": 3.6771769420429106,
+  "below150_pct": 75.44021845868085
+ },
+ {
+  "event": "hive.spawn_attack",
+  "file": "hive/hive_spawn_attack_01.ogg",
+  "lufs_m_max": -16.99347145114424,
+  "l_small": -20.600086328266112,
+  "delta_small_db": 3.6066148771218707,
+  "below150_pct": 65.25836279411067
+ },
+ {
+  "event": "hive.spawn_attack",
+  "file": "hive/hive_spawn_attack_03.ogg",
+  "lufs_m_max": -14.540016348908164,
+  "l_small": -18.140091800526086,
+  "delta_small_db": 3.600075451617922,
+  "below150_pct": 67.4450282647513
+ },
+ {
+  "event": "hive.spawn_attack",
+  "file": "hive/hive_spawn_attack_02.ogg",
+  "lufs_m_max": -16.331868527160175,
+  "l_small": -19.88071300900662,
+  "delta_small_db": 3.5488444818464444,
+  "below150_pct": 67.40257071990453
+ },
+ {
+  "event": "hive.spawn_attack",
+  "file": "hive/hive_spawn_attack_04.ogg",
+  "lufs_m_max": -14.554671731961731,
+  "l_small": -18.09700358694509,
+  "delta_small_db": 3.542331854983358,
+  "below150_pct": 66.65245266742767
+ },
+ {
+  "event": "combat.flesh_hit_deep",
+  "file": "combat/combat_flesh_hit_deep_01_axe.ogg",
+  "lufs_m_max": -15.363559383493582,
+  "l_small": -18.716922662970138,
+  "delta_small_db": 3.3533632794765555,
+  "below150_pct": 58.10308433113783
+ },
+ {
+  "event": "hive.ambient_tonal_stinger",
+  "file": "amb/hive_ambient_tonal_stinger.ogg",
+  "lufs_m_max": -16.444033103878674,
+  "l_small": -19.641188814704147,
+  "delta_small_db": 3.1971557108254736,
+  "below150_pct": 67.21729844707313
+ },
+ {
+  "event": "combat.flesh_hit_deep",
+  "file": "combat/combat_flesh_hit_deep_02_crit.ogg",
+  "lufs_m_max": -16.683221812340992,
+  "l_small": -19.659730340858946,
+  "delta_small_db": 2.9765085285179538,
+  "below150_pct": 53.41015312269693
+ },
+ {
+  "event": "flesh_block_step",
+  "file": "flesh/flesh_block_step_02.ogg",
+  "lufs_m_max": -18.943071769753093,
+  "l_small": -21.69276129389578,
+  "delta_small_db": 2.7496895241426884,
+  "below150_pct": 61.02636204633826
+ },
+ {
+  "event": "phantom_footsteps",
+  "file": "hallucination/phantom_footsteps.ogg",
+  "lufs_m_max": -15.828081006647345,
+  "l_small": -18.4827578542621,
+  "delta_small_db": 2.6546768476147555,
+  "below150_pct": 52.88666820653317
+ },
+ {
+  "event": "combat.flesh_hit_deep",
+  "file": "combat/combat_flesh_hit_deep_03_blast.ogg",
+  "lufs_m_max": -13.509591403814477,
+  "l_small": -15.990950271286826,
+  "delta_small_db": 2.4813588674723484,
+  "below150_pct": 32.56869815352365
+ },
+ {
+  "event": "hive.spawn_idle",
+  "file": "hive/hive_spawn_idle_02.ogg",
+  "lufs_m_max": -21.661813261160123,
+  "l_small": -23.86213687749594,
+  "delta_small_db": 2.2003236163358153,
+  "below150_pct": 83.01131640587813
+ },
+ {
+  "event": "flesh_block_step",
+  "file": "flesh/flesh_block_step_01.ogg",
+  "lufs_m_max": -18.87329273400089,
+  "l_small": -20.988452096537188,
+  "delta_small_db": 2.1151593625362963,
+  "below150_pct": 34.77603532598728
+ },
+ {
+  "event": "hive.spawn_idle",
+  "file": "hive/hive_spawn_idle_04.ogg",
+  "lufs_m_max": -21.648521978944846,
+  "l_small": -23.708935837358204,
+  "delta_small_db": 2.0604138584133587,
+  "below150_pct": 82.02545022571437
+ },
+ {
+  "event": "hive.spawn_idle",
+  "file": "hive/hive_spawn_idle_01.ogg",
+  "lufs_m_max": -29.14616455725636,
+  "l_small": -31.04403697968695,
+  "delta_small_db": 1.8978724224305914,
+  "below150_pct": 80.96065607900462
+ },
+ {
+  "event": "flesh_block_step",
+  "file": "flesh/flesh_block_step_03.ogg",
+  "lufs_m_max": -20.157603437875597,
+  "l_small": -22.054959779944912,
+  "delta_small_db": 1.8973563420693154,
+  "below150_pct": 62.015800626445944
+ },
+ {
+  "event": "hive.amalgam_shuffle",
+  "file": "hive/amalgam_shuffle_02.ogg",
+  "lufs_m_max": -16.050427440909143,
+  "l_small": -17.88279074831961,
+  "delta_small_db": 1.8323633074104677,
+  "below150_pct": 40.20835890153151
+ },
+ {
+  "event": "combat.block_stab",
+  "file": "combat/combat_stab_02_chitin.ogg",
+  "lufs_m_max": -20.82504637347204,
+  "l_small": -22.507221740039814,
+  "delta_small_db": 1.6821753665677726,
+  "below150_pct": 32.056386245555004
+ },
+ {
+  "event": "hive.amalgam_shuffle",
+  "file": "hive/amalgam_shuffle_01.ogg",
+  "lufs_m_max": -15.995997514010272,
+  "l_small": -17.657003055758025,
+  "delta_small_db": 1.6610055417477536,
+  "below150_pct": 45.99817740029758
+ },
+ {
+  "event": "flesh_amalgam_death",
+  "file": "entity/flesh_amalgam_death_01.ogg",
+  "lufs_m_max": -13.381798879139447,
+  "l_small": -14.98841545298793,
+  "delta_small_db": 1.6066165738484823,
+  "below150_pct": 35.170384747020655
+ },
+ {
+  "event": "entity.incubation_cyst.ambient",
+  "file": "entity/incubation_cyst_ambient_01.ogg",
+  "lufs_m_max": -19.098924367372295,
+  "l_small": -20.60935015944962,
+  "delta_small_db": 1.5104257920773243,
+  "below150_pct": 43.74766328126731
+ },
+ {
+  "event": "heartbeat_loop",
+  "file": "block/heartbeat_loop.ogg",
+  "lufs_m_max": -15.241949395857826,
+  "l_small": -16.744905502124226,
+  "delta_small_db": 1.5029561062663994,
+  "below150_pct": 37.75627417101114
+ },
+ {
+  "event": "block.hive_membrane.step",
+  "file": "block/hive_membrane_step_01.ogg",
+  "lufs_m_max": -19.30902210510773,
+  "l_small": -20.80146737018697,
+  "delta_small_db": 1.4924452650792404,
+  "below150_pct": 40.225668519860484
+ },
+ {
+  "event": "entity.incubation_cyst.rupture",
+  "file": "entity/incubation_cyst_rupture_01.ogg",
+  "lufs_m_max": -14.87787598484752,
+  "l_small": -16.3589267673816,
+  "delta_small_db": 1.48105078253408,
+  "below150_pct": 36.53211228388801
+ },
+ {
+  "event": "pulsing_heart_beat",
+  "file": "block/heart_pulse.ogg",
+  "lufs_m_max": -17.837117003658825,
+  "l_small": -19.312968374962797,
+  "delta_small_db": 1.4758513713039711,
+  "below150_pct": 33.95233826874993
+ },
+ {
+  "event": "block.hive_membrane.place",
+  "file": "block/hive_membrane_place_01.ogg",
+  "lufs_m_max": -19.647944191731007,
+  "l_small": -21.117963139924004,
+  "delta_small_db": 1.4700189481929975,
+  "below150_pct": 40.3513032379956
+ },
+ {
+  "event": "amalgam_step",
+  "file": "entity/flesh_amalgam_step_02.ogg",
+  "lufs_m_max": -16.359788559662523,
+  "l_small": -17.79449874518718,
+  "delta_small_db": 1.4347101855246578,
+  "below150_pct": 39.46906994693061
+ },
+ {
+  "event": "hive.amalgam_shuffle",
+  "file": "hive/amalgam_shuffle_03.ogg",
+  "lufs_m_max": -15.300458139063318,
+  "l_small": -16.677100071105833,
+  "delta_small_db": 1.3766419320425154,
+  "below150_pct": 35.395863091606095
+ },
+ {
+  "event": "entity.sinew_shield.block",
+  "file": "entity/sinew_shield_block_01.ogg",
+  "lufs_m_max": -18.22082020540957,
+  "l_small": -19.518991135914757,
+  "delta_small_db": 1.2981709305051865,
+  "below150_pct": 34.50711380883816
+ },
+ {
+  "event": "amalgam_smash",
+  "file": "entity/flesh_amalgam_smash_02.ogg",
+  "lufs_m_max": -12.438158949176856,
+  "l_small": -13.716178707972283,
+  "delta_small_db": 1.278019758795427,
+  "below150_pct": 43.122884302371936
+ },
+ {
+  "event": "amalgam_smash",
+  "file": "entity/flesh_amalgam_smash_01.ogg",
+  "lufs_m_max": -12.271368538629178,
+  "l_small": -13.449986245737795,
+  "delta_small_db": 1.178617707108618,
+  "below150_pct": 43.54521513685583
+ },
+ {
+  "event": "hive.spawn_idle",
+  "file": "hive/hive_spawn_idle_03.ogg",
+  "lufs_m_max": -20.773346340213884,
+  "l_small": -21.916611415451477,
+  "delta_small_db": 1.1432650752375935,
+  "below150_pct": 68.39600035108921
+ },
+ {
+  "event": "combat.block_stab",
+  "file": "combat/combat_stab_03_shield.ogg",
+  "lufs_m_max": -20.22125307600772,
+  "l_small": -21.344895986171878,
+  "delta_small_db": 1.1236429101641576,
+  "below150_pct": 23.622815044213162
+ },
+ {
+  "event": "amalgamation_fuse",
+  "file": "entity/amalgamation_fuse.ogg",
+  "lufs_m_max": -15.931667320335748,
+  "l_small": -17.002562387537196,
+  "delta_small_db": 1.0708950672014481,
+  "below150_pct": 23.564036443726263
+ },
+ {
+  "event": "hive.spawn_hurt_critical",
+  "file": "hive/hive_spawn_hurt_critical_02.ogg",
+  "lufs_m_max": -18.103961402068528,
+  "l_small": -19.10746314252027,
+  "delta_small_db": 1.0035017404517426,
+  "below150_pct": 28.93277175358021
+ },
+ {
+  "event": "amalgam_step",
+  "file": "entity/flesh_amalgam_step_01.ogg",
+  "lufs_m_max": -15.490713687260081,
+  "l_small": -16.484658045581007,
+  "delta_small_db": 0.9939443583209258,
+  "below150_pct": 23.319303494215937
+ },
+ {
+  "event": "hive.spawn_hurt_critical",
+  "file": "hive/hive_spawn_hurt_critical_04.ogg",
+  "lufs_m_max": -18.681820630832345,
+  "l_small": -19.633908672598977,
+  "delta_small_db": 0.9520880417666326,
+  "below150_pct": 30.07449876140805
+ },
+ {
+  "event": "amalgam_roar",
+  "file": "entity/flesh_amalgam_roar_02.ogg",
+  "lufs_m_max": -11.660904999139222,
+  "l_small": -12.602390930152053,
+  "delta_small_db": 0.9414859310128314,
+  "below150_pct": 16.18876080428115
+ },
+ {
+  "event": "amalgam_roar",
+  "file": "entity/flesh_amalgam_roar_01.ogg",
+  "lufs_m_max": -11.085754577812837,
+  "l_small": -12.01231625074406,
+  "delta_small_db": 0.9265616729312232,
+  "below150_pct": 15.329744037476289
+ },
+ {
+  "event": "creeper_rupture",
+  "file": "block/creeper_rupture.ogg",
+  "lufs_m_max": -14.061221028388323,
+  "l_small": -14.888203725340256,
+  "delta_small_db": 0.8269826969519336,
+  "below150_pct": 17.020027925165294
+ },
+ {
+  "event": "hive.spawn_creeper_sac",
+  "file": "hive/spawn_creeper_sac_02.ogg",
+  "lufs_m_max": -15.687503455784727,
+  "l_small": -16.486062549736232,
+  "delta_small_db": 0.7985590939515053,
+  "below150_pct": 31.696352576195537
+ },
+ {
+  "event": "hive.spawn_creeper_sac",
+  "file": "hive/spawn_creeper_sac_01.ogg",
+  "lufs_m_max": -15.46722514463568,
+  "l_small": -16.230027982521754,
+  "delta_small_db": 0.7628028378860741,
+  "below150_pct": 29.029139065363747
+ },
+ {
+  "event": "item.inoculator.fire",
+  "file": "item/inoculator_fire.ogg",
+  "lufs_m_max": -15.91461057187396,
+  "l_small": -16.656437376629917,
+  "delta_small_db": 0.7418268047559575,
+  "below150_pct": 7.600739584827473
+ },
+ {
+  "event": "hive.pulse",
+  "file": "amb/hive_pulse_03.ogg",
+  "lufs_m_max": -15.493916966829234,
+  "l_small": -16.181727630334148,
+  "delta_small_db": 0.6878106635049139,
+  "below150_pct": 40.280051453874066
+ },
+ {
+  "event": "hive.spawn_creeper_sac",
+  "file": "hive/spawn_creeper_sac_03.ogg",
+  "lufs_m_max": -15.47680571024984,
+  "l_small": -16.16041537200306,
+  "delta_small_db": 0.6836096617532217,
+  "below150_pct": 25.942519321972814
+ },
+ {
+  "event": "hive.spawn_alert",
+  "file": "hive/hive_spawn_alert_03.ogg",
+  "lufs_m_max": -17.942327388393828,
+  "l_small": -18.588134709701478,
+  "delta_small_db": 0.6458073213076503,
+  "below150_pct": 17.622756186901256
+ },
+ {
+  "event": "hive.spawn_hurt_critical",
+  "file": "hive/hive_spawn_hurt_critical_03.ogg",
+  "lufs_m_max": -18.35186603031467,
+  "l_small": -18.989149341955887,
+  "delta_small_db": 0.637283311641216,
+  "below150_pct": 9.468815101983148
+ },
+ {
+  "event": "hive.spawn_creeper_crawl",
+  "file": "hive/spawn_creeper_crawl_02.ogg",
+  "lufs_m_max": -16.650154946994363,
+  "l_small": -17.268532909413832,
+  "delta_small_db": 0.6183779624194692,
+  "below150_pct": 12.2466107431717
+ },
+ {
+  "event": "hive.spawn_alert",
+  "file": "hive/hive_spawn_alert_04.ogg",
+  "lufs_m_max": -17.331139654118267,
+  "l_small": -17.92267462099052,
+  "delta_small_db": 0.5915349668722527,
+  "below150_pct": 16.694554687396902
+ },
+ {
+  "event": "hive.pulse",
+  "file": "amb/hive_pulse_02.ogg",
+  "lufs_m_max": -15.119052493112475,
+  "l_small": -15.710109088266785,
+  "delta_small_db": 0.5910565951543099,
+  "below150_pct": 38.61662095753799
+ },
+ {
+  "event": "hive.block_break",
+  "file": "block/hive_block_break_03_crunch.ogg",
+  "lufs_m_max": -17.76522151150676,
+  "l_small": -18.354866323139923,
+  "delta_small_db": 0.5896448116331641,
+  "below150_pct": 15.579722508368764
+ },
+ {
+  "event": "hive.pulse",
+  "file": "amb/hive_pulse_01.ogg",
+  "lufs_m_max": -15.017816859276905,
+  "l_small": -15.592755124423126,
+  "delta_small_db": 0.5749382651462209,
+  "below150_pct": 38.356624481647515
+ },
+ {
+  "event": "hive.spawn_creeper_crawl",
+  "file": "hive/spawn_creeper_crawl_01.ogg",
+  "lufs_m_max": -16.835809077784635,
+  "l_small": -17.40565647420975,
+  "delta_small_db": 0.5698473964251143,
+  "below150_pct": 9.62667243769942
+ },
+ {
+  "event": "hive.spawn_alert",
+  "file": "hive/hive_spawn_alert_02.ogg",
+  "lufs_m_max": -17.19533665933295,
+  "l_small": -17.75713724138269,
+  "delta_small_db": 0.5618005820497416,
+  "below150_pct": 11.586778815487678
+ },
+ {
+  "event": "hive.spawn_alert",
+  "file": "hive/hive_spawn_alert_01.ogg",
+  "lufs_m_max": -18.81496610229745,
+  "l_small": -19.359594662912343,
+  "delta_small_db": 0.5446285606148926,
+  "below150_pct": 15.08658419614303
+ },
+ {
+  "event": "hive.block_place",
+  "file": "block/hive_block_place_02_dense.ogg",
+  "lufs_m_max": -22.944593416362082,
+  "l_small": -23.467141109592255,
+  "delta_small_db": 0.5225476932301731,
+  "below150_pct": 1.85914072898032
+ },
+ {
+  "event": "item.purifier.loop",
+  "file": "item/purifier_loop.ogg",
+  "lufs_m_max": -20.299325797745823,
+  "l_small": -20.78913478401115,
+  "delta_small_db": 0.4898089862653272,
+  "below150_pct": 12.731015387335889
+ },
+ {
+  "event": "hive.block_break",
+  "file": "block/hive_block_break_01_tear.ogg",
+  "lufs_m_max": -18.2017828726736,
+  "l_small": -18.651292963236152,
+  "delta_small_db": 0.4495100905625513,
+  "below150_pct": 9.802430262101746
+ },
+ {
+  "event": "hive.block_place",
+  "file": "block/hive_block_place_03_wet.ogg",
+  "lufs_m_max": -22.1126809697781,
+  "l_small": -22.526191550212154,
+  "delta_small_db": 0.4135105804340533,
+  "below150_pct": 2.739005267329419
+ },
+ {
+  "event": "hive.block_break",
+  "file": "block/hive_block_break_02_pop.ogg",
+  "lufs_m_max": -18.347107133350605,
+  "l_small": -18.756187125121727,
+  "delta_small_db": 0.4090799917711223,
+  "below150_pct": 4.6548972032647375
+ },
+ {
+  "event": "hive.amalgam_breath",
+  "file": "entity/flesh_amalgam_ambient.ogg",
+  "lufs_m_max": -19.7947070113262,
+  "l_small": -20.203214927263275,
+  "delta_small_db": 0.4085079159370757,
+  "below150_pct": 5.422366505533862
+ },
+ {
+  "event": "hive.block_place",
+  "file": "block/hive_block_place_01_soft.ogg",
+  "lufs_m_max": -22.982191724556674,
+  "l_small": -23.389987499065576,
+  "delta_small_db": 0.4077957745089016,
+  "below150_pct": 2.374640749764063
+ },
+ {
+  "event": "flesh_amalgam_hurt",
+  "file": "entity/flesh_amalgam_hurt_01.ogg",
+  "lufs_m_max": -11.972774798840964,
+  "l_small": -12.375359848914973,
+  "delta_small_db": 0.40258505007400913,
+  "below150_pct": 7.972383612323273
+ },
+ {
+  "event": "flamethrower_fire",
+  "file": "entity/flamethrower_fire.ogg",
+  "lufs_m_max": -17.52215097151242,
+  "l_small": -17.914089352888748,
+  "delta_small_db": 0.3919383813763275,
+  "below150_pct": 12.185501197746024
+ },
+ {
+  "event": "block.purifier_lamp.ignite",
+  "file": "item/purifier_lamp_ignite_01.ogg",
+  "lufs_m_max": -15.327704987545607,
+  "l_small": -15.697977913330776,
+  "delta_small_db": 0.37027292578516935,
+  "below150_pct": 14.740596405775314
+ },
+ {
+  "event": "entity.infected_enderman.ambient",
+  "file": "entity/infected_enderman_ambient_01.ogg",
+  "lufs_m_max": -19.866044969884577,
+  "l_small": -20.228179037067488,
+  "delta_small_db": 0.36213406718291097,
+  "below150_pct": 12.01635717872629
+ },
+ {
+  "event": "entity.pustule_grenade.impact",
+  "file": "entity/pustule_grenade_impact_01.ogg",
+  "lufs_m_max": -12.048816676910718,
+  "l_small": -12.401243072015037,
+  "delta_small_db": 0.3524263951043185,
+  "below150_pct": 10.760704516812954
+ },
+ {
+  "event": "hive.spread",
+  "file": "hive/hive_spread_03_swell.ogg",
+  "lufs_m_max": -21.535188260833827,
+  "l_small": -21.886520301235436,
+  "delta_small_db": 0.3513320404016085,
+  "below150_pct": 4.3807542491287155
+ },
+ {
+  "event": "combat.flesh_hit",
+  "file": "combat/combat_flesh_hit_02.ogg",
+  "lufs_m_max": -19.265023234412123,
+  "l_small": -19.580906334737453,
+  "delta_small_db": 0.31588310032532974,
+  "below150_pct": 4.171550290499603
+ },
+ {
+  "event": "hive.spread",
+  "file": "hive/hive_spread_01_creep.ogg",
+  "lufs_m_max": -22.182144164222084,
+  "l_small": -22.485728584595815,
+  "delta_small_db": 0.30358442037373123,
+  "below150_pct": 4.181512566152146
+ },
+ {
+  "event": "combat.flesh_hit",
+  "file": "combat/combat_flesh_hit_01.ogg",
+  "lufs_m_max": -18.260412212336597,
+  "l_small": -18.55333975654515,
+  "delta_small_db": 0.2929275442085526,
+  "below150_pct": 1.1996253419579863
+ },
+ {
+  "event": "hive.ambient",
+  "file": "amb/hive_ambient_03.ogg",
+  "lufs_m_max": -15.795287364684302,
+  "l_small": -16.051141361173617,
+  "delta_small_db": 0.2558539964893143,
+  "below150_pct": 35.681029164332394
+ },
+ {
+  "event": "item.ossified_scythe.hit",
+  "file": "combat/ossified_scythe_hit_01.ogg",
+  "lufs_m_max": -15.902148368275283,
+  "l_small": -16.140508606360992,
+  "delta_small_db": 0.2383602380857095,
+  "below150_pct": 4.871801078276054
+ },
+ {
+  "event": "combat.dismember",
+  "file": "combat/dismember_03.ogg",
+  "lufs_m_max": -15.874560464759982,
+  "l_small": -16.093135632362387,
+  "delta_small_db": 0.21857516760240436,
+  "below150_pct": 3.6439363397401787
+ },
+ {
+  "event": "hive.ambient_deep",
+  "file": "hive/amb_deep.ogg",
+  "lufs_m_max": -21.733872032175096,
+  "l_small": -21.948931178085918,
+  "delta_small_db": 0.21505914591082131,
+  "below150_pct": 14.743817196988461
+ },
+ {
+  "event": "combat.block_stab",
+  "file": "combat/combat_stab_01_bone.ogg",
+  "lufs_m_max": -19.036528751628783,
+  "l_small": -19.248929593102513,
+  "delta_small_db": 0.2124008414737304,
+  "below150_pct": 22.495992611746765
+ },
+ {
+  "event": "combat.dismember",
+  "file": "combat/dismember_04.ogg",
+  "lufs_m_max": -14.140901357612423,
+  "l_small": -14.347763765727324,
+  "delta_small_db": 0.2068624081149011,
+  "below150_pct": 3.3886624755651438
+ },
+ {
+  "event": "synapse_shock",
+  "file": "block/synapse_shock.ogg",
+  "lufs_m_max": -15.583152933997718,
+  "l_small": -15.789769837602591,
+  "delta_small_db": 0.20661690360487306,
+  "below150_pct": 5.816423809164397
+ },
+ {
+  "event": "hive.spawn_hurt",
+  "file": "hive/hive_spawn_hurt_02.ogg",
+  "lufs_m_max": -14.096449008058324,
+  "l_small": -14.298063226496494,
+  "delta_small_db": 0.20161421843816996,
+  "below150_pct": 0.10704049986561305
+ },
+ {
+  "event": "combat.dismember",
+  "file": "combat/dismember_05.ogg",
+  "lufs_m_max": -13.172178766093829,
+  "l_small": -13.369373162816716,
+  "delta_small_db": 0.19719439672288708,
+  "below150_pct": 3.1956557875097005
+ },
+ {
+  "event": "combat.dismember",
+  "file": "combat/dismember_02.ogg",
+  "lufs_m_max": -15.532770626345917,
+  "l_small": -15.728543761532075,
+  "delta_small_db": 0.19577313518615824,
+  "below150_pct": 3.0547587428313276
+ },
+ {
+  "event": "hive.spread",
+  "file": "hive/hive_spread_02_pulse.ogg",
+  "lufs_m_max": -20.906865032902694,
+  "l_small": -21.089960197421522,
+  "delta_small_db": 0.18309516451882857,
+  "below150_pct": 4.467727754741657
+ },
+ {
+  "event": "entity.infected_enderman.death",
+  "file": "entity/infected_enderman_death_01.ogg",
+  "lufs_m_max": -14.400485157306948,
+  "l_small": -14.580779255802033,
+  "delta_small_db": 0.18029409849508582,
+  "below150_pct": 7.031737312087099
+ },
+ {
+  "event": "hive.spawn_hurt",
+  "file": "hive/hive_spawn_hurt_04.ogg",
+  "lufs_m_max": -17.315120857677787,
+  "l_small": -17.49309201696327,
+  "delta_small_db": 0.1779711592854838,
+  "below150_pct": 0.028149669956751087
+ },
+ {
+  "event": "hive.spawn_hurt",
+  "file": "hive/hive_spawn_hurt_01.ogg",
+  "lufs_m_max": -14.462340012048372,
+  "l_small": -14.63738346331364,
+  "delta_small_db": 0.17504345126526744,
+  "below150_pct": 0.12816525012895297
+ },
+ {
+  "event": "hive.spawn_hurt",
+  "file": "hive/hive_spawn_hurt_03.ogg",
+  "lufs_m_max": -14.751645978190947,
+  "l_small": -14.925047261912814,
+  "delta_small_db": 0.17340128372186747,
+  "below150_pct": 0.7767669757666317
+ },
+ {
+  "event": "combat.dismember",
+  "file": "combat/dismember_01.ogg",
+  "lufs_m_max": -13.638203192887163,
+  "l_small": -13.808846544736703,
+  "delta_small_db": 0.17064335184953983,
+  "below150_pct": 2.73314446504134
+ },
+ {
+  "event": "hive.ambient",
+  "file": "amb/hive_ambient_01.ogg",
+  "lufs_m_max": -16.386101984713612,
+  "l_small": -16.543752236959737,
+  "delta_small_db": 0.15765025224612472,
+  "below150_pct": 32.10721869042146
+ },
+ {
+  "event": "hive.spawn_skeleton_bonecrack",
+  "file": "hive/spawn_skeleton_bonecrack_02.ogg",
+  "lufs_m_max": -20.098268384575817,
+  "l_small": -20.23767362408346,
+  "delta_small_db": 0.13940523950764216,
+  "below150_pct": 3.348694110908134
+ },
+ {
+  "event": "hive.spawn_creeper_detonate",
+  "file": "hive/spawn_creeper_detonate_02.ogg",
+  "lufs_m_max": -11.378830588711534,
+  "l_small": -11.515372324314173,
+  "delta_small_db": 0.1365417356026395,
+  "below150_pct": 10.49738703261023
+ },
+ {
+  "event": "hive.spawn_creeper_detonate",
+  "file": "hive/spawn_creeper_detonate_01.ogg",
+  "lufs_m_max": -11.219507356643978,
+  "l_small": -11.353030485106226,
+  "delta_small_db": 0.13352312846224734,
+  "below150_pct": 13.243700277010682
+ },
+ {
+  "event": "hive.ambient_close",
+  "file": "amb/hive_ambient_close_01.ogg",
+  "lufs_m_max": -15.0603438726626,
+  "l_small": -15.187944423837022,
+  "delta_small_db": 0.1276005511744227,
+  "below150_pct": 32.21665898038171
+ },
+ {
+  "event": "hive.ambient_close",
+  "file": "amb/hive_ambient_close_02.ogg",
+  "lufs_m_max": -13.447810733656295,
+  "l_small": -13.572145287689862,
+  "delta_small_db": 0.12433455403356675,
+  "below150_pct": 34.128247833093134
+ },
+ {
+  "event": "hive.ambient",
+  "file": "amb/hive_ambient_02.ogg",
+  "lufs_m_max": -15.02252337742524,
+  "l_small": -15.146375253106404,
+  "delta_small_db": 0.12385187568116507,
+  "below150_pct": 36.89468834529598
+ },
+ {
+  "event": "combat.flesh_hit",
+  "file": "combat/combat_flesh_hit_03.ogg",
+  "lufs_m_max": -23.4478015551346,
+  "l_small": -23.570865711461913,
+  "delta_small_db": 0.12306415632731316,
+  "below150_pct": 3.0922011761309838
+ },
+ {
+  "event": "hive.spawn_skeleton_bonecrack",
+  "file": "hive/spawn_skeleton_bonecrack_01.ogg",
+  "lufs_m_max": -20.475814955690673,
+  "l_small": -20.598399172952316,
+  "delta_small_db": 0.12258421726164315,
+  "below150_pct": 3.326937505630954
+ },
+ {
+  "event": "hive.alarm",
+  "file": "block/hive_alarm.ogg",
+  "lufs_m_max": -14.027855112086257,
+  "l_small": -14.131875490329616,
+  "delta_small_db": 0.10402037824335864,
+  "below150_pct": 4.047623127010076
+ },
+ {
+  "event": "hive.amalgam_breath",
+  "file": "hive/amalgam_breath_02.ogg",
+  "lufs_m_max": -17.472689928809686,
+  "l_small": -17.574497168415352,
+  "delta_small_db": 0.10180723960566596,
+  "below150_pct": 5.679407597786975
+ },
+ {
+  "event": "entity.infected_slime.ambient",
+  "file": "entity/infected_slime_ambient_01.ogg",
+  "lufs_m_max": -18.900140180121138,
+  "l_small": -18.99855525694322,
+  "delta_small_db": 0.09841507682208217,
+  "below150_pct": 3.5374585398545006
+ },
+ {
+  "event": "entity.infected_slime.attack",
+  "file": "entity/infected_slime_attack_01.ogg",
+  "lufs_m_max": -14.300313442518057,
+  "l_small": -14.39514276585958,
+  "delta_small_db": 0.09482932334152316,
+  "below150_pct": 3.2948526136031075
+ },
+ {
+  "event": "entity.infected_pillager.death",
+  "file": "entity/infected_pillager_death_01.ogg",
+  "lufs_m_max": -13.98978165259099,
+  "l_small": -14.076871385628374,
+  "delta_small_db": 0.08708973303738432,
+  "below150_pct": 2.2774776146013767
+ },
+ {
+  "event": "hive.spawn_skeleton_whip",
+  "file": "hive/spawn_skeleton_whip_01.ogg",
+  "lufs_m_max": -14.246726241458894,
+  "l_small": -14.332890816874333,
+  "delta_small_db": 0.0861645754154381,
+  "below150_pct": 0.22971333334733207
+ },
+ {
+  "event": "entity.infected_slime.death",
+  "file": "entity/infected_slime_death_01.ogg",
+  "lufs_m_max": -14.278789192039001,
+  "l_small": -14.364895307091727,
+  "delta_small_db": 0.08610611505272558,
+  "below150_pct": 2.0240438311705082
+ },
+ {
+  "event": "entity.infected_pillager.ambient",
+  "file": "entity/infected_pillager_ambient_01.ogg",
+  "lufs_m_max": -20.729491567373103,
+  "l_small": -20.811697889626235,
+  "delta_small_db": 0.08220632225313196,
+  "below150_pct": 2.1484208899214976
+ },
+ {
+  "event": "entity.infected_enderman.attack",
+  "file": "entity/infected_enderman_attack_01.ogg",
+  "lufs_m_max": -15.184229243932604,
+  "l_small": -15.264863626827829,
+  "delta_small_db": 0.08063438289522473,
+  "below150_pct": 2.9566727452407897
+ },
+ {
+  "event": "entity.infected_pillager.hurt",
+  "file": "entity/infected_pillager_hurt_01.ogg",
+  "lufs_m_max": -18.419232534045282,
+  "l_small": -18.497145117335773,
+  "delta_small_db": 0.077912583290491,
+  "below150_pct": 2.1324587780717748
+ },
+ {
+  "event": "hive.ambient_core",
+  "file": "hive/amb_core.ogg",
+  "lufs_m_max": -24.784329209312606,
+  "l_small": -24.862191342087694,
+  "delta_small_db": 0.07786213277508836,
+  "below150_pct": 8.033002260335206
+ },
+ {
+  "event": "entity.infected_pillager.attack",
+  "file": "entity/infected_pillager_attack_01.ogg",
+  "lufs_m_max": -15.820520725517516,
+  "l_small": -15.896836588796015,
+  "delta_small_db": 0.0763158632784986,
+  "below150_pct": 2.0193401397642314
+ },
+ {
+  "event": "hive.ambient_threshold",
+  "file": "hive/amb_threshold.ogg",
+  "lufs_m_max": -19.02167587345051,
+  "l_small": -19.09542219882925,
+  "delta_small_db": 0.07374632537874248,
+  "below150_pct": 18.038213677307926
+ },
+ {
+  "event": "hive.amalgam_breath",
+  "file": "hive/amalgam_breath_01.ogg",
+  "lufs_m_max": -17.225718149738963,
+  "l_small": -17.295749663627813,
+  "delta_small_db": 0.07003151388884987,
+  "below150_pct": 4.768612278368698
+ },
+ {
+  "event": "entity.infected_vindicator.death",
+  "file": "entity/infected_vindicator_death_01.ogg",
+  "lufs_m_max": -13.639731697956822,
+  "l_small": -13.704660225172084,
+  "delta_small_db": 0.06492852721526177,
+  "below150_pct": 1.0958485145446282
+ },
+ {
+  "event": "entity.infected_ravager.death",
+  "file": "entity/infected_ravager_death_01.ogg",
+  "lufs_m_max": -13.686101472900054,
+  "l_small": -13.749043791371994,
+  "delta_small_db": 0.06294231847193998,
+  "below150_pct": 1.780895885718146
+ },
+ {
+  "event": "entity.infected_vindicator.hurt",
+  "file": "entity/infected_vindicator_hurt_01.ogg",
+  "lufs_m_max": -17.540364997988615,
+  "l_small": -17.60152688063889,
+  "delta_small_db": 0.06116188265027489,
+  "below150_pct": 0.9110647047219566
+ },
+ {
+  "event": "entity.infected_vindicator.ambient",
+  "file": "entity/infected_vindicator_ambient_01.ogg",
+  "lufs_m_max": -20.406004730341785,
+  "l_small": -20.466675679189038,
+  "delta_small_db": 0.060670948847253214,
+  "below150_pct": 0.9236935180401049
+ },
+ {
+  "event": "entity.infected_vindicator.attack",
+  "file": "entity/infected_vindicator_attack_01.ogg",
+  "lufs_m_max": -15.482158585351998,
+  "l_small": -15.542584880952026,
+  "delta_small_db": 0.06042629560002766,
+  "below150_pct": 0.9090862013839783
+ },
+ {
+  "event": "entity.infected_ravager.ambient",
+  "file": "entity/infected_ravager_ambient_01.ogg",
+  "lufs_m_max": -19.233533435333985,
+  "l_small": -19.292221445837875,
+  "delta_small_db": 0.05868801050388939,
+  "below150_pct": 1.4378482949839775
+ },
+ {
+  "event": "entity.infected_witch.death",
+  "file": "entity/infected_witch_death_01.ogg",
+  "lufs_m_max": -15.344509106163882,
+  "l_small": -15.401448838866424,
+  "delta_small_db": 0.056939732702542045,
+  "below150_pct": 1.319555438269053
+ },
+ {
+  "event": "entity.infected_witch.ambient",
+  "file": "entity/infected_witch_ambient_01.ogg",
+  "lufs_m_max": -20.50888629356862,
+  "l_small": -20.565464485772974,
+  "delta_small_db": 0.05657819220435556,
+  "below150_pct": 0.8196059430674222
+ },
+ {
+  "event": "entity.infected_ravager.attack",
+  "file": "entity/infected_ravager_attack_01.ogg",
+  "lufs_m_max": -14.682240248589492,
+  "l_small": -14.738770315516893,
+  "delta_small_db": 0.056530066927400924,
+  "below150_pct": 1.4597566554623502
+ },
+ {
+  "event": "entity.infected_witch.attack",
+  "file": "entity/infected_witch_attack_01.ogg",
+  "lufs_m_max": -17.17756516107415,
+  "l_small": -17.234084433719726,
+  "delta_small_db": 0.05651927264557699,
+  "below150_pct": 0.8332831900907884
+ },
+ {
+  "event": "entity.infected_ravager.hurt",
+  "file": "entity/infected_ravager_hurt_01.ogg",
+  "lufs_m_max": -16.61825282998992,
+  "l_small": -16.67346189679303,
+  "delta_small_db": 0.05520906680310844,
+  "below150_pct": 1.7915330688291722
+ },
+ {
+  "event": "entity.infected_witch.hurt",
+  "file": "entity/infected_witch_hurt_01.ogg",
+  "lufs_m_max": -18.06056002470171,
+  "l_small": -18.115241434751056,
+  "delta_small_db": 0.05468141004934424,
+  "below150_pct": 0.8209368428111148
+ },
+ {
+  "event": "hive.spawn_skeleton_whip",
+  "file": "hive/spawn_skeleton_whip_03.ogg",
+  "lufs_m_max": -13.695025433824362,
+  "l_small": -13.742486710391942,
+  "delta_small_db": 0.0474612765675797,
+  "below150_pct": 0.14805249674196794
+ },
+ {
+  "event": "entity.infected_enderman.hurt",
+  "file": "entity/infected_enderman_hurt_01.ogg",
+  "lufs_m_max": -16.75245289731605,
+  "l_small": -16.799828612499077,
+  "delta_small_db": 0.0473757151830263,
+  "below150_pct": 1.0416615057749659
+ },
+ {
+  "event": "entity.infected_slime.hurt",
+  "file": "entity/infected_slime_hurt_01.ogg",
+  "lufs_m_max": -16.959402431328282,
+  "l_small": -17.001796166200204,
+  "delta_small_db": 0.042393734871922106,
+  "below150_pct": 2.293608172450453
+ },
+ {
+  "event": "pustule_burst",
+  "file": "block/pustule_burst.ogg",
+  "lufs_m_max": -13.613492705333165,
+  "l_small": -13.646427436569507,
+  "delta_small_db": 0.03293473123634172,
+  "below150_pct": 0.19941795167569518
+ },
+ {
+  "event": "combat.armor_deflect",
+  "file": "combat/combat_deflect_05_parry.ogg",
+  "lufs_m_max": -18.922645257919125,
+  "l_small": -18.950638564863173,
+  "delta_small_db": 0.027993306944047447,
+  "below150_pct": 0.1367074118336113
+ },
+ {
+  "event": "entity.dart.hit",
+  "file": "item/dart_hit.ogg",
+  "lufs_m_max": -16.294989888297163,
+  "l_small": -16.322246075366436,
+  "delta_small_db": 0.027256187069273352,
+  "below150_pct": 0.06613742600795969
+ },
+ {
+  "event": "hive.eye_screech",
+  "file": "block/hive_eye_screech.ogg",
+  "lufs_m_max": -12.66715991409428,
+  "l_small": -12.69356019017605,
+  "delta_small_db": 0.026400276081771423,
+  "below150_pct": 0.1369779618871723
+ },
+ {
+  "event": "hive.spawn_skeleton_whip",
+  "file": "hive/spawn_skeleton_whip_02.ogg",
+  "lufs_m_max": -15.392369549078163,
+  "l_small": -15.417583821577818,
+  "delta_small_db": 0.02521427249965491,
+  "below150_pct": 0.036059060858563335
+ },
+ {
+  "event": "hive.spawn_skeleton_blade",
+  "file": "hive/spawn_skeleton_blade_02.ogg",
+  "lufs_m_max": -12.51763389558792,
+  "l_small": -12.541978749452786,
+  "delta_small_db": 0.024344853864866067,
+  "below150_pct": 0.11965972367643467
+ },
+ {
+  "event": "entity.infected_evoker.death",
+  "file": "entity/infected_evoker_death_01.ogg",
+  "lufs_m_max": -13.600482035494972,
+  "l_small": -13.617936558801711,
+  "delta_small_db": 0.017454523306739134,
+  "below150_pct": 0.5105001499238042
+ },
+ {
+  "event": "entity.infected_evoker.attack",
+  "file": "entity/infected_evoker_attack_01.ogg",
+  "lufs_m_max": -16.197392494353384,
+  "l_small": -16.214071187089907,
+  "delta_small_db": 0.016678692736523004,
+  "below150_pct": 0.24297838698161028
+ },
+ {
+  "event": "entity.infected_evoker.hurt",
+  "file": "entity/infected_evoker_hurt_01.ogg",
+  "lufs_m_max": -17.172353432708096,
+  "l_small": -17.188649188461515,
+  "delta_small_db": 0.01629575575341846,
+  "below150_pct": 0.22296195499348992
+ },
+ {
+  "event": "entity.infected_evoker.ambient",
+  "file": "entity/infected_evoker_ambient_01.ogg",
+  "lufs_m_max": -19.648610517017087,
+  "l_small": -19.664373232778438,
+  "delta_small_db": 0.01576271576135113,
+  "below150_pct": 0.2190293407766806
+ },
+ {
+  "event": "combat.armor_deflect",
+  "file": "combat/combat_deflect_01_chitin.ogg",
+  "lufs_m_max": -19.6619797978743,
+  "l_small": -19.677700624480828,
+  "delta_small_db": 0.01572082660652896,
+  "below150_pct": 0.18209918096111852
+ },
+ {
+  "event": "hive.spawn_skeleton_blade",
+  "file": "hive/spawn_skeleton_blade_03.ogg",
+  "lufs_m_max": -12.403776084236867,
+  "l_small": -12.418006530940138,
+  "delta_small_db": 0.014230446703271227,
+  "below150_pct": 0.2136276201139902
+ },
+ {
+  "event": "hive.spawn_skeleton_blade",
+  "file": "hive/spawn_skeleton_blade_01.ogg",
+  "lufs_m_max": -13.123489477751539,
+  "l_small": -13.136602544912067,
+  "delta_small_db": 0.013113067160528402,
+  "below150_pct": 0.2502387148400396
+ },
+ {
+  "event": "phantom_creeper",
+  "file": "hallucination/phantom_creeper.ogg",
+  "lufs_m_max": -13.438043531017396,
+  "l_small": -13.44994174658285,
+  "delta_small_db": 0.011898215565453896,
+  "below150_pct": 0.49048397329775806
+ },
+ {
+  "event": "item.purifier.ignite",
+  "file": "item/purifier_ignite.ogg",
+  "lufs_m_max": -13.853768086371549,
+  "l_small": -13.86432114649003,
+  "delta_small_db": 0.010553060118480673,
+  "below150_pct": 0.0869674929257637
+ },
+ {
+  "event": "combat.armor_deflect",
+  "file": "combat/combat_deflect_03_metal.ogg",
+  "lufs_m_max": -19.01640667680399,
+  "l_small": -19.026827492982555,
+  "delta_small_db": 0.010420816178566383,
+  "below150_pct": 0.21251459899578207
+ },
+ {
+  "event": "synapse_rupture",
+  "file": "block/synapse_rupture.ogg",
+  "lufs_m_max": -14.070057084730607,
+  "l_small": -14.079873562500806,
+  "delta_small_db": 0.009816477770199228,
+  "below150_pct": 0.0193351631816805
+ },
+ {
+  "event": "item.bone_scythe.hit",
+  "file": "combat/bone_scythe_hit_01.ogg",
+  "lufs_m_max": -19.0093517991931,
+  "l_small": -19.01537704769651,
+  "delta_small_db": 0.006025248503409131,
+  "below150_pct": 0.05463583981193307
+ },
+ {
+  "event": "combat.armor_deflect",
+  "file": "combat/combat_deflect_04_glance.ogg",
+  "lufs_m_max": -19.226048465086304,
+  "l_small": -19.23170612386538,
+  "delta_small_db": 0.005657658779075092,
+  "below150_pct": 0.05121633261072872
+ },
+ {
+  "event": "entity.pustule_grenade.throw",
+  "file": "entity/pustule_grenade_throw_01.ogg",
+  "lufs_m_max": -15.543104695882334,
+  "l_small": -15.547546222036322,
+  "delta_small_db": 0.0044415261539878514,
+  "below150_pct": 0.0172424259388972
+ },
+ {
+  "event": "organic_creak",
+  "file": "entity/organic_creak.ogg",
+  "lufs_m_max": -20.74192002516129,
+  "l_small": -20.746318195066614,
+  "delta_small_db": 0.004398169905325489,
+  "below150_pct": 0.006537215554572027
+ },
+ {
+  "event": "combat.armor_deflect",
+  "file": "combat/combat_deflect_02_bone.ogg",
+  "lufs_m_max": -18.540630721348048,
+  "l_small": -18.54495612045209,
+  "delta_small_db": 0.004325399104040173,
+  "below150_pct": 0.12058448310066776
+ },
+ {
+  "event": "hive.ambient_surface",
+  "file": "hive/amb_surface.ogg",
+  "lufs_m_max": -24.37306677142355,
+  "l_small": -24.37690278804656,
+  "delta_small_db": 0.0038360166230120285,
+  "below150_pct": 2.2326989027974595
+ },
+ {
+  "event": "item.purification_vial.break",
+  "file": "item/purification_vial_break_01.ogg",
+  "lufs_m_max": -13.07903570254515,
+  "l_small": -13.082476254287743,
+  "delta_small_db": 0.0034405517425923904,
+  "below150_pct": 0.011915140310423757
+ },
+ {
+  "event": "item.ossified_scythe.swing",
+  "file": "combat/ossified_scythe_swing_01.ogg",
+  "lufs_m_max": -13.839614045361785,
+  "l_small": -13.842054247092232,
+  "delta_small_db": 0.0024402017304474555,
+  "below150_pct": 0.010865608909238106
+ },
+ {
+  "event": "phantom_whisper",
+  "file": "hallucination/phantom_whisper.ogg",
+  "lufs_m_max": -23.77298678639288,
+  "l_small": -23.774952512757675,
+  "delta_small_db": 0.001965726364794307,
+  "below150_pct": 0.020324712080549045
+ },
+ {
+  "event": "acid_splash",
+  "file": "entity/acid_splash.ogg",
+  "lufs_m_max": -11.390410265446418,
+  "l_small": -11.391066586774222,
+  "delta_small_db": 0.0006563213278045765,
+  "below150_pct": 0.016008604886904556
+ },
+ {
+  "event": "hive.detail_bubbles",
+  "file": "hive/detail_bubbles_01.ogg",
+  "lufs_m_max": -17.85626493927062,
+  "l_small": -17.856721445422686,
+  "delta_small_db": 0.00045650615206582756,
+  "below150_pct": 0.04965648368584468
+ },
+ {
+  "event": "hive.detail_flow",
+  "file": "hive/detail_flow_01.ogg",
+  "lufs_m_max": -24.412003825376697,
+  "l_small": -24.412421162610826,
+  "delta_small_db": 0.0004173372341291781,
+  "below150_pct": 0.0015999407042220576
+ },
+ {
+  "event": "bone_deflect",
+  "file": "block/bone_deflect.ogg",
+  "lufs_m_max": -17.645057882243908,
+  "l_small": -17.64541518085144,
+  "delta_small_db": 0.0003572986075326412,
+  "below150_pct": 0.003404501711163229
+ },
+ {
+  "event": "hive.detail_creak",
+  "file": "hive/detail_creak_01.ogg",
+  "lufs_m_max": -15.997203762448512,
+  "l_small": -15.997493791868747,
+  "delta_small_db": 0.00029002942023481637,
+  "below150_pct": 0.0043106909515314915
+ },
+ {
+  "event": "hive.detail_scuttle",
+  "file": "hive/detail_scuttle_01.ogg",
+  "lufs_m_max": -17.355930558186593,
+  "l_small": -17.356218378372738,
+  "delta_small_db": 0.000287820186144927,
+  "below150_pct": 0.010598320428057056
+ },
+ {
+  "event": "hive.detail_membrane",
+  "file": "hive/detail_membrane_01.ogg",
+  "lufs_m_max": -17.646057683661258,
+  "l_small": -17.646324838248244,
+  "delta_small_db": 0.000267154586985896,
+  "below150_pct": 0.007017656230380105
+ },
+ {
+  "event": "hive.detail_flow",
+  "file": "hive/detail_flow_02.ogg",
+  "lufs_m_max": -18.64345686266945,
+  "l_small": -18.643690108007895,
+  "delta_small_db": 0.00023324533844615303,
+  "below150_pct": 0.002757126974105348
+ },
+ {
+  "event": "item.bone_scythe.swing",
+  "file": "combat/bone_scythe_swing_01.ogg",
+  "lufs_m_max": -15.651251203502902,
+  "l_small": -15.651446816217808,
+  "delta_small_db": 0.00019561271490609045,
+  "below150_pct": 0.008049667843687292
+ }
+]

@@ -1,0 +1,466 @@
+{
+ "generated": "2026-12-03",
+ "source": "тег v4.11.0 + Пакет 0 (03-sound/transfer/4110_p0), код из /tmp/p4110",
+ "events_total": 213,
+ "events_with_calls": 108,
+ "events_audible": 104,
+ "events_silent": {
+  "hive.zone_stinger_deep": "клиентский level.playSound(null, …) не играет (HiveAmbientSoundHandler:321)",
+  "hive.zone_stinger_intensify": "то же",
+  "hive.zone_stinger_release": "то же",
+  "phantom_creeper": "серверный обработчик HallucinationEvents.onPlayerTick не подписан (@SubscribeEvent нет)"
+ },
+ "events_no_calls": [
+  "entity.infected_blaze.ambient",
+  "entity.infected_blaze.attack",
+  "entity.infected_blaze.death",
+  "entity.infected_blaze.hurt",
+  "entity.infected_bogged.ambient",
+  "entity.infected_bogged.attack",
+  "entity.infected_bogged.death",
+  "entity.infected_bogged.hurt",
+  "entity.infected_breeze.ambient",
+  "entity.infected_breeze.attack",
+  "entity.infected_breeze.death",
+  "entity.infected_breeze.hurt",
+  "entity.infected_cave_spider.ambient",
+  "entity.infected_cave_spider.attack",
+  "entity.infected_cave_spider.death",
+  "entity.infected_cave_spider.hurt",
+  "entity.infected_creaking.ambient",
+  "entity.infected_creaking.attack",
+  "entity.infected_creaking.death",
+  "entity.infected_creaking.hurt",
+  "entity.infected_drowned.ambient",
+  "entity.infected_drowned.attack",
+  "entity.infected_drowned.death",
+  "entity.infected_drowned.hurt",
+  "entity.infected_elder_guardian.ambient",
+  "entity.infected_elder_guardian.attack",
+  "entity.infected_elder_guardian.death",
+  "entity.infected_elder_guardian.hurt",
+  "entity.infected_endermite.ambient",
+  "entity.infected_endermite.attack",
+  "entity.infected_endermite.death",
+  "entity.infected_endermite.hurt",
+  "entity.infected_ghast.ambient",
+  "entity.infected_ghast.attack",
+  "entity.infected_ghast.death",
+  "entity.infected_ghast.hurt",
+  "entity.infected_guardian.ambient",
+  "entity.infected_guardian.attack",
+  "entity.infected_guardian.death",
+  "entity.infected_guardian.hurt",
+  "entity.infected_hoglin.ambient",
+  "entity.infected_hoglin.attack",
+  "entity.infected_hoglin.death",
+  "entity.infected_hoglin.hurt",
+  "entity.infected_husk.ambient",
+  "entity.infected_husk.attack",
+  "entity.infected_husk.death",
+  "entity.infected_husk.hurt",
+  "entity.infected_illusioner.ambient",
+  "entity.infected_illusioner.attack",
+  "entity.infected_illusioner.death",
+  "entity.infected_illusioner.hurt",
+  "entity.infected_magma_cube.ambient",
+  "entity.infected_magma_cube.attack",
+  "entity.infected_magma_cube.death",
+  "entity.infected_magma_cube.hurt",
+  "entity.infected_phantom.ambient",
+  "entity.infected_phantom.attack",
+  "entity.infected_phantom.death",
+  "entity.infected_phantom.hurt",
+  "entity.infected_piglin.ambient",
+  "entity.infected_piglin.attack",
+  "entity.infected_piglin.death",
+  "entity.infected_piglin.hurt",
+  "entity.infected_piglin_brute.ambient",
+  "entity.infected_piglin_brute.attack",
+  "entity.infected_piglin_brute.death",
+  "entity.infected_piglin_brute.hurt",
+  "entity.infected_shulker.ambient",
+  "entity.infected_shulker.attack",
+  "entity.infected_shulker.death",
+  "entity.infected_shulker.hurt",
+  "entity.infected_silverfish.ambient",
+  "entity.infected_silverfish.attack",
+  "entity.infected_silverfish.death",
+  "entity.infected_silverfish.hurt",
+  "entity.infected_stray.ambient",
+  "entity.infected_stray.attack",
+  "entity.infected_stray.death",
+  "entity.infected_stray.hurt",
+  "entity.infected_vex.ambient",
+  "entity.infected_vex.attack",
+  "entity.infected_vex.death",
+  "entity.infected_vex.hurt",
+  "entity.infected_warden.ambient",
+  "entity.infected_warden.attack",
+  "entity.infected_warden.death",
+  "entity.infected_warden.hurt",
+  "entity.infected_wither.ambient",
+  "entity.infected_wither.attack",
+  "entity.infected_wither.death",
+  "entity.infected_wither.hurt",
+  "entity.infected_wither_skeleton.ambient",
+  "entity.infected_wither_skeleton.attack",
+  "entity.infected_wither_skeleton.death",
+  "entity.infected_wither_skeleton.hurt",
+  "entity.infected_zoglin.ambient",
+  "entity.infected_zoglin.attack",
+  "entity.infected_zoglin.death",
+  "entity.infected_zoglin.hurt",
+  "entity.infected_zombie_villager.ambient",
+  "entity.infected_zombie_villager.attack",
+  "entity.infected_zombie_villager.death",
+  "entity.infected_zombie_villager.hurt",
+  "flamethrower_fire"
+ ],
+ "entities_without_own_voice": {
+  "BiomassMaggotEntity": "нет getAmbientSound/getHurtSound/getDeathSound → ванильные entity.generic.hurt/death (человеческий голос)",
+  "BroodLarvaEntity": "то же",
+  "ParasiticTendrilEntity": "то же",
+  "HiveSentinelEntity": "то же; эмбиент — общий phantom_whisper",
+  "CerebralNexusEntity": "то же; звуков мода нет вовсе",
+  "InfectedSpiderEntity": "нет переопределений → ванильный голос паука"
+ },
+ "entities_sharing_one_voice": {
+  "InfectedZombieEntity": [
+   "hive.spawn_idle",
+   "hive.spawn_hurt",
+   "hive.spawn_death",
+   "hive.spawn_attack"
+  ],
+  "FleshbornEntity": [
+   "hive.spawn_idle",
+   "hive.spawn_hurt",
+   "hive.spawn_death",
+   "hive.spawn_attack"
+  ],
+  "InfectedCreeperEntity": [
+   "hive.spawn_idle",
+   "hive.spawn_hurt",
+   "hive.spawn_death"
+  ],
+  "CarnisSkystalkerEntity": [
+   "hive.spawn_hurt",
+   "hive.spawn_death",
+   "phantom_whisper"
+  ],
+  "InfectedSkeletonEntity": [
+   "hive.spawn_hurt",
+   "hive.spawn_death"
+  ]
+ },
+ "single_file_audible_events": [
+  "acid_splash",
+  "amalgamation_fuse",
+  "block.hive_membrane.place",
+  "block.hive_membrane.step",
+  "block.purifier_lamp.ignite",
+  "block.synapse_node.pulse",
+  "bone_deflect",
+  "creeper_rupture",
+  "digestor_churn",
+  "entity.dart.hit",
+  "entity.incubation_cyst.ambient",
+  "entity.incubation_cyst.rupture",
+  "entity.infected_enderman.ambient",
+  "entity.infected_enderman.attack",
+  "entity.infected_enderman.death",
+  "entity.infected_enderman.hurt",
+  "entity.infected_evoker.ambient",
+  "entity.infected_evoker.attack",
+  "entity.infected_evoker.death",
+  "entity.infected_evoker.hurt",
+  "entity.infected_pillager.ambient",
+  "entity.infected_pillager.attack",
+  "entity.infected_pillager.death",
+  "entity.infected_pillager.hurt",
+  "entity.infected_ravager.ambient",
+  "entity.infected_ravager.attack",
+  "entity.infected_ravager.death",
+  "entity.infected_ravager.hurt",
+  "entity.infected_slime.ambient",
+  "entity.infected_slime.attack",
+  "entity.infected_slime.death",
+  "entity.infected_slime.hurt",
+  "entity.infected_vindicator.ambient",
+  "entity.infected_vindicator.attack",
+  "entity.infected_vindicator.death",
+  "entity.infected_vindicator.hurt",
+  "entity.infected_witch.ambient",
+  "entity.infected_witch.attack",
+  "entity.infected_witch.death",
+  "entity.infected_witch.hurt",
+  "entity.pustule_grenade.impact",
+  "entity.pustule_grenade.throw",
+  "entity.sinew_shield.block",
+  "flesh_amalgam_death",
+  "flesh_amalgam_hurt",
+  "heartbeat_loop",
+  "hive.alarm",
+  "hive.ambient_core",
+  "hive.ambient_deep",
+  "hive.ambient_surface",
+  "hive.ambient_threshold",
+  "hive.ambient_tonal_stinger",
+  "hive.detail_bubbles",
+  "hive.detail_creak",
+  "hive.detail_membrane",
+  "hive.detail_scuttle",
+  "hive.eye_screech",
+  "hive.heartbeat",
+  "item.bone_scythe.hit",
+  "item.bone_scythe.swing",
+  "item.inoculator.fire",
+  "item.ossified_scythe.hit",
+  "item.ossified_scythe.swing",
+  "item.purification_vial.break",
+  "item.purifier.ignite",
+  "item.purifier.loop",
+  "organic_creak",
+  "phantom_footsteps",
+  "phantom_whisper",
+  "pulsing_heart_beat",
+  "pustule_burst",
+  "synapse_rupture",
+  "synapse_shock"
+ ],
+ "no_variation_events": [
+  "amalgamation_fuse",
+  "block.purifier_lamp.ignite",
+  "block.synapse_node.pulse",
+  "bone_deflect",
+  "creeper_rupture",
+  "entity.incubation_cyst.ambient",
+  "entity.incubation_cyst.rupture",
+  "entity.pustule_grenade.impact",
+  "entity.pustule_grenade.throw",
+  "entity.sinew_shield.block",
+  "heartbeat_loop",
+  "hive.ambient_tonal_stinger",
+  "hive.detail_bubbles",
+  "hive.detail_creak",
+  "hive.detail_membrane",
+  "hive.detail_scuttle",
+  "hive.eye_screech",
+  "hive.heartbeat",
+  "item.bone_scythe.hit",
+  "item.bone_scythe.swing",
+  "item.inoculator.fire",
+  "item.ossified_scythe.hit",
+  "item.ossified_scythe.swing",
+  "item.purification_vial.break",
+  "item.purifier.ignite",
+  "phantom_footsteps",
+  "pustule_burst",
+  "synapse_rupture",
+  "synapse_shock"
+ ],
+ "small_speaker_loss_gt3db": [
+  {
+   "event": "hive.heartbeat",
+   "file": "block/hive_heartbeat.ogg",
+   "delta_small_db": 7.3,
+   "below150_pct": 91.1
+  },
+  {
+   "event": "block.synapse_node.pulse",
+   "file": "block/synapse_node_pulse_01.ogg",
+   "delta_small_db": 7.2,
+   "below150_pct": 90.3
+  },
+  {
+   "event": "hive.spawn_death",
+   "file": "hive/hive_spawn_death_02.ogg",
+   "delta_small_db": 6.0,
+   "below150_pct": 84.5
+  },
+  {
+   "event": "hive.zone_stinger_release",
+   "file": "hive/zone_stinger_release.ogg",
+   "delta_small_db": 5.7,
+   "below150_pct": 86.0
+  },
+  {
+   "event": "hive.spawn_death",
+   "file": "hive/hive_spawn_death_01.ogg",
+   "delta_small_db": 5.7,
+   "below150_pct": 86.8
+  },
+  {
+   "event": "hive.spawn_death",
+   "file": "hive/hive_spawn_death_04.ogg",
+   "delta_small_db": 5.2,
+   "below150_pct": 88.3
+  },
+  {
+   "event": "hive.zone_stinger_deep",
+   "file": "hive/zone_stinger_deep.ogg",
+   "delta_small_db": 5.1,
+   "below150_pct": 87.7
+  },
+  {
+   "event": "hive.spawn_death",
+   "file": "hive/hive_spawn_death_03.ogg",
+   "delta_small_db": 5.0,
+   "below150_pct": 87.2
+  },
+  {
+   "event": "hive.amalgam_slam",
+   "file": "hive/amalgam_slam_01.ogg",
+   "delta_small_db": 4.2,
+   "below150_pct": 79.4
+  },
+  {
+   "event": "hive.spawn_hurt_critical",
+   "file": "hive/hive_spawn_hurt_critical_01.ogg",
+   "delta_small_db": 4.1,
+   "below150_pct": 68.8
+  },
+  {
+   "event": "hive.zone_stinger_intensify",
+   "file": "hive/zone_stinger_intensify.ogg",
+   "delta_small_db": 4.0,
+   "below150_pct": 65.2
+  },
+  {
+   "event": "digestor_churn",
+   "file": "block/digestor_churn.ogg",
+   "delta_small_db": 3.8,
+   "below150_pct": 67.0
+  },
+  {
+   "event": "hive.amalgam_slam",
+   "file": "hive/amalgam_slam_02.ogg",
+   "delta_small_db": 3.7,
+   "below150_pct": 75.4
+  },
+  {
+   "event": "hive.spawn_attack",
+   "file": "hive/hive_spawn_attack_01.ogg",
+   "delta_small_db": 3.6,
+   "below150_pct": 65.3
+  },
+  {
+   "event": "hive.spawn_attack",
+   "file": "hive/hive_spawn_attack_03.ogg",
+   "delta_small_db": 3.6,
+   "below150_pct": 67.4
+  },
+  {
+   "event": "hive.spawn_attack",
+   "file": "hive/hive_spawn_attack_02.ogg",
+   "delta_small_db": 3.5,
+   "below150_pct": 67.4
+  },
+  {
+   "event": "hive.spawn_attack",
+   "file": "hive/hive_spawn_attack_04.ogg",
+   "delta_small_db": 3.5,
+   "below150_pct": 66.7
+  },
+  {
+   "event": "combat.flesh_hit_deep",
+   "file": "combat/combat_flesh_hit_deep_01_axe.ogg",
+   "delta_small_db": 3.4,
+   "below150_pct": 58.1
+  },
+  {
+   "event": "hive.ambient_tonal_stinger",
+   "file": "amb/hive_ambient_tonal_stinger.ogg",
+   "delta_small_db": 3.2,
+   "below150_pct": 67.2
+  }
+ ],
+ "below150_gt50pct_count": 27,
+ "ingame_files": 172,
+ "stream_entries": [
+  {
+   "event": "item.purifier.loop",
+   "file": "item/purifier_loop.ogg"
+  },
+  {
+   "event": "heartbeat_loop",
+   "file": "block/heartbeat_loop.ogg"
+  },
+  {
+   "event": "hive.ambient",
+   "file": "amb/hive_ambient_01.ogg"
+  },
+  {
+   "event": "hive.ambient",
+   "file": "amb/hive_ambient_02.ogg"
+  },
+  {
+   "event": "hive.ambient",
+   "file": "amb/hive_ambient_03.ogg"
+  },
+  {
+   "event": "hive.ambient_close",
+   "file": "amb/hive_ambient_close_01.ogg"
+  },
+  {
+   "event": "hive.ambient_close",
+   "file": "amb/hive_ambient_close_02.ogg"
+  },
+  {
+   "event": "hive.ambient_surface",
+   "file": "hive/amb_surface.ogg"
+  },
+  {
+   "event": "hive.ambient_deep",
+   "file": "hive/amb_deep.ogg"
+  },
+  {
+   "event": "hive.ambient_core",
+   "file": "hive/amb_core.ogg"
+  },
+  {
+   "event": "hive.ambient_threshold",
+   "file": "hive/amb_threshold.ogg"
+  },
+  {
+   "event": "block.synapse_node.pulse",
+   "file": "block/synapse_node_pulse_01.ogg"
+  },
+  {
+   "event": "entity.incubation_cyst.ambient",
+   "file": "entity/incubation_cyst_ambient_01.ogg"
+  }
+ ],
+ "reserve": {
+  "events": 104,
+  "files": 104,
+  "mob_sets": [
+   "infected_blaze",
+   "infected_bogged",
+   "infected_breeze",
+   "infected_cave_spider",
+   "infected_creaking",
+   "infected_drowned",
+   "infected_elder_guardian",
+   "infected_endermite",
+   "infected_ghast",
+   "infected_guardian",
+   "infected_hoglin",
+   "infected_husk",
+   "infected_illusioner",
+   "infected_magma_cube",
+   "infected_phantom",
+   "infected_piglin",
+   "infected_piglin_brute",
+   "infected_shulker",
+   "infected_silverfish",
+   "infected_stray",
+   "infected_vex",
+   "infected_warden",
+   "infected_wither",
+   "infected_wither_skeleton",
+   "infected_zoglin",
+   "infected_zombie_villager"
+  ]
+ }
+}
