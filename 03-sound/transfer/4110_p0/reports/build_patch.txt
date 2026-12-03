@@ -1,0 +1,8 @@
+# cmd: python3 scripts/build_patch.py --ref /tmp/p4110 --cyst <edge fix> --out <package_patch>
+# date: 2026-12-03T20:48:40Z
+patch written to /tmp/pkg0/repro/package_patch
+  ModSounds.java  src/main/java/com/carnis/mod/init/ModSounds.java
+  sounds.json     src/main/resources/assets/carnis/sounds.json
+  lang en_us      src/generated/resources/assets/carnis/lang/en_us.json
+  lang ru_ru      src/generated/resources/assets/carnis/lang/ru_ru.json
+  audio           src/main/resources/assets/carnis/sounds/entity/incubation_cyst_ambient_01.ogg

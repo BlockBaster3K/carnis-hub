@@ -1,0 +1,11 @@
+# cmd: python3 tools/sounds_json_semantic.py /tmp/pkg0/out/project-4.11.0-p0.zip --prev /tmp/project-4.11.0-clean.zip
+# cwd: /tmp/c4110
+# date: 2026-12-03T20:47:50Z
+Смысловая проверка sounds.json (S17/T-3202)
+  было событий: 214, стало: 213
+
+ВНЕ S17 (1):
+  ✗ событие УДАЛЕНО: flesh_amalgam_ambient
+
+ИТОГ: ЕСТЬ РАСХОЖДЕНИЯ — правка sounds.json выходит за S17
+# exit: 2

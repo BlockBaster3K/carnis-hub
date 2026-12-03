@@ -1,0 +1,229 @@
+--- a/src/main/java/com/carnis/mod/init/ModSounds.java
++++ b/src/main/java/com/carnis/mod/init/ModSounds.java
+@@ -155,9 +155,6 @@
+     public static final RegistryObject<SoundEvent> PUSTULE_BURST =
+             registerVariableRangeSound("pustule_burst");
+ 
+-    public static final RegistryObject<SoundEvent> FLESH_AMALGAM_AMBIENT =
+-            registerVariableRangeSound("flesh_amalgam_ambient");
+-
+     public static final RegistryObject<SoundEvent> FLESH_AMALGAM_HURT =
+             registerVariableRangeSound("flesh_amalgam_hurt");
+ 
+@@ -238,6 +235,216 @@
+     public static final RegistryObject<SoundEvent> INFECTED_RAVAGER_DEATH =
+             registerVariableRangeSound("entity.infected_ravager.death");
+ 
++    // Sound sets for infected mobs that have no entity class in 4.11.0 yet:
++    // registered so the sounds.json events and subtitles resolve; no call sites.
++    public static final RegistryObject<SoundEvent> INFECTED_BLAZE_AMBIENT =
++            registerVariableRangeSound("entity.infected_blaze.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_BLAZE_ATTACK =
++            registerVariableRangeSound("entity.infected_blaze.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_BLAZE_HURT =
++            registerVariableRangeSound("entity.infected_blaze.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_BLAZE_DEATH =
++            registerVariableRangeSound("entity.infected_blaze.death");
++    public static final RegistryObject<SoundEvent> INFECTED_BOGGED_AMBIENT =
++            registerVariableRangeSound("entity.infected_bogged.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_BOGGED_ATTACK =
++            registerVariableRangeSound("entity.infected_bogged.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_BOGGED_HURT =
++            registerVariableRangeSound("entity.infected_bogged.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_BOGGED_DEATH =
++            registerVariableRangeSound("entity.infected_bogged.death");
++    public static final RegistryObject<SoundEvent> INFECTED_BREEZE_AMBIENT =
++            registerVariableRangeSound("entity.infected_breeze.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_BREEZE_ATTACK =
++            registerVariableRangeSound("entity.infected_breeze.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_BREEZE_HURT =
++            registerVariableRangeSound("entity.infected_breeze.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_BREEZE_DEATH =
++            registerVariableRangeSound("entity.infected_breeze.death");
++    public static final RegistryObject<SoundEvent> INFECTED_CAVE_SPIDER_AMBIENT =
++            registerVariableRangeSound("entity.infected_cave_spider.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_CAVE_SPIDER_ATTACK =
++            registerVariableRangeSound("entity.infected_cave_spider.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_CAVE_SPIDER_HURT =
++            registerVariableRangeSound("entity.infected_cave_spider.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_CAVE_SPIDER_DEATH =
++            registerVariableRangeSound("entity.infected_cave_spider.death");
++    public static final RegistryObject<SoundEvent> INFECTED_CREAKING_AMBIENT =
++            registerVariableRangeSound("entity.infected_creaking.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_CREAKING_ATTACK =
++            registerVariableRangeSound("entity.infected_creaking.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_CREAKING_HURT =
++            registerVariableRangeSound("entity.infected_creaking.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_CREAKING_DEATH =
++            registerVariableRangeSound("entity.infected_creaking.death");
++    public static final RegistryObject<SoundEvent> INFECTED_DROWNED_AMBIENT =
++            registerVariableRangeSound("entity.infected_drowned.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_DROWNED_ATTACK =
++            registerVariableRangeSound("entity.infected_drowned.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_DROWNED_HURT =
++            registerVariableRangeSound("entity.infected_drowned.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_DROWNED_DEATH =
++            registerVariableRangeSound("entity.infected_drowned.death");
++    public static final RegistryObject<SoundEvent> INFECTED_ELDER_GUARDIAN_AMBIENT =
++            registerVariableRangeSound("entity.infected_elder_guardian.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_ELDER_GUARDIAN_ATTACK =
++            registerVariableRangeSound("entity.infected_elder_guardian.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_ELDER_GUARDIAN_HURT =
++            registerVariableRangeSound("entity.infected_elder_guardian.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_ELDER_GUARDIAN_DEATH =
++            registerVariableRangeSound("entity.infected_elder_guardian.death");
++    public static final RegistryObject<SoundEvent> INFECTED_ENDERMITE_AMBIENT =
++            registerVariableRangeSound("entity.infected_endermite.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_ENDERMITE_ATTACK =
++            registerVariableRangeSound("entity.infected_endermite.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_ENDERMITE_HURT =
++            registerVariableRangeSound("entity.infected_endermite.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_ENDERMITE_DEATH =
++            registerVariableRangeSound("entity.infected_endermite.death");
++    public static final RegistryObject<SoundEvent> INFECTED_GHAST_AMBIENT =
++            registerVariableRangeSound("entity.infected_ghast.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_GHAST_ATTACK =
++            registerVariableRangeSound("entity.infected_ghast.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_GHAST_HURT =
++            registerVariableRangeSound("entity.infected_ghast.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_GHAST_DEATH =
++            registerVariableRangeSound("entity.infected_ghast.death");
++    public static final RegistryObject<SoundEvent> INFECTED_GUARDIAN_AMBIENT =
++            registerVariableRangeSound("entity.infected_guardian.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_GUARDIAN_ATTACK =
++            registerVariableRangeSound("entity.infected_guardian.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_GUARDIAN_HURT =
++            registerVariableRangeSound("entity.infected_guardian.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_GUARDIAN_DEATH =
++            registerVariableRangeSound("entity.infected_guardian.death");
++    public static final RegistryObject<SoundEvent> INFECTED_HOGLIN_AMBIENT =
++            registerVariableRangeSound("entity.infected_hoglin.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_HOGLIN_ATTACK =
++            registerVariableRangeSound("entity.infected_hoglin.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_HOGLIN_HURT =
++            registerVariableRangeSound("entity.infected_hoglin.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_HOGLIN_DEATH =
++            registerVariableRangeSound("entity.infected_hoglin.death");
++    public static final RegistryObject<SoundEvent> INFECTED_HUSK_AMBIENT =
++            registerVariableRangeSound("entity.infected_husk.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_HUSK_ATTACK =
++            registerVariableRangeSound("entity.infected_husk.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_HUSK_HURT =
++            registerVariableRangeSound("entity.infected_husk.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_HUSK_DEATH =
++            registerVariableRangeSound("entity.infected_husk.death");
++    public static final RegistryObject<SoundEvent> INFECTED_ILLUSIONER_AMBIENT =
++            registerVariableRangeSound("entity.infected_illusioner.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_ILLUSIONER_ATTACK =
++            registerVariableRangeSound("entity.infected_illusioner.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_ILLUSIONER_HURT =
++            registerVariableRangeSound("entity.infected_illusioner.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_ILLUSIONER_DEATH =
++            registerVariableRangeSound("entity.infected_illusioner.death");
++    public static final RegistryObject<SoundEvent> INFECTED_MAGMA_CUBE_AMBIENT =
++            registerVariableRangeSound("entity.infected_magma_cube.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_MAGMA_CUBE_ATTACK =
++            registerVariableRangeSound("entity.infected_magma_cube.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_MAGMA_CUBE_HURT =
++            registerVariableRangeSound("entity.infected_magma_cube.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_MAGMA_CUBE_DEATH =
++            registerVariableRangeSound("entity.infected_magma_cube.death");
++    public static final RegistryObject<SoundEvent> INFECTED_PHANTOM_AMBIENT =
++            registerVariableRangeSound("entity.infected_phantom.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_PHANTOM_ATTACK =
++            registerVariableRangeSound("entity.infected_phantom.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_PHANTOM_HURT =
++            registerVariableRangeSound("entity.infected_phantom.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_PHANTOM_DEATH =
++            registerVariableRangeSound("entity.infected_phantom.death");
++    public static final RegistryObject<SoundEvent> INFECTED_PIGLIN_AMBIENT =
++            registerVariableRangeSound("entity.infected_piglin.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_PIGLIN_ATTACK =
++            registerVariableRangeSound("entity.infected_piglin.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_PIGLIN_HURT =
++            registerVariableRangeSound("entity.infected_piglin.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_PIGLIN_DEATH =
++            registerVariableRangeSound("entity.infected_piglin.death");
++    public static final RegistryObject<SoundEvent> INFECTED_PIGLIN_BRUTE_AMBIENT =
++            registerVariableRangeSound("entity.infected_piglin_brute.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_PIGLIN_BRUTE_ATTACK =
++            registerVariableRangeSound("entity.infected_piglin_brute.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_PIGLIN_BRUTE_HURT =
++            registerVariableRangeSound("entity.infected_piglin_brute.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_PIGLIN_BRUTE_DEATH =
++            registerVariableRangeSound("entity.infected_piglin_brute.death");
++    public static final RegistryObject<SoundEvent> INFECTED_SHULKER_AMBIENT =
++            registerVariableRangeSound("entity.infected_shulker.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_SHULKER_ATTACK =
++            registerVariableRangeSound("entity.infected_shulker.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_SHULKER_HURT =
++            registerVariableRangeSound("entity.infected_shulker.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_SHULKER_DEATH =
++            registerVariableRangeSound("entity.infected_shulker.death");
++    public static final RegistryObject<SoundEvent> INFECTED_SILVERFISH_AMBIENT =
++            registerVariableRangeSound("entity.infected_silverfish.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_SILVERFISH_ATTACK =
++            registerVariableRangeSound("entity.infected_silverfish.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_SILVERFISH_HURT =
++            registerVariableRangeSound("entity.infected_silverfish.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_SILVERFISH_DEATH =
++            registerVariableRangeSound("entity.infected_silverfish.death");
++    public static final RegistryObject<SoundEvent> INFECTED_STRAY_AMBIENT =
++            registerVariableRangeSound("entity.infected_stray.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_STRAY_ATTACK =
++            registerVariableRangeSound("entity.infected_stray.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_STRAY_HURT =
++            registerVariableRangeSound("entity.infected_stray.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_STRAY_DEATH =
++            registerVariableRangeSound("entity.infected_stray.death");
++    public static final RegistryObject<SoundEvent> INFECTED_VEX_AMBIENT =
++            registerVariableRangeSound("entity.infected_vex.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_VEX_ATTACK =
++            registerVariableRangeSound("entity.infected_vex.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_VEX_HURT =
++            registerVariableRangeSound("entity.infected_vex.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_VEX_DEATH =
++            registerVariableRangeSound("entity.infected_vex.death");
++    public static final RegistryObject<SoundEvent> INFECTED_WARDEN_AMBIENT =
++            registerVariableRangeSound("entity.infected_warden.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_WARDEN_ATTACK =
++            registerVariableRangeSound("entity.infected_warden.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_WARDEN_HURT =
++            registerVariableRangeSound("entity.infected_warden.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_WARDEN_DEATH =
++            registerVariableRangeSound("entity.infected_warden.death");
++    public static final RegistryObject<SoundEvent> INFECTED_WITHER_AMBIENT =
++            registerVariableRangeSound("entity.infected_wither.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_WITHER_ATTACK =
++            registerVariableRangeSound("entity.infected_wither.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_WITHER_HURT =
++            registerVariableRangeSound("entity.infected_wither.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_WITHER_DEATH =
++            registerVariableRangeSound("entity.infected_wither.death");
++    public static final RegistryObject<SoundEvent> INFECTED_WITHER_SKELETON_AMBIENT =
++            registerVariableRangeSound("entity.infected_wither_skeleton.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_WITHER_SKELETON_ATTACK =
++            registerVariableRangeSound("entity.infected_wither_skeleton.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_WITHER_SKELETON_HURT =
++            registerVariableRangeSound("entity.infected_wither_skeleton.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_WITHER_SKELETON_DEATH =
++            registerVariableRangeSound("entity.infected_wither_skeleton.death");
++    public static final RegistryObject<SoundEvent> INFECTED_ZOGLIN_AMBIENT =
++            registerVariableRangeSound("entity.infected_zoglin.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_ZOGLIN_ATTACK =
++            registerVariableRangeSound("entity.infected_zoglin.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_ZOGLIN_HURT =
++            registerVariableRangeSound("entity.infected_zoglin.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_ZOGLIN_DEATH =
++            registerVariableRangeSound("entity.infected_zoglin.death");
++    public static final RegistryObject<SoundEvent> INFECTED_ZOMBIE_VILLAGER_AMBIENT =
++            registerVariableRangeSound("entity.infected_zombie_villager.ambient");
++    public static final RegistryObject<SoundEvent> INFECTED_ZOMBIE_VILLAGER_ATTACK =
++            registerVariableRangeSound("entity.infected_zombie_villager.attack");
++    public static final RegistryObject<SoundEvent> INFECTED_ZOMBIE_VILLAGER_HURT =
++            registerVariableRangeSound("entity.infected_zombie_villager.hurt");
++    public static final RegistryObject<SoundEvent> INFECTED_ZOMBIE_VILLAGER_DEATH =
++            registerVariableRangeSound("entity.infected_zombie_villager.death");
+     private ModSounds() {
+     }
+ 

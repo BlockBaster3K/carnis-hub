@@ -1,0 +1,13 @@
+# cmd: python3 tools/sounds_coverage_check.py --pkg /tmp/pkg0/out/project-4.11.0-p0.zip --repo /tmp/pkg0/ext_orig
+# cwd: /tmp/c4110
+# date: 2026-12-03T20:47:50Z
+пакет: /tmp/pkg0/out/project-4.11.0-p0.zip
+  событий 213 | .ogg 276 | ссылок 276
+
+сверка содержимого с /tmp/pkg0/ext_orig:
+  события только в пакете: нет
+  события только в репозитории: ['flesh_amalgam_ambient']
+  совпадает полностью
+
+ИТОГ: СХОДИТСЯ — событий без файла 0, сирот 0, регуляторы в пределах
+# exit: 0

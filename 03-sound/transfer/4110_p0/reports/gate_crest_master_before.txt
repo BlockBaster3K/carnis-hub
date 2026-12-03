@@ -1,0 +1,10 @@
+# cmd: CARNIS_TOOLS=/tmp/c4110/tools python3 scripts/run_crest_master.py /tmp/pkg0/ext_orig
+# cwd: /tmp/c4110
+# date: 2026-12-03T20:49:24Z
+  · сверено с мастерами: 152 | без мастера 0 | без записи в таблице 0
+  · худшее: Δcrest 0.532 дБ (entity/infected_silverfish_hurt_01.ogg), Δатаки 0.387 дБ (entity/infected_endermite_death_01.ogg) (допуск 0.60)
+  · атака ниже -20 дБ (окно 0-10 мс не имеет смысла): 35 файлов
+  · побайтово равны 3.7.2 без мастера: 124 — норме не подлежат (З-31 п.3)
+  ✓ crest/атака: 152 файлов в норме от мастеров (З-31)
+ПРОВАЛЫ (0):
+# exit: 0

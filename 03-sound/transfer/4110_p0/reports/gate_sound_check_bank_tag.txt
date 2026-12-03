@@ -1,0 +1,135 @@
+# cmd: python3 tools/sound_check.py
+# cwd: /tmp/c4110
+# date: 2026-12-03T20:48:01Z
+банк: /tmp/c4110/03-sound
+файлов .ogg на диске: 144
+
+  ХЕШ НЕ СОВПАЛ: amb/hive_ambient_01.ogg
+  ХЕШ НЕ СОВПАЛ: amb/hive_ambient_02.ogg
+  ХЕШ НЕ СОВПАЛ: amb/hive_ambient_03.ogg
+  ХЕШ НЕ СОВПАЛ: amb/hive_ambient_close_01.ogg
+  ХЕШ НЕ СОВПАЛ: amb/hive_ambient_close_02.ogg
+  ХЕШ НЕ СОВПАЛ: amb/hive_ambient_tonal_stinger.ogg
+  ОТСУТСТВУЕТ: archive/hive/amalgam_breath_01_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/amalgam_breath_02_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/amalgam_shuffle_01_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/amalgam_shuffle_02_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/amalgam_shuffle_03_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/amalgam_slam_01_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/amalgam_slam_02_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/spawn_creeper_crawl_01_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/spawn_creeper_crawl_02_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/spawn_creeper_detonate_01_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/spawn_creeper_detonate_02_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/spawn_creeper_sac_01_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/spawn_creeper_sac_02_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/spawn_creeper_sac_03_w1516.ogg
+  ХЕШ НЕ СОВПАЛ: block/hive_block_break_01_tear.ogg
+  ХЕШ НЕ СОВПАЛ: block/hive_block_break_02_pop.ogg
+  ХЕШ НЕ СОВПАЛ: block/hive_block_break_03_crunch.ogg
+  ОТСУТСТВУЕТ: block/nervous_twitch.ogg
+  ХЕШ НЕ СОВПАЛ: combat/combat_deflect_01_chitin.ogg
+  ХЕШ НЕ СОВПАЛ: combat/combat_deflect_02_bone.ogg
+  ХЕШ НЕ СОВПАЛ: combat/combat_deflect_03_metal.ogg
+  ХЕШ НЕ СОВПАЛ: combat/combat_deflect_04_glance.ogg
+  ХЕШ НЕ СОВПАЛ: combat/combat_deflect_05_parry.ogg
+  ХЕШ НЕ СОВПАЛ: combat/combat_flesh_hit_01.ogg
+  ХЕШ НЕ СОВПАЛ: combat/combat_flesh_hit_02.ogg
+  ХЕШ НЕ СОВПАЛ: combat/combat_flesh_hit_03.ogg
+  ХЕШ НЕ СОВПАЛ: combat/combat_flesh_hit_deep_01_axe.ogg
+  ХЕШ НЕ СОВПАЛ: combat/combat_flesh_hit_deep_02_crit.ogg
+  ХЕШ НЕ СОВПАЛ: combat/combat_flesh_hit_deep_03_blast.ogg
+  ХЕШ НЕ СОВПАЛ: combat/combat_stab_01_bone.ogg
+  ХЕШ НЕ СОВПАЛ: combat/combat_stab_02_chitin.ogg
+  ХЕШ НЕ СОВПАЛ: combat/combat_stab_03_shield.ogg
+  ХЕШ НЕ СОВПАЛ: combat/dismember_01.ogg
+  ХЕШ НЕ СОВПАЛ: flesh/flesh_block_step_01.ogg
+  ХЕШ НЕ СОВПАЛ: hive/amb_core.ogg
+  ХЕШ НЕ СОВПАЛ: hive/amb_deep.ogg
+  ХЕШ НЕ СОВПАЛ: hive/amb_surface.ogg
+  ХЕШ НЕ СОВПАЛ: hive/amb_threshold.ogg
+  ХЕШ НЕ СОВПАЛ: hive/detail_bubbles_01.ogg
+  ХЕШ НЕ СОВПАЛ: hive/detail_creak_01.ogg
+  ХЕШ НЕ СОВПАЛ: hive/detail_flow_02.ogg
+  ХЕШ НЕ СОВПАЛ: hive/detail_membrane_01.ogg
+  ХЕШ НЕ СОВПАЛ: hive/detail_scuttle_01.ogg
+  ХЕШ НЕ СОВПАЛ: hive/hive_spawn_attack_02.ogg
+  ХЕШ НЕ СОВПАЛ: hive/hive_spawn_attack_04.ogg
+  ХЕШ НЕ СОВПАЛ: hive/hive_spawn_hurt_01.ogg
+  ХЕШ НЕ СОВПАЛ: hive/hive_spawn_hurt_02.ogg
+  ХЕШ НЕ СОВПАЛ: hive/hive_spawn_hurt_04.ogg
+  ХЕШ НЕ СОВПАЛ: hive/hive_spawn_idle_02.ogg
+  ХЕШ НЕ СОВПАЛ: hive/hive_spawn_idle_03.ogg
+  ХЕШ НЕ СОВПАЛ: hive/hive_spawn_idle_04.ogg
+  ХЕШ НЕ СОВПАЛ: hive/hive_spread_01_creep.ogg
+  ХЕШ НЕ СОВПАЛ: hive/hive_spread_02_pulse.ogg
+  ХЕШ НЕ СОВПАЛ: hive/hive_spread_03_swell.ogg
+SHA256SUMS_all.txt:  записей 159, совпало 99, расхождений 45, отсутствует 15
+  РАЗМЕР НЕ СОВПАЛ: amb/hive_ambient_01.ogg (1002904 != 970994)
+  РАЗМЕР НЕ СОВПАЛ: amb/hive_ambient_02.ogg (934128 != 965598)
+  РАЗМЕР НЕ СОВПАЛ: amb/hive_ambient_03.ogg (1047249 != 970454)
+  РАЗМЕР НЕ СОВПАЛ: amb/hive_ambient_close_01.ogg (1072496 != 1068391)
+  РАЗМЕР НЕ СОВПАЛ: amb/hive_ambient_close_02.ogg (1033483 != 977381)
+  РАЗМЕР НЕ СОВПАЛ: amb/hive_ambient_tonal_stinger.ogg (90651 != 83761)
+  ОТСУТСТВУЕТ: archive/hive/amalgam_breath_01_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/amalgam_breath_02_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/amalgam_shuffle_01_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/amalgam_shuffle_02_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/amalgam_shuffle_03_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/amalgam_slam_01_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/amalgam_slam_02_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/spawn_creeper_crawl_01_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/spawn_creeper_crawl_02_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/spawn_creeper_detonate_01_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/spawn_creeper_detonate_02_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/spawn_creeper_sac_01_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/spawn_creeper_sac_02_w1516.ogg
+  ОТСУТСТВУЕТ: archive/hive/spawn_creeper_sac_03_w1516.ogg
+  РАЗМЕР НЕ СОВПАЛ: block/hive_block_break_01_tear.ogg (9627 != 9890)
+  РАЗМЕР НЕ СОВПАЛ: block/hive_block_break_02_pop.ogg (10195 != 10439)
+  РАЗМЕР НЕ СОВПАЛ: block/hive_block_break_03_crunch.ogg (11257 != 11526)
+  ОТСУТСТВУЕТ: block/nervous_twitch.ogg
+  РАЗМЕР НЕ СОВПАЛ: combat/combat_deflect_01_chitin.ogg (7695 != 5641)
+  РАЗМЕР НЕ СОВПАЛ: combat/combat_deflect_02_bone.ogg (6728 != 5417)
+  РАЗМЕР НЕ СОВПАЛ: combat/combat_deflect_03_metal.ogg (5841 != 4760)
+  РАЗМЕР НЕ СОВПАЛ: combat/combat_deflect_04_glance.ogg (9767 != 6138)
+  РАЗМЕР НЕ СОВПАЛ: combat/combat_deflect_05_parry.ogg (7248 != 5615)
+  РАЗМЕР НЕ СОВПАЛ: combat/combat_flesh_hit_01.ogg (10004 != 9490)
+  РАЗМЕР НЕ СОВПАЛ: combat/combat_flesh_hit_02.ogg (21871 != 10534)
+  РАЗМЕР НЕ СОВПАЛ: combat/combat_flesh_hit_03.ogg (15902 != 8490)
+  РАЗМЕР НЕ СОВПАЛ: combat/combat_flesh_hit_deep_01_axe.ogg (14845 != 11116)
+  РАЗМЕР НЕ СОВПАЛ: combat/combat_flesh_hit_deep_02_crit.ogg (9769 != 9867)
+  РАЗМЕР НЕ СОВПАЛ: combat/combat_flesh_hit_deep_03_blast.ogg (11860 != 12007)
+  РАЗМЕР НЕ СОВПАЛ: combat/combat_stab_01_bone.ogg (7393 != 5943)
+  РАЗМЕР НЕ СОВПАЛ: combat/combat_stab_02_chitin.ogg (6819 != 5232)
+  РАЗМЕР НЕ СОВПАЛ: combat/combat_stab_03_shield.ogg (7199 != 5447)
+  РАЗМЕР НЕ СОВПАЛ: combat/dismember_01.ogg (29263 != 15706)
+  РАЗМЕР НЕ СОВПАЛ: flesh/flesh_block_step_01.ogg (6756 != 7767)
+  РАЗМЕР НЕ СОВПАЛ: hive/amb_core.ogg (1182203 != 1046279)
+  РАЗМЕР НЕ СОВПАЛ: hive/amb_deep.ogg (873195 != 913230)
+  РАЗМЕР НЕ СОВПАЛ: hive/amb_surface.ogg (1236485 != 1041842)
+  РАЗМЕР НЕ СОВПАЛ: hive/amb_threshold.ogg (896662 != 1029799)
+  РАЗМЕР НЕ СОВПАЛ: hive/detail_bubbles_01.ogg (10711 != 10930)
+  РАЗМЕР НЕ СОВПАЛ: hive/detail_creak_01.ogg (14816 != 14453)
+  РАЗМЕР НЕ СОВПАЛ: hive/detail_flow_02.ogg (8368 != 8341)
+  РАЗМЕР НЕ СОВПАЛ: hive/detail_membrane_01.ogg (9297 != 9436)
+  РАЗМЕР НЕ СОВПАЛ: hive/detail_scuttle_01.ogg (10144 != 10438)
+  РАЗМЕР НЕ СОВПАЛ: hive/hive_spawn_attack_02.ogg (12040 != 8242)
+  РАЗМЕР НЕ СОВПАЛ: hive/hive_spawn_attack_04.ogg (10422 != 10533)
+  РАЗМЕР НЕ СОВПАЛ: hive/hive_spawn_hurt_01.ogg (7620 != 7437)
+  РАЗМЕР НЕ СОВПАЛ: hive/hive_spawn_hurt_02.ogg (6590 != 6896)
+  РАЗМЕР НЕ СОВПАЛ: hive/hive_spawn_hurt_04.ogg (10180 != 6358)
+  РАЗМЕР НЕ СОВПАЛ: hive/hive_spawn_idle_02.ogg (38955 != 39716)
+  РАЗМЕР НЕ СОВПАЛ: hive/hive_spawn_idle_03.ogg (32409 != 33156)
+  РАЗМЕР НЕ СОВПАЛ: hive/hive_spawn_idle_04.ogg (68642 != 70006)
+  РАЗМЕР НЕ СОВПАЛ: hive/hive_spread_01_creep.ogg (10296 != 6167)
+  РАЗМЕР НЕ СОВПАЛ: hive/hive_spread_02_pulse.ogg (16866 != 9150)
+  РАЗМЕР НЕ СОВПАЛ: hive/hive_spread_03_swell.ogg (25855 != 12779)
+MANIFEST_ogg.txt:    записей 159, совпало 99, расхождений 45, отсутствует 15
+SHA256SUMS_wave22.txt: записей 4, совпало 4, расхождений 0, отсутствует 0
+
+все файлы учтены хотя бы в одном манифесте
+побайтовых дублей нет
+
+ИТОГ: ошибок 120
+# exit: 1

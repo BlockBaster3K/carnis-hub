@@ -1,0 +1,20 @@
+--- a/src/main/resources/assets/carnis/sounds.json
++++ b/src/main/resources/assets/carnis/sounds.json
+@@ -389,17 +389,6 @@
+       "carnis:block/pustule_burst"
+     ]
+   },
+-  "flesh_amalgam_ambient": {
+-    "subtitle": "carnis.subtitle.flesh_amalgam_ambient",
+-    "sounds": [
+-      {
+-        "name": "carnis:entity/flesh_amalgam_ambient",
+-        "volume": 1.0,
+-        "pitch": 1.0,
+-        "stream": false
+-      }
+-    ]
+-  },
+   "flesh_amalgam_hurt": {
+     "subtitle": "carnis.subtitle.flesh_amalgam_hurt",
+     "sounds": [

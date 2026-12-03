@@ -1,0 +1,48 @@
+# cmd: python3 scripts/verify_patch.py --ref /tmp/p4110 --patch package_patch
+# date: 2026-12-03T20:48:40Z
+composition
+  ok   patch holds exactly 5 files: missing [] / extra []
+ModSounds.java
+  ok   reference: 110 constants, no duplicates
+  ok   patch: 213 constants, no duplicates
+  ok   removed constants: ['FLESH_AMALGAM_AMBIENT']
+  ok   added constants: 104
+  ok   added constants are INFECTED_*
+  ok   FLAMETHROWER_FIRE kept (allowlist Z-26 / T-3190)
+  ok   file structure intact
+  ok   every added constant is declared
+sounds.json
+  ok   events: 214 -> 213
+  ok   removed events: ['flesh_amalgam_ambient']
+  ok   no events added
+  ok   the other 213 events are unchanged (0 differ)
+  ok   constants <-> events bijection: 213 constants, 213 events, difference []
+  ok   all 276 referenced files exist in the reference package []
+  ok   orphan files: [] / dangling refs: []
+lang
+  ok   en_us: 633 -> 728 keys (633 + 104 - 9)
+  ok   en_us: +104 keys, all carnis.subtitle.infected_*
+  ok   en_us: -9 keys = 8 orphans + key of the removed event
+  ok   en_us: values of kept keys unchanged
+  ok   en_us: Patchouli and flamethrower keys kept
+  ok   ru_ru: 633 -> 728 keys (633 + 104 - 9)
+  ok   ru_ru: +104 keys, all carnis.subtitle.infected_*
+  ok   ru_ru: -9 keys = 8 orphans + key of the removed event
+  ok   ru_ru: values of kept keys unchanged
+  ok   ru_ru: Patchouli and flamethrower keys kept
+  ok   en_us <-> ru_ru key parity
+  ok   en_us: every subtitle of sounds.json has a key (missing [])
+  ok   en_us: no subtitle key without an event (leftover [])
+  ok   ru_ru: every subtitle of sounds.json has a key (missing [])
+  ok   ru_ru: no subtitle key without an event (leftover [])
+  ok   26 mobs x 4 roles present in en_us
+audio (incubation_cyst_ambient_01.ogg)
+  ok   length 101429 -> 101429 samples (2.3000 s)
+  ok   peak -9.47 dBFS (norm: not above -1.20)
+  ok   body correlation with the original 0.999463
+  ok   crest 11.56 -> 11.52 (delta -0.04, tolerance 0.37)
+  ok   seam 100 ms 4.32 -> 0.10 dB (criterion: not above 1.0)
+  ok   starts and ends at zero: y[0]=+0.00002 y[-1]=+0.00002
+
+RESULT: all checks passed
+# exit: 0

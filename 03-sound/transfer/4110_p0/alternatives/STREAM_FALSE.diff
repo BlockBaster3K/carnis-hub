@@ -1,0 +1,11 @@
+--- a/src/main/resources/assets/carnis/sounds.json
++++ b/src/main/resources/assets/carnis/sounds.json
+@@ -930,7 +930,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/incubation_cyst_ambient_01",
+-        "stream": true
++        "stream": false
+       }
+     ]
+   },

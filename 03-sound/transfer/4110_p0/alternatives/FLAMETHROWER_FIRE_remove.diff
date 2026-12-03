@@ -1,0 +1,48 @@
+--- a/src/main/java/com/carnis/mod/init/ModSounds.java
++++ b/src/main/java/com/carnis/mod/init/ModSounds.java
+@@ -19,7 +19,6 @@
+ 
+     public static final RegistryObject<SoundEvent> PURIFIER_IGNITE = registerVariableRangeSound("item.purifier.ignite");
+     public static final RegistryObject<SoundEvent> PURIFIER_LOOP = registerVariableRangeSound("item.purifier.loop");
+-    public static final RegistryObject<SoundEvent> FLAMETHROWER_FIRE = registerVariableRangeSound("flamethrower_fire");
+     public static final RegistryObject<SoundEvent> AMALGAM_SMASH = registerVariableRangeSound("amalgam_smash");
+     public static final RegistryObject<SoundEvent> ORGANIC_CREAK = registerVariableRangeSound("organic_creak");
+     public static final RegistryObject<SoundEvent> AMALGAM_ROAR = registerVariableRangeSound("amalgam_roar");
+--- a/src/main/resources/assets/carnis/sounds.json
++++ b/src/main/resources/assets/carnis/sounds.json
+@@ -42,15 +42,6 @@
+       }
+     ]
+   },
+-  "flamethrower_fire": {
+-    "subtitle": "carnis.subtitle.flamethrower_fire",
+-    "sounds": [
+-      {
+-        "name": "carnis:entity/flamethrower_fire",
+-        "stream": false
+-      }
+-    ]
+-  },
+   "amalgam_smash": {
+     "subtitle": "carnis.subtitle.amalgam_smash",
+     "sounds": [
+--- a/src/generated/resources/assets/carnis/lang/en_us.json
++++ b/src/generated/resources/assets/carnis/lang/en_us.json
+@@ -87,7 +87,6 @@
+   "carnis.subtitle.creeper_rupture": "Creeper ruptures",
+   "carnis.subtitle.dart_hit": "Dart hits",
+   "carnis.subtitle.digestor_churn": "Digestor churns",
+-  "carnis.subtitle.flamethrower_fire": "Flamethrower fires",
+   "carnis.subtitle.flesh_amalgam_death": "Flesh amalgam dies",
+   "carnis.subtitle.flesh_amalgam_hurt": "Flesh amalgam hurt",
+   "carnis.subtitle.flesh_block_step": "Footsteps squelch through flesh",
+--- a/src/generated/resources/assets/carnis/lang/ru_ru.json
++++ b/src/generated/resources/assets/carnis/lang/ru_ru.json
+@@ -87,7 +87,6 @@
+   "carnis.subtitle.creeper_rupture": "Крипер разрывается",
+   "carnis.subtitle.dart_hit": "Дротик попал",
+   "carnis.subtitle.digestor_churn": "Перевариватель урчит",
+-  "carnis.subtitle.flamethrower_fire": "Огнемёт стреляет",
+   "carnis.subtitle.flesh_amalgam_death": "Плотский амальгам погибает",
+   "carnis.subtitle.flesh_amalgam_hurt": "Плотский амальгам ранен",
+   "carnis.subtitle.flesh_block_step": "Шаги хлюпают по плоти",

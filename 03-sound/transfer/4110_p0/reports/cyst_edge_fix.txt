@@ -1,0 +1,11 @@
+# cmd: python3 scripts/cyst_edge_fix.py <эталон цисты> <выход> --ramp 0.40 --fade 0.01 --kbps 160
+# date: 2026-12-03T20:48:40Z
+ramp 0.400 s, fade 0.010 s, 160k nominal, bitexact
+head gain +2.16 dB, tail gain -2.16 dB
+original  n=101429 (2.3000 s) | peak  -9.47 | RMS -21.03 | crest 11.56 | seam100  4.32 | seam10 10.09 | jump 2.05x | edge  -15.5   -5.4 | y[0]=-0.00007 y[-1]=+0.05065
+fixed     n=101429 (2.3000 s) | peak  -9.47 | RMS -20.98 | crest 11.52 | seam100  0.10 | seam10  4.68 | jump 0.00x | edge  -15.4  -10.7 | y[0]=+0.00002 y[-1]=+0.00002
+body (0.5 s away from both edges): max|d| 0.01925 (-34.3 dBFS), corr 0.999463
+crest delta -0.04 dB, RMS delta +0.05 dB, peak delta +0.00 dB
+bytes: 32621 -> 32376
+# sha256 выхода: 01895f4a9f0748bc0633adeb289c290a0355a109626ca1edcf4679f8178f2d55
+# sha256 файла в патче: 01895f4a9f0748bc0633adeb289c290a0355a109626ca1edcf4679f8178f2d55

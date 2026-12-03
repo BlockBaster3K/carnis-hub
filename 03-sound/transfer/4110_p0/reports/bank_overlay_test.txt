@@ -1,0 +1,44 @@
+# cmd: python3 scripts/apply_bank_overlay.py --bank /tmp/pkg0/bank_test/03-sound
+# date: 2026-12-03T20:59:20Z
+
+## dry-run
+entity/incubation_cyst_ambient_01.ogg:
+    bank   cb2d55b584ea35a0ce8d342c04d0222a3d4f55be3e7119cecc11ee585e0d74b2  32621 B
+    overlay 01895f4a9f0748bc0633adeb289c290a0355a109626ca1edcf4679f8178f2d55  32376 B
+    MANIFEST_canon_144.txt   updated
+    SHA256SUMS_all.txt       updated
+    MANIFEST_ogg.txt         updated
+dry run: nothing written
+exit: 0
+
+## apply
+entity/incubation_cyst_ambient_01.ogg:
+    bank   cb2d55b584ea35a0ce8d342c04d0222a3d4f55be3e7119cecc11ee585e0d74b2  32621 B
+    overlay 01895f4a9f0748bc0633adeb289c290a0355a109626ca1edcf4679f8178f2d55  32376 B
+    MANIFEST_canon_144.txt   updated
+    SHA256SUMS_all.txt       updated
+    MANIFEST_ogg.txt         updated
+OK: 1 file(s) overlaid, manifests updated
+exit: 0
+
+## проверка: manifest_canon_test.py на обновлённом банке
+манифест канона: /tmp/pkg0/bank_test/03-sound/MANIFEST_canon_144.txt (144 записей), банк: /tmp/pkg0/bank_test/03-sound/sounds (144 файлов)
+ИТОГ: АКТУАЛЬНО — 144 файлов, все SHA256 сходятся
+exit: 0
+
+## проверка: sound_check.py (на банке тега было 120 ошибок)
+SHA256SUMS_all.txt:  записей 159, совпало 99, расхождений 45, отсутствует 15
+MANIFEST_ogg.txt:    записей 159, совпало 99, расхождений 45, отсутствует 15
+ИТОГ: ошибок 120
+
+## три строки манифестов после наложения
+/tmp/pkg0/bank_test/03-sound/MANIFEST_canon_144.txt:65:01895f4a9f0748bc0633adeb289c290a0355a109626ca1edcf4679f8178f2d55  sounds/entity/incubation_cyst_ambient_01.ogg
+/tmp/pkg0/bank_test/03-sound/SHA256SUMS_all.txt:80:01895f4a9f0748bc0633adeb289c290a0355a109626ca1edcf4679f8178f2d55  entity/incubation_cyst_ambient_01.ogg
+/tmp/pkg0/bank_test/03-sound/MANIFEST_ogg.txt:81:entity/incubation_cyst_ambient_01.ogg | 32376
+
+## сверка: файл банка == файл пакета
+      2 01895f4a9f0748bc0633adeb289c290a0355a109626ca1edcf4679f8178f2d55
+
+## повторный запуск (должен отказать, ничего не меняя)
+FAIL: entity/incubation_cyst_ambient_01.ogg already equals the overlay — nothing to do
+exit: 1

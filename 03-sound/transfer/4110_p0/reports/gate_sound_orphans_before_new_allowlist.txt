@@ -1,0 +1,21 @@
+# cmd: python3 tools/sound_orphans.py /tmp/project-4.11.0-clean.zip
+# cwd: /tmp/c4110 (tools тега v4.11.0; allowlist заменён на allowlist/sound_orphans_allowlist.md из поставки)
+# date: 2026-12-03T20:58:37Z
+Аудит сирот .ogg (K8-S, ТЗ 3.7.0 §3)
+Пакет:     /tmp/project-4.11.0-clean.zip
+Событий в sounds.json: 214, ссылок на файлы: 276, файлов .ogg: 276
+
+Сирот нет: 0
+
+
+СЛЫШНЫ ЧЕРЕЗ ДРУГОЕ СОБЫТИЕ (1) — константа не вызывается, но файл играется (З-Г6):
+  ~ ModSounds.FLESH_AMALGAM_AMBIENT        — играется через "hive.amalgam_breath"
+ЗАДЕЛ ПО ALLOWLIST (1) — недостижимо сознательно (З-26):
+  ~ ModSounds.FLAMETHROWER_FIRE            (ключ "flamethrower_fire") — механики огнемёта в моде нет; звук 1,64 с записан,
+
+
+! в allowlist 104 записей, которых нет среди недостижимых: INFECTED_BLAZE_AMBIENT, INFECTED_BLAZE_ATTACK, INFECTED_BLAZE_DEATH, INFECTED_BLAZE_HURT, INFECTED_BOGGED_AMBIENT, INFECTED_BOGGED_ATTACK
+  (не валит проверку — устаревшие строки, стоит убрать)
+
+ИТОГ: СХОДИТСЯ — сирот 0, ссылок в пустоту 0, недостижимых событий 0
+# exit: 0

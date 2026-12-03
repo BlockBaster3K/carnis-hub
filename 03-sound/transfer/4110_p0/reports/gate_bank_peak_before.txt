@@ -1,0 +1,36 @@
+# cmd: python3 02-reviewer/tools/bank_peak_audit.py /tmp/project-4.11.0-clean.zip --quiet
+# cwd: /tmp/c4110
+# date: 2026-12-03T20:47:53Z
+Пики банка: /tmp/project-4.11.0-clean.zip
+Файлов: 276, не декодировано: 0
+Норма пика: ≤ -1.00 dBFS; требуемый запас: 0.20 дБ (то есть пик ≤ -1.20 dBFS)
+
+файл                                                      пик     запас  до нормы
+----------------------------------------------------------------------------------
+block/hive_block_break_01_tear.ogg                      -1.20      1.20      0.20
+combat/combat_flesh_hit_deep_03_blast.ogg               -1.22      1.22      0.22
+block/hive_block_break_03_crunch.ogg                    -1.22      1.22      0.22
+hive/hive_spawn_hurt_02.ogg                             -1.23      1.23      0.23
+hive/hive_spawn_hurt_04.ogg                             -1.23      1.23      0.23
+combat/combat_flesh_hit_deep_02_crit.ogg                -1.24      1.24      0.24
+flesh/flesh_block_step_01.ogg                           -1.25      1.25      0.25
+combat/dismember_01.ogg                                 -1.25      1.25      0.25
+combat/combat_flesh_hit_deep_01_axe.ogg                 -1.25      1.25      0.25
+combat/combat_stab_01_bone.ogg                          -1.25      1.25      0.25
+combat/combat_stab_03_shield.ogg                        -1.25      1.25      0.25
+combat/combat_deflect_04_glance.ogg                     -1.26      1.26      0.26
+hive/hive_spawn_hurt_01.ogg                             -1.26      1.26      0.26
+hive/hive_spawn_attack_02.ogg                           -1.26      1.26      0.26
+combat/combat_deflect_01_chitin.ogg                     -1.27      1.27      0.27
+combat/combat_deflect_05_parry.ogg                      -1.27      1.27      0.27
+hive/hive_spawn_attack_03.ogg                           -1.27      1.27      0.27
+block/hive_block_break_02_pop.ogg                       -1.28      1.28      0.28
+combat/combat_deflect_02_bone.ogg                       -1.29      1.29      0.29
+combat/combat_stab_02_chitin.ogg                        -1.29      1.29      0.29
+----------------------------------------------------------------------------------
+Худший пик: -1.20 dBFS (block/hive_block_break_01_tear.ogg)
+Файлов громче нормы (-1.00): 0
+Файлов с запасом меньше 0.20 дБ: 0
+----------------------------------------------------------------------------------
+ИТОГ: ВСЁ В НОРМЕ — пики ≤ -1.00, запас ≥ 0.20 дБ
+# exit: 0

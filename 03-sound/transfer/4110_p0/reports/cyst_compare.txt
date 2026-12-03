@@ -1,0 +1,16 @@
+# cmd: python3 scripts/cyst_compare.py <эталон цисты> alternatives/incubation_cyst_ambient_01.loopfix.ogg package_patch/.../incubation_cyst_ambient_01.ogg
+# date: 2026-12-03T20:49:24Z
+original   n=101429 (2.3000 s) | peak  -9.47 | RMS -21.03 | crest 11.56 | seam100  4.32 | seam10 10.09 | jump 2.05x | edge  -15.5   -5.4 | y[0]=-0.00007 y[-1]=+0.05065
+loopfix    n=101429 (2.3000 s) | peak -10.22 | RMS -20.91 | crest 10.69 | seam100  0.08 | seam10  7.05 | jump 0.27x | edge   -7.4   -0.3 | y[0]=+0.00001 y[-1]=-0.00564
+edge fix   n=101429 (2.3000 s) | peak  -9.47 | RMS -20.98 | crest 11.52 | seam100  0.10 | seam10  4.68 | jump 0.00x | edge  -15.4  -10.7 | y[0]=+0.00002 y[-1]=+0.00002
+loopfix vs original: best lag 17640 samples (0.400 s), r=0.9537; r at zero lag -0.0403; gain vs rotated original -3.80..+9.00 dB per 100 ms
+edge fix vs original: body corr 0.999463, max|d| 0.01925 (-34.3 dBFS)
+
+# loop_seams.py (03-sound/scripts рабочей ветки; побайтово равен версии тега v4.11.0) — вердикты по трём файлам:
+файл                                          длит  шов100   шов10   скачок  край нач  край кон  вердикт
+incubation_cyst_ambient_01                    2.30    4.32   10.09    2.05×     -15.5      -5.4  ПЕТЛЯ, разрыв > 1 дБ
+incubation_cyst_ambient_01.loopfix            2.30    0.08    7.05    0.27×      -7.4      -0.3  петля, шов чист
+incubation_cyst_ambient_01                    2.30    0.10    4.68    0.00×     -15.4     -10.7  петля, шов чист
+
+разрывов > 1 дБ: 1
+  /tmp/p4110/src/main/resources/assets/carnis/sounds/entity/incubation_cyst_ambient_01.ogg — 4.32 дБ

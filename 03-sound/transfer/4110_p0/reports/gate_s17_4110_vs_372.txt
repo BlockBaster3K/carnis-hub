@@ -1,0 +1,151 @@
+# cmd: python3 tools/sounds_json_semantic.py /tmp/project-4.11.0-clean.zip
+# cwd: /tmp/c4110
+# date: 2026-12-03T20:47:50Z
+Смысловая проверка sounds.json (S17/T-3202)
+  было событий: 82, стало: 214
+  · combat.flesh_hit[0]: volume None -> 0.995 (разрешено S17)
+  · combat.flesh_hit[1]: volume None -> 1.27 (разрешено S17)
+  · combat.flesh_hit[2]: volume None -> 1.729 (разрешено S17)
+  · hive.detail_flow[0]: volume None -> 2.437 (разрешено S17)
+  · hive.detail_flow[1]: volume None -> 1.0 (разрешено S17)
+  · hive.spawn_idle[0]: volume None -> 2.263 (разрешено S17)
+  · hive.spread[0]: volume None -> 1.921 (разрешено S17)
+  · hive.spread[1]: volume None -> 1.336 (разрешено S17)
+  · hive.spread[2]: volume None -> 1.702 (разрешено S17)
+
+ВНЕ S17 (132):
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_blaze.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_blaze.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_blaze.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_blaze.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_bogged.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_bogged.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_bogged.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_bogged.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_breeze.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_breeze.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_breeze.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_breeze.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_cave_spider.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_cave_spider.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_cave_spider.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_cave_spider.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_creaking.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_creaking.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_creaking.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_creaking.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_drowned.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_drowned.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_drowned.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_drowned.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_elder_guardian.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_elder_guardian.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_elder_guardian.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_elder_guardian.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_enderman.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_enderman.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_enderman.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_enderman.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_endermite.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_endermite.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_endermite.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_endermite.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_evoker.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_evoker.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_evoker.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_evoker.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_ghast.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_ghast.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_ghast.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_ghast.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_guardian.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_guardian.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_guardian.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_guardian.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_hoglin.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_hoglin.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_hoglin.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_hoglin.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_husk.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_husk.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_husk.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_husk.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_illusioner.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_illusioner.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_illusioner.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_illusioner.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_magma_cube.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_magma_cube.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_magma_cube.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_magma_cube.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_phantom.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_phantom.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_phantom.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_phantom.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_piglin.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_piglin.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_piglin.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_piglin.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_piglin_brute.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_piglin_brute.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_piglin_brute.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_piglin_brute.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_pillager.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_pillager.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_pillager.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_pillager.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_ravager.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_ravager.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_ravager.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_ravager.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_shulker.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_shulker.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_shulker.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_shulker.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_silverfish.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_silverfish.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_silverfish.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_silverfish.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_slime.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_slime.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_slime.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_slime.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_stray.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_stray.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_stray.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_stray.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_vex.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_vex.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_vex.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_vex.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_vindicator.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_vindicator.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_vindicator.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_vindicator.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_warden.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_warden.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_warden.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_warden.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_witch.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_witch.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_witch.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_witch.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_wither.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_wither.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_wither.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_wither.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_wither_skeleton.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_wither_skeleton.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_wither_skeleton.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_wither_skeleton.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_zoglin.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_zoglin.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_zoglin.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_zoglin.hurt
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_zombie_villager.ambient
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_zombie_villager.attack
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_zombie_villager.death
+  ✗ событие ДОБАВЛЕНО вне S17: entity.infected_zombie_villager.hurt
+
+ИТОГ: ЕСТЬ РАСХОЖДЕНИЯ — правка sounds.json выходит за S17
+# exit: 2

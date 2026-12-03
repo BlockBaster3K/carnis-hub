@@ -1,0 +1,6 @@
+# cmd: PYTHONPATH=/tmp/pylibs python3 scripts/java_syntax_check.py <эталон 4.11.0> <патч>
+# date: 2026-12-03T21:00:47Z
+ok   /tmp/p4110/src/main/java/com/carnis/mod/init/ModSounds.java: parsed; RegistryObject<SoundEvent> constants 110, unique keys 110, DeferredRegister fields 1, methods ['registerVariableRangeSound', 'register']
+ok   package_patch/src/main/java/com/carnis/mod/init/ModSounds.java: parsed; RegistryObject<SoundEvent> constants 213, unique keys 213, DeferredRegister fields 1, methods ['registerVariableRangeSound', 'register']
+# exit: 0
+# javac/Gradle в среде нет — проверка только синтаксическая, типы не разрешаются
