@@ -51,9 +51,9 @@ import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
 
 const ASSETS = '../src/main/resources/assets/carnis/';
-const VER = 'r2-20261128';  // cache-busting: браузер всегда грузит свежие ассеты
-const CUBES = ['acid_flesh','nerve_dome_shell'];
-const VOL = ['carnis_web','abyssal_maw','nerve_dome_core'];
+const VER = 'r3-20261128';  // cache-busting: браузер всегда грузит свежие ассеты
+const CUBES = ['acid_flesh'];
+const VOL = ['carnis_web','abyssal_maw'];
 const DATAGEN = new Set();
 
 const canvas = document.getElementById('c');
@@ -118,12 +118,18 @@ function buildModel(m){
   els.forEach(e=>{
     const eg=new THREE.Group();
     const rot=e.rotation;
+    let frm=e.from, to=e.to;
+    if(rot && rot.rescale){
+      const aa=rot.angle*Math.PI/180; const s=1/(Math.abs(Math.cos(aa))+Math.abs(Math.sin(aa)));
+      const o=rot.origin||[8,8,8];
+      frm=frm.map((v,i)=>o[i]+(v-o[i])*s); to=to.map((v,i)=>o[i]+(v-o[i])*s);
+    }
     for(const face of ['up','down','north','south','east','west']){
       const fd=e.faces&&e.faces[face]; if(!fd) continue;
       const tex=getTex(resolve(fd.texture));
-      const uv=fd.uv||defaultUV(e.from,e.to,face);
-      const mat=new THREE.MeshLambertMaterial({map:tex, side:THREE.FrontSide, alphaTest:0.5});
-      const mesh=new THREE.Mesh(faceGeo(e.from,e.to,face,uv),mat);
+      const uv=fd.uv||defaultUV(frm,to,face);
+      const mat=new THREE.MeshLambertMaterial({map:tex, side:THREE.DoubleSide, alphaTest:0.5});
+      const mesh=new THREE.Mesh(faceGeo(frm,to,face,uv),mat);
       eg.add(mesh);
     }
     if(rot){
@@ -148,7 +154,16 @@ async function loadBlock(name){
     const r=await fetch(ASSETS+'models/block/'+name+'.json?v='+VER);
     if(!r.ok) throw new Error('model '+name+' '+r.status);
     m=await r.json();
-    if(!m.elements){ // cube_all
+    if(!m.elements && m.parent && m.parent.indexOf('cross')>=0){
+      // ванильная паутина: две диагональные плоскости (тонкие боксы), rescale, полный UV
+      const cf=(f)=>({texture:'#cross',uv:[0,0,16,16]});
+      m.elements=[
+        {from:[0.8,0,7.9],to:[15.2,16,8.1],rotation:{angle:45,axis:'y',origin:[8,8,8],rescale:true},
+         faces:{north:cf(),south:cf()}},
+        {from:[7.9,0,0.8],to:[8.1,16,15.2],rotation:{angle:45,axis:'y',origin:[8,8,8],rescale:true},
+         faces:{west:cf(),east:cf()}}
+      ];
+    } else if(!m.elements){ // cube_all
       const all=(m.textures&&m.textures.all)||('carnis:block/'+name);
       m={textures:{all}, elements:[{from:[0,0,0],to:[16,16,16],
         faces:Object.fromEntries(['up','down','north','south','east','west'].map(f=>[f,{texture:'#all'}]))}]};

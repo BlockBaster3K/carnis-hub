@@ -1,65 +1,68 @@
-# WIRING_PATCH — заглушки 4.11.0 → качественные модели (финальный скоуп)
+# WIRING_PATCH — заглушки 4.11.0 → качественные модели (финальный скоуп, ревизия 3)
 
 Пакет: `Carnis_PlaceholderBlocks_4.11.0_HANDOFF` · MC 1.20.1 · Forge 47.1.0+ · GeckoLib обязателен.
-База ветки: `667eafcc`. **Скоуп сужен Директором до 5 блоков.**
+**Скоуп — 3 блока:** `acid_flesh`, `carnis_web`, `abyssal_maw`.
+Подход (Директор): берём ГОТОВЫЕ качественные текстуры мода и минимально правим.
 
 ## 0. Главное
 
-* **Java-код и mcmeta НЕ меняются.** Чистый drop-in: скопировать модели + текстуры.
-* **GeckoLib-блоки в мире НЕ тронуты.** `nerve_dome_core` в мире рисуется BER-ом из
-  `geo/block/nerve_dome.geo.json` + `nerve_dome.png` (HD). Пакет меняет только его
-  **fallback-модель** (иконка предмета + партиклы разрушения) и текстуру `nerve_dome_core.png`.
-  Гео/атлас/анимацию купола не перезаписывать.
-* Убраны из скоупа (Директор): `sentinel_spire`, `all_seeing_eye`, `biomass_remains`,
-  `stomach_pool`, `purifier_lamp`, `incubation_cyst`, `synapse_node`, `spire_flesh`.
+* **acid_flesh** — готовая живая плоть мода (`living_flesh_0`, HD128) + кислотные точки поверх.
+  Геометрия cube_all не меняется. Java не нужна.
+* **carnis_web** — **самая обычная паутина Minecraft** (`parent minecraft:block/cross`) +
+  перерисованная заражённая текстура (flesh-нити + циан-узлы, alpha). **Нужна 1 строка Java —
+  cutout render layer** (§3). Коллизия/поведение ловушки не меняются.
+* **abyssal_maw** — за основу **Желудочный бассейн** (`stomach_pool`: пит пол+стены, полость 2..14),
+  улучшен зубами по краю + текстуры чуть изменены + немного кислоты. BER кислоты уже проводим.
+* **nerve_dome_shell / nerve_dome_core — НЕ ТРОГАТЬ** (Директор: заглушки выглядят хорошо).
 
 ## 1. Карта «откуда → куда»
 
-Корень пакета `src/main/resources/assets/carnis/` → в проект мода `src/main/resources/assets/carnis/`.
-
 | Файл пакета | Куда | Действие |
 |---|---|---|
-| `models/block/{acid_flesh,nerve_dome_shell}.json` | `models/block/` | заменить (cube_all) |
-| `models/block/{carnis_web,abyssal_maw,nerve_dome_core}.json` | `models/block/` | заменить (объёмные) |
-| `textures/block/*.png` (7 шт.) | `textures/block/` | заменить/добавить |
-
-Новые текстуры: `carnis_web_node`, `abyssal_maw_teeth`.
+| `models/block/{acid_flesh,carnis_web,abyssal_maw}.json` | `models/block/` | заменить |
+| `textures/block/{acid_flesh,carnis_web,abyssal_maw,abyssal_maw_teeth}.png` | `textures/block/` | заменить/добавить |
 
 ## 2. Поблочные пояснения
 
-* **acid_flesh** — куб-барьер желудка. **Живая красная плоть** (волокнистая, влажная) +
-  **вкрапления стекающей кислоты**: жёлто-зелёные потёки вниз с «каплями», кислотные карманы-пустулы,
-  глянцевые блики, тонкие циан-нервы. Геометрия cube_all не меняется.
-* **nerve_dome_shell** — панцирь Нервного Купола. Пурпурный хитин, **схожий с оригиналом**
-  (`nerve_dome.png`): магента-узлы + циан-нервы в стиле **Нервного Столпа** (`nerve_pillar`,
-  эволюция Столп → Купол). cube_all.
-* **nerve_dome_core** — fallback item/партиклы: **рёберный купол как оригинал** (база + 6 рёбер +
-  кейстоун + светящееся магента→циан ядро + мембранные панели, 28 el). В мире — GeckoLib
-  `nerve_dome.geo` + `nerve_dome.png` (**без изменений**). Текстура `nerve_dome_core.png` — HD
-  пурпур + магента-циан ядро (для иконки/партиклов).
-* **abyssal_maw** — **намного красивее**: сочная живая плоть зева (красно-розовая, влажная,
-  складчатая) + губа-валик + 8 изящных клыков разной длины + десневые складки (47 el).
-  Полость 2..14 — кислота `StomachPoolRenderer` (quad y≈0.65, inset 0.126–0.874) **видна**.
-  BER/коллизия (`COLLISION_SHAPE` bottom 0.25) не менять. `RenderShape.MODEL` оставить.
-* **carnis_web** — сеть-ловушка (оставлена): 8 спиц (±45°), 2 кольца, циан-узлы, якоря, мембраны
-  (42 el). Сплошные кубоиды → **solid layer, cutout НЕ нужен**. `Properties.copy(COBWEB)` уже
-  `noCollission`. Временная (8 с), `entityInside` замедляет — не трогать.
+* **acid_flesh** — cube_all. Текстура = `living_flesh_0` (HD живая плоть мода) + ~35 кислотных
+  точек-пустул (жёлто-зелёные, без стекания). Просто «кислотная плоть».
+* **carnis_web** — `parent minecraft:block/cross` (ванильная паутина, две диагональные плоскости).
+  Текстура `carnis_web.png` — заражённая паутина: flesh-нити (blood-рампа) + циан-узлы заражения,
+  alpha {0,255}. Временная ловушка (8 с), `Properties.copy(COBWEB)` уже `noCollission`,
+  `entityInside` замедляет — не трогать.
+* **abyssal_maw** — геометрия `stomach_pool` (дно 0..3 + 4 стены 2px, полость 2..14) + 8 клыков
+  по верхнему краю (3 ступени, разная длина, 29 el). Текстура `abyssal_maw.png` — бурная
+  пищеварительная плоть (bile, как желудочный бассейн) + зелёные кислотные пятна; зубы —
+  `abyssal_maw_teeth.png` (кость). Кислота `StomachPoolRenderer` (quad y≈0.65, inset 0.126–0.874)
+  видна в полости. `COLLISION_SHAPE` (bottom 0.25) / `RenderShape.MODEL` не менять.
 
-## 3. Что НЕ трогать
+## 3. Единственная Java-правка (carnis_web cutout)
 
-* `geo/block/nerve_dome.geo.json`, `animations/block/nerve_dome.animation.json`,
-  `textures/block/{nerve_dome,nerve_dome_e,nerve_dome_glowmask}.png` — купол в мире (GeckoLib HD).
-* Java-классы блоков/BE/рендереров — проводка корректна.
+Паутина теперь использует alpha-текстуру (cross), поэтому нужен **cutout** render layer.
+Точный якорь: `com.carnis.mod.client.ClientModEvents#onClientSetup` → `event.enqueueWork(() -> { … })`
+(строки ~140–160, там уже регистрируются `EYE_RELAY`/`FLESH_VEINS`/`SPORE_MEMBRANE_LEAVES` как cutout).
+Добавить рядом:
+
+```java
+net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(
+        com.carnis.mod.init.ModBlocks.CARNIS_WEB.get(), net.minecraft.client.renderer.RenderType.cutout());
+```
+
+Без этого alpha-пиксели паутины будут чёрными. Это единственная Java-правка пакета.
+
+## 4. Что НЕ трогать
+
+* `nerve_dome_shell`, `nerve_dome_core` — заглушки оставлены как есть (Директор).
+* GeckoLib-гео/атласы/анимации; Java-классы блоков/BE/рендереров (кроме cutout-строки выше).
 * `fleshborn`, `skystalker` (директива).
-* Убранные из скоупа блоки — не менять.
+* `stomach_pool` — не меняется (пасть лишь берёт его за основу).
 
-## 4. Чек-лист приёмки
+## 5. Чек-лист приёмки
 
-- [ ] 5 model-файлов + 7 PNG скопированы; ресурсы грузятся без ошибок.
-- [ ] acid_flesh — живая плоть со стекающей кислотой (не оливковый куб).
-- [ ] nerve_dome_shell — пурпур + магента-узлы + циан, схож с оригинальным куполом/Столпом.
-- [ ] nerve_dome_core — иконка рёберного купола с ядром; в мире GeckoLib HD без изменений.
-- [ ] abyssal_maw — красивый зев: плоть + клыки + губа, кислота BER видна, коллизия прежняя.
-- [ ] carnis_web — сеть (не куб), solid, без чёрных граней.
-- [ ] Циан только #00FFFF на нервах; альфа {0,255}; все 128².
-- [ ] Live-вьюер пакета (`python3 -m http.server` из корня → `/viewer/`) показывает 5 блоков.
+- [ ] 3 модели + 4 текстуры скопированы; cutout-строка для CARNIS_WEB добавлена.
+- [ ] acid_flesh — живая плоть мода + кислотные точки (без стекания).
+- [ ] carnis_web — обычная паутина (cross), заражённая (плоть + циан), без чёрных граней.
+- [ ] abyssal_maw — желудочный бассейн + зубы + кислота; кислота BER видна, коллизия прежняя.
+- [ ] nerve_dome_shell/core — без изменений.
+- [ ] Циан только #00FFFF; альфа {0,255}; все 128².
+- [ ] Live-вьюер пакета (`python3 -m http.server` из корня → `/viewer/`) показывает 3 блока.
