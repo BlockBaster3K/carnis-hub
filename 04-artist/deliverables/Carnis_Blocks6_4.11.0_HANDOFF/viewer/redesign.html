@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Carnis 4.11.0 — редизайн блоков · live 3D</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0e0c12;color:#e8e6ee;font-family:system-ui,Segoe UI,Roboto,sans-serif}
+  #top{padding:10px 16px;background:#15121c;border-bottom:1px solid #2a2436;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  #top h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.3px}
+  #top .sub{font-size:12px;color:#9a93ad}
+  #top label{font-size:12px;color:#cfc8dd;display:flex;align-items:center;gap:5px;cursor:pointer}
+  #wrap{display:flex;height:calc(100% - 49px)}
+  .panel{flex:1;position:relative;border-right:1px solid #221d2e;display:flex;flex-direction:column;min-width:0}
+  .panel:last-child{border-right:none}
+  .phead{padding:8px 12px;background:#131019;border-bottom:1px solid #221d2e}
+  .phead .t{font-size:14px;font-weight:700}
+  .phead .m{font-size:11px;color:#8f87a3;margin-top:2px}
+  .cv{flex:1;position:relative;min-height:0}
+  .cv canvas{display:block;width:100%;height:100%}
+  .pfoot{padding:8px 10px;background:#131019;border-top:1px solid #221d2e;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .pfoot button{background:#241d33;color:#dcd5ee;border:1px solid #3a3050;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer}
+  .pfoot button:hover{background:#322747}
+  .pfoot button.on{background:#0a6b6b;border-color:#0fbcbc;color:#eaffff}
+  .hint{font-size:11px;color:#7d7592;margin-left:auto}
+  .badge{display:inline-block;background:#0a3a3a;color:#7ff;border:1px solid #0fbcbc;border-radius:4px;padding:1px 6px;font-size:10px;margin-left:6px}
+</style>
+<script type="importmap">
+{ "imports": { "three": "./three.module.js" } }
+</script>
+</head>
+<body>
+<div id="top">
+  <h1>CARNIS 4.11.0 — редизайн блоков</h1>
+  <span class="sub">live WebGL · ~40 кубов · циан-эмиссив</span>
+  <label><input type="checkbox" id="spin" checked> авто-вращение</label>
+  <label><input type="checkbox" id="glow" checked> свечение</label>
+  <span class="sub">ЛКМ — вращать · колесо — зум · ПКМ — панорама</span>
+</div>
+<div id="wrap"></div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from './OrbitControls.js';
+
+const DEG=Math.PI/180;
+const FACES=["up","down","east","west","north","south"];
+const NORMALS={up:[0,1,0],down:[0,-1,0],east:[1,0,0],west:[-1,0,0],north:[0,0,-1],south:[0,0,1]};
+function corners(x,y,z,w,h,d){return{
+  up:[[x,y+h,z],[x+w,y+h,z],[x+w,y+h,z+d],[x,y+h,z+d]],
+  down:[[x,y,z+d],[x+w,y,z+d],[x+w,y,z],[x,y,z]],
+  east:[[x+w,y+h,z],[x+w,y+h,z+d],[x+w,y,z+d],[x+w,y,z]],
+  north:[[x+w,y+h,z],[x,y+h,z],[x,y,z],[x+w,y,z]],
+  west:[[x,y+h,z+d],[x,y+h,z],[x,y,z],[x,y,z+d]],
+  south:[[x,y+h,z+d],[x+w,y+h,z+d],[x+w,y,z+d],[x,y,z+d]]};}
+
+function geckoR(rx,ry,rz){
+  const Rx=new THREE.Matrix4().makeRotationX(-rx*DEG);
+  const Ry=new THREE.Matrix4().makeRotationY( ry*DEG);
+  const Rz=new THREE.Matrix4().makeRotationZ(-rz*DEG);
+  return new THREE.Matrix4().multiplyMatrices(Rz,Ry).multiply(Rx);
+}
+function interp(ch,t){
+  if(!ch) return null;
+  const ks=Object.keys(ch).map(parseFloat).sort((a,b)=>a-b);
+  if(!ks.length) return null;
+  if(t<=ks[0]) return ch[ks[0].toFixed(3)]??ch[ks[0]];
+  if(t>=ks[ks.length-1]) return ch[ks[ks.length-1].toFixed(3)]??ch[ks[ks.length-1]];
+  for(let i=0;i<ks.length-1;i++){
+    const a=ks[i],b=ks[i+1];
+    if(t>=a&&t<=b){const va=ch[a.toFixed(3)]??ch[a],vb=ch[b.toFixed(3)]??ch[b];const f=(t-a)/(b-a||1);
+      return va.map((v,j)=>v+(vb[j]-v)*f);}
+  }
+  return ch[ks[ks.length-1].toFixed(3)];
+}
+function lookupVal(ch,t){ // robust key access (keys like "0.000")
+  if(!ch) return null;
+  const entries=Object.entries(ch).map(([k,v])=>[parseFloat(k),v]).sort((a,b)=>a[0]-b[0]);
+  if(!entries.length) return null;
+  if(t<=entries[0][0]) return entries[0][1];
+  if(t>=entries[entries.length-1][0]) return entries[entries.length-1][1];
+  for(let i=0;i<entries.length-1;i++){
+    const [a,va]=entries[i],[b,vb]=entries[i+1];
+    if(t>=a&&t<=b){const f=(t-a)/(b-a||1);return va.map((v,j)=>v+(vb[j]-v)*f);}
+  }
+  return entries[entries.length-1][1];
+}
+
+async function loadJSON(u){const r=await fetch(u);return r.json();}
+function loadTex(u){return new Promise(res=>{new THREE.TextureLoader().load(u,t=>{
+  t.flipY=false;t.magFilter=THREE.NearestFilter;t.minFilter=THREE.NearestFilter;t.colorSpace=THREE.SRGBColorSpace;t.generateMipmaps=false;res(t);});});}
+
+function cubeGeo(c,tw,th){
+  const inf=c.inflate||0;
+  const x=c.origin[0]-inf,y=c.origin[1]-inf,z=c.origin[2]-inf;
+  const w=c.size[0]+2*inf,h=c.size[1]+2*inf,d=c.size[2]+2*inf;
+  const cs=corners(x,y,z,w,h,d);
+  const pos=[],uv=[],nor=[],idx=[];let vi=0;
+  for(const f of FACES){
+    const uvc=c.uv&&c.uv[f];if(!uvc)continue;
+    const ru=uvc.uv[0],rv=uvc.uv[1],rw=uvc.uv_size[0],rh=uvc.uv_size[1];
+    if(rw<=0||rh<=0)continue;
+    const q=cs[f];const n=NORMALS[f];
+    // c0->(ru,rv) c1->(ru+rw,rv) c2->(ru+rw,rv+rh) c3->(ru,rv+rh)
+    const uvs=[[ru/tw,rv/th],[(ru+rw)/tw,rv/th],[(ru+rw)/tw,(rv+rh)/th],[ru/tw,(rv+rh)/th]];
+    for(let k=0;k<4;k++){pos.push(q[k][0],q[k][1],q[k][2]);uv.push(uvs[k][0],uvs[k][1]);nor.push(n[0],n[1],n[2]);}
+    idx.push(vi,vi+1,vi+2,vi,vi+2,vi+3);vi+=4;
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
+  g.setIndex(idx);return g;
+}
+
+async function buildModel(name){
+  const geo=await loadJSON(`../src/main/resources/assets/carnis/geo/block/${name}.geo.json`);
+  const anim=await loadJSON(`../src/main/resources/assets/carnis/animations/block/${name}.animation.json`);
+  const tex=await loadTex(`../src/main/resources/assets/carnis/textures/block/${name}.png`);
+  const glow=await loadTex(`../src/main/resources/assets/carnis/textures/block/${name}_glowmask.png`);
+  const g=geo["minecraft:geometry"][0];const tw=g.description.texture_width,th=g.description.texture_height;
+  const mat=new THREE.MeshStandardMaterial({map:tex,emissiveMap:glow,emissive:0xffffff,emissiveIntensity:1.7,
+    alphaTest:0.5,side:THREE.DoubleSide,roughness:0.82,metalness:0.0});
+  const boneGroups={};const boneInfo={};
+  for(const b of g.bones){
+    const grp=new THREE.Group();grp.matrixAutoUpdate=false;boneGroups[b.name]=grp;
+    boneInfo[b.name]={pivot:b.pivot||[0,0,0],rot:b.rotation||[0,0,0],parent:b.parent||null};
+  }
+  // attach cubes
+  let minx=1e9,miny=1e9,minz=1e9,maxx=-1e9,maxy=-1e9,maxz=-1e9;
+  for(const b of g.bones){for(const c of (b.cubes||[])){
+    const mesh=new THREE.Mesh(cubeGeo(c,tw,th),mat);mesh.matrixAutoUpdate=false;mesh.matrix.identity();
+    boneGroups[b.name].add(mesh);
+    const inf=c.inflate||0;
+    minx=Math.min(minx,c.origin[0]-inf);maxx=Math.max(maxx,c.origin[0]+c.size[0]+inf);
+    miny=Math.min(miny,c.origin[1]-inf);maxy=Math.max(maxy,c.origin[1]+c.size[1]+inf);
+    minz=Math.min(minz,c.origin[2]-inf);maxz=Math.max(maxz,c.origin[2]+c.size[2]+inf);
+  }}
+  // nest bones
+  const root=new THREE.Group();
+  for(const b of g.bones){const p=b.parent;if(p&&boneGroups[p])boneGroups[p].add(boneGroups[b.name]);else root.add(boneGroups[b.name]);}
+  const cx=(minx+maxx)/2,cy=(miny+maxy)/2,cz=(minz+maxz)/2;
+  const modelRoot=new THREE.Group();modelRoot.add(root);modelRoot.position.set(-cx,-cy,-cz);
+  const extent=Math.max(maxx-minx,maxy-miny,maxz-minz);
+  return {name,modelRoot,boneGroups,boneInfo,anims:anim.animations,mat,extent,centerY:(maxy-miny)/2};
+}
+
+function applyPose(m,animKey,t){
+  const a=animKey?m.anims[animKey]:null;const bones=a?a.bones:{};
+  for(const bn in m.boneGroups){
+    const info=m.boneInfo[bn];const ch=bones[bn]||{};
+    const ar=lookupVal(ch.rotation,t)||[0,0,0];
+    const ap=lookupVal(ch.position,t)||[0,0,0];
+    const as=lookupVal(ch.scale,t)||[1,1,1];
+    const rx=info.rot[0]+ar[0],ry=info.rot[1]+ar[1],rz=info.rot[2]+ar[2];
+    const R=geckoR(rx,ry,rz);const S=new THREE.Matrix4().makeScale(as[0],as[1],as[2]);
+    const RS=new THREE.Matrix4().multiplyMatrices(R,S);
+    const pv=info.pivot;
+    const Tneg=new THREE.Matrix4().makeTranslation(-pv[0],-pv[1],-pv[2]);
+    const Tpos=new THREE.Matrix4().makeTranslation(pv[0]+ap[0],pv[1]+ap[1],pv[2]+ap[2]);
+    const local=new THREE.Matrix4().multiplyMatrices(Tpos,RS).multiply(Tneg);
+    m.boneGroups[bn].matrix.copy(local);
+  }
+  m.modelRoot.updateMatrixWorld(true);
+}
+
+const PANELS=[
+  {name:'pustule_cluster',title:'Скопление пустул',meta:'38 кубов · было 7',anims:[['idle','Idle'],['pulse','Pulse'],['burst','Burst']]},
+  {name:'neural_moss',title:'Нервный мох',meta:'38 кубов · было 6',anims:[['idle','Idle'],['pulse','Pulse']]},
+  {name:'sinew_spikes',title:'Сухожильные шипы',meta:'43 куба · было 11 (vanilla)',anims:[['idle','Idle'],['thrust','Thrust']]},
+];
+const wrap=document.getElementById('wrap');
+const spinEl=document.getElementById('spin'),glowEl=document.getElementById('glow');
+const viewers=[];
+
+for(const p of PANELS){
+  const panel=document.createElement('div');panel.className='panel';
+  panel.innerHTML=`<div class="phead"><div class="t">${p.title}<span class="badge">~40</span></div><div class="m">${p.meta}</div></div><div class="cv"></div><div class="pfoot"></div>`;
+  wrap.appendChild(panel);
+  const cv=panel.querySelector('.cv'),foot=panel.querySelector('.pfoot');
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
+  cv.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0x14121a);
+  scene.add(new THREE.AmbientLight(0xffffff,0.85));
+  const hemi=new THREE.HemisphereLight(0xbfd4ff,0x3a2030,0.7);scene.add(hemi);
+  const dir=new THREE.DirectionalLight(0xffffff,1.6);dir.position.set(18,30,22);scene.add(dir);
+  const dir2=new THREE.DirectionalLight(0x88aaff,0.5);dir2.position.set(-20,12,-16);scene.add(dir2);
+  const camera=new THREE.PerspectiveCamera(42,1,0.1,2000);
+  const controls=new OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=true;controls.dampingFactor=0.08;controls.autoRotate=true;controls.autoRotateSpeed=1.2;
+  const v={p,renderer,scene,camera,controls,cv,model:null,animKey:p.anims[0][0],t:0,playing:true};
+  // buttons
+  for(const [key,lab] of p.anims){
+    const b=document.createElement('button');b.textContent=lab;b.dataset.key=key;
+    if(key===v.animKey)b.classList.add('on');
+    b.onclick=()=>{v.animKey=key;v.t=0;foot.querySelectorAll('button[data-key]').forEach(x=>x.classList.toggle('on',x.dataset.key===key));};
+    foot.appendChild(b);
+  }
+  const pause=document.createElement('button');pause.textContent='⏸';pause.title='пауза/плей';
+  pause.onclick=()=>{v.playing=!v.playing;pause.textContent=v.playing?'⏸':'▶';};foot.appendChild(pause);
+  const hint=document.createElement('span');hint.className='hint';hint.textContent='анимация';foot.appendChild(hint);
+  viewers.push(v);
+  buildModel(p.name).then(m=>{
+    v.model=m;scene.add(m.modelRoot);
+    const d=m.extent*1.7;camera.position.set(d*0.8,d*0.62,d*0.95);
+    controls.target.set(0,0,0);controls.update();
+    applyPose(m,v.animKey,0);
+  });
+  function resize(){const w=cv.clientWidth,h=cv.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}}
+  v.resize=resize;new ResizeObserver(resize).observe(cv);resize();
+}
+spinEl.onchange=()=>viewers.forEach(v=>v.controls.autoRotate=spinEl.checked);
+glowEl.onchange=()=>viewers.forEach(v=>{if(v.model)v.model.mat.emissiveIntensity=glowEl.checked?1.7:0.0;});
+
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;
+  for(const v of viewers){
+    if(v.model){
+      const a=v.model.anims[v.animKey];const len=a?a.animation_length:1;const loopA=a?a.loop:false;
+      if(v.playing){v.t+=dt;if(loopA){v.t%=len;}else{v.t=Math.min(v.t,len);}}
+      applyPose(v.model,v.animKey,v.t);
+    }
+    v.controls.update();v.renderer.render(v.scene,v.camera);
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

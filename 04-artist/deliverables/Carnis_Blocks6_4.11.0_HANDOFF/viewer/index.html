@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Carnis 4.11.0 — 6 блоков · live 3D приёмка</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:#0e0c12;color:#e8e6ee;font-family:system-ui,Segoe UI,Roboto,sans-serif}
+  #top{padding:14px 20px;background:#15121c;border-bottom:1px solid #2a2436}
+  #top h1{font-size:18px;margin:0 0 4px;font-weight:700}
+  #top .sub{font-size:12px;color:#9a93ad}
+  #cards{display:flex;gap:20px;padding:24px;flex-wrap:wrap}
+  a.card{flex:1;min-width:300px;max-width:520px;background:#171320;border:1px solid #2a2436;border-radius:12px;
+         padding:20px;text-decoration:none;color:#e8e6ee;transition:border-color .15s,transform .15s}
+  a.card:hover{border-color:#0fbcbc;transform:translateY(-2px)}
+  .card h2{margin:0 0 6px;font-size:16px}
+  .card .tag{display:inline-block;background:#0a3a3a;color:#7ff;border:1px solid #0fbcbc;border-radius:4px;padding:1px 7px;font-size:10px;margin-left:6px}
+  .card ul{margin:10px 0 0;padding-left:18px;font-size:13px;color:#cfc8dd;line-height:1.7}
+  .card .go{margin-top:14px;font-size:13px;color:#7ff;font-weight:600}
+  #note{padding:0 24px 24px;font-size:12px;color:#7d7592;max-width:1060px}
+</style>
+</head>
+<body>
+<div id="top">
+  <h1>CARNIS 4.11.0 — объединённая приёмка · 6 блоков</h1>
+  <span class="sub">Редизайн (GeckoLib) + заглушки (vanilla) · offline Three.js · ассеты из дерева пакета</span>
+</div>
+<div id="cards">
+  <a class="card" href="redesign.html">
+    <h2>Редизайн 3 блоков <span class="tag">GeckoLib · ~40 кубов</span></h2>
+    <ul>
+      <li>pustule_cluster — скопление пустул (idle/pulse/burst)</li>
+      <li>neural_moss — нервный мох (idle/pulse)</li>
+      <li>sinew_spikes — сухожильные шипы (idle/thrust)</li>
+    </ul>
+    <div class="go">Открыть 3D-вьюер редизайна →</div>
+  </a>
+  <a class="card" href="placeholder.html">
+    <h2>Заглушки 3 блоков <span class="tag">vanilla · HD/16²</span></h2>
+    <ul>
+      <li>acid_flesh — кислотная плоть (living_flesh_0 + точки)</li>
+      <li>carnis_web — ванильная паутина 16² (частичное заражение)</li>
+      <li>abyssal_maw — желудочный бассейн + клыки (без z-fighting)</li>
+    </ul>
+    <div class="go">Открыть 3D-вьюер заглушек →</div>
+  </a>
+</div>
+<div id="note">
+  Запуск из <b>корня пакета</b>: <code>python3 -m http.server 8080</code> → <code>http://localhost:8080/viewer/</code>.
+  Вьюер — инструмент визуальной приёмки, <b>в jar не кладётся</b>. Интернет не нужен (Three.js лежит рядом).
+  Подключение в Java — см. <code>WIRING_PATCH.md</code>.
+</div>
+</body>
+</html>

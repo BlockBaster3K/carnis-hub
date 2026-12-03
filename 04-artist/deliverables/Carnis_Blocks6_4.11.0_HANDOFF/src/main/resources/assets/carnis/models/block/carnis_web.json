@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "particle": "carnis:block/carnis_web",
+    "cross": "carnis:block/carnis_web"
+  }
+}

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carnis 4.11.0 — заглушки → модели · 3D-вьюер</title>
+<style>
+  :root { --bg:#14121a; --panel:#1e1b26; --acc:#00e5e5; --txt:#e8e4f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--txt); display:flex; height:100vh; overflow:hidden; }
+  #side { width:230px; background:var(--panel); padding:14px; overflow-y:auto; border-right:1px solid #2c2836; flex-shrink:0; }
+  #side h1 { font-size:15px; margin:0 0 4px; color:var(--acc); }
+  #side .sub { font-size:11px; color:#9a93ad; margin-bottom:12px; }
+  .grp { font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:#7d7690; margin:12px 0 6px; }
+  button.blk { display:block; width:100%; text-align:left; padding:7px 9px; margin:3px 0; background:#262230; color:var(--txt);
+    border:1px solid #332e40; border-radius:6px; cursor:pointer; font-size:12.5px; transition:.12s; }
+  button.blk:hover { background:#2f2a3c; border-color:var(--acc); }
+  button.blk.on { background:#003b3b; border-color:var(--acc); color:#aefcff; }
+  #main { flex:1; position:relative; }
+  #c { width:100%; height:100%; display:block; }
+  #hud { position:absolute; top:12px; left:12px; background:rgba(20,18,26,.82); padding:9px 13px; border-radius:8px; font-size:12px; border:1px solid #2c2836; }
+  #hud b { color:var(--acc); }
+  #ctl { position:absolute; bottom:12px; left:12px; display:flex; gap:8px; }
+  #ctl label { background:rgba(20,18,26,.82); padding:6px 10px; border-radius:6px; font-size:12px; border:1px solid #2c2836; cursor:pointer; }
+  #err { position:absolute; top:12px; right:12px; color:#ff8080; font-size:12px; max-width:300px; }
+</style>
+</head>
+<body>
+<div id="side">
+  <h1>Carnis 4.11.0</h1>
+  <div class="sub">заглушки → качественные модели<br>vanilla 3D-вьюер</div>
+  <div class="grp">Кубы (HD-текстура)</div>
+  <div id="cubes"></div>
+  <div class="grp">Объёмные модели</div>
+  <div id="vol"></div>
+</div>
+<div id="main">
+  <canvas id="c"></canvas>
+  <div id="hud">Блок: <b id="name">—</b> · <span id="info"></span></div>
+  <div id="ctl">
+    <label><input type="checkbox" id="wire"> каркас</label>
+    <label><input type="checkbox" id="spin" checked> вращение</label>
+  </div>
+  <div id="err"></div>
+</div>
+<script type="importmap">
+{ "imports": { "three": "./three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './OrbitControls.js';
+
+const ASSETS = '../src/main/resources/assets/carnis/';
+const VER = 'r5-20261128';  // cache-busting: браузер всегда грузит свежие ассеты
+const CUBES = ['acid_flesh'];
+const VOL = ['carnis_web','abyssal_maw'];
+const DATAGEN = new Set();
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x14121a);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
+camera.position.set(20, 16, 22);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.target.set(0, 0, 0);
+scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+const dl = new THREE.DirectionalLight(0xffffff, 0.9); dl.position.set(8,16,10); scene.add(dl);
+const dl2 = new THREE.DirectionalLight(0x88aaff, 0.35); dl2.position.set(-10,6,-8); scene.add(dl2);
+const grid = new THREE.GridHelper(24, 24, 0x2c2836, 0x211d2b); grid.position.y = -8.01; scene.add(grid);
+
+let root = new THREE.Group(); scene.add(root);
+const texCache = {};
+const loader = new THREE.TextureLoader();
+function getTex(name){
+  if (texCache[name]) return texCache[name];
+  const t = loader.load(ASSETS+'textures/block/'+name+'.png?v='+VER);
+  t.flipY = false; t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter;
+  t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+  texCache[name] = t; return t;
+}
+function defaultUV(frm,to,face){
+  const [x0,y0,z0]=frm,[x1,y1,z1]=to;
+  if(face==='up'||face==='down') return [x0,z0,x1,z1];
+  if(face==='north'||face==='south') return [x0,16-y1,x1,16-y0];
+  return [z0,16-y1,z1,16-y0];
+}
+// строим одну грань как quad с явными UV (vanilla v сверху, flipY=false)
+function faceGeo(frm,to,face,uv){
+  const [x0,y0,z0]=frm,[x1,y1,z1]=to;
+  let pos, uvs;
+  const [u1,v1,u2,v2]=uv;
+  const U=(u)=>u/16, V=(v)=>v/16;
+  // порядок вершин: 0..3 против часовой снаружи; UV (u1,v1)-(u2,v2)
+  if(face==='up'){ pos=[[x0,y1,z0],[x0,y1,z1],[x1,y1,z1],[x1,y1,z0]]; uvs=[[u1,v1],[u1,v2],[u2,v2],[u2,v1]]; }
+  else if(face==='down'){ pos=[[x0,y0,z1],[x0,y0,z0],[x1,y0,z0],[x1,y0,z1]]; uvs=[[u1,v2],[u1,v1],[u2,v1],[u2,v2]]; }
+  else if(face==='north'){ pos=[[x1,y1,z0],[x0,y1,z0],[x0,y0,z0],[x1,y0,z0]]; uvs=[[u1,v1],[u2,v1],[u2,v2],[u1,v2]]; }
+  else if(face==='south'){ pos=[[x0,y1,z1],[x1,y1,z1],[x1,y0,z1],[x0,y0,z1]]; uvs=[[u1,v1],[u2,v1],[u2,v2],[u1,v2]]; }
+  else if(face==='east'){ pos=[[x1,y1,z1],[x1,y1,z0],[x1,y0,z0],[x1,y0,z1]]; uvs=[[u1,v1],[u2,v1],[u2,v2],[u1,v2]]; }
+  else { pos=[[x0,y1,z0],[x0,y1,z1],[x0,y0,z1],[x0,y0,z0]]; uvs=[[u1,v1],[u2,v1],[u2,v2],[u1,v2]]; }
+  const g=new THREE.BufferGeometry();
+  const P=new Float32Array(12), UV=new Float32Array(8);
+  pos.forEach((p,i)=>{ P[i*3]=p[0]-8; P[i*3+1]=p[1]-8; P[i*3+2]=p[2]-8; });
+  uvs.forEach((u,i)=>{ UV[i*2]=U(u[0]); UV[i*2+1]=V(u[1]); });
+  g.setAttribute('position',new THREE.BufferAttribute(P,3));
+  g.setAttribute('uv',new THREE.BufferAttribute(UV,2));
+  const sideFace = (face==='north'||face==='south'||face==='east'||face==='west');
+  g.setIndex(sideFace ? [0,2,1,0,3,2] : [0,1,2,0,2,3]); g.computeVertexNormals();
+  return g;
+}
+function buildModel(m){
+  const grp=new THREE.Group();
+  const tmap=m.textures||{};
+  const resolve=(ref)=>{ const k=ref.replace(/^#/,''); const v=tmap[k]||ref; return v.split('/').pop(); };
+  const els=m.elements||[];
+  els.forEach(e=>{
+    const eg=new THREE.Group();
+    const rot=e.rotation;
+    let frm=e.from, to=e.to;
+    if(rot && rot.rescale){
+      const aa=rot.angle*Math.PI/180; const s=1/(Math.abs(Math.cos(aa))+Math.abs(Math.sin(aa)));
+      const o=rot.origin||[8,8,8];
+      frm=frm.map((v,i)=>o[i]+(v-o[i])*s); to=to.map((v,i)=>o[i]+(v-o[i])*s);
+    }
+    for(const face of ['up','down','north','south','east','west']){
+      const fd=e.faces&&e.faces[face]; if(!fd) continue;
+      const tex=getTex(resolve(fd.texture));
+      const uv=fd.uv||defaultUV(frm,to,face);
+      // боксы — FrontSide (как в игре, без z-fighting противоположных граней);
+      // cross-плоскости паутины (rescale) — DoubleSide, чтобы видеть с обеих сторон.
+      const dbl = !!(rot && rot.rescale);
+      const mat=new THREE.MeshLambertMaterial({map:tex, side:dbl?THREE.DoubleSide:THREE.FrontSide, alphaTest:0.5});
+      const mesh=new THREE.Mesh(faceGeo(frm,to,face,uv),mat);
+      eg.add(mesh);
+    }
+    if(rot){
+      const o=rot.origin||[8,8,8];
+      const oc=[o[0]-8,o[1]-8,o[2]-8];
+      eg.position.set(oc[0],oc[1],oc[2]);
+      eg.children.forEach(ch=>ch.position.set(-oc[0],-oc[1],-oc[2]));
+      const a=THREE.MathUtils.degToRad(rot.angle);
+      if(rot.axis==='x') eg.rotation.x=a; else if(rot.axis==='y') eg.rotation.y=a; else eg.rotation.z=a;
+    }
+    grp.add(eg);
+  });
+  return grp;
+}
+async function loadBlock(name){
+  document.getElementById('err').textContent='';
+  let m;
+  if(DATAGEN.has(name)){
+    m={textures:{all:'carnis:block/'+name}, elements:[{from:[0,0,0],to:[16,16,16],
+      faces:Object.fromEntries(['up','down','north','south','east','west'].map(f=>[f,{texture:'#all'}]))}]};
+  } else {
+    const r=await fetch(ASSETS+'models/block/'+name+'.json?v='+VER);
+    if(!r.ok) throw new Error('model '+name+' '+r.status);
+    m=await r.json();
+    if(!m.elements && m.parent && m.parent.indexOf('cross')>=0){
+      // ванильная паутина: две диагональные плоскости (тонкие боксы), rescale, полный UV
+      const cf=(f)=>({texture:'#cross',uv:[0,0,16,16]});
+      m.elements=[
+        {from:[0.8,0,7.9],to:[15.2,16,8.1],rotation:{angle:45,axis:'y',origin:[8,8,8],rescale:true},
+         faces:{north:cf(),south:cf()}},
+        {from:[7.9,0,0.8],to:[8.1,16,15.2],rotation:{angle:45,axis:'y',origin:[8,8,8],rescale:true},
+         faces:{west:cf(),east:cf()}}
+      ];
+    } else if(!m.elements){ // cube_all
+      const all=(m.textures&&m.textures.all)||('carnis:block/'+name);
+      m={textures:{all}, elements:[{from:[0,0,0],to:[16,16,16],
+        faces:Object.fromEntries(['up','down','north','south','east','west'].map(f=>[f,{texture:'#all'}]))}]};
+    }
+  }
+  scene.remove(root); root.traverse(o=>{if(o.geometry)o.geometry.dispose();});
+  root=buildModel(m); scene.add(root);
+  const ne=m.elements.length;
+  document.getElementById('name').textContent=name;
+  document.getElementById('info').textContent=ne+' elements'+(DATAGEN.has(name)?' · datagen cube':'');
+  document.querySelectorAll('button.blk').forEach(b=>b.classList.toggle('on',b.dataset.n===name));
+}
+function mkButtons(list,host){
+  list.forEach(n=>{ const b=document.createElement('button'); b.className='blk'; b.textContent=n; b.dataset.n=n;
+    b.onclick=()=>loadBlock(n).catch(e=>document.getElementById('err').textContent=e.message); host.appendChild(b); });
+}
+mkButtons(CUBES,document.getElementById('cubes'));
+mkButtons(VOL,document.getElementById('vol'));
+document.getElementById('wire').onchange=e=>{ root.traverse(o=>{ if(o.material) o.material.wireframe=e.target.checked; }); };
+let spin=true; document.getElementById('spin').onchange=e=>spin=e.target.checked;
+function resize(){ const w=canvas.clientWidth,h=canvas.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(canvas); resize();
+function tick(){ requestAnimationFrame(tick); if(spin) root.rotation.y+=0.004; controls.update(); renderer.render(scene,camera); }
+tick();
+loadBlock('acid_flesh').catch(e=>document.getElementById('err').textContent=e.message);
+</script>
+</body>
+</html>
