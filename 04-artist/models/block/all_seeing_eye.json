@@ -1,0 +1,170 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "carnis:block/all_seeing_eye_stalk",
+    "stalk": "carnis:block/all_seeing_eye_stalk",
+    "iris": "carnis:block/all_seeing_eye_iris"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        2,
+        11
+      ],
+      "faces": {
+        "down": {
+          "texture": "#stalk"
+        },
+        "up": {
+          "texture": "#stalk"
+        },
+        "north": {
+          "texture": "#stalk"
+        },
+        "south": {
+          "texture": "#stalk"
+        },
+        "west": {
+          "texture": "#stalk"
+        },
+        "east": {
+          "texture": "#stalk"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        2,
+        6
+      ],
+      "to": [
+        10,
+        8,
+        10
+      ],
+      "faces": {
+        "down": {
+          "texture": "#stalk"
+        },
+        "up": {
+          "texture": "#stalk"
+        },
+        "north": {
+          "texture": "#stalk"
+        },
+        "south": {
+          "texture": "#stalk"
+        },
+        "west": {
+          "texture": "#stalk"
+        },
+        "east": {
+          "texture": "#stalk"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        8,
+        4
+      ],
+      "to": [
+        12,
+        15,
+        12
+      ],
+      "faces": {
+        "down": {
+          "texture": "#stalk"
+        },
+        "up": {
+          "texture": "#stalk"
+        },
+        "north": {
+          "texture": "#stalk"
+        },
+        "south": {
+          "texture": "#stalk"
+        },
+        "west": {
+          "texture": "#stalk"
+        },
+        "east": {
+          "texture": "#stalk"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        15,
+        5
+      ],
+      "to": [
+        11,
+        16,
+        11
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iris"
+        },
+        "up": {
+          "texture": "#iris"
+        },
+        "north": {
+          "texture": "#iris"
+        },
+        "south": {
+          "texture": "#iris"
+        },
+        "west": {
+          "texture": "#iris"
+        },
+        "east": {
+          "texture": "#iris"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        10,
+        3.4
+      ],
+      "to": [
+        11,
+        14,
+        4.6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#iris"
+        },
+        "up": {
+          "texture": "#iris"
+        },
+        "north": {
+          "texture": "#iris"
+        },
+        "south": {
+          "texture": "#iris"
+        },
+        "west": {
+          "texture": "#iris"
+        },
+        "east": {
+          "texture": "#iris"
+        }
+      }
+    }
+  ]
+}
