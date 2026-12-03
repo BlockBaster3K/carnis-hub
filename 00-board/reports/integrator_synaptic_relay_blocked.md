@@ -1,4 +1,6 @@
-# Интеграция Synaptic Relay Pylon — приостановлена
+# Интеграция Synaptic Relay Pylon — историческая запись о блокере
+
+**Обновление:** блокер отсутствующих файлов обойдён повторной реализацией на основе 4.7.0. Актуальное состояние, ограничения и расположение восстановленных файлов — `00-board/reports/integrator_recovery_relay.md`. Старые файлы побайтово не восстановлены.
 
 Получен handoff художника из ветки `arena/cd54bfab-carnis-hub`: ZIP `04-artist/deliverables/Carnis_SynapticRelay_HANDOFF.zip` имеет SHA-256 `9ba4c7332e25df7d2102c65938d87fe58d2305be1b9da4c54b41ae7fb17c0b99`; проверены все 8 файлов по `MANIFEST.txt`. Промпт §0 и последующие разделы изучены. Пять ресурсов художника скопированы без изменений в `01-coder/staging/eye-relays/project-4.8.0-overlay/src/main/resources/assets/carnis/`. Проверены синтаксис geo/animation JSON и четыре ключа анимации; это не запуск приложения и не визуальная приёмка.
 
