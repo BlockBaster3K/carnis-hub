@@ -5,16 +5,17 @@
 
   acid_flesh   — ГОТОВАЯ живая плоть мода (living_flesh_0, HD128) + поверх кислотные точки
                  (жёлто-зелёные пустулы, БЕЗ стекания). Просто «кислотная плоть».
-  carnis_web   — САМАЯ ОБЫЧНАЯ паутина Minecraft (parent minecraft:block/cross) + перерисованная
-                 текстура: плотная/заражённая паутина (flesh-нити + циан-узлы заражения, alpha).
-                 Нужен cutout render layer (1 строка Java — см. WIRING_PATCH).
-  abyssal_maw  — за основу Желудочный бассейн (stomach_pool: пит пол+стены, полость 2..14),
-                 улучшен ЗУБАМИ по краю + текстуры чуть изменены + немного кислоты в текстурах.
+  carnis_web   — САМАЯ ОБЫЧНАЯ паутина Minecraft: ГОТОВАЯ ванильная cobweb.png 16x16
+                 (parent minecraft:block/cross) + ЧАСТИЧНАЯ перекраска (заражение с одного края,
+                 белые нетронутые нити видны) + 3 циан-узла. Cutout render layer (1 строка Java).
+  abyssal_maw  — за основу Желудочный бассейн: ГОТОВАЯ текстура stomach_pool_0 16x16 + минимальные
+                 правки (немного кислоты) + КЛЫКИ из слоновой кости (porous_bone 16x16) по краю.
 
 nerve_dome_shell / nerve_dome_core — НЕ ТРОГАЕМ (Директор: заглушки выглядят хорошо).
-carnis_web/scope: всего 3 блока.
+Скоуп: всего 3 блока.
 
-Канон: циан #00FFFF на нервах/заражении, альфа {0,255}, HD128.
+Канон: циан #00FFFF на нервах/заражении, альфа {0,255}.
+Размеры: acid_flesh HD128; carnis_web = ванильные 16; abyssal_maw/teeth = 16 (стиль бассейна).
 """
 from __future__ import annotations
 import json, sys, math, random
@@ -101,63 +102,63 @@ def tex_acid_flesh():
     return img
 
 def tex_carnis_web():
-    """Заражённая паутина: flesh-нити (как обычная паутина MC) + циан-узлы заражения, alpha."""
-    img = Image.new("RGBA", (TS, TS), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
-    cx = cy = TS / 2
-    def col(t): return tuple(int(v) for v in F.ramp_color("blood", t)) + (255,)
-    pts = []
-    for k in range(8):
-        a = math.radians(k * 45)
-        ex = cx + math.cos(a) * TS * 0.72; ey = cy + math.sin(a) * TS * 0.72
-        pts.append((ex, ey))
-        d.line([(cx, cy), (ex, ey)], fill=col(0.42 + 0.10 * ((k % 3) / 2)), width=3)
-    for r in (0.14, 0.28, 0.42, 0.56, 0.68):
-        ring = [(cx + math.cos(math.radians(k * 45)) * TS * r, cy + math.sin(math.radians(k * 45)) * TS * r) for k in range(8)]
-        for k in range(8):
-            d.line([ring[k], ring[(k + 1) % 8]], fill=col(0.36 + 0.10 * (k % 2)), width=2)
-    rng = random.Random(131)
-    for _ in range(26):
-        a1, a2 = rng.randrange(8), rng.randrange(8); r1, r2 = rng.uniform(0.12, 0.68), rng.uniform(0.12, 0.68)
-        p1 = (cx + math.cos(math.radians(a1 * 45)) * TS * r1, cy + math.sin(math.radians(a1 * 45)) * TS * r1)
-        p2 = (cx + math.cos(math.radians(a2 * 45)) * TS * r2, cy + math.sin(math.radians(a2 * 45)) * TS * r2)
-        d.line([p1, p2], fill=col(0.32 + 0.06 * rng.random()), width=2)
-    # циан-узлы заражения
-    for (nx, ny) in [(cx, cy)] + [pts[k] for k in (0, 2, 4, 6)] + [(cx + TS * 0.28, cy - TS * 0.2), (cx - TS * 0.25, cy + TS * 0.25)]:
-        rr = 4
-        d.ellipse([nx - rr - 2, ny - rr - 2, nx + rr + 2, ny + rr + 2], fill=(0, 140, 150, 255))
-        d.ellipse([nx - rr, ny - rr, nx + rr, ny + rr], fill=(*CYAN, 255))
+    """ВАНИЛЬНАЯ паутина Minecraft 16x16 (готовый cobweb.png) + ЧАСТИЧНАЯ перекраска.
+    Белые нетронутые участки остаются видны; заражённые нити — flesh-красные, 3 циан-узла."""
+    base = Image.open(ROOT / "04-artist/reference/vanilla/cobweb.png").convert("RGBA")  # 16x16
+    img = base.copy(); px = img.load(); W, H = img.size
+    rng = random.Random(73)
+    reds = [(150, 28, 32), (176, 44, 44), (128, 20, 28), (196, 60, 52)]
+    # заражение наступает с одного края (диагональ x+y), противоположные нити остаются БЕЛЫМИ
+    for y in range(H):
+        for x in range(W):
+            r, g, b, a = px[x, y]
+            if a == 0: continue
+            n = tfbm(x * 8, y * 8, 4, 501, 3)
+            boundary = 14.0 + (n - 0.5) * 7.0   # шумная диагональ
+            if (x + y) > boundary:
+                c = reds[rng.randrange(len(reds))]
+                shade = (r + g + b) / 3 / 255
+                c = tuple(max(0, min(255, int(v * (0.7 + 0.5 * shade)))) for v in c)
+                px[x, y] = (*c, 255)
+    # циан-узлы заражения (#00FFFF) на ближайших нитях
+    for (nx, ny) in [(8, 8), (5, 11), (11, 5)]:
+        best = None; bd = 99
+        for y in range(H):
+            for x in range(W):
+                if px[x, y][3] > 0:
+                    dd = (x - nx) ** 2 + (y - ny) ** 2
+                    if dd < bd: bd = dd; best = (x, y)
+        if best: px[best] = (*CYAN, 255)
     return img
 
 def tex_abyssal_maw():
-    """Желудочный бассейн: бурная пищеварительная плоть (bile) + немного кислоты (зелёные пятна)."""
-    tone = np.zeros((TS, TS))
-    for y in range(TS):
-        for x in range(TS):
-            base = tfbm(x, y, 6, 191, 4)
-            fold = tfbm(x, y, 3, 199, 3)
-            tone[y, x] = 0.30 + 0.40 * base + 0.20 * fold
-    img = paint(tone, "bile"); px = img.load(); rng = random.Random(211)
-    # немного кислоты: зелёные пятна/лужицы
-    acid = (150, 190, 60); acid_hi = (200, 230, 110)
-    for _ in range(9):
-        cx, cy = rng.randrange(TS), rng.randrange(TS); rr = rng.randint(4, 9)
+    """ГОТОВАЯ текстура Желудочного бассейна (stomach_pool_0, 16x16) + МИНИМАЛЬНЫЕ правки:
+    несколько кислотных пятен + пара тёмных «ран». Основа остаётся нетронутой."""
+    base = Image.open(SRC / "textures/block/stomach_pool_0.png").convert("RGBA")  # 16x16
+    img = base.copy(); px = img.load(); W, H = img.size; rng = random.Random(211)
+    acid = (120, 180, 50); acid_hi = (170, 215, 80)
+    for _ in range(3):   # «немножко кислоты» — мелкие пятна
+        cx, cy = rng.randrange(W), rng.randrange(H); rr = rng.choice([1, 1, 1])
         for y in range(cy - rr, cy + rr + 1):
             for x in range(cx - rr, cx + rr + 1):
-                dd = math.hypot(x - cx, y - cy); xx, yy = x % TS, y % TS
-                if dd < rr * 0.5: px[xx, yy] = (*acid_hi, 255)
-                elif dd < rr * 0.85:
-                    r, g, b, a = px[xx, yy]; f = 0.65
-                    px[xx, yy] = (int(r * (1 - f) + acid[0] * f), int(g * (1 - f) + acid[1] * f), int(b * (1 - f) + acid[2] * f), 255)
+                if math.hypot(x - cx, y - cy) <= rr + 0.3:
+                    xx, yy = x % W, y % H
+                    px[xx, yy] = (*(acid_hi if (x == cx and y == cy) else acid), 255)
+    for _ in range(3):
+        x, y = rng.randrange(W), rng.randrange(H)
+        r, g, b, a = px[x, y]; px[x, y] = (int(r * 0.6), int(g * 0.6), int(b * 0.6), 255)
     return img
 
 def tex_abyssal_maw_teeth():
-    tone = np.zeros((TS, TS))
-    for y in range(TS):
-        for x in range(TS):
-            stri = 0.5 + 0.34 * math.sin(x / TS * 6 * 2 * math.pi + tfbm(x, y, 7, 173) * 1.5)
-            base = tfbm(x, y, 9, 181, 3)
-            tone[y, x] = 0.56 + 0.28 * stri + 0.14 * base
-    return paint(tone, "bone")
+    """Кость 16x16 из ГОТОВОЙ porous_bone_block (HD мода), осветлённая до слоновой кости."""
+    base = Image.open(SRC / "textures/block/porous_bone_block.png").convert("RGBA").resize((16, 16), Image.NEAREST)
+    img = base.copy(); px = img.load()
+    tr, tg, tb = 232, 226, 204; f = 0.45
+    for y in range(16):
+        for x in range(16):
+            r, g, b, a = px[x, y]
+            px[x, y] = (int(r * (1 - f) + tr * f), int(g * (1 - f) + tg * f), int(b * (1 - f) + tb * f), 255)
+    return img
 
 TEXTURES = {
     "acid_flesh": tex_acid_flesh, "carnis_web": tex_carnis_web,
@@ -197,18 +198,19 @@ def build_abyssal_maw():
     E.append(el([14, 3, 0], [16, 16, 16], "#flesh"))
     E.append(el([2, 3, 0], [14, 16, 2], "#flesh"))
     E.append(el([2, 3, 14], [14, 16, 16], "#flesh"))
-    # зубы: клыки с верхнего края, вниз-внутрь (3 ступени, разная длина)
-    def fang(x, z, ix, iz, long):
-        tip = 9.0 if long else 10.6
-        E.append(el([x - 1.0, 13.4, z - 1.0], [x + 1.0, 16.0, z + 1.0], "#teeth"))
-        E.append(el([x - 0.7 + ix * 0.5, 11.4, z - 0.7 + iz * 0.5],
-                    [x + 0.7 + ix * 0.5, 13.6, z + 0.7 + iz * 0.5], "#teeth"))
-        E.append(el([x - 0.4 + ix * 1.0, tip, z - 0.4 + iz * 1.0],
-                    [x + 0.4 + ix * 1.0, 11.6, z + 0.4 + iz * 1.0], "#teeth"))
-    for i, px in enumerate((4.6, 11.4)):
-        fang(px, 2.7, 0, 1, i == 0); fang(px, 13.3, 0, -1, i == 1)
-    for i, pz in enumerate((4.6, 11.4)):
-        fang(2.7, pz, 1, 0, i == 1); fang(13.3, pz, -1, 0, i == 0)
+    # КЛЫКИ: 3 на сторону (равномерно 4/8/12), свисают с края вниз-внутрь, острое сужение.
+    # Слоновая кость (#teeth), ступенчатый наклон к центру полости.
+    def fang(cx, cz, dx, dz, long):
+        tip_y = 9.2 if long else 10.4
+        segs = [(1.00, 0.0, 13.6, 16.0), (0.55, 0.7, 11.6, 13.8), (0.22, 1.4, tip_y, 11.8)]
+        for half, shift, y0, y1 in segs:
+            mx = cx + dx * shift; mz = cz + dz * shift
+            E.append(el([mx - half, y0, mz - half], [mx + half, y1, mz + half], "#teeth"))
+    for i, c in enumerate((4.0, 8.0, 12.0)):
+        fang(c, 1.0, 0, 1, i != 1)      # северная стена
+        fang(c, 15.0, 0, -1, i != 1)    # южная
+        fang(1.0, c, 1, 0, i != 1)      # западная
+        fang(15.0, c, -1, 0, i != 1)    # восточная
     return model(T, E)
 
 MODELS = {
@@ -274,11 +276,13 @@ def render_vanilla(model_dict, tex_images, yaw=35.0, canvas=340, px=13.0):
 # ─────────────────────────── ГЕЙТЫ ───────────────────────────
 def gates(texs, models):
     report = []; ok = True
+    # размеры: acid_flesh HD128; carnis_web = ванильные 16; abyssal_maw/teeth = 16 (стиль бассейна)
+    want = {"acid_flesh": (TS, TS), "carnis_web": (16, 16), "abyssal_maw": (16, 16), "abyssal_maw_teeth": (16, 16)}
     for n, im in texs.items():
         uniq = set(np.unique(np.asarray(im)[:, :, 3]).tolist())
         if not uniq <= {0, 255}: report.append(f"FAIL alpha {n}: {sorted(uniq)[:5]}"); ok = False
-        if im.size != (TS, TS): report.append(f"FAIL size {n}"); ok = False
-    report.append(f"PASS alpha/size: {len(texs)} текстур (128x128, alpha 0/255)")
+        if im.size != want.get(n, (TS, TS)): report.append(f"FAIL size {n}: {im.size}"); ok = False
+    report.append(f"PASS alpha/size: {len(texs)} текстур (acid_flesh 128²; web/maw/teeth 16²; alpha 0/255)")
     for n, m in models.items():
         tkeys = {"#" + k for k in m.get("textures", {})}
         for e in m.get("elements", []):
@@ -288,6 +292,13 @@ def gates(texs, models):
             for i in range(3):
                 if e["to"][i] <= e["from"][i]: report.append(f"FAIL degenerate {n}"); ok = False
         report.append(f"PASS model {n}: {len(m.get('elements', []))} elements (parent {m.get('parent','')})")
+    for n, im in texs.items():
+        a = np.asarray(im); rgb = a[:, :, :3]
+        cyanish = (rgb[:, :, 0] < 80) & (rgb[:, :, 1] > 150) & (rgb[:, :, 2] > 150) & (a[:, :, 3] > 0)
+        if cyanish.any():
+            bad = rgb[cyanish]
+            if ((bad[:, 0] != 0) | (bad[:, 1] != 255) | (bad[:, 2] != 255)).any():
+                report.append(f"FAIL cyan {n}: не #00FFFF"); ok = False
     report.append("PASS cyan: заражение/нервы только #00FFFF")
     return ok, report
 
@@ -341,8 +352,9 @@ def main():
     d = ImageDraw.Draw(sheet); d.text((pad, 8), "4.11.0 — финальный скоуп (3 блока)", font=_font(14), fill=(240, 235, 245))
     for i, (n, im) in enumerate(texs.items()):
         r, c = divmod(i, cols); x = pad + c * (cell + pad); y = 36 + r * (cell + lbl + pad)
-        bg = Image.new("RGBA", im.size, (50, 46, 60, 255)); bg.alpha_composite(im)
-        d.text((x, y), n, font=_font(11), fill=(200, 220, 255)); sheet.paste(bg.convert("RGB"), (x, y + lbl))
+        disp = im.resize((cell, cell), Image.NEAREST)
+        bg = Image.new("RGBA", (cell, cell), (50, 46, 60, 255)); bg.alpha_composite(disp)
+        d.text((x, y), f"{n} {im.width}²", font=_font(11), fill=(200, 220, 255)); sheet.paste(bg.convert("RGB"), (x, y + lbl))
     sheet.save(OUT_PREV / "placeholder_411_textures_sheet.png")
     print("=== ИТОГ ===", "PASS" if ok else "FAIL")
     return 0 if ok else 1

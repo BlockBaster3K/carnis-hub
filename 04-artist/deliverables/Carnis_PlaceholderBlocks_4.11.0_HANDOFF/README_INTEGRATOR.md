@@ -1,6 +1,6 @@
-# Carnis 4.11.0 — заглушки → качественные модели · README Интегратору (ревизия 3)
+# Carnis 4.11.0 — заглушки → качественные модели · README Интегратору (ревизия 4)
 
-**Задача Директора (ревизия 3):** брать ГОТОВЫЕ качественные текстуры мода и минимально править.
+**Задача Директора:** брать ГОТОВЫЕ качественные текстуры (мода/ваниль) и минимально править.
 Скоуп — **3 блока**: `acid_flesh`, `carnis_web`, `abyssal_maw`.
 `nerve_dome_shell` / `nerve_dome_core` — **не трогать** (заглушки выглядят хорошо).
 
@@ -16,9 +16,9 @@
 
 ```
 src/main/resources/assets/carnis/
-  models/block/      3 JSON (acid_flesh cube_all; carnis_web cross; abyssal_maw объёмная)
-  textures/block/    4 PNG (128×128, alpha {0,255})
-generators/          placeholder_blocks_411.py + flesh_palette.py + geo_render.py
+  models/block/      3 JSON (acid_flesh cube_all; carnis_web cross; abyssal_maw объёмная 41 el)
+  textures/block/    4 PNG (acid_flesh 128²; carnis_web/abyssal_maw/abyssal_maw_teeth 16²; alpha {0,255})
+generators/          placeholder_blocks_411.py + flesh_palette.py + geo_render.py + reference/vanilla/cobweb.png
 previews/            7 PNG (before/after × 3 + лист текстур)
 viewer/              live 3D-вьюер (Three.js) — запуск из корня пакета
 README_INTEGRATOR.md · WIRING_PATCH.md · SHA256SUMS.txt
@@ -29,13 +29,13 @@ README_INTEGRATOR.md · WIRING_PATCH.md · SHA256SUMS.txt
 | Блок | Подход | Результат |
 |---|---|---|
 | `acid_flesh` | готовая `living_flesh_0` (HD плоть мода) + кислотные точки | живая плоть с жёлто-зелёными пустулами, без стекания |
-| `carnis_web` | ванильная паутина `minecraft:block/cross` + перерисовка | заражённая паутина: flesh-нити + циан-узлы, alpha |
-| `abyssal_maw` | Желудочный бассейн (`stomach_pool`) + зубы + кислота | бурый пищеварительный пит + 8 клыков + зелёные кислотные пятна |
+| `carnis_web` | **ванильная `cobweb.png` 16×16** (`minecraft:block/cross`) + частичная перекраска | классическая паутина: заражённый край красный, противоположный **белый**, 3 циан-узла |
+| `abyssal_maw` | **готовая `stomach_pool_0` 16×16** + клыки + немного кислоты | желудочный бассейн + 12 клыков из слоновой кости + мелкие кислотные пятна |
 
 ## Проводка
 
 Скопировать `models/block/` (3) + `textures/block/` (4). **Единственная Java-правка:**
-cutout render layer для `CARNIS_WEB` (паутина теперь alpha). Детально — `WIRING_PATCH.md §3`.
+cutout render layer для `CARNIS_WEB` (паутина alpha). Детально — `WIRING_PATCH.md §3`.
 `nerve_dome_shell/core` не менять.
 
 ## Live 3D-вьюер
@@ -45,7 +45,8 @@ cutout render layer для `CARNIS_WEB` (паутина теперь alpha). Д�
 
 ## Приёмка
 
-Чек-лист — `WIRING_PATCH.md §5`. Гейты: альфа {0,255}, 128×128, циан только #00FFFF. Все PASS.
+Чек-лист — `WIRING_PATCH.md §5`. Гейты: альфа {0,255}, циан только #00FFFF,
+acid_flesh 128² / web/maw/teeth 16². Все PASS.
 
 ## Что не трогать
 
