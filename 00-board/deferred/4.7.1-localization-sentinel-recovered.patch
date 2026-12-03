@@ -1,0 +1,110 @@
+--- a/src/generated/resources/assets/carnis/lang/en_us.json
++++ b/src/generated/resources/assets/carnis/lang/en_us.json
+@@ -621,6 +621,7 @@
+   "block.carnis.spore_tendrils_plant": "Spore Tendrils (body)",
+   "death.attack.carnis_rib_barricade": "%1$s was shredded by a rib barricade",
+   "entity.carnis.carnis_skystalker": "Skystalker",
++  "item.carnis.skystalker_spawn_egg": "Skystalker Spawn Egg",
+   "tooltip.carnis.synaptic_pylon": "A hive relay pillar grown from neural moss.",
+   "tooltip.carnis.rib_barricade": "A ribbed hive fence grown from sinew spikes.",
+   "tooltip.carnis.spore_tendrils": "Hanging hive flora: tendrils that grow downward from flesh.",
+--- a/src/generated/resources/assets/carnis/lang/ru_ru.json
++++ b/src/generated/resources/assets/carnis/lang/ru_ru.json
+@@ -620,11 +620,12 @@
+   "block.carnis.spore_tendrils": "Споровые жгуты",
+   "block.carnis.spore_tendrils_plant": "Споровые жгуты (сегмент)",
+   "death.attack.carnis_rib_barricade": "%1$s искромсали рёберным бастионом",
+-  "entity.carnis.carnis_skystalker": "Небокрыл Улья",
++  "entity.carnis.carnis_skystalker": "Крылоногий Нетопырь",
++  "item.carnis.skystalker_spawn_egg": "Яйцо призыва: Крылоногий Нетопырь",
+   "tooltip.carnis.synaptic_pylon": "Столб связи Улья, выращенный из нервного мха.",
+   "tooltip.carnis.rib_barricade": "Ребристый забор Улья, выращенный из сухожильных шипов.",
+   "tooltip.carnis.spore_tendrils": "Свисающая флора Улья: отростки растут вниз от плоти.",
+-  "tooltip.carnis.skystalker_spawn_egg": "Призывает существо: Небокрыл Улья.",
++  "tooltip.carnis.skystalker_spawn_egg": "Призывает существо: Крылоногий Нетопырь.",
+   "block.carnis.calcified_stone": "Окаменевшая Порода",
+   "block.carnis.spore_membrane_leaves": "Споровая Крона",
+   "block.carnis.necrotic_log": "Некротическая Древесина",
+--- a/src/main/java/com/carnis/mod/block/entity/PulsingHeartBlockEntity.java
++++ b/src/main/java/com/carnis/mod/block/entity/PulsingHeartBlockEntity.java
+@@ -47,6 +47,13 @@
+ 
+     public PulsingHeartBlockEntity(BlockPos pos, BlockState state) { super(ModBlockEntities.PULSING_HEART.get(), pos, state); }
+     public int getInfectedBlocksCount() { return infected.size(); }
++    public boolean adoptUnboundSentinel(HiveSentinelEntity guard) {
++        if (!(level instanceof ServerLevel server) || isRemoved() || guard.level() != server
++                || !guard.isAlive() || guard.isRemoved() || guard.getHeartPos() != null
++                || !server.hasChunkAt(worldPosition) || guard.blockPosition().distSqr(worldPosition) > 32D * 32D
++                || sentinel != null && !sentinel.equals(guard.getUUID())) return false;
++        sentinel = guard.getUUID(); guard.setHeartPos(worldPosition); setChanged(); return true;
++    }
+     public void setCommandingNexus(UUID id) { commandingNexus = id; setChanged(); }
+     public CerebralNexusEntity controllingNexus(ServerLevel server) {
+         CerebralNexusEntity nexus = com.carnis.mod.world.HiveCommand.resolveNexus(server, worldPosition, commandingNexus);
+--- a/src/main/java/com/carnis/mod/block/entity/StomachPoolBlockEntity.java
++++ b/src/main/java/com/carnis/mod/block/entity/StomachPoolBlockEntity.java
+@@ -90,6 +90,8 @@
+         if (!(level instanceof ServerLevel server) || isRemoved() || !mob.isAlive() || mob.level() != level
+                 || NeuralMossBlock.isHive(mob)) return false;
+         pruneAttracted(server);
++        if (mob.distanceToSqr(worldPosition.getX() + 0.5D, worldPosition.getY() + 0.5D,
++                worldPosition.getZ() + 0.5D) > maxReservationDistanceSquared()) return false;
+         UUID id = mob.getUUID();
+         if (attracted.containsKey(id)) return true;
+         if (attracted.size() >= maxAttracted()) return false;
+--- a/src/main/java/com/carnis/mod/entity/HiveSentinelEntity.java
++++ b/src/main/java/com/carnis/mod/entity/HiveSentinelEntity.java
+@@ -52,21 +52,37 @@
+     public void setHeartPos(BlockPos pos) { heartPos = pos.immutable(); targetCacheUntil = 0L; }
+     public BlockPos getHeartPos() { return heartPos; }
+     public void setOriginNexus(java.util.UUID id) { originNexus = id; targetCacheUntil = 0L; }
++    private void bindUnownedGuard(ServerLevel server) {
++        if (heartPos != null) {
++            if (!server.hasChunkAt(heartPos)) return;
++            if (server.getBlockEntity(heartPos) instanceof PulsingHeartBlockEntity) return;
++            heartPos = null; originNexus = null; targetCache = null; targetCacheUntil = 0L;
++        }
++        BlockPos guardPos = blockPosition();
++        var hearts = HiveNetwork.nearbyHearts(server, guardPos, 32);
++        hearts.sort(java.util.Comparator.comparingDouble((PulsingHeartBlockEntity h) -> h.getBlockPos().distSqr(guardPos))
++                .thenComparingLong(h -> h.getBlockPos().asLong()));
++        for (PulsingHeartBlockEntity heart : hearts) if (heart.adoptUnboundSentinel(this)) return;
++    }
++    private boolean cachedTargetAvailable(ServerLevel server, BlockPos target) {
++        if (!server.hasChunkAt(target) || server.isOutsideBuildHeight(target)) return false;
++        var state = server.getBlockState(target);
++        return state.is(com.carnis.mod.init.ModBlocks.STOMACH_POOL.get())
++                || state.is(com.carnis.mod.init.ModBlocks.ABYSSAL_MAW.get())
++                || com.carnis.mod.world.HiveCommand.usableBasin(server, target);
++    }
+     public BlockPos digestionTarget(ServerLevel server) {
+-        if (server.getGameTime() < targetCacheUntil) return targetCache;
++        if (heartPos == null || !server.hasChunkAt(heartPos)
++                || !(server.getBlockEntity(heartPos) instanceof PulsingHeartBlockEntity)) return null;
++        if (server.getGameTime() < targetCacheUntil && (targetCache == null || cachedTargetAvailable(server, targetCache))) return targetCache;
+         targetCacheUntil = server.getGameTime() + 20;
+         targetCache = computeDigestionTarget(server);
+         return targetCache;
+     }
+     private BlockPos computeDigestionTarget(ServerLevel server) {
+         if (heartPos == null || !server.hasChunkAt(heartPos)) return null;
+-        CerebralNexusEntity nexus;
+-        if (server.getBlockEntity(heartPos) instanceof PulsingHeartBlockEntity heart) {
+-            nexus = heart.controllingNexus(server);
+-        } else {
+-            nexus = com.carnis.mod.world.HiveCommand.resolveNexus(server, heartPos, originNexus);
+-            originNexus = nexus == null ? null : nexus.getUUID();
+-        }
++        if (!(server.getBlockEntity(heartPos) instanceof PulsingHeartBlockEntity heart)) return null;
++        CerebralNexusEntity nexus = heart.controllingNexus(server);
+         if (nexus != null && blockPosition().distSqr(nexus.blockPosition()) <= 96D * 96D) {
+             BlockPos basin = com.carnis.mod.world.HiveCommand.preferredBasin(server, nexus.blockPosition(), 96);
+             if (basin != null) return basin;
+@@ -90,6 +106,7 @@
+         if (!(level() instanceof ServerLevel server) || !isAlive()) return;
+         retaliate(server);
+         if (tickCount % 20 != 0) return;
++        bindUnownedGuard(server);
+         if (tickCount % 100 == 0) server.playSound(null, blockPosition(), ModSounds.PHANTOM_WHISPER.get(), SoundSource.HOSTILE, 1.0F, 1.0F);
+         BlockPos target = digestionTarget(server);
+         if (target == null) return;

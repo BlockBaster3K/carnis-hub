@@ -1,0 +1,175 @@
+--- a/src/main/java/com/carnis/mod/entity/BroodLarvaEntity.java
++++ b/src/main/java/com/carnis/mod/entity/BroodLarvaEntity.java
+@@ -92,8 +92,28 @@
+ 
+     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+     private long rescanAfter;
+-    private BlockPos abandonedTarget;
+-    private long abandonedUntil;
++    // Transient per-position cooldowns: try other candidates rather than repeatedly choosing one unreachable site.
++    private final java.util.Map<BlockPos, Long> abandonedTargets = new java.util.HashMap<>();
++    private boolean blocked(BlockPos pos, ServerLevel level) {
++        return abandonedTargets.getOrDefault(pos, 0L) > level.getGameTime();
++    }
++    @Nullable private BlockPos nearestEligible(ServerLevel level, HiveNetwork.Kind kind, BlockPos origin, int radius) {
++        BlockPos best = null; double distance = Double.MAX_VALUE;
++        for (BlockPos p : HiveNetwork.get(level).positions(kind, origin, radius)) {
++            if (!level.hasChunkAt(p) || blocked(p, level)) continue;
++            BlockState state = level.getBlockState(p);
++            boolean valid = switch (kind) {
++                case POOL -> state.is(ModBlocks.STOMACH_POOL.get());
++                case EYE -> state.is(ModBlocks.HIVE_EYE.get());
++                case PILLAR -> state.is(ModBlocks.NERVE_PILLAR.get());
++                case REMAINS -> state.is(ModBlocks.BIOMASS_REMAINS.get());
++                default -> false;
++            };
++            double d = p.distSqr(origin);
++            if (valid && d < distance) { best = p; distance = d; }
++        }
++        return best;
++    }
+     private int meatSearchCooldown;
+ 
+     private enum BuildType { MAW, EYE, DOME, BASIN, PUSTULE_BASIN, SPIRE, WHIP, REMAINS,
+@@ -215,22 +235,23 @@
+         long now = server.getGameTime();
+         if (now < rescanAfter) return null;
+         rescanAfter = now + 40;
++        abandonedTargets.entrySet().removeIf(entry -> entry.getValue() <= now);
+ 
+         int radius = taskRadius();
+ 
+         // 1) Бассейн → Пасть (если пасть ещё нет вблизи улья)
+         if (!isKnown(server, HiveNetwork.Kind.MAW, origin, 64)) {
+-            BlockPos pool = HiveNetwork.nearestLoaded(server, HiveNetwork.Kind.POOL, origin, radius);
++            BlockPos pool = nearestEligible(server, HiveNetwork.Kind.POOL, origin, radius);
+             if (pool != null) return new BuildTask(BuildType.MAW, pool);
+         }
+         // 2) Око → Всевидящее Око
+         if (!isKnown(server, HiveNetwork.Kind.ALL_SEEING_EYE, origin, 64)) {
+-            BlockPos eye = HiveNetwork.nearestLoaded(server, HiveNetwork.Kind.EYE, origin, radius);
++            BlockPos eye = nearestEligible(server, HiveNetwork.Kind.EYE, origin, radius);
+             if (eye != null) return new BuildTask(BuildType.EYE, eye);
+         }
+         // 3) Столп → Нервный Купол
+         if (!isKnown(server, HiveNetwork.Kind.DOME, origin, 64)) {
+-            BlockPos pillar = HiveNetwork.nearestLoaded(server, HiveNetwork.Kind.PILLAR, origin, radius);
++            BlockPos pillar = nearestEligible(server, HiveNetwork.Kind.PILLAR, origin, radius);
+             if (pillar != null) return new BuildTask(BuildType.DOME, pillar);
+         }
+         java.util.List<BlockPos> organs = null; // лениво — только когда нужен выбор площадки
+@@ -261,14 +282,14 @@
+             if (site != null) return new BuildTask(BuildType.WHIP, site);
+         }
+         // 7) Поглощение останков (личинка не растворяется)
+-        BlockPos remains = HiveNetwork.nearestLoaded(server, HiveNetwork.Kind.REMAINS, origin, radius);
++        BlockPos remains = nearestEligible(server, HiveNetwork.Kind.REMAINS, origin, radius);
+         if (remains != null) return new BuildTask(BuildType.REMAINS, remains);
+         if (organs == null) organs = organPositions(server, origin);
+         // 8) Росток спор → Споровик (единая анимированная сущность гриба)
+         BlockPos bloomerSite = findSporeBloomerSite(server, origin, radius, organs);
+         if (bloomerSite != null) return new BuildTask(BuildType.SPORE_BLOOMER, bloomerSite);
+         // 9) Нервный мох → Синаптический пилон (всегда 4 блока)
+-        MutationTargets mutations = findMutationTargets(server, origin, radius);
++        MutationTargets mutations = findMutationTargets(server, origin, radius, organs);
+         if (mutations.moss() != null && respectsOrganSpacing(mutations.moss(), organs)) {
+             return new BuildTask(BuildType.PYLON, mutations.moss());
+         }
+@@ -295,7 +316,7 @@
+                 if (!server.isEmptyBlock(up)) { clear = false; break; }
+             }
+             if (!clear) continue;
+-            if (!respectsOrganSpacing(pos, organs)) continue;
++            if (blocked(pos, server) || !respectsOrganSpacing(pos, organs)) continue;
+             double d = pos.distSqr(origin);
+             if (d < bestDistance) { bestDistance = d; best = pos; }
+         }
+@@ -340,7 +361,7 @@
+                 }
+             }
+             if (!clearOk) continue;
+-            if (!respectsOrganSpacing(floor, organs)) continue;
++            if (blocked(floor, server) || !respectsOrganSpacing(floor, organs)) continue;
+             double d = floor.distSqr(origin);
+             if (d < bestDistance) { bestDistance = d; best = floor; }
+         }
+@@ -380,7 +401,7 @@
+             BlockPos above = p.above();
+             if (!server.hasChunkAt(above)) continue;
+             if (!server.getBlockState(above).is(ModBlocks.SPORE_SPROUT.get())) continue;
+-            if (!isSporeBloomerSiteValid(server, above, organs)) continue;
++            if (blocked(above, server) || !isSporeBloomerSiteValid(server, above, organs)) continue;
+             double d = above.distSqr(origin);
+             if (d < bestDistance) { bestDistance = d; best = above; }
+         }
+@@ -416,7 +437,7 @@
+     }
+ 
+     /** Ближайшие цели меметических мутаций на/вблизи плоти (мох, шипы). */
+-    private MutationTargets findMutationTargets(ServerLevel server, BlockPos origin, int radius) {
++    private MutationTargets findMutationTargets(ServerLevel server, BlockPos origin, int radius, java.util.List<BlockPos> organs) {
+         List<BlockPos> flesh = HiveNetwork.get(server).positions(HiveNetwork.Kind.INFECTION, origin, radius);
+         BlockPos bestMoss = null, bestSpikes = null;
+         double dMoss = Double.MAX_VALUE, dSpikes = Double.MAX_VALUE;
+@@ -425,6 +446,7 @@
+             if (!server.getBlockState(p).is(ModBlocks.LIVING_FLESH.get())) continue;
+             BlockPos above = p.above();
+             if (!server.hasChunkAt(above)) continue;
++            if (blocked(above, server) || !respectsOrganSpacing(above, organs)) continue;
+             BlockState st = server.getBlockState(above);
+             double d = above.distSqr(origin);
+             if (st.is(ModBlocks.NEURAL_MOSS.get()) && isPylonSiteValid(server, above) && d < dMoss) {
+@@ -449,7 +471,7 @@
+             BlockPos above = p.above();
+             if (!server.hasChunkAt(above)) continue;
+             if (!server.getBlockState(above).is(ModBlocks.PUSTULE_CLUSTER.get())) continue;
+-            if (!isPustuleBasinSiteValid(server, above, organs)) continue;
++            if (blocked(above, server) || !isPustuleBasinSiteValid(server, above, organs)) continue;
+             double d = above.distSqr(origin);
+             if (d < bestDistance) { bestDistance = d; best = above; }
+         }
+@@ -822,11 +844,6 @@
+             if (!(level() instanceof ServerLevel server) || !mayWork()) return false;
+             if (task == null || !isTaskValid(server, task)) {
+                 task = findTask(server);
+-                if (task != null && abandonedTarget != null && task.target().equals(abandonedTarget)
+-                        && server.getGameTime() < abandonedUntil) {
+-                    // Цель, брошенную как недостижимую, не берём снова сразу.
+-                    task = null;
+-                }
+             }
+             return task != null && isTaskValid(server, task);
+         }
+@@ -907,8 +924,7 @@
+                 getNavigation().moveTo(target.getX() + 0.5D, target.getY() + 2.0D, target.getZ() + 0.5D, 1.0D);
+             } else if (stuckTicks >= 400) {
+                 // Цель недостижима здесь и сейчас: бросаем её на пять минут и ищем новое дело.
+-                abandonedTarget = target.immutable();
+-                abandonedUntil = server.getGameTime() + ABANDON_COOLDOWN_TICKS;
++                abandonedTargets.put(target.immutable(), server.getGameTime() + ABANDON_COOLDOWN_TICKS);
+                 task = null;
+                 stuckSample = null;
+                 stuckTicks = 0;
+--- a/src/main/java/com/carnis/mod/world/HiveNetwork.java
++++ b/src/main/java/com/carnis/mod/world/HiveNetwork.java
+@@ -247,7 +247,6 @@
+         java.util.List<Long> all = new java.util.ArrayList<>();
+         hearts.values().forEach(all::addAll);
+         boolean unloaded = false;
+-        int pruned = 0;
+         for (long packed : all) {
+             BlockPos p = BlockPos.of(packed);
+             if (!level.hasChunkAt(p)) {
+@@ -255,10 +254,8 @@
+                 continue;
+             }
+             if (level.getBlockState(p).is(ModBlocks.PULSING_HEART.get())) return true;
+-            put(Kind.HEART, p, false);
+-            pruned++;
+-        }
+-        if (pruned > 0) setDirty();
++            if (put(Kind.HEART, p, false)) setDirty();
++        }
+         return unloaded;
+     }
+ 
