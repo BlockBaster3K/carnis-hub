@@ -29,12 +29,10 @@
 <div id="side">
   <h1>Carnis 4.11.0</h1>
   <div class="sub">заглушки → качественные модели<br>vanilla 3D-вьюер</div>
-  <div class="grp">Кубы-терраин (HD)</div>
+  <div class="grp">Кубы (HD-текстура)</div>
   <div id="cubes"></div>
   <div class="grp">Объёмные модели</div>
   <div id="vol"></div>
-  <div class="grp">Fallback-иконки</div>
-  <div id="fb"></div>
 </div>
 <div id="main">
   <canvas id="c"></canvas>
@@ -53,10 +51,9 @@ import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
 
 const ASSETS = '../src/main/resources/assets/carnis/';
-const CUBES = ['acid_flesh','spire_flesh','nerve_dome_shell','synapse_node','incubation_cyst','purifier_lamp'];
-const VOL = ['carnis_web','abyssal_maw','stomach_pool','biomass_remains'];
-const FB = ['nerve_dome_core','sentinel_spire','all_seeing_eye'];
-const DATAGEN = new Set(['synapse_node','incubation_cyst','purifier_lamp']);
+const CUBES = ['acid_flesh','nerve_dome_shell'];
+const VOL = ['carnis_web','abyssal_maw','nerve_dome_core'];
+const DATAGEN = new Set();
 
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
@@ -169,14 +166,13 @@ function mkButtons(list,host){
 }
 mkButtons(CUBES,document.getElementById('cubes'));
 mkButtons(VOL,document.getElementById('vol'));
-mkButtons(FB,document.getElementById('fb'));
 document.getElementById('wire').onchange=e=>{ root.traverse(o=>{ if(o.material) o.material.wireframe=e.target.checked; }); };
 let spin=true; document.getElementById('spin').onchange=e=>spin=e.target.checked;
 function resize(){ const w=canvas.clientWidth,h=canvas.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
 new ResizeObserver(resize).observe(canvas); resize();
 function tick(){ requestAnimationFrame(tick); if(spin) root.rotation.y+=0.004; controls.update(); renderer.render(scene,camera); }
 tick();
-loadBlock('carnis_web').catch(e=>document.getElementById('err').textContent=e.message);
+loadBlock('acid_flesh').catch(e=>document.getElementById('err').textContent=e.message);
 </script>
 </body>
 </html>
