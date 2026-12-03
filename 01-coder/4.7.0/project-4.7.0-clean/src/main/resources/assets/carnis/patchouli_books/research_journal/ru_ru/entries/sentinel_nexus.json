@@ -1,0 +1,13 @@
+{
+  "name": "Страж и Нексус",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:hive_sentinel_spawn_egg",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Пси-якорь вводит скот в транс и ведёт его к бассейну. При четырёх органах и 200 единицах сердце может стать Мозговым Нексусом; два дочерних сердца возникают на известной плоти в 48–64 блоках."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

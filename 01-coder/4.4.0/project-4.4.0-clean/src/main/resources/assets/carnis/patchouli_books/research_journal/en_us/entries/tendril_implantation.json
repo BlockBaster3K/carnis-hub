@@ -1,0 +1,13 @@
+{
+  "name": "Tendril implantation",
+  "category": "carnis:biocenosis",
+  "icon": "carnis:parasitic_tendril_spawn_egg",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Contact infects a peaceful host with 85% probability, a monster with 45%; armour reduces the monster chance to 30%. The parasite vanishes after its attempt. Failure brings a hiss and a minor wound."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

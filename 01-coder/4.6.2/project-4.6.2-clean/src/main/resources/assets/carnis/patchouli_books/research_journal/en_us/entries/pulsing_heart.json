@@ -1,0 +1,21 @@
+{
+  "name": "Pulsing Heart",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:pulsing_heart",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The colony's core pulses every 100 ticks. Known flesh and veins measure growth within 32 blocks; the pulse itself reaches 8."
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "carnis:textures/patchouli/scene_hive_heart.jpg"
+      ],
+      "border": true,
+      "title": "The heart, alight."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

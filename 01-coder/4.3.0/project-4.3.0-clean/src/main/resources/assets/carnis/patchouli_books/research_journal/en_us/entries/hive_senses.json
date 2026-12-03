@@ -1,0 +1,13 @@
+{
+  "name": "The senses of the Hive",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:synapse_node",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The Hive feels through its network. Synapse nodes register Hive creatures within eight blocks and hand a full redstone signal to connected machinery; a node read at zero is a dead network — or a quiet one."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

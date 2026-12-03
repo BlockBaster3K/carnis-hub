@@ -1,0 +1,21 @@
+{
+  "name": "carnis.research_journal.title",
+  "subtitle": "carnis.research_journal.subtitle",
+  "landing_text": "carnis.research_journal.landing",
+  "index_icon": "carnis:research_journal",
+  "version": "3.12.0",
+  "advancements_tab": "carnis",
+  "dont_generate_book": true,
+  "custom_book_item": "carnis:research_journal",
+  "text_color": "2B1D14",
+  "header_color": "6E2A1E",
+  "nameplate_color": "FFDD00",
+  "link_color": "8B2E1F",
+  "link_hover_color": "C1603C",
+  "progress_bar_color": "C1603C",
+  "progress_bar_background": "3A2A20",
+  "use_resource_pack": true,
+  "show_progress": true,
+  "show_toasts": true,
+  "i18n": true
+}

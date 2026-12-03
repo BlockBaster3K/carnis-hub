@@ -51,6 +51,32 @@ SIZES = {"infected_creeper.png": (64, 32),
          "infected_zombie_glowmask.png": (64, 64)}
 GLOW_COLOR = (255, 92, 57, 255)
 
+# 3.10.1 (2026-11-28): линейка image-7 (коммит художника 2026-11-26/27) —
+# новая принятая палитра для 8 файлов infected_*. Размеры ВСЕ 64x64, альфа
+# бинарная, свечение — строго (255,92,57), силуэт — побайтово равен
+# эталону Carnis_3.10.1_image7_infected_layers.zip (см. accept_3.10.1).
+SIZES_IMAGE7 = {name: (64, 64) for name in (
+    "infected_creeper.png", "infected_skeleton.png",
+    "infected_spider.png", "infected_zombie.png",
+    "infected_creeper_glowmask.png", "infected_skeleton_glowmask.png",
+    "infected_spider_glowmask.png", "infected_zombie_glowmask.png",
+)}
+def _image7_color_check(name, img):
+    """image-7: >= 7 непрозрачных цветов, бинарная альфа (вместо
+    BASELINE_PALETTE 3.7.0, которого в новой линейке нет)."""
+    raw = img.tobytes()
+    opaque = {tuple(raw[i:i + 4]) for i in range(0, len(raw), 4) if raw[i + 3] > 0}
+    alphas = sorted(set(raw[3::4]))
+    ok_alpha = alphas == [0, 255] or alphas == [255]
+    ok = len(opaque) >= 7 and ok_alpha
+    print("  %-36s непрозрачных цветов %d, альфы %s %s"
+          % (name, len(opaque), alphas, "ok" if ok else ""))
+    if len(opaque) < 7:
+        note("%s — непрозрачных цветов %d, норма ≥ 7" % (name, len(opaque)))
+    if not ok_alpha:
+        note("%s — альфа не только 0/255: %s" % (name, alphas))
+
+
 BASELINE_PALETTE = {
     (0, 0, 0, 0),
     (104, 47, 64, 255),
@@ -207,7 +233,123 @@ def check_candidate(src, ref_src):
     return 0
 
 
+
+def check_image7(src, ref_src, glow_color=GLOW_COLOR, skip_silhouette=False):
+    """Новая линейка image-7: размеры 64x64, бинарная альфа, ≥7 цветов,
+    glowmask == glow_color (по умолчанию (255,92,57)), маска побайтово == эталону 3.10.1.
+
+    3.18.0: ключ --cyan (directive Директора 2026-11-28, передаётся из
+    accept_3.18.0.py): свечение == (0,255,255,255). Расширение, а не замена:
+    старые вызовы (--image7 без --cyan) ведут себя как раньше."""
+    print("image-7 — палитра существ (линейка 3.10.1, образ image-7)")
+    print("Кандидат:  %s" % src)
+    print("Эталон:    %s" % ref_src)
+    print()
+    if not zipfile.is_zipfile(src) and not os.path.isdir(src):
+        print("ОШИБКА: нет такого каталога или zip: %s" % src)
+        return 1
+
+    print("1) Размеры и альфа")
+    for name in BODY + GLOW:
+        img = load_from(src, name)
+        if img is None:
+            note("%s — файла нет в сдаче" % name)
+            print("  %-36s ОТСУТСТВУЕТ" % name)
+            continue
+        w, h = img.size
+        ok_size = (w, h) == SIZES_IMAGE7[name]
+        alphas = sorted(set(img.tobytes()[3::4]))
+        ok_alpha = alphas == [0, 255] or alphas == [255]
+        print("  %-36s %dx%d %s  альфы %s %s"
+              % (name, w, h, "ok" if ok_size else "НЕ 64x64",
+                 alphas, "ok" if ok_alpha else "<- промежуточная альфа"))
+        if not ok_size:
+            note("%s — размер %dx%d вместо 64x64" % (name, w, h))
+        if not ok_alpha:
+            note("%s — альфа не только 0/255: %s" % (name, alphas))
+
+    print()
+    print("2) Тела — ≥ 7 непрозрачных цветов, бинарная альфа")
+    for name in BODY:
+        img = load_from(src, name)
+        if img is None:
+            continue
+        _image7_color_check(name, img)
+
+    print()
+    print("3) Glowmask — один цвет свечения, строго %s" % (glow_color,))
+    for name in GLOW:
+        img = load_from(src, name)
+        if img is None:
+            continue
+        raw = img.tobytes()
+        opaque = {tuple(raw[i:i + 4]) for i in range(0, len(raw), 4) if raw[i + 3] > 0}
+        print("  %-36s непрозрачных цветов %d %s"
+              % (name, len(opaque), sorted(opaque)))
+        if len(opaque) != 1:
+            note("%s — цветов свечения %d, требуется один" % (name, len(opaque)))
+        elif opaque != {glow_color}:
+            note("%s — цвет %s, требуется %s" % (name, sorted(opaque)[0], glow_color))
+
+    print()
+    if skip_silhouette:
+        print("4) Маска против эталона — ПРОПУЩЕНО (--skip-silhouette):")
+        print("   силуэт изменён сдачей Художника 2026-11-28; принятые байты")
+        print("   сверяются по SHA256 (accept_3.18.0.py, блок 1г)")
+    for name in (BODY + GLOW) if not skip_silhouette else []:
+        img = load_from(src, name)
+        ref = load_from(ref_src, name)
+        if img is None or ref is None:
+            note("%s — не с чем сравнить (нет кандидата или эталона)" % name)
+            continue
+        a, b = mask_of(img), mask_of(ref)
+        missing = len(b - a)
+        added = len(a - b)
+        print("  %-36s маска %d px  пропало %d  добавилось %d %s"
+              % (name, len(b), missing, added,
+                 "ok" if not missing and not added else "<- СИЛУЭТ ИЗМЕНЁН"))
+        if missing or added:
+            note("%s — маска не совпала: пропало %d px, добавилось %d px"
+                 % (name, missing, added))
+
+    print()
+    if problems:
+        print("ИТОГ: ЕСТЬ ЗАМЕЧАНИЯ — %d" % len(problems))
+        for i, p in enumerate(problems, 1):
+            print("  %2d. %s" % (i, p))
+        return 2
+    print("ИТОГ: СХОДИТСЯ")
+    return 0
+
+
 def main():
+    argv = list(sys.argv[1:])
+    # 3.10.1: --image7 [эталон] — новая принятая линейка (image-7, 64x64).
+    # Без флага работает прежняя проверка A4-p7 (ТЗ 3.7.0 §2.3), без изменений.
+    cyan = False
+    skip_silhouette = False
+    if "--skip-silhouette" in argv:
+        skip_silhouette = True
+        argv.remove("--skip-silhouette")
+    if "--cyan" in argv:
+        cyan = True
+        argv.remove("--cyan")
+    if "--image7" in argv:
+        i = argv.index("--image7")
+        ref = argv[i + 1] if i + 1 < len(argv) else os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "04-artist", "deliverables", "Carnis_3.10.1_image7_infected_layers.zip")
+        argv = argv[:i] + argv[i + 2:]
+        if not zipfile.is_zipfile(ref):
+            print("ОШИБКА: эталон image-7 не найден: %s" % ref)
+            return 1
+        if len(argv) < 1:
+            print(__doc__)
+            return 1
+        glow_color = (0, 255, 255, 255) if cyan else GLOW_COLOR
+        return check_image7(argv[0], ref, glow_color=glow_color,
+                            skip_silhouette=skip_silhouette)
+
     if len(sys.argv) < 2:
         print(__doc__)
         return 1

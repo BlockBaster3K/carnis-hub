@@ -1,0 +1,17 @@
+{
+  "name": "Порядок органов",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:nerve_pillar",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "На 25, 50, 75 и 100 заражённых блоках Улей закладывает око, стража, бассейн и столп — именно в этом порядке. Для роста требуется живая плоть в 8–24 блоках."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Сердце считает лишь обнаруженную ткань. Обрубите жилы — и органы умрут до созревания."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

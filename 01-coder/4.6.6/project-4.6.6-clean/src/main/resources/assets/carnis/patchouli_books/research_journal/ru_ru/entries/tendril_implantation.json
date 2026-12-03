@@ -1,0 +1,13 @@
+{
+  "name": "Щупальце: внедрение",
+  "category": "carnis:biocenosis",
+  "icon": "carnis:parasitic_tendril_spawn_egg",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "При контакте вероятность заражения мирного хозяина — 85%, монстра — 45%; броня снижает шанс монстра до 30%. Паразит исчезает после броска. Провал сопровождается шипением и слабым ранением."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

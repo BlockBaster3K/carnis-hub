@@ -1,0 +1,105 @@
+name: Carnis 4.6.6 release (compile only)
+on:
+  push:
+    branches: [arena/183bee1c-carnis-hub]
+permissions:
+  contents: write
+concurrency:
+  group: carnis-4-6-6-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: startsWith(github.event.head_commit.message, 'publish-4.6.6')
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.1.1'
+          cache-disabled: true
+      - name: Verify and unpack the reproducible source package
+        shell: bash
+        run: |
+          set -euo pipefail
+          PKG=01-coder/4.6.6/project-4.6.6-clean.zip
+          MANIFEST="$GITHUB_WORKSPACE/01-coder/4.6.6/project-4.6.6-clean.manifest.txt"
+          python3 tools/animation_keyframe_check.py "$PKG"
+          mkdir build-src
+          python3 -m zipfile -e "$PKG" build-src
+          (cd build-src && sha256sum --quiet -c "$MANIFEST")
+          (cd 01-coder/4.6.6/project-4.6.6-clean && sha256sum --quiet -c "$MANIFEST")
+          test "$(grep '^mod_version=' build-src/gradle.properties)" = 'mod_version=4.6.6'
+      - name: Verify approved sound overlay matches source package
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r line; do
+            line="${line%%#*}"
+            [ -z "$(echo -n "$line" | tr -d '[:space:]')" ] && continue
+            src="$(echo "${line%%->*}" | xargs)"
+            rest="${line#*->}"
+            dst="$(echo "${rest%%|*}" | xargs)"
+            want="$(echo "${rest#*|}" | xargs)"
+            [ "${#want}" = 64 ] && [ "$(sha256sum "$src" | cut -d' ' -f1)" = "$want" ]
+            cmp "$src" "build-src/$dst"
+          done < 06-build/overlay.txt
+      - name: Prepare pinned SmartBrainLib compile dependency
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q /tmp/sbl-src
+          cd /tmp/sbl-src
+          git remote add origin https://github.com/Tslat/SmartBrainLib.git
+          git fetch --depth 1 origin cec6c7835b5bf24d65196c58cfdc4b1158a1a9f1
+          git checkout -q --detach FETCH_HEAD
+          export CURSEFORGE_TOKEN=ci-not-a-key modrinthKey=ci-not-a-key
+          bash gradlew --no-daemon --console=plain :Forge:jar -x test
+          SBL_JAR=$(find Forge/build/libs -maxdepth 1 -name 'SmartBrainLib-forge-1.20.1-*.jar' ! -name '*-sources.jar' | sort | head -1)
+          test -n "$SBL_JAR"
+          SBL_M2="$HOME/.m2/repository/net/tslat/smartbrainlib/SmartBrainLib-forge-1.20.1/1.15"
+          mkdir -p "$SBL_M2"
+          cp "$SBL_JAR" "$SBL_M2/SmartBrainLib-forge-1.20.1-1.15.jar"
+          printf '%s\n' '<project xmlns="http://maven.apache.org/POM/4.0.0">' '<modelVersion>4.0.0</modelVersion>' '<groupId>net.tslat.smartbrainlib</groupId>' '<artifactId>SmartBrainLib-forge-1.20.1</artifactId>' '<version>1.15</version>' '<packaging>jar</packaging>' '</project>' > "$SBL_M2/SmartBrainLib-forge-1.20.1-1.15.pom"
+      - name: Compile 4.6.6 (tests intentionally disabled)
+        working-directory: build-src
+        run: gradle --no-daemon --console=plain --stacktrace assemble -x test
+      - name: Normalize JAR as in the previous release process
+        run: python3 tools/normalize_release_jar.py build-src/build/libs/carnis-4.6.6.jar
+      - name: R14 - compare JAR assets with the source package
+        run: python3 tools/release_jar_check.py --jar build-src/build/libs/carnis-4.6.6.jar --pkg 01-coder/4.6.6/project-4.6.6-clean.zip
+      - name: Publish 4.6.6 without replacing existing releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v4.6.6" >/tmp/tag-check.json 2>/tmp/tag-check.err; then
+            echo "::error::v4.6.6 tag already exists; refusing to replace it"; exit 1
+          else
+            grep -q 'HTTP 404' /tmp/tag-check.err || { cat /tmp/tag-check.err; exit 1; }
+          fi
+          if gh release view v4.6.6 >/tmp/release-check.txt 2>/tmp/release-check.err; then
+            echo "::error::v4.6.6 release already exists; refusing to replace it"; exit 1
+          else
+            grep -q 'release not found' /tmp/release-check.err || { cat /tmp/release-check.err; exit 1; }
+          fi
+          JAR=build-src/build/libs/carnis-4.6.6.jar
+          PKG=01-coder/4.6.6/project-4.6.6-clean.zip
+          MANIFEST=01-coder/4.6.6/project-4.6.6-clean.manifest.txt
+          sha256sum "$JAR" "$PKG" "$MANIFEST" | sed -E 's|  .*/|  |' > /tmp/SHA256SUMS.txt
+          cat > /tmp/notes-466.md <<'NOTES'
+          Carnis 4.6.6 — исправление распространения жил и повторного заражения буферных блоков.
+
+          Осквернённая земля распространяет жилы при тех же ограничениях сердца и подавления, что и живая плоть. Три буферных блока допускают повторное заражение; древесина и споровая крона остаются терминальными. Пористая кость превращается в окостенелую плоть, окаменевшая порода — с отдельным шансом по умолчанию 5%; остальные варианты плоти определяются адаптацией.
+
+          JAR нормализован; проверка R14 сверила ассеты JAR с исходным ZIP. Сборка выполнена без тестов. По указанию Директора игровое и серверное тестирование не проводилось; проверка в игре остаётся за Директором. Оценка кода выполнена интегратором, независимого ревью не было. Производительность поиска якорей на старых мирах не проверена.
+
+          Minecraft 1.20.1, Forge 47.1.0+, обязательна GeckoLib; SmartBrainLib необязательна.
+          NOTES
+          gh release create v4.6.6 "$JAR" "$PKG" "$MANIFEST" /tmp/SHA256SUMS.txt --target "$GITHUB_SHA" \
+            --title 'Carnis 4.6.6' --notes-file /tmp/notes-466.md

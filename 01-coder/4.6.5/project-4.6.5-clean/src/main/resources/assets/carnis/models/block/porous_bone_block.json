@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "carnis:block/porous_bone_block",
+    "particle": "carnis:block/porous_bone_block"
+  }
+}

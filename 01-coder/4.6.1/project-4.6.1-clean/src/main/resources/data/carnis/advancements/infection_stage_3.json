@@ -1,0 +1,23 @@
+{
+  "parent": "carnis:infection_stage_2",
+  "display": {
+    "icon": {
+      "item": "carnis:pulsing_heart"
+    },
+    "title": {
+      "translate": "advancements.carnis.infection_stage_3.title"
+    },
+    "description": {
+      "translate": "advancements.carnis.infection_stage_3.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "infection_stage_3": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

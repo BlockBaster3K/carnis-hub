@@ -1,0 +1,13 @@
+{
+  "name": "All Seeing Eye",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:all_seeing_eye",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The eye, improved: the same gaze, tripled range — 48 blocks. Hive allies are hastened and emboldened; strangers are weakened, and slowed at full alert."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

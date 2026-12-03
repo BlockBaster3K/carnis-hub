@@ -1,0 +1,13 @@
+{
+  "name": "Hive Eye",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:hive_eye",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The sensor detects outsiders within 18 blocks and alerts free Hive mobs within 28 blocks. Plucked or blinded, the eye buys silence for a short while."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

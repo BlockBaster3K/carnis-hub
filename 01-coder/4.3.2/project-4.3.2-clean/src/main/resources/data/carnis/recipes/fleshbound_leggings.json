@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:iron_leggings" },
+    { "item": "carnis:living_flesh" },
+    { "item": "carnis:creeping_tendrils" }
+  ],
+  "result": { "item": "carnis:fleshbound_leggings" }
+}

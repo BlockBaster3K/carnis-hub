@@ -1,0 +1,17 @@
+{
+  "name": "Order of organs",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:nerve_pillar",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "At 25, 50, 75 and 100 infected blocks the Hive buds an eye, a sentinel, a pool and a pillar, in that order. Growth requires living flesh 8–24 blocks away."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The heart counts only the tissue it has discovered. Cutting the veins starves the organs before they mature."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

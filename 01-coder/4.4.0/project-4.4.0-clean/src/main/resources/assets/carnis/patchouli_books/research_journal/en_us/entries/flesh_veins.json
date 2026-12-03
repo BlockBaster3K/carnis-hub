@@ -1,0 +1,17 @@
+{
+  "name": "Flesh veins",
+  "category": "carnis:biocenosis",
+  "icon": "carnis:flesh_veins",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Four tiers, paler to darker. Every new vein asks for a clear 3×3×3 cube with no other veins — the Hive does not stack its arteries. Living, ossified and fireproof flesh are never valid anchors for a vein; char is."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Burning living or ossified flesh with fire or lava feels like the Hive flinches; the tissue chars away and stops feeding the network."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

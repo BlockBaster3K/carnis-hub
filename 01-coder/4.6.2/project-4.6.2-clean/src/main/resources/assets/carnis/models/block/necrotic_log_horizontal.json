@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "carnis:block/necrotic_log_top",
+    "side": "carnis:block/necrotic_log_side",
+    "particle": "carnis:block/necrotic_log_side"
+  }
+}

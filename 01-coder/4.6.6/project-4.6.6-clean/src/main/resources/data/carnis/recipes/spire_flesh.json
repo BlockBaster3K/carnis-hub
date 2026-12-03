@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LLL",
+    "LOL",
+    "LLL"
+  ],
+  "key": {
+    "L": {
+      "item": "carnis:living_flesh"
+    },
+    "O": {
+      "item": "carnis:ossified_flesh"
+    }
+  },
+  "result": {
+    "item": "carnis:spire_flesh",
+    "count": 8
+  }
+}

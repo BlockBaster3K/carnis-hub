@@ -1,0 +1,396 @@
+diff --git a/MANIFEST.txt b/MANIFEST.txt
+index 6ff8c97..65bab51 100644
+--- a/MANIFEST.txt
++++ b/MANIFEST.txt
+@@ -13,8 +13,8 @@ c1e6346edae97b30ff33be3eb0aff7b753e6db78e6390c83f620e667becb0116  src/generated/
+ 6ff281d1003a6de210fc0f289f14a46837ea50c8898a5f9d0430154324ab3597  src/generated/resources/assets/carnis/blockstates/ossified_flesh.json
+ 6d074eb7a4e36427faaa2c244649b25aa46ef099f29b5822ba71dd65aeefcea8  src/generated/resources/assets/carnis/blockstates/purifier_lamp.json
+ 7f76c139be470f93920821b825d25ef2f06bf7361bc054fbf1de0353a5c88bf0  src/generated/resources/assets/carnis/blockstates/synapse_node.json
+-cd8009d6f170aa882f82da7c9f500950b67b696ed9492d09f6d39133f9dcdfe1  src/generated/resources/assets/carnis/lang/en_us.json
+-588c9c821333031fdec2ca0bc2762be4f63ed021936d75fa58e9efbe6cc56cbe  src/generated/resources/assets/carnis/lang/ru_ru.json
++0cb84218bbf01995cbc741b77e93c6dcd3f5e706067b43abe345c6da3a9b4e14  src/generated/resources/assets/carnis/lang/en_us.json
++0dd1968330f9040ae65b840284a14bacaf78d5713880907c354fde1ec2eae366  src/generated/resources/assets/carnis/lang/ru_ru.json
+ 088595a0f3f91a84c83dcd18d1c87856d937784ea375146a55d5f7721562e92a  src/generated/resources/assets/carnis/models/block/charred_flesh.json
+ 088595a0f3f91a84c83dcd18d1c87856d937784ea375146a55d5f7721562e92a  src/generated/resources/assets/carnis/models/block/charred_flesh_0.json
+ 0654d019104f83bb7880ee489511572b59b8c440d4589ca2e59a65c4d6bc4364  src/generated/resources/assets/carnis/models/block/charred_flesh_1.json
+@@ -77,7 +77,7 @@ ac29d068013fa8db8ff1d4e23cf4bc32e2d9b5cc8bf278621902f53ecb72a391  src/main/java/
+ 1a2f7df8240b8b14dd108a31f65d3871e7e2a830dd19f1ee23e7d4da7456406d  src/main/java/com/carnis/mod/block/NerveDomeShellBlock.java
+ 1503da8539f3bc1339835e4174877a0a00ec50c8d3fa776610741cd726577e99  src/main/java/com/carnis/mod/block/NervePillarBlock.java
+ 2047e3a3fefff8a8dcb1e57af6db28a06da4b5d80b0489a406f1e4b601cbe576  src/main/java/com/carnis/mod/block/NeuralMossBlock.java
+-57ac767cbf258cdb526cd347e3aace027fa4199fed90c26d8e1ac16c8e5fa2e1  src/main/java/com/carnis/mod/block/PulsingHeartBlock.java
++c066c9de6ec6130a20aa695a9cae1f30be88bab6e2b9e5e8ba70d453f61f691c  src/main/java/com/carnis/mod/block/PulsingHeartBlock.java
+ 3f7a58abb930a784bca5caed6c58f70510b3283506c11d19822dc0fa012d0472  src/main/java/com/carnis/mod/block/PurifierLampBlock.java
+ d3a37ee91a1efd1dd8e53babeea2cf2431e68ebe7ce129b1959ab162d03bfeb9  src/main/java/com/carnis/mod/block/PustuleClusterBlock.java
+ 1c9a14d5f94afa34f010eaeffaf73cea786428a313e6af2bb580fa17ae641071  src/main/java/com/carnis/mod/block/SentinelSpireBlock.java
+@@ -103,7 +103,7 @@ d4dfff33d048ea0f8add2c970aa5360c4426ebb22bc1cfa2d24585142b33e369  src/main/java/
+ 344377b9945445593c30d5069996badc98410692b0aca3fc6b18285189179ee2  src/main/java/com/carnis/mod/block/entity/StomachPoolBlockEntity.java
+ 3615a69814cddf36078820b4b7f78db1c4b665e62deed1fe3a7db4907911ab08  src/main/java/com/carnis/mod/block/entity/ThornWhipBlockEntity.java
+ 2fce24c5121029850cd1e7b5f454e447210cf53e92dd01af0348e1b428e568a1  src/main/java/com/carnis/mod/capability/biomass/PlayerBiomassCapability.java
+-ee4987b1657ada09edbb7de26b60feeea33eb75c47e5fccfe6e4aa07e61bcbbb  src/main/java/com/carnis/mod/capability/biomass/PlayerBiomassData.java
++f1de5439cc13a87ffda19f7d977532b28676195d36d6b9b6cf3e8a47a792a748  src/main/java/com/carnis/mod/capability/biomass/PlayerBiomassData.java
+ ff37f703e57fff093dc5f62d8a35d9c8c0ee1395b42edb252164ae0b05f79629  src/main/java/com/carnis/mod/capability/biomass/PlayerBiomassEvents.java
+ 531b1071b19392210027a054a8729747ca05420dc48eb32d5493749ee10ddac2  src/main/java/com/carnis/mod/capability/biomass/PlayerBiomassProvider.java
+ 9c2448d2beb935c79f5740cbf1769ccef14bbde74def18039199b97dbd6f8ca8  src/main/java/com/carnis/mod/capability/infection/IPlayerInfection.java
+@@ -122,7 +122,7 @@ a29586f86b8182cd0a7e61ba7ee4cbff038a22970aee22b71ee92b3a95c4e48c  src/main/java/
+ 0981669561e931a1b204e4e429a236c207815103547861adaead14e83b8008f9  src/main/java/com/carnis/mod/client/data/ClientPlayerBiomassData.java
+ 48ae805570a26e69c686de2ed2a46d2f2422cdf0803f2638e23aa572da91f8ef  src/main/java/com/carnis/mod/client/data/ClientPlayerInfection.java
+ bab9ff2e7b9edfbca52d8f759dbe9a964ff21cbacbe30fe94d7c063e80efcf8b  src/main/java/com/carnis/mod/client/gui/CodexCarnisScreen.java
+-ae91fc5aa5be89fb458a9656f13ae117f78b5bfa2d690de3ce80a60f494ecef5  src/main/java/com/carnis/mod/client/gui/CodexContent.java
++0dba4c28c418cb79caef42800d7c892242021ad2deb06d1c3797bfcc06e57c0a  src/main/java/com/carnis/mod/client/gui/CodexContent.java
+ bedc5e577a936ccfb9b01d61ce9529e4591417890b6925332bba01d3dc6dc2d4  src/main/java/com/carnis/mod/client/gui/InfectionVeinsOverlay.java
+ e3ff6b541ba3fbcc4b107899c135c3db09536899a29aee44dd509b8bb1e36bbc  src/main/java/com/carnis/mod/client/gui/PhantomEyesOverlay.java
+ 6e06a750f65f7e5d458ab10d8ee66554574123ba04ecb04af163817a7a3b5b57  src/main/java/com/carnis/mod/client/gui/overlay/NeuroResonanceOverlay.java
+@@ -211,7 +211,7 @@ c405240e5e3e586b762e80a91329facb41546cdf0750dfe1047438442195b215  src/main/java/
+ f136afcf801ce2ab639d67185293d4fdfe0f5033de3ed1ac0c2f304ec0c353fc  src/main/java/com/carnis/mod/compat/SmartBrainLibBridge.java
+ 16c4fd42b789799e2cf1ce3222497f4d8f99ff814c88e70bdca1d095aeb1d39b  src/main/java/com/carnis/mod/compat/WornPieces.java
+ af7dba85b0cfd219d8008ed4a4a27477647960180b1e3ecee82c7610ef12d5b1  src/main/java/com/carnis/mod/compat/sbl/SmartBrainMixinPlugin.java
+-4b31e06e2ad546b00a15abb61f14391daebd3ddd348bae048c759a7d74c66982  src/main/java/com/carnis/mod/config/CarnisConfig.java
++d409ac8e5658072cfab4fb78c0eedf444e5074fd8c51ce16f498e78efa0e908f  src/main/java/com/carnis/mod/config/CarnisConfig.java
+ f8e17deb9f3367d544863f26c1c8997636100f90be4be7bf74664a7ea9a4f41f  src/main/java/com/carnis/mod/datagen/DataGenerators.java
+ af91f5f7dbcd11ddf0aa1077c63d71d79413e81403fbfd151c4ff042616ca5e9  src/main/java/com/carnis/mod/datagen/ModBlockStateProvider.java
+ 48249bb75d135aa8e4b59c06d3e9868094ca8ebb7de20aa97ec0a918a7b80173  src/main/java/com/carnis/mod/datagen/ModBlockTagsProvider.java
+@@ -308,7 +308,7 @@ f20c5cc34b637eaa5bb31e6bbd5256906b751a0ce2ccd0f0363e39a2026994f4  src/main/java/
+ 9e3ad600f345a075f887d2df4bffc37cbe6551ae01b5e31116c1a80348921a24  src/main/java/com/carnis/mod/event/NeuroWeavingEvents.java
+ 1dd3b4a8dc59a36e12a80e8b4755de62e37129214037a8ed98e466f4ad959bf8  src/main/java/com/carnis/mod/event/PlayerInfectionEvents.java
+ 1128865585570859043115979c313f18a28d0055819043539ece0d220622beaf  src/main/java/com/carnis/mod/event/PoolDropsEvents.java
+-54d277677d46d3b8d7e1c13d2e864095c01d613b6739c8104aef48ad478a6309  src/main/java/com/carnis/mod/event/ProgressionEvents.java
++4f4dfe813a7481b787cabb624767d8b6d0cac4279d473e3819891924a775ce48  src/main/java/com/carnis/mod/event/ProgressionEvents.java
+ d63bfeed2f1e7cc231daab5d9d9e203785c671c13b618f5f3dca29100e796df0  src/main/java/com/carnis/mod/event/PustuleAttackEvents.java
+ d86e1853b3d91a3462a40e78f319116f8d6514fce6e1b2636b3109854c832f94  src/main/java/com/carnis/mod/event/SludgeProtectionEvents.java
+ 27cc11b3eb428c23be15e5eaf455d903572dac532f54297e0cc1c21779392186  src/main/java/com/carnis/mod/event/StomachPoolAttractEvents.java
+@@ -664,6 +664,7 @@ eb0c35dbb18fee1c9e662298d1bd0a872b6fa1e3f07dcce7c47e489df1fba5b8  src/main/resou
+ ab51c34916eadd11e94e4290431bfddb27dd8fe68910a48aeeeb83e1006dbf10  src/main/resources/assets/carnis/patchouli_books/research_journal/en_us/entries/bio_purifier.json
+ ad274a6723003be57b3e228b3db05dd899b4e43fb4bb19dc8713d0d9ce03dbc4  src/main/resources/assets/carnis/patchouli_books/research_journal/en_us/entries/biomass_maggot.json
+ 8e38b7d1e68cbdbbe42785a90db3a61e0e431130a227d1d7e2a218baf3dc191c  src/main/resources/assets/carnis/patchouli_books/research_journal/en_us/entries/biomass_remains.json
++8bab696df12ee42755ae0fe099177274458e334b4823e447b73c85065f27d1df  src/main/resources/assets/carnis/patchouli_books/research_journal/en_us/entries/bloodflow_ritual.json
+ 6bcfc7505c367d9848397a65b1ad99956b12b83e32cb4a4bccd3edf161ef5c12  src/main/resources/assets/carnis/patchouli_books/research_journal/en_us/entries/brood_larva.json
+ e63bc09e09d772dce57e19ea70d00f96377e16d69a9ae0956b7e2255f7e2029c  src/main/resources/assets/carnis/patchouli_books/research_journal/en_us/entries/field_gear.json
+ dae53539882c81162d36991edb0a18edfe0e3dc71503adbcbfe7827cb1d8a438  src/main/resources/assets/carnis/patchouli_books/research_journal/en_us/entries/flame_tank_entry.json
+@@ -708,6 +709,7 @@ a051bf3c96766020d6d125e0ee6005db681b3fb5c39f1f75ec8924bd10351394  src/main/resou
+ 1495b905b7a9cfebb17648f4c6f7b389275951fcdd47a735201699bf1c9f9746  src/main/resources/assets/carnis/patchouli_books/research_journal/ru_ru/entries/bio_purifier.json
+ 7553d34bee081896b1415d015f1fff4dbe4a0f18625db3f2bae88bd0d44f05c4  src/main/resources/assets/carnis/patchouli_books/research_journal/ru_ru/entries/biomass_maggot.json
+ 0a76754b250be1fc7e0c7db29f14e0110658542d765f1dcc03f5b4312b121250  src/main/resources/assets/carnis/patchouli_books/research_journal/ru_ru/entries/biomass_remains.json
++3ab4da689e65980d4d81d3958ddbcc3884a5ef7f1c15f8b311e41271b9e81389  src/main/resources/assets/carnis/patchouli_books/research_journal/ru_ru/entries/bloodflow_ritual.json
+ aeaad94e10237cb1c05f4918aab37d3740a966a89d55cd0a34f1e4cb658b62e6  src/main/resources/assets/carnis/patchouli_books/research_journal/ru_ru/entries/brood_larva.json
+ c50ca58f935e4b6c5f8a86269703d5ee6c94f36c63ea39ac736e99917c2fd7ea  src/main/resources/assets/carnis/patchouli_books/research_journal/ru_ru/entries/field_gear.json
+ 0d127fdef762498c76f576824d4b121fbce03f4fad321fb8c82a5f9a9ee4f25c  src/main/resources/assets/carnis/patchouli_books/research_journal/ru_ru/entries/flame_tank_entry.json
+@@ -1324,6 +1326,7 @@ f4bec63d179548ad7015a8ccfec070d11fbceb9e9a6247b9620029d3ff40ca61  src/main/resou
+ 9b9a5621fa025c70182d4e421064473ec6d10ad281be1b457d8231ea190544d4  src/main/resources/assets/minecraft/atlases/blocks.json
+ 4a0e71c68318ac4475d259ba941560d5d2f2a7c2aefd4abe35ca873f27036761  src/main/resources/data/carnis/advancements/amalgam_down.json
+ 2246d171eaa380d2c79a9d2d0df8c4f497e4ca506c573bb8c3e9c5095f151304  src/main/resources/data/carnis/advancements/antibiotics_used.json
++439e9038e1e7299a955cea42568f6a9a2919be7cd9de5fd6321e821c9f3a3e8e  src/main/resources/data/carnis/advancements/bloodflow_ritual.json
+ 6bb500d9b306b4d257c785e910ef6bba0b867957ce62ffc8391ec45b073d097d  src/main/resources/data/carnis/advancements/cave_explorer.json
+ a42c5a57309b777b3187245d680870134c74fb4e10f8db5afd0dafa786313eca  src/main/resources/data/carnis/advancements/hive_first_block.json
+ 88ce7e65db8b0ef3f25aa8ea539f972bed8ef5974b3563c9d846612303770575  src/main/resources/data/carnis/advancements/infection_stage_1.json
+diff --git a/src/generated/resources/assets/carnis/lang/en_us.json b/src/generated/resources/assets/carnis/lang/en_us.json
+index 0f93973..b78b1f3 100644
+--- a/src/generated/resources/assets/carnis/lang/en_us.json
++++ b/src/generated/resources/assets/carnis/lang/en_us.json
+@@ -27,6 +27,8 @@
+   "advancements.carnis.sentinel_down.title": "The Sentinel Falls",
+   "advancements.carnis.serum_used.description": "Use a Purification Serum.",
+   "advancements.carnis.serum_used.title": "Clear the Veins",
++  "advancements.carnis.bloodflow_ritual.description": "Offer personal biomass to the Pulsing Heart: blood for power.",
++  "advancements.carnis.bloodflow_ritual.title": "The Bloodflow Rite",
+   "biome.carnis.abandoned_caves": "Abandoned Caves",
+   "biome.carnis.festered_caves": "Festered Caves",
+   "block.carnis.abyssal_maw": "Abyssal Maw",
+@@ -529,5 +531,13 @@
+   "codex.carnis.entry.53.title": "Pustule Grenade",
+   "codex.carnis.entry.53.body": "A thrown pustule: on impact it bursts and poisons the target (Poison IV, 3 seconds). A siege tool at range — especially against large beasts near the nest.",
+   "codex.carnis.entry.53.note": "Dropping one at your feet is a bad idea, even for the hive.",
+-  "message.carnis.gastric_basin_amalgam": "The ground trembles: digested souls coalesce into a Flesh Amalgam."
++  "codex.carnis.entry.54.title": "The Bloodflow Rite",
++  "codex.carnis.entry.54.body": "Personal biomass is the hive's blood in your veins. You earn it from milestones (25-100 per advancement) and from kills made as the hive's vessel (x2; x3 if the victim was mutating). Spend it at the Pulsing Heart: sneak and right-click with an empty hand — the cost is set by your world (default 200). The heart beats once: you gain Regeneration II and Strength I for 90 seconds. The first offering grants the advancement The Bloodflow Rite.",
++  "codex.carnis.entry.54.note": "The hive does not ask. It thirsts.",
++  "codex.carnis.entry.55.title": "Flame Tank",
++  "codex.carnis.entry.55.body": "Curios (back). A compressed retardant charge: while worn, the wearer is granted fire resistance, refreshed continuously. Without Curios installed, the tank is inert — a tank for a slot that does not exist.",
++  "codex.carnis.entry.55.note": "Fire is just a tool.",
++  "message.carnis.gastric_basin_amalgam": "The ground trembles: digested souls coalesce into a Flesh Amalgam.",
++  "message.carnis.bloodflow_ok": "The Heart drinks your blood: -%s biomass. Regeneration II and Strength I, 90 seconds.",
++  "message.carnis.bloodflow_poor": "You need %s biomass - you have %s. Advancements and kills in the hive's service bring it."
+ }
+diff --git a/src/generated/resources/assets/carnis/lang/ru_ru.json b/src/generated/resources/assets/carnis/lang/ru_ru.json
+index f9c9d96..474da98 100644
+--- a/src/generated/resources/assets/carnis/lang/ru_ru.json
++++ b/src/generated/resources/assets/carnis/lang/ru_ru.json
+@@ -27,6 +27,8 @@
+   "advancements.carnis.sentinel_down.title": "Падение стража",
+   "advancements.carnis.serum_used.description": "Используйте очищающую сыворотку.",
+   "advancements.carnis.serum_used.title": "Очистить жилы",
++  "advancements.carnis.bloodflow_ritual.description": "Отдать личную биомассу Пульсирующему Сердцу: кровь в обмен на силу.",
++  "advancements.carnis.bloodflow_ritual.title": "Кровоток Улья",
+   "biome.carnis.abandoned_caves": "Заброшенные пещеры",
+   "biome.carnis.festered_caves": "Зачахшие пещеры",
+   "block.carnis.abyssal_maw": "Бездная пасть",
+@@ -529,5 +531,13 @@
+   "codex.carnis.entry.53.title": "Пустула-граната",
+   "codex.carnis.entry.53.body": "Бросаемый пузырь-пустула: при ударе лопается и травит цель (яд IV, 3 секунды). Дальний инструмент осаждения — особенно против крупной живности у гнезда.",
+   "codex.carnis.entry.53.note": "Бросать под ноги — плохая идея, даже для Улья.",
+-  "message.carnis.gastric_basin_amalgam": "Земля дрожит: переваренные души сливаются в Амальгаму плоти."
++  "codex.carnis.entry.54.title": "Кровоток Улья",
++  "codex.carnis.entry.54.body": "Личная биомасса — кровь Улья в твоих венах. Она даётся за вехи (25–100 за достижение) и за убийства на службе Улью (x2; x3, если жертва была в мутации), а также убийствами твоих подвластных. Тратится у Пульсирующего Сердца: присесть и нажать ПКМ пустой рукой — цена задаётся миром (по умолчанию 200). Сердце делает один удар: Регенерация II и Сила I на 90 секунд. Первое подношение дарует достижение «Кровоток Улья».",
++  "codex.carnis.entry.54.note": "Улей не спрашивает. Он жаждет.",
++  "codex.carnis.entry.55.title": "Баллон огнемёта",
++  "codex.carnis.entry.55.body": "Curios (спина). Сжатый заряд ретарданта: пока баллон надет, носитель получает огнестойкость, освежаемую непрерывно. Без установленного Curios баллон инертен — баллон для слота, которого нет.",
++  "codex.carnis.entry.55.note": "Огонь — просто инструмент.",
++  "message.carnis.gastric_basin_amalgam": "Земля дрожит: переваренные души сливаются в Амальгаму плоти.",
++  "message.carnis.bloodflow_ok": "Сердце пьёт твою кровь: -%s биомассы. Регенерация II и Сила I, 90 секунд.",
++  "message.carnis.bloodflow_poor": "Нужно %s биомассы — у тебя %s. Достижения и убийства на службе Улью приносят её."
+ }
+diff --git a/src/main/java/com/carnis/mod/block/PulsingHeartBlock.java b/src/main/java/com/carnis/mod/block/PulsingHeartBlock.java
+index 30d7fc8..3de1efc 100644
+--- a/src/main/java/com/carnis/mod/block/PulsingHeartBlock.java
++++ b/src/main/java/com/carnis/mod/block/PulsingHeartBlock.java
+@@ -2,9 +2,24 @@ package com.carnis.mod.block;
+ 
+ import com.carnis.mod.block.entity.PulsingHeartBlockEntity;
+ import com.carnis.mod.init.ModBlockEntities;
++import com.carnis.mod.capability.biomass.PlayerBiomassCapability;
++import com.carnis.mod.capability.biomass.PlayerBiomassEvents;
++import com.carnis.mod.config.CarnisConfig;
++import com.carnis.mod.event.ProgressionEvents;
++import com.carnis.mod.init.ModParticles;
++import com.carnis.mod.init.ModSounds;
+ import net.minecraft.core.BlockPos;
++import net.minecraft.network.chat.Component;
++import net.minecraft.server.level.ServerLevel;
++import net.minecraft.server.level.ServerPlayer;
++import net.minecraft.sounds.SoundSource;
++import net.minecraft.world.InteractionResult;
++import net.minecraft.world.effect.MobEffectInstance;
++import net.minecraft.world.effect.MobEffects;
++import net.minecraft.world.entity.player.Player;
+ import net.minecraft.world.level.BlockGetter;
+ import net.minecraft.world.level.Level;
++import net.minecraft.world.phys.BlockHitResult;
+ import net.minecraft.world.level.block.BaseEntityBlock;
+ import net.minecraft.world.level.block.RenderShape;
+ import net.minecraft.world.level.block.entity.BlockEntity;
+@@ -83,6 +98,49 @@ public final class PulsingHeartBlock extends BaseEntityBlock {
+         );
+     }
+ 
++    /**
++     * Ритуал Кровотока (2026-11-29): приседание + ПКМ пустой рукой по Сердцу
++     * отдаёт личную биомассу ({@code bloodflow_cost} из конфига) сердцу;
++     * взамен сосуд получает Регенерацию II и Силу I на 90 секунд. Удержание —
++     * за собой, а не за сердце: Улей даёт силу тем, кто вкладывает в него плоть.
++     */
++    @Override
++    public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
++            Player player, BlockHitResult hitResult) {
++        if (level.isClientSide) {
++            return player.isCrouching() ? InteractionResult.SUCCESS : InteractionResult.PASS;
++        }
++        if (!(player instanceof ServerPlayer serverPlayer)) {
++            return InteractionResult.PASS;
++        }
++        if (!player.isCrouching()) {
++            return InteractionResult.PASS;
++        }
++        long cost = CarnisConfig.SERVER.bloodflowCost.get().longValue();
++        var optional = player.getCapability(PlayerBiomassCapability.PLAYER_BIOMASS);
++        boolean spent = optional.isPresent()
++                && optional.map(data -> data.tryConsume(cost)).orElse(false);
++        if (!spent) {
++            long have = optional.map(data -> data.getBiomassPoints()).orElse(0L);
++            serverPlayer.sendSystemMessage(Component.translatable(
++                    "message.carnis.bloodflow_poor", String.valueOf(cost), String.valueOf(have)));
++            return InteractionResult.CONSUME;
++        }
++        PlayerBiomassEvents.syncToPlayer(serverPlayer);
++        serverPlayer.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 1800, 1, false, true));
++        serverPlayer.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 1800, 0, false, true));
++        level.playSound(null, pos, ModSounds.PULSING_HEART_BEAT.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
++        if (level instanceof ServerLevel serverLevel) {
++            serverLevel.sendParticles(ModParticles.BIOMASS_SPARK.get(),
++                    pos.getX() + 0.5D, pos.getY() + 0.8D, pos.getZ() + 0.5D,
++                    36, 0.45D, 0.4D, 0.45D, 0.08D);
++        }
++        serverPlayer.sendSystemMessage(Component.translatable(
++                "message.carnis.bloodflow_ok", String.valueOf(cost)));
++        ProgressionEvents.awardBloodflowRitual(serverPlayer);
++        return InteractionResult.CONSUME;
++    }
++
+     @Override
+     public VoxelShape getShape(
+             BlockState state,
+diff --git a/src/main/java/com/carnis/mod/capability/biomass/PlayerBiomassData.java b/src/main/java/com/carnis/mod/capability/biomass/PlayerBiomassData.java
+index 57a60f5..a67594e 100644
+--- a/src/main/java/com/carnis/mod/capability/biomass/PlayerBiomassData.java
++++ b/src/main/java/com/carnis/mod/capability/biomass/PlayerBiomassData.java
+@@ -18,6 +18,18 @@ public final class PlayerBiomassData {
+         biomassPoints = amount;
+     }
+ 
++    /** Списывает {@code amount} очков; false, если недостаточно (ничего не списывается). */
++    public boolean tryConsume(long amount) {
++        if (amount < 0L) {
++            throw new IllegalArgumentException("amount must not be negative");
++        }
++        if (biomassPoints < amount) {
++            return false;
++        }
++        biomassPoints -= amount;
++        return true;
++    }
++
+     public void addBiomassPoints(long amount) {
+         if (amount < 0L) {
+             throw new IllegalArgumentException("amount must not be negative");
+diff --git a/src/main/java/com/carnis/mod/client/gui/CodexContent.java b/src/main/java/com/carnis/mod/client/gui/CodexContent.java
+index 0cdd283..290f160 100644
+--- a/src/main/java/com/carnis/mod/client/gui/CodexContent.java
++++ b/src/main/java/com/carnis/mod/client/gui/CodexContent.java
+@@ -24,7 +24,8 @@ public final class CodexContent {
+             new Page("codex.carnis.entry.36.title", "codex.carnis.entry.36.body", "codex.carnis.entry.36.note"),
+             new Page("codex.carnis.entry.37.title", "codex.carnis.entry.37.body", "codex.carnis.entry.37.note"),
+             new Page("codex.carnis.entry.38.title", "codex.carnis.entry.38.body", "codex.carnis.entry.38.note"),
+-            new Page("codex.carnis.entry.39.title", "codex.carnis.entry.39.body", "codex.carnis.entry.39.note"))),
++            new Page("codex.carnis.entry.39.title", "codex.carnis.entry.39.body", "codex.carnis.entry.39.note"),
++            new Page("codex.carnis.entry.54.title", "codex.carnis.entry.54.body", "codex.carnis.entry.54.note"))),
+         new Chapter("codex.carnis.tab.1", List.of(
+             new Page("codex.carnis.entry.6.title", "codex.carnis.entry.6.body", "codex.carnis.entry.6.note"),
+             new Page("codex.carnis.entry.7.title", "codex.carnis.entry.7.body", "codex.carnis.entry.7.note"),
+@@ -58,7 +59,8 @@ public final class CodexContent {
+             new Page("codex.carnis.entry.50.title", "codex.carnis.entry.50.body", "codex.carnis.entry.50.note"),
+             new Page("codex.carnis.entry.51.title", "codex.carnis.entry.51.body", "codex.carnis.entry.51.note"),
+             new Page("codex.carnis.entry.52.title", "codex.carnis.entry.52.body", "codex.carnis.entry.52.note"),
+-            new Page("codex.carnis.entry.53.title", "codex.carnis.entry.53.body", "codex.carnis.entry.53.note"))),
++            new Page("codex.carnis.entry.53.title", "codex.carnis.entry.53.body", "codex.carnis.entry.53.note"),
++            new Page("codex.carnis.entry.55.title", "codex.carnis.entry.55.body", "codex.carnis.entry.55.note"))),
+         new Chapter("codex.carnis.tab.4", List.of(
+             new Page("codex.carnis.entry.40.title", "codex.carnis.entry.40.body", "codex.carnis.entry.40.note"),
+             new Page("codex.carnis.entry.41.title", "codex.carnis.entry.41.body", "codex.carnis.entry.41.note"),
+diff --git a/src/main/java/com/carnis/mod/config/CarnisConfig.java b/src/main/java/com/carnis/mod/config/CarnisConfig.java
+index 7079f6a..eec786d 100644
+--- a/src/main/java/com/carnis/mod/config/CarnisConfig.java
++++ b/src/main/java/com/carnis/mod/config/CarnisConfig.java
+@@ -42,6 +42,7 @@ public final class CarnisConfig {
+         public final ForgeConfigSpec.IntValue broodLarvaCap;
+         public final ForgeConfigSpec.IntValue broodLarvaTaskRadius;
+         public final ForgeConfigSpec.IntValue organMinSpacing;
++        public final ForgeConfigSpec.IntValue bloodflowCost;
+         public final ForgeConfigSpec.DoubleValue gastricAcidDamage;
+         public final ForgeConfigSpec.DoubleValue abyssalMawBiomassMultiplier;
+         public final ForgeConfigSpec.IntValue abyssalMawLarvaInterval;
+@@ -152,6 +153,10 @@ public final class CarnisConfig {
+                     .comment("Минимальное (Чебышёв, в блоках) расстояние между органами Улья. Сердце и личинка его соблюдают; 0 отключает ограничение.")
+                     .defineInRange("organ_min_spacing", 7, 0, 32);
+ 
++            bloodflowCost = builder
++                    .comment("Цена ритуала Кровотока у Пульсирующего Сердца (присесть + ПКМ пустой рукой) в личной биомассе. Награда: Регенерация II и Сила I на 90 секунд.")
++                    .defineInRange("bloodflow_cost", 200, 25, 2000);
++
+             gastricAcidDamage = builder
+                     .comment("Урон желудочного сока за секунду пребывания (в единицах здоровья).")
+                     .defineInRange("gastric_acid_damage", 2.0D, 0.0D, 10.0D);
+diff --git a/src/main/java/com/carnis/mod/event/ProgressionEvents.java b/src/main/java/com/carnis/mod/event/ProgressionEvents.java
+index abb9c1d..d14faa8 100644
+--- a/src/main/java/com/carnis/mod/event/ProgressionEvents.java
++++ b/src/main/java/com/carnis/mod/event/ProgressionEvents.java
+@@ -47,6 +47,7 @@ public final class ProgressionEvents {
+     private static final ResourceLocation STAGE_3 = new ResourceLocation(CarnisMod.MOD_ID, "infection_stage_3");
+     private static final ResourceLocation METAMORPHOSED = new ResourceLocation(CarnisMod.MOD_ID, "metamorphosed");
+     private static final ResourceLocation NEXUS_BORN = new ResourceLocation(CarnisMod.MOD_ID, "nexus_born");
++    private static final ResourceLocation BLOODFLOW_RITUAL = new ResourceLocation(CarnisMod.MOD_ID, "bloodflow_ritual");
+     private static final ResourceLocation CAVE_EXPLORER = new ResourceLocation(CarnisMod.MOD_ID, "cave_explorer");
+ 
+     private static final ResourceLocation ABANDONED_CAVES = new ResourceLocation(CarnisMod.MOD_ID, "abandoned_caves");
+@@ -70,6 +71,7 @@ public final class ProgressionEvents {
+         BIOMASS_REWARDS.put("cave_explorer", 50L);
+         BIOMASS_REWARDS.put("neuro_resonator_set", 100L);
+         BIOMASS_REWARDS.put("nexus_born", 100L);
++        BIOMASS_REWARDS.put("bloodflow_ritual", 25L);
+     }
+ 
+     private static final String REWARD_FLAG_PREFIX = "carnis:bm_reward_";
+@@ -179,6 +181,11 @@ public final class ProgressionEvents {
+                 && player.getItemBySlot(EquipmentSlot.FEET).is(ModItems.NEURO_RESONATOR_BOOTS.get());
+     }
+ 
++    /** Выдать достижение «Кровоток Улья» (по сигналу от Пульсирующего Сердца). */
++    public static void awardBloodflowRitual(ServerPlayer player) {
++        award(player, BLOODFLOW_RITUAL, "bloodflow_ritual");
++    }
++
+     private static void award(ServerPlayer player, ResourceLocation id, String criterion) {
+         var server = player.getServer();
+         if (server == null) return;
+diff --git a/src/main/resources/assets/carnis/patchouli_books/research_journal/en_us/entries/bloodflow_ritual.json b/src/main/resources/assets/carnis/patchouli_books/research_journal/en_us/entries/bloodflow_ritual.json
+new file mode 100644
+index 0000000..9408224
+--- /dev/null
++++ b/src/main/resources/assets/carnis/patchouli_books/research_journal/en_us/entries/bloodflow_ritual.json
+@@ -0,0 +1,17 @@
++{
++  "name": "The Bloodflow Rite",
++  "category": "carnis:organogenesis",
++  "icon": "carnis:pulsing_heart",
++  "sortnum": 6,
++  "pages": [
++    {
++      "type": "patchouli:text",
++      "text": "Personal biomass is the hive's blood in your veins. It is granted for milestones (25-100 per advancement in the tree) and for kills in the hive's service: double as the vessel, triple against a mutating victim. Kills by your bonded organisms bring it as well."
++    },
++    {
++      "type": "patchouli:text",
++      "text": "Why hoard it? At the Pulsing Heart, biomass finally finds its purpose. Sneak and right-click with an empty hand — the Heart accepts the offering (default 200, set by the world in bloodflow_cost). One beat of the heart — and the vessel gains Regeneration II and Strength I for 90 seconds. The first offering grants the advancement The Bloodflow Rite."
++    }
++  ],
++  "advancement": "carnis:hive_first_block"
++}
+diff --git a/src/main/resources/assets/carnis/patchouli_books/research_journal/ru_ru/entries/bloodflow_ritual.json b/src/main/resources/assets/carnis/patchouli_books/research_journal/ru_ru/entries/bloodflow_ritual.json
+new file mode 100644
+index 0000000..aaa4029
+--- /dev/null
++++ b/src/main/resources/assets/carnis/patchouli_books/research_journal/ru_ru/entries/bloodflow_ritual.json
+@@ -0,0 +1,17 @@
++{
++  "name": "Кровоток Улья",
++  "category": "carnis:organogenesis",
++  "icon": "carnis:pulsing_heart",
++  "sortnum": 6,
++  "pages": [
++    {
++      "type": "patchouli:text",
++      "text": "Личная биомасса — кровь Улья в твоих венах. Она даруется за вехи (25–100 за достижение дерева) и за убийства на службе Улью: как сосуд — вдвойне, а по мутирующей жертве — втройне. Убийства твоих подвластных тоже её приносят."
++    },
++    {
++      "type": "patchouli:text",
++      "text": "Зачем её копить? У Пульсирующего Сердца биомасса наконец находит применение. Присесть и нажать ПКМ пустой рукой — Сердце примет дар (по умолчанию 200, задаётся миром в bloodflow_cost). Один удар сердца — и сосуд получает Регенерацию II и Силу I на 90 секунд. Первое подношение дарует достижение «Кровоток Улья»."
++    }
++  ],
++  "advancement": "carnis:hive_first_block"
++}
+diff --git a/src/main/resources/data/carnis/advancements/bloodflow_ritual.json b/src/main/resources/data/carnis/advancements/bloodflow_ritual.json
+new file mode 100644
+index 0000000..95e7ec4
+--- /dev/null
++++ b/src/main/resources/data/carnis/advancements/bloodflow_ritual.json
+@@ -0,0 +1,23 @@
++{
++  "parent": "carnis:hive_first_block",
++  "display": {
++    "icon": {
++      "item": "carnis:pulsing_heart"
++    },
++    "title": {
++      "translate": "advancements.carnis.bloodflow_ritual.title"
++    },
++    "description": {
++      "translate": "advancements.carnis.bloodflow_ritual.description"
++    },
++    "frame": "goal",
++    "show_toast": true,
++    "announce_to_chat": true,
++    "hidden": false
++  },
++  "criteria": {
++    "bloodflow_ritual": {
++      "trigger": "minecraft:impossible"
++    }
++  }
++}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "carnis:block/veined_soil_v1",
+    "particle": "carnis:block/veined_soil_v1"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Mitigation curve",
+  "category": "carnis:biotechnology",
+  "icon": "carnis:neural_moss",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "FIRE, RANGED, MELEE and EXPLOSIVE share one logarithmic mitigation curve. Points 0 / 100 / 300 / 600 / 1000 reduce 0 / 25 / 50 / 70 / 80 percent. Between thresholds: linear interpolation on ln(1+points). Cap 80%."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

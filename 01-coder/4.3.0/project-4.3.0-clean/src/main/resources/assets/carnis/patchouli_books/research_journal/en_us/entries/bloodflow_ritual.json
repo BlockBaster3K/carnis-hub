@@ -1,0 +1,17 @@
+{
+  "name": "The Bloodflow Rite",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:pulsing_heart",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Personal biomass is the hive's blood in your veins. It is granted for milestones (25-100 per advancement in the tree) and for kills in the hive's service: double as the vessel, triple against a mutating victim. Kills by your bonded organisms bring it as well."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Why hoard it? At the Pulsing Heart, biomass finally finds its purpose. Sneak and right-click with an empty hand — the Heart accepts the offering (default 200, set by the world in bloodflow_cost). One beat of the heart — and the vessel gains Regeneration II and Strength I for 90 seconds. The first offering grants the advancement The Bloodflow Rite."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

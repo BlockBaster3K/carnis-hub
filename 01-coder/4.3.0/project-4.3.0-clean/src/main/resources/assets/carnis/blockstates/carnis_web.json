@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "carnis:block/carnis_web"
+    }
+  }
+}

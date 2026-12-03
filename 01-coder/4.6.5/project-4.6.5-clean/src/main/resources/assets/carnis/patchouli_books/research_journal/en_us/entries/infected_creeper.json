@@ -1,0 +1,21 @@
+{
+  "name": "Infected Creeper",
+  "category": "carnis:aberrations",
+  "icon": "carnis:infected_creeper_spawn_egg",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Swollen sacs shudder before rupture. Instead of a normal explosion it releases spores, poisons living creatures and leaves veins on solid faces. Frantic antennae signal imminent detonation. 24 health."
+    },
+    {
+      "type": "patchouli:image",
+      "images": [
+        "carnis:textures/patchouli/entity_infected_creeper.jpg"
+      ],
+      "border": true,
+      "title": "Before the rupture."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

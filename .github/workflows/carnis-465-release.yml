@@ -1,0 +1,73 @@
+name: Carnis 4.6.5 release (compile only)
+on:
+  push:
+    branches: [arena/183bee1c-carnis-hub]
+permissions:
+  contents: write
+concurrency:
+  group: carnis-4-6-5-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: startsWith(github.event.head_commit.message, 'publish-4.6.5')
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.1.1'
+          cache-disabled: true
+      - name: Prepare pinned SmartBrainLib compile dependency
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q /tmp/sbl-src
+          cd /tmp/sbl-src
+          git remote add origin https://github.com/Tslat/SmartBrainLib.git
+          git fetch --depth 1 origin cec6c7835b5bf24d65196c58cfdc4b1158a1a9f1
+          git checkout -q --detach FETCH_HEAD
+          export CURSEFORGE_TOKEN=ci-not-a-key modrinthKey=ci-not-a-key
+          bash gradlew --no-daemon --console=plain :Forge:jar -x test
+          SBL_JAR=$(find Forge/build/libs -maxdepth 1 -name 'SmartBrainLib-forge-1.20.1-*.jar' ! -name '*-sources.jar' | sort | head -1)
+          test -n "$SBL_JAR"
+          SBL_M2="$HOME/.m2/repository/net/tslat/smartbrainlib/SmartBrainLib-forge-1.20.1/1.15"
+          mkdir -p "$SBL_M2"
+          cp "$SBL_JAR" "$SBL_M2/SmartBrainLib-forge-1.20.1-1.15.jar"
+          printf '%s\n' '<project xmlns="http://maven.apache.org/POM/4.0.0">' '<modelVersion>4.0.0</modelVersion>' '<groupId>net.tslat.smartbrainlib</groupId>' '<artifactId>SmartBrainLib-forge-1.20.1</artifactId>' '<version>1.15</version>' '<packaging>jar</packaging>' '</project>' > "$SBL_M2/SmartBrainLib-forge-1.20.1-1.15.pom"
+      - name: Compile 4.6.5 (tests intentionally disabled)
+        working-directory: 01-coder/4.6.5/project-4.6.5-clean
+        run: gradle --no-daemon --console=plain --stacktrace assemble -x test
+      - name: Publish 4.6.5 without replacing existing releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v4.6.5" >/tmp/tag-check.json 2>/tmp/tag-check.err; then
+            echo "::error::v4.6.5 tag already exists; refusing to replace it"; exit 1
+          else
+            grep -q 'HTTP 404' /tmp/tag-check.err || { cat /tmp/tag-check.err; exit 1; }
+          fi
+          if gh release view v4.6.5 >/tmp/release-check.txt 2>/tmp/release-check.err; then
+            echo "::error::v4.6.5 release already exists; refusing to replace it"; exit 1
+          else
+            grep -q 'release not found' /tmp/release-check.err || { cat /tmp/release-check.err; exit 1; }
+          fi
+          JAR=01-coder/4.6.5/project-4.6.5-clean/build/libs/carnis-4.6.5.jar
+          (cd "$(dirname "$JAR")" && sha256sum "$(basename "$JAR")") > /tmp/SHA256SUMS.txt
+          cat > /tmp/notes-465.md <<'NOTES'
+          Carnis 4.6.5 — исправление падения при спавне Мясного амальгама с установленной SmartBrainLib.
+
+          Код больше не обращается к незарегистрированной памяти ATTACK_TARGET. Если SBL-мозг не активировался, амальгама и страж используют обычные цели ИИ. Это не гарантирует, что интеграция SBL активна.
+
+          По указанию Директора игровое и серверное тестирование не проводилось; проверка в игре остаётся за Директором. Вердикт по исходному коду подготовлен интегратором, а не отдельным независимым ревизором.
+
+          Minecraft 1.20.1, Forge 47.1.0+, обязательна GeckoLib; SmartBrainLib необязательна.
+          NOTES
+          gh release create v4.6.5 "$JAR" /tmp/SHA256SUMS.txt --target "$GITHUB_SHA" \
+            --title 'Carnis 4.6.5' --notes-file /tmp/notes-465.md

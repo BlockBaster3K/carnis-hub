@@ -1,0 +1,17 @@
+{
+  "name": "Баллон огнемёта",
+  "category": "carnis:biotechnology",
+  "icon": "carnis:flame_tank",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Баллон со сжатым ретардантом на спине. Пока он там, огню не за что зацепиться: носитель получает огнестойкость. Заправляется из ведра лавы; ведро вернётся пустым — как ведро и делает."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "carnis:flame_tank"
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

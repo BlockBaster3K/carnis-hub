@@ -1,0 +1,13 @@
+{
+  "name": "Nerve Pillar",
+  "category": "carnis:organogenesis",
+  "icon": "carnis:nerve_pillar",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The pillar blocks new thermal shock within 32 blocks and halves the remaining chunk shock. Its shield reduces ignition of Hive forms but will not make flesh fireproof."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

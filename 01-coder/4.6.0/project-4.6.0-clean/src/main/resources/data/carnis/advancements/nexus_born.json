@@ -1,0 +1,23 @@
+{
+  "parent": "carnis:hive_first_block",
+  "display": {
+    "icon": {
+      "item": "carnis:cerebral_nexus_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.carnis.nexus_born.title"
+    },
+    "description": {
+      "translate": "advancements.carnis.nexus_born.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "nexus_born": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

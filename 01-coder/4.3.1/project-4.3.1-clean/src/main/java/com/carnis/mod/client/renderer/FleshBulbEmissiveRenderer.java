@@ -1,0 +1,56 @@
+package com.carnis.mod.client.renderer;
+
+import com.carnis.mod.CarnisMod;
+import com.carnis.mod.block.FleshBulbBlock;
+import com.carnis.mod.block.entity.FleshBulbBlockEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+
+/**
+ * Циан-шов Луковицы (§3.16 мастер-оверхолла): статичная модель художника
+ * остаётся MODEL-шейпом, поверх неё этот BER дорисовывает атлас
+ * {@code block/flesh_bulb_e.png} (прозрачный фон, 17 циан-пикселей) в полный
+ * яркость — шов светится в темноте. Геометрия печётся в рантайме из тех же
+ * JSON-моделей, что и сам блок (см. {@link FleshBulbEmissiveBaker}), поэтому
+ * шов физически не может «отстать» от модели: совпадают элементы, фейсы и
+ * мировой трансформ блока, смещение наружу +0.0025 (как в схеме шва).
+ */
+public final class FleshBulbEmissiveRenderer implements BlockEntityRenderer<FleshBulbBlockEntity> {
+    private static final ResourceLocation EMISSIVE =
+            new ResourceLocation(CarnisMod.MOD_ID, "textures/block/flesh_bulb_e.png");
+    private static final RenderType TYPE = RenderType.entityTranslucent(EMISSIVE);
+
+    public FleshBulbEmissiveRenderer(BlockEntityRendererProvider.Context context) { }
+
+    @Override
+    public void render(FleshBulbBlockEntity be, float partialTick, PoseStack pose,
+                       MultiBufferSource buffers, int packedLight, int packedOverlay) {
+        boolean hanging = be.getBlockState().getValue(FleshBulbBlock.HANGING);
+        boolean pulsing = be.getBlockState().getValue(FleshBulbBlock.PULSING);
+        float[][] quads = FleshBulbEmissiveBaker.quads(hanging, pulsing);
+        if (quads.length == 0) return;
+        VertexConsumer out = buffers.getBuffer(TYPE);
+        var matrix = pose.last().pose();
+        var normal = pose.last().normal();
+        for (float[] quad : quads) {
+            float nx = quad[20], ny = quad[21], nz = quad[22];
+            for (int i = 0; i < 4; i++) {
+                int b = i * 5;
+                out.vertex(matrix, quad[b], quad[b + 1], quad[b + 2])
+                        .color(1.0F, 1.0F, 1.0F, 1.0F)
+                        .uv(quad[b + 3], quad[b + 4])
+                        .overlayCoords(OverlayTexture.NO_OVERLAY)
+                        .uv2(LightTexture.FULL_BRIGHT)
+                        .normal(normal, nx, ny, nz)
+                        .endVertex();
+            }
+        }
+    }
+}

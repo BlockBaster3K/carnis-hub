@@ -1,0 +1,13 @@
+{
+  "name": "Biomass Maggot",
+  "category": "carnis:biocenosis",
+  "icon": "carnis:biomass_maggot_spawn_egg",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The maggot seeks remains within 16 blocks. Two meals awaken its burrowing instinct; one minute on flesh is enough. It chooses loose soil or flesh, not stone."
+    }
+  ],
+  "advancement": "carnis:hive_first_block"
+}

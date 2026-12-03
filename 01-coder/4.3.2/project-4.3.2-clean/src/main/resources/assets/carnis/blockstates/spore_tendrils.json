@@ -1,0 +1,82 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=1": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=2": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=3": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=4": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=5": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=6": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=7": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=8": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=9": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=10": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=11": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=12": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=13": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=14": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=15": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=16": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=17": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=18": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=19": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=20": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=21": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=22": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=23": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=24": {
+      "model": "carnis:block/spore_tendrils_tip"
+    },
+    "age=25": {
+      "model": "carnis:block/spore_tendrils_tip"
+    }
+  }
+}

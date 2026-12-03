@@ -1,0 +1,23 @@
+{
+  "parent": "carnis:infection_stage_1",
+  "display": {
+    "icon": {
+      "item": "carnis:living_flesh"
+    },
+    "title": {
+      "translate": "advancements.carnis.infection_stage_2.title"
+    },
+    "description": {
+      "translate": "advancements.carnis.infection_stage_2.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "infection_stage_2": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "loader": "forge:composite",
+  "parent": "minecraft:block/block",
+  "parts": [
+    {
+      "parent": "carnis:block/spore_tendrils_body_cutout",
+      "render_type": "minecraft:cutout"
+    },
+    {
+      "parent": "carnis:block/spore_tendrils_body_glow",
+      "render_type": "minecraft:translucent"
+    }
+  ]
+}
