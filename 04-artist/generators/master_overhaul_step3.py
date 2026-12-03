@@ -39,15 +39,18 @@ def tendon_elements():
 
 
 def meat_floor_elements():
-    # ~1/4 блока, как flesh_bulb_floor v3.18.0: росток из смещённых сегментов, луковица свисает
-    # вбок под своим весом (росток согнут). Масштаб 0.4 от jar-floor, посажено на землю.
-    return [el([5.8, 0, 6.8], [7.4, 1.2, 9.2]),   # основание ростка на земле
-            el([5.8, 1.2, 7.2], [7.0, 3.2, 8.8]),  # стебель нижний
-            el([6.2, 3.2, 7.2], [7.8, 4.4, 8.8]),  # стебель верхний (сдвиг +x)
-            el([7.4, 3.6, 7.2], [9.0, 4.8, 8.8]),  # изгиб ростка под весом
-            el([7.8, 2.0, 6.4], [10.2, 4.0, 9.6]),  # луковица свисает вбок
-            el([8.2, 1.2, 6.8], [9.8, 2.0, 9.2]),  # низ луковицы
-            el([7.4, 2.4, 6.8], [7.8, 3.6, 9.2])]  # перемычка росток-луковица
+    # ФИКС anchor-bug: луковица ЦЕНТРОВАНА по блоку (X/Z=8), как потолочная вариация.
+    # Прежняя floor-модель была смещена к +X (тело x7.8..10.2), а эмиссив-якорь интегратора
+    # рисуется строго в центре блока -> маска и луковица не сходились. Теперь тело строго
+    # 6..10 по X и Z (центр 8), росток по центру, усики свисают вниз симметрично. Любая
+    # случайная ротация вокруг центра блока оставляет луковицу на якоре. Посажено на землю.
+    return [el([7.0, 0, 7.0], [9.0, 1.0, 9.0]),    # основание ростка на земле (центр 8,8)
+            el([7.4, 1.0, 7.4], [8.6, 3.0, 8.6]),  # центральный стебель
+            el([6.0, 3.0, 6.0], [10.0, 6.5, 10.0]),  # тело луковицы (центр 8,8)
+            el([6.5, 2.4, 6.5], [9.5, 3.0, 9.5]),  # низ луковицы (сужение к стеблю)
+            el([5.6, 1.0, 7.2], [6.2, 3.4, 8.8]),  # усик вниз (как у потолочной)
+            el([9.8, 1.0, 7.2], [10.4, 3.4, 8.8]),
+            el([7.2, 1.0, 9.8], [8.8, 3.4, 10.4])]
 
 
 def meat_ceiling_elements():
@@ -80,7 +83,8 @@ def write_block(name, elements, texsize, texname=None):
 
 
 def copy_tex(name, jarpath):
-    z = zipfile.ZipFile(JAR); im = Image.open(io.BytesIO(z.read("assets/carnis/" + jarpath))).convert("RGBA")
+    jar = JAR if JAR.exists() else ROOT / "06-build" / "jars" / "carnis-3.9.0.jar"
+    z = zipfile.ZipFile(jar); im = Image.open(io.BytesIO(z.read("assets/carnis/" + jarpath))).convert("RGBA")
     im.save(TB / f"{name}.png"); return im
 
 
@@ -142,5 +146,29 @@ def main():
         print(f"{nm}: elements={len(E)} hmax={hmax} tex={tsz} colors={len(set(px))} bounds_bad={len(bad)}")
 
 
+def meat_only():
+    # Регенерация ТОЛЬКО meat_bulb (floor/ceiling), без tendon_spikes (его не трогаем).
+    mb = Image.open(TB / "meat_bulb.png").convert("RGBA") if (TB / "meat_bulb.png").exists() \
+        else copy_tex("meat_bulb", "textures/block/flesh_bulb.png")
+    meat_glow(mb)
+    MF, MC = meat_floor_elements(), meat_ceiling_elements()
+    write_block("meat_bulb_floor", MF, 32, texname="meat_bulb")
+    write_block("meat_bulb_ceiling", MC, 32, texname="meat_bulb")
+    (BS / "meat_bulb.json").write_text(json.dumps({"variants": {
+        "hanging=false": {"model": "carnis:block/meat_bulb_floor"},
+        "hanging=true": {"model": "carnis:block/meat_bulb_ceiling"}}}, indent=2))
+    (BM / "meat_bulb_item.json").write_text(json.dumps({"parent": "carnis:block/meat_bulb_floor"}, indent=2))
+    for nm, E in [("meat_bulb_floor", MF), ("meat_bulb_ceiling", MC)]:
+        hmax = max(e["to"][1] for e in E)
+        bad = [e for e in E if any(e["to"][k] - e["from"][k] <= 0 for k in range(3)) or max(e["to"]) > 16 or min(e["from"]) < 0]
+        render(nm, E, 32, mb)
+        cx = (min(e["from"][0] for e in E) + max(e["to"][0] for e in E)) / 2
+        cz = (min(e["from"][2] for e in E) + max(e["to"][2] for e in E)) / 2
+        print(f"{nm}: elements={len(E)} hmax={hmax} center=({cx},{cz}) bounds_bad={len(bad)}")
+
+
 if __name__ == "__main__":
-    main()
+    if "--meat-only" in sys.argv:
+        meat_only()
+    else:
+        main()

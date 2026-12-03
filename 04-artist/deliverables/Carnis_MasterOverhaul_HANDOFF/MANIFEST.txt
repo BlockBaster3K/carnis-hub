@@ -34,7 +34,7 @@ a8cfc8a5dcf62d4b250d3ae229f0284951a182e98a9a8bbb991e3846b47ca6b5  assets/carnis/
 13688f1b8b8e92141048ad30064f7d9a12044d0cbfbd5f78423492c7e6ff4153  assets/carnis/geo/item/pneumatic_inoculator.geo.json  [STEP6]
 9222b2ad47394662965a6c765b051cc127ea2aee9551f0c683527997326cc8f1  assets/carnis/geo/item/sinew_shield.geo.json  [STEP5]
 ae3b4c9fe40c5fe84a1b558d1c3528f12a9260974e4d6cb237c19b16817f520c  assets/carnis/models/block/flesh_bulb.json  [STEP3]
-dc147db0c4090b206da2862a27669367dbe3e1d54dcb44f69bd4256174e67fca  assets/carnis/models/block/flesh_bulb_floor.json  [STEP3]
+4ccdb847ee57f117a9d35ec58023d8438fd25528db1efca5611bfe1f05e6ef76  assets/carnis/models/block/flesh_bulb_floor.json  [STEP3+ANCHOR-FIX]
 84de596c84b719d795090feec1165152159f80adf19c43c9f04746f2d2146530  assets/carnis/models/block/gastric_acid.json  [STEP6]
 39af98f68f19767940ee7fc40894bca948826ad2635ec78d912014bc02438042  assets/carnis/models/block/sinew_spikes.json  [STEP3]
 2b17db0b8817ae83e8acfe3864e173be4e9619845f5b737adfef6e325780c711  assets/carnis/models/block/tainted_sludge.json  [STEP6]
