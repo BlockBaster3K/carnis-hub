@@ -2394,8 +2394,8 @@
   },
   {
    "name": "synaptic_relay_pylon",
-   "cubes": 68,
-   "bones": 9,
+   "cubes": 64,
+   "bones": 7,
    "atlas": [
     64,
     64
@@ -2408,13 +2408,13 @@
    ],
    "center": [
     0.06,
-    16.45,
+    16.5,
     0.06
    ],
    "box_uv": false,
    "glow": true,
    "glow_color": "#00FFFF",
-   "glow_px": 512,
+   "glow_px": 218,
    "glow_colors": [
     "#00FFFF"
    ],

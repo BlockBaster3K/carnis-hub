@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Синаптический Ретранслятор (synaptic_relay_pylon) — РЕД.3 «Нейронные песочные часы» (без левитации).
+"""Синаптический Ретранслятор (synaptic_relay_pylon) — РЕД.4 «Нейронные песочные часы» (жгут удалён; верхушка исчезает при обрыве).
 
-Директор (ред.3): НИКАКАЯ часть не левитирует — сплошные ступенчатые стены по всем 4 сторонам\n(нет висящих колец), глаз-линза на сплошной костяной крышке, жгут закреплён снизу в ядре и сверху в крышке.\nДиректор (ред.2): убрать «часы» (кольцо точек-циферблата + маятник). Форма = ПЕСОЧНЫЕ ЧАСЫ
+Директор (ред.4): качающийся жгут УДАЛЁН; при обрыве светящаяся верхушка (eye_glow) ПОЛНОСТЬЮ\nисчезает (scale→0, не уменьшается-висит), оставляя пустой socket; в activate возвращается со вспышкой.\nДиректор (ред.3): НИКАКАЯ часть не левитирует — сплошные ступенчатые стены по всем 4 сторонам\n(нет висящих колец), глаз-линза на сплошной костяной крышке, жгут закреплён снизу в ядре и сверху в крышке.\nДиректор (ред.2): убрать «часы» (кольцо точек-циферблата + маятник). Форма = ПЕСОЧНЫЕ ЧАСЫ
 (широкий низ → узкая талия → широкий верх), БЕЗ временной метафоры. Бюджет кубов ×2 (56–72).
 Контекст: связующий орган между сердцем Улья/мозговым нексусом (низ, корни) и Оком Разума/
 Всевидящим Оком (верх, единый приёмный глаз-линза). Механика разрыва связи сохранена.
@@ -35,10 +35,8 @@ BONES = [
     dict(name="lower_bulb", parent="root", pivot=[0, 6, 0]),
     dict(name="waist", parent="root", pivot=[0, 15.5, 0]),
     dict(name="upper_bulb", parent="root", pivot=[0, 24, 0]),
-    dict(name="crown_eye", parent="upper_bulb", pivot=[0, 30.5, 0]),
-    dict(name="neural_cord_anchor", parent="root", pivot=[0, 22, 0]),
-    dict(name="cord_upper", parent="neural_cord_anchor", pivot=[0, 22, 0]),
-    dict(name="cord_lower", parent="neural_cord_anchor", pivot=[0, 15, 0]),
+    dict(name="crown_eye", parent="upper_bulb", pivot=[0, 30.0, 0]),
+    dict(name="eye_glow", parent="crown_eye", pivot=[0, 30.8, 0]),
 ]
 
 SPEC = []  # (bone, name, origin, size, inflate, mat)
@@ -80,17 +78,13 @@ for i,(o,s) in enumerate([([-5.5,20,-6.0],[11,6,0.8]),([-5.5,20,5.2],[11,6,0.8])
                           ([5.2,20,-5.5],[0.8,6,11]),([-6.0,20,-5.5],[0.8,6,11])]):
     add("upper_bulb", f"mem_up_{i}", o, s, "chitin")
 
-# ---- crown_eye: СПЛОШНАЯ костяная крышка на венце + глаз-линза НА ней (не висит) ----
+# ---- crown_eye: СПЛОШНАЯ костяная крышка + тёмный socket; глаз НЕ висит (сидит на крышке) ----
 add("crown_eye", "cap", [-3.8, 29.6, -3.8], [7.6, 0.8, 7.6], "bone")       # опирается на венец U4
-add("crown_eye", "iris_ring", [-2.8, 30.4, -2.8], [5.6, 0.6, 5.6], "cyan_lens")  # на крышке
-add("crown_eye", "lens", [-2.2, 30.9, -2.2], [4.4, 1.7, 4.4], "cyan_lens")       # на iris
-
-# ---- нервный жгут: закреплён СНИЗУ в muscle_core (Y5.6) и СВЕРХУ в крышке (Y29.6) ----
-add("neural_cord_anchor", "ganglion", [-1.3, 14.0, -1.3], [2.6, 2.8, 2.6], "node")  # ганглий на талии
-add("cord_upper", "cord_u_main", [-0.7, 15.0, -0.7], [1.4, 14.6, 1.4], "cyan_cord")  # Y15..29.6 → крышка
-add("cord_upper", "sig_node_u", [-0.95, 20.5, -0.95], [1.9, 1.6, 1.9], "node")
-add("cord_lower", "cord_l_main", [-0.6, 5.6, -0.6], [1.2, 9.6, 1.2], "cyan_cord")    # Y5.6..15.2 → ядро
-add("cord_lower", "sig_node_l", [-0.95, 9.0, -0.95], [1.9, 1.6, 1.9], "node")
+add("crown_eye", "socket", [-2.1, 30.4, -2.1], [4.2, 0.3, 4.2], "muscle")  # пустой socket при обрыве
+# ---- eye_glow: светящаяся верхушка (iris+линза). При обрыве ПОЛНОСТЬЮ исчезает (scale→0) ----
+add("eye_glow", "iris_ring", [-2.8, 30.6, -2.8], [5.6, 0.6, 5.6], "cyan_lens")  # на крышке
+add("eye_glow", "lens", [-2.2, 31.0, -2.2], [4.4, 1.7, 4.4], "cyan_lens")       # на iris
+# (качающийся жгут удалён по директиве ред.4 — разрыв = исчезновение светящейся верхушки)
 
 EMISSIVE_MATS = {"cyan_lens", "cyan_cord", "node"}
 
@@ -202,53 +196,27 @@ def build_animations():
     it = [round(i*0.05,2) for i in range(51)]   # 2.5s @20fps
     Wv = 2*math.pi/2.5
     idle = {"loop": True, "animation_length": 2.5, "bones": {}}
-    # органическое покачивание жгута (НЕ маятник): медленная асимметричная волна ±4°
-    idle["bones"]["neural_cord_anchor"] = {"rotation": _kf(it, lambda t:[round(2.0*math.sin(Wv*t+0.7),3),0,round(4.0*math.sin(Wv*t),3)])}
+    # дыхание пузырей + пульс светящейся верхушки (жгут удалён — покачивания нет)
     idle["bones"]["lower_bulb"] = {"scale": _kf(it, lambda t:[round(1+0.014*math.sin(Wv*t),4),round(1+0.02*math.sin(Wv*t),4),round(1+0.014*math.sin(Wv*t),4)])}
     idle["bones"]["upper_bulb"] = {"scale": _kf(it, lambda t:[round(1+0.014*math.sin(Wv*t+1.1),4),round(1+0.02*math.sin(Wv*t+1.1),4),round(1+0.014*math.sin(Wv*t+1.1),4)])}
-    idle["bones"]["crown_eye"] = {"scale": _kf(it, lambda t:[round(1+0.06*math.sin(2*math.pi*t/1.25),4)]*3)}
-    idle["bones"]["cord_upper"] = {"scale": _kf(it, lambda t:[1,round(1+0.03*math.sin(Wv*2*t),4),1])}
+    idle["bones"]["eye_glow"] = {"scale": _kf(it, lambda t:[round(1+0.06*math.sin(2*math.pi*t/1.25),4)]*3)}
 
-    dt = [0.0,0.1,0.25,0.4,0.6]
+    # deactivate: верхушка вспыхивает и ПОЛНОСТЬЮ исчезает (scale→0), hold. НЕ уменьшается-висит.
+    dt = [0.0,0.08,0.16,0.3,0.6]
     deact = {"loop": False, "animation_length": 0.6, "bones": {}}
-    ux = {0.0:0,0.1:-15,0.25:-45,0.4:-55,0.6:-55}; uy = {0.0:0,0.1:1,0.25:3,0.4:4,0.6:4}
-    us = {0.0:1,0.1:0.9,0.25:0.7,0.4:0.6,0.6:0.6}
-    deact["bones"]["cord_upper"] = {"rotation":{("%.2f"%t):[ux[t],0,0] for t in dt},
-        "position":{("%.2f"%t):[0,uy[t],0] for t in dt}, "scale":{("%.2f"%t):[1,us[t],1] for t in dt}}
-    lx = {0.0:0,0.1:10,0.25:25,0.4:30,0.6:30}; ly = {0.0:0,0.1:-1,0.25:-2.5,0.4:-3,0.6:-3}
-    deact["bones"]["cord_lower"] = {"rotation":{("%.2f"%t):[lx[t],0,0] for t in dt},
-        "position":{("%.2f"%t):[0,ly[t],0] for t in dt}}
-    ds = {0.0:1,0.1:1.1,0.25:0.4,0.4:0.05,0.6:0.05}; dz = {0.0:0,0.1:8,0.25:-6,0.4:0,0.6:0}
-    deact["bones"]["crown_eye"] = {"scale":{("%.2f"%t):[ds[t]]*3 for t in dt},
-        "rotation":{("%.2f"%t):[0,0,dz[t]] for t in dt}}
-    deact["bones"]["neural_cord_anchor"] = {"rotation":{("%.2f"%t):[0,0,0] for t in dt}}
+    es = {0.0:1.0,0.08:1.15,0.16:0.0,0.3:0.0,0.6:0.0}
+    deact["bones"]["eye_glow"] = {"scale":{("%.2f"%t):[es[t]]*3 for t in dt}}
 
+    # idle_severed: светящаяся верхушка ПОЛНОСТЬЮ отсутствует (scale 0), структура неподвижна
     st = [round(i*0.1,2) for i in range(31)]
-    def twitch(t):
-        for c,a in ((0.7,6),(1.9,-5)):
-            if abs(t-c) < 0.10: return a
-        return 0
     sev = {"loop": True, "animation_length": 3.0, "bones": {}}
-    sev["bones"]["cord_upper"] = {"rotation":_kf(st, lambda t:[-55,0,twitch(t)]),
-        "position":_kf(st, lambda t:[0,4,0]), "scale":_kf(st, lambda t:[1,0.6,1])}
-    sev["bones"]["cord_lower"] = {"rotation":_kf(st, lambda t:[30,0,round(1.5*math.sin(2*math.pi*t/3.0),3)]),
-        "position":_kf(st, lambda t:[0,-3,0])}
-    sev["bones"]["crown_eye"] = {"scale":_kf(st, lambda t:[0.05]*3)}
-    sev["bones"]["neural_cord_anchor"] = {"rotation":_kf(st, lambda t:[0,0,0])}
+    sev["bones"]["eye_glow"] = {"scale":_kf(st, lambda t:[0.0,0.0,0.0])}
 
-    at = [0.0,0.2,0.5,0.8,1.0,1.2]
+    # activate: верхушка возвращается со вспышкой (scale 0→1), затем → idle_active
+    at = [0.0,0.3,0.5,0.8,1.0,1.2]
     act = {"loop": False, "animation_length": 1.2, "bones": {}}
-    aux = {0.0:-55,0.2:-40,0.5:-15,0.8:0,1.0:3,1.2:0}; auy = {0.0:4,0.2:3,0.5:1,0.8:0,1.0:0,1.2:0}
-    aus = {0.0:0.6,0.2:0.75,0.5:0.95,0.8:1,1.0:1.03,1.2:1}
-    act["bones"]["cord_upper"] = {"rotation":{("%.2f"%t):[aux[t],0,0] for t in at},
-        "position":{("%.2f"%t):[0,auy[t],0] for t in at}, "scale":{("%.2f"%t):[1,aus[t],1] for t in at}}
-    alx = {0.0:30,0.2:22,0.5:8,0.8:0,1.0:-2,1.2:0}; aly = {0.0:-3,0.2:-2,0.5:-0.5,0.8:0,1.0:0,1.2:0}
-    act["bones"]["cord_lower"] = {"rotation":{("%.2f"%t):[alx[t],0,0] for t in at},
-        "position":{("%.2f"%t):[0,aly[t],0] for t in at}}
-    ads = {0.0:0.05,0.2:0.2,0.5:0.7,0.8:1.15,1.0:1.05,1.2:1}
-    act["bones"]["crown_eye"] = {"scale":{("%.2f"%t):[ads[t]]*3 for t in at}}
-    arz = {0.0:0,0.2:0,0.5:0,0.8:0,1.0:5,1.2:0}
-    act["bones"]["neural_cord_anchor"] = {"rotation":{("%.2f"%t):[0,0,arz[t]] for t in at}}
+    ads = {0.0:0.0,0.3:0.0,0.5:0.6,0.8:1.15,1.0:1.05,1.2:1.0}
+    act["bones"]["eye_glow"] = {"scale":{("%.2f"%t):[ads[t]]*3 for t in at}}
 
     return {"format_version":"1.8.0","animations":{
         f"animation.{NAME}.idle_active": idle, f"animation.{NAME}.deactivate": deact,
@@ -268,7 +236,7 @@ def pose_at(anim, name, t):
 def dashboard(bones,cubes,tex,glow,path,ncubes):
     S=220
     views=[L.render(bones,cubes,tex,glow,yaw=y,canvas=S,ppu=S/34,boost=1.0) for y in range(0,360,45)]
-    crown=[c for c in cubes if c["bone"]=="crown_eye"]
+    crown=[c for c in cubes if c["bone"] in ("crown_eye","eye_glow")]
     zoom=L.render(bones,crown,tex,glow,yaw=200,canvas=S,ppu=34,boost=1.3)
     atlas=tex.resize((S,S),Image.NEAREST).convert("RGB")
     gmask=glow.resize((S,S),Image.NEAREST).convert("RGB")
@@ -276,7 +244,7 @@ def dashboard(bones,cubes,tex,glow,path,ncubes):
     labels=[f"yaw {y}°" for y in range(0,360,45)]+["crown eye zoom","diffuse 64×64","glowmask CYAN"]
     cols=5; rows=(len(panels)+cols-1)//cols; lab=22
     dash=Image.new("RGB",(cols*S,rows*(S+lab)+26),(14,12,18)); d=ImageDraw.Draw(dash)
-    d.text((8,5),f"{NAME} rev3 | hourglass relay (no levitation) | {ncubes} cubes | D5=0/0 | bone/flesh/cyan | glow CYAN #00FFFF",fill=(235,225,225),font=L.font(15))
+    d.text((8,5),f"{NAME} rev4 | hourglass relay (eye vanishes on sever) | {ncubes} cubes | D5=0/0 | bone/flesh/cyan | glow CYAN #00FFFF",fill=(235,225,225),font=L.font(15))
     for i,im in enumerate(panels):
         x=(i%cols)*S; y=26+(i//cols)*(S+lab)
         dash.paste(im,(x,y)); d.text((x+6,y+S+4),labels[i],fill=(180,170,175),font=L.font(12))
@@ -284,9 +252,9 @@ def dashboard(bones,cubes,tex,glow,path,ncubes):
 
 def anim_preview(bones,cubes,tex,glow,anim,path):
     panels=[("idle_active t=0.6 (breathe)",f"animation.{NAME}.idle_active",0.6),
-            ("deactivate t=0.6 (severed)",f"animation.{NAME}.deactivate",0.6),
-            ("idle_severed t=0.7 (twitch)",f"animation.{NAME}.idle_severed",0.7),
-            ("activate t=0.8 (re-weave)",f"animation.{NAME}.activate",0.8),
+            ("deactivate t=0.6 (eye gone)",f"animation.{NAME}.deactivate",0.6),
+            ("idle_severed t=0.7 (eye gone)",f"animation.{NAME}.idle_severed",0.7),
+            ("activate t=0.8 (eye returns)",f"animation.{NAME}.activate",0.8),
             ("activate t=1.2 (restored)",f"animation.{NAME}.activate",1.2)]
     S=240
     dash=Image.new("RGB",(S*len(panels),S+30),(14,12,18)); d=ImageDraw.Draw(dash)
