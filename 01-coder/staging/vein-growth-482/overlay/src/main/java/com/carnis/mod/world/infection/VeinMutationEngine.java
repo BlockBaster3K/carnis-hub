@@ -54,6 +54,9 @@ public final class VeinMutationEngine {
     private enum Anchor { FOUND, MISSING, UNKNOWN }
 
     public static void tickVein(ServerLevel level, BlockPos pos, BlockState state, RandomSource random) {
+        VeinTierEngine.drainCuts(level, pos);
+        state = level.getBlockState(pos);
+        if (!state.is(ModBlocks.FLESH_VEINS.get())) return;
         Anchor anchor = findAnchor(level, pos);
         if (anchor == Anchor.MISSING) {
             level.removeBlock(pos, false);
@@ -65,7 +68,7 @@ public final class VeinMutationEngine {
         // 2026-11-29: без близкого якоря Улья плоть спит — дальние заражённые
         // уголки не разносятся дальше, Улей развивает только ближнее кольцо.
         if (!nearHeart(level, pos)) return;
-        VeinTierEngine.drain(level, pos);
+        VeinTierEngine.retryAbsorption(level, pos);
         state = level.getBlockState(pos);
         if (!state.is(ModBlocks.FLESH_VEINS.get())) return;
         for (Direction direction : DIRECTIONS) {
@@ -148,22 +151,48 @@ public final class VeinMutationEngine {
             if (!eligibleHost(level, hostPos, host)) continue;
             if (isFullyEnclosed(level, hostPos)) buried.add(hostPos); else surface.add(hostPos);
         }
+        // A vein occupies the air cell next to its host. On a flat floor the
+        // next floor block is diagonal to that cell, so the six direct neighbours
+        // alone cannot continue the vein. Examine adjacent host blocks only for
+        // additional *surface* candidates; buried candidates remain unchanged.
+        BlockState sourceState = level.getBlockState(source);
+        if (sourceState.is(ModBlocks.FLESH_VEINS.get())) {
+            java.util.Set<BlockPos> seen = new java.util.HashSet<>(surface);
+            seen.addAll(buried);
+            for (Direction attached : DIRECTIONS) {
+                if (!MultifaceBlock.hasFace(sourceState, attached)) continue;
+                BlockPos support = source.relative(attached);
+                if (!loaded(level, support)) continue;
+                for (int i = 0; i < 6; i++) {
+                    BlockPos hostPos = support.relative(DIRECTIONS[(start + i) % 6]);
+                    if (!seen.add(hostPos) || !loaded(level, hostPos) || shocked(level, hostPos)) continue;
+                    BlockState host = level.getBlockState(hostPos);
+                    if (eligibleHost(level, hostPos, host) && !isFullyEnclosed(level, hostPos)) surface.add(hostPos);
+                }
+            }
+        }
         boolean preferSurface = random.nextFloat() < SURFACE_CHANCE;
         java.util.List<BlockPos> preferred = preferSurface ? surface : buried;
         java.util.List<BlockPos> fallback = preferSurface ? buried : surface;
-        for (BlockPos hostPos : preferred) if (tryHost(level, source, hostPos, random)) return;
-        for (BlockPos hostPos : fallback) if (tryHost(level, source, hostPos, random)) return;
+        boolean sourceAnchored = findAnchor(level, source) == Anchor.FOUND;
+        boolean sourceIsVein = sourceState.is(ModBlocks.FLESH_VEINS.get());
+        boolean growthAllowed = !sourceIsVein || VeinTierEngine.canGrow(level, source);
+        for (BlockPos hostPos : preferred) if (tryHost(level, source, hostPos, random, sourceAnchored, sourceIsVein, growthAllowed)) return;
+        for (BlockPos hostPos : fallback) if (tryHost(level, source, hostPos, random, sourceAnchored, sourceIsVein, growthAllowed)) return;
     }
 
     /** Попытка заразить одного кандидата: сначала жила, затем (для закрытого) прямой захват. */
-    private static boolean tryHost(ServerLevel level, BlockPos source, BlockPos hostPos, RandomSource random) {
+    private static boolean tryHost(ServerLevel level, BlockPos source, BlockPos hostPos, RandomSource random,
+                                   boolean sourceAnchored, boolean sourceIsVein, boolean growthAllowed) {
         BlockState host = level.getBlockState(hostPos);
         if (!eligibleHost(level, hostPos, host)) return false;
-        if (tryPlaceVein(level, source, hostPos, host, random)) return true;
+        if (tryPlaceVein(level, source, hostPos, host, random, sourceAnchored, sourceIsVein, growthAllowed)) return true;
         // 3.18.3: если ни одна грань не годится для жилы (блок наглухо закрыт
         // соседями — под землёй, под листвой, в объёме каменного тела), он всё
         // равно заражается — напрямую, без жил, за ту же биомассу.
-        if (isFullyEnclosed(level, hostPos)) return convertBuriedHost(level, hostPos, host);
+        int distance = Math.abs(hostPos.getX() - source.getX()) + Math.abs(hostPos.getY() - source.getY())
+                + Math.abs(hostPos.getZ() - source.getZ());
+        if (distance == 1 && isFullyEnclosed(level, hostPos)) return convertBuriedHost(level, hostPos, host);
         return false;
     }
 
@@ -186,33 +215,37 @@ public final class VeinMutationEngine {
     }
 
     /** Постановка жилы на грань хозяина; true — жила поставлена или утолщена. */
-    private static boolean tryPlaceVein(ServerLevel level, BlockPos source, BlockPos hostPos, BlockState host, RandomSource random) {
+    private static boolean tryPlaceVein(ServerLevel level, BlockPos source, BlockPos hostPos, BlockState host,
+                                        RandomSource random, boolean sourceAnchored, boolean sourceIsVein, boolean growthAllowed) {
         int first = random.nextInt(6);
         for (int j = 0; j < 6; j++) {
             Direction face = DIRECTIONS[(first + j) % 6];
             BlockPos outside = hostPos.relative(face);
-            if (!loaded(level, outside) || shocked(level, outside) || findAnchor(level, outside) != Anchor.FOUND) continue;
+            if (!loaded(level, outside) || shocked(level, outside)) continue;
+            if (sourceIsVein && (Math.abs(outside.getX() - source.getX()) > 1
+                    || Math.abs(outside.getY() - source.getY()) > 1
+                    || Math.abs(outside.getZ() - source.getZ()) > 1)) continue;
+            // A newly placed child has no lineage yet; a verified parent can anchor it.
+            if (!sourceAnchored && findAnchor(level, outside) != Anchor.FOUND) continue;
             BlockState existing = level.getBlockState(outside);
             if (forbidden(existing)) continue;
             boolean vein = existing.is(ModBlocks.FLESH_VEINS.get());
+            if (!vein && !growthAllowed) continue;
             if (!vein && !existing.isAir() && (existing.isSolidRender(level, outside) || !existing.canBeReplaced())) continue;
             BlockState placementBase = vein ? existing : Blocks.AIR.defaultBlockState();
             BlockState result = ModBlocks.FLESH_VEINS.get().getStateForPlacement(
                     placementBase, level, outside, face.getOpposite());
             if (result != null && !result.equals(existing) && level.setBlockAndUpdate(outside, result)) {
+                // Placement can synchronously cause neighbour updates. Do not let a
+                // new growth overtake a cut or a newly unavailable ancestor.
+                if (!vein && !VeinTierEngine.canGrow(level, source)) {
+                    level.setBlockAndUpdate(outside, existing);
+                    return false;
+                }
                 level.playSound(null, outside, ModSounds.HIVE_SPREAD.get(),
                         SoundSource.BLOCKS, 0.65F, 1.0F);
-                // Новый росток давит на цепь: родитель и его предки
-                // утолщаются, на t4 жила поглощает свою клетку.
-                //
-                // ⚠️ Два условия здесь не косметические (обе ошибки
-                // были в первой версии):
-                //  * `!vein` — рост цепи это НОВАЯ жила на новой клетке.
-                //    Добавление грани к уже стоящей жиле цепь не удлиняет,
-                //    и поднимать тиры от него нельзя;
-                //  * родитель — `source`, а не `outside`. `outside` и есть
-                //    только что поставленный росток (t1); если начать
-                //    импульс с него, утолщался бы он сам, а не цепь.
+                // A new cell sends one growth impulse through its recorded lineage.
+                // A new face on an existing vein does not create a child.
                 if (!vein) VeinTierEngine.onChildGrown(level, source, outside);
                 return true;
             }
@@ -322,13 +355,15 @@ public final class VeinMutationEngine {
         return CarnisWorldData.get(level).isChunkShocked(new ChunkPos(pos), level.getGameTime());
     }
 
+    static int localAnchor(ServerLevel level, BlockPos center) {
+        return HiveNetwork.get(level).liveFleshAnchor(level, center, ANCHOR_RADIUS);
+    }
+
     private static Anchor findAnchor(ServerLevel level, BlockPos center) {
-        // Индекс содержит живую плоть и землю отдельно. При промахе поиск
-        // обнаруживает ещё не проиндексированную землю в старых мирах.
-        return switch (HiveNetwork.get(level).liveFleshAnchor(level, center, ANCHOR_RADIUS)) {
-            case 1 -> Anchor.FOUND;
-            case -1 -> Anchor.UNKNOWN;
-            default -> Anchor.MISSING;
-        };
+        int local = localAnchor(level, center);
+        if (local == 1) return Anchor.FOUND;
+        int linked = VeinTierEngine.lineageAnchor(level, center);
+        if (linked == 1) return Anchor.FOUND;
+        return local == -1 || linked == -1 ? Anchor.UNKNOWN : Anchor.MISSING;
     }
 }
