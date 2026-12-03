@@ -1,9 +1,24 @@
 # ПРОМПТ ИНТЕГРАТОРУ — meat_bulb / flesh_bulb: якорь и луковица совпадают (anchor-fix)
 
-**Ветка:** `<ветку укажет Директор>` — не угадывай, возьми из строки передачи.
-**Источник истины:** `04-artist/deliverables/Carnis_MasterOverhaul_HANDOFF.zip`
-SHA256 `89cde669b23e5fb565891f3421422b146ce10fccff1053b954bf868d7962887b` (самодостаточен).
+**Ветка источника:** `arena/cd54bfab-carnis-hub` · **Коммит фикса:** `ee32afc` (далее — коммит упаковки).
+Рабочая ветка Интегратора — по указанию Директора; ассеты бери из ветки источника или из самодостаточного zip.
+**Источник истины (самодостаточный пакет):** `04-artist/deliverables/Carnis_MeatBulb_AnchorFix_HANDOFF.zip`
+SHA256 `63861a171956b509ef699cb22c47bd1965c30fa6456a95dbea4b5a07ec038ea6`.
 **Отчёт Artist:** `00-board/reports/artist_meat_bulb_anchor_fix.md`. Начинай с §0.
+
+## Карта «где что искать»
+
+| Что | Где |
+|---|---|
+| Хэндофф-папка | `04-artist/deliverables/Carnis_MeatBulb_AnchorFix_HANDOFF/` |
+| Хэндофф-zip (самодостаточен) | `04-artist/deliverables/Carnis_MeatBulb_AnchorFix_HANDOFF.zip` |
+| ФИКС-модель | `assets/carnis/models/block/flesh_bulb_floor.json` (в пакете) |
+| Превью-пруф до/после | `previews/meat_bulb_anchor_fix_topdown.png`, `..._iso.png` (в пакете) |
+| README пакета (начни отсюда) | `Carnis_MeatBulb_AnchorFix_HANDOFF/README.md` |
+| Манифест SHA256 | `Carnis_MeatBulb_AnchorFix_HANDOFF/MANIFEST.txt` |
+| Генератор геометрии | `04-artist/generators/master_overhaul_step3.py` (`meat_floor_elements()`, `--meat-only`) |
+| Полный мастер-хэндофф (контекст) | `04-artist/deliverables/Carnis_MasterOverhaul_HANDOFF.zip` |
+| Ветка / коммит | `arena/cd54bfab-carnis-hub` / `ee32afc` |
 
 ---
 

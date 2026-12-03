@@ -57,9 +57,14 @@
 
 ## Передача
 
-- Пакет: `04-artist/deliverables/Carnis_MasterOverhaul_HANDOFF.zip`
+- **Ветка источника:** `arena/cd54bfab-carnis-hub`, коммит фикса `ee32afc` (+ коммит упаковки).
+- Самодостаточный пакет: `04-artist/deliverables/Carnis_MeatBulb_AnchorFix_HANDOFF.zip`
+  (папка `Carnis_MeatBulb_AnchorFix_HANDOFF/`, README + MANIFEST, 14 файлов, 0 расхождений).
+  Собран `04-artist/tools/pack_meat_bulb_anchor_handoff.py`. SHA256 пакета — в промпте и строке передачи
+  Директора (не дублируется здесь, чтобы не менять SHA zip самим фактом inclusion отчёта).
+- Полный мастер-хэндофф (контекст, тоже содержит фикс): `Carnis_MasterOverhaul_HANDOFF.zip`
   SHA256 `89cde669b23e5fb565891f3421422b146ce10fccff1053b954bf868d7962887b`.
-- Промпт интегратору: `00-board/prompts/integrator_meat_bulb_anchor_fix.md` (ветку указывает Директор).
+- Промпт интегратору: `00-board/prompts/integrator_meat_bulb_anchor_fix.md` (ветка источника указана явно).
 
 ## Caveat интегратору (если «случайное место» = трансляция, а не ротация)
 
