@@ -11,7 +11,7 @@
 **5 блоков** в финальном скоупе. Все доработаны, гейты PASS, рендер в песочнице обновлён.
 
 * **Пакет:** `04-artist/deliverables/Carnis_PlaceholderBlocks_4.11.0_HANDOFF.zip`
-  **1 293 754 B**, SHA256 `68570766d6cc5df7b9aa6b055109e32392ba4d93c70f96c2d10f27fd183025f9`,
+  **1 293 831 B**, SHA256 `c92ef942082be45fc731fac48cc7714589781be130382dd3e452a248910c9d5c`,
   **32 файла**, SHA256SUMS 31/31 OK (и после распаковки).
 * **Генератор:** `04-artist/generators/placeholder_blocks_411.py`.
 * **Live 3D-вьюер:** порт **8081**, 5 блоков, процесс `placeholder-blocks-3d-viewer-3d966cca`.

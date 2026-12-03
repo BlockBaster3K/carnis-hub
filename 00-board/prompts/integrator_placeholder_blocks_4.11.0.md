@@ -8,7 +8,7 @@
 
 * Репозиторий: `BlockBaster3K/carnis-hub`. Ветка Художника: `arena/cd54bfab-carnis-hub`.
 * Пакет: `04-artist/deliverables/Carnis_PlaceholderBlocks_4.11.0_HANDOFF/` и `.zip`.
-* ZIP: **1 293 754 B**, SHA256 `68570766d6cc5df7b9aa6b055109e32392ba4d93c70f96c2d10f27fd183025f9`, 32 файла.
+* ZIP: **1 293 831 B**, SHA256 `c92ef942082be45fc731fac48cc7714589781be130382dd3e452a248910c9d5c`, 32 файла.
 * Генератор: `04-artist/generators/placeholder_blocks_411.py`. Отчёт: `00-board/reports/artist_placeholder_blocks_4.11.0.md`.
 
 ## §1. Откуда → куда + git

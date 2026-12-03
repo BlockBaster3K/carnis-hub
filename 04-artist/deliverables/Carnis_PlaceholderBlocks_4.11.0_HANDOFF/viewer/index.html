@@ -51,6 +51,7 @@ import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
 
 const ASSETS = '../src/main/resources/assets/carnis/';
+const VER = 'r2-20261128';  // cache-busting: браузер всегда грузит свежие ассеты
 const CUBES = ['acid_flesh','nerve_dome_shell'];
 const VOL = ['carnis_web','abyssal_maw','nerve_dome_core'];
 const DATAGEN = new Set();
@@ -75,7 +76,7 @@ const texCache = {};
 const loader = new THREE.TextureLoader();
 function getTex(name){
   if (texCache[name]) return texCache[name];
-  const t = loader.load(ASSETS+'textures/block/'+name+'.png');
+  const t = loader.load(ASSETS+'textures/block/'+name+'.png?v='+VER);
   t.flipY = false; t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter;
   t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
   texCache[name] = t; return t;
@@ -144,7 +145,7 @@ async function loadBlock(name){
     m={textures:{all:'carnis:block/'+name}, elements:[{from:[0,0,0],to:[16,16,16],
       faces:Object.fromEntries(['up','down','north','south','east','west'].map(f=>[f,{texture:'#all'}]))}]};
   } else {
-    const r=await fetch(ASSETS+'models/block/'+name+'.json');
+    const r=await fetch(ASSETS+'models/block/'+name+'.json?v='+VER);
     if(!r.ok) throw new Error('model '+name+' '+r.status);
     m=await r.json();
     if(!m.elements){ // cube_all
