@@ -12,9 +12,16 @@ src/main/resources/assets/carnis/
   animations/block/{...}.animation.json
 generators/   ← horror_blocks_redesign_411.py + flesh_palette.py + geo_render.py (воспроизводимость)
 previews/     ← hero + before/after + полосы анимаций
+viewer/       ← 3D-вьюер для визуальной приёмки (offline, Three.js лежит рядом)
 WIRING_PATCH.md  ← подключение в Java (moss-контроллер; конвертация spikes в GeckoLib)
 SHA256SUMS.txt
 ```
+
+## Визуальная приёмка (3D-вьюер)
+Из **корня пакета**: `python3 -m http.server 8080` → открыть `http://localhost:8080/viewer/`.
+Все 3 блока вживую: вращение/зум, тумблер циан-свечения, кнопки анимаций (Idle/Pulse/Burst, Idle/Pulse, Idle/Thrust).
+Ассеты берутся из дерева этого же пакета — ничего не дублируется; интернет не нужен. Подробно — `viewer/README.md`.
+**Вьюер — инструмент приёмки, в jar не кладётся.**
 
 ## Было → стало (4.11.0 → редизайн)
 | Блок | Было | Стало | Анимации |

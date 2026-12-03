@@ -32,7 +32,7 @@
 - **Альфа:** {0,255}; доля одной краски ≤2% (порог 35%); цветов 459–1458.
 - **Эмиссив:** только {(0,255,255)}.
 - **Анимации:** loop замкнут, 0 мёртвых костей.
-- **Пакет:** `sha256sum -c` → 29/29 OK.
+- **Пакет:** `sha256sum -c` → 33/33 OK.
 
 ## 4. Превью
 - `04-artist/previews/redesign_411_{pustule_cluster,neural_moss,sinew_spikes}.png` — hero-рендеры.
@@ -40,8 +40,9 @@
 - `04-artist/previews/{pustule_cluster_pulse,sinew_spikes_thrust,neural_moss_idle}_strip.png` — полосы анимаций.
 
 ## 5. Передача и остаток для Интегратора
-- **Пакет:** `04-artist/deliverables/Carnis_BlockRedesign_4.11.0_HANDOFF.zip` (442601 B, SHA256 `f92a66d0b6dfd2c372d139e46642ed36d2409bac92b18fad2f46aa520664740e`).
+- **Пакет:** `04-artist/deliverables/Carnis_BlockRedesign_4.11.0_HANDOFF.zip` (714799 B, SHA256 `e62860518b697881a158242f9bda35fdca73d4a344f12df5e26fa55527ada2c5`).
 - **Промпт:** `00-board/prompts/integrator_block_redesign_4.11.0.md`.
+- **Визуальная приёмка:** в пакет вложен `viewer/` (Three.js offline) — из корня пакета `python3 -m http.server 8080` → `http://localhost:8080/viewer/`. Все 3 блока вживую, переключение анимаций, тумблер циан-свечения. Ассеты берутся из дерева пакета; в jar вьюер не кладётся.
 - **Подключение (WIRING_PATCH.md в пакете):**
   - `pustule_cluster` — **drop-in**, Java не менять (identifier `geometry.carnis.pustule_cluster`, ключи idle/pulse/burst, контроллер "pustules" сохранены).
   - `neural_moss` — drop-in ассеты + **добавить контроллер** в `NeuralMossBlockEntity` (сейчас пуст) → `animation.nerve_moss.idle`.
