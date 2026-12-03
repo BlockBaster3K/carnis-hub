@@ -45,8 +45,11 @@
   </div>
   <div id="err"></div>
 </div>
+<script type="importmap">
+{ "imports": { "three": "./three.module.js" } }
+</script>
 <script type="module">
-import * as THREE from './three.module.js';
+import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
 
 const ASSETS = '../src/main/resources/assets/carnis/';
@@ -105,7 +108,8 @@ function faceGeo(frm,to,face,uv){
   uvs.forEach((u,i)=>{ UV[i*2]=U(u[0]); UV[i*2+1]=V(u[1]); });
   g.setAttribute('position',new THREE.BufferAttribute(P,3));
   g.setAttribute('uv',new THREE.BufferAttribute(UV,2));
-  g.setIndex([0,1,2,0,2,3]); g.computeVertexNormals();
+  const sideFace = (face==='north'||face==='south'||face==='east'||face==='west');
+  g.setIndex(sideFace ? [0,2,1,0,3,2] : [0,1,2,0,2,3]); g.computeVertexNormals();
   return g;
 }
 function buildModel(m){

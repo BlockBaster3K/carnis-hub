@@ -8,7 +8,7 @@
 * Репозиторий: `BlockBaster3K/carnis-hub`. Ветка Художника: `arena/cd54bfab-carnis-hub`.
 * База: `102ac96` (редизайн 3 хоррор-блоков уже влит). Коммит этой задачи — см. §1.
 * Пакет: `04-artist/deliverables/Carnis_PlaceholderBlocks_4.11.0_HANDOFF/` и `.zip`.
-* ZIP: **2 501 029 B**, SHA256 `7e46a2619617fef749ec2cbb6aca98a53e920c73d449cc8a3fbd1440ef21a161`, 65 файлов.
+* ZIP: **2 501 089 B**, SHA256 `9bf5064486d88299b47f31ff422a548e4a2e8cfd0c3ddcc443ad308e45eec182`, 65 файлов.
 * Генератор: `04-artist/generators/placeholder_blocks_411.py`. Отчёт: `00-board/reports/artist_placeholder_blocks_4.11.0.md`.
 
 ## §1. Откуда → куда + git

@@ -11,7 +11,7 @@
 заглушек Интегратора + 1 fallback-иконка GeckoLib-блока). Все переделаны. Гейты PASS.
 
 * **Пакет:** `04-artist/deliverables/Carnis_PlaceholderBlocks_4.11.0_HANDOFF.zip`
-  **2 501 029 B**, SHA256 `7e46a2619617fef749ec2cbb6aca98a53e920c73d449cc8a3fbd1440ef21a161`,
+  **2 501 089 B**, SHA256 `9bf5064486d88299b47f31ff422a548e4a2e8cfd0c3ddcc443ad308e45eec182`,
   **65 файлов**, SHA256SUMS 64/64 OK (и после распаковки).
 * **Генератор:** `04-artist/generators/placeholder_blocks_411.py` (повторяемый).
 * **Live 3D-вьюер:** vanilla-модели, Three.js, порт 8081 (песочница) + копия в пакете (`/viewer/`).
