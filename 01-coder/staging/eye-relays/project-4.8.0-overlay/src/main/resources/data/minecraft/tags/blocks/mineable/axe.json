@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "carnis:nerve_pillar",
+    "carnis:flesh_veins",
+    "carnis:necrotic_log",
+    "carnis:eye_relay"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "active=true,upper=false": {
+      "model": "carnis:block/eye_relay"
+    },
+    "active=true,upper=true": {
+      "model": "carnis:block/eye_relay"
+    },
+    "active=false,upper=false": {
+      "model": "carnis:block/eye_relay"
+    },
+    "active=false,upper=true": {
+      "model": "carnis:block/eye_relay"
+    }
+  }
+}
