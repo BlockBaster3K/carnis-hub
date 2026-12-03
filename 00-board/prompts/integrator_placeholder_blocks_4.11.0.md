@@ -1,4 +1,4 @@
-# ПРОМПТ ИНТЕГРАТОРУ — заглушки 4.11.0 → качественные модели (ФИНАЛ, ревизия 4)
+# ПРОМПТ ИНТЕГРАТОРУ — заглушки 4.11.0 → качественные модели (ФИНАЛ, ревизия 5)
 
 Ты — Интегратор мода Carnis (MC 1.20.1, Forge 47.1.0+, GeckoLib обязателен). Художник доработал
 **3 блока-заглушки** (скоуп Директора). Подход: готовые текстуры (мода/ваниль) + минимальные правки.
@@ -8,7 +8,7 @@
 
 * Репозиторий: `BlockBaster3K/carnis-hub`. Ветка Художника: `arena/cd54bfab-carnis-hub`.
 * Пакет: `04-artist/deliverables/Carnis_PlaceholderBlocks_4.11.0_HANDOFF/` и `.zip`.
-* ZIP: **721 985 B**, SHA256 `7bda6c688a8cf1ecc1c18ea0d568af94cae34402c049bf5524ea3572db20c185`, 24 файла.
+* ZIP: **724 215 B**, SHA256 `defe32082805b3ceef78d1f23242307a47cb3904d89057e6bcddd7f191f5eec5`, 24 файла.
 * Генератор: `04-artist/generators/placeholder_blocks_411.py`. Отчёт: `00-board/reports/artist_placeholder_blocks_4.11.0.md`.
 
 ## §1. Откуда → куда + git
@@ -44,8 +44,9 @@ cp $H/src/main/resources/assets/carnis/textures/block/*.png  $DST/textures/block
   ```
   Коллизия/поведение ловушки (`Properties.copy(COBWEB)`, `entityInside`, 8 с) не менять.
 * **abyssal_maw** — геометрия желудочного бассейна + 12 клыков. Текстура = готовая `stomach_pool_0` 16×16
-  + немного кислоты; зубы = `abyssal_maw_teeth` 16×16. `StomachPoolRenderer` (BER кислоты) уже
-  зарегистрирован — кислота видна в полости 2..14. `COLLISION_SHAPE`/`RenderShape.MODEL` не менять.
+  + немного кислоты; зубы = `abyssal_maw_teeth` 16×16. Основания клыков смещены (+0.2) — **z-fighting
+  исправлен** (гейт компланарных пар = 0). `StomachPoolRenderer` (BER кислоты) уже зарегистрирован —
+  кислота видна в полости 2..14. `COLLISION_SHAPE`/`RenderShape.MODEL` не менять.
 
 ## §4. Что НЕ трогать
 

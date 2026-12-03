@@ -51,7 +51,7 @@ import * as THREE from 'three';
 import { OrbitControls } from './OrbitControls.js';
 
 const ASSETS = '../src/main/resources/assets/carnis/';
-const VER = 'r4-20261128';  // cache-busting: браузер всегда грузит свежие ассеты
+const VER = 'r5-20261128';  // cache-busting: браузер всегда грузит свежие ассеты
 const CUBES = ['acid_flesh'];
 const VOL = ['carnis_web','abyssal_maw'];
 const DATAGEN = new Set();
@@ -128,7 +128,10 @@ function buildModel(m){
       const fd=e.faces&&e.faces[face]; if(!fd) continue;
       const tex=getTex(resolve(fd.texture));
       const uv=fd.uv||defaultUV(frm,to,face);
-      const mat=new THREE.MeshLambertMaterial({map:tex, side:THREE.DoubleSide, alphaTest:0.5});
+      // боксы — FrontSide (как в игре, без z-fighting противоположных граней);
+      // cross-плоскости паутины (rescale) — DoubleSide, чтобы видеть с обеих сторон.
+      const dbl = !!(rot && rot.rescale);
+      const mat=new THREE.MeshLambertMaterial({map:tex, side:dbl?THREE.DoubleSide:THREE.FrontSide, alphaTest:0.5});
       const mesh=new THREE.Mesh(faceGeo(frm,to,face,uv),mat);
       eg.add(mesh);
     }

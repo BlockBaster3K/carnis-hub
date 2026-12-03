@@ -202,7 +202,9 @@ def build_abyssal_maw():
     # Слоновая кость (#teeth), ступенчатый наклон к центру полости.
     def fang(cx, cz, dx, dz, long):
         tip_y = 9.2 if long else 10.4
-        segs = [(1.00, 0.0, 13.6, 16.0), (0.55, 0.7, 11.6, 13.8), (0.22, 1.4, tip_y, 11.8)]
+        # база смещена внутрь (+0.2) и вверх (+0.2): ни одна грань НЕ компланарна стене
+        # (иначе z-fighting с наружной/внутренней/верхней гранью стены).
+        segs = [(1.00, 0.2, 13.6, 16.2), (0.55, 0.7, 11.6, 13.8), (0.22, 1.4, tip_y, 11.8)]
         for half, shift, y0, y1 in segs:
             mx = cx + dx * shift; mz = cz + dz * shift
             E.append(el([mx - half, y0, mz - half], [mx + half, y1, mz + half], "#teeth"))
@@ -274,6 +276,32 @@ def render_vanilla(model_dict, tex_images, yaw=35.0, canvas=340, px=13.0):
     return gr.render_model(bones, cubes, atlas, yaw_deg=yaw, canvas=canvas, px_per_unit=px, gecko=False, edges=True)
 
 # ─────────────────────────── ГЕЙТЫ ───────────────────────────
+_FACE_AXIS = {"down": (1, -1), "up": (1, 1), "north": (2, -1), "south": (2, 1), "west": (0, -1), "east": (0, 1)}
+
+def coplanar_conflicts(m):
+    """Ищем z-fighting: две однонаправленные грани в одной плоскости с перекрытием.
+    Повёрнутые элементы пропускаем (пасть/бассейн без rotation)."""
+    planes = {}
+    for ei, e in enumerate(m.get("elements", [])):
+        if e.get("rotation"): continue
+        f, t = e["from"], e["to"]
+        for face, fd in e["faces"].items():
+            ax, sign = _FACE_AXIS[face]
+            coord = t[ax] if sign > 0 else f[ax]
+            if ax == 1: rect = (f[0], f[2], t[0], t[2])
+            elif ax == 2: rect = (f[0], f[1], t[0], t[1])
+            else: rect = (f[2], f[1], t[2], t[1])
+            planes.setdefault((ax, sign, round(coord, 4)), []).append((ei, face, rect))
+    bad = []
+    for key, lst in planes.items():
+        for i in range(len(lst)):
+            for j in range(i + 1, len(lst)):
+                a, b = lst[i][2], lst[j][2]
+                ox = min(a[2], b[2]) - max(a[0], b[0]); oy = min(a[3], b[3]) - max(a[1], b[1])
+                if ox > 1e-6 and oy > 1e-6:
+                    bad.append((key, lst[i][0], lst[j][0]))
+    return bad
+
 def gates(texs, models):
     report = []; ok = True
     # размеры: acid_flesh HD128; carnis_web = ванильные 16; abyssal_maw/teeth = 16 (стиль бассейна)
@@ -291,7 +319,10 @@ def gates(texs, models):
                     report.append(f"FAIL ref {n}"); ok = False
             for i in range(3):
                 if e["to"][i] <= e["from"][i]: report.append(f"FAIL degenerate {n}"); ok = False
-        report.append(f"PASS model {n}: {len(m.get('elements', []))} elements (parent {m.get('parent','')})")
+        cc = coplanar_conflicts(m)
+        if cc: report.append(f"FAIL z-fighting {n}: {len(cc)} компланарных пар, напр. {cc[:2]}"); ok = False
+        report.append(f"PASS model {n}: {len(m.get('elements', []))} elements (parent {m.get('parent','')})"
+                      + ("" if cc else ", z-fighting: нет"))
     for n, im in texs.items():
         a = np.asarray(im); rgb = a[:, :, :3]
         cyanish = (rgb[:, :, 0] < 80) & (rgb[:, :, 1] > 150) & (rgb[:, :, 2] > 150) & (a[:, :, 3] > 0)
