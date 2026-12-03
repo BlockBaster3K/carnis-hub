@@ -1,0 +1,277 @@
+event	file	v	v_eff	lufs_m	impact	rms	dbtp	dur_s	end_rms	pitch	stream	v_need	v_new	file_gain_db	h_now	h_tgt
+item.inoculator.fire	item/inoculator_fire.ogg	1.00	1.000	-15.9	-8.0	-17.5	-3.4	0.70	-69.7	1.00	False	0.35	0.35	0.0	-12.3	-21.3
+entity.dart.hit	item/dart_hit.ogg	0.80	0.800	-16.3	-11.0	-18.0	-3.1	0.42	-50.2	1.00	False	0.61	0.61	0.0	-17.2	-19.6
+item.purifier.ignite	item/purifier_ignite.ogg	1.00	1.000	-13.9	-13.0	-18.5	-5.4	0.90	-61.0	1.00	False	0.45	0.45	0.0	-17.0	-23.9
+item.purifier.loop	item/purifier_loop.ogg	1.00	1.000	-20.3	-19.3	-22.0	-8.1	2.89	-20.4	1.00	True	0.16	0.16	0.0	-18.2	-33.9
+flamethrower_fire	entity/flamethrower_fire.ogg	1.00	1.000	-17.5	-16.8	-19.0	-6.3	1.64	-17.8	1.00	False					
+amalgam_smash	entity/flesh_amalgam_smash_01.ogg	1.00	1.000	-12.3	-8.8	-18.2	-3.1	2.60		0.95	False	0.61	0.61	0.0	-13.1	-17.3
+amalgam_smash	entity/flesh_amalgam_smash_02.ogg	1.00	1.000	-12.4	-8.3	-17.0	-3.0	1.90		1.05	False	0.59	0.59	0.0	-12.7	-17.3
+organic_creak	entity/organic_creak.ogg	1.00	1.000	-20.7	-21.1	-24.0	-10.2	1.25	-70.5	1.00	False	0.50	0.50	0.0	-28.3	-34.3
+amalgam_roar	entity/flesh_amalgam_roar_01.ogg	1.00	1.200	-11.1	-8.8	-13.6	-5.1	1.85	-100.9	0.75	False	0.40	0.40	0.0	-12.6	-19.5
+amalgam_roar	entity/flesh_amalgam_roar_02.ogg	1.00	1.200	-11.7	-9.6	-13.6	-5.1	1.05	-91.2	0.75	False	0.44	0.44	0.0	-13.4	-19.5
+heartbeat_loop	block/heartbeat_loop.ogg	1.00	1.000	-15.2	-7.7	-18.6	-3.1	1.40		1.00	True	0.15	0.15	0.0	-9.2	-25.5
+amalgam_step	entity/flesh_amalgam_step_01.ogg	0.90	0.900	-15.5	-12.7	-18.4	-10.1	1.15	-78.6	0.95	False	0.35	0.35	0.0	-18.0	-26.2
+amalgam_step	entity/flesh_amalgam_step_02.ogg	0.90	0.900	-16.4	-12.4	-18.2	-10.2	0.82	-109.4	1.05	False	0.35	0.35	0.0	-17.6	-25.8
+phantom_creeper	hallucination/phantom_creeper.ogg	1.00	0.750	-13.4	-15.1	-19.0	-5.9	1.90		1.00	False	0.52	0.52	0.0	-22.2	-28.0
+phantom_footsteps	hallucination/phantom_footsteps.ogg	1.00	0.750	-15.8	-9.0	-20.0	-6.4	2.40	-88.7	1.00	False	0.68	0.68	0.0	-24.6	-28.0
+phantom_whisper	hallucination/phantom_whisper.ogg	1.00	0.750	-23.8	-24.1	-29.1	-17.2	1.60	-62.7	1.00	False	1.69	1.00	4.6	-32.6	-29.7
+pulsing_heart_beat	block/heart_pulse.ogg	1.00	1.000	-17.8	-9.5	-18.6	-2.4	0.60		1.00	False	0.38	0.38	0.0	-13.8	-22.3
+synapse_shock	block/synapse_shock.ogg	1.00	0.800	-15.6	-10.1	-18.0	-3.0	0.55	-50.4	1.00	False	0.32	0.32	0.0	-16.3	-26.3
+synapse_rupture	block/synapse_rupture.ogg	1.00	1.000	-14.1	-8.9	-17.8	-2.5	0.70	-81.2	1.00	False	0.47	0.47	0.0	-13.2	-19.8
+digestor_churn	block/digestor_churn.ogg	0.90	0.900	-17.1	-11.4	-16.0	-5.2	2.30	-52.7	1.00	False	0.20	0.20	0.0	-21.3	-34.3
+flesh_block_step	flesh/flesh_block_step_01.ogg	1.00	0.150	-18.9	-10.3	-17.6	-1.2	0.39	-39.6	0.90	False	0.93	0.93	0.0	-30.7	-31.3
+flesh_block_step	flesh/flesh_block_step_02.ogg	1.00	0.150	-18.9	-10.7	-18.0	-1.3	0.43	-37.8	1.00	False	0.98	0.98	0.0	-31.1	-31.3
+flesh_block_step	flesh/flesh_block_step_03.ogg	1.00	0.150	-20.2	-11.8	-18.4	-3.4	0.33	-41.1	1.10	False	1.11	1.00	0.9	-32.2	-31.3
+hive.spread	hive/hive_spread_01_creep.ogg	1.92	1.537	-22.2	-12.9	-25.2	-7.1	0.90		0.90	False	0.55	0.55	0.0	-28.5	-36.6
+hive.spread	hive/hive_spread_02_pulse.ogg	1.34	1.069	-20.9	-15.1	-22.1	-4.0	0.80		1.00	False	0.38	0.38	0.0	-26.2	-36.6
+hive.spread	hive/hive_spread_03_swell.ogg	1.70	1.362	-21.5	-18.3	-24.2	-5.9	1.05		1.10	False	0.49	0.49	0.0	-27.7	-36.6
+combat.flesh_hit	combat/combat_flesh_hit_01.ogg	0.99	0.995	-18.3	-10.7	-19.4	-1.4	0.61	-42.9	0.90	False	0.53	0.53	0.0	-14.1	-19.5
+combat.flesh_hit	combat/combat_flesh_hit_02.ogg	1.27	1.270	-19.3	-11.4	-21.6	-3.5	0.80	-99.7	1.00	False	0.58	0.58	0.0	-14.4	-19.5
+combat.flesh_hit	combat/combat_flesh_hit_03.ogg	1.73	1.729	-23.4	-15.7	-24.2	-6.1	0.51	-48.7	1.10	False	0.95	0.95	0.0	-18.4	-19.5
+combat.flesh_hit_deep	combat/combat_flesh_hit_deep_01_axe.ogg	1.00	1.000	-15.4	-8.2	-16.7	-1.2	1.05		0.90	False	0.58	0.58	0.0	-11.6	-16.3
+combat.flesh_hit_deep	combat/combat_flesh_hit_deep_02_crit.ogg	1.00	1.000	-16.7	-9.5	-17.3	-1.2	0.88		1.00	False	0.67	0.67	0.0	-12.8	-16.3
+combat.flesh_hit_deep	combat/combat_flesh_hit_deep_03_blast.ogg	1.00	1.000	-13.5	-8.3	-16.3	-1.2	1.18		1.10	False	0.58	0.58	0.0	-11.6	-16.3
+combat.dismember	combat/dismember_01.ogg	1.00	1.000	-13.6	-10.7	-18.4	-1.2	1.28		0.85	False	0.65	0.65	0.0	-14.0	-17.8
+combat.dismember	combat/dismember_02.ogg	1.00	1.000	-15.5	-12.1	-19.8	-1.9	1.14		0.92	False	0.76	0.76	0.0	-15.4	-17.8
+combat.dismember	combat/dismember_03.ogg	1.00	1.000	-15.9	-12.1	-20.2	-1.9	1.42		1.00	False	0.76	0.76	0.0	-15.4	-17.8
+combat.dismember	combat/dismember_04.ogg	1.00	1.000	-14.1	-10.2	-18.0	-1.6	0.94		1.08	False	0.61	0.61	0.0	-13.5	-17.8
+combat.dismember	combat/dismember_05.ogg	1.00	1.000	-13.2	-9.3	-17.9	-1.3	1.36		1.15	False	0.55	0.55	0.0	-12.6	-17.8
+combat.armor_deflect	combat/combat_deflect_01_chitin.ogg	1.00	1.000	-19.7	-11.6	-19.8	-1.3	0.34		0.85	False	0.58	0.58	0.0	-15.0	-19.7
+combat.armor_deflect	combat/combat_deflect_02_bone.ogg	1.00	1.000	-18.5	-11.3	-20.1	-1.8	0.38		0.92	False	0.56	0.56	0.0	-14.6	-19.7
+combat.armor_deflect	combat/combat_deflect_03_metal.ogg	1.00	1.000	-19.0	-12.4	-20.2	-1.9	0.30		1.00	False	0.63	0.63	0.0	-15.7	-19.7
+combat.armor_deflect	combat/combat_deflect_04_glance.ogg	1.00	1.000	-19.2	-11.4	-20.8	-1.3	0.46		1.08	False	0.56	0.56	0.0	-14.7	-19.7
+combat.armor_deflect	combat/combat_deflect_05_parry.ogg	1.00	1.000	-18.9	-11.3	-19.9	-1.6	0.40		1.15	False	0.56	0.56	0.0	-14.6	-19.7
+combat.block_stab	combat/combat_stab_01_bone.ogg	1.00	1.000	-19.0	-11.8	-20.4	-1.2	0.38		0.90	False	0.55	0.55	0.0	-15.1	-20.3
+combat.block_stab	combat/combat_stab_02_chitin.ogg	1.00	1.000	-20.8	-11.2	-18.6	-1.3	0.28		1.00	False	0.51	0.51	0.0	-14.5	-20.3
+combat.block_stab	combat/combat_stab_03_shield.ogg	1.00	1.000	-20.2	-11.3	-19.5	-1.2	0.34		1.10	False	0.52	0.52	0.0	-14.6	-20.3
+creeper_rupture	block/creeper_rupture.ogg	1.00	1.000	-14.1	-7.6	-17.1	-3.1	0.90	-79.5	0.90	False	0.40	0.40	0.0	-11.9	-19.8
+amalgamation_fuse	entity/amalgamation_fuse.ogg	1.10	1.100	-15.9	-13.0	-17.6	-5.6	2.20	-61.7	1.00	False	0.63	0.63	0.0	-17.1	-21.3
+bone_deflect	block/bone_deflect.ogg	1.00	1.000	-17.6	-11.9	-20.0	-3.8	0.36	-68.4	1.00	False	0.60	0.60	0.0	-15.3	-19.7
+acid_splash	entity/acid_splash.ogg	1.00	1.200	-11.4	-8.7	-16.5	-3.1	0.70	-106.9	1.00	False	0.38	0.38	0.0	-12.6	-19.8
+pustule_burst	block/pustule_burst.ogg	1.00	1.000	-13.6	-7.4	-17.0	-3.1	0.80	-113.5	1.00	False	0.39	0.39	0.0	-11.7	-19.8
+flesh_amalgam_hurt	entity/flesh_amalgam_hurt_01.ogg	1.00	1.000	-12.0	-9.7	-16.3	-8.1	1.15	-107.5	1.00	False	0.40	0.40	0.0	-14.0	-22.0
+flesh_amalgam_death	entity/flesh_amalgam_death_01.ogg	1.10	1.100	-13.4	-10.6	-16.5	-8.4	2.60	-77.2	1.00	False	0.55	0.55	0.0	-14.6	-20.1
+hive.spawn_creeper_sac	hive/spawn_creeper_sac_01.ogg	1.00	1.000	-15.5	-12.6	-19.0	-9.8	0.85	-100.9	1.00	False	0.32	0.32	0.0	-16.9	-26.8
+hive.spawn_creeper_sac	hive/spawn_creeper_sac_02.ogg	1.00	1.000	-15.7	-13.0	-18.6	-9.8	0.70	-97.4	1.00	False	0.32	0.32	0.0	-17.4	-27.3
+hive.spawn_creeper_sac	hive/spawn_creeper_sac_03.ogg	1.00	1.000	-15.5	-13.2	-19.4	-10.5	0.97	-143.0	1.00	False	0.32	0.32	0.0	-17.5	-27.4
+hive.spawn_creeper_crawl	hive/spawn_creeper_crawl_01.ogg	1.00	1.000	-16.8	-13.7	-17.1	-9.0	0.75	-58.3	1.00	False	0.30	0.30	0.0	-18.0	-28.5
+hive.spawn_creeper_crawl	hive/spawn_creeper_crawl_02.ogg	1.00	1.000	-16.7	-14.1	-17.3	-9.2	0.90	-58.8	1.00	False	0.30	0.30	0.0	-18.4	-28.8
+hive.spawn_creeper_detonate	hive/spawn_creeper_detonate_01.ogg	1.00	1.000	-11.2	-6.5	-14.0	-3.3	0.55	-57.9	1.00	False	0.40	0.40	0.0	-10.8	-18.8
+hive.spawn_creeper_detonate	hive/spawn_creeper_detonate_02.ogg	1.00	1.000	-11.4	-6.4	-13.4	-3.2	0.45	-56.5	1.00	False	0.40	0.40	0.0	-10.7	-18.6
+hive.amalgam_shuffle	hive/amalgam_shuffle_01.ogg	1.00	1.000	-16.0	-13.4	-16.5	-8.5	1.30	-67.2	1.00	False	0.35	0.35	0.0	-17.7	-26.8
+hive.amalgam_shuffle	hive/amalgam_shuffle_02.ogg	1.00	1.000	-16.1	-13.1	-16.8	-8.9	1.55	-73.7	1.00	False	0.35	0.35	0.0	-17.4	-26.5
+hive.amalgam_shuffle	hive/amalgam_shuffle_03.ogg	1.00	1.000	-15.3	-12.7	-16.2	-8.3	1.10	-69.6	1.00	False	0.35	0.35	0.0	-17.1	-26.2
+hive.amalgam_breath	entity/flesh_amalgam_ambient.ogg	0.25	0.250	-19.8	-17.6	-20.0	-9.8	2.30	-61.6	1.00	False	0.25	0.25	0.0	-34.0	-34.0
+hive.amalgam_breath	hive/amalgam_breath_01.ogg	0.35	0.350	-17.2	-18.4	-21.5	-14.1	2.00	-73.7	1.00	False	0.25	0.25	0.0	-31.8	-34.8
+hive.amalgam_breath	hive/amalgam_breath_02.ogg	0.35	0.350	-17.5	-18.6	-22.0	-14.6	2.40	-66.3	1.00	False	0.25	0.25	0.0	-32.1	-35.0
+hive.amalgam_slam	hive/amalgam_slam_01.ogg	1.00	1.000	-12.1	-8.4	-14.4	-5.7	1.60	-61.2	1.00	False	0.55	0.55	0.0	-12.8	-18.0
+hive.amalgam_slam	hive/amalgam_slam_02.ogg	1.00	1.000	-12.4	-7.9	-14.0	-5.6	1.35	-54.1	1.00	False	0.55	0.55	0.0	-12.3	-17.5
+hive.block_place	block/hive_block_place_01_soft.ogg	1.00	1.000	-23.0	-14.0	-21.6	-1.7	0.30		0.90	False	0.68	0.68	0.0	-16.8	-20.2
+hive.block_place	block/hive_block_place_02_dense.ogg	1.00	1.000	-22.9	-14.2	-22.4	-1.3	0.34		1.00	False	0.69	0.69	0.0	-17.0	-20.2
+hive.block_place	block/hive_block_place_03_wet.ogg	1.00	1.000	-22.1	-13.3	-20.4	-1.8	0.26		1.10	False	0.62	0.62	0.0	-16.0	-20.2
+hive.block_break	block/hive_block_break_01_tear.ogg	1.00	1.000	-18.2	-13.2	-19.8	-1.2	0.62		0.90	False	0.65	0.65	0.0	-16.0	-19.8
+hive.block_break	block/hive_block_break_02_pop.ogg	1.00	1.000	-18.3	-12.3	-20.5	-1.3	0.72		1.00	False	0.58	0.58	0.0	-15.0	-19.8
+hive.block_break	block/hive_block_break_03_crunch.ogg	1.00	1.000	-17.8	-12.4	-20.0	-1.2	0.75		1.10	False	0.59	0.59	0.0	-15.2	-19.8
+hive.detail_flow	hive/detail_flow_01.ogg	2.44	0.731	-24.4	-26.2	-29.6	-15.0	1.32	-94.6	0.95	False	2.19	1.00	6.8	-36.2	-37.1
+hive.detail_flow	hive/detail_flow_02.ogg	1.00	0.300	-18.6	-16.4	-21.8	-7.2	0.48	-75.2	1.05	False	0.90	0.90	0.0	-36.2	-37.1
+hive.detail_membrane	hive/detail_membrane_01.ogg	1.00	0.300	-17.6	-13.9	-21.7	-4.9	0.54	-83.5	1.00	False	0.89	0.89	0.0	-36.1	-37.1
+hive.detail_bubbles	hive/detail_bubbles_01.ogg	1.00	0.300	-17.9	-15.0	-22.0	-5.3	0.78	-70.7	1.00	False	0.92	0.92	0.0	-36.4	-37.1
+hive.detail_creak	hive/detail_creak_01.ogg	1.00	0.300	-16.0	-15.8	-22.0	-6.0	1.12	-92.8	1.00	False	0.91	0.91	0.0	-36.4	-37.1
+hive.detail_scuttle	hive/detail_scuttle_01.ogg	1.00	0.300	-17.4	-16.1	-22.1	-2.7	0.62		1.00	False	0.92	0.92	0.0	-36.5	-37.1
+hive.spawn_alert	hive/hive_spawn_alert_01.ogg	1.00	1.100	-18.8	-14.9	-20.3	-1.6	0.58	-80.8	1.00	False	0.35	0.35	0.0	-18.9	-27.4
+hive.spawn_alert	hive/hive_spawn_alert_02.ogg	1.00	1.100	-17.2	-12.7	-19.4	-1.4	0.72	-112.5	1.00	False	0.27	0.27	0.0	-16.7	-27.4
+hive.spawn_alert	hive/hive_spawn_alert_03.ogg	1.00	1.100	-17.9	-14.6	-20.8	-1.7	0.88	-110.0	1.00	False	0.34	0.34	0.0	-18.6	-27.4
+hive.spawn_alert	hive/hive_spawn_alert_04.ogg	1.00	1.100	-17.3	-13.9	-20.9	-1.5	1.12		1.00	False	0.31	0.31	0.0	-17.9	-27.4
+hive.spawn_attack	hive/hive_spawn_attack_01.ogg	0.70	0.700	-17.0	-8.8	-15.9	-1.5	0.46	-30.3	0.94	False	0.35	0.35	0.0	-16.2	-22.1
+hive.spawn_attack	hive/hive_spawn_attack_02.ogg	0.70	0.700	-16.3	-8.8	-16.5	-1.3	0.62	-32.3	0.98	False	0.36	0.36	0.0	-16.3	-22.1
+hive.spawn_attack	hive/hive_spawn_attack_03.ogg	0.70	0.700	-14.5	-8.1	-15.7	-1.3	0.80	-31.6	1.02	False	0.33	0.33	0.0	-15.5	-22.1
+hive.spawn_attack	hive/hive_spawn_attack_04.ogg	0.70	0.700	-14.6	-8.6	-16.5	-1.4	0.95	-32.9	1.06	False	0.35	0.35	0.0	-16.1	-22.1
+hive.spawn_idle	hive/hive_spawn_idle_01.ogg	2.26	2.263	-29.1	-25.3	-29.1	-16.3	7.02	-102.6	1.00	False	0.57	0.57	0.0	-28.0	-34.5
+hive.spawn_idle	hive/hive_spawn_idle_02.ogg	1.00	1.000	-21.7	-18.5	-22.0	-8.8	5.02	-89.7	1.00	False	0.26	0.26	0.0	-22.8	-34.5
+hive.spawn_idle	hive/hive_spawn_idle_03.ogg	1.00	1.000	-20.8	-15.9	-22.0	-8.1	4.02		1.00	False	0.19	0.19	0.0	-20.3	-34.5
+hive.spawn_idle	hive/hive_spawn_idle_04.ogg	1.00	1.000	-21.6	-18.8	-22.0	-8.0	9.02	-89.8	1.00	False	0.27	0.27	0.0	-23.1	-34.5
+hive.spawn_hurt	hive/hive_spawn_hurt_01.ogg	1.00	1.000	-14.5	-10.8	-14.4	-1.3	0.40	-41.6	1.00	False	0.36	0.36	0.0	-15.1	-24.0
+hive.spawn_hurt	hive/hive_spawn_hurt_02.ogg	1.00	1.000	-14.1	-8.9	-13.6	-1.2	0.36	-103.2	1.00	False	0.29	0.29	0.0	-13.2	-24.0
+hive.spawn_hurt	hive/hive_spawn_hurt_03.ogg	1.00	1.000	-14.8	-10.1	-14.7	-1.4	0.41	-90.9	1.00	False	0.33	0.33	0.0	-14.4	-24.0
+hive.spawn_hurt	hive/hive_spawn_hurt_04.ogg	1.00	1.000	-17.3	-10.3	-15.5	-1.2	0.27	-62.3	1.00	False	0.34	0.34	0.0	-14.6	-24.0
+hive.spawn_hurt_critical	hive/hive_spawn_hurt_critical_01.ogg	1.00	1.000	-18.7	-14.5	-18.5	-10.6	1.10	-82.9	1.00	False	0.52	0.52	0.0	-22.8	-28.4
+hive.spawn_hurt_critical	hive/hive_spawn_hurt_critical_02.ogg	1.00	1.000	-18.1	-15.3	-18.0	-10.7	0.97	-112.1	1.00	False	0.50	0.50	0.0	-22.4	-28.4
+hive.spawn_hurt_critical	hive/hive_spawn_hurt_critical_03.ogg	1.00	1.000	-18.4	-16.6	-18.5	-10.8	1.10	-79.1	1.00	False	0.52	0.52	0.0	-22.8	-28.4
+hive.spawn_hurt_critical	hive/hive_spawn_hurt_critical_04.ogg	1.00	1.000	-18.7	-16.2	-18.9	-10.7	1.00	-67.8	1.00	False	0.55	0.55	0.0	-23.3	-28.4
+hive.spawn_death	hive/hive_spawn_death_01.ogg	1.00	1.000	-12.3	-6.3	-13.7	-2.4	2.42	-89.8	1.00	False	0.20	0.20	0.0	-10.6	-24.6
+hive.spawn_death	hive/hive_spawn_death_02.ogg	1.00	1.000	-12.7	-7.8	-13.7	-2.7	2.87		1.00	False	0.24	0.24	0.0	-12.2	-24.6
+hive.spawn_death	hive/hive_spawn_death_03.ogg	1.00	1.000	-14.8	-8.8	-14.5	-3.2	3.02	-102.3	1.00	False	0.27	0.27	0.0	-13.1	-24.6
+hive.spawn_death	hive/hive_spawn_death_04.ogg	1.00	1.000	-13.3	-7.3	-14.2	-2.9	1.97		1.00	False	0.22	0.22	0.0	-11.7	-24.6
+hive.spawn_skeleton_whip	hive/spawn_skeleton_whip_01.ogg	1.00	1.000	-14.2	-10.4	-16.4	-8.0	0.62		1.00	False	0.34	0.34	0.0	-14.7	-24.1
+hive.spawn_skeleton_whip	hive/spawn_skeleton_whip_02.ogg	1.00	1.000	-15.4	-11.6	-16.4	-8.1	0.44		1.00	False	0.34	0.34	0.0	-15.9	-25.3
+hive.spawn_skeleton_whip	hive/spawn_skeleton_whip_03.ogg	1.00	1.000	-13.7	-10.6	-16.5	-8.0	0.72		1.00	False	0.34	0.34	0.0	-15.0	-24.3
+hive.spawn_skeleton_blade	hive/spawn_skeleton_blade_01.ogg	1.00	1.000	-13.1	-10.1	-15.5	-6.5	0.50	-128.7	1.00	False	0.36	0.36	0.0	-14.4	-23.3
+hive.spawn_skeleton_blade	hive/spawn_skeleton_blade_02.ogg	1.00	1.000	-12.5	-10.2	-15.5	-7.1	0.66	-136.3	1.00	False	0.36	0.36	0.0	-14.5	-23.4
+hive.spawn_skeleton_blade	hive/spawn_skeleton_blade_03.ogg	1.00	1.000	-12.4	-10.4	-15.5	-7.4	0.58	-127.4	1.00	False	0.36	0.36	0.0	-14.8	-23.6
+hive.spawn_skeleton_bonecrack	hive/spawn_skeleton_bonecrack_01.ogg	1.00	1.000	-20.5	-19.6	-21.9	-9.3	0.44		1.00	False	0.46	0.46	0.0	-23.9	-30.6
+hive.spawn_skeleton_bonecrack	hive/spawn_skeleton_bonecrack_02.ogg	1.00	1.000	-20.1	-17.7	-22.0	-9.6	0.50		1.00	False	0.46	0.46	0.0	-22.0	-28.8
+hive.alarm	block/hive_alarm.ogg	1.00	1.100	-14.0	-14.2	-17.2	-3.1	1.55	-45.8	0.90	False	0.33	0.33	0.0	-18.3	-27.4
+hive.ambient	amb/hive_ambient_01.ogg	0.45	0.203	-16.4	-15.1	-22.1	-7.0	120.00	-49.8	1.00	True	0.28	0.28	0.0	-37.5	-41.7
+hive.ambient	amb/hive_ambient_02.ogg	0.45	0.203	-15.0	-14.2	-22.1	-6.1	120.00	-46.8	1.00	True	0.28	0.28	0.0	-37.5	-41.7
+hive.ambient	amb/hive_ambient_03.ogg	0.45	0.203	-15.8	-14.3	-22.2	-5.6	120.00	-44.0	1.00	True	0.28	0.28	0.0	-37.5	-41.7
+hive.ambient_close	amb/hive_ambient_close_01.ogg	0.25	0.062	-15.1	-13.6	-20.9	-4.0	120.00	-45.7	1.00	True	1.38	1.00	2.8	-46.6	-31.7
+hive.ambient_close	amb/hive_ambient_close_02.ogg	0.25	0.062	-13.4	-11.6	-20.7	-3.6	120.00	-49.1	1.00	True	1.36	1.00	2.7	-46.4	-31.7
+hive.ambient_tonal_stinger	amb/hive_ambient_tonal_stinger.ogg	1.00	1.000	-16.4	-14.6	-19.4	-5.3	10.00	-87.8	1.00	False	0.14	0.14	0.0	-20.9	-38.0
+hive.eye_screech	block/hive_eye_screech.ogg	1.00	1.000	-12.7	-13.3	-17.0	-4.1	1.90	-90.4	1.00	False	0.32	0.32	0.0	-17.7	-27.4
+hive.heartbeat	block/hive_heartbeat.ogg	1.00	1.000	-16.2	-10.2	-18.0	-7.9	2.34	-25.5	1.00	False	0.20	0.20	0.0	-11.7	-25.5
+hive.pulse	amb/hive_pulse_01.ogg	1.00	1.000	-15.0	-12.4	-20.8	-3.4	13.40	-48.5	1.00	False	0.21	0.21	0.0	-22.3	-35.8
+hive.pulse	amb/hive_pulse_02.ogg	1.00	1.000	-15.1	-12.8	-20.7	-2.2	13.40	-52.4	1.00	False	0.21	0.21	0.0	-22.2	-35.8
+hive.pulse	amb/hive_pulse_03.ogg	1.00	1.000	-15.5	-13.2	-20.7	-3.0	13.40	-48.8	1.00	False	0.21	0.21	0.0	-22.2	-35.8
+hive.ambient_surface	hive/amb_surface.ogg	0.45	0.203	-24.4	-24.1	-27.4	-13.2	120.00	-44.7	1.00	True	0.51	0.51	0.0	-42.8	-41.7
+hive.ambient_deep	hive/amb_deep.ogg	0.45	0.203	-21.7	-18.3	-26.6	-9.9	120.00	-57.5	1.00	True	0.47	0.47	0.0	-42.0	-41.7
+hive.ambient_core	hive/amb_core.ogg	0.45	0.203	-24.8	-21.4	-27.4	-12.2	120.00	-40.2	1.00	True	0.51	0.51	0.0	-42.8	-41.7
+hive.ambient_threshold	hive/amb_threshold.ogg	0.45	0.203	-19.0	-17.2	-26.6	-8.3	120.00	-60.3	1.00	True	0.47	0.47	0.0	-42.0	-41.7
+hive.zone_stinger_intensify	hive/zone_stinger_intensify.ogg	0.65	0.650	-20.3	-16.6	-22.2	-12.7	2.40		1.00	False	0.80	0.80	0.0	-27.4	-25.6
+hive.zone_stinger_release	hive/zone_stinger_release.ogg	0.65	0.650	-19.4	-14.1	-21.0	-12.1	1.70		1.00	False	0.78	0.78	0.0	-26.3	-24.7
+hive.zone_stinger_deep	hive/zone_stinger_deep.ogg	0.65	0.650	-18.5	-14.5	-19.1	-12.7	2.80	-142.0	1.00	False	0.85	0.85	0.0	-24.3	-22.0
+block.hive_membrane.place	block/hive_membrane_place_01.ogg	1.00	1.000	-19.6	-12.0	-19.0	-4.0	0.42	-47.9	1.00	False	0.54	0.54	0.0	-14.8	-20.2
+block.hive_membrane.step	block/hive_membrane_step_01.ogg	1.00	0.150	-19.3	-12.6	-19.5	-4.2	0.52	-58.4	1.00	False	1.21	1.00	1.7	-33.0	-31.3
+block.synapse_node.pulse	block/synapse_node_pulse_01.ogg	1.00	1.000	-16.0	-10.8	-18.0	-7.4	1.54	-29.5	1.00	True	0.25	0.25	0.0	-22.3	-34.3
+entity.incubation_cyst.rupture	entity/incubation_cyst_rupture_01.ogg	1.00	1.000	-14.9	-8.8	-17.0	-3.0	0.85	-35.3	1.00	False	0.46	0.46	0.0	-13.1	-19.8
+entity.incubation_cyst.ambient	entity/incubation_cyst_ambient_01.ogg	1.00	1.000	-19.1	-16.5	-21.0	-9.5	2.30	-45.2	1.00	True	0.35	0.35	0.0	-25.3	-34.3
+entity.sinew_shield.block	entity/sinew_shield_block_01.ogg	1.00	1.000	-18.2	-10.6	-18.5	-3.5	0.55	-59.0	1.00	False	0.52	0.52	0.0	-14.0	-19.7
+item.ossified_scythe.swing	combat/ossified_scythe_swing_01.ogg	1.00	1.000	-13.8	-13.6	-18.0	-4.9	0.72	-64.8	1.00	False	0.48	0.48	0.0	-17.5	-23.9
+item.ossified_scythe.hit	combat/ossified_scythe_hit_01.ogg	1.00	1.000	-15.9	-9.7	-18.6	-3.0	0.60	-64.7	1.00	False	0.47	0.47	0.0	-13.1	-19.5
+item.bone_scythe.swing	combat/bone_scythe_swing_01.ogg	1.00	0.800	-15.7	-12.7	-18.6	-3.5	0.44		1.00	False	0.54	0.54	0.0	-18.6	-23.9
+item.bone_scythe.hit	combat/bone_scythe_hit_01.ogg	1.00	0.800	-19.0	-10.3	-18.5	-2.6	0.34		1.00	False	0.63	0.63	0.0	-15.5	-19.5
+entity.pustule_grenade.impact	entity/pustule_grenade_impact_01.ogg	1.00	1.000	-12.0	-7.5	-17.0	-2.9	1.10	-84.9	1.00	False	0.40	0.40	0.0	-11.8	-19.8
+entity.pustule_grenade.throw	entity/pustule_grenade_throw_01.ogg	1.00	1.000	-15.5	-16.0	-19.0	-5.8	0.56	-120.3	1.00	False	1.09	1.00	0.7	-20.4	-20.1
+block.purifier_lamp.ignite	item/purifier_lamp_ignite_01.ogg	1.00	1.000	-15.3	-14.5	-20.0	-8.0	1.30	-68.5	1.00	False	0.53	0.53	0.0	-17.3	-22.8
+item.purification_vial.break	item/purification_vial_break_01.ogg	1.00	1.000	-13.1	-8.6	-18.4	-2.1	0.70	-100.6	1.00	False	0.65	0.65	0.0	-13.0	-16.7
+entity.infected_slime.ambient	entity/infected_slime_ambient_01.ogg	0.80	0.800	-18.9	-20.1	-23.1	-8.8	2.98	-81.1	1.00	False	0.90	0.90	0.0	-25.2	-24.1
+entity.infected_slime.attack	entity/infected_slime_attack_01.ogg	1.00	1.000	-14.3	-10.2	-19.0	-2.3	0.78	-60.3	1.00	False	0.37	0.37	0.0	-18.6	-27.3
+entity.infected_slime.hurt	entity/infected_slime_hurt_01.ogg	1.00	1.000	-17.0	-11.5	-19.0	-1.8	0.42	-65.8	1.00	False	0.52	0.52	0.0	-21.3	-27.0
+entity.infected_slime.death	entity/infected_slime_death_01.ogg	1.00	1.000	-14.3	-11.8	-20.0	-1.7	1.83	-59.0	1.00	False	0.48	0.48	0.0	-18.6	-25.0
+entity.infected_witch.ambient	entity/infected_witch_ambient_01.ogg	0.80	0.800	-20.5	-20.1	-23.0	-9.0	3.20	-78.4	1.00	False	1.42	1.00	3.1	-26.8	-23.9
+entity.infected_witch.attack	entity/infected_witch_attack_01.ogg	1.00	1.000	-17.2	-11.4	-19.0	-2.7	0.57	-72.6	1.00	False	0.60	0.60	0.0	-21.5	-26.0
+entity.infected_witch.hurt	entity/infected_witch_hurt_01.ogg	1.00	1.000	-18.1	-11.3	-18.9	-2.6	0.46	-53.3	1.00	False	1.18	1.00	1.5	-22.4	-21.9
+entity.infected_witch.death	entity/infected_witch_death_01.ogg	1.00	1.000	-15.3	-12.5	-20.0	-3.0	1.54	-55.2	1.00	False	1.09	1.00	0.8	-19.7	-19.4
+entity.infected_enderman.ambient	entity/infected_enderman_ambient_01.ogg	0.80	0.960	-19.9	-20.3	-23.0	-9.5	3.16	-76.5	1.00	False	1.00	1.00	0.0	-24.5	-23.7
+entity.infected_enderman.attack	entity/infected_enderman_attack_01.ogg	1.00	1.000	-15.2	-10.2	-19.1	-2.6	0.79	-114.5	1.00	False	1.77	1.00	4.9	-19.5	-18.2
+entity.infected_enderman.hurt	entity/infected_enderman_hurt_01.ogg	1.00	1.000	-16.8	-10.7	-19.0	-2.3	0.52	-57.5	1.00	False	1.01	1.00	0.1	-21.1	-21.0
+entity.infected_enderman.death	entity/infected_enderman_death_01.ogg	1.00	1.000	-14.4	-11.9	-20.0	-2.2	1.56	-49.8	1.00	False	1.63	1.00	4.2	-18.7	-17.6
+entity.infected_pillager.ambient	entity/infected_pillager_ambient_01.ogg	0.80	0.800	-20.7	-20.4	-23.0	-8.9	2.51	-83.3	1.00	False	1.87	1.00	5.4	-27.0	-23.7
+entity.infected_pillager.attack	entity/infected_pillager_attack_01.ogg	1.00	1.000	-15.8	-10.3	-19.0	-1.8	0.77	-55.4	1.00	False	1.24	1.00	1.9	-20.1	-19.5
+entity.infected_pillager.hurt	entity/infected_pillager_hurt_01.ogg	1.00	1.000	-18.4	-11.8	-19.0	-2.3	0.42	-57.4	1.00	False	1.92	1.00	5.7	-22.7	-21.3
+entity.infected_pillager.death	entity/infected_pillager_death_01.ogg	1.00	1.000	-14.0	-11.3	-20.0	-2.3	1.99	-59.9	1.00	False	1.09	1.00	0.7	-18.3	-18.1
+entity.infected_blaze.ambient	entity/infected_blaze_ambient_01.ogg	0.80	0.800	-18.2	-20.4	-23.1	-7.8	3.16	-78.8	1.00	False	1.69	1.00	4.6	-24.5	-21.3
+entity.infected_blaze.attack	entity/infected_blaze_attack_01.ogg	1.00	1.000	-13.4	-10.2	-19.1	-3.1	0.82	-60.4	1.00	False	0.93	0.93	0.0	-17.7	-18.3
+entity.infected_blaze.hurt	entity/infected_blaze_hurt_01.ogg	1.00	1.000	-15.7	-11.2	-19.1	-2.1	0.47	-64.1	1.00	False	0.78	0.78	0.0	-20.0	-22.1
+entity.infected_blaze.death	entity/infected_blaze_death_01.ogg	1.00	1.000	-12.5	-11.9	-20.1	-3.5	1.56	-50.2	1.00	False	0.85	0.85	0.0	-16.8	-18.3
+entity.infected_guardian.ambient	entity/infected_guardian_ambient_01.ogg	0.80	0.800	-19.0	-18.2	-23.1	-5.2	2.38	-81.9	1.00	False	0.31	0.31	0.0	-25.2	-33.5
+entity.infected_guardian.attack	entity/infected_guardian_attack_01.ogg	1.00	1.000	-14.6	-9.4	-19.1	-1.8	0.79	-116.5	1.00	False	0.37	0.37	0.0	-18.9	-27.5
+entity.infected_guardian.hurt	entity/infected_guardian_hurt_01.ogg	1.00	1.000	-16.8	-11.6	-19.2	-2.3	0.45	-135.8	1.00	False	0.64	0.64	0.0	-21.2	-25.0
+entity.infected_guardian.death	entity/infected_guardian_death_01.ogg	1.00	1.000	-13.4	-11.1	-20.0	-2.7	2.01	-59.3	1.00	False	0.56	0.56	0.0	-17.7	-22.7
+entity.infected_phantom.ambient	entity/infected_phantom_ambient_01.ogg	0.80	0.800	-18.4	-18.1	-23.1	-4.8	2.40	-76.8	1.00	False	0.50	0.50	0.0	-24.7	-28.8
+entity.infected_phantom.attack	entity/infected_phantom_attack_01.ogg	1.00	1.000	-13.4	-9.1	-19.0	-2.5	0.80	-60.7	1.00	False	1.17	1.00	1.3	-17.8	-17.3
+entity.infected_phantom.hurt	entity/infected_phantom_hurt_01.ogg	1.00	1.000	-16.2	-10.8	-19.2	-2.3	0.45	-122.0	1.00	False	0.68	0.68	0.0	-20.5	-23.9
+entity.infected_phantom.death	entity/infected_phantom_death_01.ogg	1.00	1.000	-13.2	-10.9	-20.1	-2.4	1.79	-58.7	1.00	False	0.80	0.80	0.0	-17.5	-19.4
+entity.infected_ravager.ambient	entity/infected_ravager_ambient_01.ogg	0.80	0.800	-19.2	-19.7	-23.1	-7.2	2.69	-82.7	1.00	False	1.90	1.00	5.6	-25.5	-22.2
+entity.infected_ravager.attack	entity/infected_ravager_attack_01.ogg	1.00	1.000	-14.7	-10.9	-19.2	-2.0	0.76	-112.4	1.00	False	1.09	1.00	0.7	-19.0	-18.8
+entity.infected_ravager.hurt	entity/infected_ravager_hurt_01.ogg	1.00	1.000	-16.6	-11.0	-19.0	-1.5	0.49	-65.1	1.00	False	1.77	1.00	4.9	-20.9	-19.6
+entity.infected_ravager.death	entity/infected_ravager_death_01.ogg	1.00	1.000	-13.7	-12.4	-20.0	-3.2	1.90	-51.5	1.00	False	1.50	1.00	3.5	-18.0	-17.0
+entity.infected_ghast.ambient	entity/infected_ghast_ambient_01.ogg	0.80	0.800	-21.0	-20.2	-23.0	-9.5	2.51	-76.7	1.00	False	0.98	0.98	0.0	-27.3	-25.5
+entity.infected_ghast.attack	entity/infected_ghast_attack_01.ogg	1.00	1.000	-17.0	-10.9	-19.0	-2.4	0.64	-56.6	1.00	False	2.18	1.00	6.8	-21.3	-19.7
+entity.infected_ghast.hurt	entity/infected_ghast_hurt_01.ogg	1.00	1.000	-18.2	-11.1	-19.0	-1.7	0.47	-47.0	1.00	False	2.12	1.00	6.5	-22.5	-21.0
+entity.infected_ghast.death	entity/infected_ghast_death_01.ogg	1.00	1.000	-14.2	-11.0	-20.0	-2.0	2.08	-60.1	1.00	False	0.47	0.47	0.0	-18.5	-25.0
+entity.infected_wither_skeleton.ambient	entity/infected_wither_skeleton_ambient_01.ogg	0.80	0.800	-18.5	-19.4	-23.1	-3.0	2.68	-75.0	1.00	False	0.33	0.33	0.0	-24.8	-32.4
+entity.infected_wither_skeleton.attack	entity/infected_wither_skeleton_attack_01.ogg	1.00	1.000	-14.4	-11.2	-19.0	0.4	0.64	-90.7	1.00	False	1.05	1.00	0.4	-18.7	-18.6
+entity.infected_wither_skeleton.hurt	entity/infected_wither_skeleton_hurt_01.ogg	1.00	1.000	-15.4	-11.0	-19.2	-3.3	0.52	-114.2	1.00	False	1.10	1.00	0.8	-19.7	-19.4
+entity.infected_wither_skeleton.death	entity/infected_wither_skeleton_death_01.ogg	1.00	1.000	-14.4	-13.3	-20.0	-3.1	1.71	-54.2	1.00	False	1.30	1.00	2.3	-18.7	-18.0
+entity.infected_drowned.ambient	entity/infected_drowned_ambient_01.ogg	0.80	0.800	-18.8	-17.9	-23.1	-6.5	2.56	-78.7	1.00	False	0.50	0.50	0.0	-25.1	-29.1
+entity.infected_drowned.attack	entity/infected_drowned_attack_01.ogg	1.00	1.000	-15.0	-10.6	-19.1	-2.3	0.68	-135.2	1.00	False	1.12	1.00	1.0	-19.3	-19.0
+entity.infected_drowned.hurt	entity/infected_drowned_hurt_01.ogg	1.00	1.000	-16.4	-11.1	-19.0	-2.5	0.49	-54.7	1.00	False	0.62	0.62	0.0	-20.7	-24.9
+entity.infected_drowned.death	entity/infected_drowned_death_01.ogg	1.00	1.000	-13.3	-11.9	-20.0	-3.2	1.88	-56.1	1.00	False	0.55	0.55	0.0	-17.7	-22.9
+entity.infected_vindicator.ambient	entity/infected_vindicator_ambient_01.ogg	0.80	0.800	-20.4	-20.2	-23.0	-9.3	2.88	-78.5	1.00	False	1.60	1.00	4.1	-26.7	-23.6
+entity.infected_vindicator.attack	entity/infected_vindicator_attack_01.ogg	1.00	1.000	-15.5	-10.1	-19.0	-1.6	0.83	-64.3	1.00	False	1.19	1.00	1.5	-19.8	-19.3
+entity.infected_vindicator.hurt	entity/infected_vindicator_hurt_01.ogg	1.00	1.000	-17.5	-10.9	-19.0	-2.3	0.51	-51.8	1.00	False	1.09	1.00	0.8	-21.9	-21.6
+entity.infected_vindicator.death	entity/infected_vindicator_death_01.ogg	1.00	1.000	-13.6	-11.1	-20.0	-2.6	1.99	-62.2	1.00	False	0.88	0.88	0.0	-18.0	-19.1
+entity.infected_evoker.ambient	entity/infected_evoker_ambient_01.ogg	0.80	0.800	-19.6	-20.5	-23.0	-9.7	2.81	-78.5	1.00	False	1.03	1.00	0.3	-25.9	-23.9
+entity.infected_evoker.attack	entity/infected_evoker_attack_01.ogg	1.00	1.000	-16.2	-11.4	-19.0	-3.3	0.59	-57.9	1.00	False	0.88	0.88	0.0	-20.5	-21.7
+entity.infected_evoker.hurt	entity/infected_evoker_hurt_01.ogg	1.00	1.000	-17.2	-11.2	-19.1	-2.1	0.48	-120.9	1.00	False	0.93	0.93	0.0	-21.5	-22.1
+entity.infected_evoker.death	entity/infected_evoker_death_01.ogg	1.00	1.000	-13.6	-11.5	-20.0	-2.8	1.79	-54.3	1.00	False	0.79	0.79	0.0	-17.9	-20.0
+entity.infected_piglin_brute.ambient	entity/infected_piglin_brute_ambient_01.ogg	0.80	0.800	-20.7	-20.3	-23.0	-9.0	2.34	-84.9	1.00	False	0.90	0.90	0.0	-26.9	-25.9
+entity.infected_piglin_brute.attack	entity/infected_piglin_brute_attack_01.ogg	1.00	1.000	-17.1	-11.3	-19.1	-2.8	0.59	-122.1	1.00	False	1.43	1.00	3.1	-21.4	-20.5
+entity.infected_piglin_brute.hurt	entity/infected_piglin_brute_hurt_01.ogg	1.00	1.000	-17.9	-11.1	-18.9	-2.4	0.47	-57.8	1.00	False	0.66	0.66	0.0	-22.3	-25.9
+entity.infected_piglin_brute.death	entity/infected_piglin_brute_death_01.ogg	1.00	1.000	-14.9	-11.8	-20.0	-2.6	1.72	-57.1	1.00	False	1.05	1.00	0.4	-19.2	-19.0
+entity.infected_hoglin.ambient	entity/infected_hoglin_ambient_01.ogg	0.80	0.800	-19.0	-19.8	-23.1	-7.4	3.01	-76.4	1.00	False	1.40	1.00	2.9	-25.3	-22.5
+entity.infected_hoglin.attack	entity/infected_hoglin_attack_01.ogg	1.00	1.000	-15.5	-11.3	-19.0	-2.4	0.60	-68.9	1.00	False	1.28	1.00	2.2	-19.9	-19.2
+entity.infected_hoglin.hurt	entity/infected_hoglin_hurt_01.ogg	1.00	1.000	-16.2	-10.5	-19.0	-1.7	0.53	-58.0	1.00	False	1.42	1.00	3.1	-20.5	-19.6
+entity.infected_hoglin.death	entity/infected_hoglin_death_01.ogg	1.00	1.000	-14.3	-12.7	-20.0	-3.0	1.94	-54.7	1.00	False	1.61	1.00	4.2	-18.7	-17.5
+entity.infected_shulker.ambient	entity/infected_shulker_ambient_01.ogg	0.80	0.800	-19.6	-19.9	-23.1	-6.7	2.32	-77.7	1.00	False	1.98	1.00	5.9	-25.9	-22.5
+entity.infected_shulker.attack	entity/infected_shulker_attack_01.ogg	1.00	1.000	-14.6	-10.3	-19.0	-1.7	0.79	-60.1	1.00	False	1.07	1.00	0.6	-18.9	-18.7
+entity.infected_shulker.hurt	entity/infected_shulker_hurt_01.ogg	1.00	1.000	-16.9	-11.4	-19.0	-1.9	0.48	-53.9	1.00	False	1.59	1.00	4.1	-21.2	-20.1
+entity.infected_shulker.death	entity/infected_shulker_death_01.ogg	1.00	1.000	-13.8	-12.5	-20.0	-2.6	1.68	-54.4	1.00	False	0.81	0.81	0.0	-18.2	-19.9
+entity.infected_magma_cube.ambient	entity/infected_magma_cube_ambient_01.ogg	0.80	0.800	-18.8	-20.4	-23.1	-7.9	2.46	-77.6	1.00	False	0.61	0.61	0.0	-25.0	-27.3
+entity.infected_magma_cube.attack	entity/infected_magma_cube_attack_01.ogg	1.00	1.000	-14.7	-11.1	-19.1	-2.6	0.64	-143.8	1.00	False	1.09	1.00	0.7	-19.0	-18.8
+entity.infected_magma_cube.hurt	entity/infected_magma_cube_hurt_01.ogg	1.00	1.000	-16.2	-11.2	-19.2	-2.2	0.48	-118.1	1.00	False	0.47	0.47	0.0	-20.5	-27.0
+entity.infected_magma_cube.death	entity/infected_magma_cube_death_01.ogg	1.00	1.000	-13.5	-12.2	-20.0	-3.0	1.78	-55.5	1.00	False	0.44	0.44	0.0	-17.8	-25.0
+entity.infected_husk.ambient	entity/infected_husk_ambient_01.ogg	0.80	0.800	-20.7	-20.5	-23.0	-9.0	2.62	-82.4	1.00	False	0.79	0.79	0.0	-26.9	-27.1
+entity.infected_husk.attack	entity/infected_husk_attack_01.ogg	1.00	1.000	-15.5	-10.4	-19.1	-3.0	0.84	-122.1	1.00	False	1.20	1.00	1.6	-19.9	-19.3
+entity.infected_husk.hurt	entity/infected_husk_hurt_01.ogg	1.00	1.000	-18.5	-11.8	-19.0	-2.8	0.42	-67.4	1.00	False	0.62	0.62	0.0	-22.8	-27.0
+entity.infected_husk.death	entity/infected_husk_death_01.ogg	1.00	1.000	-14.3	-11.6	-20.0	-2.4	1.96	-59.9	1.00	False	0.51	0.51	0.0	-18.6	-24.4
+entity.infected_stray.ambient	entity/infected_stray_ambient_01.ogg	0.80	0.800	-18.1	-19.9	-23.1	-2.1	3.18	-75.7	1.00	False	0.28	0.28	0.0	-24.3	-33.5
+entity.infected_stray.attack	entity/infected_stray_attack_01.ogg	1.00	1.000	-13.9	-10.5	-19.1	-1.6	0.73	-77.1	1.00	False	0.99	0.99	0.0	-18.2	-18.3
+entity.infected_stray.hurt	entity/infected_stray_hurt_01.ogg	1.00	1.000	-15.0	-10.9	-19.0	-0.7	0.55	-60.5	1.00	False	0.76	0.76	0.0	-19.3	-21.7
+entity.infected_stray.death	entity/infected_stray_death_01.ogg	1.00	1.000	-13.8	-13.3	-20.0	-2.7	1.69	-55.2	1.00	False	0.82	0.82	0.0	-18.1	-19.9
+entity.infected_cave_spider.ambient	entity/infected_cave_spider_ambient_01.ogg	0.80	0.800	-18.0	-20.1	-23.1	-7.9	3.09	-79.8	1.00	False	0.68	0.68	0.0	-24.2	-25.6
+entity.infected_cave_spider.attack	entity/infected_cave_spider_attack_01.ogg	1.00	1.000	-13.7	-10.5	-19.1	-2.1	0.71	-64.7	1.00	False	0.97	0.97	0.0	-18.0	-18.3
+entity.infected_cave_spider.hurt	entity/infected_cave_spider_hurt_01.ogg	1.00	1.000	-15.5	-11.3	-19.1	-1.6	0.47	-69.8	1.00	False	0.52	0.52	0.0	-19.9	-25.6
+entity.infected_cave_spider.death	entity/infected_cave_spider_death_01.ogg	1.00	1.000	-12.4	-12.1	-20.1	-2.9	1.59	-52.8	1.00	False	0.38	0.38	0.0	-16.7	-25.0
+entity.infected_silverfish.ambient	entity/infected_silverfish_ambient_01.ogg	0.80	0.800	-18.1	-20.3	-23.1	-7.7	2.82	-76.6	1.00	False	0.61	0.61	0.0	-24.4	-26.7
+entity.infected_silverfish.attack	entity/infected_silverfish_attack_01.ogg	1.00	1.000	-14.1	-10.9	-19.1	-2.3	0.65	-74.3	1.00	False	1.01	1.00	0.1	-18.4	-18.4
+entity.infected_silverfish.hurt	entity/infected_silverfish_hurt_01.ogg	1.00	1.000	-15.4	-11.2	-19.3	-2.0	0.51	-114.1	1.00	False	0.92	0.92	0.0	-19.7	-20.4
+entity.infected_silverfish.death	entity/infected_silverfish_death_01.ogg	1.00	1.000	-12.1	-11.8	-20.1	-1.9	1.77	-55.4	1.00	False	0.73	0.73	0.0	-16.4	-19.1
+entity.infected_endermite.ambient	entity/infected_endermite_ambient_01.ogg	0.80	0.800	-18.2	-20.1	-23.1	-7.1	2.64	-78.6	1.00	False	0.62	0.62	0.0	-24.4	-26.7
+entity.infected_endermite.attack	entity/infected_endermite_attack_01.ogg	1.00	1.000	-13.1	-10.0	-19.1	-1.6	0.82	-64.6	1.00	False	0.90	0.90	0.0	-17.4	-18.3
+entity.infected_endermite.hurt	entity/infected_endermite_hurt_01.ogg	1.00	1.000	-16.2	-11.8	-19.1	-2.4	0.40	-97.6	1.00	False	1.00	1.00	0.0	-20.5	-20.5
+entity.infected_endermite.death	entity/infected_endermite_death_01.ogg	1.00	1.000	-12.6	-12.3	-20.1	-2.8	1.52	-53.2	1.00	False	0.78	0.78	0.0	-16.9	-19.1
+entity.infected_piglin.ambient	entity/infected_piglin_ambient_01.ogg	0.80	0.800	-20.5	-20.1	-23.0	-9.4	3.02	-73.2	1.00	False	1.46	1.00	3.3	-26.8	-23.9
+entity.infected_piglin.attack	entity/infected_piglin_attack_01.ogg	1.00	1.000	-16.5	-10.8	-19.0	-2.0	0.67	-51.0	1.00	False	1.34	1.00	2.5	-20.8	-20.1
+entity.infected_piglin.hurt	entity/infected_piglin_hurt_01.ogg	1.00	1.000	-17.5	-10.7	-18.9	-2.2	0.52	-54.8	1.00	False	0.80	0.80	0.0	-21.8	-23.8
+entity.infected_piglin.death	entity/infected_piglin_death_01.ogg	1.00	1.000	-14.8	-11.7	-20.0	-2.5	1.72	-55.9	1.00	False	1.27	1.00	2.1	-19.1	-18.4
+entity.infected_zoglin.ambient	entity/infected_zoglin_ambient_01.ogg	0.80	0.800	-19.2	-19.9	-23.1	-9.2	2.69	-76.7	1.00	False	1.48	1.00	3.4	-25.5	-22.5
+entity.infected_zoglin.attack	entity/infected_zoglin_attack_01.ogg	1.00	1.000	-15.9	-11.6	-19.1	-2.9	0.57	-60.5	1.00	False	1.12	1.00	1.0	-20.3	-19.9
+entity.infected_zoglin.hurt	entity/infected_zoglin_hurt_01.ogg	1.00	1.000	-16.9	-11.4	-19.1	-1.9	0.45	-126.5	1.00	False	1.26	1.00	2.0	-21.2	-20.6
+entity.infected_zoglin.death	entity/infected_zoglin_death_01.ogg	1.00	1.000	-15.1	-13.6	-20.0	-3.0	1.52	-52.1	1.00	False	1.23	1.00	1.8	-19.4	-18.8
+entity.infected_vex.ambient	entity/infected_vex_ambient_01.ogg	0.80	0.800	-18.6	-18.1	-23.1	-6.2	2.41	-77.6	1.00	False	0.29	0.29	0.0	-24.8	-33.5
+entity.infected_vex.attack	entity/infected_vex_attack_01.ogg	1.00	1.000	-13.6	-9.6	-19.2	-2.9	0.80	-123.3	1.00	False	0.96	0.96	0.0	-17.9	-18.3
+entity.infected_vex.hurt	entity/infected_vex_hurt_01.ogg	1.00	1.000	-15.5	-10.2	-19.0	-1.7	0.50	-58.6	1.00	False	0.44	0.44	0.0	-19.9	-27.0
+entity.infected_vex.death	entity/infected_vex_death_01.ogg	1.00	1.000	-12.5	-10.2	-20.1	-1.6	1.93	-60.0	1.00	False	0.54	0.54	0.0	-16.8	-22.2
+entity.infected_illusioner.ambient	entity/infected_illusioner_ambient_01.ogg	0.80	0.800	-19.9	-20.6	-23.0	-8.4	2.56	-81.2	1.00	False	1.08	1.00	0.7	-26.1	-24.0
+entity.infected_illusioner.attack	entity/infected_illusioner_attack_01.ogg	1.00	1.000	-15.0	-10.2	-19.0	-2.5	0.78	-58.2	1.00	False	1.13	1.00	1.0	-19.3	-19.0
+entity.infected_illusioner.hurt	entity/infected_illusioner_hurt_01.ogg	1.00	1.000	-17.2	-11.4	-19.2	-2.6	0.49	-117.8	1.00	False	0.89	0.89	0.0	-21.6	-22.6
+entity.infected_illusioner.death	entity/infected_illusioner_death_01.ogg	1.00	1.000	-13.3	-11.1	-20.0	-3.1	2.07	-57.7	1.00	False	0.82	0.82	0.0	-17.6	-19.3
+entity.infected_bogged.ambient	entity/infected_bogged_ambient_01.ogg	0.80	0.800	-18.7	-20.3	-23.1	-2.2	2.72	-79.1	1.00	False	0.30	0.30	0.0	-24.9	-33.5
+entity.infected_bogged.attack	entity/infected_bogged_attack_01.ogg	1.00	1.000	-13.5	-10.4	-19.0	-1.0	0.84	-61.7	1.00	False	0.94	0.94	0.0	-17.8	-18.3
+entity.infected_bogged.hurt	entity/infected_bogged_hurt_01.ogg	1.00	1.000	-16.4	-11.8	-19.1	2.1	0.43	-136.1	1.00	False	0.90	0.90	0.0	-20.7	-21.7
+entity.infected_bogged.death	entity/infected_bogged_death_01.ogg	1.00	1.000	-14.3	-13.0	-20.0	-2.3	1.95	-59.5	1.00	False	0.86	0.86	0.0	-18.6	-19.9
+entity.infected_breeze.ambient	entity/infected_breeze_ambient_01.ogg	0.80	0.800	-18.2	-18.2	-23.1	-6.9	3.00	-79.6	1.00	False	0.83	0.83	0.0	-24.4	-24.1
+entity.infected_breeze.attack	entity/infected_breeze_attack_01.ogg	1.00	1.000	-13.3	-9.5	-19.2	-3.0	0.84	-122.0	1.00	False	0.93	0.93	0.0	-17.6	-18.3
+entity.infected_breeze.hurt	entity/infected_breeze_hurt_01.ogg	1.00	1.000	-16.3	-13.0	-19.1	-3.1	0.41	-73.3	1.00	False	0.88	0.88	0.0	-20.6	-21.7
+entity.infected_breeze.death	entity/infected_breeze_death_01.ogg	1.00	1.000	-12.8	-13.0	-20.1	-1.4	2.02	-54.6	1.00	False	0.78	0.78	0.0	-17.1	-19.3
+entity.infected_creaking.ambient	entity/infected_creaking_ambient_01.ogg	0.80	0.800	-19.2	-19.5	-23.1	-7.4	2.76	-82.3	1.00	False	0.93	0.93	0.0	-25.5	-24.1
+entity.infected_creaking.attack	entity/infected_creaking_attack_01.ogg	1.00	1.000	-15.7	-10.8	-19.0	-2.3	0.59	-66.2	1.00	False	1.23	1.00	1.8	-20.1	-19.5
+entity.infected_creaking.hurt	entity/infected_creaking_hurt_01.ogg	1.00	1.000	-16.4	-10.7	-19.1	-3.0	0.52	-125.3	1.00	False	0.89	0.89	0.0	-20.7	-21.7
+entity.infected_creaking.death	entity/infected_creaking_death_01.ogg	1.00	1.000	-14.8	-12.6	-20.0	-2.1	1.51	-51.4	1.00	False	0.98	0.98	0.0	-19.2	-19.3
+entity.infected_warden.ambient	entity/infected_warden_ambient_01.ogg	0.80	0.800	-18.7	-19.9	-23.1	-8.6	2.99	-71.6	1.00	False	1.13	1.00	1.1	-24.9	-22.6
+entity.infected_warden.attack	entity/infected_warden_attack_01.ogg	1.00	1.000	-15.2	-11.5	-19.1	-3.0	0.60	-59.2	1.00	False	1.64	1.00	4.3	-19.5	-18.3
+entity.infected_warden.hurt	entity/infected_warden_hurt_01.ogg	1.00	1.000	-16.3	-11.4	-19.3	-2.5	0.49	-117.2	1.00	False	1.66	1.00	4.4	-20.6	-19.4
+entity.infected_warden.death	entity/infected_warden_death_01.ogg	1.00	1.000	-14.1	-12.9	-20.0	-2.6	1.91	-57.6	1.00	False	1.02	1.00	0.2	-18.4	-18.3
+entity.infected_wither.ambient	entity/infected_wither_ambient_01.ogg	0.80	0.800	-18.1	-19.6	-23.1	-2.9	2.91	-74.7	1.00	False	1.67	1.00	4.4	-24.4	-21.2
+entity.infected_wither.attack	entity/infected_wither_attack_01.ogg	1.00	1.000	-14.3	-11.5	-19.1	1.0	0.66	-127.8	1.00	False	1.04	1.00	0.3	-18.6	-18.5
+entity.infected_wither.hurt	entity/infected_wither_hurt_01.ogg	1.00	1.000	-16.2	-11.9	-19.0	-0.0	0.42	-65.4	1.00	False	1.68	1.00	4.5	-20.5	-19.3
+entity.infected_wither.death	entity/infected_wither_death_01.ogg	1.00	1.000	-13.3	-12.9	-20.0	-0.3	1.69	-51.5	1.00	False	1.44	1.00	3.1	-17.6	-16.7
+entity.infected_zombie_villager.ambient	entity/infected_zombie_villager_ambient_01.ogg	0.80	0.800	-20.6	-20.1	-23.0	-8.9	3.05	-72.3	1.00	False	1.04	1.00	0.3	-26.8	-24.8
+entity.infected_zombie_villager.attack	entity/infected_zombie_villager_attack_01.ogg	1.00	1.000	-15.5	-10.4	-19.0	-3.0	0.83	-57.0	1.00	False	1.20	1.00	1.6	-19.9	-19.3
+entity.infected_zombie_villager.hurt	entity/infected_zombie_villager_hurt_01.ogg	1.00	1.000	-18.4	-11.6	-19.0	-2.6	0.44	-53.9	1.00	False	0.96	0.96	0.0	-22.7	-23.0
+entity.infected_zombie_villager.death	entity/infected_zombie_villager_death_01.ogg	1.00	1.000	-15.1	-12.4	-20.0	-2.7	1.56	-52.3	1.00	False	0.76	0.76	0.0	-19.4	-21.7
+entity.infected_elder_guardian.ambient	entity/infected_elder_guardian_ambient_01.ogg	0.80	0.800	-18.8	-18.3	-23.1	-6.7	2.62	-76.9	1.00	False	1.56	1.00	3.9	-25.1	-22.0
+entity.infected_elder_guardian.attack	entity/infected_elder_guardian_attack_01.ogg	1.00	1.000	-13.9	-11.4	-19.0	-1.9	0.85	-62.0	1.00	False	0.99	0.99	0.0	-18.2	-18.3
+entity.infected_elder_guardian.hurt	entity/infected_elder_guardian_hurt_01.ogg	1.00	1.000	-16.1	-10.7	-19.0	-1.7	0.53	-63.9	1.00	False	0.94	0.94	0.0	-20.4	-20.9
+entity.infected_elder_guardian.death	entity/infected_elder_guardian_death_01.ogg	1.00	1.000	-14.4	-12.4	-20.0	-1.5	1.50	-50.8	1.00	False	0.63	0.63	0.0	-18.7	-22.8

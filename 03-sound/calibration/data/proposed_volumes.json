@@ -1,0 +1,1746 @@
+{
+ "heartbeat_loop": {
+  "role": "accent.heart",
+  "action": "v_json",
+  "why": "П: между ALERT и STEP",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "block/heartbeat_loop.ogg",
+    "v_now": 1.0,
+    "v_new": 0.15,
+    "file_gain_db": 0.0,
+    "h_now": -9.2,
+    "h_tgt": -25.5
+   }
+  ]
+ },
+ "hive.heartbeat": {
+  "role": "accent.heart",
+  "action": "v_json",
+  "why": "П: между ALERT и STEP",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "block/hive_heartbeat.ogg",
+    "v_now": 1.0,
+    "v_new": 0.2,
+    "file_gain_db": 0.0,
+    "h_now": -11.7,
+    "h_tgt": -25.5
+   }
+  ]
+ },
+ "pulsing_heart_beat": {
+  "role": "accent.heart_block",
+  "action": "v_json",
+  "why": "П: между HURT и BLOCK_BREAK",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "block/heart_pulse.ogg",
+    "v_now": 1.0,
+    "v_new": 0.38,
+    "file_gain_db": 0.0,
+    "h_now": -13.8,
+    "h_tgt": -22.3
+   }
+  ]
+ },
+ "hive.pulse": {
+  "role": "accent.pulse",
+  "action": "v_json",
+  "why": "W7",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "amb/hive_pulse_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.21,
+    "file_gain_db": 0.0,
+    "h_now": -22.3,
+    "h_tgt": -35.8
+   },
+   {
+    "file": "amb/hive_pulse_02.ogg",
+    "v_now": 1.0,
+    "v_new": 0.21,
+    "file_gain_db": 0.0,
+    "h_now": -22.2,
+    "h_tgt": -35.8
+   },
+   {
+    "file": "amb/hive_pulse_03.ogg",
+    "v_now": 1.0,
+    "v_new": 0.21,
+    "file_gain_db": 0.0,
+    "h_now": -22.2,
+    "h_tgt": -35.8
+   }
+  ]
+ },
+ "hive.ambient_tonal_stinger": {
+  "role": "accent.stinger",
+  "action": "v_json",
+  "why": "W7",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "amb/hive_ambient_tonal_stinger.ogg",
+    "v_now": 1.0,
+    "v_new": 0.14,
+    "file_gain_db": 0.0,
+    "h_now": -20.9,
+    "h_tgt": -38.0
+   }
+  ]
+ },
+ "hive.zone_stinger_deep": {
+  "role": "accent.zone",
+  "action": "v_json",
+  "why": "W12: −24,1 / −23,2 / −20,5",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "hive/zone_stinger_deep.ogg",
+    "v_now": 0.65,
+    "v_new": 0.85,
+    "file_gain_db": 0.0,
+    "h_now": -24.3,
+    "h_tgt": -22.0
+   }
+  ]
+ },
+ "hive.zone_stinger_intensify": {
+  "role": "accent.zone",
+  "action": "v_json",
+  "why": "W12: −24,1 / −23,2 / −20,5",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "hive/zone_stinger_intensify.ogg",
+    "v_now": 0.65,
+    "v_new": 0.8,
+    "file_gain_db": 0.0,
+    "h_now": -27.4,
+    "h_tgt": -25.6
+   }
+  ]
+ },
+ "hive.zone_stinger_release": {
+  "role": "accent.zone",
+  "action": "v_json",
+  "why": "W12: −24,1 / −23,2 / −20,5",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "hive/zone_stinger_release.ogg",
+    "v_now": 0.65,
+    "v_new": 0.78,
+    "file_gain_db": 0.0,
+    "h_now": -26.3,
+    "h_tgt": -24.7
+   }
+  ]
+ },
+ "hive.ambient": {
+  "role": "bed",
+  "action": "v_json",
+  "why": "W7",
+  "v_code": 0.45,
+  "files": [
+   {
+    "file": "amb/hive_ambient_01.ogg",
+    "v_now": 0.45,
+    "v_new": 0.28,
+    "file_gain_db": 0.0,
+    "h_now": -37.5,
+    "h_tgt": -41.7
+   },
+   {
+    "file": "amb/hive_ambient_02.ogg",
+    "v_now": 0.45,
+    "v_new": 0.28,
+    "file_gain_db": 0.0,
+    "h_now": -37.5,
+    "h_tgt": -41.7
+   },
+   {
+    "file": "amb/hive_ambient_03.ogg",
+    "v_now": 0.45,
+    "v_new": 0.28,
+    "file_gain_db": 0.0,
+    "h_now": -37.5,
+    "h_tgt": -41.7
+   }
+  ]
+ },
+ "hive.ambient_core": {
+  "role": "bed",
+  "action": "v_json",
+  "why": "W7",
+  "v_code": 0.45,
+  "files": [
+   {
+    "file": "hive/amb_core.ogg",
+    "v_now": 0.45,
+    "v_new": 0.51,
+    "file_gain_db": 0.0,
+    "h_now": -42.8,
+    "h_tgt": -41.7
+   }
+  ]
+ },
+ "hive.ambient_surface": {
+  "role": "bed",
+  "action": "v_json",
+  "why": "W7",
+  "v_code": 0.45,
+  "files": [
+   {
+    "file": "hive/amb_surface.ogg",
+    "v_now": 0.45,
+    "v_new": 0.51,
+    "file_gain_db": 0.0,
+    "h_now": -42.8,
+    "h_tgt": -41.7
+   }
+  ]
+ },
+ "hive.block_break": {
+  "role": "block.break",
+  "action": "v_json",
+  "why": "W9",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "block/hive_block_break_01_tear.ogg",
+    "v_now": 1.0,
+    "v_new": 0.65,
+    "file_gain_db": 0.0,
+    "h_now": -16.0,
+    "h_tgt": -19.8
+   },
+   {
+    "file": "block/hive_block_break_02_pop.ogg",
+    "v_now": 1.0,
+    "v_new": 0.58,
+    "file_gain_db": 0.0,
+    "h_now": -15.0,
+    "h_tgt": -19.8
+   },
+   {
+    "file": "block/hive_block_break_03_crunch.ogg",
+    "v_now": 1.0,
+    "v_new": 0.59,
+    "file_gain_db": 0.0,
+    "h_now": -15.2,
+    "h_tgt": -19.8
+   }
+  ]
+ },
+ "block.hive_membrane.place": {
+  "role": "block.place",
+  "action": "v_json",
+  "why": "W9",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "block/hive_membrane_place_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.54,
+    "file_gain_db": 0.0,
+    "h_now": -14.8,
+    "h_tgt": -20.2
+   }
+  ]
+ },
+ "hive.block_place": {
+  "role": "block.place",
+  "action": "v_json",
+  "why": "W9",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "block/hive_block_place_01_soft.ogg",
+    "v_now": 1.0,
+    "v_new": 0.68,
+    "file_gain_db": 0.0,
+    "h_now": -16.8,
+    "h_tgt": -20.2
+   },
+   {
+    "file": "block/hive_block_place_02_dense.ogg",
+    "v_now": 1.0,
+    "v_new": 0.69,
+    "file_gain_db": 0.0,
+    "h_now": -17.0,
+    "h_tgt": -20.2
+   },
+   {
+    "file": "block/hive_block_place_03_wet.ogg",
+    "v_now": 1.0,
+    "v_new": 0.62,
+    "file_gain_db": 0.0,
+    "h_now": -16.0,
+    "h_tgt": -20.2
+   }
+  ]
+ },
+ "block.hive_membrane.step": {
+  "role": "block.step",
+  "action": "принять ≤3 дБ",
+  "why": "факт SoundType 0,15 (W7 −25,3 недостижимо без кода)",
+  "v_code": 0.15,
+  "files": [
+   {
+    "file": "block/hive_membrane_step_01.ogg",
+    "v_now": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 1.7,
+    "h_now": -33.0,
+    "h_tgt": -31.3
+   }
+  ]
+ },
+ "flesh_amalgam_death": {
+  "role": "boss.death",
+  "action": "v_json",
+  "why": "W17: volume 0,55",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "entity/flesh_amalgam_death_01.ogg",
+    "v_now": 1.1,
+    "v_new": 0.55,
+    "file_gain_db": 0.0,
+    "h_now": -14.6,
+    "h_tgt": -20.1
+   }
+  ]
+ },
+ "amalgamation_fuse": {
+  "role": "boss.fuse",
+  "action": "v_json",
+  "why": "П: между hurt и smash",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "entity/amalgamation_fuse.ogg",
+    "v_now": 1.1,
+    "v_new": 0.63,
+    "file_gain_db": 0.0,
+    "h_now": -17.1,
+    "h_tgt": -21.3
+   }
+  ]
+ },
+ "flesh_amalgam_hurt": {
+  "role": "boss.hurt",
+  "action": "v_json",
+  "why": "W17: volume 0,40",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "entity/flesh_amalgam_hurt_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.4,
+    "file_gain_db": 0.0,
+    "h_now": -14.0,
+    "h_tgt": -22.0
+   }
+  ]
+ },
+ "amalgam_step": {
+  "role": "boss.move",
+  "action": "v_json",
+  "why": "W17: volume 0.35",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "entity/flesh_amalgam_step_01.ogg",
+    "v_now": 0.9,
+    "v_new": 0.35,
+    "file_gain_db": 0.0,
+    "h_now": -18.0,
+    "h_tgt": -26.2
+   },
+   {
+    "file": "entity/flesh_amalgam_step_02.ogg",
+    "v_now": 0.9,
+    "v_new": 0.35,
+    "file_gain_db": 0.0,
+    "h_now": -17.6,
+    "h_tgt": -25.8
+   }
+  ]
+ },
+ "hive.amalgam_breath": {
+  "role": "boss.move",
+  "action": "v_json",
+  "why": "W16: volume 0.25",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "entity/flesh_amalgam_ambient.ogg",
+    "v_now": 0.25,
+    "v_new": 0.25,
+    "file_gain_db": 0.0,
+    "h_now": -34.0,
+    "h_tgt": -34.0
+   },
+   {
+    "file": "hive/amalgam_breath_01.ogg",
+    "v_now": 0.35,
+    "v_new": 0.25,
+    "file_gain_db": 0.0,
+    "h_now": -31.8,
+    "h_tgt": -34.8
+   },
+   {
+    "file": "hive/amalgam_breath_02.ogg",
+    "v_now": 0.35,
+    "v_new": 0.25,
+    "file_gain_db": 0.0,
+    "h_now": -32.1,
+    "h_tgt": -35.0
+   }
+  ]
+ },
+ "hive.amalgam_shuffle": {
+  "role": "boss.move",
+  "action": "v_json",
+  "why": "W16: volume 0.35",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "hive/amalgam_shuffle_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.35,
+    "file_gain_db": 0.0,
+    "h_now": -17.7,
+    "h_tgt": -26.8
+   },
+   {
+    "file": "hive/amalgam_shuffle_02.ogg",
+    "v_now": 1.0,
+    "v_new": 0.35,
+    "file_gain_db": 0.0,
+    "h_now": -17.4,
+    "h_tgt": -26.5
+   },
+   {
+    "file": "hive/amalgam_shuffle_03.ogg",
+    "v_now": 1.0,
+    "v_new": 0.35,
+    "file_gain_db": 0.0,
+    "h_now": -17.1,
+    "h_tgt": -26.2
+   }
+  ]
+ },
+ "amalgam_roar": {
+  "role": "boss.roar",
+  "action": "v_json",
+  "why": "W17: volume 0,50",
+  "v_code": 1.2,
+  "files": [
+   {
+    "file": "entity/flesh_amalgam_roar_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.4,
+    "file_gain_db": 0.0,
+    "h_now": -12.6,
+    "h_tgt": -19.5
+   },
+   {
+    "file": "entity/flesh_amalgam_roar_02.ogg",
+    "v_now": 1.0,
+    "v_new": 0.44,
+    "file_gain_db": 0.0,
+    "h_now": -13.4,
+    "h_tgt": -19.5
+   }
+  ]
+ },
+ "amalgam_smash": {
+  "role": "boss.smash",
+  "action": "v_json",
+  "why": "W17: volume 0,60",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "entity/flesh_amalgam_smash_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.61,
+    "file_gain_db": 0.0,
+    "h_now": -13.1,
+    "h_tgt": -17.3
+   },
+   {
+    "file": "entity/flesh_amalgam_smash_02.ogg",
+    "v_now": 1.0,
+    "v_new": 0.59,
+    "file_gain_db": 0.0,
+    "h_now": -12.7,
+    "h_tgt": -17.3
+   }
+  ]
+ },
+ "hive.amalgam_slam": {
+  "role": "boss.smash",
+  "action": "v_json",
+  "why": "W16: volume 0.55",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "hive/amalgam_slam_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.55,
+    "file_gain_db": 0.0,
+    "h_now": -12.8,
+    "h_tgt": -18.0
+   },
+   {
+    "file": "hive/amalgam_slam_02.ogg",
+    "v_now": 1.0,
+    "v_new": 0.55,
+    "file_gain_db": 0.0,
+    "h_now": -12.3,
+    "h_tgt": -17.5
+   }
+  ]
+ },
+ "acid_splash": {
+  "role": "burst",
+  "action": "v_json",
+  "why": "П: по аналогии с W15 detonate",
+  "v_code": 1.2,
+  "files": [
+   {
+    "file": "entity/acid_splash.ogg",
+    "v_now": 1.0,
+    "v_new": 0.38,
+    "file_gain_db": 0.0,
+    "h_now": -12.6,
+    "h_tgt": -19.8
+   }
+  ]
+ },
+ "creeper_rupture": {
+  "role": "burst",
+  "action": "v_json",
+  "why": "П: по аналогии с W15 detonate",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "block/creeper_rupture.ogg",
+    "v_now": 1.0,
+    "v_new": 0.4,
+    "file_gain_db": 0.0,
+    "h_now": -11.9,
+    "h_tgt": -19.8
+   }
+  ]
+ },
+ "entity.incubation_cyst.rupture": {
+  "role": "burst",
+  "action": "v_json",
+  "why": "П: по аналогии с W15 detonate",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "entity/incubation_cyst_rupture_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.46,
+    "file_gain_db": 0.0,
+    "h_now": -13.1,
+    "h_tgt": -19.8
+   }
+  ]
+ },
+ "entity.pustule_grenade.impact": {
+  "role": "burst",
+  "action": "v_json",
+  "why": "П: по аналогии с W15 detonate",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "entity/pustule_grenade_impact_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.4,
+    "file_gain_db": 0.0,
+    "h_now": -11.8,
+    "h_tgt": -19.8
+   }
+  ]
+ },
+ "pustule_burst": {
+  "role": "burst",
+  "action": "v_json",
+  "why": "П: по аналогии с W15 detonate",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "block/pustule_burst.ogg",
+    "v_now": 1.0,
+    "v_new": 0.39,
+    "file_gain_db": 0.0,
+    "h_now": -11.7,
+    "h_tgt": -19.8
+   }
+  ]
+ },
+ "synapse_rupture": {
+  "role": "burst",
+  "action": "v_json",
+  "why": "П: по аналогии с W15 detonate",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "block/synapse_rupture.ogg",
+    "v_now": 1.0,
+    "v_new": 0.47,
+    "file_gain_db": 0.0,
+    "h_now": -13.2,
+    "h_tgt": -19.8
+   }
+  ]
+ },
+ "hive.spawn_creeper_detonate": {
+  "role": "burst.detonate",
+  "action": "v_json",
+  "why": "W15: volume 0.40",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "hive/spawn_creeper_detonate_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.4,
+    "file_gain_db": 0.0,
+    "h_now": -10.8,
+    "h_tgt": -18.8
+   },
+   {
+    "file": "hive/spawn_creeper_detonate_02.ogg",
+    "v_now": 1.0,
+    "v_new": 0.4,
+    "file_gain_db": 0.0,
+    "h_now": -10.7,
+    "h_tgt": -18.6
+   }
+  ]
+ },
+ "hive.ambient_close": {
+  "role": "close",
+  "action": "код + файл +2.8 дБ",
+  "why": "W7",
+  "v_code": 0.2475,
+  "files": [
+   {
+    "file": "amb/hive_ambient_close_01.ogg",
+    "v_now": 0.25,
+    "v_new": 1.0,
+    "file_gain_db": 2.8,
+    "h_now": -46.6,
+    "h_tgt": -31.7
+   },
+   {
+    "file": "amb/hive_ambient_close_02.ogg",
+    "v_now": 0.25,
+    "v_new": 1.0,
+    "file_gain_db": 2.7,
+    "h_now": -46.4,
+    "h_tgt": -31.7
+   }
+  ]
+ },
+ "bone_deflect": {
+  "role": "combat.deflect",
+  "action": "v_json",
+  "why": "W10",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "block/bone_deflect.ogg",
+    "v_now": 1.0,
+    "v_new": 0.6,
+    "file_gain_db": 0.0,
+    "h_now": -15.3,
+    "h_tgt": -19.7
+   }
+  ]
+ },
+ "combat.armor_deflect": {
+  "role": "combat.deflect",
+  "action": "v_json",
+  "why": "W10",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "combat/combat_deflect_01_chitin.ogg",
+    "v_now": 1.0,
+    "v_new": 0.58,
+    "file_gain_db": 0.0,
+    "h_now": -15.0,
+    "h_tgt": -19.7
+   },
+   {
+    "file": "combat/combat_deflect_02_bone.ogg",
+    "v_now": 1.0,
+    "v_new": 0.56,
+    "file_gain_db": 0.0,
+    "h_now": -14.6,
+    "h_tgt": -19.7
+   },
+   {
+    "file": "combat/combat_deflect_03_metal.ogg",
+    "v_now": 1.0,
+    "v_new": 0.63,
+    "file_gain_db": 0.0,
+    "h_now": -15.7,
+    "h_tgt": -19.7
+   },
+   {
+    "file": "combat/combat_deflect_04_glance.ogg",
+    "v_now": 1.0,
+    "v_new": 0.56,
+    "file_gain_db": 0.0,
+    "h_now": -14.7,
+    "h_tgt": -19.7
+   },
+   {
+    "file": "combat/combat_deflect_05_parry.ogg",
+    "v_now": 1.0,
+    "v_new": 0.56,
+    "file_gain_db": 0.0,
+    "h_now": -14.6,
+    "h_tgt": -19.7
+   }
+  ]
+ },
+ "entity.sinew_shield.block": {
+  "role": "combat.deflect",
+  "action": "v_json",
+  "why": "W10",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "entity/sinew_shield_block_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.52,
+    "file_gain_db": 0.0,
+    "h_now": -14.0,
+    "h_tgt": -19.7
+   }
+  ]
+ },
+ "combat.dismember": {
+  "role": "combat.dismember",
+  "action": "v_json",
+  "why": "W8",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "combat/dismember_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.65,
+    "file_gain_db": 0.0,
+    "h_now": -14.0,
+    "h_tgt": -17.8
+   },
+   {
+    "file": "combat/dismember_02.ogg",
+    "v_now": 1.0,
+    "v_new": 0.76,
+    "file_gain_db": 0.0,
+    "h_now": -15.4,
+    "h_tgt": -17.8
+   },
+   {
+    "file": "combat/dismember_03.ogg",
+    "v_now": 1.0,
+    "v_new": 0.76,
+    "file_gain_db": 0.0,
+    "h_now": -15.4,
+    "h_tgt": -17.8
+   },
+   {
+    "file": "combat/dismember_04.ogg",
+    "v_now": 1.0,
+    "v_new": 0.61,
+    "file_gain_db": 0.0,
+    "h_now": -13.5,
+    "h_tgt": -17.8
+   },
+   {
+    "file": "combat/dismember_05.ogg",
+    "v_now": 1.0,
+    "v_new": 0.55,
+    "file_gain_db": 0.0,
+    "h_now": -12.6,
+    "h_tgt": -17.8
+   }
+  ]
+ },
+ "combat.flesh_hit": {
+  "role": "combat.hit",
+  "action": "v_json",
+  "why": "W7",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "combat/combat_flesh_hit_01.ogg",
+    "v_now": 0.995,
+    "v_new": 0.53,
+    "file_gain_db": 0.0,
+    "h_now": -14.1,
+    "h_tgt": -19.5
+   },
+   {
+    "file": "combat/combat_flesh_hit_02.ogg",
+    "v_now": 1.27,
+    "v_new": 0.58,
+    "file_gain_db": 0.0,
+    "h_now": -14.4,
+    "h_tgt": -19.5
+   },
+   {
+    "file": "combat/combat_flesh_hit_03.ogg",
+    "v_now": 1.729,
+    "v_new": 0.95,
+    "file_gain_db": 0.0,
+    "h_now": -18.4,
+    "h_tgt": -19.5
+   }
+  ]
+ },
+ "combat.flesh_hit_deep": {
+  "role": "combat.hit_deep",
+  "action": "v_json",
+  "why": "W8",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "combat/combat_flesh_hit_deep_01_axe.ogg",
+    "v_now": 1.0,
+    "v_new": 0.58,
+    "file_gain_db": 0.0,
+    "h_now": -11.6,
+    "h_tgt": -16.3
+   },
+   {
+    "file": "combat/combat_flesh_hit_deep_02_crit.ogg",
+    "v_now": 1.0,
+    "v_new": 0.67,
+    "file_gain_db": 0.0,
+    "h_now": -12.8,
+    "h_tgt": -16.3
+   },
+   {
+    "file": "combat/combat_flesh_hit_deep_03_blast.ogg",
+    "v_now": 1.0,
+    "v_new": 0.58,
+    "file_gain_db": 0.0,
+    "h_now": -11.6,
+    "h_tgt": -16.3
+   }
+  ]
+ },
+ "combat.block_stab": {
+  "role": "combat.stab",
+  "action": "v_json",
+  "why": "W10",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "combat/combat_stab_01_bone.ogg",
+    "v_now": 1.0,
+    "v_new": 0.55,
+    "file_gain_db": 0.0,
+    "h_now": -15.1,
+    "h_tgt": -20.3
+   },
+   {
+    "file": "combat/combat_stab_02_chitin.ogg",
+    "v_now": 1.0,
+    "v_new": 0.51,
+    "file_gain_db": 0.0,
+    "h_now": -14.5,
+    "h_tgt": -20.3
+   },
+   {
+    "file": "combat/combat_stab_03_shield.ogg",
+    "v_now": 1.0,
+    "v_new": 0.52,
+    "file_gain_db": 0.0,
+    "h_now": -14.6,
+    "h_tgt": -20.3
+   }
+  ]
+ },
+ "hive.detail_membrane": {
+  "role": "detail",
+  "action": "v_json",
+  "why": "W7",
+  "v_code": 0.3,
+  "files": [
+   {
+    "file": "hive/detail_membrane_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.89,
+    "file_gain_db": 0.0,
+    "h_now": -36.1,
+    "h_tgt": -37.1
+   }
+  ]
+ },
+ "phantom_creeper": {
+  "role": "hallucination",
+  "action": "v_json",
+  "why": "П: галлюцинация",
+  "v_code": 0.75,
+  "files": [
+   {
+    "file": "hallucination/phantom_creeper.ogg",
+    "v_now": 1.0,
+    "v_new": 0.52,
+    "file_gain_db": 0.0,
+    "h_now": -22.2,
+    "h_tgt": -28.0
+   }
+  ]
+ },
+ "phantom_footsteps": {
+  "role": "hallucination",
+  "action": "v_json",
+  "why": "П: галлюцинация",
+  "v_code": 0.75,
+  "files": [
+   {
+    "file": "hallucination/phantom_footsteps.ogg",
+    "v_now": 1.0,
+    "v_new": 0.68,
+    "file_gain_db": 0.0,
+    "h_now": -24.6,
+    "h_tgt": -28.0
+   }
+  ]
+ },
+ "phantom_whisper": {
+  "role": "hallucination",
+  "action": "принять ≤3 дБ",
+  "why": "П: галлюцинация",
+  "v_code": 0.75,
+  "files": [
+   {
+    "file": "hallucination/phantom_whisper.ogg",
+    "v_now": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 4.6,
+    "h_now": -32.6,
+    "h_tgt": -29.7
+   }
+  ]
+ },
+ "entity.infected_pillager.ambient": {
+  "role": "infected.ambient",
+  "action": "файл +5.4 дБ",
+  "why": "ваниль entity.pillager.ambient",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "entity/infected_pillager_ambient_01.ogg",
+    "v_now": 0.8,
+    "v_new": 1.0,
+    "file_gain_db": 5.4,
+    "h_now": -27.0,
+    "h_tgt": -23.7
+   }
+  ]
+ },
+ "entity.infected_ravager.ambient": {
+  "role": "infected.ambient",
+  "action": "файл +5.6 дБ",
+  "why": "ваниль entity.ravager.ambient -1.1",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "entity/infected_ravager_ambient_01.ogg",
+    "v_now": 0.8,
+    "v_new": 1.0,
+    "file_gain_db": 5.6,
+    "h_now": -25.5,
+    "h_tgt": -22.2
+   }
+  ]
+ },
+ "entity.infected_vindicator.ambient": {
+  "role": "infected.ambient",
+  "action": "файл +4.1 дБ",
+  "why": "ваниль entity.vindicator.ambient",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "entity/infected_vindicator_ambient_01.ogg",
+    "v_now": 0.8,
+    "v_new": 1.0,
+    "file_gain_db": 4.1,
+    "h_now": -26.7,
+    "h_tgt": -23.6
+   }
+  ]
+ },
+ "entity.infected_slime.attack": {
+  "role": "infected.attack",
+  "action": "v_json",
+  "why": "ваниль entity.slime.squish",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "entity/infected_slime_attack_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.37,
+    "file_gain_db": 0.0,
+    "h_now": -18.6,
+    "h_tgt": -27.3
+   }
+  ]
+ },
+ "entity.infected_witch.attack": {
+  "role": "infected.attack",
+  "action": "v_json",
+  "why": "ваниль entity.witch.throw",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "entity/infected_witch_attack_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.6,
+    "file_gain_db": 0.0,
+    "h_now": -21.5,
+    "h_tgt": -26.0
+   }
+  ]
+ },
+ "entity.infected_slime.death": {
+  "role": "infected.death",
+  "action": "v_json",
+  "why": "ваниль entity.slime.death +2.3",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "entity/infected_slime_death_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.48,
+    "file_gain_db": 0.0,
+    "h_now": -18.6,
+    "h_tgt": -25.0
+   }
+  ]
+ },
+ "entity.infected_slime.hurt": {
+  "role": "infected.hurt",
+  "action": "v_json",
+  "why": "ваниль entity.slime.hurt +0.3",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "entity/infected_slime_hurt_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.52,
+    "file_gain_db": 0.0,
+    "h_now": -21.3,
+    "h_tgt": -27.0
+   }
+  ]
+ },
+ "item.purification_vial.break": {
+  "role": "item.break",
+  "action": "v_json",
+  "why": "П: ваниль block.glass.break",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "item/purification_vial_break_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.65,
+    "file_gain_db": 0.0,
+    "h_now": -13.0,
+    "h_tgt": -16.7
+   }
+  ]
+ },
+ "item.inoculator.fire": {
+  "role": "item.fire",
+  "action": "v_json",
+  "why": "П: уровень ATTACK",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "item/inoculator_fire.ogg",
+    "v_now": 1.0,
+    "v_new": 0.35,
+    "file_gain_db": 0.0,
+    "h_now": -12.3,
+    "h_tgt": -21.3
+   }
+  ]
+ },
+ "item.bone_scythe.hit": {
+  "role": "item.hit",
+  "action": "v_json",
+  "why": "П: уровень COMBAT_HIT",
+  "v_code": 0.8,
+  "files": [
+   {
+    "file": "combat/bone_scythe_hit_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.63,
+    "file_gain_db": 0.0,
+    "h_now": -15.5,
+    "h_tgt": -19.5
+   }
+  ]
+ },
+ "item.ossified_scythe.hit": {
+  "role": "item.hit",
+  "action": "v_json",
+  "why": "П: уровень COMBAT_HIT",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "combat/ossified_scythe_hit_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.47,
+    "file_gain_db": 0.0,
+    "h_now": -13.1,
+    "h_tgt": -19.5
+   }
+  ]
+ },
+ "item.purifier.loop": {
+  "role": "item.loop",
+  "action": "v_json",
+  "why": "П: сумма 6 копий",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "item/purifier_loop.ogg",
+    "v_now": 1.0,
+    "v_new": 0.16,
+    "file_gain_db": 0.0,
+    "h_now": -18.2,
+    "h_tgt": -33.9
+   }
+  ]
+ },
+ "item.bone_scythe.swing": {
+  "role": "item.swing",
+  "action": "v_json",
+  "why": "П: ниже ATTACK, выше ALERT",
+  "v_code": 0.8,
+  "files": [
+   {
+    "file": "combat/bone_scythe_swing_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.54,
+    "file_gain_db": 0.0,
+    "h_now": -18.6,
+    "h_tgt": -23.9
+   }
+  ]
+ },
+ "item.ossified_scythe.swing": {
+  "role": "item.swing",
+  "action": "v_json",
+  "why": "П: ниже ATTACK, выше ALERT",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "combat/ossified_scythe_swing_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.48,
+    "file_gain_db": 0.0,
+    "h_now": -17.5,
+    "h_tgt": -23.9
+   }
+  ]
+ },
+ "block.purifier_lamp.ignite": {
+  "role": "item.use",
+  "action": "v_json",
+  "why": "П: уровень HURT",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "item/purifier_lamp_ignite_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.53,
+    "file_gain_db": 0.0,
+    "h_now": -17.3,
+    "h_tgt": -22.8
+   }
+  ]
+ },
+ "item.purifier.ignite": {
+  "role": "item.use",
+  "action": "v_json",
+  "why": "П: уровень HURT",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "item/purifier_ignite.ogg",
+    "v_now": 1.0,
+    "v_new": 0.45,
+    "file_gain_db": 0.0,
+    "h_now": -17.0,
+    "h_tgt": -23.9
+   }
+  ]
+ },
+ "hive.alarm": {
+  "role": "mob.alert",
+  "action": "v_json",
+  "why": "W7",
+  "v_code": 1.1,
+  "files": [
+   {
+    "file": "block/hive_alarm.ogg",
+    "v_now": 1.0,
+    "v_new": 0.33,
+    "file_gain_db": 0.0,
+    "h_now": -18.3,
+    "h_tgt": -27.4
+   }
+  ]
+ },
+ "hive.eye_screech": {
+  "role": "mob.alert",
+  "action": "v_json",
+  "why": "W7",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "block/hive_eye_screech.ogg",
+    "v_now": 1.0,
+    "v_new": 0.32,
+    "file_gain_db": 0.0,
+    "h_now": -17.7,
+    "h_tgt": -27.4
+   }
+  ]
+ },
+ "hive.spawn_alert": {
+  "role": "mob.alert",
+  "action": "v_json",
+  "why": "W7",
+  "v_code": 1.1,
+  "files": [
+   {
+    "file": "hive/hive_spawn_alert_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.35,
+    "file_gain_db": 0.0,
+    "h_now": -18.9,
+    "h_tgt": -27.4
+   },
+   {
+    "file": "hive/hive_spawn_alert_02.ogg",
+    "v_now": 1.0,
+    "v_new": 0.27,
+    "file_gain_db": 0.0,
+    "h_now": -16.7,
+    "h_tgt": -27.4
+   },
+   {
+    "file": "hive/hive_spawn_alert_03.ogg",
+    "v_now": 1.0,
+    "v_new": 0.34,
+    "file_gain_db": 0.0,
+    "h_now": -18.6,
+    "h_tgt": -27.4
+   },
+   {
+    "file": "hive/hive_spawn_alert_04.ogg",
+    "v_now": 1.0,
+    "v_new": 0.31,
+    "file_gain_db": 0.0,
+    "h_now": -17.9,
+    "h_tgt": -27.4
+   }
+  ]
+ },
+ "hive.spawn_attack": {
+  "role": "mob.attack",
+  "action": "v_json",
+  "why": "W7",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "hive/hive_spawn_attack_01.ogg",
+    "v_now": 0.7,
+    "v_new": 0.35,
+    "file_gain_db": 0.0,
+    "h_now": -16.2,
+    "h_tgt": -22.1
+   },
+   {
+    "file": "hive/hive_spawn_attack_02.ogg",
+    "v_now": 0.7,
+    "v_new": 0.36,
+    "file_gain_db": 0.0,
+    "h_now": -16.3,
+    "h_tgt": -22.1
+   },
+   {
+    "file": "hive/hive_spawn_attack_03.ogg",
+    "v_now": 0.7,
+    "v_new": 0.33,
+    "file_gain_db": 0.0,
+    "h_now": -15.5,
+    "h_tgt": -22.1
+   },
+   {
+    "file": "hive/hive_spawn_attack_04.ogg",
+    "v_now": 0.7,
+    "v_new": 0.35,
+    "file_gain_db": 0.0,
+    "h_now": -16.1,
+    "h_tgt": -22.1
+   }
+  ]
+ },
+ "hive.spawn_skeleton_blade": {
+  "role": "mob.attack",
+  "action": "v_json",
+  "why": "W14: volume 0.36",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "hive/spawn_skeleton_blade_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.36,
+    "file_gain_db": 0.0,
+    "h_now": -14.4,
+    "h_tgt": -23.3
+   },
+   {
+    "file": "hive/spawn_skeleton_blade_02.ogg",
+    "v_now": 1.0,
+    "v_new": 0.36,
+    "file_gain_db": 0.0,
+    "h_now": -14.5,
+    "h_tgt": -23.4
+   },
+   {
+    "file": "hive/spawn_skeleton_blade_03.ogg",
+    "v_now": 1.0,
+    "v_new": 0.36,
+    "file_gain_db": 0.0,
+    "h_now": -14.8,
+    "h_tgt": -23.6
+   }
+  ]
+ },
+ "hive.spawn_skeleton_whip": {
+  "role": "mob.attack",
+  "action": "v_json",
+  "why": "W14: volume 0.34",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "hive/spawn_skeleton_whip_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.34,
+    "file_gain_db": 0.0,
+    "h_now": -14.7,
+    "h_tgt": -24.1
+   },
+   {
+    "file": "hive/spawn_skeleton_whip_02.ogg",
+    "v_now": 1.0,
+    "v_new": 0.34,
+    "file_gain_db": 0.0,
+    "h_now": -15.9,
+    "h_tgt": -25.3
+   },
+   {
+    "file": "hive/spawn_skeleton_whip_03.ogg",
+    "v_now": 1.0,
+    "v_new": 0.34,
+    "file_gain_db": 0.0,
+    "h_now": -15.0,
+    "h_tgt": -24.3
+   }
+  ]
+ },
+ "hive.spawn_creeper_crawl": {
+  "role": "mob.attack_crawl",
+  "action": "v_json",
+  "why": "W15: volume 0.30",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "hive/spawn_creeper_crawl_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.3,
+    "file_gain_db": 0.0,
+    "h_now": -18.0,
+    "h_tgt": -28.5
+   },
+   {
+    "file": "hive/spawn_creeper_crawl_02.ogg",
+    "v_now": 1.0,
+    "v_new": 0.3,
+    "file_gain_db": 0.0,
+    "h_now": -18.4,
+    "h_tgt": -28.8
+   }
+  ]
+ },
+ "hive.spawn_creeper_sac": {
+  "role": "mob.attack_sac",
+  "action": "v_json",
+  "why": "W15: volume 0.32",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "hive/spawn_creeper_sac_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.32,
+    "file_gain_db": 0.0,
+    "h_now": -16.9,
+    "h_tgt": -26.8
+   },
+   {
+    "file": "hive/spawn_creeper_sac_02.ogg",
+    "v_now": 1.0,
+    "v_new": 0.32,
+    "file_gain_db": 0.0,
+    "h_now": -17.4,
+    "h_tgt": -27.3
+   },
+   {
+    "file": "hive/spawn_creeper_sac_03.ogg",
+    "v_now": 1.0,
+    "v_new": 0.32,
+    "file_gain_db": 0.0,
+    "h_now": -17.5,
+    "h_tgt": -27.4
+   }
+  ]
+ },
+ "hive.spawn_death": {
+  "role": "mob.death",
+  "action": "v_json",
+  "why": "W7",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "hive/hive_spawn_death_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.2,
+    "file_gain_db": 0.0,
+    "h_now": -10.6,
+    "h_tgt": -24.6
+   },
+   {
+    "file": "hive/hive_spawn_death_02.ogg",
+    "v_now": 1.0,
+    "v_new": 0.24,
+    "file_gain_db": 0.0,
+    "h_now": -12.2,
+    "h_tgt": -24.6
+   },
+   {
+    "file": "hive/hive_spawn_death_03.ogg",
+    "v_now": 1.0,
+    "v_new": 0.27,
+    "file_gain_db": 0.0,
+    "h_now": -13.1,
+    "h_tgt": -24.6
+   },
+   {
+    "file": "hive/hive_spawn_death_04.ogg",
+    "v_now": 1.0,
+    "v_new": 0.22,
+    "file_gain_db": 0.0,
+    "h_now": -11.7,
+    "h_tgt": -24.6
+   }
+  ]
+ },
+ "hive.spawn_hurt": {
+  "role": "mob.hurt",
+  "action": "v_json",
+  "why": "W7",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "hive/hive_spawn_hurt_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.36,
+    "file_gain_db": 0.0,
+    "h_now": -15.1,
+    "h_tgt": -24.0
+   },
+   {
+    "file": "hive/hive_spawn_hurt_02.ogg",
+    "v_now": 1.0,
+    "v_new": 0.29,
+    "file_gain_db": 0.0,
+    "h_now": -13.2,
+    "h_tgt": -24.0
+   },
+   {
+    "file": "hive/hive_spawn_hurt_03.ogg",
+    "v_now": 1.0,
+    "v_new": 0.33,
+    "file_gain_db": 0.0,
+    "h_now": -14.4,
+    "h_tgt": -24.0
+   },
+   {
+    "file": "hive/hive_spawn_hurt_04.ogg",
+    "v_now": 1.0,
+    "v_new": 0.34,
+    "file_gain_db": 0.0,
+    "h_now": -14.6,
+    "h_tgt": -24.0
+   }
+  ]
+ },
+ "hive.spawn_hurt_critical": {
+  "role": "mob.hurt_crit",
+  "action": "v_json",
+  "why": "W13: не громче HURT",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "hive/hive_spawn_hurt_critical_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.52,
+    "file_gain_db": 0.0,
+    "h_now": -22.8,
+    "h_tgt": -28.4
+   },
+   {
+    "file": "hive/hive_spawn_hurt_critical_02.ogg",
+    "v_now": 1.0,
+    "v_new": 0.5,
+    "file_gain_db": 0.0,
+    "h_now": -22.4,
+    "h_tgt": -28.4
+   },
+   {
+    "file": "hive/hive_spawn_hurt_critical_03.ogg",
+    "v_now": 1.0,
+    "v_new": 0.52,
+    "file_gain_db": 0.0,
+    "h_now": -22.8,
+    "h_tgt": -28.4
+   },
+   {
+    "file": "hive/hive_spawn_hurt_critical_04.ogg",
+    "v_now": 1.0,
+    "v_new": 0.55,
+    "file_gain_db": 0.0,
+    "h_now": -23.3,
+    "h_tgt": -28.4
+   }
+  ]
+ },
+ "hive.spawn_idle": {
+  "role": "mob.idle",
+  "action": "v_json",
+  "why": "W7",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "hive/hive_spawn_idle_01.ogg",
+    "v_now": 2.263,
+    "v_new": 0.57,
+    "file_gain_db": 0.0,
+    "h_now": -28.0,
+    "h_tgt": -34.5
+   },
+   {
+    "file": "hive/hive_spawn_idle_02.ogg",
+    "v_now": 1.0,
+    "v_new": 0.26,
+    "file_gain_db": 0.0,
+    "h_now": -22.8,
+    "h_tgt": -34.5
+   },
+   {
+    "file": "hive/hive_spawn_idle_03.ogg",
+    "v_now": 1.0,
+    "v_new": 0.19,
+    "file_gain_db": 0.0,
+    "h_now": -20.3,
+    "h_tgt": -34.5
+   },
+   {
+    "file": "hive/hive_spawn_idle_04.ogg",
+    "v_now": 1.0,
+    "v_new": 0.27,
+    "file_gain_db": 0.0,
+    "h_now": -23.1,
+    "h_tgt": -34.5
+   }
+  ]
+ },
+ "hive.spawn_skeleton_bonecrack": {
+  "role": "mob.idle_texture",
+  "action": "v_json",
+  "why": "W14: volume 0.46",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "hive/spawn_skeleton_bonecrack_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.46,
+    "file_gain_db": 0.0,
+    "h_now": -23.9,
+    "h_tgt": -30.6
+   },
+   {
+    "file": "hive/spawn_skeleton_bonecrack_02.ogg",
+    "v_now": 1.0,
+    "v_new": 0.46,
+    "file_gain_db": 0.0,
+    "h_now": -22.0,
+    "h_tgt": -28.8
+   }
+  ]
+ },
+ "entity.dart.hit": {
+  "role": "projectile",
+  "action": "v_json",
+  "why": "П: ваниль entity.arrow.hit",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "item/dart_hit.ogg",
+    "v_now": 0.8,
+    "v_new": 0.61,
+    "file_gain_db": 0.0,
+    "h_now": -17.2,
+    "h_tgt": -19.6
+   }
+  ]
+ },
+ "hive.spread": {
+  "role": "spread",
+  "action": "v_json",
+  "why": "W9: −31,1…−33,5",
+  "v_code": 0.8,
+  "files": [
+   {
+    "file": "hive/hive_spread_01_creep.ogg",
+    "v_now": 1.921,
+    "v_new": 0.55,
+    "file_gain_db": 0.0,
+    "h_now": -28.5,
+    "h_tgt": -36.6
+   },
+   {
+    "file": "hive/hive_spread_02_pulse.ogg",
+    "v_now": 1.336,
+    "v_new": 0.38,
+    "file_gain_db": 0.0,
+    "h_now": -26.2,
+    "h_tgt": -36.6
+   },
+   {
+    "file": "hive/hive_spread_03_swell.ogg",
+    "v_now": 1.702,
+    "v_new": 0.49,
+    "file_gain_db": 0.0,
+    "h_now": -27.7,
+    "h_tgt": -36.6
+   }
+  ]
+ },
+ "synapse_shock": {
+  "role": "world.event",
+  "action": "v_json",
+  "why": "П: ниже ALERT",
+  "v_code": 0.8,
+  "files": [
+   {
+    "file": "block/synapse_shock.ogg",
+    "v_now": 1.0,
+    "v_new": 0.32,
+    "file_gain_db": 0.0,
+    "h_now": -16.3,
+    "h_tgt": -26.3
+   }
+  ]
+ },
+ "block.synapse_node.pulse": {
+  "role": "world.loop",
+  "action": "v_json",
+  "why": "П: между DETAILS и IDLE",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "block/synapse_node_pulse_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.25,
+    "file_gain_db": 0.0,
+    "h_now": -22.3,
+    "h_tgt": -34.3
+   }
+  ]
+ },
+ "digestor_churn": {
+  "role": "world.loop",
+  "action": "v_json",
+  "why": "П: между DETAILS и IDLE",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "block/digestor_churn.ogg",
+    "v_now": 0.9,
+    "v_new": 0.2,
+    "file_gain_db": 0.0,
+    "h_now": -21.3,
+    "h_tgt": -34.3
+   }
+  ]
+ },
+ "entity.incubation_cyst.ambient": {
+  "role": "world.loop",
+  "action": "v_json",
+  "why": "П: между DETAILS и IDLE",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "entity/incubation_cyst_ambient_01.ogg",
+    "v_now": 1.0,
+    "v_new": 0.35,
+    "file_gain_db": 0.0,
+    "h_now": -25.3,
+    "h_tgt": -34.3
+   }
+  ]
+ },
+ "organic_creak": {
+  "role": "world.loop",
+  "action": "v_json",
+  "why": "П: между DETAILS и IDLE",
+  "v_code": 1.0,
+  "files": [
+   {
+    "file": "entity/organic_creak.ogg",
+    "v_now": 1.0,
+    "v_new": 0.5,
+    "file_gain_db": 0.0,
+    "h_now": -28.3,
+    "h_tgt": -34.3
+   }
+  ]
+ }
+}

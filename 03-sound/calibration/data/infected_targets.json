@@ -1,0 +1,3038 @@
+[
+ {
+  "mob": "slime",
+  "role": "infected.ambient",
+  "event": "entity.infected_slime.ambient",
+  "vanilla": null,
+  "used": true,
+  "mod": -25.160926937544637,
+  "van": null,
+  "target": -24.141967186113266,
+  "d": null,
+  "v_json": 0.8995762367349457,
+  "v_now": 0.8,
+  "action": "ок",
+  "delta": -1.018959751431371,
+  "files": [
+   {
+    "file": "entity/infected_slime_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 0.8995762367349457,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "slime",
+  "role": "infected.attack",
+  "event": "entity.infected_slime.attack",
+  "vanilla": "entity.slime.squish",
+  "used": true,
+  "mod": -18.622899939780428,
+  "van": -27.341932536820437,
+  "target": -27.34193253682043,
+  "d": 8.719032597040009,
+  "v_json": 0.36647838941188576,
+  "v_now": 1.0,
+  "action": "v_json",
+  "delta": 8.719032597040002,
+  "files": [
+   {
+    "file": "entity/infected_slime_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 0.3664783894118857,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "slime",
+  "role": "infected.hurt",
+  "event": "entity.infected_slime.hurt",
+  "vanilla": "entity.slime.hurt",
+  "used": true,
+  "mod": -21.281988928590653,
+  "van": -27.341932536820437,
+  "target": -27.0,
+  "d": 6.0599436082297835,
+  "v_json": 0.5177253691351492,
+  "v_now": 1.0,
+  "action": "v_json",
+  "delta": 5.718011071409347,
+  "files": [
+   {
+    "file": "entity/infected_slime_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 0.5177253691351492,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "slime",
+  "role": "infected.death",
+  "event": "entity.infected_slime.death",
+  "vanilla": "entity.slime.death",
+  "used": true,
+  "mod": -18.601375689301374,
+  "van": -27.341932536820437,
+  "target": -25.0,
+  "d": 8.740556847519063,
+  "v_json": 0.47870590475758334,
+  "v_now": 1.0,
+  "action": "v_json",
+  "delta": 6.398624310698626,
+  "files": [
+   {
+    "file": "entity/infected_slime_death_01.ogg",
+    "v": 1.0,
+    "v_new": 0.47870590475758334,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "witch",
+  "role": "infected.ambient",
+  "event": "entity.infected_witch.ambient",
+  "vanilla": "entity.witch.ambient",
+  "used": true,
+  "mod": -26.769673050992118,
+  "van": -21.755926666829726,
+  "target": -23.92396673002466,
+  "d": -5.013746384162392,
+  "v_json": 1.4248767701550022,
+  "v_now": 0.8,
+  "action": "ок",
+  "delta": -2.8457063209674587,
+  "files": [
+   {
+    "file": "entity/infected_witch_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 1.0,
+    "file_gain_db": 3.0755461240012627
+   }
+  ]
+ },
+ {
+  "mob": "witch",
+  "role": "infected.attack",
+  "event": "entity.infected_witch.attack",
+  "vanilla": "entity.witch.throw",
+  "used": true,
+  "mod": -21.50015165833652,
+  "van": -26.000450981776105,
+  "target": -26.000450981776105,
+  "d": 4.5002993234395845,
+  "v_json": 0.5956416168383681,
+  "v_now": 1.0,
+  "action": "v_json",
+  "delta": 4.5002993234395845,
+  "files": [
+   {
+    "file": "entity/infected_witch_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 0.5956416168383681,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "witch",
+  "role": "infected.hurt",
+  "event": "entity.infected_witch.hurt",
+  "vanilla": "entity.witch.hurt",
+  "used": true,
+  "mod": -22.383146521964083,
+  "van": -20.912552742069565,
+  "target": -21.897322508610593,
+  "d": -1.470593779894518,
+  "v_json": 1.1844853373488997,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.4858240133534899,
+  "files": [
+   {
+    "file": "entity/infected_witch_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 1.4705937798945181
+   }
+  ]
+ },
+ {
+  "mob": "witch",
+  "role": "infected.death",
+  "event": "entity.infected_witch.death",
+  "vanilla": "entity.witch.death",
+  "used": true,
+  "mod": -19.66709560342625,
+  "van": -18.902853920018796,
+  "target": -19.401004584461703,
+  "d": -0.7642416834074552,
+  "v_json": 1.091973462604218,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.26609101896454845,
+  "files": [
+   {
+    "file": "entity/infected_witch_death_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 0.7642416834074586
+   }
+  ]
+ },
+ {
+  "mob": "enderman",
+  "role": "infected.ambient",
+  "event": "entity.infected_enderman.ambient",
+  "vanilla": "entity.enderman.ambient",
+  "used": true,
+  "mod": -24.54320680635558,
+  "van": -22.5748199539315,
+  "target": -23.661025367039933,
+  "d": -1.9683868524240822,
+  "v_json": 1.003481405932808,
+  "v_now": 0.8,
+  "action": "ок",
+  "delta": -0.882181439315648,
+  "files": [
+   {
+    "file": "entity/infected_enderman_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 1.0,
+    "file_gain_db": 0.030186592262952113
+   }
+  ]
+ },
+ {
+  "mob": "enderman",
+  "role": "infected.attack",
+  "event": "entity.infected_enderman.attack",
+  "vanilla": "entity.enderman.scream",
+  "used": true,
+  "mod": -19.506815741194973,
+  "van": -14.56120963981242,
+  "target": -18.21508644631155,
+  "d": -4.945606101382554,
+  "v_json": 1.7671780358187403,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -1.2917292948834245,
+  "files": [
+   {
+    "file": "entity/infected_enderman_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 4.945606101382557
+   }
+  ]
+ },
+ {
+  "mob": "enderman",
+  "role": "infected.hurt",
+  "event": "entity.infected_enderman.hurt",
+  "vanilla": "entity.enderman.hurt",
+  "used": true,
+  "mod": -21.075039394578422,
+  "van": -21.00312049597793,
+  "target": -21.04862622533815,
+  "d": -0.07191889860049017,
+  "v_json": 1.0083143429417065,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.026413169240271372,
+  "files": [
+   {
+    "file": "entity/infected_enderman_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 0.07191889860049104
+   }
+  ]
+ },
+ {
+  "mob": "enderman",
+  "role": "infected.death",
+  "event": "entity.infected_enderman.death",
+  "vanilla": "entity.enderman.death",
+  "used": true,
+  "mod": -18.72307165456932,
+  "van": -14.486617207729429,
+  "target": -17.56812473591796,
+  "d": -4.2364544468398915,
+  "v_json": 1.6261237120822964,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -1.154946918651362,
+  "files": [
+   {
+    "file": "entity/infected_enderman_death_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 4.2230716545693205
+   }
+  ]
+ },
+ {
+  "mob": "pillager",
+  "role": "infected.ambient",
+  "event": "entity.infected_pillager.ambient",
+  "vanilla": "entity.pillager.ambient",
+  "used": true,
+  "mod": -26.990278324796602,
+  "van": -19.610416911084055,
+  "target": -23.673932945224777,
+  "d": -7.379861413712547,
+  "v_json": 1.8710399376184892,
+  "v_now": 0.8,
+  "action": "файл +5.4 дБ",
+  "delta": -3.3163453795718247,
+  "files": [
+   {
+    "file": "entity/infected_pillager_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 1.0,
+    "file_gain_db": 5.441661153551417
+   }
+  ]
+ },
+ {
+  "mob": "pillager",
+  "role": "infected.attack",
+  "event": "entity.infected_pillager.attack",
+  "vanilla": null,
+  "used": true,
+  "mod": -20.143107222779886,
+  "van": null,
+  "target": -19.548347234529682,
+  "d": null,
+  "v_json": 1.2374513871950743,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.5947599882502033,
+  "files": [
+   {
+    "file": "entity/infected_pillager_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 1.8505629369587138
+   }
+  ]
+ },
+ {
+  "mob": "pillager",
+  "role": "infected.hurt",
+  "event": "entity.infected_pillager.hurt",
+  "vanilla": "entity.pillager.hurt",
+  "used": true,
+  "mod": -22.741819031307653,
+  "van": -17.065198872353672,
+  "target": -21.324715482732252,
+  "d": -5.67662015895398,
+  "v_json": 1.9223435637584263,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -1.417103548575401,
+  "files": [
+   {
+    "file": "entity/infected_pillager_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 5.67662015895398
+   }
+  ]
+ },
+ {
+  "mob": "pillager",
+  "role": "infected.death",
+  "event": "entity.infected_pillager.death",
+  "vanilla": "entity.pillager.death",
+  "used": true,
+  "mod": -18.31236814985336,
+  "van": -17.57689762587098,
+  "target": -18.05573582904647,
+  "d": -0.7354705239823787,
+  "v_json": 1.0883623913316762,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.25663232080689014,
+  "files": [
+   {
+    "file": "entity/infected_pillager_death_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 0.7354705239823823
+   }
+  ]
+ },
+ {
+  "mob": "blaze",
+  "role": "infected.ambient",
+  "event": "entity.infected_blaze.ambient",
+  "vanilla": "entity.blaze.ambient",
+  "used": false,
+  "mod": -24.490918197112876,
+  "van": -16.94847151567368,
+  "target": -21.33368493384289,
+  "d": -7.542446681439195,
+  "v_json": 1.6890242962470712,
+  "v_now": 0.8,
+  "action": "файл +4.6 дБ",
+  "delta": -3.157233263269987,
+  "files": [
+   {
+    "file": "entity/infected_blaze_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 1.0,
+    "file_gain_db": 4.552717936951748
+   }
+  ]
+ },
+ {
+  "mob": "blaze",
+  "role": "infected.attack",
+  "event": "entity.infected_blaze.attack",
+  "vanilla": null,
+  "used": false,
+  "mod": -17.687088737731624,
+  "van": null,
+  "target": -18.292544285821176,
+  "d": null,
+  "v_json": 0.9326683141769156,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 0.6054555480895516,
+  "files": [
+   {
+    "file": "entity/infected_blaze_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 0.9326683141769156,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "blaze",
+  "role": "infected.hurt",
+  "event": "entity.infected_blaze.hurt",
+  "vanilla": "entity.blaze.hurt",
+  "used": false,
+  "mod": -19.991914684488602,
+  "van": -22.108214065435956,
+  "target": -22.108214065435952,
+  "d": 2.1162993809473534,
+  "v_json": 0.7837634936976603,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 2.11629938094735,
+  "files": [
+   {
+    "file": "entity/infected_blaze_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 0.7837634936976603,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "blaze",
+  "role": "infected.death",
+  "event": "entity.infected_blaze.death",
+  "vanilla": "entity.blaze.death",
+  "used": false,
+  "mod": -16.830240590800045,
+  "van": -18.287239671339645,
+  "target": -18.287239671339645,
+  "d": 1.4569990805395996,
+  "v_json": 0.8455709340635599,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 1.4569990805395996,
+  "files": [
+   {
+    "file": "entity/infected_blaze_death_01.ogg",
+    "v": 1.0,
+    "v_new": 0.8455709340635599,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "guardian",
+  "role": "infected.ambient",
+  "event": "entity.infected_guardian.ambient",
+  "vanilla": "entity.guardian.ambient",
+  "used": false,
+  "mod": -25.246531678192703,
+  "van": -37.70139434277988,
+  "target": -33.5,
+  "d": 12.454862664587175,
+  "v_json": 0.3093261034889893,
+  "v_now": 0.8,
+  "action": "v_json",
+  "delta": 8.253468321807297,
+  "files": [
+   {
+    "file": "entity/infected_guardian_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 0.3093261034889893,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "guardian",
+  "role": "infected.attack",
+  "event": "entity.infected_guardian.attack",
+  "vanilla": "entity.guardian.attack",
+  "used": false,
+  "mod": -18.888282336358294,
+  "van": -38.215112844067534,
+  "target": -27.5,
+  "d": 19.32683050770924,
+  "v_json": 0.37103434895770737,
+  "v_now": 1.0,
+  "action": "v_json",
+  "delta": 8.611717663641706,
+  "files": [
+   {
+    "file": "entity/infected_guardian_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 0.37103434895770737,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "guardian",
+  "role": "infected.hurt",
+  "event": "entity.infected_guardian.hurt",
+  "vanilla": "entity.guardian.hurt",
+  "used": false,
+  "mod": -21.16306648952253,
+  "van": -25.035801844406638,
+  "target": -25.035801844406638,
+  "d": 3.8727353548841066,
+  "v_json": 0.6402701163558292,
+  "v_now": 1.0,
+  "action": "v_json",
+  "delta": 3.8727353548841066,
+  "files": [
+   {
+    "file": "entity/infected_guardian_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 0.6402701163558292,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "guardian",
+  "role": "infected.death",
+  "event": "entity.infected_guardian.death",
+  "vanilla": "entity.guardian.death",
+  "used": false,
+  "mod": -17.74971496200713,
+  "van": -22.749429685346637,
+  "target": -22.749429685346634,
+  "d": 4.999714723339508,
+  "v_json": 0.5623597948574139,
+  "v_now": 1.0,
+  "action": "v_json",
+  "delta": 4.999714723339505,
+  "files": [
+   {
+    "file": "entity/infected_guardian_death_01.ogg",
+    "v": 1.0,
+    "v_new": 0.5623597948574139,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "phantom",
+  "role": "infected.ambient",
+  "event": "entity.infected_phantom.ambient",
+  "vanilla": "entity.phantom.ambient",
+  "used": false,
+  "mod": -24.706428975905922,
+  "van": -28.831219488754154,
+  "target": -28.831219488754154,
+  "d": 4.124790512848232,
+  "v_json": 0.49756573092698625,
+  "v_now": 0.8,
+  "action": "v_json",
+  "delta": 4.124790512848232,
+  "files": [
+   {
+    "file": "entity/infected_phantom_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 0.49756573092698625,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "phantom",
+  "role": "infected.attack",
+  "event": "entity.infected_phantom.attack",
+  "vanilla": "entity.phantom.bite",
+  "used": false,
+  "mod": -17.769391645735464,
+  "van": -16.427561331720423,
+  "target": -17.32190193363356,
+  "d": -1.3418303140150414,
+  "v_json": 1.1670555162275922,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.44748971210190547,
+  "files": [
+   {
+    "file": "entity/infected_phantom_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 1.3418303140150445
+   }
+  ]
+ },
+ {
+  "mob": "phantom",
+  "role": "infected.hurt",
+  "event": "entity.infected_phantom.hurt",
+  "vanilla": "entity.phantom.hurt",
+  "used": false,
+  "mod": -20.52094221234975,
+  "van": -23.895160340696027,
+  "target": -23.895160340696027,
+  "d": 3.3742181283462784,
+  "v_json": 0.678092738367914,
+  "v_now": 1.0,
+  "action": "v_json",
+  "delta": 3.3742181283462784,
+  "files": [
+   {
+    "file": "entity/infected_phantom_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 0.678092738367914,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "phantom",
+  "role": "infected.death",
+  "event": "entity.infected_phantom.death",
+  "vanilla": "entity.phantom.death",
+  "used": false,
+  "mod": -17.497028436850993,
+  "van": -19.43810750285782,
+  "target": -19.43810750285782,
+  "d": 1.9410790660068287,
+  "v_json": 0.7997348961177118,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 1.9410790660068287,
+  "files": [
+   {
+    "file": "entity/infected_phantom_death_01.ogg",
+    "v": 1.0,
+    "v_new": 0.7997348961177118,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "ravager",
+  "role": "infected.ambient",
+  "event": "entity.infected_ravager.ambient",
+  "vanilla": "entity.ravager.ambient",
+  "used": true,
+  "mod": -25.494320192757485,
+  "van": -16.87959962362174,
+  "target": -22.158842970600045,
+  "d": -8.614720569135745,
+  "v_json": 1.895858834312015,
+  "v_now": 0.8,
+  "action": "файл +5.6 дБ",
+  "delta": -3.33547722215744,
+  "files": [
+   {
+    "file": "entity/infected_ravager_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 1.0,
+    "file_gain_db": 5.556119932596356
+   }
+  ]
+ },
+ {
+  "mob": "ravager",
+  "role": "infected.attack",
+  "event": "entity.infected_ravager.attack",
+  "vanilla": "entity.ravager.attack",
+  "used": true,
+  "mod": -19.00482674585186,
+  "van": -18.292544285821176,
+  "target": -18.755848015480485,
+  "d": -0.7122824600306856,
+  "v_json": 1.0854607472790092,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.24897873037137686,
+  "files": [
+   {
+    "file": "entity/infected_ravager_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 0.7122824600306897
+   }
+  ]
+ },
+ {
+  "mob": "ravager",
+  "role": "infected.hurt",
+  "event": "entity.infected_ravager.hurt",
+  "vanilla": "entity.ravager.hurt",
+  "used": true,
+  "mod": -20.94083932725229,
+  "van": -14.275534128998085,
+  "target": -19.649968913704722,
+  "d": -6.665305198254206,
+  "v_json": 1.7662084831459606,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -1.2908704135475695,
+  "files": [
+   {
+    "file": "entity/infected_ravager_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 4.940839327252291
+   }
+  ]
+ },
+ {
+  "mob": "ravager",
+  "role": "infected.death",
+  "event": "entity.infected_ravager.death",
+  "vanilla": "entity.ravager.death",
+  "used": true,
+  "mod": -18.008687970162423,
+  "van": -14.382335327146127,
+  "target": -17.003080812061604,
+  "d": -3.626352643016297,
+  "v_json": 1.4977329988685635,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -1.005607158100819,
+  "files": [
+   {
+    "file": "entity/infected_ravager_death_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 3.508687970162427
+   }
+  ]
+ },
+ {
+  "mob": "ghast",
+  "role": "infected.ambient",
+  "event": "entity.infected_ghast.ambient",
+  "vanilla": "entity.ghast.ambient",
+  "used": false,
+  "mod": -27.283294949586175,
+  "van": -25.478977853758476,
+  "target": -25.478977853758476,
+  "d": -1.8043170958276988,
+  "v_json": 0.9847043167457207,
+  "v_now": 0.8,
+  "action": "ок",
+  "delta": -1.8043170958276988,
+  "files": [
+   {
+    "file": "entity/infected_ghast_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 0.9847043167457207,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "ghast",
+  "role": "infected.attack",
+  "event": "entity.infected_ghast.attack",
+  "vanilla": "entity.ghast.scream",
+  "used": false,
+  "mod": -21.28459980737177,
+  "van": -13.178081636205011,
+  "target": -19.699358595753523,
+  "d": -8.106518171166758,
+  "v_json": 2.183886131472381,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -1.5852412116182464,
+  "files": [
+   {
+    "file": "entity/infected_ghast_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 6.784599807371769
+   }
+  ]
+ },
+ {
+  "mob": "ghast",
+  "role": "infected.hurt",
+  "event": "entity.infected_ghast.hurt",
+  "vanilla": "entity.ghast.hurt",
+  "used": false,
+  "mod": -22.531640360070487,
+  "van": -13.258978663716851,
+  "target": -20.98264336292282,
+  "d": -9.272661696353635,
+  "v_json": 2.121201951534574,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -1.5489969971476683,
+  "files": [
+   {
+    "file": "entity/infected_ghast_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 6.531640360070487
+   }
+  ]
+ },
+ {
+  "mob": "ghast",
+  "role": "infected.death",
+  "event": "entity.infected_ghast.death",
+  "vanilla": "entity.ghast.death",
+  "used": false,
+  "mod": -18.486578285698453,
+  "van": -25.21052988273181,
+  "target": -25.0,
+  "d": 6.723951597033356,
+  "v_json": 0.47242069510316714,
+  "v_now": 1.0,
+  "action": "v_json",
+  "delta": 6.513421714301547,
+  "files": [
+   {
+    "file": "entity/infected_ghast_death_01.ogg",
+    "v": 1.0,
+    "v_new": 0.47242069510316714,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "wither_skeleton",
+  "role": "infected.ambient",
+  "event": "entity.infected_wither_skeleton.ambient",
+  "vanilla": "entity.wither_skeleton.ambient",
+  "used": false,
+  "mod": -24.7988059747307,
+  "van": -32.42320176923029,
+  "target": -32.42320176923029,
+  "d": 7.624395794499588,
+  "v_json": 0.332560142252066,
+  "v_now": 0.8,
+  "action": "v_json",
+  "delta": 7.624395794499588,
+  "files": [
+   {
+    "file": "entity/infected_wither_skeleton_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 0.332560142252066,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "wither_skeleton",
+  "role": "infected.attack",
+  "event": "entity.infected_wither_skeleton.attack",
+  "vanilla": null,
+  "used": false,
+  "mod": -18.73759532137706,
+  "van": null,
+  "target": -18.57881734403713,
+  "d": null,
+  "v_json": 1.052573790656921,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.1587779773399305,
+  "files": [
+   {
+    "file": "entity/infected_wither_skeleton_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 0.4450510355558839
+   }
+  ]
+ },
+ {
+  "mob": "wither_skeleton",
+  "role": "infected.hurt",
+  "event": "entity.infected_wither_skeleton.hurt",
+  "vanilla": "entity.wither_skeleton.hurt",
+  "used": false,
+  "mod": -19.73402851159245,
+  "van": -18.8854718487849,
+  "target": -19.440456687831237,
+  "d": -0.8485566628075496,
+  "v_json": 1.1026249950605465,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.29357182376121216,
+  "files": [
+   {
+    "file": "entity/infected_wither_skeleton_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 0.8485566628075492
+   }
+  ]
+ },
+ {
+  "mob": "wither_skeleton",
+  "role": "infected.death",
+  "event": "entity.infected_wither_skeleton.death",
+  "vanilla": "entity.wither_skeleton.death",
+  "used": false,
+  "mod": -18.689257791801477,
+  "van": -16.4374365680543,
+  "target": -17.985884858374718,
+  "d": -2.2518212237471786,
+  "v_json": 1.2959584005765967,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.7033729334267598,
+  "files": [
+   {
+    "file": "entity/infected_wither_skeleton_death_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 2.2518212237471826
+   }
+  ]
+ },
+ {
+  "mob": "drowned",
+  "role": "infected.ambient",
+  "event": "entity.infected_drowned.ambient",
+  "vanilla": "entity.drowned.ambient",
+  "used": false,
+  "mod": -25.052169033527427,
+  "van": -29.097145290198977,
+  "target": -29.097145290198977,
+  "d": 4.04497625667155,
+  "v_json": 0.5021589113947853,
+  "v_now": 0.8,
+  "action": "v_json",
+  "delta": 4.04497625667155,
+  "files": [
+   {
+    "file": "entity/infected_drowned_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 0.5021589113947853,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "drowned",
+  "role": "infected.attack",
+  "event": "entity.infected_drowned.attack",
+  "vanilla": null,
+  "used": false,
+  "mod": -19.29314100889943,
+  "van": null,
+  "target": -18.95089782149868,
+  "d": null,
+  "v_json": 1.122095539935437,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.34224318740075077,
+  "files": [
+   {
+    "file": "entity/infected_drowned_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 1.0005967230782529
+   }
+  ]
+ },
+ {
+  "mob": "drowned",
+  "role": "infected.hurt",
+  "event": "entity.infected_drowned.hurt",
+  "vanilla": "entity.drowned.hurt",
+  "used": false,
+  "mod": -20.68994432074047,
+  "van": -24.910099352603034,
+  "target": -24.910099352603034,
+  "d": 4.220155031862564,
+  "v_json": 0.6151658926986974,
+  "v_now": 1.0,
+  "action": "v_json",
+  "delta": 4.220155031862564,
+  "files": [
+   {
+    "file": "entity/infected_drowned_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 0.6151658926986974,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "drowned",
+  "role": "infected.death",
+  "event": "entity.infected_drowned.death",
+  "vanilla": "entity.drowned.death",
+  "used": false,
+  "mod": -17.668013887212535,
+  "van": -22.901131637786037,
+  "target": -22.901131637786037,
+  "d": 5.233117750573502,
+  "v_json": 0.5474495617911126,
+  "v_now": 1.0,
+  "action": "v_json",
+  "delta": 5.233117750573502,
+  "files": [
+   {
+    "file": "entity/infected_drowned_death_01.ogg",
+    "v": 1.0,
+    "v_new": 0.5474495617911126,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "vindicator",
+  "role": "infected.ambient",
+  "event": "entity.infected_vindicator.ambient",
+  "vanilla": "entity.vindicator.ambient",
+  "used": true,
+  "mod": -26.666791487765284,
+  "van": -20.63765171243227,
+  "target": -23.60016058198165,
+  "d": -6.0291397753330145,
+  "v_json": 1.601573874305174,
+  "v_now": 0.8,
+  "action": "файл +4.1 дБ",
+  "delta": -3.066630905783633,
+  "files": [
+   {
+    "file": "entity/infected_vindicator_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 1.0,
+    "file_gain_db": 4.090939515171886
+   }
+  ]
+ },
+ {
+  "mob": "vindicator",
+  "role": "infected.attack",
+  "event": "entity.infected_vindicator.attack",
+  "vanilla": null,
+  "used": true,
+  "mod": -19.80474508261437,
+  "van": null,
+  "target": -19.30669083284167,
+  "d": null,
+  "v_json": 1.1901728523080701,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.4980542497727001,
+  "files": [
+   {
+    "file": "entity/infected_vindicator_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 1.5122007967931947
+   }
+  ]
+ },
+ {
+  "mob": "vindicator",
+  "role": "infected.hurt",
+  "event": "entity.infected_vindicator.hurt",
+  "vanilla": "entity.vindicator.hurt",
+  "used": true,
+  "mod": -21.862951495250986,
+  "van": -21.101751869494112,
+  "target": -21.597858604947472,
+  "d": -0.7611996257568734,
+  "v_json": 1.0915910878875648,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.2650928903035137,
+  "files": [
+   {
+    "file": "entity/infected_vindicator_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 0.7611996257568737
+   }
+  ]
+ },
+ {
+  "mob": "vindicator",
+  "role": "infected.death",
+  "event": "entity.infected_vindicator.death",
+  "vanilla": "entity.vindicator.death",
+  "used": true,
+  "mod": -17.962318195219193,
+  "van": -19.088272373917203,
+  "target": -19.0882723739172,
+  "d": 1.1259541786980094,
+  "v_json": 0.8784201532426174,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 1.1259541786980058,
+  "files": [
+   {
+    "file": "entity/infected_vindicator_death_01.ogg",
+    "v": 1.0,
+    "v_new": 0.8784201532426174,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "evoker",
+  "role": "infected.ambient",
+  "event": "entity.infected_evoker.ambient",
+  "vanilla": "entity.evoker.ambient",
+  "used": true,
+  "mod": -25.909397274440586,
+  "van": -23.706594663354327,
+  "target": -23.87546994286478,
+  "d": -2.202802611086259,
+  "v_json": 1.0309322308917024,
+  "v_now": 0.8,
+  "action": "ок",
+  "delta": -2.033927331575807,
+  "files": [
+   {
+    "file": "entity/infected_evoker_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 1.0,
+    "file_gain_db": 0.26460235092513
+   }
+  ]
+ },
+ {
+  "mob": "evoker",
+  "role": "infected.attack",
+  "event": "entity.infected_evoker.attack",
+  "vanilla": "entity.evoker.cast_spell",
+  "used": true,
+  "mod": -20.519978991615755,
+  "van": -21.664528028207545,
+  "target": -21.664528028207545,
+  "d": 1.1445490365917905,
+  "v_json": 0.8765416322213898,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 1.1445490365917905,
+  "files": [
+   {
+    "file": "entity/infected_evoker_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 0.8765416322213898,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "evoker",
+  "role": "infected.hurt",
+  "event": "entity.infected_evoker.hurt",
+  "vanilla": "entity.evoker.hurt",
+  "used": true,
+  "mod": -21.494939929970467,
+  "van": -22.137882654665265,
+  "target": -22.137882654665265,
+  "d": 0.6429427246947981,
+  "v_json": 0.9286517121277904,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 0.6429427246947981,
+  "files": [
+   {
+    "file": "entity/infected_evoker_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 0.9286517121277904,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "evoker",
+  "role": "infected.death",
+  "event": "entity.infected_evoker.death",
+  "vanilla": "entity.evoker.death",
+  "used": true,
+  "mod": -17.923068532757345,
+  "van": -19.979314257726898,
+  "target": -19.979314257726895,
+  "d": 2.0562457249695534,
+  "v_json": 0.7892011578687597,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 2.05624572496955,
+  "files": [
+   {
+    "file": "entity/infected_evoker_death_01.ogg",
+    "v": 1.0,
+    "v_new": 0.7892011578687597,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "piglin_brute",
+  "role": "infected.ambient",
+  "event": "entity.infected_piglin_brute.ambient",
+  "vanilla": "entity.piglin_brute.ambient",
+  "used": false,
+  "mod": -26.948408622980565,
+  "van": -25.906053396208957,
+  "target": -25.906053396208957,
+  "d": -1.0423552267716083,
+  "v_json": 0.9020025147287593,
+  "v_now": 0.8,
+  "action": "ок",
+  "delta": -1.0423552267716083,
+  "files": [
+   {
+    "file": "entity/infected_piglin_brute_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 0.9020025147287593,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "piglin_brute",
+  "role": "infected.attack",
+  "event": "entity.infected_piglin_brute.attack",
+  "vanilla": null,
+  "used": false,
+  "mod": -21.401173389507235,
+  "van": null,
+  "target": -20.485960650401836,
+  "d": null,
+  "v_json": 1.4303142161241857,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.9152127391053995,
+  "files": [
+   {
+    "file": "entity/infected_piglin_brute_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 3.10862910368606
+   }
+  ]
+ },
+ {
+  "mob": "piglin_brute",
+  "role": "infected.hurt",
+  "event": "entity.infected_piglin_brute.hurt",
+  "vanilla": "entity.piglin_brute.hurt",
+  "used": false,
+  "mod": -22.266376394168763,
+  "van": -25.89586072779315,
+  "target": -25.89586072779315,
+  "d": 3.6294843336243865,
+  "v_json": 0.6584545200989328,
+  "v_now": 1.0,
+  "action": "v_json",
+  "delta": 3.6294843336243865,
+  "files": [
+   {
+    "file": "entity/infected_piglin_brute_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 0.6584545200989328,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "piglin_brute",
+  "role": "infected.death",
+  "event": "entity.infected_piglin_brute.death",
+  "vanilla": "entity.piglin_brute.death",
+  "used": false,
+  "mod": -19.176751213113082,
+  "van": -18.793451758928594,
+  "target": -19.03935139938275,
+  "d": -0.3832994541844883,
+  "v_json": 1.045117145894039,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.13739981373033316,
+  "files": [
+   {
+    "file": "entity/infected_piglin_brute_death_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 0.3832994541844884
+   }
+  ]
+ },
+ {
+  "mob": "hoglin",
+  "role": "infected.ambient",
+  "event": "entity.infected_hoglin.ambient",
+  "vanilla": "entity.hoglin.ambient",
+  "used": false,
+  "mod": -25.27883660601083,
+  "van": -20.414300269266498,
+  "target": -22.468342697311407,
+  "d": -4.864536336744333,
+  "v_json": 1.4006086488889606,
+  "v_now": 0.8,
+  "action": "ок",
+  "delta": -2.8104939086994243,
+  "files": [
+   {
+    "file": "entity/infected_hoglin_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 1.0,
+    "file_gain_db": 2.9263360765832043
+   }
+  ]
+ },
+ {
+  "mob": "hoglin",
+  "role": "infected.attack",
+  "event": "entity.infected_hoglin.attack",
+  "vanilla": "entity.hoglin.attack",
+  "used": false,
+  "mod": -19.871763700111604,
+  "van": -17.71742921405377,
+  "target": -19.194195831785212,
+  "d": -2.1543344860578344,
+  "v_json": 1.2814944342320416,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.6775678683263919,
+  "files": [
+   {
+    "file": "entity/infected_hoglin_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 2.154334486057835
+   }
+  ]
+ },
+ {
+  "mob": "hoglin",
+  "role": "infected.hurt",
+  "event": "entity.infected_hoglin.hurt",
+  "vanilla": "entity.hoglin.hurt",
+  "used": false,
+  "mod": -20.498107918930124,
+  "van": -17.440401214367505,
+  "target": -19.594772598423074,
+  "d": -3.0577067045626194,
+  "v_json": 1.4219533057743239,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.9033353205070505,
+  "files": [
+   {
+    "file": "entity/infected_hoglin_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 3.0577067045626185
+   }
+  ]
+ },
+ {
+  "mob": "hoglin",
+  "role": "infected.death",
+  "event": "entity.infected_hoglin.death",
+  "vanilla": "entity.hoglin.death",
+  "used": false,
+  "mod": -18.650497656169648,
+  "van": -12.810063485545655,
+  "target": -17.510054911614287,
+  "d": -5.840434170623993,
+  "v_json": 1.6125934178823376,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -1.1404427445553615,
+  "files": [
+   {
+    "file": "entity/infected_hoglin_death_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 4.150497656169648
+   }
+  ]
+ },
+ {
+  "mob": "shulker",
+  "role": "infected.ambient",
+  "event": "entity.infected_shulker.ambient",
+  "vanilla": "entity.shulker.ambient",
+  "used": false,
+  "mod": -25.871710772736563,
+  "van": -17.99450429540888,
+  "target": -22.475191603389728,
+  "d": -7.877206477327682,
+  "v_json": 1.9800471207245158,
+  "v_now": 0.8,
+  "action": "файл +5.9 дБ",
+  "delta": -3.396519169346835,
+  "files": [
+   {
+    "file": "entity/infected_shulker_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 1.0,
+    "file_gain_db": 5.933510512575435
+   }
+  ]
+ },
+ {
+  "mob": "shulker",
+  "role": "infected.attack",
+  "event": "entity.infected_shulker.attack",
+  "vanilla": null,
+  "used": false,
+  "mod": -18.875190630738942,
+  "van": null,
+  "target": -18.66950557900368,
+  "d": null,
+  "v_json": 1.0693806396317422,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.2056850517352622,
+  "files": [
+   {
+    "file": "entity/infected_shulker_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 0.5826463449177656
+   }
+  ]
+ },
+ {
+  "mob": "shulker",
+  "role": "infected.hurt",
+  "event": "entity.infected_shulker.hurt",
+  "vanilla": "entity.shulker.hurt",
+  "used": false,
+  "mod": -21.224059577354048,
+  "van": -17.173008385291837,
+  "target": -20.103729436320464,
+  "d": -4.051051192062211,
+  "v_json": 1.5942358081718926,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -1.120330141033584,
+  "files": [
+   {
+    "file": "entity/infected_shulker_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 4.051051192062211
+   }
+  ]
+ },
+ {
+  "mob": "shulker",
+  "role": "infected.death",
+  "event": "entity.infected_shulker.death",
+  "vanilla": "entity.shulker.death",
+  "used": false,
+  "mod": -18.151878582781254,
+  "van": -19.936491318001405,
+  "target": -19.936491318001405,
+  "d": 1.7846127352201506,
+  "v_json": 0.8142717414016175,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 1.7846127352201506,
+  "files": [
+   {
+    "file": "entity/infected_shulker_death_01.ogg",
+    "v": 1.0,
+    "v_new": 0.8142717414016175,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "magma_cube",
+  "role": "infected.ambient",
+  "event": "entity.infected_magma_cube.ambient",
+  "vanilla": "entity.magma_cube.squish",
+  "used": false,
+  "mod": -25.035014873785872,
+  "van": -27.341932536820437,
+  "target": -27.341932536820437,
+  "d": 2.3069176630345645,
+  "v_json": 0.6134004691925222,
+  "v_now": 0.8,
+  "action": "ок",
+  "delta": 2.3069176630345645,
+  "files": [
+   {
+    "file": "entity/infected_magma_cube_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 0.6134004691925222,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "magma_cube",
+  "role": "infected.attack",
+  "event": "entity.infected_magma_cube.attack",
+  "vanilla": null,
+  "used": false,
+  "mod": -19.02464664883193,
+  "van": null,
+  "target": -18.76912435713694,
+  "d": null,
+  "v_json": 1.0879404346608839,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.25552229169499086,
+  "files": [
+   {
+    "file": "entity/infected_magma_cube_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 0.7321023630107562
+   }
+  ]
+ },
+ {
+  "mob": "magma_cube",
+  "role": "infected.hurt",
+  "event": "entity.infected_magma_cube.hurt",
+  "vanilla": "entity.magma_cube.hurt",
+  "used": false,
+  "mod": -20.484246056403048,
+  "van": -27.341932536820437,
+  "target": -27.0,
+  "d": 6.857686480417389,
+  "v_json": 0.4722938634803919,
+  "v_now": 1.0,
+  "action": "v_json",
+  "delta": 6.515753943596952,
+  "files": [
+   {
+    "file": "entity/infected_magma_cube_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 0.4722938634803919,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "magma_cube",
+  "role": "infected.death",
+  "event": "entity.infected_magma_cube.death",
+  "vanilla": "entity.magma_cube.death",
+  "used": false,
+  "mod": -17.792625498597268,
+  "van": -27.341932536820437,
+  "target": -25.0,
+  "d": 9.54930703822317,
+  "v_json": 0.43614537848101415,
+  "v_now": 1.0,
+  "action": "v_json",
+  "delta": 7.207374501402732,
+  "files": [
+   {
+    "file": "entity/infected_magma_cube_death_01.ogg",
+    "v": 1.0,
+    "v_new": 0.43614537848101415,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "husk",
+  "role": "infected.ambient",
+  "event": "entity.infected_husk.ambient",
+  "vanilla": "entity.husk.ambient",
+  "used": false,
+  "mod": -26.946736031708618,
+  "van": -27.10105102414308,
+  "target": -27.10105102414308,
+  "d": 0.15431499243446112,
+  "v_json": 0.7859125742927565,
+  "v_now": 0.8,
+  "action": "ок",
+  "delta": 0.15431499243446112,
+  "files": [
+   {
+    "file": "entity/infected_husk_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 0.7859125742927565,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "husk",
+  "role": "infected.attack",
+  "event": "entity.infected_husk.attack",
+  "vanilla": null,
+  "used": false,
+  "mod": -19.851939648642098,
+  "van": null,
+  "target": -19.3401041031643,
+  "d": null,
+  "v_json": 1.196657227389686,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.5118355454777976,
+  "files": [
+   {
+    "file": "entity/infected_husk_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 1.5593953628209223
+   }
+  ]
+ },
+ {
+  "mob": "husk",
+  "role": "infected.hurt",
+  "event": "entity.infected_husk.hurt",
+  "vanilla": "entity.husk.hurt",
+  "used": false,
+  "mod": -22.845100772152357,
+  "van": -27.204109124145376,
+  "target": -27.0,
+  "d": 4.359008351993019,
+  "v_json": 0.6198049474999653,
+  "v_now": 1.0,
+  "action": "v_json",
+  "delta": 4.154899227847643,
+  "files": [
+   {
+    "file": "entity/infected_husk_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 0.6198049474999653,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "husk",
+  "role": "infected.death",
+  "event": "entity.infected_husk.death",
+  "vanilla": "entity.husk.death",
+  "used": false,
+  "mod": -18.58427325204973,
+  "van": -24.396098511537108,
+  "target": -24.396098511537105,
+  "d": 5.811825259487378,
+  "v_json": 0.5121636324982017,
+  "v_now": 1.0,
+  "action": "v_json",
+  "delta": 5.8118252594873745,
+  "files": [
+   {
+    "file": "entity/infected_husk_death_01.ogg",
+    "v": 1.0,
+    "v_new": 0.5121636324982017,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "stray",
+  "role": "infected.ambient",
+  "event": "entity.infected_stray.ambient",
+  "vanilla": "entity.stray.ambient",
+  "used": false,
+  "mod": -24.334777529153484,
+  "van": -33.55180301223899,
+  "target": -33.5,
+  "d": 9.217025483085507,
+  "v_json": 0.2785023495844426,
+  "v_now": 0.8,
+  "action": "v_json",
+  "delta": 9.165222470846516,
+  "files": [
+   {
+    "file": "entity/infected_stray_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 0.2785023495844426,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "stray",
+  "role": "infected.attack",
+  "event": "entity.infected_stray.attack",
+  "vanilla": null,
+  "used": false,
+  "mod": -18.1827320117893,
+  "van": null,
+  "target": -18.292544285821176,
+  "d": null,
+  "v_json": 0.9874369767455444,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 0.10981227403187432,
+  "files": [
+   {
+    "file": "entity/infected_stray_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 0.9874369767455444,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "stray",
+  "role": "infected.hurt",
+  "event": "entity.infected_stray.hurt",
+  "vanilla": "entity.stray.hurt",
+  "used": false,
+  "mod": -19.326029422457005,
+  "van": -21.653160718403484,
+  "target": -21.653160718403484,
+  "d": 2.3271312959464794,
+  "v_json": 0.7649682941467364,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 2.3271312959464794,
+  "files": [
+   {
+    "file": "entity/infected_stray_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 0.7649682941467364,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "stray",
+  "role": "infected.death",
+  "event": "entity.infected_stray.death",
+  "vanilla": "entity.stray.death",
+  "used": false,
+  "mod": -18.122649267181483,
+  "van": -19.896860177558604,
+  "target": -19.8968601775586,
+  "d": 1.7742109103771213,
+  "v_json": 0.8152474601819499,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 1.7742109103771178,
+  "files": [
+   {
+    "file": "entity/infected_stray_death_01.ogg",
+    "v": 1.0,
+    "v_new": 0.8152474601819499,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "cave_spider",
+  "role": "infected.ambient",
+  "event": "entity.infected_cave_spider.ambient",
+  "vanilla": "entity.spider.ambient",
+  "used": false,
+  "mod": -24.24954471881833,
+  "van": -25.599368163650936,
+  "target": -25.599368163650936,
+  "d": 1.3498234448326052,
+  "v_json": 0.6848552900585306,
+  "v_now": 0.8,
+  "action": "ок",
+  "delta": 1.3498234448326052,
+  "files": [
+   {
+    "file": "entity/infected_cave_spider_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 0.6848552900585306,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "cave_spider",
+  "role": "infected.attack",
+  "event": "entity.infected_cave_spider.attack",
+  "vanilla": null,
+  "used": false,
+  "mod": -18.025806393430024,
+  "van": null,
+  "target": -18.292544285821176,
+  "d": null,
+  "v_json": 0.9697574069053132,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 0.2667378923911521,
+  "files": [
+   {
+    "file": "entity/infected_cave_spider_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 0.9697574069053132,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "cave_spider",
+  "role": "infected.hurt",
+  "event": "entity.infected_cave_spider.hurt",
+  "vanilla": "entity.spider.hurt",
+  "used": false,
+  "mod": -19.8512568053528,
+  "van": -25.599368163650936,
+  "target": -25.599368163650936,
+  "d": 5.748111358298136,
+  "v_json": 0.5159343365612765,
+  "v_now": 1.0,
+  "action": "v_json",
+  "delta": 5.748111358298136,
+  "files": [
+   {
+    "file": "entity/infected_cave_spider_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 0.5159343365612765,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "cave_spider",
+  "role": "infected.death",
+  "event": "entity.infected_cave_spider.death",
+  "vanilla": "entity.spider.death",
+  "used": false,
+  "mod": -16.701926082955982,
+  "van": -29.023864484677603,
+  "target": -25.0,
+  "d": 12.32193840172162,
+  "v_json": 0.3846770741506045,
+  "v_now": 1.0,
+  "action": "v_json",
+  "delta": 8.298073917044018,
+  "files": [
+   {
+    "file": "entity/infected_cave_spider_death_01.ogg",
+    "v": 1.0,
+    "v_new": 0.3846770741506045,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "silverfish",
+  "role": "infected.ambient",
+  "event": "entity.infected_silverfish.ambient",
+  "vanilla": "entity.silverfish.ambient",
+  "used": false,
+  "mod": -24.358967804444475,
+  "van": -26.664801997429535,
+  "target": -26.664801997429535,
+  "d": 2.30583419298506,
+  "v_json": 0.6134769889869254,
+  "v_now": 0.8,
+  "action": "ок",
+  "delta": 2.30583419298506,
+  "files": [
+   {
+    "file": "entity/infected_silverfish_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 0.6134769889869254,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "silverfish",
+  "role": "infected.attack",
+  "event": "entity.infected_silverfish.attack",
+  "vanilla": null,
+  "used": false,
+  "mod": -18.41459828553897,
+  "van": null,
+  "target": -18.369948207367482,
+  "d": null,
+  "v_json": 1.0141511792460554,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.04465007817148603,
+  "files": [
+   {
+    "file": "entity/infected_silverfish_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 0.1220539997177923
+   }
+  ]
+ },
+ {
+  "mob": "silverfish",
+  "role": "infected.hurt",
+  "event": "entity.infected_silverfish.hurt",
+  "vanilla": "entity.silverfish.hurt",
+  "used": false,
+  "mod": -19.673758778375944,
+  "van": -20.440995743465564,
+  "target": -20.44099574346556,
+  "d": 0.7672369650896194,
+  "v_json": 0.915457425604889,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 0.7672369650896158,
+  "files": [
+   {
+    "file": "entity/infected_silverfish_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 0.915457425604889,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "silverfish",
+  "role": "infected.death",
+  "event": "entity.infected_silverfish.death",
+  "vanilla": "entity.silverfish.death",
+  "used": false,
+  "mod": -16.418175859392047,
+  "van": -19.0998501574232,
+  "target": -19.0998501574232,
+  "d": 2.6816742980311545,
+  "v_json": 0.7343722964063684,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 2.6816742980311545,
+  "files": [
+   {
+    "file": "entity/infected_silverfish_death_01.ogg",
+    "v": 1.0,
+    "v_new": 0.7343722964063684,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "endermite",
+  "role": "infected.ambient",
+  "event": "entity.infected_endermite.ambient",
+  "vanilla": "entity.endermite.ambient",
+  "used": false,
+  "mod": -24.442272595549987,
+  "van": -26.664801997429535,
+  "target": -26.664801997429535,
+  "d": 2.222529401879548,
+  "v_json": 0.6193890408380583,
+  "v_now": 0.8,
+  "action": "ок",
+  "delta": 2.222529401879548,
+  "files": [
+   {
+    "file": "entity/infected_endermite_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 0.6193890408380583,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "endermite",
+  "role": "infected.attack",
+  "event": "entity.infected_endermite.attack",
+  "vanilla": null,
+  "used": false,
+  "mod": -17.38388729866176,
+  "van": null,
+  "target": -18.292544285821176,
+  "d": null,
+  "v_json": 0.9006730141069197,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 0.9086569871594143,
+  "files": [
+   {
+    "file": "entity/infected_endermite_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 0.9006730141069197,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "endermite",
+  "role": "infected.hurt",
+  "event": "entity.infected_endermite.hurt",
+  "vanilla": "entity.endermite.hurt",
+  "used": false,
+  "mod": -20.47338593544873,
+  "van": -20.440995743465564,
+  "target": -20.461453189872053,
+  "d": -0.03239019198316484,
+  "v_json": 1.0037360202509338,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.011932745576675785,
+  "files": [
+   {
+    "file": "entity/infected_endermite_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 0.03239019198316522
+   }
+  ]
+ },
+ {
+  "mob": "endermite",
+  "role": "infected.death",
+  "event": "entity.infected_endermite.death",
+  "vanilla": "entity.endermite.death",
+  "used": false,
+  "mod": -16.928025810208176,
+  "van": -19.0998501574232,
+  "target": -19.0998501574232,
+  "d": 2.1718243472150256,
+  "v_json": 0.7787692280074947,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 2.1718243472150256,
+  "files": [
+   {
+    "file": "entity/infected_endermite_death_01.ogg",
+    "v": 1.0,
+    "v_new": 0.7787692280074947,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "piglin",
+  "role": "infected.ambient",
+  "event": "entity.infected_piglin.ambient",
+  "vanilla": "entity.piglin.ambient",
+  "used": false,
+  "mod": -26.78391348080588,
+  "van": -21.58807995197396,
+  "target": -23.896234409914253,
+  "d": -5.195833528831919,
+  "v_json": 1.455062551097109,
+  "v_now": 0.8,
+  "action": "ок",
+  "delta": -2.8876790708916253,
+  "files": [
+   {
+    "file": "entity/infected_piglin_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 1.0,
+    "file_gain_db": 3.2576332686707916
+   }
+  ]
+ },
+ {
+  "mob": "piglin",
+  "role": "infected.attack",
+  "event": "entity.infected_piglin.attack",
+  "vanilla": null,
+  "used": false,
+  "mod": -20.832539834653236,
+  "van": null,
+  "target": -20.05498635648666,
+  "d": null,
+  "v_json": 1.3396760008958684,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.7775534781665776,
+  "files": [
+   {
+    "file": "entity/infected_piglin_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 2.53999554883206
+   }
+  ]
+ },
+ {
+  "mob": "piglin",
+  "role": "infected.hurt",
+  "event": "entity.infected_piglin.hurt",
+  "vanilla": "entity.piglin.hurt",
+  "used": false,
+  "mod": -21.822468455002806,
+  "van": -23.764072235008967,
+  "target": -23.764072235008967,
+  "d": 1.9416037800061616,
+  "v_json": 0.7996865856465319,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 1.9416037800061616,
+  "files": [
+   {
+    "file": "entity/infected_piglin_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 0.7996865856465319,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "piglin",
+  "role": "infected.death",
+  "event": "entity.infected_piglin.death",
+  "vanilla": "entity.piglin.death",
+  "used": false,
+  "mod": -19.112687500012438,
+  "van": -17.00349037953335,
+  "target": -18.447192390149663,
+  "d": -2.109197120479088,
+  "v_json": 1.2748522536301239,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.6654951098627748,
+  "files": [
+   {
+    "file": "entity/infected_piglin_death_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 2.109197120479087
+   }
+  ]
+ },
+ {
+  "mob": "zoglin",
+  "role": "infected.ambient",
+  "event": "entity.infected_zoglin.ambient",
+  "vanilla": "entity.zoglin.ambient",
+  "used": false,
+  "mod": -25.463507719385166,
+  "van": -20.108243708109285,
+  "target": -22.539955156020397,
+  "d": -5.355264011275882,
+  "v_json": 1.482017007355396,
+  "v_now": 0.8,
+  "action": "ок",
+  "delta": -2.923552563364769,
+  "files": [
+   {
+    "file": "entity/infected_zoglin_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 1.0,
+    "file_gain_db": 3.4170637511147532
+   }
+  ]
+ },
+ {
+  "mob": "zoglin",
+  "role": "infected.attack",
+  "event": "entity.infected_zoglin.attack",
+  "vanilla": "entity.zoglin.attack",
+  "used": false,
+  "mod": -20.25593663709449,
+  "van": -19.23475523174845,
+  "target": -19.90718976063762,
+  "d": -1.021181405346038,
+  "v_json": 1.1247579467472837,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.3487468764568682,
+  "files": [
+   {
+    "file": "entity/infected_zoglin_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 1.021181405346041
+   }
+  ]
+ },
+ {
+  "mob": "zoglin",
+  "role": "infected.hurt",
+  "event": "entity.infected_zoglin.hurt",
+  "vanilla": "entity.zoglin.hurt",
+  "used": false,
+  "mod": -21.203892322731747,
+  "van": -19.2061710036838,
+  "target": -20.568556727769174,
+  "d": -1.9977213190479475,
+  "v_json": 1.2585951850450052,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.635335594962573,
+  "files": [
+   {
+    "file": "entity/infected_zoglin_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 1.9977213190479473
+   }
+  ]
+ },
+ {
+  "mob": "zoglin",
+  "role": "infected.death",
+  "event": "entity.infected_zoglin.death",
+  "vanilla": "entity.zoglin.death",
+  "used": false,
+  "mod": -19.38677212155443,
+  "van": -17.607472466207124,
+  "target": -18.81197929198303,
+  "d": -1.7792996553473053,
+  "v_json": 1.2273402665292525,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.5747928295714004,
+  "files": [
+   {
+    "file": "entity/infected_zoglin_death_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 1.7792996553473048
+   }
+  ]
+ },
+ {
+  "mob": "vex",
+  "role": "infected.ambient",
+  "event": "entity.infected_vex.ambient",
+  "vanilla": "entity.vex.ambient",
+  "used": false,
+  "mod": -24.811991315698013,
+  "van": -36.34531452984689,
+  "target": -33.5,
+  "d": 11.533323214148876,
+  "v_json": 0.294231762159781,
+  "v_now": 0.8,
+  "action": "v_json",
+  "delta": 8.688008684301987,
+  "files": [
+   {
+    "file": "entity/infected_vex_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 0.294231762159781,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "vex",
+  "role": "infected.attack",
+  "event": "entity.infected_vex.attack",
+  "vanilla": null,
+  "used": false,
+  "mod": -17.896016278280666,
+  "van": null,
+  "target": -18.292544285821172,
+  "d": null,
+  "v_json": 0.9553743995118614,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 0.3965280075405069,
+  "files": [
+   {
+    "file": "entity/infected_vex_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 0.9553743995118614,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "vex",
+  "role": "infected.hurt",
+  "event": "entity.infected_vex.hurt",
+  "vanilla": "entity.vex.hurt",
+  "used": false,
+  "mod": -19.85034080309799,
+  "van": -39.25630513283416,
+  "target": -27.0,
+  "d": 19.405964329736168,
+  "v_json": 0.439053092168656,
+  "v_now": 1.0,
+  "action": "v_json",
+  "delta": 7.149659196902011,
+  "files": [
+   {
+    "file": "entity/infected_vex_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 0.439053092168656,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "vex",
+  "role": "infected.death",
+  "event": "entity.infected_vex.death",
+  "vanilla": "entity.vex.death",
+  "used": false,
+  "mod": -16.843511557018065,
+  "van": -22.249999666216667,
+  "target": -22.249999666216667,
+  "d": 5.406488109198602,
+  "v_json": 0.5366307988831313,
+  "v_now": 1.0,
+  "action": "v_json",
+  "delta": 5.406488109198602,
+  "files": [
+   {
+    "file": "entity/infected_vex_death_01.ogg",
+    "v": 1.0,
+    "v_new": 0.5366307988831313,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "illusioner",
+  "role": "infected.ambient",
+  "event": "entity.infected_illusioner.ambient",
+  "vanilla": "entity.illusioner.ambient",
+  "used": false,
+  "mod": -26.133584714094624,
+  "van": -23.496069501331853,
+  "target": -23.950697723275294,
+  "d": -2.6375152127627715,
+  "v_json": 1.0838414291644503,
+  "v_now": 0.8,
+  "action": "ок",
+  "delta": -2.1828869908193305,
+  "files": [
+   {
+    "file": "entity/infected_illusioner_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 1.0,
+    "file_gain_db": 0.6993149526016433
+   }
+  ]
+ },
+ {
+  "mob": "illusioner",
+  "role": "infected.attack",
+  "event": "entity.infected_illusioner.attack",
+  "vanilla": null,
+  "used": false,
+  "mod": -19.32557846650059,
+  "van": null,
+  "target": -18.97309591860199,
+  "d": null,
+  "v_json": 1.1262938404823686,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.35248254789859956,
+  "files": [
+   {
+    "file": "entity/infected_illusioner_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 1.033034180679415
+   }
+  ]
+ },
+ {
+  "mob": "illusioner",
+  "role": "infected.hurt",
+  "event": "entity.infected_illusioner.hurt",
+  "vanilla": "entity.illusioner.hurt",
+  "used": false,
+  "mod": -21.567757097104597,
+  "van": -22.5628222815987,
+  "target": -22.5628222815987,
+  "d": 0.9950651844941021,
+  "v_json": 0.8917574387638147,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 0.9950651844941021,
+  "files": [
+   {
+    "file": "entity/infected_illusioner_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 0.8917574387638147,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "illusioner",
+  "role": "infected.death",
+  "event": "entity.infected_illusioner.death",
+  "vanilla": "entity.illusioner.death",
+  "used": false,
+  "mod": -17.618282936011944,
+  "van": -19.30547281793299,
+  "target": -19.30547281793299,
+  "d": 1.6871898819210465,
+  "v_json": 0.8234562039811698,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 1.6871898819210465,
+  "files": [
+   {
+    "file": "entity/infected_illusioner_death_01.ogg",
+    "v": 1.0,
+    "v_new": 0.8234562039811698,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "bogged",
+  "role": "infected.ambient",
+  "event": "entity.infected_bogged.ambient",
+  "vanilla": "entity.stray.ambient",
+  "used": false,
+  "mod": -24.91725390789652,
+  "van": -33.55180301223899,
+  "target": -33.5,
+  "d": 8.634549104342472,
+  "v_json": 0.2978191929310363,
+  "v_now": 0.8,
+  "action": "v_json",
+  "delta": 8.58274609210348,
+  "files": [
+   {
+    "file": "entity/infected_bogged_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 0.2978191929310363,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "bogged",
+  "role": "infected.attack",
+  "event": "entity.infected_bogged.attack",
+  "vanilla": null,
+  "used": false,
+  "mod": -17.79325460130465,
+  "van": null,
+  "target": -18.292544285821176,
+  "d": null,
+  "v_json": 0.9441380829401498,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 0.4992896845165262,
+  "files": [
+   {
+    "file": "entity/infected_bogged_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 0.9441380829401498,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "bogged",
+  "role": "infected.hurt",
+  "event": "entity.infected_bogged.hurt",
+  "vanilla": "entity.stray.hurt",
+  "used": false,
+  "mod": -20.727701691074365,
+  "van": -21.653160718403484,
+  "target": -21.653160718403484,
+  "d": 0.9254590273291186,
+  "v_json": 0.8989324305396749,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 0.9254590273291186,
+  "files": [
+   {
+    "file": "entity/infected_bogged_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 0.8989324305396749,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "bogged",
+  "role": "infected.death",
+  "event": "entity.infected_bogged.death",
+  "vanilla": "entity.stray.death",
+  "used": false,
+  "mod": -18.579082256481207,
+  "van": -19.896860177558604,
+  "target": -19.896860177558604,
+  "d": 1.317777921077397,
+  "v_json": 0.859233307860141,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 1.317777921077397,
+  "files": [
+   {
+    "file": "entity/infected_bogged_death_01.ogg",
+    "v": 1.0,
+    "v_new": 0.859233307860141,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "breeze",
+  "role": "infected.ambient",
+  "event": "entity.infected_breeze.ambient",
+  "vanilla": null,
+  "used": false,
+  "mod": -24.438661204393256,
+  "van": null,
+  "target": -24.141967186113266,
+  "d": null,
+  "v_json": 0.827798600635825,
+  "v_now": 0.8,
+  "action": "ок",
+  "delta": -0.29669401827998954,
+  "files": [
+   {
+    "file": "entity/infected_breeze_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 0.827798600635825,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "breeze",
+  "role": "infected.attack",
+  "event": "entity.infected_breeze.attack",
+  "vanilla": null,
+  "used": false,
+  "mod": -17.637512163553286,
+  "van": null,
+  "target": -18.292544285821172,
+  "d": null,
+  "v_json": 0.9273600735225501,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 0.6550321222678868,
+  "files": [
+   {
+    "file": "entity/infected_breeze_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 0.9273600735225501,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "breeze",
+  "role": "infected.hurt",
+  "event": "entity.infected_breeze.hurt",
+  "vanilla": null,
+  "used": false,
+  "mod": -20.57830427417071,
+  "van": null,
+  "target": -21.653160718403484,
+  "d": null,
+  "v_json": 0.8836029920127072,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 1.0748564442327755,
+  "files": [
+   {
+    "file": "entity/infected_breeze_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 0.8836029920127072,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "breeze",
+  "role": "infected.death",
+  "event": "entity.infected_breeze.death",
+  "vanilla": null,
+  "used": false,
+  "mod": -17.10776722970399,
+  "van": null,
+  "target": -19.305472817932987,
+  "d": null,
+  "v_json": 0.7764521924297476,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 2.1977055882289953,
+  "files": [
+   {
+    "file": "entity/infected_breeze_death_01.ogg",
+    "v": 1.0,
+    "v_new": 0.7764521924297476,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "creaking",
+  "role": "infected.ambient",
+  "event": "entity.infected_creaking.ambient",
+  "vanilla": null,
+  "used": false,
+  "mod": -25.48816595333547,
+  "van": null,
+  "target": -24.141967186113266,
+  "d": null,
+  "v_json": 0.9341140951800514,
+  "v_now": 0.8,
+  "action": "ок",
+  "delta": -1.346198767222205,
+  "files": [
+   {
+    "file": "entity/infected_creaking_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 0.9341140951800514,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "creaking",
+  "role": "infected.attack",
+  "event": "entity.infected_creaking.attack",
+  "vanilla": null,
+  "used": false,
+  "mod": -20.062043009417483,
+  "van": null,
+  "target": -19.49001273885831,
+  "d": null,
+  "v_json": 1.225956148771483,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.5720302705591713,
+  "files": [
+   {
+    "file": "entity/infected_creaking_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 1.769498723596306
+   }
+  ]
+ },
+ {
+  "mob": "creaking",
+  "role": "infected.hurt",
+  "event": "entity.infected_creaking.hurt",
+  "vanilla": null,
+  "used": false,
+  "mod": -20.673614839940296,
+  "van": null,
+  "target": -21.653160718403484,
+  "d": null,
+  "v_json": 0.8933521893536682,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 0.9795458784631883,
+  "files": [
+   {
+    "file": "entity/infected_creaking_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 0.8933521893536682,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "creaking",
+  "role": "infected.death",
+  "event": "entity.infected_creaking.death",
+  "vanilla": null,
+  "used": false,
+  "mod": -19.15002036267595,
+  "van": null,
+  "target": -19.30547281793299,
+  "d": null,
+  "v_json": 0.9822620770701587,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 0.15545245525704132,
+  "files": [
+   {
+    "file": "entity/infected_creaking_death_01.ogg",
+    "v": 1.0,
+    "v_new": 0.9822620770701587,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "warden",
+  "role": "infected.ambient",
+  "event": "entity.infected_warden.ambient",
+  "vanilla": "entity.warden.ambient",
+  "used": false,
+  "mod": -24.937770895736087,
+  "van": -21.90364550401966,
+  "target": -22.627378257816805,
+  "d": -3.034125391716426,
+  "v_json": 1.134478465477166,
+  "v_now": 0.8,
+  "action": "ок",
+  "delta": -2.310392637919282,
+  "files": [
+   {
+    "file": "entity/infected_warden_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 1.0,
+    "file_gain_db": 1.0959251315552974
+   }
+  ]
+ },
+ {
+  "mob": "warden",
+  "role": "infected.attack",
+  "event": "entity.infected_warden.attack",
+  "vanilla": "entity.warden.roar",
+  "used": false,
+  "mod": -19.500434621938364,
+  "van": -15.196571442187892,
+  "target": -18.329511193993213,
+  "d": -4.303863179750472,
+  "v_json": 1.6413196124100686,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -1.1709234279451515,
+  "files": [
+   {
+    "file": "entity/infected_warden_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 4.303863179750476
+   }
+  ]
+ },
+ {
+  "mob": "warden",
+  "role": "infected.hurt",
+  "event": "entity.infected_warden.hurt",
+  "vanilla": "entity.warden.hurt",
+  "used": false,
+  "mod": -20.60302263639846,
+  "van": -16.210324121262612,
+  "target": -19.414736079544916,
+  "d": -4.392698515135848,
+  "v_json": 1.6581924207971224,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -1.1882865568535443,
+  "files": [
+   {
+    "file": "entity/infected_warden_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 4.392698515135847
+   }
+  ]
+ },
+ {
+  "mob": "warden",
+  "role": "infected.death",
+  "event": "entity.infected_warden.death",
+  "vanilla": "entity.warden.death",
+  "used": false,
+  "mod": -18.400773543659167,
+  "van": -18.22607233778921,
+  "target": -18.337126496489958,
+  "d": -0.1747012058699582,
+  "v_json": 1.020316853372039,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.06364704716920855,
+  "files": [
+   {
+    "file": "entity/infected_warden_death_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 0.17470120586996246
+   }
+  ]
+ },
+ {
+  "mob": "wither",
+  "role": "infected.ambient",
+  "event": "entity.infected_wither.ambient",
+  "vanilla": "entity.wither.ambient",
+  "used": false,
+  "mod": -24.37075378713771,
+  "van": -13.470945844643753,
+  "target": -21.236545866742237,
+  "d": -10.899807942493956,
+  "v_json": 1.665818482547695,
+  "v_now": 0.8,
+  "action": "файл +4.4 дБ",
+  "delta": -3.134207920395472,
+  "files": [
+   {
+    "file": "entity/infected_wither_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 1.0,
+    "file_gain_db": 4.43255352697658
+   }
+  ]
+ },
+ {
+  "mob": "wither",
+  "role": "infected.attack",
+  "event": "entity.infected_wither.attack",
+  "vanilla": null,
+  "used": false,
+  "mod": -18.6311797062311,
+  "van": null,
+  "target": -18.50937055183678,
+  "d": null,
+  "v_json": 1.0397568040515406,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.12180915439432027,
+  "files": [
+   {
+    "file": "entity/infected_wither_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 0.3386354204099256
+   }
+  ]
+ },
+ {
+  "mob": "wither",
+  "role": "infected.hurt",
+  "event": "entity.infected_wither.hurt",
+  "vanilla": "entity.wither.hurt",
+  "used": false,
+  "mod": -20.502526805852714,
+  "van": -13.816217678065936,
+  "target": -19.293065055662986,
+  "d": -6.686309127786778,
+  "v_json": 1.6792924688254205,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -1.2094617501897282,
+  "files": [
+   {
+    "file": "entity/infected_wither_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 4.502526805852714
+   }
+  ]
+ },
+ {
+  "mob": "wither",
+  "role": "infected.death",
+  "event": "entity.infected_wither.death",
+  "vanilla": "entity.wither.death",
+  "used": false,
+  "mod": -17.641731151015907,
+  "van": -11.497629757789367,
+  "target": -16.718843413389965,
+  "d": -6.14410139322654,
+  "v_json": 1.4357755637045622,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.9228877376259419,
+  "files": [
+   {
+    "file": "entity/infected_wither_death_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 3.141731151015908
+   }
+  ]
+ },
+ {
+  "mob": "zombie_villager",
+  "role": "infected.ambient",
+  "event": "entity.infected_zombie_villager.ambient",
+  "vanilla": "entity.zombie_villager.ambient",
+  "used": false,
+  "mod": -26.84127189951252,
+  "van": -24.577339708872206,
+  "target": -24.785786826725417,
+  "d": -2.2639321906403147,
+  "v_json": 1.0382133201506323,
+  "v_now": 0.8,
+  "action": "ок",
+  "delta": -2.0554850727871035,
+  "files": [
+   {
+    "file": "entity/infected_zombie_villager_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 1.0,
+    "file_gain_db": 0.32573193047918625
+   }
+  ]
+ },
+ {
+  "mob": "zombie_villager",
+  "role": "infected.attack",
+  "event": "entity.infected_zombie_villager.attack",
+  "vanilla": null,
+  "used": false,
+  "mod": -19.85497234956446,
+  "van": null,
+  "target": -19.34225452724421,
+  "d": null,
+  "v_json": 1.1970751163173259,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": -0.5127178223202478,
+  "files": [
+   {
+    "file": "entity/infected_zombie_villager_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 1.5624280637432837
+   }
+  ]
+ },
+ {
+  "mob": "zombie_villager",
+  "role": "infected.hurt",
+  "event": "entity.infected_zombie_villager.hurt",
+  "vanilla": "entity.zombie_villager.hurt",
+  "used": false,
+  "mod": -22.674714938261612,
+  "van": -23.01467105908899,
+  "target": -23.01467105908899,
+  "d": 0.33995612082737736,
+  "v_json": 0.9616171362461862,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 0.33995612082737736,
+  "files": [
+   {
+    "file": "entity/infected_zombie_villager_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 0.9616171362461862,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "zombie_villager",
+  "role": "infected.death",
+  "event": "entity.infected_zombie_villager.death",
+  "vanilla": "entity.zombie_villager.death",
+  "used": false,
+  "mod": -19.392599233101226,
+  "van": -21.72859923360683,
+  "target": -21.72859923360683,
+  "d": 2.336000000505603,
+  "v_json": 0.7641876239189845,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 2.336000000505603,
+  "files": [
+   {
+    "file": "entity/infected_zombie_villager_death_01.ogg",
+    "v": 1.0,
+    "v_new": 0.7641876239189845,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "elder_guardian",
+  "role": "infected.ambient",
+  "event": "entity.infected_elder_guardian.ambient",
+  "vanilla": "entity.elder_guardian.ambient",
+  "used": false,
+  "mod": -25.05776002672202,
+  "van": -19.25480679970327,
+  "target": -22.037662300084396,
+  "d": -5.802953227018747,
+  "v_json": 1.5604061321174998,
+  "v_now": 0.8,
+  "action": "файл +3.9 дБ",
+  "delta": -3.0200977266376228,
+  "files": [
+   {
+    "file": "entity/infected_elder_guardian_ambient_01.ogg",
+    "v": 0.8,
+    "v_new": 1.0,
+    "file_gain_db": 3.864752966857619
+   }
+  ]
+ },
+ {
+  "mob": "elder_guardian",
+  "role": "infected.attack",
+  "event": "entity.infected_elder_guardian.attack",
+  "vanilla": null,
+  "used": false,
+  "mod": -18.23382101150119,
+  "van": null,
+  "target": -18.292544285821176,
+  "d": null,
+  "v_json": 0.9932620357642808,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 0.058723274319987695,
+  "files": [
+   {
+    "file": "entity/infected_elder_guardian_attack_01.ogg",
+    "v": 1.0,
+    "v_new": 0.9932620357642808,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "elder_guardian",
+  "role": "infected.hurt",
+  "event": "entity.infected_elder_guardian.hurt",
+  "vanilla": "entity.elder_guardian.hurt",
+  "used": false,
+  "mod": -20.446475424415844,
+  "van": -20.945980353893212,
+  "target": -20.945980353893212,
+  "d": 0.4995049294773679,
+  "v_json": 0.9441146865518497,
+  "v_now": 1.0,
+  "action": "ок",
+  "delta": 0.4995049294773679,
+  "files": [
+   {
+    "file": "entity/infected_elder_guardian_hurt_01.ogg",
+    "v": 1.0,
+    "v_new": 0.9441146865518497,
+    "file_gain_db": 0.0
+   }
+  ]
+ },
+ {
+  "mob": "elder_guardian",
+  "role": "infected.death",
+  "event": "entity.infected_elder_guardian.death",
+  "vanilla": "entity.elder_guardian.death",
+  "used": false,
+  "mod": -18.73032144478574,
+  "van": -22.782951720902055,
+  "target": -22.782951720902055,
+  "d": 4.052630276116314,
+  "v_json": 0.6271457538647979,
+  "v_now": 1.0,
+  "action": "v_json",
+  "delta": 4.052630276116314,
+  "files": [
+   {
+    "file": "entity/infected_elder_guardian_death_01.ogg",
+    "v": 1.0,
+    "v_new": 0.6271457538647979,
+    "file_gain_db": 0.0
+   }
+  ]
+ }
+]

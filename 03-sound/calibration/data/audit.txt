@@ -1,0 +1,122 @@
+констант ModSounds: 213
+событий в sounds.json: 213 | событий с call-sites: 108
+call-sites по режимам: {'positional': 81, 'client_positional': 2, 'reference': 61, 'bed_loop': 1, 'getter': 29, 'entity_getter': 3}
+событий без упоминания в коде: 105
+   entity.infected_blaze.ambient, entity.infected_blaze.attack, entity.infected_blaze.death, entity.infected_blaze.hurt, entity.infected_bogged.ambient, entity.infected_bogged.attack, entity.infected_bogged.death, entity.infected_bogged.hurt, entity.infected_breeze.ambient, entity.infected_breeze.attack, entity.infected_breeze.death, entity.infected_breeze.hurt, entity.infected_cave_spider.ambient, entity.infected_cave_spider.attack, entity.infected_cave_spider.death, entity.infected_cave_spider.hurt, entity.infected_creaking.ambient, entity.infected_creaking.attack, entity.infected_creaking.death, entity.infected_creaking.hurt, entity.infected_drowned.ambient, entity.infected_drowned.attack, entity.infected_drowned.death, entity.infected_drowned.hurt, entity.infected_elder_guardian.ambient, entity.infected_elder_guardian.attack, entity.infected_elder_guardian.death, entity.infected_elder_guardian.hurt, entity.infected_endermite.ambient, entity.infected_endermite.attack, entity.infected_endermite.death, entity.infected_endermite.hurt, entity.infected_ghast.ambient, entity.infected_ghast.attack, entity.infected_ghast.death, entity.infected_ghast.hurt, entity.infected_guardian.ambient, entity.infected_guardian.attack, entity.infected_guardian.death, entity.infected_guardian.hurt, entity.infected_hoglin.ambient, entity.infected_hoglin.attack, entity.infected_hoglin.death, entity.infected_hoglin.hurt, entity.infected_husk.ambient, entity.infected_husk.attack, entity.infected_husk.death, entity.infected_husk.hurt, entity.infected_illusioner.ambient, entity.infected_illusioner.attack, entity.infected_illusioner.death, entity.infected_illusioner.hurt, entity.infected_magma_cube.ambient, entity.infected_magma_cube.attack, entity.infected_magma_cube.death, entity.infected_magma_cube.hurt, entity.infected_phantom.ambient, entity.infected_phantom.attack, entity.infected_phantom.death, entity.infected_phantom.hurt, entity.infected_piglin.ambient, entity.infected_piglin.attack, entity.infected_piglin.death, entity.infected_piglin.hurt, entity.infected_piglin_brute.ambient, entity.infected_piglin_brute.attack, entity.infected_piglin_brute.death, entity.infected_piglin_brute.hurt, entity.infected_shulker.ambient, entity.infected_shulker.attack, entity.infected_shulker.death, entity.infected_shulker.hurt, entity.infected_silverfish.ambient, entity.infected_silverfish.attack, entity.infected_silverfish.death, entity.infected_silverfish.hurt, entity.infected_stray.ambient, entity.infected_stray.attack, entity.infected_stray.death, entity.infected_stray.hurt, entity.infected_vex.ambient, entity.infected_vex.attack, entity.infected_vex.death, entity.infected_vex.hurt, entity.infected_warden.ambient, entity.infected_warden.attack, entity.infected_warden.death, entity.infected_warden.hurt, entity.infected_wither.ambient, entity.infected_wither.attack, entity.infected_wither.death, entity.infected_wither.hurt, entity.infected_wither_skeleton.ambient, entity.infected_wither_skeleton.attack, entity.infected_wither_skeleton.death, entity.infected_wither_skeleton.hurt, entity.infected_zoglin.ambient, entity.infected_zoglin.attack, entity.infected_zoglin.death, entity.infected_zoglin.hurt, entity.infected_zombie_villager.ambient, entity.infected_zombie_villager.attack, entity.infected_zombie_villager.death, entity.infected_zombie_villager.hurt, flamethrower_fire
+события с объёмом кода ≠ 1.0: {1.2: 3, 2.0: 1, 0.8: 2, 1.1: 3}
+   amalgam_roar                             v_code=1.2 exprs=['1.0F', '1.2F'] modes=['positional', 'reference']
+   phantom_whisper                          v_code=2.0 exprs=['0.9F', '1.0F', '2.0F', 'volume'] modes=['client_positional', 'getter', 'positional', 'reference']
+   synapse_shock                            v_code=0.8 exprs=['0.8F'] modes=['positional']
+   hive.spread                              v_code=0.8 exprs=['0.65F', '0.6F', '0.8F'] modes=['positional']
+   acid_splash                              v_code=1.2 exprs=['1.0F', '1.2F', '1F'] modes=['positional']
+   hive.spawn_alert                         v_code=1.1 exprs=['0.9F', '1.0F', '1.1F'] modes=['positional']
+   hive.alarm                               v_code=1.1 exprs=['0.9F', '1.0F', '1.1F'] modes=['positional']
+   hive.pulse                               v_code=1.1 exprs=['0.7F', '1.1F'] modes=['positional', 'reference']
+   entity.infected_enderman.ambient         v_code=1.2 exprs=['1.2F'] modes=['positional', 'reference']
+записи sounds.json с volume ≠ 1.0: 66
+   hive.detail_flow                         detail_flow_01.ogg                   v=2.44
+   hive.spawn_idle                          hive_spawn_idle_01.ogg               v=2.26
+   hive.spread                              hive_spread_01_creep.ogg             v=1.92
+   combat.flesh_hit                         combat_flesh_hit_03.ogg              v=1.73
+   hive.spread                              hive_spread_03_swell.ogg             v=1.70
+   hive.spread                              hive_spread_02_pulse.ogg             v=1.34
+   combat.flesh_hit                         combat_flesh_hit_02.ogg              v=1.27
+   flesh_amalgam_death                      flesh_amalgam_death_01.ogg           v=1.10
+   amalgamation_fuse                        amalgamation_fuse.ogg                v=1.10
+   combat.flesh_hit                         combat_flesh_hit_01.ogg              v=0.99
+   digestor_churn                           digestor_churn.ogg                   v=0.90
+   amalgam_step                             flesh_amalgam_step_02.ogg            v=0.90
+   amalgam_step                             flesh_amalgam_step_01.ogg            v=0.90
+   entity.infected_zombie_villager.ambient  infected_zombie_villager_ambient_01.ogg v=0.80
+   entity.infected_zoglin.ambient           infected_zoglin_ambient_01.ogg       v=0.80
+   entity.infected_wither_skeleton.ambient  infected_wither_skeleton_ambient_01.ogg v=0.80
+   entity.infected_wither.ambient           infected_wither_ambient_01.ogg       v=0.80
+   entity.infected_witch.ambient            infected_witch_ambient_01.ogg        v=0.80
+   entity.infected_warden.ambient           infected_warden_ambient_01.ogg       v=0.80
+   entity.infected_vindicator.ambient       infected_vindicator_ambient_01.ogg   v=0.80
+   entity.infected_vex.ambient              infected_vex_ambient_01.ogg          v=0.80
+   entity.infected_stray.ambient            infected_stray_ambient_01.ogg        v=0.80
+   entity.infected_slime.ambient            infected_slime_ambient_01.ogg        v=0.80
+   entity.infected_silverfish.ambient       infected_silverfish_ambient_01.ogg   v=0.80
+   entity.infected_shulker.ambient          infected_shulker_ambient_01.ogg      v=0.80
+   entity.infected_ravager.ambient          infected_ravager_ambient_01.ogg      v=0.80
+   entity.infected_pillager.ambient         infected_pillager_ambient_01.ogg     v=0.80
+   entity.infected_piglin_brute.ambient     infected_piglin_brute_ambient_01.ogg v=0.80
+   entity.infected_piglin.ambient           infected_piglin_ambient_01.ogg       v=0.80
+   entity.infected_phantom.ambient          infected_phantom_ambient_01.ogg      v=0.80
+   entity.infected_magma_cube.ambient       infected_magma_cube_ambient_01.ogg   v=0.80
+   entity.infected_illusioner.ambient       infected_illusioner_ambient_01.ogg   v=0.80
+   entity.infected_husk.ambient             infected_husk_ambient_01.ogg         v=0.80
+   entity.infected_hoglin.ambient           infected_hoglin_ambient_01.ogg       v=0.80
+   entity.infected_guardian.ambient         infected_guardian_ambient_01.ogg     v=0.80
+   entity.infected_ghast.ambient            infected_ghast_ambient_01.ogg        v=0.80
+   entity.infected_evoker.ambient           infected_evoker_ambient_01.ogg       v=0.80
+   entity.infected_endermite.ambient        infected_endermite_ambient_01.ogg    v=0.80
+   entity.infected_enderman.ambient         infected_enderman_ambient_01.ogg     v=0.80
+   entity.infected_elder_guardian.ambient   infected_elder_guardian_ambient_01.ogg v=0.80
+   entity.infected_drowned.ambient          infected_drowned_ambient_01.ogg      v=0.80
+   entity.infected_creaking.ambient         infected_creaking_ambient_01.ogg     v=0.80
+   entity.infected_cave_spider.ambient      infected_cave_spider_ambient_01.ogg  v=0.80
+   entity.infected_breeze.ambient           infected_breeze_ambient_01.ogg       v=0.80
+   entity.infected_bogged.ambient           infected_bogged_ambient_01.ogg       v=0.80
+   entity.infected_blaze.ambient            infected_blaze_ambient_01.ogg        v=0.80
+   entity.dart.hit                          dart_hit.ogg                         v=0.80
+   hive.spawn_attack                        hive_spawn_attack_04.ogg             v=0.70
+   hive.spawn_attack                        hive_spawn_attack_03.ogg             v=0.70
+   hive.spawn_attack                        hive_spawn_attack_02.ogg             v=0.70
+   hive.spawn_attack                        hive_spawn_attack_01.ogg             v=0.70
+   hive.zone_stinger_release                zone_stinger_release.ogg             v=0.65
+   hive.zone_stinger_intensify              zone_stinger_intensify.ogg           v=0.65
+   hive.zone_stinger_deep                   zone_stinger_deep.ogg                v=0.65
+   hive.ambient_threshold                   amb_threshold.ogg                    v=0.45
+   hive.ambient_surface                     amb_surface.ogg                      v=0.45
+   hive.ambient_deep                        amb_deep.ogg                         v=0.45
+   hive.ambient_core                        amb_core.ogg                         v=0.45
+   hive.ambient                             hive_ambient_03.ogg                  v=0.45
+   hive.ambient                             hive_ambient_02.ogg                  v=0.45
+   hive.ambient                             hive_ambient_01.ogg                  v=0.45
+   hive.amalgam_breath                      amalgam_breath_02.ogg                v=0.35
+   hive.amalgam_breath                      amalgam_breath_01.ogg                v=0.35
+   hive.ambient_close                       hive_ambient_close_02.ogg            v=0.25
+   hive.ambient_close                       hive_ambient_close_01.ogg            v=0.25
+   hive.amalgam_breath                      flesh_amalgam_ambient.ogg            v=0.25
+записи с pitch ≠ 1.0: 36
+   combat.dismember                         dismember_05.ogg                     pitch=1.15
+   combat.armor_deflect                     combat_deflect_05_parry.ogg          pitch=1.15
+   hive.spread                              hive_spread_03_swell.ogg             pitch=1.1
+   hive.block_place                         hive_block_place_03_wet.ogg          pitch=1.1
+   hive.block_break                         hive_block_break_03_crunch.ogg       pitch=1.1
+   flesh_block_step                         flesh_block_step_03.ogg              pitch=1.1
+   combat.flesh_hit_deep                    combat_flesh_hit_deep_03_blast.ogg   pitch=1.1
+   combat.flesh_hit                         combat_flesh_hit_03.ogg              pitch=1.1
+   combat.block_stab                        combat_stab_03_shield.ogg            pitch=1.1
+   combat.dismember                         dismember_04.ogg                     pitch=1.08
+   combat.armor_deflect                     combat_deflect_04_glance.ogg         pitch=1.08
+   hive.spawn_attack                        hive_spawn_attack_04.ogg             pitch=1.06
+   hive.detail_flow                         detail_flow_02.ogg                   pitch=1.05
+   amalgam_step                             flesh_amalgam_step_02.ogg            pitch=1.05
+   amalgam_smash                            flesh_amalgam_smash_02.ogg           pitch=1.05
+   hive.spawn_attack                        hive_spawn_attack_03.ogg             pitch=1.02
+   hive.spawn_attack                        hive_spawn_attack_02.ogg             pitch=0.98
+   hive.detail_flow                         detail_flow_01.ogg                   pitch=0.95
+   amalgam_step                             flesh_amalgam_step_01.ogg            pitch=0.95
+   amalgam_smash                            flesh_amalgam_smash_01.ogg           pitch=0.95
+   hive.spawn_attack                        hive_spawn_attack_01.ogg             pitch=0.94
+   combat.dismember                         dismember_02.ogg                     pitch=0.92
+   combat.armor_deflect                     combat_deflect_02_bone.ogg           pitch=0.92
+   hive.spread                              hive_spread_01_creep.ogg             pitch=0.9
+   hive.block_place                         hive_block_place_01_soft.ogg         pitch=0.9
+   hive.block_break                         hive_block_break_01_tear.ogg         pitch=0.9
+   hive.alarm                               hive_alarm.ogg                       pitch=0.9
+   flesh_block_step                         flesh_block_step_01.ogg              pitch=0.9
+   creeper_rupture                          creeper_rupture.ogg                  pitch=0.9
+   combat.flesh_hit_deep                    combat_flesh_hit_deep_01_axe.ogg     pitch=0.9
+   combat.flesh_hit                         combat_flesh_hit_01.ogg              pitch=0.9
+   combat.block_stab                        combat_stab_01_bone.ogg              pitch=0.9
+   combat.dismember                         dismember_01.ogg                     pitch=0.85
+   combat.armor_deflect                     combat_deflect_01_chitin.ogg         pitch=0.85
+   amalgam_roar                             flesh_amalgam_roar_02.ogg            pitch=0.75
+   amalgam_roar                             flesh_amalgam_roar_01.ogg            pitch=0.75
+stream: ['block.synapse_node.pulse', 'entity.incubation_cyst.ambient', 'heartbeat_loop', 'hive.ambient', 'hive.ambient_close', 'hive.ambient_core', 'hive.ambient_deep', 'hive.ambient_surface', 'hive.ambient_threshold', 'item.purifier.loop']
+subtitle: 213 | replace: 0
+веса (weight ≠ 1): []
