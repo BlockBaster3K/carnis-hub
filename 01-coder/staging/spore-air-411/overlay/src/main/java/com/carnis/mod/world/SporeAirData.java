@@ -28,10 +28,10 @@ public final class SporeAirData extends SavedData {
         long pending;
     }
     private static final class Search {
-        final long origin;
+        final long origin, revision;
         final ArrayDeque<Long> frontier = new ArrayDeque<>();
         final Set<Long> visited = new HashSet<>();
-        Search(long origin) { this.origin = origin; frontier.add(origin); visited.add(origin); }
+        Search(long origin, long revision) { this.origin = origin; this.revision = revision; frontier.add(origin); visited.add(origin); }
     }
     private final Map<Long, Entry> entries = new HashMap<>();
     private final ArrayList<Set<Long>> loadedBuckets = new ArrayList<>(120);
@@ -39,6 +39,8 @@ public final class SporeAirData extends SavedData {
     private final Set<Long> queuedRules = new HashSet<>(), queuedOutgoing = new HashSet<>();
     private final Map<Long, Long> retryAfter = new HashMap<>();
     private Search search;
+    // A suspended search must not follow a stale path after loading, unloading or saturation changes.
+    private long connectivityRevision;
 
     public SporeAirData() { for (int i = 0; i < 120; i++) loadedBuckets.add(new HashSet<>()); }
     public static SporeAirData get(ServerLevel level) {
@@ -75,8 +77,8 @@ public final class SporeAirData extends SavedData {
         if (level.getChunkSource().getChunkNow(ChunkPos.getX(key), ChunkPos.getZ(key)) != null)
             loadedBuckets.get(bucket(key)).add(key);
     }
-    public void chunkLoaded(long key) { if (entries.containsKey(key)) loadedBuckets.get(bucket(key)).add(key); }
-    public void chunkUnloaded(long key) { loadedBuckets.get(bucket(key)).remove(key); }
+    public void chunkLoaded(long key) { connectivityRevision++; if (entries.containsKey(key)) loadedBuckets.get(bucket(key)).add(key); }
+    public void chunkUnloaded(long key) { connectivityRevision++; loadedBuckets.get(bucket(key)).remove(key); }
     public int amount(BlockPos pos) { Entry e = entries.get(key(pos)); return e == null ? 0 : e.amount; }
     private void queueRules(long key) { if (queuedRules.add(key)) rules.addLast(key); }
     private void queueOutgoing(long key) {
@@ -90,6 +92,7 @@ public final class SporeAirData extends SavedData {
         if (amount <= 0) return;
         Entry e = entry(level, key); int before = e.amount;
         int accepted = Math.min(amount, MAX - before); e.amount += accepted;
+        if (before < MAX && e.amount == MAX) connectivityRevision++;
         for (int i = 0; i < THRESHOLDS.length; i++) {
             if (before < THRESHOLDS[i] && e.amount >= THRESHOLDS[i]) e.rules |= 1 << i;
         }
@@ -115,6 +118,7 @@ public final class SporeAirData extends SavedData {
                     int[] dir = DIRECTIONS[(rotation + i) % 4]; long other = neighbour(key, dir[0], dir[1]);
                     Entry target = entries.get(other); int otherAmount = target == null ? 0 : target.amount;
                     if (otherAmount < NEIGHBOUR_MINIMUM[index]) {
+                        if (e.amount == MAX) connectivityRevision++;
                         e.amount -= TRANSFER;
                         add(level, other, TRANSFER);
                     }
@@ -141,13 +145,13 @@ public final class SporeAirData extends SavedData {
                     int moved = (int)Math.min(e.pending, Math.min(10L, (long)MAX - e.amount));
                     e.pending -= moved; add(level, origin, moved); setDirty();
                     if (e.pending > 0) queueOutgoing(origin);
-                } else search = new Search(origin);
+                } else search = new Search(origin, connectivityRevision);
             }
         }
         if (search == null) return;
         Entry origin = entries.get(search.origin);
         if (origin == null || origin.pending == 0) { search = null; return; }
-        if (origin.rules != 0 || origin.amount < MAX
+        if (search.revision != connectivityRevision || origin.rules != 0 || origin.amount < MAX
                 || level.getChunkSource().getChunkNow(ChunkPos.getX(search.origin), ChunkPos.getZ(search.origin)) == null) {
             long from = search.origin; search = null; queueOutgoing(from); return;
         }
@@ -180,7 +184,10 @@ public final class SporeAirData extends SavedData {
         if (e == null) return;
         LevelChunk chunk = level.getChunkSource().getChunkNow(ChunkPos.getX(key), ChunkPos.getZ(key));
         if (chunk == null) { loadedBuckets.get(bucket(key)).remove(key); return; }
-        if (!hasSource(chunk) && e.amount > 0) { e.amount = Math.max(0, e.amount - 5); setDirty(); }
+        if (!hasSource(chunk) && e.amount > 0) {
+            if (e.amount == MAX) connectivityRevision++;
+            e.amount = Math.max(0, e.amount - 5); setDirty();
+        }
         if (e.amount == 0 && e.pending == 0 && e.rules == 0) {
             entries.remove(key); loadedBuckets.get(bucket(key)).remove(key); retryAfter.remove(key); setDirty();
         }

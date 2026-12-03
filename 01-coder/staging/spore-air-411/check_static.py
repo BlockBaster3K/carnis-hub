@@ -14,7 +14,7 @@ events = (mod/'event/SporeAirEvents.java').read_text()
 bloomer = (mod/'block/entity/SporeBloomerBlockEntity.java').read_text()
 sprout = (mod/'block/entity/SporeSproutBlockEntity.java').read_text()
 for t in ('MAX = 1000, TRANSFER = 50, WORK_BUDGET = 64', '{500, 750, 1000}', '{250, 500, 750}',
-          'getChunkNow(', 'visited.add(next)', 'Math.min(10L', 'e.amount - 5', 'hasSource(chunk)',
+          'getChunkNow(', 'visited.add(next)', 'search.revision != connectivityRevision', 'Math.min(10L', 'e.amount - 5', 'hasSource(chunk)',
           'value.putLong("Pending", e.pending)', 'value.putInt("Rules", e.rules)', 'retryAfter.put(from, now + 120L)'):
     assert t in data,t
 for t in ('event.getLevel() instanceof ServerLevel', 'event.phase == TickEvent.Phase.END',

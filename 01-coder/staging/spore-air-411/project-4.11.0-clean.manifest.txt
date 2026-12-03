@@ -497,7 +497,7 @@ fb4a94d4e4ee9378e244d3c781763f3ba5964ffd3ddd9767a7e7c72c02ef8071  src/main/java/
 1dc68922782d43fb88db8a10aca5af0126766c46324355c90ca8a3fed2494911  src/main/java/com/carnis/mod/world/ModPlacedFeatures.java
 639301f23c93f5ee17ebecc1c5fee4c31bdb0498368fae216192011e2cbbff2a  src/main/java/com/carnis/mod/world/OrganRecoveryCooldown.java
 2d605b21542ed7559df5783337a1c3a4ce370065ad3e2d89c36b5728b2ab8ee0  src/main/java/com/carnis/mod/world/SkystalkerBirths.java
-c222b7af90d5a05727293a2b1f6fc0fc7ed31654c29200f978327e91ef0d4729  src/main/java/com/carnis/mod/world/SporeAirData.java
+ace4d92036454dd02dd24d4140bd4e9019a609515b204cc24b8ff6c52aa3ea06  src/main/java/com/carnis/mod/world/SporeAirData.java
 ae52a2ed83c1effd5b988e6d7f75d3a955ac977beb6ef332990ae22ce43315dc  src/main/java/com/carnis/mod/world/SubstratePlacer.java
 5d992282165a0603361cbdee5a2df3e6aa8ebf678854a7d43a03c5b2376be89a  src/main/java/com/carnis/mod/world/feature/FleshNestFeature.java
 e8643f1e98fff8709a091789f6e7e47f48221aa5a0d30650bff002e83d5a1c14  src/main/java/com/carnis/mod/world/feature/FleshVeneerFeature.java
