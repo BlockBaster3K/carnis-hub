@@ -82,19 +82,21 @@ def zombie_idle(m, T=3.0):
     return b
 
 def zombie_walk(m, T=1.0):
+    # ANIM-FIX: амплитуды как у ванильного гуманоидного шага (ноги ~±40°, руки ~±30°),
+    # прежние ±24°/±20° давали «зажатую» походку. Фаза/противовес сохранены.
     b = {}
-    put(b, m['legR'], 'rotation', kf(lambda t: [-24*sw(t,T), 0, 0], T))
-    put(b, m['legL'], 'rotation', kf(lambda t: [24*sw(t,T), 0, 0], T))
+    put(b, m['legR'], 'rotation', kf(lambda t: [-40*sw(t,T), 0, 0], T))
+    put(b, m['legL'], 'rotation', kf(lambda t: [40*sw(t,T), 0, 0], T))
     put(b, m['body'], 'rotation', kf(lambda t: [3.5, 1.5*sw(t,T), 2.0*sw(t,T,1,0.5)], T))
     put(b, m['body'], 'position', kf(lambda t: [0, 0.28*(0.5-0.5*math.cos(PI2*2*t/T)), 0], T))
     put(b, m['head'], 'rotation', kf(lambda t: [-3.5+1.5*sw(t,T,2), 2*sw(t,T), 0], T))
-    put(b, m['armR'], 'rotation', kf(lambda t: [20*sw(t,T), 0, 4.5], T))
+    put(b, m['armR'], 'rotation', kf(lambda t: [30*sw(t,T), 0, 4.5], T))
     if 'scytheU' in m:
-        put(b, m['scytheU'], 'rotation', kf(lambda t: [22+8*sw(t,T,1,math.pi), 0, -3], T))
-        put(b, m['scytheB'], 'rotation', kf(lambda t: [6*sw(t,T,1,math.pi), 0, 0], T))
+        put(b, m['scytheU'], 'rotation', kf(lambda t: [22+12*sw(t,T,1,math.pi), 0, -3], T))
+        put(b, m['scytheB'], 'rotation', kf(lambda t: [8*sw(t,T,1,math.pi), 0, 0], T))
     if 'armL' in m:
-        put(b, m['armL'], 'rotation', kf(lambda t: [-18*sw(t,T), 0, -4.5], T))
-        put(b, m['armLlow'], 'rotation', kf(lambda t: [10+6*sw(t,T,1,math.pi), 0, 0], T))
+        put(b, m['armL'], 'rotation', kf(lambda t: [-30*sw(t,T), 0, -4.5], T))
+        put(b, m['armLlow'], 'rotation', kf(lambda t: [10+8*sw(t,T,1,math.pi), 0, 0], T))
     for fl in m.get('flaps', []):
         put(b, fl, 'rotation', kf(lambda t: [6*sw(t,T,1,0.4), 3*sw(t,T), 0], T))
     return b
@@ -144,16 +146,18 @@ def skeleton_idle(m, T=3.0):
     return b
 
 def skeleton_walk(m, T=1.0):
+    # ANIM-FIX: ноги ±40°, ОБЕ руки ±28° в противофазе (левая была ±6° — почти заморожена,
+    # из-за чего шаг выглядел зажатым/асимметричным). Развод Z (splay) сохранён от утопания в торсе.
     b = {}
-    put(b, m['legR'], 'rotation', kf(lambda t: [-25*sw(t,T), 0, 0], T))
-    put(b, m['legL'], 'rotation', kf(lambda t: [25*sw(t,T), 0, 0], T))
+    put(b, m['legR'], 'rotation', kf(lambda t: [-40*sw(t,T), 0, 0], T))
+    put(b, m['legL'], 'rotation', kf(lambda t: [40*sw(t,T), 0, 0], T))
     put(b, m['body'], 'rotation', kf(lambda t: [3.0, 1.2*sw(t,T), 1.5*sw(t,T,1,0.5)], T))
     put(b, m['body'], 'position', kf(lambda t: [0, 0.24*(0.5-0.5*math.cos(PI2*2*t/T)), 0], T))
     put(b, m['head'], 'rotation', kf(lambda t: [-3+1.2*sw(t,T,2), 1.5*sw(t,T), 0], T))
-    put(b, m['armR'], 'rotation', kf(lambda t: [18*sw(t,T), 0, m['splayR']], T))
-    put(b, m['armL'], 'rotation', kf(lambda t: [-12+6*sw(t,T,1,math.pi), 0, m['splayL']], T))
+    put(b, m['armR'], 'rotation', kf(lambda t: [28*sw(t,T), 0, m['splayR']], T))
+    put(b, m['armL'], 'rotation', kf(lambda t: [-28*sw(t,T), 0, m['splayL']], T))
     if 'lance' in m:
-        put(b, m['lance'], 'rotation', kf(lambda t: [6*sw(t,T,1,math.pi), 0, 0], T))
+        put(b, m['lance'], 'rotation', kf(lambda t: [8*sw(t,T,1,math.pi), 0, 0], T))
     return b
 
 def skeleton_attack(m, T=0.65):
@@ -192,10 +196,11 @@ def skeleton_whip(m, T=0.65):
     return b
 
 # ───────────────────────── SPIDER ─────────────────────────
-SPIDER_A_PHASE = {'leg_front_right':0.0,'leg_mid_front_right':0.5,'leg_mid_back_right':0.15,
-                  'leg_back_right':0.65,'leg_mid_left':0.5,'leg_mid_back_left':0.0,'leg_back_left':0.55}
-SPIDER_B_PHASE = {'leg_mid_front_right':0.0,'leg_mid_back_right':0.5,'leg_back_right':0.15,
-                  'leg_mid_left':0.5,'leg_mid_back_left':0.0,'leg_back_left':0.55}
+# ANIM-FIX: ВСЕ 8 ног в естественной диагональной походке (alternating tetrapod).
+# Прежние карты теряли передние ноги (A: leg_front_left; B: обе передние) → они были заморожены.
+SPIDER_A_PHASE = {'leg_front_right':0.0,'leg_mid_front_right':0.5,'leg_mid_back_right':0.0,'leg_back_right':0.5,
+                  'leg_front_left':0.5,'leg_mid_left':0.0,'leg_mid_back_left':0.5,'leg_back_left':0.0}
+SPIDER_B_PHASE = dict(SPIDER_A_PHASE)  # те же 8 костей ног
 
 def spider_idle(m, T=3.0):
     b = {}
@@ -225,9 +230,10 @@ def spider_walk(m, T=1.0):
         bz = bind[lg][2]
         lift_sign = -1.0 if bz > 0 else 1.0   # уменьшаем |Z| → подъём стопы
         def fn(t, ph=ph, ls=lift_sign):
-            # ТОЛЬКО offset (анимации аддитивны к bind): рыскание ±9 + подъём стопы
-            yaw = 9.0*sw(t,T,1,PI2*ph)
-            lift = ls*1.4*(0.5+0.5*math.sin(PI2*t/T + PI2*ph))
+            # ANIM-FIX: offset к bind — рыскание ±22° (было ±9° = «зажатый» шаг) + подъём стопы ±5°.
+            # Мах/опора по фазе, как у ванильного паука; все 8 ног участвуют.
+            yaw = 22.0*sw(t,T,1,PI2*ph)
+            lift = ls*5.0*(0.5+0.5*math.sin(PI2*t/T + PI2*ph))
             return [0, yaw, lift]
         put(b, lg, 'rotation', kf(fn, T))
     put(b, m['body'], 'position', kf(lambda t: [0, 0.2*(0.5+0.5*math.sin(PI2*2*t/T)), 0], T))
@@ -296,8 +302,9 @@ def creeper_walk(m, T=1.0):
     ph = {legs[0]:0.0, legs[3]:0.0, legs[1]:0.5, legs[2]:0.5}
     for lg in legs:
         p = ph[lg]
-        put(b, lg, 'rotation', kf(lambda t, p=p: [-12*sw(t,T,1,PI2*p), 0, 0], T))
-        put(b, lg, 'position', kf(lambda t, p=p: [0, 0.7*abs(sw(t,T,1,PI2*p)), 0], T))
+        # ANIM-FIX: ±22° (было ±12°) + более заметный подъём стопы в фазе маха.
+        put(b, lg, 'rotation', kf(lambda t, p=p: [-22*sw(t,T,1,PI2*p), 0, 0], T))
+        put(b, lg, 'position', kf(lambda t, p=p: [0, 1.1*abs(sw(t,T,1,PI2*p)), 0], T))
     put(b, m['body'], 'position', kf(lambda t: [0, 0.2*(0.5-0.5*math.cos(PI2*2*t/T)), 0], T))
     put(b, m['body'], 'rotation', kf(lambda t: [2.0, 1.2*sw(t,T), 1.5*sw(t,T,1,0.5)], T))
     put(b, m['head'], 'rotation', kf(lambda t: [-2+1.2*sw(t,T,2), 2*sw(t,T), 0], T))
@@ -386,14 +393,12 @@ def build_for(n, geo, anim):
             if k in anim: out[k] = fn(m, anim[k]['animation_length'])
     elif arch == 'spider':
         if not is_b:
-            legs = ['leg_front_right','leg_mid_front_right','leg_mid_back_right','leg_back_right',
-                    'leg_mid_back_left','leg_back_left','leg_mid_left']
+            legs = list(SPIDER_A_PHASE.keys())  # все 8 ног, включая переднюю левую
             m = dict(body='body', head='head', abdomen='abdomen', legs=legs,
                      phase=SPIDER_A_PHASE, bindrot=bindrot, mandible='mandible_carnis',
                      femur='flesh_femur', blade='scythe_blade', tip='scythe_tip', ovip='ovipositor_base')
         else:
-            legs = ['leg_mid_front_right','leg_mid_back_right','leg_back_right',
-                    'leg_mid_left','leg_mid_back_left','leg_back_left']
+            legs = list(SPIDER_B_PHASE.keys())  # все 8 ног, включая обе передние (несут крашеры)
             m = dict(body='body', head='head', abdomen='abdomen', legs=legs,
                      phase=SPIDER_B_PHASE, bindrot=bindrot,
                      mandibles=['mandible_base_left','mandible_base_right'],
@@ -448,7 +453,7 @@ def fix_zombie_b_glow():
     return removed
 
 # ───────────────────────── main ─────────────────────────
-def main():
+def main(walk_only=False):
     summary = {}
     for n in ALL:
         geo = json.load(open(f'{MODELS}/{n}.geo.json'))['minecraft:geometry'][0]
@@ -458,18 +463,20 @@ def main():
         short = {k.split('.')[-1]: v for k, v in anim.items()}
         new = build_for(n, geo, short)
         prefix = f'animation.{n}.'
-        for name, bones in new.items():
+        # ANIM-FIX walk-only: перегенерируем ТОЛЬКО walk (idle/attack/death/... принятые не трогаем).
+        items = {'walk': new['walk']} if walk_only else new
+        for name, bones in items.items():
             key = prefix + name
             old = anim.get(key, {})
             anim[key] = {'animation_length': old.get('animation_length'),
                          'loop': old.get('loop', False), 'bones': bones}
         json.dump(doc, open(path, 'w'), ensure_ascii=False, indent=2)
-        summary[n] = list(new.keys())
-        print(f"{n}: upgraded {list(new.keys())}")
-    removed = fix_zombie_b_glow()
-    print(f"\nzombie_b glowmask: removed {removed} shirt-glow px (узлы/глаза сохранены)")
-    json.dump(summary, open('/tmp/anim_upgrade_summary.json','w'), indent=2)
+        summary[n] = list(items.keys())
+        print(f"{n}: {'walk-only' if walk_only else 'upgraded'} {list(items.keys())}")
+    if not walk_only:
+        removed = fix_zombie_b_glow()
+        print(f"\nzombie_b glowmask: removed {removed} shirt-glow px (узлы/глаза сохранены)")
     return 0
 
 if __name__ == '__main__':
-    sys.exit(main())
+    sys.exit(main(walk_only='--walk-only' in sys.argv))
