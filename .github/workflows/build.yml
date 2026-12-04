@@ -942,7 +942,7 @@ jobs:
   staging-check:
     if: ${{ github.ref_name == 'arena/183bee1c-carnis-hub' }}
     permissions:
-      contents: read
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -1016,3 +1016,21 @@ jobs:
           name: carnis-economy-test
           path: ${{ runner.temp }}/economy-artifact/
           if-no-files-found: error
+      - name: Publish requested experimental prerelease
+        if: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'release-economy-test.1:') }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG=v4.11.0-economy-test.1
+          if gh release view "$TAG" >/dev/null 2>&1 || git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
+            echo "::error::Test release or tag already exists; refusing to overwrite it"
+            exit 1
+          fi
+          cd "$RUNNER_TEMP/economy-artifact"
+          sha256sum -c SHA256SUMS.txt
+          gh release create "$TAG" carnis-4.11.0-economy-test.1.jar SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false \
+            --title "Carnis 4.11.0 — экономика, тест 1" \
+            --notes-file "$GITHUB_WORKSPACE/01-coder/staging/economy-overhaul/TEST-RELEASE.md"
