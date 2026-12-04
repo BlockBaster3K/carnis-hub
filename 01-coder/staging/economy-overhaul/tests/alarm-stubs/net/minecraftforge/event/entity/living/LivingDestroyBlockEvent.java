@@ -1,0 +1,1 @@
+package net.minecraftforge.event.entity.living; public class LivingDestroyBlockEvent { public boolean isCanceled(){return false;} public net.minecraft.world.entity.LivingEntity getEntity(){return null;} public net.minecraft.world.level.block.state.BlockState getState(){return null;} public net.minecraft.core.BlockPos getPos(){return null;} }

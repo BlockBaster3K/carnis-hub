@@ -1,0 +1,2 @@
+package net.minecraftforge.fluids; import net.minecraft.core.BlockPos; import net.minecraft.world.level.Level; import net.minecraft.world.level.material.FluidState;
+public class ForgeFlowingFluid { public ForgeFlowingFluid(Object p){} public void tick(Level l,BlockPos p,FluidState s){if(l instanceof net.minecraft.server.level.ServerLevel sl)sl.testSuperFluidTicks++;} public static class Source extends ForgeFlowingFluid { public Source(Object p){super(p);} } public static class Flowing extends ForgeFlowingFluid { public Flowing(Object p){super(p);} } }

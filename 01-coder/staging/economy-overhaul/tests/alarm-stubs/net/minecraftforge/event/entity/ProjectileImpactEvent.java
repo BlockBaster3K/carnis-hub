@@ -1,0 +1,1 @@
+package net.minecraftforge.event.entity; import net.minecraft.world.entity.Entity; public class ProjectileImpactEvent { public static class Projectile extends Entity { public Entity getOwner(){return null;} } public boolean isCanceled(){return false;} public Projectile getProjectile(){return null;} public Object getRayTraceResult(){return null;} }

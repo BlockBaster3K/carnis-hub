@@ -1,0 +1,1 @@
+package com.carnis.mod.entity.ai; import com.carnis.mod.entity.FleshAmalgamEntity; public class HiveSwarmCoordinator { public static boolean validTarget(FleshAmalgamEntity b,Object t){return t!=null;} }

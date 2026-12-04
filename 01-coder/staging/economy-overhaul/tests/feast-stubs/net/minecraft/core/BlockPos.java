@@ -1,0 +1,2 @@
+package net.minecraft.core;
+public class BlockPos { public final int x,y,z; public BlockPos(int x,int y,int z){this.x=x;this.y=y;this.z=z;} public int getX(){return x;} public int getY(){return y;} public int getZ(){return z;} public BlockPos immutable(){return this;} public BlockPos offset(BlockPos b){return new BlockPos(x+b.x,y+b.y,z+b.z);} public double distSqr(BlockPos b){int a=x-b.x,c=y-b.y,d=z-b.z;return a*a+c*c+d*d;} }

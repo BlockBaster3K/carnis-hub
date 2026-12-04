@@ -1,0 +1,1 @@
+package software.bernie.geckolib.core.animation; public final class RawAnimation { public static RawAnimation begin(){return new RawAnimation();} public RawAnimation thenLoop(String s){return this;} public RawAnimation thenPlay(String s){return this;} }

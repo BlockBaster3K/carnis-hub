@@ -1,0 +1,1 @@
+package com.carnis.mod.block.entity; import java.util.UUID; import net.minecraft.core.BlockPos; public class EyeRelayBlockEntity { public BlockPos eyePos(){return null;} public UUID economicEyeInstance(){return null;} public int slot(){return 0;} public UUID token(){return null;} }

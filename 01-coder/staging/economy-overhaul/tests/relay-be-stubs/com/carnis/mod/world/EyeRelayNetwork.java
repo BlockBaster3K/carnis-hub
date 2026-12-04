@@ -1,0 +1,2 @@
+package com.carnis.mod.world; import net.minecraft.core.BlockPos; import net.minecraft.server.level.ServerLevel; import java.util.UUID;
+public final class EyeRelayNetwork { public static EyeRelayNetwork get(ServerLevel l){return new EyeRelayNetwork();} public boolean disable(ServerLevel l,BlockPos e,int s,BlockPos p,UUID t){return false;} public void destroyed(ServerLevel l,BlockPos e,int s,BlockPos p,UUID t){} public boolean owns(BlockPos e,int s,BlockPos p,UUID t){return false;} public boolean enabled(ServerLevel l,BlockPos e,int s,BlockPos p,UUID t){return false;} }

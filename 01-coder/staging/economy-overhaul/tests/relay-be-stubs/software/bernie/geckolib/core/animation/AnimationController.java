@@ -1,0 +1,1 @@
+package software.bernie.geckolib.core.animation; import java.util.function.Function; public final class AnimationController<T> { public static class State { public Object setAndContinue(RawAnimation a){return null;} } public AnimationController(T t,String name,int n,Function<State,Object> callback){} }

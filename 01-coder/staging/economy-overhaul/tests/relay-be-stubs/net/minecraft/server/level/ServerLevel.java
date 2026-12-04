@@ -1,0 +1,1 @@
+package net.minecraft.server.level; public class ServerLevel extends net.minecraft.world.level.Level { public long getGameTime(){return 0;} public boolean removeBlock(net.minecraft.core.BlockPos p,boolean b){return true;} }

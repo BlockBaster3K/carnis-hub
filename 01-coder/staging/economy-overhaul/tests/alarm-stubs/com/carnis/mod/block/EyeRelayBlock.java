@@ -1,0 +1,1 @@
+package com.carnis.mod.block; import net.minecraft.core.BlockPos; import net.minecraft.server.level.ServerLevel; public class EyeRelayBlock { public static final Object UPPER=new Object(); public static boolean isComplete(ServerLevel l,BlockPos p){return true;} }

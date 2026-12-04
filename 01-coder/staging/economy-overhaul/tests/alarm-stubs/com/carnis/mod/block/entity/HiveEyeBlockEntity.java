@@ -1,0 +1,1 @@
+package com.carnis.mod.block.entity; import net.minecraft.core.BlockPos; import net.minecraft.server.level.ServerLevel; import net.minecraft.world.entity.Mob; public class HiveEyeBlockEntity { public static BlockPos findReinforcementSpawnPos(ServerLevel l,BlockPos e,Mob m){return e;} }

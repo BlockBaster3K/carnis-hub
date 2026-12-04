@@ -1,0 +1,1 @@
+package com.carnis.mod.entity; public class HiveSentinelEntity extends net.minecraft.world.entity.Mob { public net.minecraft.core.BlockPos getHeartPos(){return null;} public java.util.UUID getOriginNexus(){return null;} }

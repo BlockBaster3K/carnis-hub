@@ -1,0 +1,1 @@
+package com.carnis.mod.init; public class ModBlockEntities { public static final Holder FLESH_TRANSITION=new Holder(), FLESH_VEINS=new Holder(), HIVE_STRUCTURE=new Holder(); public static class Holder { public Object get(){return this;} } }

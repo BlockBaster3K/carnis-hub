@@ -1,0 +1,1 @@
+package com.carnis.mod.entity.ai; import net.minecraft.world.entity.*; import net.minecraft.server.level.ServerLevel; import net.minecraft.core.BlockPos; public class HiveRelayDefenseGoal { public static boolean ordered(Mob m){return false;} public static void order(Mob m,ServerLevel l,BlockPos d,LivingEntity s){l.orders.add(m);} }

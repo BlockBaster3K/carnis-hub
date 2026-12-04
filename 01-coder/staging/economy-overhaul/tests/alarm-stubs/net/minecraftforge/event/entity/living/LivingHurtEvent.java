@@ -1,0 +1,1 @@
+package net.minecraftforge.event.entity.living; import net.minecraft.world.entity.*; public class LivingHurtEvent { public static class DamageSource { public Entity getEntity(){return null;} } public boolean isCanceled(){return false;} public float getAmount(){return 1;} public LivingEntity getEntity(){return null;} public DamageSource getSource(){return null;} }

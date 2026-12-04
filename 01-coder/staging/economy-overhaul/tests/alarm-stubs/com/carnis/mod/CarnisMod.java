@@ -1,0 +1,1 @@
+package com.carnis.mod; public final class CarnisMod { public static final String MOD_ID="carnis"; public static final Logger LOGGER=new Logger(); public static class Logger { public void info(String s,Object... args){} } }

@@ -1,0 +1,52 @@
+file	line	source	planned treatment
+block/AbyssalMawBlock.java	115	CarnisWorldData.get(server).addBiomassPoints(value);	Replace item and mob revenue with owned hive + prey provenance
+block/AbyssalMawBlock.java	142	heart.addBiomass((long) (base * multiplier));	Replace item and mob revenue with owned hive + prey provenance
+block/PulsingHeartBlock.java	135	&& optional.map(data -> data.tryConsume(cost)).orElse(false);	Personal ritual debit + real owned-hive transfer, atomicity needed
+block/PulsingHeartBlock.java	137	long have = optional.map(data -> data.getBiomassPoints()).orElse(0L);	Personal ritual debit + real owned-hive transfer, atomicity needed
+block/StomachPoolBlock.java	99	CarnisWorldData.get(server).addBiomassPoints(value);	Replace item and mob revenue with owned hive + prey provenance
+block/StomachPoolBlock.java	123	heart.addBiomass(biomass);	Replace item and mob revenue with owned hive + prey provenance
+block/entity/PulsingHeartBlockEntity.java	76	public long getBiomass() { return biomass; }	Replace local storage and transfer with hive account + migration
+block/entity/PulsingHeartBlockEntity.java	77	public void addBiomass(long value) {	Replace local storage and transfer with hive account + migration
+block/entity/PulsingHeartBlockEntity.java	492	nexus.setBiomass(biomass - 200);	Replace local storage and transfer with hive account + migration
+capability/biomass/PlayerBiomassData.java	10	public long getBiomassPoints() {	Keep personal player account separate
+capability/biomass/PlayerBiomassData.java	14	public void setBiomassPoints(long amount) {	Keep personal player account separate
+capability/biomass/PlayerBiomassData.java	22	public boolean tryConsume(long amount) {	Keep personal player account separate
+capability/biomass/PlayerBiomassData.java	33	public void addBiomassPoints(long amount) {	Keep personal player account separate
+capability/biomass/PlayerBiomassEvents.java	29	ModMessages.sendToPlayer(new SyncPlayerBiomassPacket(data.getBiomassPoints()), player));	Keep personal player synchronization
+client/data/ClientCarnisWorldData.java	32	public static long getBiomassPoints() {	Review client display; dimension-wide value is no longer a hive balance
+command/CarnisCommands.java	223	+ worldData.getBiomassPoints()	Separate hive diagnostics from personal add/set commands
+command/CarnisCommands.java	318	data.addBiomassPoints(amount);	Separate hive diagnostics from personal add/set commands
+command/CarnisCommands.java	322	+ data.getBiomassPoints()));	Separate hive diagnostics from personal add/set commands
+command/CarnisCommands.java	339	data.setBiomassPoints(amount);	Separate hive diagnostics from personal add/set commands
+ecology/MaggotForaging.java	38	CarnisWorldData.get(level).addBiomassPoints(5L);	Attribute item feeding to owner; retain provenance
+entity/BroodLarvaEntity.java	818	com.carnis.mod.world.CarnisWorldData.get((ServerLevel) level()).addBiomassPoints(5L);	Attribute item/remains feeding and building to owner
+entity/BroodLarvaEntity.java	905	com.carnis.mod.world.CarnisWorldData.get(server).addBiomassPoints(20L);	Attribute item/remains feeding and building to owner
+entity/CerebralNexusEntity.java	39	public void setBiomass(long value) { biomass = Math.max(0L, value); }	Migrate existing Nexus balance and stop using separate account
+entity/ai/CarnisFeedingGoal.java	143	CarnisWorldData.get(level).addBiomassPoints(50L);	Pay only remaining prey yield, single stable prey identity
+event/AdaptationEvents.java	318	if (CarnisWorldData.get(serverLevel).getBiomassPoints() > 0L) {	Replace dimension biomass presence check with local hive presence
+event/AmalgamationHandler.java	58	if (com.carnis.mod.world.CarnisWorldData.get(level).getBiomassPoints() < 300L) return;	Replace global threshold with owned hive cost/transaction
+event/AmalgamationHandler.java	65	if (com.carnis.mod.world.CarnisWorldData.get(level).getBiomassPoints() < 300L) return;	Replace global threshold with owned hive cost/transaction
+event/AmalgamationHandler.java	99	if (heartPos == null || com.carnis.mod.world.CarnisWorldData.get(serverLevel).getBiomassPoints() < 300L) return;	Replace global threshold with owned hive cost/transaction
+event/AmalgamationHandler.java	161	|| com.carnis.mod.world.CarnisWorldData.get(level).getBiomassPoints() < 300L	Replace global threshold with owned hive cost/transaction
+event/CarnisEvents.java	140	data.addBiomassPoints(total);	Replace hive kill revenue with one prey advance; keep personal rewards
+event/CarnisEvents.java	153	data.addBiomassPoints(amount);	Replace hive kill revenue with one prey advance; keep personal rewards
+event/ChunkInfectionEvents.java	229	CarnisWorldData.get(level).addBiomassPoints(entity instanceof Player ? 100L : 20L);	Remove automatic chunk-death revenue for hive economy
+event/HiveRelayAlarm.java	203	if (cost <= 0 || biomass.getBiomassPoints() < cost) continue;	Reserve owned hive funds; refund failed spawn
+event/HiveRelayAlarm.java	207	if (!level.noCollision(mob) || !biomass.tryConsumeBiomassPoints(cost)) continue;	Reserve owned hive funds; refund failed spawn
+event/HiveRelayAlarm.java	208	if (!level.addFreshEntity(mob)) { biomass.addBiomassPoints(cost); continue; }	Reserve owned hive funds; refund failed spawn
+event/InfectionEvents.java	54	|| CarnisWorldData.get(level).getBiomassPoints() >= BIOMASS_LIMIT) return;	Replace global bootstrap cutoff with local seeding rule
+event/ProgressionEvents.java	139	data.addBiomassPoints(amount);	Keep personal advancement rewards
+network/packet/SyncCarnisWorldDataPacket.java	37	worldData.getBiomassPoints(),	Revise global sync, avoid presenting escrow as hive funds
+world/CarnisWorldData.java	259	public long getBiomassPoints() {	Freeze old dimension biomass and migrate once; keep unrelated data
+world/CarnisWorldData.java	263	public void setBiomassPoints(long points) {	Freeze old dimension biomass and migrate once; keep unrelated data
+world/CarnisWorldData.java	272	public long addBiomassPoints(long points) {	Freeze old dimension biomass and migrate once; keep unrelated data
+world/CarnisWorldData.java	405	public boolean tryConsumeBiomassPoints(long points) {	Freeze old dimension biomass and migrate once; keep unrelated data
+world/infection/FleshFeeding.java	102	CarnisWorldData.get(level).addBiomassPoints(biomass);	Credit owned hive and cap renewable farming
+world/infection/VeinMutationEngine.java	124	if (!data.tryConsumeBiomassPoints(BIOMASS_COST)) return;	Reserve owned hive cost, refund failed mutations
+world/infection/VeinMutationEngine.java	130	data.addBiomassPoints(BIOMASS_COST);	Reserve owned hive cost, refund failed mutations
+world/infection/VeinMutationEngine.java	273	if (!data.tryConsumeBiomassPoints(BIOMASS_COST)) return false;	Reserve owned hive cost, refund failed mutations
+world/infection/VeinMutationEngine.java	280	data.addBiomassPoints(BIOMASS_COST);	Reserve owned hive cost, refund failed mutations
+world/infection/VeinMutationEngine.java	298	if (!data.tryConsumeBiomassPoints(BIOMASS_COST)) return false;	Reserve owned hive cost, refund failed mutations
+world/infection/VeinMutationEngine.java	307	data.addBiomassPoints(BIOMASS_COST);	Reserve owned hive cost, refund failed mutations
+world/infection/VeinTierEngine.java	207	if (!data.tryConsumeBiomassPoints(cost)) return;	Reserve owned hive cost, refund unconverted blocks
+world/infection/VeinTierEngine.java	227	if (unused > 0) data.addBiomassPoints(unused);	Reserve owned hive cost, refund unconverted blocks

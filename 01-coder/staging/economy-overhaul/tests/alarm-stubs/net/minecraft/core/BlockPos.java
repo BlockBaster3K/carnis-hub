@@ -1,0 +1,1 @@
+package net.minecraft.core; public record BlockPos(int x,int y,int z) { public BlockPos below(){return new BlockPos(x,y-1,z);} public BlockPos immutable(){return this;} public double distSqr(BlockPos o){long a=x-o.x,b=y-o.y,c=z-o.z;return a*a+b*b+c*c;} public long asLong(){return ((long)x&0x3ffffffL)<<38|((long)z&0x3ffffffL)<<12|((long)y&0xfffL);} }

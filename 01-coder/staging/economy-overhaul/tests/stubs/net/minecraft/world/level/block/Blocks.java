@@ -1,0 +1,1 @@
+package net.minecraft.world.level.block; import com.carnis.mod.init.ModBlocks; public class Blocks { public static final ModBlocks.Entry AIR=new ModBlocks.Entry(),DIRT=new ModBlocks.Entry(),GRASS_BLOCK=new ModBlocks.Entry(),MYCELIUM=new ModBlocks.Entry(),WATER=new ModBlocks.Entry(),LAVA=new ModBlocks.Entry(),SEAGRASS=new ModBlocks.Entry(),TALL_SEAGRASS=new ModBlocks.Entry(); }

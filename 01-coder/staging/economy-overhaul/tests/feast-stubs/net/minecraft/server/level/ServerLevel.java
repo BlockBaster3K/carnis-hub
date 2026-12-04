@@ -1,0 +1,2 @@
+package net.minecraft.server.level; import net.minecraft.core.BlockPos; import net.minecraft.sounds.SoundSource;
+public class ServerLevel { public long time=1000; public long getGameTime(){return time;} public boolean isOutsideBuildHeight(BlockPos p){return false;} public boolean hasChunkAt(BlockPos p){return true;} public void playSound(Object a,BlockPos p,Object s,SoundSource c,float v,float pitch){} public void sendParticles(Object p,double x,double y,double z,int n,double dx,double dy,double dz,double speed){} }

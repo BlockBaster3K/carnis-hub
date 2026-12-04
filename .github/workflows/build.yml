@@ -938,3 +938,81 @@ jobs:
           name: ci-debug-${{ github.run_id }}
           path: /tmp/*_report.txt
           if-no-files-found: ignore
+
+  staging-check:
+    if: ${{ github.ref_name == 'arena/183bee1c-carnis-hub' }}
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.1.1'
+          cache-disabled: true
+      - name: Verify 4.11.0 base and assemble staging overlay
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BASE="$RUNNER_TEMP/project-4.11.0-clean.zip"
+          git fetch --no-tags --depth 1 origin 1f7fcaf9282a5217cf14e5c02008a995df056eff
+          git show 1f7fcaf9282a5217cf14e5c02008a995df056eff:01-coder/4.11.0/project-4.11.0-clean.zip > "$BASE"
+          echo "fe03485d83e5ad01803437dfab45286753509acea5ca46f2b364dd78615c8314  $BASE" | sha256sum -c -
+          (cd 01-coder/staging/economy-overhaul/overlay && sha256sum -c ../overlay-sha256.txt)
+          python3 01-coder/staging/economy-overhaul/tests/check_combined.py "$BASE"
+          mkdir "$RUNNER_TEMP/carnis-base" "$RUNNER_TEMP/carnis-staging"
+          python3 -m zipfile -e "$BASE" "$RUNNER_TEMP/carnis-base"
+          cp -a "$RUNNER_TEMP/carnis-base/." "$RUNNER_TEMP/carnis-staging/"
+          cp -a 01-coder/staging/economy-overhaul/overlay/. "$RUNNER_TEMP/carnis-staging/"
+          sed -i 's/^mod_version=4\.11\.0$/mod_version=4.11.0-economy-test.1/' "$RUNNER_TEMP/carnis-staging/gradle.properties"
+          grep -qx 'mod_version=4.11.0-economy-test.1' "$RUNNER_TEMP/carnis-staging/gradle.properties"
+      - name: Run isolated tests
+        shell: bash
+        env:
+          CARNIS_BASE_DIR: ${{ runner.temp }}/carnis-base
+        run: bash 01-coder/staging/economy-overhaul/tests/run.sh
+      - name: Prepare pinned SmartBrainLib compile dependency
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q "$RUNNER_TEMP/sbl-src"
+          cd "$RUNNER_TEMP/sbl-src"
+          git remote add origin https://github.com/Tslat/SmartBrainLib.git
+          git fetch --depth 1 origin cec6c7835b5bf24d65196c58cfdc4b1158a1a9f1
+          git checkout -q --detach FETCH_HEAD
+          export CURSEFORGE_TOKEN=ci-not-a-key modrinthKey=ci-not-a-key
+          bash gradlew --no-daemon --console=plain :Forge:jar -x test
+          SBL_JAR=$(find Forge/build/libs -maxdepth 1 -name 'SmartBrainLib-forge-1.20.1-*.jar' ! -name '*-sources.jar' | sort | head -1)
+          test -n "$SBL_JAR"
+          M2="$HOME/.m2/repository/net/tslat/smartbrainlib/SmartBrainLib-forge-1.20.1/1.15"
+          mkdir -p "$M2"
+          cp "$SBL_JAR" "$M2/SmartBrainLib-forge-1.20.1-1.15.jar"
+          printf '%s\n' '<project xmlns="http://maven.apache.org/POM/4.0.0">' '<modelVersion>4.0.0</modelVersion>' '<groupId>net.tslat.smartbrainlib</groupId>' '<artifactId>SmartBrainLib-forge-1.20.1</artifactId>' '<version>1.15</version>' '<packaging>jar</packaging>' '</project>' > "$M2/SmartBrainLib-forge-1.20.1-1.15.pom"
+      - name: Compile and reobfuscate merged test build
+        working-directory: ${{ runner.temp }}/carnis-staging
+        run: gradle --no-daemon --console=plain --stacktrace assemble -x test
+      - name: Validate and package test artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          JAR="$RUNNER_TEMP/carnis-staging/build/libs/carnis-4.11.0-economy-test.1.jar"
+          test -s "$JAR"
+          unzip -p "$JAR" META-INF/mods.toml | grep -F '4.11.0-economy-test.1'
+          unzip -Z1 "$JAR" | grep -Fx 'com/carnis/mod/economy/EyeEconomy.class'
+          unzip -Z1 "$JAR" | grep -Fx 'com/carnis/mod/event/AmalgamationHandler.class'
+          mkdir "$RUNNER_TEMP/economy-artifact"
+          cp "$JAR" "$RUNNER_TEMP/economy-artifact/"
+          (cd "$RUNNER_TEMP/economy-artifact" && sha256sum "$(basename "$JAR")" > SHA256SUMS.txt)
+      - name: Upload test JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: carnis-economy-test
+          path: ${{ runner.temp }}/economy-artifact/
+          if-no-files-found: error

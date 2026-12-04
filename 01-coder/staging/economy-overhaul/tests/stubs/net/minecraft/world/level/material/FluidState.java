@@ -1,0 +1,1 @@
+package net.minecraft.world.level.material; public class FluidState { private final boolean water; public FluidState(){this(false);} public FluidState(boolean water){this.water=water;} public boolean is(Object tag){return water && tag==net.minecraft.tags.FluidTags.WATER;} public Fluid getType(){return new Fluid();} }

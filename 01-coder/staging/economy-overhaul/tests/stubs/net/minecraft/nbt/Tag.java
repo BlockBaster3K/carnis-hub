@@ -1,0 +1,6 @@
+package net.minecraft.nbt;
+public class Tag implements java.io.Serializable {
+    private static final long serialVersionUID = 1L;
+    public Tag copy() { return new Tag(); }
+    public static final int TAG_INT = 3, TAG_LONG = 4, TAG_STRING = 8, TAG_LIST = 9, TAG_COMPOUND = 10;
+}

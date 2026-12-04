@@ -1,0 +1,1 @@
+package net.minecraft.world.entity; import net.minecraft.nbt.CompoundTag; public class LivingEntity extends Entity { private final CompoundTag tag=new CompoundTag(); public boolean isSpectator(){return false;} public CompoundTag getPersistentData(){return tag;} }

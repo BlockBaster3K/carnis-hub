@@ -1,0 +1,1 @@
+package net.minecraft.world.damagesource; public class DamageSource { private final net.minecraft.world.entity.Entity e; public DamageSource(net.minecraft.world.entity.Entity e){this.e=e;} public net.minecraft.world.entity.Entity getEntity(){return e;} }

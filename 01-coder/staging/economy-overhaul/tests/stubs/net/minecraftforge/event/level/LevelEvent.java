@@ -1,0 +1,1 @@
+package net.minecraftforge.event.level; public class LevelEvent { public static class Unload { private final net.minecraft.world.level.Level l; public Unload(net.minecraft.world.level.Level l){this.l=l;} public net.minecraft.world.level.Level getLevel(){return l;} } }

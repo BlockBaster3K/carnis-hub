@@ -1,0 +1,1 @@
+package com.carnis.mod.block; public final class EyeRelayBlock { public static final Object ACTIVE=new Object(); public static boolean isComplete(net.minecraft.server.level.ServerLevel l,net.minecraft.core.BlockPos p){return true;} public static void setActive(net.minecraft.server.level.ServerLevel l,net.minecraft.core.BlockPos p,boolean a){} }

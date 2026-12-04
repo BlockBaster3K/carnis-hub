@@ -1,0 +1,1 @@
+package software.bernie.geckolib.util; public final class GeckoLibUtil { public static software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache createInstanceCache(Object o){return new software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache();} }

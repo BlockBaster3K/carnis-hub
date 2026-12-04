@@ -1,0 +1,1 @@
+package com.carnis.mod.world.infection; public class VeinMutationEngine { public static int infectCalls; public static boolean infectHost(net.minecraft.server.level.ServerLevel l,net.minecraft.core.BlockPos p,net.minecraft.world.level.block.state.BlockState s){infectCalls++; return false;} }

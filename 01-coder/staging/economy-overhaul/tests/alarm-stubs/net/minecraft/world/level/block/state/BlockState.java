@@ -1,0 +1,1 @@
+package net.minecraft.world.level.block.state; public class BlockState { public final Object type; public BlockState(Object t){type=t;} public net.minecraft.world.level.block.Block getBlock(){return (net.minecraft.world.level.block.Block)type;} public boolean is(Object b){return type==b;} public boolean getValue(Object property){return false;} }

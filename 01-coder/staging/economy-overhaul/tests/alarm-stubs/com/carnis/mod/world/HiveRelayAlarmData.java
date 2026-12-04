@@ -1,0 +1,1 @@
+package com.carnis.mod.world; import net.minecraft.core.BlockPos; import net.minecraft.server.level.ServerLevel; public class HiveRelayAlarmData { public static HiveRelayAlarmData get(ServerLevel l){return new HiveRelayAlarmData();} public boolean ready(ServerLevel l,BlockPos p){return true;} public void used(ServerLevel l,BlockPos p){l.throttled++;} }

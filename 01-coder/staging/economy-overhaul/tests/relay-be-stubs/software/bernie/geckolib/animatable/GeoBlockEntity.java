@@ -1,0 +1,1 @@
+package software.bernie.geckolib.animatable; public interface GeoBlockEntity { net.minecraft.world.phys.AABB getRenderBoundingBox(); void registerControllers(software.bernie.geckolib.core.animation.AnimatableManager.ControllerRegistrar c); software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache getAnimatableInstanceCache(); }

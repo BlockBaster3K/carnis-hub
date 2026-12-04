@@ -1,0 +1,2 @@
+package com.carnis.mod.world; import net.minecraft.server.level.ServerLevel; import net.minecraft.core.BlockPos; import com.carnis.mod.entity.FleshAmalgamEntity;
+public class HiveRemainsSettlement { public static boolean candidate, succeeds; public static int attempts; public static boolean mayConsume(ServerLevel l,FleshAmalgamEntity b,BlockPos p){return candidate && p.x==0 && p.y==0 && p.z==0;} public static boolean consume(ServerLevel l,FleshAmalgamEntity b,BlockPos p){attempts++;return succeeds;} }
