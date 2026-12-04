@@ -1,0 +1,101 @@
+--- a/src/main/resources/assets/carnis/sounds.json
++++ b/src/main/resources/assets/carnis/sounds.json
+@@ -1386,7 +1386,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/infected_phantom_hurt_01",
+-        "volume": 1.0,
++        "volume": 0.678,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -1826,7 +1826,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/infected_magma_cube_hurt_01",
+-        "volume": 1.0,
++        "volume": 0.472,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -1837,7 +1837,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/infected_magma_cube_death_01",
+-        "volume": 1.0,
++        "volume": 0.436,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -1870,7 +1870,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/infected_husk_hurt_01",
+-        "volume": 1.0,
++        "volume": 0.62,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -1881,7 +1881,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/infected_husk_death_01",
+-        "volume": 1.0,
++        "volume": 0.512,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -1892,7 +1892,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/infected_stray_ambient_01",
+-        "volume": 0.8,
++        "volume": 0.279,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -1958,7 +1958,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/infected_cave_spider_hurt_01",
+-        "volume": 1.0,
++        "volume": 0.516,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -1969,7 +1969,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/infected_cave_spider_death_01",
+-        "volume": 1.0,
++        "volume": 0.385,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -2156,7 +2156,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/infected_vex_ambient_01",
+-        "volume": 0.8,
++        "volume": 0.294,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -2178,7 +2178,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/infected_vex_hurt_01",
+-        "volume": 1.0,
++        "volume": 0.439,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -2189,7 +2189,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/infected_vex_death_01",
+-        "volume": 1.0,
++        "volume": 0.537,
+         "pitch": 1.0,
+         "stream": false
+       }

@@ -1,4 +1,4 @@
-# Калибровка «что слышит игрок» — Carnis 4.11.0, Пакеты 0–1
+# Калибровка «что слышит игрок» — Carnis 4.11.0, Пакеты 0–2
 
 Вход для `03-sound/CARNIS_Mastery_Research.md`. Скрипты считают слышимый уровень события
 (метрика файла + громкости `sounds.json` и кода + панорама + расстояние), сравнивают его с контрактом
@@ -114,3 +114,57 @@ python3 $S/stack_scenes.py --repeats 20000 --seed 20261204 > "$CARNIS_CALIB_DATA
 
 Итоговые `sounds.json` и `.ogg` собирают `03-sound/scripts/p1_apply_volumes.py` и
 `03-sound/scripts/p1_build_files.py`; проверки — `03-sound/transfer/4110_p1/`.
+
+## Пакет 2 (2026-12-04)
+
+`audit.py` изменён под Пакет 2: разбирает `HiveVoices.java` (роли `ambient` / `attack` / `hurt` /
+`death`), считает вызовы `HiveVoices.ИМЯ.роль()` call-sites с полем `via` и печатает таблицу
+голосов (режим `voice_table`). Итог на Пакете 2: 213 констант, 10 строк `HiveVoices`,
+29 подключённых событий, 137 событий с call-sites, 76 без упоминания в коде.
+
+Новые скрипты:
+
+| путь | что |
+|---|---|
+| `scripts/stack_p2.py` | «толпа» одного голоса (k = 2, 3, 4) и сцены «бой» / «смерть» с голосами Пакета 2 → `p2_stack.json`, таблица в stdout |
+| `03-sound/scripts/p2_patch_code.py` | `HiveVoices.java` и правки 10 классов существ из Пакета 1 (каждая замена — ровно одно вхождение) |
+| `03-sound/scripts/p2_apply_volumes.py` | громкости событий десяти наборов из `proposed_volumes.json` → `sounds.json`, отчёт `sounds_changes.json` |
+
+Прогон Пакета 2 (стенд: код Пакета 2 + звук Пакета 1):
+
+```bash
+export CARNIS_MOD_SRC=/tmp/work/p2/src/main/java
+export CARNIS_P0=/tmp/work/p2cal/src/main/resources/assets/carnis   # .ogg и sounds.json Пакета 1
+export CARNIS_CALIB_DATA=/tmp/work/calib_p2
+export CARNIS_CALIB_OUT=/tmp/work/calib_p2
+S=03-sound/calibration/scripts
+
+python3 $S/audit.py        > "$CARNIS_CALIB_DATA/audit.txt"
+python3 $S/final_tables.py > "$CARNIS_CALIB_DATA/final_tables.txt"            # предложения
+python3 03-sound/scripts/p2_apply_volumes.py \
+        --sounds /tmp/work/p1/src/main/resources/assets/carnis/sounds.json \
+        --out /tmp/work/p2/src/main/resources/assets/carnis/sounds.json \
+        --proposed "$CARNIS_CALIB_DATA/proposed_volumes.json" \
+        --report "$CARNIS_CALIB_DATA/sounds_changes.json"
+CARNIS_P0=/tmp/work/p2/src/main/resources/assets/carnis \
+        CARNIS_HEADROOM=/tmp/work/calib_p1/headroom.json \
+        python3 $S/final_tables.py > "$CARNIS_CALIB_DATA/final_tables.txt"    # проверка на пакете
+CARNIS_P0=/tmp/work/p2/src/main/resources/assets/carnis \
+        python3 $S/stack_p1.py --repeats 20000 --seed 20261204
+CARNIS_P0=/tmp/work/p2/src/main/resources/assets/carnis \
+        python3 $S/stack_scenes.py --repeats 20000 --seed 20261204
+CARNIS_P0=/tmp/work/p2/src/main/resources/assets/carnis \
+        python3 $S/stack_p2.py --repeats 20000 --seed 20261204 --informational
+```
+
+`p0_meter.json` и `infected_pairs.json` для Пакета 2 берутся из прогона Пакета 1 — звук тот же.
+Предложения снимаются на стенде «звук Пакета 1 + код Пакета 2»: на пакете с уже применёнными
+громкостями `final_tables.py` предложит те же значения. `p2_apply_volumes.py` применяет только
+события десяти наборов; 8 предложений вне наборов (блоки Улья, `combat.*`, `hive.ambient_close`,
+`phantom_whisper`) не применяются — как и в Пакете 1.
+
+`stack_p2.py` без `--informational` возвращает 2: перегруз однофайловых голосов при k=2 и в
+сценах — известное ограничение Пакета 2 (13 из 29 голосов, 15 из 20 сцен), см. README поставки.
+
+Итог: Г5 — 137 событий, вне допуска 0; Г7 — 29 банков, перегруз 0; четыре сцены — перегруз 0.
+Проверки — `03-sound/transfer/4110_p2/`.

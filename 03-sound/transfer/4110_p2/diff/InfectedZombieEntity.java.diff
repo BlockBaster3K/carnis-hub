@@ -1,0 +1,55 @@
+--- a/src/main/java/com/carnis/mod/entity/InfectedZombieEntity.java
++++ b/src/main/java/com/carnis/mod/entity/InfectedZombieEntity.java
+@@ -6,10 +6,10 @@
+ import com.carnis.mod.entity.ai.HiveDefendHeartGoal;
+ import com.carnis.mod.entity.ai.HiveEscortLeaderGoal;
+ import com.carnis.mod.entity.ai.HiveSwarmCoordinator;
+-import com.carnis.mod.init.ModSounds;
+ import net.minecraft.network.syncher.EntityDataAccessor;
+ import net.minecraft.network.syncher.EntityDataSerializers;
+ import net.minecraft.network.syncher.SynchedEntityData;
++import net.minecraft.world.damagesource.DamageSource;
+ import net.minecraft.world.entity.EntityType;
+ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+ import net.minecraft.sounds.SoundEvent;
+@@ -170,9 +170,30 @@
+         return BIOMASS_VALUE;
+     }
+ 
++    // Свой голос: набор заражённого хаска вместо голоса детёныша. Sound 4.11.0-p2.
+     @Override
+     protected SoundEvent getAmbientSound() {
+-        return ModSounds.HIVE_SPAWN_IDLE.get();
++        return HiveVoices.INFECTED_ZOMBIE.ambient();
++    }
++
++    @Override
++    protected SoundEvent getHurtSound(DamageSource source) {
++        return HiveVoices.INFECTED_ZOMBIE.hurt();
++    }
++
++    @Override
++    protected SoundEvent getDeathSound() {
++        return HiveVoices.INFECTED_ZOMBIE.death();
++    }
++
++    /**
++     * Свой голос хурта при любом здоровье: критический звук флешборна (HiveEntity) его не подменяет.
++     * Sound 4.11.0-p2.
++     */
++    @Override
++    protected void playHurtSound(DamageSource source) {
++        SoundEvent sound = getHurtSound(source);
++        if (sound != null) playSound(sound, getSoundVolume(), getVoicePitch());
+     }
+ 
+     @Override
+@@ -181,7 +202,7 @@
+                 || !HiveSwarmCoordinator.validTarget(this, livingTarget)) return false;
+         boolean success = super.doHurtTarget(target);
+         if (success && !level().isClientSide && target instanceof LivingEntity victim) {
+-            level().playSound(null, blockPosition(), ModSounds.HIVE_SPAWN_ATTACK.get(),
++            level().playSound(null, blockPosition(), HiveVoices.INFECTED_ZOMBIE.attack(),
+                     SoundSource.HOSTILE, 1.0F, 1.0F);
+             if (isVariantA()) {
+                 victim.addEffect(new net.minecraft.world.effect.MobEffectInstance(com.carnis.mod.init.ModEffects.BLEEDING.get(), 100));

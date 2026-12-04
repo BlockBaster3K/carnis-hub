@@ -1,0 +1,24 @@
+# cmd: python3 /home/user/carnis-hub/03-sound/transfer/4110_p2/scripts/verify_patch.py --ref /tmp/work/p1 --patch /home/user/carnis-hub/03-sound/transfer/4110_p2/package_patch --zip /tmp/work/zip_p2/project-4.11.0-p2.zip --ref-zip /tmp/work/zip_p1/project-4.11.0-p1.zip --manifest /tmp/work/zip_p2/project-4.11.0-p2.manifest.txt --report /tmp/work/gates_p2/verify_patch.txt
+# cwd: /tmp/work/repo_p0p1
+# date: 2026-12-04T13:47:16Z
+A. Состав патча
+  ok   файлов в патче 12 (ожидалось 12: 11 Java, sounds.json)
+  ok   новый файл ровно один — ['src/main/java/com/carnis/mod/entity/HiveVoices.java']
+  ok   все 10 заменяемых файлов отличаются от эталона
+  ok   набор файлов пакета: 2116 — эталон 2115 плюс entity/HiveVoices.java
+  ok   в пакете заменено файлов 12 (из них MANIFEST.txt — пересчитан), добавлен 1 — ровно патч (12)
+  ok   внутренний MANIFEST.txt сходится с содержимым (2115 строк)
+  ok   внешний манифест сходится с содержимым (2116 строк)
+  ok   звук не тронут: 276 файлов .ogg побайтово равны Пакету 1
+B. Правки Java
+  ok   11 файлов Java разбираются без ошибок (tree-sitter)
+  ok   патч побайтово воспроизводится scripts/p2_patch_code.py из Пакета 1; изменено файлов 11 ['com/carnis/mod/entity/BiomassMaggotEntity.java', 'com/carnis/mod/entity/BroodLarvaEntity.java', 'com/carnis/mod/entity/CarnisSkystalkerEntity.java', 'com/carnis/mod/entity/CerebralNexusEntity.java', 'com/carnis/mod/entity/HiveSentinelEntity.java', 'com/carnis/mod/entity/HiveVoices.java', 'com/carnis/mod/entity/InfectedCreeperEntity.java', 'com/carnis/mod/entity/InfectedSkeletonEntity.java', 'com/carnis/mod/entity/InfectedSpiderEntity.java', 'com/carnis/mod/entity/InfectedZombieEntity.java', 'com/carnis/mod/entity/ParasiticTendrilEntity.java']
+  ok   HiveVoices: строк 10, ссылок на ModSounds 29 (уникальных 29), все объявлены в ModSounds
+  ok   у HiveVoices четыре метода ролей: ambient(), attack(), hurt(), death()
+C. sounds.json
+  ok   формат записи тот же (2 пробела, без завершающего перевода)
+  ok   набор событий тот же (213)
+  ok   изменено записей volume: 11, stream: 0; изменённого сверх этого нет
+  ok   в пакете лежит тот же sounds.json, что в патче
+
+# exit: 0

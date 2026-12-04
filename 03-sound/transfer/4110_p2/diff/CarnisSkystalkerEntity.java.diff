@@ -1,0 +1,17 @@
+--- a/src/main/java/com/carnis/mod/entity/CarnisSkystalkerEntity.java
++++ b/src/main/java/com/carnis/mod/entity/CarnisSkystalkerEntity.java
+@@ -103,12 +103,12 @@
+ 
+     @Override
+     protected SoundEvent getHurtSound(DamageSource source) {
+-        return ModSounds.HIVE_SPAWN_HURT.get();
++        return HiveVoices.SKYSTALKER.hurt();
+     }
+ 
+     @Override
+     protected SoundEvent getDeathSound() {
+-        return ModSounds.HIVE_SPAWN_DEATH.get();
++        return HiveVoices.SKYSTALKER.death();
+     }
+ 
+     /**

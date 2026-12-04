@@ -1,0 +1,398 @@
+{
+ "hive.block_break": {
+  "role": "block.break",
+  "action": "v_json + запас −3.0 дБ",
+  "why": "W9; запас под сцена «взрыв»",
+  "v_code": 1.0,
+  "headroom_db": 3.0,
+  "files": [
+   {
+    "file": "block/hive_block_break_01_tear.ogg",
+    "v_now": 0.46,
+    "v_new": 0.46,
+    "file_gain_db": 0.0,
+    "h_now": -22.7,
+    "h_tgt": -19.8
+   },
+   {
+    "file": "block/hive_block_break_02_pop.ogg",
+    "v_now": 0.41,
+    "v_new": 0.41,
+    "file_gain_db": 0.0,
+    "h_now": -22.8,
+    "h_tgt": -19.8
+   },
+   {
+    "file": "block/hive_block_break_03_crunch.ogg",
+    "v_now": 0.42,
+    "v_new": 0.42,
+    "file_gain_db": 0.0,
+    "h_now": -22.7,
+    "h_tgt": -19.8
+   }
+  ]
+ },
+ "hive.block_place": {
+  "role": "block.place",
+  "action": "v_json + запас −2.0 дБ",
+  "why": "W9; запас под толпа k=2",
+  "v_code": 1.0,
+  "headroom_db": 2.0,
+  "files": [
+   {
+    "file": "block/hive_block_place_01_soft.ogg",
+    "v_now": 0.54,
+    "v_new": 0.54,
+    "file_gain_db": 0.0,
+    "h_now": -22.1,
+    "h_tgt": -20.2
+   },
+   {
+    "file": "block/hive_block_place_02_dense.ogg",
+    "v_now": 0.55,
+    "v_new": 0.55,
+    "file_gain_db": 0.0,
+    "h_now": -22.2,
+    "h_tgt": -20.2
+   },
+   {
+    "file": "block/hive_block_place_03_wet.ogg",
+    "v_now": 0.49,
+    "v_new": 0.49,
+    "file_gain_db": 0.0,
+    "h_now": -22.2,
+    "h_tgt": -20.2
+   }
+  ]
+ },
+ "block.hive_membrane.step": {
+  "role": "block.step",
+  "action": "принять ≤3 дБ",
+  "why": "факт SoundType 0,15 (W7 −25,3 недостижимо без кода)",
+  "v_code": 0.15,
+  "headroom_db": 0.0,
+  "files": [
+   {
+    "file": "block/hive_membrane_step_01.ogg",
+    "v_now": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 1.7,
+    "h_now": -33.0,
+    "h_tgt": -31.3
+   }
+  ]
+ },
+ "hive.spawn_creeper_detonate": {
+  "role": "burst.detonate",
+  "action": "v_json + запас −3.0 дБ",
+  "why": "W15: volume 0.40; запас под сцена «взрыв»",
+  "v_code": 1.0,
+  "headroom_db": 3.0,
+  "files": [
+   {
+    "file": "hive/spawn_creeper_detonate_01.ogg",
+    "v_now": 0.283,
+    "v_new": 0.283,
+    "file_gain_db": 0.0,
+    "h_now": -21.8,
+    "h_tgt": -18.8
+   },
+   {
+    "file": "hive/spawn_creeper_detonate_02.ogg",
+    "v_now": 0.283,
+    "v_new": 0.283,
+    "file_gain_db": 0.0,
+    "h_now": -21.6,
+    "h_tgt": -18.6
+   }
+  ]
+ },
+ "hive.ambient_close": {
+  "role": "close",
+  "action": "принять ≤3 дБ",
+  "why": "W7",
+  "v_code": 0.2475,
+  "headroom_db": 0.0,
+  "files": [
+   {
+    "file": "amb/hive_ambient_close_01.ogg",
+    "v_now": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 2.8,
+    "h_now": -34.5,
+    "h_tgt": -31.7
+   },
+   {
+    "file": "amb/hive_ambient_close_02.ogg",
+    "v_now": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 2.7,
+    "h_now": -34.4,
+    "h_tgt": -31.7
+   }
+  ]
+ },
+ "combat.armor_deflect": {
+  "role": "combat.deflect",
+  "action": "запас −0.5 дБ",
+  "why": "W10; запас под толпа k=2",
+  "v_code": 1.0,
+  "headroom_db": 0.5,
+  "files": [
+   {
+    "file": "combat/combat_deflect_01_chitin.ogg",
+    "v_now": 0.54,
+    "v_new": 0.54,
+    "file_gain_db": 0.0,
+    "h_now": -20.3,
+    "h_tgt": -19.7
+   },
+   {
+    "file": "combat/combat_deflect_02_bone.ogg",
+    "v_now": 0.53,
+    "v_new": 0.53,
+    "file_gain_db": 0.0,
+    "h_now": -20.2,
+    "h_tgt": -19.7
+   },
+   {
+    "file": "combat/combat_deflect_03_metal.ogg",
+    "v_now": 0.6,
+    "v_new": 0.6,
+    "file_gain_db": 0.0,
+    "h_now": -20.2,
+    "h_tgt": -19.7
+   },
+   {
+    "file": "combat/combat_deflect_04_glance.ogg",
+    "v_now": 0.53,
+    "v_new": 0.53,
+    "file_gain_db": 0.0,
+    "h_now": -20.2,
+    "h_tgt": -19.7
+   },
+   {
+    "file": "combat/combat_deflect_05_parry.ogg",
+    "v_now": 0.53,
+    "v_new": 0.53,
+    "file_gain_db": 0.0,
+    "h_now": -20.2,
+    "h_tgt": -19.7
+   }
+  ]
+ },
+ "combat.dismember": {
+  "role": "combat.dismember",
+  "action": "v_json + запас −2.0 дБ",
+  "why": "W8; запас под толпа k=2",
+  "v_code": 1.0,
+  "headroom_db": 2.0,
+  "files": [
+   {
+    "file": "combat/dismember_01.ogg",
+    "v_now": 0.51,
+    "v_new": 0.51,
+    "file_gain_db": 0.0,
+    "h_now": -19.9,
+    "h_tgt": -17.8
+   },
+   {
+    "file": "combat/dismember_02.ogg",
+    "v_now": 0.6,
+    "v_new": 0.6,
+    "file_gain_db": 0.0,
+    "h_now": -19.9,
+    "h_tgt": -17.8
+   },
+   {
+    "file": "combat/dismember_03.ogg",
+    "v_now": 0.6,
+    "v_new": 0.6,
+    "file_gain_db": 0.0,
+    "h_now": -19.9,
+    "h_tgt": -17.8
+   },
+   {
+    "file": "combat/dismember_04.ogg",
+    "v_now": 0.48,
+    "v_new": 0.48,
+    "file_gain_db": 0.0,
+    "h_now": -19.9,
+    "h_tgt": -17.8
+   },
+   {
+    "file": "combat/dismember_05.ogg",
+    "v_now": 0.43,
+    "v_new": 0.43,
+    "file_gain_db": 0.0,
+    "h_now": -19.9,
+    "h_tgt": -17.8
+   }
+  ]
+ },
+ "combat.flesh_hit": {
+  "role": "combat.hit",
+  "action": "запас −0.5 дБ",
+  "why": "W7; запас под сцена «бой»",
+  "v_code": 1.0,
+  "headroom_db": 0.5,
+  "files": [
+   {
+    "file": "combat/combat_flesh_hit_01.ogg",
+    "v_now": 0.5,
+    "v_new": 0.5,
+    "file_gain_db": 0.0,
+    "h_now": -20.0,
+    "h_tgt": -19.5
+   },
+   {
+    "file": "combat/combat_flesh_hit_02.ogg",
+    "v_now": 0.55,
+    "v_new": 0.55,
+    "file_gain_db": 0.0,
+    "h_now": -20.0,
+    "h_tgt": -19.5
+   },
+   {
+    "file": "combat/combat_flesh_hit_03.ogg",
+    "v_now": 0.89,
+    "v_new": 0.89,
+    "file_gain_db": 0.0,
+    "h_now": -20.1,
+    "h_tgt": -19.5
+   }
+  ]
+ },
+ "combat.flesh_hit_deep": {
+  "role": "combat.hit_deep",
+  "action": "v_json + запас −3.0 дБ",
+  "why": "W8; запас под сцена «взрыв»",
+  "v_code": 1.0,
+  "headroom_db": 3.0,
+  "files": [
+   {
+    "file": "combat/combat_flesh_hit_deep_01_axe.ogg",
+    "v_now": 0.41,
+    "v_new": 0.41,
+    "file_gain_db": 0.0,
+    "h_now": -19.3,
+    "h_tgt": -16.3
+   },
+   {
+    "file": "combat/combat_flesh_hit_deep_02_crit.ogg",
+    "v_now": 0.472,
+    "v_new": 0.472,
+    "file_gain_db": 0.0,
+    "h_now": -19.3,
+    "h_tgt": -16.3
+   },
+   {
+    "file": "combat/combat_flesh_hit_deep_03_blast.ogg",
+    "v_now": 0.411,
+    "v_new": 0.411,
+    "file_gain_db": 0.0,
+    "h_now": -19.3,
+    "h_tgt": -16.3
+   }
+  ]
+ },
+ "phantom_whisper": {
+  "role": "hallucination",
+  "action": "принять ≤3 дБ",
+  "why": "П: галлюцинация",
+  "v_code": 0.75,
+  "headroom_db": 0.0,
+  "files": [
+   {
+    "file": "hallucination/phantom_whisper.ogg",
+    "v_now": 1.0,
+    "v_new": 1.0,
+    "file_gain_db": 4.6,
+    "h_now": -32.6,
+    "h_tgt": -29.7
+   }
+  ]
+ },
+ "hive.spawn_attack": {
+  "role": "mob.attack",
+  "action": "запас −0.5 дБ",
+  "why": "W7; запас под сцена «бой»",
+  "v_code": 1.0,
+  "headroom_db": 0.5,
+  "files": [
+   {
+    "file": "hive/hive_spawn_attack_01.ogg",
+    "v_now": 0.36,
+    "v_new": 0.36,
+    "file_gain_db": 0.0,
+    "h_now": -22.6,
+    "h_tgt": -22.1
+   },
+   {
+    "file": "hive/hive_spawn_attack_02.ogg",
+    "v_now": 0.36,
+    "v_new": 0.36,
+    "file_gain_db": 0.0,
+    "h_now": -22.6,
+    "h_tgt": -22.1
+   },
+   {
+    "file": "hive/hive_spawn_attack_03.ogg",
+    "v_now": 0.33,
+    "v_new": 0.33,
+    "file_gain_db": 0.0,
+    "h_now": -22.6,
+    "h_tgt": -22.1
+   },
+   {
+    "file": "hive/hive_spawn_attack_04.ogg",
+    "v_now": 0.35,
+    "v_new": 0.35,
+    "file_gain_db": 0.0,
+    "h_now": -22.6,
+    "h_tgt": -22.1
+   }
+  ]
+ },
+ "hive.spawn_hurt": {
+  "role": "mob.hurt",
+  "action": "запас −0.5 дБ",
+  "why": "W7; запас под сцена «бой»",
+  "v_code": 1.0,
+  "headroom_db": 0.5,
+  "files": [
+   {
+    "file": "hive/hive_spawn_hurt_01.ogg",
+    "v_now": 0.34,
+    "v_new": 0.34,
+    "file_gain_db": 0.0,
+    "h_now": -24.5,
+    "h_tgt": -24.0
+   },
+   {
+    "file": "hive/hive_spawn_hurt_02.ogg",
+    "v_now": 0.27,
+    "v_new": 0.27,
+    "file_gain_db": 0.0,
+    "h_now": -24.6,
+    "h_tgt": -24.0
+   },
+   {
+    "file": "hive/hive_spawn_hurt_03.ogg",
+    "v_now": 0.31,
+    "v_new": 0.31,
+    "file_gain_db": 0.0,
+    "h_now": -24.6,
+    "h_tgt": -24.0
+   },
+   {
+    "file": "hive/hive_spawn_hurt_04.ogg",
+    "v_now": 0.32,
+    "v_new": 0.32,
+    "file_gain_db": 0.0,
+    "h_now": -24.5,
+    "h_tgt": -24.0
+   }
+  ]
+ }
+}

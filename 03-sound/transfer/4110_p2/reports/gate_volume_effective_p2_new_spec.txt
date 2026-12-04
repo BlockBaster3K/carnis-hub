@@ -1,0 +1,93 @@
+# cmd: python3 tools/volume_effective_check.py --pkg /tmp/work/p2 --spec /home/user/carnis-hub/03-sound/transfer/4110_p2/spec/volume_spec_4110_p2.json
+# cwd: /tmp/work/repo_p0p1
+# date: 2026-12-04T13:47:14Z
+пакет: /tmp/work/p2
+событие                        ТЗ call-site       факт  вердикт
+acid_splash            по сэмплам     1.20      0.460  ok
+      acid_splash: sounds.json volume 0.38 -> 0.460 (цель 0.46)
+amalgam_roar           по сэмплам     1.20      0.480  ok
+      flesh_amalgam_roar_01: sounds.json volume 0.40 -> 0.480 (цель 0.48)
+      flesh_amalgam_roar_02: sounds.json volume 0.44 -> 0.526 (цель 0.53)
+amalgam_smash          по сэмплам     1.00      0.614  ok
+      flesh_amalgam_smash_01: sounds.json volume 0.61 -> 0.614 (цель 0.61)
+      flesh_amalgam_smash_02: sounds.json volume 0.58 -> 0.585 (цель 0.58)
+amalgam_step                 0.35     1.00      0.350  ok
+amalgamation_fuse            0.63     1.00      0.634  ok
+bone_deflect                 0.60     1.00      0.598  ok
+  [проверка заявления] combat.armor_deflect ПОДТВЕРЖДЕНО — константа COMBAT_ARMOR_DEFLECT: 1 использований, все маршруты с unity-volume [src/main/java/com/carnis/mod/sound/CarnisCombatSounds.java:109]
+combat.armor_deflect   по сэмплам     1.00      0.540  ok
+      combat_deflect_01_chitin: sounds.json volume 0.54 -> 0.540 (цель 0.54)
+      combat_deflect_02_bone: sounds.json volume 0.53 -> 0.530 (цель 0.53)
+      combat_deflect_03_metal: sounds.json volume 0.60 -> 0.600 (цель 0.60)
+      combat_deflect_04_glance: sounds.json volume 0.53 -> 0.530 (цель 0.53)
+      combat_deflect_05_parry: sounds.json volume 0.53 -> 0.530 (цель 0.53)
+  [проверка заявления] combat.block_stab    ПОДТВЕРЖДЕНО — константа COMBAT_BLOCK_STAB: 1 использований, все маршруты с unity-volume [src/main/java/com/carnis/mod/sound/CarnisCombatSounds.java:114]
+combat.block_stab      по сэмплам     1.00      0.550  ok
+      combat_stab_01_bone: sounds.json volume 0.55 -> 0.550 (цель 0.55)
+      combat_stab_02_chitin: sounds.json volume 0.51 -> 0.513 (цель 0.51)
+      combat_stab_03_shield: sounds.json volume 0.52 -> 0.519 (цель 0.52)
+  [проверка заявления] combat.flesh_hit     ПОДТВЕРЖДЕНО — константа COMBAT_FLESH_HIT: 3 использований, все маршруты с unity-volume [src/main/java/com/carnis/mod/sound/CarnisCombatSounds.java:49, src/main/java/com/carnis/mod/sound/CarnisSoundTypes.java:19, src/main/java/com/carnis/mod/sound/CarnisSoundTypes.java:30]
+combat.flesh_hit       по сэмплам     1.00      0.500  ok
+      combat_flesh_hit_01: sounds.json volume 0.50 -> 0.500 (цель 0.50)
+      combat_flesh_hit_02: sounds.json volume 0.55 -> 0.550 (цель 0.55)
+      combat_flesh_hit_03: sounds.json volume 0.89 -> 0.890 (цель 0.89)
+  [проверка заявления] combat.flesh_hit_deep ПОДТВЕРЖДЕНО — константа COMBAT_FLESH_HIT_DEEP: 1 использований, все маршруты с unity-volume [src/main/java/com/carnis/mod/sound/CarnisCombatSounds.java:64]
+combat.flesh_hit_deep  по сэмплам     1.00      0.410  ok
+      combat_flesh_hit_deep_01_axe: sounds.json volume 0.41 -> 0.410 (цель 0.41)
+      combat_flesh_hit_deep_02_crit: sounds.json volume 0.47 -> 0.472 (цель 0.47)
+      combat_flesh_hit_deep_03_blast: sounds.json volume 0.41 -> 0.411 (цель 0.41)
+creeper_rupture              0.40     1.00      0.402  ok
+digestor_churn               0.24     1.00      0.243  ok
+  [проверка заявления] flesh_amalgam_death  ПОДТВЕРЖДЕНО — константа FLESH_AMALGAM_DEATH: 1 использований, все маршруты с unity-volume [src/main/java/com/carnis/mod/entity/FleshAmalgamEntity.java:622]
+flesh_amalgam_death          0.55     1.00      0.547  ok
+  [проверка заявления] flesh_amalgam_hurt   ПОДТВЕРЖДЕНО — константа FLESH_AMALGAM_HURT: 1 использований, все маршруты с unity-volume [src/main/java/com/carnis/mod/entity/FleshAmalgamEntity.java:617]
+flesh_amalgam_hurt           0.40     1.00      0.397  ok
+hive.alarm             по сэмплам     1.10      0.361  ok
+      hive_alarm: sounds.json volume 0.33 -> 0.361 (цель 0.36)
+  [проверка заявления] hive.amalgam_breath  ПОДТВЕРЖДЕНО — константа HIVE_AMALGAM_BREATH: 1 использований, все маршруты с unity-volume [src/main/java/com/carnis/mod/entity/FleshAmalgamEntity.java:612]
+hive.amalgam_breath          0.25     1.00      0.250  ok
+hive.amalgam_shuffle         0.35     1.00      0.350  ok
+hive.amalgam_slam            0.55     1.00      0.550  ok
+hive.detail_bubbles          0.30     0.30      0.300  ok
+hive.detail_creak            0.30     0.30      0.300  ok
+hive.detail_flow       по сэмплам     0.30      0.731  ok
+      detail_flow_01: sounds.json volume 2.44 -> 0.731 (цель 0.73)
+      detail_flow_02: sounds.json volume 1.00 -> 0.300 (цель 0.30)
+hive.detail_membrane   по сэмплам     0.30      0.267  ok
+      detail_membrane_01: sounds.json volume 0.89 -> 0.267 (цель 0.27)
+hive.detail_scuttle          0.30     0.30      0.300  ok
+hive.eye_screech             0.33     1.00      0.325  ok
+hive.spawn_alert       по сэмплам     1.10      0.301  ok
+      hive_spawn_alert_01: sounds.json volume 0.35 -> 0.387 (цель 0.39)
+      hive_spawn_alert_02: sounds.json volume 0.27 -> 0.301 (цель 0.30)
+      hive_spawn_alert_03: sounds.json volume 0.34 -> 0.376 (цель 0.38)
+      hive_spawn_alert_04: sounds.json volume 0.31 -> 0.345 (цель 0.35)
+hive.spawn_attack      по сэмплам     1.00      0.360  ok
+      hive_spawn_attack_01: sounds.json volume 0.36 -> 0.360 (цель 0.36)
+      hive_spawn_attack_02: sounds.json volume 0.36 -> 0.360 (цель 0.36)
+      hive_spawn_attack_03: sounds.json volume 0.33 -> 0.330 (цель 0.33)
+      hive_spawn_attack_04: sounds.json volume 0.35 -> 0.350 (цель 0.35)
+hive.spawn_creeper_crawl       0.30     1.00      0.300  ok
+hive.spawn_creeper_detonate       0.28     1.00      0.283  ok
+hive.spawn_creeper_sac       0.32     1.00      0.320  ok
+hive.spawn_hurt_critical по сэмплам     1.00      0.521  ok
+      hive_spawn_hurt_critical_01: sounds.json volume 0.52 -> 0.521 (цель 0.52)
+      hive_spawn_hurt_critical_02: sounds.json volume 0.50 -> 0.498 (цель 0.50)
+      hive_spawn_hurt_critical_03: sounds.json volume 0.52 -> 0.523 (цель 0.52)
+      hive_spawn_hurt_critical_04: sounds.json volume 0.55 -> 0.552 (цель 0.55)
+hive.spawn_skeleton_blade       0.36     1.00      0.360  ok
+hive.spawn_skeleton_bonecrack       0.46     1.00      0.460  ok
+hive.spawn_skeleton_whip       0.34     1.00      0.340  ok
+hive.spread            по сэмплам     0.80      0.442  ok
+      hive_spread_01_creep: sounds.json volume 0.55 -> 0.442 (цель 0.44)
+      hive_spread_02_pulse: sounds.json volume 0.38 -> 0.307 (цель 0.31)
+      hive_spread_03_swell: sounds.json volume 0.49 -> 0.392 (цель 0.39)
+organic_creak                0.50     1.00      0.502  ok
+pulsing_heart_beat     по сэмплам     1.00      0.375  ok
+      heart_pulse: sounds.json volume 0.38 -> 0.375 (цель 0.38)
+pustule_burst                0.39     1.00      0.392  ok
+synapse_rupture              0.47     1.00      0.466  ok
+synapse_shock          по сэмплам     0.80      0.253  ok
+      synapse_shock: sounds.json volume 0.32 -> 0.253 (цель 0.25)
+ИТОГ: 39 из 39 в норме
+# exit: 0

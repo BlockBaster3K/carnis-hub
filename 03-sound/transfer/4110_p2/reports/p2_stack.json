@@ -1,0 +1,1820 @@
+{
+ "seed": 20261204,
+ "repeats": 20000,
+ "root": "/tmp/work/p2/src/main/resources/assets/carnis",
+ "voices": {
+  "INFECTED_SPIDER": {
+   "ambient": "entity.infected_cave_spider.ambient",
+   "hurt": "entity.infected_cave_spider.hurt",
+   "death": "entity.infected_cave_spider.death"
+  },
+  "MAGGOT": {
+   "ambient": "entity.infected_silverfish.ambient",
+   "hurt": "entity.infected_silverfish.hurt",
+   "death": "entity.infected_silverfish.death"
+  },
+  "LARVA": {
+   "ambient": "entity.infected_endermite.ambient",
+   "hurt": "entity.infected_endermite.hurt",
+   "death": "entity.infected_endermite.death"
+  },
+  "TENDRIL": {
+   "hurt": "entity.infected_magma_cube.hurt",
+   "death": "entity.infected_magma_cube.death"
+  },
+  "SENTINEL": {
+   "ambient": "entity.infected_vex.ambient",
+   "hurt": "entity.infected_vex.hurt",
+   "death": "entity.infected_vex.death"
+  },
+  "NEXUS": {
+   "ambient": "entity.infected_warden.ambient",
+   "hurt": "entity.infected_warden.hurt",
+   "death": "entity.infected_warden.death"
+  },
+  "INFECTED_ZOMBIE": {
+   "ambient": "entity.infected_husk.ambient",
+   "attack": "entity.infected_husk.attack",
+   "hurt": "entity.infected_husk.hurt",
+   "death": "entity.infected_husk.death"
+  },
+  "INFECTED_CREEPER": {
+   "ambient": "entity.infected_creaking.ambient",
+   "hurt": "entity.infected_creaking.hurt",
+   "death": "entity.infected_creaking.death"
+  },
+  "SKYSTALKER": {
+   "hurt": "entity.infected_phantom.hurt",
+   "death": "entity.infected_phantom.death"
+  },
+  "INFECTED_SKELETON": {
+   "ambient": "entity.infected_stray.ambient",
+   "hurt": "entity.infected_stray.hurt",
+   "death": "entity.infected_stray.death"
+  }
+ },
+ "crowd": [
+  {
+   "event": "entity.infected_cave_spider.ambient",
+   "gains": [
+    0.8
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": -6.695229531380546,
+     "p95_dbtp": -5.623576393181259,
+     "p99_dbtp": -5.091701042830667,
+     "max_dbtp": -3.850675836061898,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": -5.058516030110919,
+     "p95_dbtp": -3.8849970483419494,
+     "p99_dbtp": -3.2435949710290246,
+     "max_dbtp": -1.327320589938338,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": -3.861852451902603,
+     "p95_dbtp": -2.6762956746764948,
+     "p99_dbtp": -2.0422436082733633,
+     "max_dbtp": 0.12254233041567131,
+     "share_over_0": 0.0001,
+     "over_0": 2,
+     "over_margin": 2
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_cave_spider.death",
+   "gains": [
+    0.385
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": -7.330883587294884,
+     "p95_dbtp": -6.379640806642365,
+     "p99_dbtp": -5.964393206052833,
+     "max_dbtp": -5.206820559126966,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": -5.238598397978199,
+     "p95_dbtp": -4.11245704373734,
+     "p99_dbtp": -3.5879873936090005,
+     "max_dbtp": -2.3757073176906207,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": -3.846357865199833,
+     "p95_dbtp": -2.65520968240416,
+     "p99_dbtp": -2.0949918746602405,
+     "max_dbtp": -0.6892524520573275,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_cave_spider.hurt",
+   "gains": [
+    0.516
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": -3.768702792600253,
+     "p95_dbtp": -2.224049893314319,
+     "p99_dbtp": -1.7389187488210593,
+     "max_dbtp": -1.3009874912558586,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": -1.9431823431958173,
+     "p95_dbtp": -0.4180944246121899,
+     "p99_dbtp": 0.34187073700163084,
+     "max_dbtp": 1.8437578153980239,
+     "share_over_0": 0.02165,
+     "over_0": 433,
+     "over_margin": 433
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": -0.6519941249205201,
+     "p95_dbtp": 0.9292310567793942,
+     "p99_dbtp": 1.6008412041537354,
+     "max_dbtp": 3.5967074522902474,
+     "share_over_0": 0.234,
+     "over_0": 4680,
+     "over_margin": 4680
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_creaking.ambient",
+   "gains": [
+    0.8
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": -6.7354061491117,
+     "p95_dbtp": -5.590090521935408,
+     "p99_dbtp": -4.980704264957057,
+     "max_dbtp": -3.3322400476283316,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": -5.078700805742692,
+     "p95_dbtp": -3.790278341600911,
+     "p99_dbtp": -3.1136083501571847,
+     "max_dbtp": -1.2722006235597458,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": -3.8681712582445247,
+     "p95_dbtp": -2.565075003587414,
+     "p99_dbtp": -1.8435185572578836,
+     "max_dbtp": 1.5802136885760765,
+     "share_over_0": 5e-05,
+     "over_0": 1,
+     "over_margin": 1
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_creaking.death",
+   "gains": [
+    1.0
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": 1.06157707986898,
+     "p95_dbtp": 2.340583824361473,
+     "p99_dbtp": 3.0666558906960755,
+     "max_dbtp": 3.876122189931503,
+     "share_over_0": 0.87915,
+     "over_0": 17583,
+     "over_margin": 17583
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": 2.6487945931032515,
+     "p95_dbtp": 4.235668001884862,
+     "p99_dbtp": 4.960236057104971,
+     "max_dbtp": 6.670149379102823,
+     "share_over_0": 0.99995,
+     "over_0": 19999,
+     "over_margin": 19999
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": 3.856626828258389,
+     "p95_dbtp": 5.469123258260822,
+     "p99_dbtp": 6.187638379591384,
+     "max_dbtp": 8.594882576580694,
+     "share_over_0": 1.0,
+     "over_0": 20000,
+     "over_margin": 20000
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_creaking.hurt",
+   "gains": [
+    1.0
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": 1.1740710274027593,
+     "p95_dbtp": 2.2230167915397483,
+     "p99_dbtp": 2.6678649960412724,
+     "max_dbtp": 3.017068239138272,
+     "share_over_0": 0.9592,
+     "over_0": 19184,
+     "over_margin": 19184
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": 3.326208554675977,
+     "p95_dbtp": 4.600471788261558,
+     "p99_dbtp": 5.1583591372485,
+     "max_dbtp": 6.096564101234428,
+     "share_over_0": 1.0,
+     "over_0": 20000,
+     "over_margin": 20000
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": 4.7797120903351775,
+     "p95_dbtp": 6.155406065635797,
+     "p99_dbtp": 6.758142742881491,
+     "max_dbtp": 8.903988165525114,
+     "share_over_0": 1.0,
+     "over_0": 20000,
+     "over_margin": 20000
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_endermite.ambient",
+   "gains": [
+    0.8
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": -6.899414283113154,
+     "p95_dbtp": -5.866707162508664,
+     "p99_dbtp": -5.295857475889607,
+     "max_dbtp": -3.00169775797052,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": -5.253774529141332,
+     "p95_dbtp": -4.129132938611444,
+     "p99_dbtp": -3.5112267225645226,
+     "max_dbtp": -0.9927247774422476,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": -4.041553355809803,
+     "p95_dbtp": -2.8879670015087546,
+     "p99_dbtp": -2.2517222270724884,
+     "max_dbtp": 0.07861708515021172,
+     "share_over_0": 5e-05,
+     "over_0": 1,
+     "over_margin": 1
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_endermite.death",
+   "gains": [
+    1.0
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": 0.9241015786089767,
+     "p95_dbtp": 1.9118203367780189,
+     "p99_dbtp": 2.2580661606001886,
+     "max_dbtp": 3.201272410943951,
+     "share_over_0": 0.97425,
+     "over_0": 19485,
+     "over_margin": 19485
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": 2.9611951172929993,
+     "p95_dbtp": 4.099173312106654,
+     "p99_dbtp": 4.604469919504261,
+     "max_dbtp": 5.650517794116072,
+     "share_over_0": 1.0,
+     "over_0": 20000,
+     "over_margin": 20000
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": 4.311895748560525,
+     "p95_dbtp": 5.5519814523732745,
+     "p99_dbtp": 6.155956359342522,
+     "max_dbtp": 7.553381582292104,
+     "share_over_0": 1.0,
+     "over_0": 20000,
+     "over_margin": 20000
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_endermite.hurt",
+   "gains": [
+    1.0
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": 1.362264523588607,
+     "p95_dbtp": 2.4511404971104582,
+     "p99_dbtp": 2.847562609063035,
+     "max_dbtp": 3.6693040460600796,
+     "share_over_0": 0.9712,
+     "over_0": 19424,
+     "over_margin": 19424
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": 3.18631080974489,
+     "p95_dbtp": 4.633869878316908,
+     "p99_dbtp": 5.249753465704241,
+     "max_dbtp": 6.291486993156208,
+     "share_over_0": 1.0,
+     "over_0": 20000,
+     "over_margin": 20000
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": 4.494656610407444,
+     "p95_dbtp": 5.96359154468189,
+     "p99_dbtp": 6.638354595436501,
+     "max_dbtp": 8.54052101691543,
+     "share_over_0": 1.0,
+     "over_0": 20000,
+     "over_margin": 20000
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_husk.ambient",
+   "gains": [
+    0.8
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": -8.892276811392323,
+     "p95_dbtp": -6.5422607108562065,
+     "p99_dbtp": -6.206677338309903,
+     "max_dbtp": -4.895717611581457,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": -6.494097869785616,
+     "p95_dbtp": -4.91233675151143,
+     "p99_dbtp": -3.9080294155504447,
+     "max_dbtp": -2.3001696533983615,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": -5.484288112877309,
+     "p95_dbtp": -3.536490334809029,
+     "p99_dbtp": -2.763106726025275,
+     "max_dbtp": 0.3137701655507979,
+     "share_over_0": 5e-05,
+     "over_0": 1,
+     "over_margin": 1
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_husk.attack",
+   "gains": [
+    1.0
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": 0.7740679815679548,
+     "p95_dbtp": 2.2763382959835914,
+     "p99_dbtp": 2.5608760339367596,
+     "max_dbtp": 3.003274033286634,
+     "share_over_0": 0.86435,
+     "over_0": 17287,
+     "over_margin": 17287
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": 2.9363435174730466,
+     "p95_dbtp": 4.614638118607296,
+     "p99_dbtp": 5.2994289481466055,
+     "max_dbtp": 6.152628676585228,
+     "share_over_0": 0.99975,
+     "over_0": 19995,
+     "over_margin": 19995
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": 4.3960409851620295,
+     "p95_dbtp": 6.2610754163535285,
+     "p99_dbtp": 6.991679258770342,
+     "max_dbtp": 8.921056082682409,
+     "share_over_0": 1.0,
+     "over_0": 20000,
+     "over_margin": 20000
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_husk.death",
+   "gains": [
+    0.512
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": -5.405326448384352,
+     "p95_dbtp": -3.2000102032132354,
+     "p99_dbtp": -2.836362862300963,
+     "max_dbtp": -2.1469943674846172,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": -3.1423413337303945,
+     "p95_dbtp": -1.3546962543866765,
+     "p99_dbtp": -0.24547351160015543,
+     "max_dbtp": 0.8276938676058453,
+     "share_over_0": 0.00485,
+     "over_0": 97,
+     "over_margin": 97
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": -1.8396676979665305,
+     "p95_dbtp": 0.15731341088829728,
+     "p99_dbtp": 0.9520698127744129,
+     "max_dbtp": 3.4906412204523187,
+     "share_over_0": 0.0635,
+     "over_0": 1270,
+     "over_margin": 1270
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_husk.hurt",
+   "gains": [
+    0.62
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": -4.087168121883433,
+     "p95_dbtp": -1.6143377191428014,
+     "p99_dbtp": -1.2315241854788337,
+     "max_dbtp": -0.9687882514727233,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": -2.279198030433857,
+     "p95_dbtp": 0.05445804926413986,
+     "p99_dbtp": 1.0059398657167808,
+     "max_dbtp": 2.2829183304927247,
+     "share_over_0": 0.0546,
+     "over_0": 1092,
+     "over_margin": 1092
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": -0.9266527515761728,
+     "p95_dbtp": 1.3741066656550873,
+     "p99_dbtp": 2.3111529419491714,
+     "max_dbtp": 4.736340326825271,
+     "share_over_0": 0.24495,
+     "over_0": 4899,
+     "over_margin": 4899
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_magma_cube.death",
+   "gains": [
+    0.436
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": -6.425370184003587,
+     "p95_dbtp": -5.389508389370984,
+     "p99_dbtp": -4.9199146491841725,
+     "max_dbtp": -4.238753988113405,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": -4.46312731219276,
+     "p95_dbtp": -3.2321290002787357,
+     "p99_dbtp": -2.630452841888128,
+     "max_dbtp": -1.644329787938488,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": -3.1119656935163924,
+     "p95_dbtp": -1.8083771985769714,
+     "p99_dbtp": -1.2421806150878612,
+     "max_dbtp": 0.26506599699803113,
+     "share_over_0": 0.00015,
+     "over_0": 3,
+     "over_margin": 3
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_magma_cube.hurt",
+   "gains": [
+    0.472
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": -4.8390706572904865,
+     "p95_dbtp": -3.7979541649633384,
+     "p99_dbtp": -3.3775975034950925,
+     "max_dbtp": -2.7479875980293307,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": -2.9668276410125562,
+     "p95_dbtp": -1.5715444956301383,
+     "p99_dbtp": -1.0212494570512485,
+     "max_dbtp": -0.15040041108936822,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": -1.637697929039231,
+     "p95_dbtp": -0.14185434843437789,
+     "p99_dbtp": 0.48352815008670064,
+     "max_dbtp": 2.3852750449333113,
+     "share_over_0": 0.03655,
+     "over_0": 731,
+     "over_margin": 731
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_phantom.death",
+   "gains": [
+    1.0
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": 2.108913401613795,
+     "p95_dbtp": 3.034832950774335,
+     "p99_dbtp": 3.333894363598801,
+     "max_dbtp": 3.630111419603557,
+     "share_over_0": 0.98955,
+     "over_0": 19791,
+     "over_margin": 19791
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": 3.9773446426444066,
+     "p95_dbtp": 5.410773189109507,
+     "p99_dbtp": 5.991893198608883,
+     "max_dbtp": 6.944635868570838,
+     "share_over_0": 1.0,
+     "over_0": 20000,
+     "over_margin": 20000
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": 5.317774182413048,
+     "p95_dbtp": 6.841230782262198,
+     "p99_dbtp": 7.515951589036965,
+     "max_dbtp": 8.91354011913872,
+     "share_over_0": 1.0,
+     "over_0": 20000,
+     "over_margin": 20000
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_phantom.hurt",
+   "gains": [
+    0.678
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": -1.3157577311021438,
+     "p95_dbtp": -0.32453563977792443,
+     "p99_dbtp": -0.033200517010964783,
+     "max_dbtp": 0.3322932998351061,
+     "share_over_0": 0.00735,
+     "over_0": 147,
+     "over_margin": 147
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": 0.5969121152841614,
+     "p95_dbtp": 1.9581853228348476,
+     "p99_dbtp": 2.471552869007896,
+     "max_dbtp": 3.6518888714661983,
+     "share_over_0": 0.74205,
+     "over_0": 14841,
+     "over_margin": 14841
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": 1.9555980755514657,
+     "p95_dbtp": 3.4344523156818436,
+     "p99_dbtp": 4.056295042005642,
+     "max_dbtp": 5.815494558345199,
+     "share_over_0": 0.99165,
+     "over_0": 19833,
+     "over_margin": 19833
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_silverfish.ambient",
+   "gains": [
+    0.8
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": -7.045596428456962,
+     "p95_dbtp": -5.798793983658998,
+     "p99_dbtp": -4.940910844317848,
+     "max_dbtp": -3.612249787413129,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": -5.308255648852509,
+     "p95_dbtp": -4.092069363445756,
+     "p99_dbtp": -3.4013931631957877,
+     "max_dbtp": -1.7724162871286688,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": -4.089566188109978,
+     "p95_dbtp": -2.884913428593113,
+     "p99_dbtp": -2.2375428735205487,
+     "max_dbtp": 0.04113567961983973,
+     "share_over_0": 5e-05,
+     "over_0": 1,
+     "over_margin": 1
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_silverfish.death",
+   "gains": [
+    1.0
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": 1.583601105790419,
+     "p95_dbtp": 2.7385884018985136,
+     "p99_dbtp": 3.167916006134464,
+     "max_dbtp": 4.158045387630226,
+     "share_over_0": 0.9996,
+     "over_0": 19992,
+     "over_margin": 19992
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": 3.552960865731796,
+     "p95_dbtp": 4.800295924579237,
+     "p99_dbtp": 5.387706263817122,
+     "max_dbtp": 7.010246004128219,
+     "share_over_0": 1.0,
+     "over_0": 20000,
+     "over_margin": 20000
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": 4.906340116715918,
+     "p95_dbtp": 6.211450447525454,
+     "p99_dbtp": 6.856455742229008,
+     "max_dbtp": 9.556898816430179,
+     "share_over_0": 1.0,
+     "over_0": 20000,
+     "over_margin": 20000
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_silverfish.hurt",
+   "gains": [
+    1.0
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": 2.0199388239989475,
+     "p95_dbtp": 3.115653192970733,
+     "p99_dbtp": 3.504769958137057,
+     "max_dbtp": 4.038663585440075,
+     "share_over_0": 0.9974,
+     "over_0": 19948,
+     "over_margin": 19948
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": 3.8737583405359155,
+     "p95_dbtp": 5.287178058987876,
+     "p99_dbtp": 5.8792711302866065,
+     "max_dbtp": 7.141544303150127,
+     "share_over_0": 1.0,
+     "over_0": 20000,
+     "over_margin": 20000
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": 5.176506204351294,
+     "p95_dbtp": 6.646253825596281,
+     "p99_dbtp": 7.342749550173409,
+     "max_dbtp": 8.935917524237494,
+     "share_over_0": 1.0,
+     "over_0": 20000,
+     "over_margin": 20000
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_stray.ambient",
+   "gains": [
+    0.279
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": -12.28242205132051,
+     "p95_dbtp": -11.06420239159825,
+     "p99_dbtp": -10.225259105239598,
+     "max_dbtp": -7.211651514229818,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": -11.457024238369783,
+     "p95_dbtp": -10.021513420805306,
+     "p99_dbtp": -9.046466521692501,
+     "max_dbtp": -6.081352431816663,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": -10.762539378484863,
+     "p95_dbtp": -9.243721485456378,
+     "p99_dbtp": -8.251601261459037,
+     "max_dbtp": -5.48098002037292,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_stray.death",
+   "gains": [
+    1.0
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": 0.1359297135120915,
+     "p95_dbtp": 1.2721420417151603,
+     "p99_dbtp": 1.9233969780484588,
+     "max_dbtp": 3.330879706326584,
+     "share_over_0": 0.587,
+     "over_0": 11740,
+     "over_margin": 11740
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": 2.0019529346310687,
+     "p95_dbtp": 3.2921915623846636,
+     "p99_dbtp": 3.9715386728418656,
+     "max_dbtp": 5.893380834861414,
+     "share_over_0": 1.0,
+     "over_0": 20000,
+     "over_margin": 20000
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": 3.3057014559480455,
+     "p95_dbtp": 4.632099267058381,
+     "p99_dbtp": 5.284561171489781,
+     "max_dbtp": 8.014577465627418,
+     "share_over_0": 1.0,
+     "over_0": 20000,
+     "over_margin": 20000
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_stray.hurt",
+   "gains": [
+    1.0
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": 2.0833502932045325,
+     "p95_dbtp": 3.3667091459410097,
+     "p99_dbtp": 3.80199703331374,
+     "max_dbtp": 5.366204051064773,
+     "share_over_0": 0.9996,
+     "over_0": 19992,
+     "over_margin": 19992
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": 3.9367547310896787,
+     "p95_dbtp": 5.255975947109945,
+     "p99_dbtp": 5.875859906112604,
+     "max_dbtp": 7.545584060747941,
+     "share_over_0": 1.0,
+     "over_0": 20000,
+     "over_margin": 20000
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": 5.292886079270058,
+     "p95_dbtp": 6.636381384305347,
+     "p99_dbtp": 7.285197331595988,
+     "max_dbtp": 8.658055432830679,
+     "share_over_0": 1.0,
+     "over_0": 20000,
+     "over_margin": 20000
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_vex.ambient",
+   "gains": [
+    0.294
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": -14.055864230334652,
+     "p95_dbtp": -12.569394294550357,
+     "p99_dbtp": -12.017315096876953,
+     "max_dbtp": -10.859816979180508,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": -12.42420255668888,
+     "p95_dbtp": -10.917699139626654,
+     "p99_dbtp": -10.14337317703519,
+     "max_dbtp": -8.235123281089994,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": -11.26496407866454,
+     "p95_dbtp": -9.716276962292428,
+     "p99_dbtp": -8.944452036388645,
+     "max_dbtp": -5.855518565018178,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_vex.death",
+   "gains": [
+    0.537
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": -2.8564299833893463,
+     "p95_dbtp": -1.9004862827765328,
+     "p99_dbtp": -1.4874682036946807,
+     "max_dbtp": -0.9640074634357485,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": -0.9104173629575258,
+     "p95_dbtp": 0.4841523407345272,
+     "p99_dbtp": 0.9969432662125736,
+     "max_dbtp": 2.0649390410917983,
+     "share_over_0": 0.1493,
+     "over_0": 2986,
+     "over_margin": 2986
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": 0.47783266067025276,
+     "p95_dbtp": 1.9933807387785563,
+     "p99_dbtp": 2.612120644257793,
+     "max_dbtp": 4.722595921431095,
+     "share_over_0": 0.7104,
+     "over_0": 14208,
+     "over_margin": 14208
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_vex.hurt",
+   "gains": [
+    0.439
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": -4.536096748670882,
+     "p95_dbtp": -3.4763210827261277,
+     "p99_dbtp": -3.170073155199664,
+     "max_dbtp": -2.8175965139212886,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": -2.5909564726380667,
+     "p95_dbtp": -1.1758764783449958,
+     "p99_dbtp": -0.6207709913179178,
+     "max_dbtp": 0.16263562355236708,
+     "share_over_0": 0.00045,
+     "over_0": 9,
+     "over_margin": 9
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": -1.2242891605611521,
+     "p95_dbtp": 0.2941759188713604,
+     "p99_dbtp": 0.8919586437397763,
+     "max_dbtp": 2.516569144905662,
+     "share_over_0": 0.0904,
+     "over_0": 1808,
+     "over_margin": 1808
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_warden.ambient",
+   "gains": [
+    0.8
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": -7.395586130158714,
+     "p95_dbtp": -6.41430542812016,
+     "p99_dbtp": -5.807071422199565,
+     "max_dbtp": -4.543753869348507,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": -5.587363448861071,
+     "p95_dbtp": -4.504447789388241,
+     "p99_dbtp": -3.8938497772848923,
+     "max_dbtp": -2.5827823794588567,
+     "share_over_0": 0.0,
+     "over_0": 0,
+     "over_margin": 0
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": -4.313720590451871,
+     "p95_dbtp": -3.1594750167908905,
+     "p99_dbtp": -2.537979716725033,
+     "max_dbtp": 0.19585562798230527,
+     "share_over_0": 5e-05,
+     "over_0": 1,
+     "over_margin": 1
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_warden.death",
+   "gains": [
+    1.0
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": 0.19930807506502005,
+     "p95_dbtp": 1.4537049073083395,
+     "p99_dbtp": 2.032167442139578,
+     "max_dbtp": 3.4148139397143753,
+     "share_over_0": 0.62115,
+     "over_0": 12423,
+     "over_margin": 12423
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": 2.1137590296940845,
+     "p95_dbtp": 3.464964594949085,
+     "p99_dbtp": 4.101035985526428,
+     "max_dbtp": 5.977639106894123,
+     "share_over_0": 0.99995,
+     "over_0": 19999,
+     "over_margin": 19999
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": 3.455465785046723,
+     "p95_dbtp": 4.830172353603964,
+     "p99_dbtp": 5.533408269623977,
+     "max_dbtp": 8.802960087634382,
+     "share_over_0": 1.0,
+     "over_0": 20000,
+     "over_margin": 20000
+    }
+   ]
+  },
+  {
+   "event": "entity.infected_warden.hurt",
+   "gains": [
+    1.0
+   ],
+   "rows": [
+    {
+     "k": 2,
+     "repeats": 20000,
+     "median_dbtp": 1.5381715852422875,
+     "p95_dbtp": 2.693451396018158,
+     "p99_dbtp": 3.1309453909809823,
+     "max_dbtp": 3.5469355150188653,
+     "share_over_0": 0.97735,
+     "over_0": 19547,
+     "over_margin": 19547
+    },
+    {
+     "k": 3,
+     "repeats": 20000,
+     "median_dbtp": 3.3541429648190855,
+     "p95_dbtp": 4.839399364301175,
+     "p99_dbtp": 5.4402833374009445,
+     "max_dbtp": 6.807288085488958,
+     "share_over_0": 1.0,
+     "over_0": 20000,
+     "over_margin": 20000
+    },
+    {
+     "k": 4,
+     "repeats": 20000,
+     "median_dbtp": 4.682692163894207,
+     "p95_dbtp": 6.207636667135015,
+     "p99_dbtp": 6.9257499489713155,
+     "max_dbtp": 8.878440970834328,
+     "share_over_0": 1.0,
+     "over_0": 20000,
+     "over_margin": 20000
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "scene": "бой: INFECTED_SPIDER",
+   "events": [
+    "combat.flesh_hit",
+    "entity.infected_cave_spider.hurt"
+   ],
+   "each": {
+    "repeats": 20000,
+    "median_dbtp": -3.5124605465434406,
+    "p95_dbtp": -2.049329728186783,
+    "p99_dbtp": -1.6240865112730078,
+    "max_dbtp": -1.1716248998415726,
+    "share_over_0": 0.0,
+    "over_0": 0,
+    "over_margin": 0
+   },
+   "union": {
+    "k": 3,
+    "repeats": 2000,
+    "median_dbtp": -2.248091442335161,
+    "p95_dbtp": -0.2144388390958261,
+    "p99_dbtp": 0.6310784065064099,
+    "max_dbtp": 1.4520335884483637,
+    "share_over_0": 0.036,
+    "over_0": 72,
+    "over_margin": 72
+   }
+  },
+  {
+   "scene": "смерть: INFECTED_SPIDER",
+   "events": [
+    "entity.infected_cave_spider.death",
+    "combat.dismember",
+    "combat.flesh_hit_deep"
+   ],
+   "each": {
+    "repeats": 20000,
+    "median_dbtp": -3.383134840253851,
+    "p95_dbtp": -1.9560115557856954,
+    "p99_dbtp": -1.3153755251065367,
+    "max_dbtp": -0.08608234489413277,
+    "share_over_0": 0.0,
+    "over_0": 0,
+    "over_margin": 0
+   },
+   "union": {
+    "k": 3,
+    "repeats": 2000,
+    "median_dbtp": -3.084241434381984,
+    "p95_dbtp": -1.3901051437419227,
+    "p99_dbtp": -0.6868601940799712,
+    "max_dbtp": 1.0449621237446525,
+    "share_over_0": 0.003,
+    "over_0": 6,
+    "over_margin": 6
+   }
+  },
+  {
+   "scene": "бой: MAGGOT",
+   "events": [
+    "combat.flesh_hit",
+    "entity.infected_silverfish.hurt"
+   ],
+   "each": {
+    "repeats": 20000,
+    "median_dbtp": -0.1122422208721519,
+    "p95_dbtp": 1.1588091202075623,
+    "p99_dbtp": 1.5071068067250246,
+    "max_dbtp": 1.8347853926918523,
+    "share_over_0": 0.4453,
+    "over_0": 8906,
+    "over_margin": 8906
+   },
+   "union": {
+    "k": 3,
+    "repeats": 2000,
+    "median_dbtp": 0.22881997399023857,
+    "p95_dbtp": 3.263832475010686,
+    "p99_dbtp": 4.207447393976748,
+    "max_dbtp": 6.132863535296779,
+    "share_over_0": 0.5295,
+    "over_0": 1059,
+    "over_margin": 1059
+   }
+  },
+  {
+   "scene": "смерть: MAGGOT",
+   "events": [
+    "entity.infected_silverfish.death",
+    "combat.dismember",
+    "combat.flesh_hit_deep"
+   ],
+   "each": {
+    "repeats": 20000,
+    "median_dbtp": 0.23807121853490296,
+    "p95_dbtp": 1.4172630556176364,
+    "p99_dbtp": 1.9777915238753176,
+    "max_dbtp": 3.4926112497552553,
+    "share_over_0": 0.6474,
+    "over_0": 12948,
+    "over_margin": 12948
+   },
+   "union": {
+    "k": 3,
+    "repeats": 2000,
+    "median_dbtp": -2.3512110412798553,
+    "p95_dbtp": 1.3742403027377108,
+    "p99_dbtp": 2.4656438799162883,
+    "max_dbtp": 4.230809604583418,
+    "share_over_0": 0.207,
+    "over_0": 414,
+    "over_margin": 414
+   }
+  },
+  {
+   "scene": "бой: LARVA",
+   "events": [
+    "combat.flesh_hit",
+    "entity.infected_endermite.hurt"
+   ],
+   "each": {
+    "repeats": 20000,
+    "median_dbtp": -0.4842775926602052,
+    "p95_dbtp": 0.7026552509522078,
+    "p99_dbtp": 1.0832813045098812,
+    "max_dbtp": 1.5916893147164555,
+    "share_over_0": 0.2709,
+    "over_0": 5418,
+    "over_margin": 5418
+   },
+   "union": {
+    "k": 3,
+    "repeats": 2000,
+    "median_dbtp": -0.16749803594247697,
+    "p95_dbtp": 2.5239290130440017,
+    "p99_dbtp": 3.4556544264531976,
+    "max_dbtp": 4.706631114960619,
+    "share_over_0": 0.4665,
+    "over_0": 933,
+    "over_margin": 933
+   }
+  },
+  {
+   "scene": "смерть: LARVA",
+   "events": [
+    "entity.infected_endermite.death",
+    "combat.dismember",
+    "combat.flesh_hit_deep"
+   ],
+   "each": {
+    "repeats": 20000,
+    "median_dbtp": -0.14495171411044605,
+    "p95_dbtp": 1.0148906273632947,
+    "p99_dbtp": 1.5619426744494902,
+    "max_dbtp": 3.0949671310494553,
+    "share_over_0": 0.40695,
+    "over_0": 8139,
+    "over_margin": 8139
+   },
+   "union": {
+    "k": 3,
+    "repeats": 2000,
+    "median_dbtp": -2.3512110412798553,
+    "p95_dbtp": 0.9475247166995768,
+    "p99_dbtp": 2.0750798064683265,
+    "max_dbtp": 3.569582002815694,
+    "share_over_0": 0.1465,
+    "over_0": 293,
+    "over_margin": 293
+   }
+  },
+  {
+   "scene": "бой: TENDRIL",
+   "events": [
+    "combat.flesh_hit",
+    "entity.infected_magma_cube.hurt"
+   ],
+   "each": {
+    "repeats": 20000,
+    "median_dbtp": -4.073127073522572,
+    "p95_dbtp": -2.757233705769988,
+    "p99_dbtp": -2.304459280713779,
+    "max_dbtp": -1.854363387426371,
+    "share_over_0": 0.0,
+    "over_0": 0,
+    "over_margin": 0
+   },
+   "union": {
+    "k": 3,
+    "repeats": 2000,
+    "median_dbtp": -2.6057699008618154,
+    "p95_dbtp": -0.608369169127832,
+    "p99_dbtp": 0.1598528599828837,
+    "max_dbtp": 1.4136643731634193,
+    "share_over_0": 0.015,
+    "over_0": 30,
+    "over_margin": 30
+   }
+  },
+  {
+   "scene": "смерть: TENDRIL",
+   "events": [
+    "entity.infected_magma_cube.death",
+    "combat.dismember",
+    "combat.flesh_hit_deep"
+   ],
+   "each": {
+    "repeats": 20000,
+    "median_dbtp": -3.2936472782317745,
+    "p95_dbtp": -1.8565329605615566,
+    "p99_dbtp": -1.218532329246225,
+    "max_dbtp": 0.23073796239371278,
+    "share_over_0": 0.0001,
+    "over_0": 2,
+    "over_margin": 2
+   },
+   "union": {
+    "k": 3,
+    "repeats": 2000,
+    "median_dbtp": -3.074293724176024,
+    "p95_dbtp": -1.3517438711309948,
+    "p99_dbtp": -0.6883350696302256,
+    "max_dbtp": 1.0449621237446525,
+    "share_over_0": 0.003,
+    "over_0": 6,
+    "over_margin": 6
+   }
+  },
+  {
+   "scene": "бой: SENTINEL",
+   "events": [
+    "combat.flesh_hit",
+    "entity.infected_vex.hurt"
+   ],
+   "each": {
+    "repeats": 20000,
+    "median_dbtp": -4.13289997483454,
+    "p95_dbtp": -2.696473893796645,
+    "p99_dbtp": -2.252080959844371,
+    "max_dbtp": -1.8856960776410794,
+    "share_over_0": 0.0,
+    "over_0": 0,
+    "over_margin": 0
+   },
+   "union": {
+    "k": 3,
+    "repeats": 2000,
+    "median_dbtp": -2.5709724079942124,
+    "p95_dbtp": -0.6001074477402264,
+    "p99_dbtp": 0.26605723419204186,
+    "max_dbtp": 1.4136643731634193,
+    "share_over_0": 0.017,
+    "over_0": 34,
+    "over_margin": 34
+   }
+  },
+  {
+   "scene": "смерть: SENTINEL",
+   "events": [
+    "entity.infected_vex.death",
+    "combat.dismember",
+    "combat.flesh_hit_deep"
+   ],
+   "each": {
+    "repeats": 20000,
+    "median_dbtp": -2.3215934406733227,
+    "p95_dbtp": -0.9220765105451677,
+    "p99_dbtp": -0.2842969255423265,
+    "max_dbtp": 1.4565107383851816,
+    "share_over_0": 0.00445,
+    "over_0": 89,
+    "over_margin": 89
+   },
+   "union": {
+    "k": 3,
+    "repeats": 2000,
+    "median_dbtp": -2.7490845090424467,
+    "p95_dbtp": -1.1496326577238185,
+    "p99_dbtp": -0.24615333883685012,
+    "max_dbtp": 1.0449621237446525,
+    "share_over_0": 0.006,
+    "over_0": 12,
+    "over_margin": 12
+   }
+  },
+  {
+   "scene": "бой: NEXUS",
+   "events": [
+    "combat.flesh_hit",
+    "entity.infected_warden.hurt"
+   ],
+   "each": {
+    "repeats": 20000,
+    "median_dbtp": -0.5596942557458247,
+    "p95_dbtp": 0.7877991558756721,
+    "p99_dbtp": 1.156933334734647,
+    "max_dbtp": 1.5037878244716611,
+    "share_over_0": 0.25475,
+    "over_0": 5095,
+    "over_margin": 5095
+   },
+   "union": {
+    "k": 3,
+    "repeats": 2000,
+    "median_dbtp": -0.20928264285936177,
+    "p95_dbtp": 2.7031038744821902,
+    "p99_dbtp": 3.79971287245603,
+    "max_dbtp": 4.880118068040261,
+    "share_over_0": 0.4585,
+    "over_0": 917,
+    "over_margin": 917
+   }
+  },
+  {
+   "scene": "смерть: NEXUS",
+   "events": [
+    "entity.infected_warden.death",
+    "combat.dismember",
+    "combat.flesh_hit_deep"
+   ],
+   "each": {
+    "repeats": 20000,
+    "median_dbtp": -0.6156404372592705,
+    "p95_dbtp": 0.7900682982113487,
+    "p99_dbtp": 1.4615091068339399,
+    "max_dbtp": 3.016352709318648,
+    "share_over_0": 0.21175,
+    "over_0": 4235,
+    "over_margin": 4235
+   },
+   "union": {
+    "k": 3,
+    "repeats": 2000,
+    "median_dbtp": -2.3518401824437567,
+    "p95_dbtp": 0.4594025527349954,
+    "p99_dbtp": 1.3564919314040689,
+    "max_dbtp": 3.826475407791051,
+    "share_over_0": 0.101,
+    "over_0": 202,
+    "over_margin": 202
+   }
+  },
+  {
+   "scene": "бой: INFECTED_ZOMBIE",
+   "events": [
+    "combat.flesh_hit",
+    "entity.infected_husk.hurt",
+    "entity.infected_husk.attack"
+   ],
+   "each": {
+    "repeats": 20000,
+    "median_dbtp": 0.09659437032088494,
+    "p95_dbtp": 1.8370461282161608,
+    "p99_dbtp": 2.5805704680164103,
+    "max_dbtp": 3.8825036537484463,
+    "share_over_0": 0.5392,
+    "over_0": 10784,
+    "over_margin": 10784
+   },
+   "union": {
+    "k": 3,
+    "repeats": 2000,
+    "median_dbtp": -0.986274724060213,
+    "p95_dbtp": 1.9548376108400982,
+    "p99_dbtp": 3.2493074851278667,
+    "max_dbtp": 4.40563460161226,
+    "share_over_0": 0.3045,
+    "over_0": 609,
+    "over_margin": 609
+   }
+  },
+  {
+   "scene": "смерть: INFECTED_ZOMBIE",
+   "events": [
+    "entity.infected_husk.death",
+    "combat.dismember",
+    "combat.flesh_hit_deep"
+   ],
+   "each": {
+    "repeats": 20000,
+    "median_dbtp": -2.817147889280376,
+    "p95_dbtp": -1.3153095603885279,
+    "p99_dbtp": -0.6501005249621448,
+    "max_dbtp": 0.498775795288965,
+    "share_over_0": 0.00135,
+    "over_0": 27,
+    "over_margin": 27
+   },
+   "union": {
+    "k": 3,
+    "repeats": 2000,
+    "median_dbtp": -2.906032933842686,
+    "p95_dbtp": -1.3013675127204853,
+    "p99_dbtp": -0.5906987622120661,
+    "max_dbtp": 1.0449621237446525,
+    "share_over_0": 0.0035,
+    "over_0": 7,
+    "over_margin": 7
+   }
+  },
+  {
+   "scene": "бой: INFECTED_CREEPER",
+   "events": [
+    "combat.flesh_hit",
+    "entity.infected_creaking.hurt"
+   ],
+   "each": {
+    "repeats": 20000,
+    "median_dbtp": -0.9616264416162444,
+    "p95_dbtp": 0.3279624033382913,
+    "p99_dbtp": 0.8100571891946285,
+    "max_dbtp": 1.2190521918665613,
+    "share_over_0": 0.1178,
+    "over_0": 2356,
+    "over_margin": 2356
+   },
+   "union": {
+    "k": 3,
+    "repeats": 2000,
+    "median_dbtp": -0.5334299017255395,
+    "p95_dbtp": 2.393294166386607,
+    "p99_dbtp": 3.394352070090837,
+    "max_dbtp": 4.922859448325462,
+    "share_over_0": 0.4005,
+    "over_0": 801,
+    "over_margin": 801
+   }
+  },
+  {
+   "scene": "смерть: INFECTED_CREEPER",
+   "events": [
+    "entity.infected_creaking.death",
+    "combat.dismember",
+    "combat.flesh_hit_deep"
+   ],
+   "each": {
+    "repeats": 20000,
+    "median_dbtp": -0.05200054274352106,
+    "p95_dbtp": 1.2059195256050905,
+    "p99_dbtp": 1.7907448721601282,
+    "max_dbtp": 3.0299661965924822,
+    "share_over_0": 0.4728,
+    "over_0": 9456,
+    "over_margin": 9456
+   },
+   "union": {
+    "k": 3,
+    "repeats": 2000,
+    "median_dbtp": -2.3512110412798553,
+    "p95_dbtp": 0.8734750288718189,
+    "p99_dbtp": 2.1002094643531337,
+    "max_dbtp": 3.4279102866532063,
+    "share_over_0": 0.146,
+    "over_0": 292,
+    "over_margin": 292
+   }
+  },
+  {
+   "scene": "бой: SKYSTALKER",
+   "events": [
+    "combat.flesh_hit",
+    "entity.infected_phantom.hurt"
+   ],
+   "each": {
+    "repeats": 20000,
+    "median_dbtp": -2.524379487954194,
+    "p95_dbtp": -1.1267527897175071,
+    "p99_dbtp": -0.7038158224208616,
+    "max_dbtp": -0.34579222860622755,
+    "share_over_0": 0.0,
+    "over_0": 0,
+    "over_margin": 0
+   },
+   "union": {
+    "k": 3,
+    "repeats": 2000,
+    "median_dbtp": -1.5725572873035043,
+    "p95_dbtp": 0.5749580700324703,
+    "p99_dbtp": 1.393685638784908,
+    "max_dbtp": 2.4462767852898457,
+    "share_over_0": 0.1355,
+    "over_0": 271,
+    "over_margin": 271
+   }
+  },
+  {
+   "scene": "смерть: SKYSTALKER",
+   "events": [
+    "entity.infected_phantom.death",
+    "combat.dismember",
+    "combat.flesh_hit_deep"
+   ],
+   "each": {
+    "repeats": 20000,
+    "median_dbtp": 0.39786838540554226,
+    "p95_dbtp": 1.5254169716269275,
+    "p99_dbtp": 2.071788976541864,
+    "max_dbtp": 3.5212867362835776,
+    "share_over_0": 0.744,
+    "over_0": 14880,
+    "over_margin": 14880
+   },
+   "union": {
+    "k": 3,
+    "repeats": 2000,
+    "median_dbtp": -2.3512110412798553,
+    "p95_dbtp": 1.3583551567670256,
+    "p99_dbtp": 2.835187212739366,
+    "max_dbtp": 3.8990981385614405,
+    "share_over_0": 0.2095,
+    "over_0": 419,
+    "over_margin": 419
+   }
+  },
+  {
+   "scene": "бой: INFECTED_SKELETON",
+   "events": [
+    "combat.flesh_hit",
+    "entity.infected_stray.hurt"
+   ],
+   "each": {
+    "repeats": 20000,
+    "median_dbtp": -0.12864606805421008,
+    "p95_dbtp": 1.2943451327070807,
+    "p99_dbtp": 2.187111630529312,
+    "max_dbtp": 2.7071039548967955,
+    "share_over_0": 0.445,
+    "over_0": 8900,
+    "over_margin": 8900
+   },
+   "union": {
+    "k": 3,
+    "repeats": 2000,
+    "median_dbtp": 0.06323440782762851,
+    "p95_dbtp": 3.2238818478228826,
+    "p99_dbtp": 4.253369117433093,
+    "max_dbtp": 6.30529619943519,
+    "share_over_0": 0.509,
+    "over_0": 1018,
+    "over_margin": 1018
+   }
+  },
+  {
+   "scene": "смерть: INFECTED_SKELETON",
+   "events": [
+    "entity.infected_stray.death",
+    "combat.dismember",
+    "combat.flesh_hit_deep"
+   ],
+   "each": {
+    "repeats": 20000,
+    "median_dbtp": -0.6108712221911068,
+    "p95_dbtp": 0.6006857601061695,
+    "p99_dbtp": 1.1967016049291803,
+    "max_dbtp": 2.8934656148724414,
+    "share_over_0": 0.1871,
+    "over_0": 3742,
+    "over_margin": 3742
+   },
+   "union": {
+    "k": 3,
+    "repeats": 2000,
+    "median_dbtp": -2.3518401824437567,
+    "p95_dbtp": 0.4522577376909058,
+    "p99_dbtp": 1.438649440515846,
+    "max_dbtp": 2.3291309483413363,
+    "share_over_0": 0.088,
+    "over_0": 176,
+    "over_margin": 176
+   }
+  }
+ ]
+}

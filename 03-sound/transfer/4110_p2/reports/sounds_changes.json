@@ -1,0 +1,134 @@
+{
+ "changes": [
+  {
+   "event": "entity.infected_stray.ambient",
+   "file": "entity/infected_stray_ambient_01.ogg",
+   "from": 0.8,
+   "to": 0.279,
+   "why": "v_json",
+   "target": "ваниль entity.stray.ambient +0.1"
+  },
+  {
+   "event": "entity.infected_vex.ambient",
+   "file": "entity/infected_vex_ambient_01.ogg",
+   "from": 0.8,
+   "to": 0.294,
+   "why": "v_json",
+   "target": "ваниль entity.vex.ambient +2.8"
+  },
+  {
+   "event": "entity.infected_cave_spider.death",
+   "file": "entity/infected_cave_spider_death_01.ogg",
+   "from": 1.0,
+   "to": 0.385,
+   "why": "v_json",
+   "target": "ваниль entity.spider.death +4.0"
+  },
+  {
+   "event": "entity.infected_husk.death",
+   "file": "entity/infected_husk_death_01.ogg",
+   "from": 1.0,
+   "to": 0.512,
+   "why": "v_json",
+   "target": "ваниль entity.husk.death"
+  },
+  {
+   "event": "entity.infected_magma_cube.death",
+   "file": "entity/infected_magma_cube_death_01.ogg",
+   "from": 1.0,
+   "to": 0.436,
+   "why": "v_json",
+   "target": "ваниль entity.magma_cube.death +2.3"
+  },
+  {
+   "event": "entity.infected_vex.death",
+   "file": "entity/infected_vex_death_01.ogg",
+   "from": 1.0,
+   "to": 0.537,
+   "why": "v_json",
+   "target": "ваниль entity.vex.death"
+  },
+  {
+   "event": "entity.infected_cave_spider.hurt",
+   "file": "entity/infected_cave_spider_hurt_01.ogg",
+   "from": 1.0,
+   "to": 0.516,
+   "why": "v_json",
+   "target": "ваниль entity.spider.hurt"
+  },
+  {
+   "event": "entity.infected_husk.hurt",
+   "file": "entity/infected_husk_hurt_01.ogg",
+   "from": 1.0,
+   "to": 0.62,
+   "why": "v_json",
+   "target": "ваниль entity.husk.hurt +0.2"
+  },
+  {
+   "event": "entity.infected_magma_cube.hurt",
+   "file": "entity/infected_magma_cube_hurt_01.ogg",
+   "from": 1.0,
+   "to": 0.472,
+   "why": "v_json",
+   "target": "ваниль entity.magma_cube.hurt +0.3"
+  },
+  {
+   "event": "entity.infected_phantom.hurt",
+   "file": "entity/infected_phantom_hurt_01.ogg",
+   "from": 1.0,
+   "to": 0.678,
+   "why": "v_json",
+   "target": "ваниль entity.phantom.hurt"
+  },
+  {
+   "event": "entity.infected_vex.hurt",
+   "file": "entity/infected_vex_hurt_01.ogg",
+   "from": 1.0,
+   "to": 0.439,
+   "why": "v_json",
+   "target": "ваниль entity.vex.hurt +12.3"
+  }
+ ],
+ "skipped": [
+  {
+   "event": "hive.block_break",
+   "action": "v_json",
+   "why": "W9"
+  },
+  {
+   "event": "hive.block_place",
+   "action": "v_json",
+   "why": "W9"
+  },
+  {
+   "event": "block.hive_membrane.step",
+   "action": "принять ≤3 дБ",
+   "why": "факт SoundType 0,15 (W7 −25,3 недостижимо без кода)"
+  },
+  {
+   "event": "hive.spawn_creeper_detonate",
+   "action": "v_json",
+   "why": "W15: volume 0.40"
+  },
+  {
+   "event": "hive.ambient_close",
+   "action": "принять ≤3 дБ",
+   "why": "W7"
+  },
+  {
+   "event": "combat.dismember",
+   "action": "v_json",
+   "why": "W8"
+  },
+  {
+   "event": "combat.flesh_hit_deep",
+   "action": "v_json",
+   "why": "W8"
+  },
+  {
+   "event": "phantom_whisper",
+   "action": "принять ≤3 дБ",
+   "why": "П: галлюцинация"
+  }
+ ]
+}

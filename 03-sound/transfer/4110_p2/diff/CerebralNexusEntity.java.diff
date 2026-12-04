@@ -1,0 +1,22 @@
+--- a/src/main/java/com/carnis/mod/entity/CerebralNexusEntity.java
++++ b/src/main/java/com/carnis/mod/entity/CerebralNexusEntity.java
+@@ -1,6 +1,8 @@
+ package com.carnis.mod.entity;
+ 
+ import net.minecraft.nbt.CompoundTag;
++import net.minecraft.sounds.SoundEvent;
++import net.minecraft.world.damagesource.DamageSource;
+ import net.minecraft.world.entity.EntityType;
+ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+ import net.minecraft.world.entity.LivingEntity;
+@@ -44,6 +46,10 @@
+     @Override protected void registerGoals() {
+         targetSelector.addGoal(1, new HurtByTargetGoal(this));
+     }
++    // Свой голос: набор заражённого надзирателя вместо полной тишины. Sound 4.11.0-p2.
++    @Override protected SoundEvent getAmbientSound() { return HiveVoices.NEXUS.ambient(); }
++    @Override protected SoundEvent getHurtSound(DamageSource source) { return HiveVoices.NEXUS.hurt(); }
++    @Override protected SoundEvent getDeathSound() { return HiveVoices.NEXUS.death(); }
+     @Override public void tick() {
+         super.tick();
+         if (anchor == null) anchor = position();

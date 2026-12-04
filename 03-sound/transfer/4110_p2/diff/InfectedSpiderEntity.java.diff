@@ -1,0 +1,25 @@
+--- a/src/main/java/com/carnis/mod/entity/InfectedSpiderEntity.java
++++ b/src/main/java/com/carnis/mod/entity/InfectedSpiderEntity.java
+@@ -109,6 +109,22 @@
+         return geoCache;
+     }
+ 
++    // Свой голос: набор заражённого пещерного паука вместо ванильного паука. Sound 4.11.0-p2.
++    @Override
++    protected net.minecraft.sounds.SoundEvent getAmbientSound() {
++        return HiveVoices.INFECTED_SPIDER.ambient();
++    }
++
++    @Override
++    protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
++        return HiveVoices.INFECTED_SPIDER.hurt();
++    }
++
++    @Override
++    protected net.minecraft.sounds.SoundEvent getDeathSound() {
++        return HiveVoices.INFECTED_SPIDER.death();
++    }
++
+     public InfectedSpiderEntity(EntityType<? extends Spider> type, Level level) {
+         super(type, level);
+     }

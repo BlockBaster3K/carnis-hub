@@ -1,0 +1,13 @@
+# cmd: python3 tools/sounds_coverage_check.py --pkg /tmp/work/zip_p2/project-4.11.0-p2.zip --repo /tmp/work/p2
+# cwd: /tmp/work/repo_p0p1
+# date: 2026-12-04T13:47:09Z
+пакет: /tmp/work/zip_p2/project-4.11.0-p2.zip
+  событий 213 | .ogg 276 | ссылок 276
+
+сверка содержимого с /tmp/work/p2:
+  события только в пакете: нет
+  события только в репозитории: нет
+  совпадает полностью
+
+ИТОГ: СХОДИТСЯ — событий без файла 0, сирот 0, регуляторы в пределах
+# exit: 0

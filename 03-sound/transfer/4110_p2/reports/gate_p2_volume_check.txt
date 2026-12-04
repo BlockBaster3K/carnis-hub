@@ -1,0 +1,50 @@
+# cmd: python3 /home/user/carnis-hub/03-sound/transfer/4110_p2/scripts/p2_volume_check.py --pkg /tmp/work/p2 --prev /tmp/work/p1 --heard /tmp/work/calib_p2/heard_all.json --proposed /tmp/work/calib_p2/proposal/proposed_volumes.json --callsites /tmp/work/calib_p2/callsites.json --spec /home/user/carnis-hub/03-sound/transfer/4110_p2/spec/volume_spec_4110_p2.json --report /tmp/work/gates_p2/p2_volume_check.txt
+# cwd: /tmp/work/repo_p0p1
+# date: 2026-12-04T13:47:16Z
+1. sounds.json Пакета 2 против Пакета 1 и решения калибровки
+  [ок] набор событий тот же (213)
+  [ок] изменено записей volume: 11 в 11 событиях, stream: 0; расхождений с решением: 0
+2. Маршрут HiveVoices: множитель кода равен 1,0 у всех подключённых голосов
+  [ок] строк HiveVoices: 10, подключённых событий: 29
+  [ок] вызовов в классах существ: 29 у 29 событий; событий без вызова: 0; непонятных маршрутов: 0
+  [ок] v_code калибровки равен 1,0 у всех 29 подключённых событий
+  [ок] громкость менялась только у подключённых событий (11 из 29)
+3. hive.spawn_death (вне спеки Пакета 2): громкости Пакета 1, множителя в коде нет
+  [ок] громкости те же (4 записей); использований константы в коде: 2, из них с множителем: 0; запасной набор читается геттером смерти; v_code = 1.0
+      HiveEntity.java:37 — return ModSounds.HIVE_SPAWN_DEATH.get()
+      Wave2Sounds.java:37 — private static final SoundSet FALLBACK = new SoundSet(ModSounds.HIVE_SPAWN_IDLE, ModSounds.HIVE_SPAWN_ATTACK, 
+4. Java Пакета 2 против Пакета 1
+  [ок] изменено файлов Java: 10, добавлено: 1 ['HiveVoices.java']
+5. События с изменённой громкостью, которые гейт не проверяет (множитель — из калибровки и п. 2–3)
+   entity.infected_cave_spider.death  v_code 1.0    режимы getter,voice_table                 вызовов 2
+   entity.infected_cave_spider.hurt   v_code 1.0    режимы getter,voice_table                 вызовов 2
+   entity.infected_husk.death         v_code 1.0    режимы getter,voice_table                 вызовов 2
+   entity.infected_husk.hurt          v_code 1.0    режимы getter,voice_table                 вызовов 2
+   entity.infected_magma_cube.death   v_code 1.0    режимы getter,voice_table                 вызовов 2
+   entity.infected_magma_cube.hurt    v_code 1.0    режимы getter,voice_table                 вызовов 2
+   entity.infected_phantom.hurt       v_code 1.0    режимы getter,voice_table                 вызовов 2
+   entity.infected_stray.ambient      v_code 1.0    режимы getter,voice_table                 вызовов 2
+   entity.infected_vex.ambient        v_code 1.0    режимы positional,voice_table             вызовов 2
+   entity.infected_vex.death          v_code 1.0    режимы getter,voice_table                 вызовов 2
+   entity.infected_vex.hurt           v_code 1.0    режимы getter,voice_table                 вызовов 2
+   всего вне спеки: 11 из 11 событий с изменённой громкостью; ещё вне спеки: hive.spawn_death
+   entity.infected_cave_spider.ambient громкость не менялась (в допуске калибровки)
+   entity.infected_creaking.ambient   громкость не менялась (в допуске калибровки)
+   entity.infected_creaking.death     громкость не менялась (в допуске калибровки)
+   entity.infected_creaking.hurt      громкость не менялась (в допуске калибровки)
+   entity.infected_endermite.ambient  громкость не менялась (в допуске калибровки)
+   entity.infected_endermite.death    громкость не менялась (в допуске калибровки)
+   entity.infected_endermite.hurt     громкость не менялась (в допуске калибровки)
+   entity.infected_husk.ambient       громкость не менялась (в допуске калибровки)
+   entity.infected_husk.attack        громкость не менялась (в допуске калибровки)
+   entity.infected_phantom.death      громкость не менялась (в допуске калибровки)
+   entity.infected_silverfish.ambient громкость не менялась (в допуске калибровки)
+   entity.infected_silverfish.death   громкость не менялась (в допуске калибровки)
+   entity.infected_silverfish.hurt    громкость не менялась (в допуске калибровки)
+   entity.infected_stray.death        громкость не менялась (в допуске калибровки)
+   entity.infected_stray.hurt         громкость не менялась (в допуске калибровки)
+   entity.infected_warden.ambient     громкость не менялась (в допуске калибровки)
+   entity.infected_warden.death       громкость не менялась (в допуске калибровки)
+   entity.infected_warden.hurt        громкость не менялась (в допуске калибровки)
+
+# exit: 0

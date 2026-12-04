@@ -1,0 +1,19 @@
+# cmd: python3 tools/sounds_json_semantic.py /tmp/work/zip_p2/project-4.11.0-p2.zip --prev /tmp/work/zip_p1/project-4.11.0-p1.zip
+# cwd: /tmp/work/repo_p0p1
+# date: 2026-12-04T13:47:09Z
+Смысловая проверка sounds.json (S17/T-3202)
+  было событий: 213, стало: 213
+  · entity.infected_cave_spider.death[0]: volume 1.0 -> 0.385 (разрешено S17)
+  · entity.infected_cave_spider.hurt[0]: volume 1.0 -> 0.516 (разрешено S17)
+  · entity.infected_husk.death[0]: volume 1.0 -> 0.512 (разрешено S17)
+  · entity.infected_husk.hurt[0]: volume 1.0 -> 0.62 (разрешено S17)
+  · entity.infected_magma_cube.death[0]: volume 1.0 -> 0.436 (разрешено S17)
+  · entity.infected_magma_cube.hurt[0]: volume 1.0 -> 0.472 (разрешено S17)
+  · entity.infected_phantom.hurt[0]: volume 1.0 -> 0.678 (разрешено S17)
+  · entity.infected_stray.ambient[0]: volume 0.8 -> 0.279 (разрешено S17)
+  · entity.infected_vex.ambient[0]: volume 0.8 -> 0.294 (разрешено S17)
+  · entity.infected_vex.death[0]: volume 1.0 -> 0.537 (разрешено S17)
+  · entity.infected_vex.hurt[0]: volume 1.0 -> 0.439 (разрешено S17)
+
+ИТОГ: СХОДИТСЯ — события и наборы файлов те же, менялись только громкости
+# exit: 0

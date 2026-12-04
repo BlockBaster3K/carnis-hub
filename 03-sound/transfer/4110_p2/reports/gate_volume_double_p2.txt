@@ -1,0 +1,41 @@
+# cmd: python3 tools/volume_double_check.py /tmp/work/p2
+# cwd: /tmp/work/repo_p0p1
+# date: 2026-12-04T13:47:15Z
+Громкость: двойное применение (R24 §4)
+  событий с громкостью в КОДЕ != 1.0: 17
+  событий с volume в JSON != 1.0:      111
+
+  ~ hive.detail_flow: множитель в JSON объявлен спекой — допустим
+
+  ~ hive.spread: множитель в JSON объявлен спекой — допустим
+
+ДВОЙНОЕ ПРИМЕНЕНИЕ (8):
+  ↯ ✗ acid_splash
+      код: [1.2] | JSON: [0.383] | итог: 0.460
+      · BroodLarvaEntity.java передаёт 1.200
+  ↯ ✗ amalgam_roar
+      код: [1.2] | JSON: [0.4, 0.438] | итог: 0.480, 0.526
+      · GastricBasins.java передаёт 1.200
+  ↯ ✗ entity.infected_enderman.ambient
+      код: [1.2] | JSON: [0.8] | итог: 0.960
+      · RiftTeleportGoal.java передаёт 1.200
+  ↯ ✗ hive.alarm
+      код: [0.9, 1.1] | JSON: [0.328] | итог: 0.295, 0.361
+      · AllSeeingEyeBlockEntity.java передаёт 0.900
+      · SentinelBeaconBlockEntity.java передаёт 1.100
+  ↯ ✗ hive.detail_membrane
+      код: [0.3] | JSON: [0.89] | итог: 0.267
+      · HiveAmbientSoundHandler.java передаёт 0.300
+  ↯ ✗ hive.spawn_alert
+      код: [0.9, 1.1] | JSON: [0.274, 0.314, 0.342, 0.352] | итог: 0.247, 0.283, 0.308, 0.317, 0.301, 0.345, 0.376, 0.387
+      · FleshbornBirths.java передаёт 0.900
+      · SkystalkerBirths.java передаёт 1.100
+  ↯ ✗ pulsing_heart_beat
+      код: [0.8] | JSON: [0.375] | итог: 0.300
+      · BroodLarvaEntity.java передаёт 0.800
+  ↯ ✗ synapse_shock
+      код: [0.8] | JSON: [0.316] | итог: 0.253
+      · SynapseNodeBlock.java передаёт 0.800
+
+ИТОГ: ЕСТЬ РАСХОЖДЕНИЯ — 8 событий задают громкость в двух местах
+# exit: 2

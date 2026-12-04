@@ -1,0 +1,71 @@
+# Спека громкостей Пакета 2: что в неё вошло и что не вошло
+# гейт: tools/volume_effective_check.py --pkg <пакет> --spec spec/volume_spec_4110_p2.json
+
+событий в спеке: 39 — перенесено из спеки Пакета 1 39, с заменённым call-site 0, новых 0
+событий вне спеки: 12 (см. ниже; их проверяет scripts/p2_volume_check.py)
+
+acid_splash                        без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/entity/BroodLarvaEntity.java → 1.2)
+amalgam_roar                       без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/world/GastricBasins.java → 1.2)
+amalgam_smash                      без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/entity/FleshAmalgamEntity.java → 1.0)
+amalgam_step                       без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/entity/FleshAmalgamEntity.java → 1.0)
+amalgamation_fuse                  без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/event/AmalgamationHandler.java → 1.0)
+bone_deflect                       без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/entity/FleshAmalgamEntity.java → 1.0)
+combat.armor_deflect               без изменений — запись спеки Пакета 1 перенесена (no_code_multiplier: константа COMBAT_ARMOR_DEFLECT: 1 использований, все маршруты с unity-volume)
+combat.block_stab                  без изменений — запись спеки Пакета 1 перенесена (no_code_multiplier: константа COMBAT_BLOCK_STAB: 1 использований, все маршруты с unity-volume)
+combat.flesh_hit                   без изменений — запись спеки Пакета 1 перенесена (no_code_multiplier: константа COMBAT_FLESH_HIT: 3 использований, все маршруты с unity-volume)
+combat.flesh_hit_deep              без изменений — запись спеки Пакета 1 перенесена (no_code_multiplier: константа COMBAT_FLESH_HIT_DEEP: 1 использований, все маршруты с unity-volume)
+creeper_rupture                    без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/event/CarnisEvents.java → 1.0)
+digestor_churn                     без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/entity/ai/CarnisFeedingGoal.java → 1.0)
+flesh_amalgam_death                без изменений — запись спеки Пакета 1 перенесена (no_code_multiplier: константа FLESH_AMALGAM_DEATH: 1 использований, все маршруты с unity-volume)
+flesh_amalgam_hurt                 без изменений — запись спеки Пакета 1 перенесена (no_code_multiplier: константа FLESH_AMALGAM_HURT: 1 использований, все маршруты с unity-volume)
+hive.alarm                         без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/block/entity/SentinelBeaconBlockEntity.java → 1.1)
+hive.amalgam_breath                без изменений — запись спеки Пакета 1 перенесена (no_code_multiplier: константа HIVE_AMALGAM_BREATH: 1 использований, все маршруты с unity-volume)
+hive.amalgam_shuffle               без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/entity/FleshAmalgamEntity.java → 1.0)
+hive.amalgam_slam                  без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/entity/ai/FleshAmalgamAbilityGoal.java → 1.0)
+hive.detail_bubbles                без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/client/sound/HiveAmbientSoundHandler.java → 0.3)
+hive.detail_creak                  без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/client/sound/HiveAmbientSoundHandler.java → 0.3)
+hive.detail_flow                   без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/client/sound/HiveAmbientSoundHandler.java → 0.3)
+hive.detail_membrane               без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/client/sound/HiveAmbientSoundHandler.java → 0.3)
+hive.detail_scuttle                без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/client/sound/HiveAmbientSoundHandler.java → 0.3)
+hive.eye_screech                   без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/block/entity/HiveEyeBlockEntity.java → 1.0)
+hive.spawn_alert                   без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/world/SkystalkerBirths.java → 1.1)
+hive.spawn_attack                  без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/entity/FleshbornEntity.java → 1.0)
+hive.spawn_creeper_crawl           без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/entity/InfectedCreeperEntity.java → 1.0)
+hive.spawn_creeper_detonate        без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/entity/InfectedCreeperEntity.java → 1.0)
+hive.spawn_creeper_sac             без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/entity/InfectedCreeperEntity.java → 1.0)
+hive.spawn_death                   ВНЕ СПЕКИ: src/main/java/com/carnis/mod/entity/InfectedSkeletonEntity.java: вызов HIVE_SPAWN_DEATH не найден
+hive.spawn_hurt_critical           без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/entity/HiveEntity.java → 1.0)
+hive.spawn_skeleton_blade          без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/entity/InfectedSkeletonEntity.java → 1.0)
+hive.spawn_skeleton_bonecrack      без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/entity/InfectedSkeletonEntity.java → 1.0)
+hive.spawn_skeleton_whip           без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/entity/InfectedSkeletonEntity.java → 1.0)
+hive.spread                        без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/world/infection/VeinTierEngine.java → 0.8)
+organic_creak                      без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/entity/ai/FleshAmalgamAbilityGoal.java → 1.0)
+pulsing_heart_beat                 без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/block/entity/FleshBulbBlockEntity.java → 1.0)
+pustule_burst                      без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/block/PustuleClusterBlock.java → 1.0)
+synapse_rupture                    без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/block/NervePillarBlock.java → 1.0)
+synapse_shock                      без изменений — запись спеки Пакета 1 перенесена (call-site src/main/java/com/carnis/mod/block/SynapseNodeBlock.java → 0.8)
+entity.infected_cave_spider.death  ВНЕ СПЕКИ: гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,voice_table)
+entity.infected_cave_spider.hurt   ВНЕ СПЕКИ: гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,voice_table)
+entity.infected_husk.death         ВНЕ СПЕКИ: гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,voice_table)
+entity.infected_husk.hurt          ВНЕ СПЕКИ: гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,voice_table)
+entity.infected_magma_cube.death   ВНЕ СПЕКИ: гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,voice_table)
+entity.infected_magma_cube.hurt    ВНЕ СПЕКИ: гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,voice_table)
+entity.infected_phantom.hurt       ВНЕ СПЕКИ: гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,voice_table)
+entity.infected_stray.ambient      ВНЕ СПЕКИ: гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,voice_table)
+entity.infected_vex.ambient        ВНЕ СПЕКИ: гейт не может подтвердить множитель кода (v_code 1.0, режимы positional,voice_table)
+entity.infected_vex.death          ВНЕ СПЕКИ: гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,voice_table)
+entity.infected_vex.hurt           ВНЕ СПЕКИ: гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,voice_table)
+
+вне спеки:
+   hive.spawn_death                   call-site спеки Пакета 1 в коде Пакета 2 не подтверждён (src/main/java/com/carnis/mod/entity/InfectedSkeletonEntity.java: вызов HIVE_SPAWN_DEATH не найден); гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,reference)
+   entity.infected_cave_spider.death  гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,voice_table); маршрут через HiveVoices гейт не разбирает
+   entity.infected_cave_spider.hurt   гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,voice_table); маршрут через HiveVoices гейт не разбирает
+   entity.infected_husk.death         гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,voice_table); маршрут через HiveVoices гейт не разбирает
+   entity.infected_husk.hurt          гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,voice_table); маршрут через HiveVoices гейт не разбирает
+   entity.infected_magma_cube.death   гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,voice_table); маршрут через HiveVoices гейт не разбирает
+   entity.infected_magma_cube.hurt    гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,voice_table); маршрут через HiveVoices гейт не разбирает
+   entity.infected_phantom.hurt       гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,voice_table); маршрут через HiveVoices гейт не разбирает
+   entity.infected_stray.ambient      гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,voice_table); маршрут через HiveVoices гейт не разбирает
+   entity.infected_vex.ambient        гейт не может подтвердить множитель кода (v_code 1.0, режимы positional,voice_table); маршрут через HiveVoices гейт не разбирает
+   entity.infected_vex.death          гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,voice_table); маршрут через HiveVoices гейт не разбирает
+   entity.infected_vex.hurt           гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,voice_table); маршрут через HiveVoices гейт не разбирает

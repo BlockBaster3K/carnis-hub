@@ -1,0 +1,23 @@
+# cmd: python3 tools/volume_effective_check.py --pkg /tmp/work/p2 --spec 03-sound/spec/volume_spec_t3202.json
+# cwd: /tmp/work/repo_p0p1
+# date: 2026-12-04T13:47:14Z
+пакет: /tmp/work/p2
+событие                        ТЗ call-site       факт  вердикт
+amalgam_smash                1.00     1.00      0.585  РАСХОЖДЕНИЕ (x0.58)
+      flesh_amalgam_smash_01: sounds.json volume 0.61 -> 0.614 (цель 1.00)  <-- вне допуска
+      flesh_amalgam_smash_02: sounds.json volume 0.58 -> 0.585 (цель 1.00)  <-- вне допуска
+creeper_rupture              1.00     1.00      0.402  РАСХОЖДЕНИЕ (x0.40)
+      creeper_rupture: sounds.json volume 0.40 -> 0.402 (цель 1.00)  <-- вне допуска
+synapse_shock                0.80     0.80      0.253  РАСХОЖДЕНИЕ (x0.32)
+      synapse_shock: sounds.json volume 0.32 -> 0.253 (цель 0.80)  <-- вне допуска
+hive.detail_membrane         0.30     0.30      0.267  РАСХОЖДЕНИЕ (x0.89)
+      detail_membrane_01: sounds.json volume 0.89 -> 0.267 (цель 0.30)  <-- вне допуска
+hive.detail_bubbles          0.30     0.30      0.300  ok
+hive.detail_creak            0.30     0.30      0.300  ok
+hive.detail_scuttle          0.30     0.30      0.300  ok
+hive.detail_flow       по сэмплам     0.30      0.731  ok
+      detail_flow_01: sounds.json volume 2.44 -> 0.731 (цель 0.73)
+      detail_flow_02: sounds.json volume 1.00 -> 0.300 (цель 0.30)
+  [проверка заявления] hive.spawn_idle      НЕВЕРНО — константа HIVE_SPAWN_IDLE используется через непроверенный call-site; множитель может задаваться в коде [src/main/java/com/carnis/mod/entity/Wave2Sounds.java:36]
+  [проверка заявления] hive.spawn_idle: заявление no_code_multiplier не доказано — считать множитель 1.0 нельзя
+# exit: 3

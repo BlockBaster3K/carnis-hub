@@ -31,6 +31,22 @@ for m in re.finditer(r"RegistryObject<SoundEvent>\s+([A-Z0-9_]+)\s*=\s*\n?\s*reg
     const2ev[m.group(1)] = m.group(2)
 print("констант ModSounds:", len(const2ev))
 
+# ── 1b. HiveVoices (Пакет 2): (существо, роль) → константа ModSounds ───────
+# Строка перечисления: ИМЯ(ModSounds.A, null, ModSounds.C, ModSounds.D); порядок
+# ролей фиксирован — ambient, attack, hurt, death. `null` в строке означает, что
+# роли у существа нет. Вызов `HiveVoices.ИМЯ.роль()` в классе существа — такой же
+# call-site события, как `ModSounds.КОНСТАНТА.get()`.
+ROLES = ("ambient", "attack", "hurt", "death")
+voices = {}
+_hv = os.path.join(SRC, "com", "carnis", "mod", "entity", "HiveVoices.java")
+if os.path.isfile(_hv):
+    for m in re.finditer(r"^\s*([A-Z][A-Z0-9_]*)\s*\(([^)]*)\)\s*,", open(_hv, encoding="utf-8").read(), re.M):
+        for role, arg in zip(ROLES, [x.strip() for x in m.group(2).split(",")]):
+            mm = re.fullmatch(r"ModSounds\.([A-Z0-9_]+)", arg)
+            if mm:
+                voices[(m.group(1), role)] = mm.group(1)
+    print("строк HiveVoices: %d | подключено событий: %d" % (len({k[0] for k in voices}), len(voices)))
+
 # ── 2. Call-sites ─────────────────────────────────────────────────────────
 LIT = re.compile(r"^[-+]?\d+(?:\.\d+)?[fF]?$")
 
@@ -66,12 +82,16 @@ for dp, _dn, fns in os.walk(SRC):
         p = os.path.join(dp, fn)
         txt = open(p, encoding="utf-8").read()
         rel = os.path.relpath(p, SRC)
-        for m in re.finditer(r"ModSounds\.([A-Z0-9_]+)", txt):
-            c = m.group(1)
-            a = max(txt.rfind(";", 0, m.start()), txt.rfind("{", 0, m.start()), txt.rfind("}", 0, m.start())) + 1
-            b = txt.find(";", m.end())
-            stmt = " ".join(txt[a:b if b > 0 else m.end() + 200].split())
-            line = txt.count("\n", 0, m.start()) + 1
+        refs = [(m.start(), m.end(), m.group(1), "ModSounds")
+                for m in re.finditer(r"ModSounds\.([A-Z0-9_]+)", txt)]
+        refs += [(m.start(), m.end(), voices[(m.group(1), m.group(2))], "HiveVoices")
+                 for m in re.finditer(r"HiveVoices\.([A-Z0-9_]+)\.([a-z]+)\(\)", txt)
+                 if (m.group(1), m.group(2)) in voices]
+        for start, end, c, via in sorted(refs):
+            a = max(txt.rfind(";", 0, start), txt.rfind("{", 0, start), txt.rfind("}", 0, start)) + 1
+            b = txt.find(";", end)
+            stmt = " ".join(txt[a:b if b > 0 else end + 200].split())
+            line = txt.count("\n", 0, start) + 1
             mode, vol, pitch = "reference", None, None
             sm = re.search(r"SoundSource\.[A-Z_]+,\s*([^,;]+),\s*([^,;)]+)", stmt)
             if "forAmbientAddition(" in stmt:
@@ -96,7 +116,9 @@ for dp, _dn, fns in os.walk(SRC):
                 mode = "entity_getter"
             elif stmt.startswith("return "):
                 mode = "getter"
-            calls.append({"const": c, "event": const2ev.get(c), "file": rel, "line": line,
+            if fn == "HiveVoices.java":
+                mode = "voice_table"      # строка таблицы голосов, а не воспроизведение
+            calls.append({"const": c, "event": const2ev.get(c), "file": rel, "line": line, "via": via,
                           "mode": mode, "vol": vol, "vol_expr": sm.group(1).strip() if sm else None,
                           "pitch": pitch, "stmt": stmt[:300]})
 

@@ -1,0 +1,483 @@
+=== 0. Референсные ситуации ===
+  NONPOS  d= 0.00 az=  0.0 el=   0.0 → панорама  -1.49 дБ (L=0.5957 R=0.5957), расстояние  +0.00 дБ
+  FEET    d= 1.62 az=  0.0 el= -90.0 → панорама  -3.01 дБ (L=0.5000 R=0.5000), расстояние  -0.93 дБ
+  BLOCK   d= 1.80 az=  0.0 el= -33.7 → панорама  -1.73 дБ (L=0.5796 R=0.5796), расстояние  -1.04 дБ
+  MELEE   d= 2.57 az=  0.0 el= -39.0 → панорама  -1.81 дБ (L=0.5743 R=0.5743), расстояние  -1.52 дБ
+  FRONT4  d= 4.32 az=  0.0 el= -22.0 → панорама  -1.59 дБ (L=0.5887 R=0.5887), расстояние  -2.73 дБ
+  SIDE4   d= 4.32 az= 90.0 el= -22.0 → панорама  -0.32 дБ (L=0.0366 R=0.9634), расстояние  -2.73 дБ
+  BACK4   d= 4.32 az=180.0 el= -22.0 → панорама  -4.71 дБ (L=0.4113 R=0.4113), расстояние  -2.73 дБ
+  BEHIND  d= 2.70 az=180.0 el= -22.2 → панорама  -4.70 дБ (L=0.4114 R=0.4114), расстояние  -1.61 дБ
+  коридоры заражённых (p10…p90 ванили, слышимая LUFS-M): {'ambient': (-33.5, -18.0), 'death': (-25.0, -14.5), 'hurt': (-27.0, -16.0), 'attack': (-27.5, -14.5)}
+  медианы ванили по ролям: {'ambient': -24.1, 'death': -19.3, 'hurt': -21.7, 'attack': -18.3}
+
+=== A. Ключевые слои: файл → слышимое ===
+роль               событие                         n сит.   |  v_js v_код v_эфф | LUFS-M impact    RMS   dBTP |  слыш.L  слыш.I  слыш.R |   длит
+accent.heart       heartbeat_loop                  1 NONPOS |  1.00  0.15 0.150 |  -15.2   -7.7  -18.6   -3.1 |   -33.2   -25.7   -36.5 |   1.40
+accent.heart       hive.heartbeat                  1 NONPOS |  0.43  1.00 0.429 |  -22.0  -16.6  -25.7   -7.9 |   -30.8   -25.5   -34.6 |   2.34
+accent.heart_block pulsing_heart_beat              1 FRONT4 |  0.38  1.00 0.375 |  -17.8   -9.5  -18.6   -2.4 |   -30.7   -22.3   -31.4 |   0.60
+accent.pulse       hive.pulse                      3 NONPOS |  1.00  0.21 0.210 |  -15.2  -12.8  -20.7   -2.2 |   -30.3   -27.9   -35.8 |  13.40
+accent.stinger     hive.ambient_tonal_stinger      1 NONPOS |  0.15  1.00 0.146 |  -16.7  -15.3  -19.8   -5.2 |   -34.9   -33.5   -38.0 |  10.00
+accent.zone        hive.zone_stinger_intensify     1 NONPOS |  0.95  1.00 0.953 |  -21.6  -19.2  -23.7  -12.5 |   -23.5   -21.1   -25.6 |   2.40
+accent.zone        hive.zone_stinger_release       1 NONPOS |  1.00  1.00 1.000 |  -18.9  -17.3  -23.2   -7.7 |   -20.3   -18.7   -24.6 |   1.70
+accent.zone        hive.zone_stinger_deep          1 NONPOS |  1.00  1.00 1.000 |  -16.2  -15.5  -20.6   -4.7 |   -17.7   -17.0   -22.1 |   2.80
+bed                hive.ambient                    3 NONPOS |  0.28  0.45 0.125 |  -15.7  -14.5  -22.1   -5.6 |   -35.3   -34.1   -41.7 | 120.00
+bed                hive.ambient_surface            1 NONPOS |  0.51  0.45 0.230 |  -24.4  -24.1  -27.4  -13.2 |   -38.6   -38.4   -41.7 | 120.00
+bed                hive.ambient_deep               1 NONPOS |  0.45  0.45 0.202 |  -21.7  -18.3  -26.6   -9.9 |   -37.1   -33.6   -42.0 | 120.00
+bed                hive.ambient_core               1 NONPOS |  0.51  0.45 0.229 |  -24.8  -21.4  -27.4  -12.2 |   -39.1   -35.7   -41.7 | 120.00
+bed                hive.ambient_threshold          1 NONPOS |  0.45  0.45 0.202 |  -19.0  -17.2  -26.6   -8.3 |   -34.4   -32.5   -42.0 | 120.00
+block.break        hive.block_break                3 BLOCK  |  0.43  1.00 0.429 |  -18.1  -12.6  -20.1   -1.2 |   -28.2   -22.7   -30.2 |   0.72
+block.place        hive.block_place                3 BLOCK  |  0.53  1.00 0.526 |  -22.7  -13.8  -21.5   -1.3 |   -31.0   -22.2   -29.8 |   0.30
+block.place        block.hive_membrane.place       1 BLOCK  |  0.54  1.00 0.539 |  -19.6  -12.0  -19.0   -4.0 |   -27.8   -20.2   -27.2 |   0.42
+block.step         flesh_block_step                3 FEET   |  1.00  0.15 0.150 |  -19.3  -11.0  -18.0   -1.3 |   -39.8   -31.4   -38.4 |   0.39
+block.step         block.hive_membrane.step        1 FEET   |  1.00  0.15 0.150 |  -19.3  -12.6  -19.5   -4.2 |   -39.7   -33.0   -39.9 |   0.52
+boss.death         flesh_amalgam_death             1 FRONT4 |  0.55  1.00 0.547 |  -13.4  -10.6  -16.5   -8.4 |   -22.9   -20.1   -26.1 |   2.60
+boss.fuse          amalgamation_fuse               1 FRONT4 |  0.63  1.00 0.634 |  -15.9  -13.0  -17.6   -5.6 |   -24.2   -21.3   -25.9 |   2.20
+boss.hurt          flesh_amalgam_hurt              1 FRONT4 |  0.40  1.00 0.397 |  -12.0   -9.7  -16.3   -8.1 |   -24.3   -22.0   -28.6 |   1.15
+boss.move          amalgam_step                    2 FRONT4 |  0.35  1.00 0.350 |  -15.9  -12.5  -18.3  -10.1 |   -29.4   -26.0   -31.8 |   0.98
+boss.move          hive.amalgam_shuffle            3 FRONT4 |  0.35  1.00 0.350 |  -15.8  -13.1  -16.5   -8.3 |   -29.2   -26.5   -30.0 |   1.30
+boss.move          hive.amalgam_breath             3 FRONT4 |  0.25  1.00 0.250 |  -18.2  -18.2  -21.2   -9.8 |   -34.5   -34.6   -37.5 |   2.30
+boss.roar          amalgam_roar                    2 FRONT4 |  0.42  1.20 0.502 |  -11.4   -9.2  -13.6   -5.1 |   -21.7   -19.5   -23.9 |   1.45
+boss.smash         amalgam_smash                   2 FRONT4 |  0.60  1.00 0.599 |  -12.4   -8.6  -17.6   -3.0 |   -21.1   -17.3   -26.4 |   2.25
+boss.smash         hive.amalgam_slam               2 FRONT4 |  0.55  1.00 0.550 |  -15.8  -11.8  -18.9   -5.5 |   -25.3   -21.3   -28.4 |   1.48
+burst              synapse_rupture                 1 FRONT4 |  0.47  1.00 0.466 |  -14.1   -8.9  -17.8   -2.5 |   -25.0   -19.8   -28.7 |   0.70
+burst              creeper_rupture                 1 FRONT4 |  0.40  1.00 0.402 |  -14.1   -7.6  -17.1   -3.1 |   -26.3   -19.8   -29.3 |   0.90
+burst              acid_splash                     1 FRONT4 |  0.38  1.20 0.460 |  -11.4   -8.7  -16.5   -3.1 |   -22.5   -19.8   -27.6 |   0.70
+burst              pustule_burst                   1 FRONT4 |  0.39  1.00 0.392 |  -13.6   -7.4  -17.0   -3.1 |   -26.1   -19.8   -29.4 |   0.80
+burst              entity.incubation_cyst.rupture  1 FRONT4 |  0.46  1.00 0.460 |  -14.9   -8.7  -17.1   -3.0 |   -25.9   -19.8   -28.2 |   0.87
+burst              entity.pustule_grenade.impact   1 FRONT4 |  0.40  1.00 0.398 |  -12.0   -7.5  -17.0   -2.9 |   -24.4   -19.8   -29.3 |   1.10
+burst.detonate     hive.spawn_creeper_detonate     2 FRONT4 |  0.28  1.00 0.283 |  -11.3   -6.4  -13.7   -3.2 |   -26.6   -21.7   -29.0 |   0.50
+close              hive.ambient_close              2 NONPOS |  1.00  0.25 0.247 |  -14.3  -12.6  -20.8   -3.6 |   -27.9   -26.3   -34.4 | 120.00
+combat.deflect     combat.armor_deflect            5 MELEE  |  0.55  1.00 0.545 |  -19.1  -11.6  -20.1   -1.3 |   -27.7   -20.2   -28.7 |   0.38
+combat.deflect     bone_deflect                    1 MELEE  |  0.60  1.00 0.598 |  -17.6  -11.9  -20.0   -3.8 |   -25.4   -19.7   -27.8 |   0.36
+combat.deflect     entity.sinew_shield.block       1 MELEE  |  0.52  1.00 0.516 |  -18.2  -10.6  -18.5   -3.5 |   -27.3   -19.7   -27.6 |   0.55
+combat.dismember   combat.dismember                5 MELEE  |  0.52  1.00 0.520 |  -14.5  -10.9  -18.9   -1.2 |   -23.5   -19.9   -27.9 |   1.28
+combat.hit         combat.flesh_hit                3 MELEE  |  0.63  1.00 0.626 |  -20.3  -12.6  -21.7   -1.4 |   -27.7   -20.0   -29.1 |   0.61
+combat.hit_deep    combat.flesh_hit_deep           3 MELEE  |  0.43  1.00 0.430 |  -15.0   -8.6  -16.7   -1.2 |   -25.7   -19.3   -27.3 |   1.05
+combat.stab        combat.block_stab               3 MELEE  |  0.53  1.00 0.527 |  -20.0  -11.4  -19.5   -1.2 |   -28.9   -20.3   -28.4 |   0.34
+detail             hive.detail_flow                2 FEET   |  1.56  0.30 0.468 |  -21.5  -21.3  -25.7   -7.2 |   -32.1   -31.8   -36.2 |   0.90
+detail             hive.detail_membrane            1 FEET   |  0.89  0.30 0.267 |  -17.6  -13.9  -21.7   -4.9 |   -33.1   -29.3   -37.1 |   0.54
+detail             hive.detail_bubbles             1 FEET   |  1.00  0.30 0.300 |  -17.9  -15.0  -22.0   -5.3 |   -32.3   -29.4   -36.4 |   0.78
+detail             hive.detail_creak               1 FEET   |  1.00  0.30 0.300 |  -16.0  -15.8  -22.0   -6.0 |   -30.4   -30.2   -36.4 |   1.12
+detail             hive.detail_scuttle             1 FEET   |  1.00  0.30 0.300 |  -17.4  -16.1  -22.1   -2.7 |   -31.8   -30.5   -36.5 |   0.62
+hallucination      phantom_creeper                 1 BEHIND |  0.52  0.75 0.387 |  -13.4  -15.1  -19.0   -5.9 |   -28.0   -29.7   -33.6 |   1.90
+hallucination      phantom_footsteps               1 BEHIND |  0.68  0.75 0.509 |  -15.8   -9.0  -20.0   -6.4 |   -28.0   -21.2   -32.2 |   2.40
+hallucination      phantom_whisper                 1 BEHIND |  1.00  0.75 0.750 |  -23.8  -24.1  -29.1  -17.2 |   -32.6   -32.9   -37.9 |   1.60
+item.break         item.purification_vial.break    1 FRONT4 |  0.65  1.00 0.649 |  -13.1   -8.6  -18.4   -2.1 |   -21.2   -16.7   -26.5 |   0.70
+item.fire          item.inoculator.fire            1 FRONT4 |  0.35  1.00 0.355 |  -15.9   -8.0  -17.5   -3.4 |   -29.2   -21.3   -30.8 |   0.70
+item.hit           item.ossified_scythe.hit        1 MELEE  |  0.48  1.00 0.475 |  -15.9   -9.7  -18.6   -3.0 |   -25.7   -19.5   -28.4 |   0.60
+item.hit           item.bone_scythe.hit            1 MELEE  |  0.63  0.80 0.505 |  -19.0  -10.3  -18.5   -2.6 |   -28.3   -19.5   -27.8 |   0.34
+item.loop          item.purifier.loop              1 FEET   |  0.43  1.00 0.428 |  -20.3  -19.3  -22.6   -8.1 |   -31.6   -30.6   -33.9 |   5.00
+item.swing         item.ossified_scythe.swing      1 FEET   |  0.48  1.00 0.477 |  -13.8  -13.6  -18.0   -4.9 |   -24.2   -23.9   -28.4 |   0.72
+item.swing         item.bone_scythe.swing          1 FEET   |  0.54  0.80 0.432 |  -15.7  -12.7  -18.6   -3.5 |   -26.9   -23.9   -29.8 |   0.44
+item.use           item.purifier.ignite            1 FEET   |  0.45  1.00 0.449 |  -13.9  -13.0  -18.5   -5.4 |   -24.7   -23.9   -29.4 |   0.90
+item.use           block.purifier_lamp.ignite      1 BLOCK  |  0.53  1.00 0.532 |  -15.3  -14.5  -20.0   -8.0 |   -23.6   -22.8   -28.3 |   1.30
+mob.alert          hive.spawn_alert                4 FRONT4 |  0.32  1.10 0.351 |  -17.8  -14.0  -20.4   -1.4 |   -31.2   -27.4   -33.8 |   0.80
+mob.alert          hive.alarm                      1 FRONT4 |  0.33  1.10 0.361 |  -14.0  -14.2  -17.2   -3.1 |   -27.2   -27.4   -30.4 |   1.55
+mob.alert          hive.eye_screech                1 FRONT4 |  0.33  1.00 0.325 |  -12.7  -13.3  -17.0   -4.1 |   -26.8   -27.4   -31.1 |   1.90
+mob.attack         hive.spawn_attack               4 FRONT4 |  0.35  1.00 0.350 |  -16.1   -9.2  -16.8   -1.3 |   -29.5   -22.6   -30.2 |   0.70
+mob.attack         hive.spawn_skeleton_whip        3 FRONT4 |  0.34  1.00 0.340 |  -14.4  -10.9  -16.4   -8.0 |   -28.1   -24.6   -30.1 |   0.62
+mob.attack         hive.spawn_skeleton_blade       3 FRONT4 |  0.36  1.00 0.360 |  -12.7  -10.3  -15.5   -6.5 |   -25.9   -23.5   -28.7 |   0.58
+mob.attack_crawl   hive.spawn_creeper_crawl        2 FRONT4 |  0.30  1.00 0.300 |  -16.7  -13.9  -17.2   -9.0 |   -31.5   -28.7   -32.0 |   0.82
+mob.attack_sac     hive.spawn_creeper_sac          3 FRONT4 |  0.32  1.00 0.320 |  -15.5  -12.9  -19.0   -9.8 |   -29.8   -27.1   -33.2 |   0.85
+mob.death          hive.spawn_death                4 FRONT4 |  0.30  1.00 0.296 |  -13.5   -9.7  -15.1   -2.2 |   -28.4   -24.6   -30.0 |   2.65
+mob.hurt           hive.spawn_hurt                 4 FRONT4 |  0.31  1.00 0.309 |  -15.2  -10.0  -14.6   -1.2 |   -29.7   -24.5   -29.1 |   0.38
+mob.hurt_crit      hive.spawn_hurt_critical        4 FRONT4 |  0.52  1.00 0.523 |  -18.4  -15.8  -18.5  -10.5 |   -28.4   -25.8   -28.4 |   1.05
+mob.idle           hive.spawn_idle                 4 FRONT4 |  0.31  1.00 0.308 |  -22.5  -20.0  -26.2   -8.2 |   -37.0   -34.5   -40.7 |   6.02
+mob.idle_texture   hive.spawn_skeleton_bonecrack   2 FRONT4 |  0.46  1.00 0.460 |  -20.3  -18.6  -21.9   -9.3 |   -31.4   -29.7   -33.0 |   0.47
+projectile         entity.dart.hit                 1 FRONT4 |  0.61  1.00 0.608 |  -16.3  -11.0  -18.0   -3.1 |   -24.9   -19.6   -26.7 |   0.42
+projectile         entity.pustule_grenade.throw    1 FRONT4 |  1.00  1.00 1.000 |  -15.5  -16.0  -19.0   -5.8 |   -19.9   -20.4   -23.3 |   0.56
+spread             hive.spread                     3 FRONT4 |  0.47  0.80 0.376 |  -21.5  -15.4  -23.8   -4.0 |   -34.4   -28.2   -36.6 |   0.90
+unused             flamethrower_fire               1 FRONT4 |  1.00  1.00 1.000 |  -17.5  -16.8  -19.5   -6.3 |   -21.9   -21.1   -23.8 |   1.64
+world.event        synapse_shock                   1 FRONT4 |  0.32  0.80 0.253 |  -15.6  -10.1  -18.0   -3.0 |   -31.9   -26.3   -34.3 |   0.55
+world.loop         organic_creak                   1 FRONT4 |  0.50  1.00 0.502 |  -20.7  -21.1  -24.0  -10.2 |   -31.1   -31.4   -34.3 |   1.25
+world.loop         digestor_churn                  1 FRONT4 |  0.24  1.00 0.243 |  -18.2  -14.0  -17.7   -5.3 |   -34.9   -30.6   -34.3 |   2.30
+world.loop         block.synapse_node.pulse        1 FRONT4 |  0.54  1.00 0.542 |  -21.9  -17.2  -24.7   -7.3 |   -31.6   -26.9   -34.3 |   1.54
+world.loop         entity.incubation_cyst.ambient  1 FRONT4 |  0.35  1.00 0.354 |  -19.1  -16.5  -21.0   -9.5 |   -32.4   -29.8   -34.3 |   2.30
+
+=== B. Цели по ролям → нужный v_json ===
+роль               событие                            метр    файл    цель |  v_эфф v_json v_сейч v_итог |  слыш.с  цель.с      Δ Δ итог | действие                   источник
+accent.heart       heartbeat_loop                     imp     -7.7   -24.0 |  0.154   1.03   1.00   1.00 |   -25.7   -25.5   -0.2   -0.2 | ок                         П: между ALERT и STEP
+accent.heart       hive.heartbeat                     imp    -16.6   -24.0 |  0.429   0.43   0.43   0.43 |   -25.5   -25.5   +0.0   +0.0 | ок                         П: между ALERT и STEP
+accent.heart_block pulsing_heart_beat                 imp     -9.5   -18.0 |  0.375   0.38   0.38   0.38 |   -22.3   -22.3   -0.0   -0.0 | ок                         П: между HURT и BLOCK_BREAK
+accent.pulse       hive.pulse                         rms    -20.7   -34.3 |  0.210   1.00   1.00   1.00 |   -35.8   -35.8   +0.0   +0.0 | ок                         W7
+accent.stinger     hive.ambient_tonal_stinger         rms    -19.8   -36.5 |  0.146   0.15   0.15   0.15 |   -38.0   -38.0   +0.0   +0.0 | ок                         W7
+accent.zone        hive.zone_stinger_deep             rms    -20.6   -20.5 |  1.007   1.01   1.00   1.00 |   -22.1   -22.1   +0.0   +0.0 | ок                         W12: −24,1 / −23,2 / −20,5
+accent.zone        hive.zone_stinger_intensify        rms    -23.7   -24.1 |  0.953   0.95   0.95   0.95 |   -25.6   -25.6   -0.0   -0.0 | ок                         W12: −24,1 / −23,2 / −20,5
+accent.zone        hive.zone_stinger_release          rms    -23.2   -23.2 |  0.995   1.00   1.00   1.00 |   -24.6   -24.7   +0.0   +0.0 | ок                         W12: −24,1 / −23,2 / −20,5
+bed                hive.ambient                       rms    -22.1   -40.2 |  0.125   0.28   0.28   0.28 |   -41.7   -41.7   +0.0   +0.0 | ок                         W7
+bed                hive.ambient_core                  rms    -27.4   -40.2 |  0.229   0.51   0.51   0.51 |   -41.7   -41.7   +0.0   +0.0 | ок                         W7
+bed                hive.ambient_deep                  rms    -26.6   -40.2 |  0.210   0.47   0.45   0.45 |   -42.0   -41.7   -0.3   -0.3 | ок                         W7
+bed                hive.ambient_surface               rms    -27.4   -40.2 |  0.230   0.51   0.51   0.51 |   -41.7   -41.7   +0.0   +0.0 | ок                         W7
+bed                hive.ambient_threshold             rms    -26.6   -40.2 |  0.210   0.47   0.45   0.45 |   -42.0   -41.7   -0.3   -0.3 | ок                         W7
+block.break        hive.block_break                   imp    -12.6   -17.0 |  0.604   0.60   0.43   0.43 |   -22.7   -19.8   -3.0   -3.0 | v_json + запас −3.0 дБ     W9; запас под сцена «взрыв»
+block.place        block.hive_membrane.place          imp    -12.0   -17.4 |  0.539   0.54   0.54   0.54 |   -20.2   -20.2   -0.0   -0.0 | ок                         W9
+block.place        hive.block_place                   imp    -13.8   -17.4 |  0.664   0.66   0.53   0.53 |   -22.2   -20.2   -2.0   -2.0 | v_json + запас −2.0 дБ     W9; запас под толпа k=2
+block.step         block.hive_membrane.step           imp    -12.6   -27.4 |  0.182   1.21   1.00   1.00 |   -33.0   -31.3   -1.7   -1.7 | принять ≤3 дБ              факт SoundType 0,15 (W7 −25,3 недостижимо без кода)
+block.step         flesh_block_step                   imp    -11.0   -27.4 |  0.151   1.01   1.00   1.00 |   -31.4   -31.3   -0.0   -0.0 | ок                         факт SoundType 0,15 (W7 −25,3 недостижимо без кода)
+boss.death         flesh_amalgam_death                imp    -10.6   -15.8 |  0.547   0.55   0.55   0.55 |   -20.1   -20.1   +0.0   +0.0 | ок                         W17: volume 0,55
+boss.fuse          amalgamation_fuse                  imp    -13.0   -17.0 |  0.634   0.63   0.63   0.63 |   -21.3   -21.3   +0.0   +0.0 | ок                         П: между hurt и smash
+boss.hurt          flesh_amalgam_hurt                 imp     -9.7   -17.7 |  0.397   0.40   0.40   0.40 |   -22.0   -22.0   -0.0   -0.0 | ок                         W17: volume 0,40
+boss.move          amalgam_step                       imp    -12.5   -21.7 |  0.350   0.35   0.35   0.35 |   -26.0   -26.0   +0.0   +0.0 | ок                         W17: volume 0.35
+boss.move          hive.amalgam_breath                imp    -18.2   -30.3 |  0.250   0.25   0.25   0.25 |   -34.6   -34.6   +0.0   +0.0 | ок                         W16: volume 0.25
+boss.move          hive.amalgam_shuffle               imp    -13.1   -22.2 |  0.350   0.35   0.35   0.35 |   -26.5   -26.5   +0.0   +0.0 | ок                         W16: volume 0.35
+boss.roar          amalgam_roar                       imp     -9.2   -15.2 |  0.502   0.42   0.42   0.42 |   -19.5   -19.5   -0.0   -0.0 | ок                         W17: volume 0,50
+boss.smash         amalgam_smash                      imp     -8.6   -13.0 |  0.599   0.60   0.60   0.60 |   -17.3   -17.3   +0.0   +0.0 | ок                         W17: volume 0,60
+boss.smash         hive.amalgam_slam                  imp    -11.8   -17.0 |  0.550   0.55   0.55   0.55 |   -21.3   -21.3   +0.0   +0.0 | ок                         W16: volume 0.55
+burst              acid_splash                        imp     -8.7   -15.5 |  0.460   0.38   0.38   0.38 |   -19.8   -19.8   -0.0   -0.0 | ок                         П: по аналогии с W15 detonate
+burst              creeper_rupture                    imp     -7.6   -15.5 |  0.402   0.40   0.40   0.40 |   -19.8   -19.8   -0.0   -0.0 | ок                         П: по аналогии с W15 detonate
+burst              entity.incubation_cyst.rupture     imp     -8.7   -15.5 |  0.460   0.46   0.46   0.46 |   -19.8   -19.8   +0.0   +0.0 | ок                         П: по аналогии с W15 detonate
+burst              entity.pustule_grenade.impact      imp     -7.5   -15.5 |  0.398   0.40   0.40   0.40 |   -19.8   -19.8   +0.0   +0.0 | ок                         П: по аналогии с W15 detonate
+burst              pustule_burst                      imp     -7.4   -15.5 |  0.392   0.39   0.39   0.39 |   -19.8   -19.8   +0.0   +0.0 | ок                         П: по аналогии с W15 detonate
+burst              synapse_rupture                    imp     -8.9   -15.5 |  0.466   0.47   0.47   0.47 |   -19.8   -19.8   -0.0   -0.0 | ок                         П: по аналогии с W15 detonate
+burst.detonate     hive.spawn_creeper_detonate        imp     -6.4   -14.4 |  0.400   0.40   0.28   0.28 |   -21.7   -18.7   -3.0   -3.0 | v_json + запас −3.0 дБ     W15: volume 0.40; запас под сцена «взрыв»
+close              hive.ambient_close                 rms    -20.8   -30.2 |  0.339   1.37   1.00   1.00 |   -34.4   -31.7   -2.7   -2.7 | принять ≤3 дБ              W7
+combat.deflect     bone_deflect                       imp    -11.9   -16.4 |  0.598   0.60   0.60   0.60 |   -19.7   -19.7   +0.0   +0.0 | ок                         W10
+combat.deflect     combat.armor_deflect               imp    -11.6   -16.4 |  0.576   0.58   0.55   0.55 |   -20.2   -19.7   -0.5   -0.5 | запас −0.5 дБ              W10; запас под толпа k=2
+combat.deflect     entity.sinew_shield.block          imp    -10.6   -16.4 |  0.516   0.52   0.52   0.52 |   -19.7   -19.7   +0.0   +0.0 | ок                         W10
+combat.dismember   combat.dismember                   imp    -10.9   -14.5 |  0.659   0.66   0.52   0.52 |   -19.9   -17.8   -2.1   -2.1 | v_json + запас −2.0 дБ     W8; запас под толпа k=2
+combat.hit         combat.flesh_hit                   imp    -12.6   -16.2 |  0.662   0.66   0.63   0.63 |   -20.0   -19.5   -0.5   -0.5 | запас −0.5 дБ              W7; запас под сцена «бой»
+combat.hit_deep    combat.flesh_hit_deep              imp     -8.6   -13.0 |  0.606   0.61   0.43   0.43 |   -19.3   -16.3   -3.0   -3.0 | v_json + запас −3.0 дБ     W8; запас под сцена «взрыв»
+combat.stab        combat.block_stab                  imp    -11.4   -17.0 |  0.527   0.53   0.53   0.53 |   -20.3   -20.3   +0.0   +0.0 | ок                         W10
+detail             hive.detail_bubbles                rms    -22.0   -33.2 |  0.275   0.92   1.00   1.00 |   -36.4   -37.1   +0.7   +0.7 | ок                         W7
+detail             hive.detail_creak                  rms    -22.0   -33.2 |  0.274   0.91   1.00   1.00 |   -36.4   -37.1   +0.8   +0.8 | ок                         W7
+detail             hive.detail_flow                   rms    -25.7   -33.2 |  0.422   1.41   1.56   1.56 |   -36.2   -37.1   +0.9   +0.9 | ок                         W7
+detail             hive.detail_membrane               rms    -21.7   -33.2 |  0.267   0.89   0.89   0.89 |   -37.1   -37.1   -0.0   -0.0 | ок                         W7
+detail             hive.detail_scuttle                rms    -22.1   -33.2 |  0.277   0.92   1.00   1.00 |   -36.5   -37.1   +0.7   +0.7 | ок                         W7
+hallucination      phantom_creeper                    lufs   -13.4   -28.0 |  0.387   0.52   0.52   0.52 |   -28.0   -28.0   +0.0   +0.0 | ок                         П: галлюцинация
+hallucination      phantom_footsteps                  lufs   -15.8   -28.0 |  0.509   0.68   0.68   0.68 |   -28.0   -28.0   +0.0   +0.0 | ок                         П: галлюцинация
+hallucination      phantom_whisper                    lufs   -23.8   -28.0 |  1.271   1.69   1.00   1.00 |   -32.6   -29.7   -2.9   -2.9 | принять ≤3 дБ              П: галлюцинация
+infected.ambient   entity.infected_cave_spider.ambient lufs   -18.0   -25.6 |  0.685   0.68   0.80   0.80 |   -24.2   -25.6   +1.3   +1.3 | ок                         ваниль entity.spider.ambient
+infected.ambient   entity.infected_creaking.ambient   lufs   -19.2   -24.1 |  0.934   0.93   0.80   0.80 |   -25.5   -24.1   -1.3   -1.3 | ок                         медиана роли (нет аналога)
+infected.ambient   entity.infected_enderman.ambient   lufs   -19.9   -22.6 |  1.204   1.00   0.80   0.80 |   -24.5   -23.7   -0.9   -0.9 | ок                         ваниль entity.enderman.ambient
+infected.ambient   entity.infected_endermite.ambient  lufs   -18.2   -26.7 |  0.619   0.62   0.80   0.80 |   -24.4   -26.7   +2.2   +2.2 | ок                         ваниль entity.endermite.ambient
+infected.ambient   entity.infected_evoker.ambient     lufs   -19.6   -23.7 |  1.031   1.03   0.80   0.80 |   -25.9   -23.9   -2.0   -2.0 | ок                         ваниль entity.evoker.ambient
+infected.ambient   entity.infected_husk.ambient       lufs   -20.7   -27.1 |  0.786   0.79   0.80   0.80 |   -26.9   -27.1   +0.2   +0.2 | ок                         ваниль entity.husk.ambient
+infected.ambient   entity.infected_pillager.ambient   lufs   -15.3   -19.6 |  1.005   1.01   1.00   1.00 |   -19.7   -19.6   -0.0   -0.0 | ок                         ваниль entity.pillager.ambient
+infected.ambient   entity.infected_ravager.ambient    lufs   -13.6   -18.0 |  0.995   1.00   1.00   1.00 |   -18.0   -18.0   +0.0   +0.0 | ок                         ваниль entity.ravager.ambient -1.1
+infected.ambient   entity.infected_silverfish.ambient lufs   -18.1   -26.7 |  0.613   0.61   0.80   0.80 |   -24.4   -26.7   +2.3   +2.3 | ок                         ваниль entity.silverfish.ambient
+infected.ambient   entity.infected_slime.ambient      lufs   -18.9   -24.1 |  0.900   0.90   0.80   0.80 |   -25.2   -24.1   -1.0   -1.0 | ок                         медиана роли (нет аналога)
+infected.ambient   entity.infected_stray.ambient      lufs   -18.1   -33.5 |  0.279   0.28   0.28   0.28 |   -33.5   -33.5   +0.0   +0.0 | ок                         ваниль entity.stray.ambient +0.1
+infected.ambient   entity.infected_vex.ambient        lufs   -18.6   -33.5 |  0.294   0.29   0.29   0.29 |   -33.5   -33.5   -0.0   -0.0 | ок                         ваниль entity.vex.ambient +2.8
+infected.ambient   entity.infected_vindicator.ambient lufs   -16.3   -20.6 |  0.999   1.00   1.00   1.00 |   -20.6   -20.6   +0.0   +0.0 | ок                         ваниль entity.vindicator.ambient
+infected.ambient   entity.infected_warden.ambient     lufs   -18.7   -21.9 |  1.134   1.13   0.80   0.80 |   -24.9   -22.6   -2.3   -2.3 | ок                         ваниль entity.warden.ambient
+infected.ambient   entity.infected_witch.ambient      lufs   -20.5   -21.8 |  1.425   1.42   0.80   0.80 |   -26.8   -23.9   -2.8   -2.8 | ок                         ваниль entity.witch.ambient
+infected.attack    entity.infected_enderman.attack    lufs   -15.2   -14.6 |  1.767   1.77   1.00   1.00 |   -19.5   -18.2   -1.3   -1.3 | ок                         ваниль entity.enderman.scream
+infected.attack    entity.infected_evoker.attack      lufs   -16.2   -21.7 |  0.877   0.88   1.00   1.00 |   -20.5   -21.7   +1.1   +1.1 | ок                         ваниль entity.evoker.cast_spell
+infected.attack    entity.infected_husk.attack        lufs   -15.5   -18.3 |  1.197   1.20   1.00   1.00 |   -19.9   -19.3   -0.5   -0.5 | ок                         медиана роли (нет аналога)
+infected.attack    entity.infected_pillager.attack    lufs   -15.8   -18.3 |  1.237   1.24   1.00   1.00 |   -20.1   -19.5   -0.6   -0.6 | ок                         медиана роли (нет аналога)
+infected.attack    entity.infected_ravager.attack     lufs   -14.7   -18.3 |  1.085   1.09   1.00   1.00 |   -19.0   -18.8   -0.2   -0.2 | ок                         ваниль entity.ravager.attack
+infected.attack    entity.infected_slime.attack       lufs   -14.3   -27.3 |  0.366   0.37   0.37   0.37 |   -27.4   -27.3   -0.0   -0.0 | ок                         ваниль entity.slime.squish
+infected.attack    entity.infected_vindicator.attack  lufs   -15.5   -18.3 |  1.190   1.19   1.00   1.00 |   -19.8   -19.3   -0.5   -0.5 | ок                         медиана роли (нет аналога)
+infected.attack    entity.infected_witch.attack       lufs   -17.2   -26.0 |  0.596   0.60   0.60   0.60 |   -26.0   -26.0   +0.0   +0.0 | ок                         ваниль entity.witch.throw
+infected.death     entity.infected_cave_spider.death  lufs   -12.4   -25.0 |  0.385   0.38   0.39   0.39 |   -25.0   -25.0   +0.0   +0.0 | ок                         ваниль entity.spider.death +4.0
+infected.death     entity.infected_creaking.death     lufs   -14.8   -19.3 |  0.982   0.98   1.00   1.00 |   -19.2   -19.3   +0.2   +0.2 | ок                         медиана роли (нет аналога)
+infected.death     entity.infected_enderman.death     lufs   -14.4   -14.5 |  1.626   1.63   1.00   1.00 |   -18.7   -17.6   -1.2   -1.2 | ок                         ваниль entity.enderman.death
+infected.death     entity.infected_endermite.death    lufs   -12.6   -19.1 |  0.779   0.78   1.00   1.00 |   -16.9   -19.1   +2.2   +2.2 | ок                         ваниль entity.endermite.death
+infected.death     entity.infected_evoker.death       lufs   -13.6   -20.0 |  0.789   0.79   1.00   1.00 |   -17.9   -20.0   +2.1   +2.1 | ок                         ваниль entity.evoker.death
+infected.death     entity.infected_husk.death         lufs   -14.3   -24.4 |  0.512   0.51   0.51   0.51 |   -24.4   -24.4   -0.0   -0.0 | ок                         ваниль entity.husk.death
+infected.death     entity.infected_magma_cube.death   lufs   -13.5   -25.0 |  0.436   0.44   0.44   0.44 |   -25.0   -25.0   -0.0   -0.0 | ок                         ваниль entity.magma_cube.death +2.3
+infected.death     entity.infected_phantom.death      lufs   -13.2   -19.4 |  0.800   0.80   1.00   1.00 |   -17.5   -19.4   +1.9   +1.9 | ок                         ваниль entity.phantom.death
+infected.death     entity.infected_pillager.death     lufs   -14.0   -17.6 |  1.088   1.09   1.00   1.00 |   -18.3   -18.1   -0.3   -0.3 | ок                         ваниль entity.pillager.death
+infected.death     entity.infected_ravager.death      lufs   -13.7   -14.5 |  1.498   1.50   1.00   1.00 |   -18.0   -17.0   -1.0   -1.0 | ок                         ваниль entity.ravager.death -0.1
+infected.death     entity.infected_silverfish.death   lufs   -12.1   -19.1 |  0.734   0.73   1.00   1.00 |   -16.4   -19.1   +2.7   +2.7 | ок                         ваниль entity.silverfish.death
+infected.death     entity.infected_slime.death        lufs   -14.3   -25.0 |  0.479   0.48   0.48   0.48 |   -25.0   -25.0   +0.0   +0.0 | ок                         ваниль entity.slime.death +2.3
+infected.death     entity.infected_stray.death        lufs   -13.8   -19.9 |  0.815   0.82   1.00   1.00 |   -18.1   -19.9   +1.8   +1.8 | ок                         ваниль entity.stray.death
+infected.death     entity.infected_vex.death          lufs   -12.5   -22.2 |  0.537   0.54   0.54   0.54 |   -22.2   -22.2   +0.0   +0.0 | ок                         ваниль entity.vex.death
+infected.death     entity.infected_vindicator.death   lufs   -13.6   -19.1 |  0.878   0.88   1.00   1.00 |   -18.0   -19.1   +1.1   +1.1 | ок                         ваниль entity.vindicator.death
+infected.death     entity.infected_warden.death       lufs   -14.1   -18.2 |  1.020   1.02   1.00   1.00 |   -18.4   -18.3   -0.1   -0.1 | ок                         ваниль entity.warden.death
+infected.death     entity.infected_witch.death        lufs   -15.3   -18.9 |  1.092   1.09   1.00   1.00 |   -19.7   -19.4   -0.3   -0.3 | ок                         ваниль entity.witch.death
+infected.hurt      entity.infected_cave_spider.hurt   lufs   -15.5   -25.6 |  0.516   0.52   0.52   0.52 |   -25.6   -25.6   +0.0   +0.0 | ок                         ваниль entity.spider.hurt
+infected.hurt      entity.infected_creaking.hurt      lufs   -16.4   -21.7 |  0.893   0.89   1.00   1.00 |   -20.7   -21.7   +1.0   +1.0 | ок                         медиана роли (нет аналога)
+infected.hurt      entity.infected_enderman.hurt      lufs   -16.8   -21.0 |  1.008   1.01   1.00   1.00 |   -21.1   -21.0   -0.0   -0.0 | ок                         ваниль entity.enderman.hurt
+infected.hurt      entity.infected_endermite.hurt     lufs   -16.2   -20.4 |  1.004   1.00   1.00   1.00 |   -20.5   -20.5   -0.0   -0.0 | ок                         ваниль entity.endermite.hurt
+infected.hurt      entity.infected_evoker.hurt        lufs   -17.2   -22.1 |  0.929   0.93   1.00   1.00 |   -21.5   -22.1   +0.6   +0.6 | ок                         ваниль entity.evoker.hurt
+infected.hurt      entity.infected_husk.hurt          lufs   -18.5   -27.0 |  0.620   0.62   0.62   0.62 |   -27.0   -27.0   +0.0   +0.0 | ок                         ваниль entity.husk.hurt +0.2
+infected.hurt      entity.infected_magma_cube.hurt    lufs   -16.2   -27.0 |  0.472   0.47   0.47   0.47 |   -27.0   -27.0   -0.0   -0.0 | ок                         ваниль entity.magma_cube.hurt +0.3
+infected.hurt      entity.infected_phantom.hurt       lufs   -16.2   -23.9 |  0.678   0.68   0.68   0.68 |   -23.9   -23.9   -0.0   -0.0 | ок                         ваниль entity.phantom.hurt
+infected.hurt      entity.infected_pillager.hurt      lufs   -18.4   -17.1 |  1.922   1.92   1.00   1.00 |   -22.7   -21.3   -1.4   -1.4 | ок                         ваниль entity.pillager.hurt
+infected.hurt      entity.infected_ravager.hurt       lufs   -16.6   -16.0 |  1.766   1.77   1.00   1.00 |   -20.9   -19.6   -1.3   -1.3 | ок                         ваниль entity.ravager.hurt -1.7
+infected.hurt      entity.infected_silverfish.hurt    lufs   -15.4   -20.4 |  0.915   0.92   1.00   1.00 |   -19.7   -20.4   +0.8   +0.8 | ок                         ваниль entity.silverfish.hurt
+infected.hurt      entity.infected_slime.hurt         lufs   -17.0   -27.0 |  0.518   0.52   0.52   0.52 |   -27.0   -27.0   +0.0   +0.0 | ок                         ваниль entity.slime.hurt +0.3
+infected.hurt      entity.infected_stray.hurt         lufs   -15.0   -21.7 |  0.765   0.76   1.00   1.00 |   -19.3   -21.7   +2.3   +2.3 | ок                         ваниль entity.stray.hurt
+infected.hurt      entity.infected_vex.hurt           lufs   -15.5   -27.0 |  0.439   0.44   0.44   0.44 |   -27.0   -27.0   -0.0   -0.0 | ок                         ваниль entity.vex.hurt +12.3
+infected.hurt      entity.infected_vindicator.hurt    lufs   -17.5   -21.1 |  1.092   1.09   1.00   1.00 |   -21.9   -21.6   -0.3   -0.3 | ок                         ваниль entity.vindicator.hurt
+infected.hurt      entity.infected_warden.hurt        lufs   -16.3   -16.2 |  1.658   1.66   1.00   1.00 |   -20.6   -19.4   -1.2   -1.2 | ок                         ваниль entity.warden.hurt
+infected.hurt      entity.infected_witch.hurt         lufs   -18.1   -20.9 |  1.184   1.18   1.00   1.00 |   -22.4   -21.9   -0.5   -0.5 | ок                         ваниль entity.witch.hurt
+item.break         item.purification_vial.break       imp     -8.6   -12.4 |  0.649   0.65   0.65   0.65 |   -16.7   -16.7   +0.0   +0.0 | ок                         П: ваниль block.glass.break
+item.fire          item.inoculator.fire               imp     -8.0   -17.0 |  0.355   0.35   0.35   0.35 |   -21.3   -21.3   +0.0   +0.0 | ок                         П: уровень ATTACK
+item.hit           item.bone_scythe.hit               imp    -10.3   -16.2 |  0.505   0.63   0.63   0.63 |   -19.5   -19.5   -0.0   -0.0 | ок                         П: уровень COMBAT_HIT
+item.hit           item.ossified_scythe.hit           imp     -9.7   -16.2 |  0.475   0.47   0.48   0.48 |   -19.5   -19.5   +0.0   +0.0 | ок                         П: уровень COMBAT_HIT
+item.loop          item.purifier.loop                 rms    -22.6   -30.0 |  0.428   0.43   0.43   0.43 |   -33.9   -33.9   -0.0   -0.0 | ок                         П: уровень 6 копий 4.11.0 (в Пакете 1 — одна копия)
+item.swing         item.bone_scythe.swing             imp    -12.7   -20.0 |  0.432   0.54   0.54   0.54 |   -23.9   -23.9   +0.0   +0.0 | ок                         П: ниже ATTACK, выше ALERT
+item.swing         item.ossified_scythe.swing         imp    -13.6   -20.0 |  0.477   0.48   0.48   0.48 |   -23.9   -23.9   +0.0   +0.0 | ок                         П: ниже ATTACK, выше ALERT
+item.use           block.purifier_lamp.ignite         imp    -14.5   -20.0 |  0.532   0.53   0.53   0.53 |   -22.8   -22.8   +0.0   +0.0 | ок                         П: уровень HURT
+item.use           item.purifier.ignite               imp    -13.0   -20.0 |  0.449   0.45   0.45   0.45 |   -23.9   -23.9   +0.0   +0.0 | ок                         П: уровень HURT
+mob.alert          hive.alarm                         imp    -14.2   -23.1 |  0.360   0.33   0.33   0.33 |   -27.4   -27.4   +0.0   +0.0 | ок                         W7
+mob.alert          hive.eye_screech                   imp    -13.3   -23.1 |  0.325   0.32   0.33   0.33 |   -27.4   -27.4   +0.0   +0.0 | ок                         W7
+mob.alert          hive.spawn_alert                   imp    -14.0   -23.1 |  0.351   0.32   0.32   0.32 |   -27.4   -27.4   -0.0   -0.0 | ок                         W7
+mob.attack         hive.spawn_attack                  imp     -9.2   -17.8 |  0.369   0.37   0.35   0.35 |   -22.6   -22.1   -0.5   -0.5 | запас −0.5 дБ              W7; запас под сцена «бой»
+mob.attack         hive.spawn_skeleton_blade          imp    -10.3   -19.1 |  0.360   0.36   0.36   0.36 |   -23.5   -23.5   +0.0   +0.0 | ок                         W14: volume 0.36
+mob.attack         hive.spawn_skeleton_whip           imp    -10.9   -20.2 |  0.340   0.34   0.34   0.34 |   -24.6   -24.6   +0.0   +0.0 | ок                         W14: volume 0.34
+mob.attack_crawl   hive.spawn_creeper_crawl           imp    -13.9   -24.3 |  0.300   0.30   0.30   0.30 |   -28.7   -28.7   +0.0   +0.0 | ок                         W15: volume 0.30
+mob.attack_sac     hive.spawn_creeper_sac             imp    -12.9   -22.8 |  0.320   0.32   0.32   0.32 |   -27.1   -27.1   +0.0   +0.0 | ок                         W15: volume 0.32
+mob.death          hive.spawn_death                   imp     -9.7   -20.3 |  0.296   0.30   0.30   0.30 |   -24.6   -24.6   -0.0   -0.0 | ок                         W7
+mob.hurt           hive.spawn_hurt                    imp    -10.0   -19.7 |  0.328   0.33   0.31   0.31 |   -24.5   -24.0   -0.5   -0.5 | запас −0.5 дБ              W7; запас под сцена «бой»
+mob.hurt_crit      hive.spawn_hurt_critical           rms    -18.5   -24.1 |  0.523   0.52   0.52   0.52 |   -28.4   -28.4   +0.0   +0.0 | ок                         W13: не громче HURT
+mob.idle           hive.spawn_idle                    imp    -20.0   -30.2 |  0.308   0.31   0.31   0.31 |   -34.5   -34.5   -0.0   -0.0 | ок                         W7
+mob.idle_texture   hive.spawn_skeleton_bonecrack      imp    -18.6   -25.4 |  0.460   0.46   0.46   0.46 |   -29.7   -29.7   +0.0   +0.0 | ок                         W14: volume 0.46
+projectile         entity.dart.hit                    imp    -11.0   -15.3 |  0.608   0.61   0.61   0.61 |   -19.6   -19.6   -0.0   -0.0 | ок                         П: ваниль entity.arrow.hit
+projectile         entity.pustule_grenade.throw       imp    -16.0   -15.3 |  1.088   1.09   1.00   1.00 |   -20.4   -20.1   -0.3   -0.3 | ок                         П: ваниль entity.arrow.hit
+spread             hive.spread                        rms    -23.8   -32.3 |  0.376   0.47   0.47   0.47 |   -36.6   -36.6   +0.0   +0.0 | ок                         W9: −31,1…−33,5
+world.event        synapse_shock                      imp    -10.1   -22.0 |  0.253   0.32   0.32   0.32 |   -26.3   -26.3   -0.0   -0.0 | ок                         П: ниже ALERT
+world.loop         block.synapse_node.pulse           rms    -24.7   -30.0 |  0.542   0.54   0.54   0.54 |   -34.3   -34.3   +0.0   +0.0 | ок                         П: между DETAILS и IDLE
+world.loop         digestor_churn                     rms    -17.7   -30.0 |  0.243   0.24   0.24   0.24 |   -34.3   -34.3   +0.0   +0.0 | ок                         П: между DETAILS и IDLE
+world.loop         entity.incubation_cyst.ambient     rms    -21.0   -30.0 |  0.354   0.35   0.35   0.35 |   -34.3   -34.3   -0.0   -0.0 | ок                         П: между DETAILS и IDLE
+world.loop         organic_creak                      rms    -24.0   -30.0 |  0.502   0.50   0.50   0.50 |   -34.3   -34.3   -0.0   -0.0 | ок                         П: между DETAILS и IDLE
+
+=== C. Ванильные якоря (слышимое в своей ситуации) ===
+событие                               n сит.   | LUFS-M impact   dBTP |  слыш.L  слыш.I |   длит
+entity.zombie.ambient                 3 FRONT4 |  -19.1  -17.1   -6.6 |   -23.4   -21.4 |   1.50
+entity.zombie.hurt                    2 FRONT4 |  -18.9  -15.9   -2.9 |   -23.3   -20.2 |   0.97
+entity.zombie.death                   1 FRONT4 |  -18.6  -15.7   -6.2 |   -22.9   -20.0 |   0.75
+entity.skeleton.ambient               3 FRONT4 |  -36.5  -33.8  -16.7 |   -40.8   -38.1 |   0.65
+entity.skeleton.hurt                  4 FRONT4 |  -14.1  -10.2   +1.0 |   -18.4   -14.5 |   0.50
+entity.skeleton.death                 1 FRONT4 |  -12.6  -10.2   +1.2 |   -16.9   -14.6 |   1.50
+entity.creeper.hurt                   4 FRONT4 |  -21.9  -18.9   +0.8 |   -26.2   -23.2 |   0.47
+entity.creeper.death                  1 FRONT4 |  -27.8  -25.6  -11.7 |   -32.1   -29.9 |   1.22
+entity.creeper.primed                 1 FRONT4 |  -23.1  -23.7   -4.5 |   -27.4   -28.0 |   2.83
+entity.spider.ambient                 4 FRONT4 |  -21.3  -22.0   -4.5 |   -25.6   -26.3 |   0.53
+entity.spider.hurt                    4 FRONT4 |  -21.3  -22.0   -4.5 |   -25.6   -26.3 |   0.53
+entity.spider.death                   1 FRONT4 |  -24.7  -26.2   -8.0 |   -29.0   -30.5 |   1.38
+entity.enderman.ambient               5 FRONT4 |  -18.3  -11.6   +0.4 |   -22.6   -15.9 |   0.75
+entity.enderman.hurt                  4 FRONT4 |  -16.7  -11.6   +0.4 |   -21.0   -15.9 |   0.42
+entity.enderman.death                 1 FRONT4 |  -10.2  -10.4   +0.5 |   -14.5   -14.7 |   1.56
+entity.enderman.scream                4 FRONT4 |  -10.2   -9.9   +1.9 |   -14.6   -14.2 |   0.90
+entity.player.hurt                    3 FEET   |  -19.8  -13.0   +1.2 |   -23.8   -17.0 |   0.50
+entity.player.attack.crit             3 FEET   |  -14.7   -6.3   +0.8 |   -21.8   -13.3 |   0.50
+entity.player.attack.strong           6 FEET   |  -17.7   -8.5   +0.8 |   -25.7   -16.5 |   0.20
+entity.player.attack.weak             4 FEET   |  -25.3  -14.9   -1.4 |   -32.4   -22.0 |   0.09
+entity.player.attack.knockback        4 FEET   |  -18.0   -9.9   +0.8 |   -25.0   -17.0 |   0.56
+entity.generic.explode                4 FRONT4 |  -10.2   -6.4   +1.2 |   -12.4    -8.6 |   3.25
+entity.warden.heartbeat               4 FRONT4 |  -16.6   -9.5   -1.1 |   -18.7   -11.6 |   1.27
+entity.warden.ambient                12 FRONT4 |  -19.7  -16.4   -4.6 |   -21.9   -18.6 |   3.45
+entity.warden.roar                    5 FRONT4 |  -13.0  -10.2   -0.3 |   -15.2   -12.4 |   3.31
+entity.warden.sonic_boom              4 FRONT4 |  -11.4   -7.8   -0.9 |   -15.7   -12.1 |   4.00
+entity.warden.step                    4 FRONT4 |  -28.6  -23.7   -7.3 |   -31.1   -26.1 |   1.21
+entity.ravager.roar                   4 FRONT4 |   -7.9   -5.0   +0.1 |   -12.2    -9.3 |   3.75
+entity.wither.spawn                   1 FRONT4 |   -5.5   -5.1   +0.3 |    -9.8    -9.4 |  12.00
+entity.ender_dragon.growl             4 FRONT4 |   -8.0   -4.9   +1.8 |   -12.4    -9.3 |   3.00
+ambient.cave                         19 NONPOS |  -16.9  -13.2   +0.1 |   -18.4   -14.7 |   6.40
+block.conduit.ambient                 1 FRONT4 |  -22.3  -12.7   -4.8 |   -26.7   -17.0 |   4.55
+ambient.underwater.loop               1 NONPOS |  -39.2  -37.6  -25.7 |   -44.5   -42.8 |  27.40
+ambient.underwater.loop.additions     8 NONPOS |  -43.0  -39.5  -21.0 |   -44.5   -41.0 |   2.37
+block.sculk_sensor.clicking           6 FRONT4 |  -18.5  -13.3   -0.5 |   -25.5   -20.3 |   1.26
+block.sculk_shrieker.shriek           5 FRONT4 |  -13.0  -12.3   -1.1 |   -18.7   -18.0 |   6.48
+block.bell.use                        6 FRONT4 |  -27.1  -24.0  -13.5 |   -28.9   -25.8 |   2.49
+block.slime_block.step                5 FRONT4 |  -24.9  -18.2   -0.2 |   -29.2   -22.5 |   0.25
+block.slime_block.break               4 FRONT4 |  -23.0  -15.5   +0.2 |   -27.3   -19.8 |   0.67
+block.moss.step                       6 FRONT4 |  -34.3  -31.5  -11.4 |   -38.6   -35.8 |   0.50
+block.moss.break                      5 FRONT4 |  -34.3  -30.3  -13.4 |   -39.3   -35.3 |   0.58
+block.mud.step                        6 FRONT4 |  -21.7  -15.6   -0.9 |   -32.0   -26.0 |   0.21
+block.mud.break                       6 FRONT4 |  -20.6  -13.8   -0.9 |   -31.0   -24.1 |   0.39
+block.wool.step                       4 FRONT4 |  -31.5  -22.3   -6.9 |   -35.8   -26.6 |   0.20
+block.wool.break                      4 FRONT4 |  -31.5  -22.3   -6.9 |   -35.8   -26.6 |   0.20
+block.grass.step                      6 FRONT4 |  -36.7  -34.7  -17.8 |   -41.0   -39.1 |   0.54
+block.grass.break                     4 FRONT4 |  -21.6  -16.8   -1.5 |   -25.9   -21.2 |   0.50
+block.stone.step                      6 FRONT4 |  -32.7  -22.6   -5.5 |   -37.1   -26.9 |   0.55
+block.stone.break                     4 FRONT4 |  -28.5  -18.6   -2.5 |   -32.8   -22.9 |   0.50
+block.sculk.step                      6 FRONT4 |  -34.3  -30.8   -9.0 |   -38.6   -35.1 |   1.18
+block.sculk.break                    14 FRONT4 |  -31.1  -28.0   -9.0 |   -35.5   -32.3 |   1.47
+block.soul_soil.step                  5 FRONT4 |  -26.9  -20.8   -3.0 |   -31.2   -25.1 |   0.80
+block.honey_block.step                5 FRONT4 |  -25.1  -19.8   -0.1 |   -29.5   -24.2 |   1.03
+block.bone_block.step                 5 FRONT4 |  -30.8  -21.0   -2.4 |   -35.1   -25.4 |   0.55
+block.bone_block.break                5 FRONT4 |  -25.6  -16.2   -0.1 |   -30.8   -21.4 |   0.42
+block.gravel.step                     4 FRONT4 |  -21.0  -14.4   -0.5 |   -25.3   -18.7 |   0.52
+block.gravel.break                    4 FRONT4 |  -23.6  -18.0   -0.6 |   -28.0   -22.4 |   0.50
+block.sand.step                       5 FRONT4 |  -27.2  -22.1   +0.1 |   -31.5   -26.4 |   0.22
+block.wood.step                       6 FRONT4 |  -28.2  -19.4   -2.8 |   -32.5   -23.7 |   0.55
+block.wood.break                      4 FRONT4 |  -28.3  -18.5   -1.9 |   -32.6   -22.8 |   0.50
+block.nether_wart.break               6 FRONT4 |  -34.2  -27.6  -12.4 |   -39.4   -32.8 |   0.45
+block.bamboo.step                     6 FRONT4 |  -27.9  -19.3   -1.5 |   -32.3   -23.7 |   0.30
+block.glass.break                     3 FRONT4 |  -18.1  -12.4   +2.5 |   -22.4   -16.7 |   0.69
+block.glass.place                     4 FRONT4 |  -28.5  -18.6   -2.5 |   -32.8   -22.9 |   0.50
+entity.zombie.step                    5 FRONT4 |  -28.0  -21.6   +0.1 |   -32.3   -25.9 |   1.06
+entity.skeleton.step                  4 FRONT4 |  -23.0  -19.4   -1.2 |   -27.4   -23.7 |   0.50
+entity.spider.step                    4 FRONT4 |  -24.1  -20.6   -0.3 |   -28.4   -24.9 |   0.50
+entity.iron_golem.step                4 FRONT4 |  -29.4  -20.0   -5.8 |   -33.7   -24.4 |   0.50
+entity.item.break                     1 FRONT4 |  -20.4  -15.0   -0.8 |   -24.8   -19.4 |   0.39
+entity.item.pickup                    1 FRONT4 |  -23.8  -14.7   -1.2 |   -28.2   -19.0 |   0.17
+ui.button.click                       1 NONPOS |  -22.8  -20.0   +0.7 |   -24.3   -21.5 |   0.28
+entity.arrow.hit                      4 FRONT4 |  -21.4  -15.3   +2.1 |   -25.7   -19.6 |   0.82
+entity.arrow.hit_player               1 FRONT4 |  -17.8  -13.4   -1.8 |   -22.1   -17.7 |   0.75
+entity.zombie.infect                  1 FRONT4 |  -21.2  -14.3   -2.8 |   -25.5   -18.6 |   2.00
+block.lever.click                     1 FRONT4 |  -26.4  -19.4   -0.1 |   -30.8   -23.8 |   0.28
+block.end_portal.spawn                1 FRONT4 |   -9.1   -9.1   +0.4 |   -13.4   -13.4 |   7.07
+music.creative                        6 NONPOS |  -11.3  -11.5   -3.6 |   -12.8   -13.0 | 372.31
+entity.ghast.hurt                     5 FRONT4 |   -8.9   -7.6   +1.7 |   -13.3   -11.9 |   1.13
+entity.ghast.scream                   1 FRONT4 |   -8.9   -5.2   +0.4 |   -13.2    -9.5 |   0.88
+entity.wither.ambient                 4 FRONT4 |   -9.1   -6.5   +1.7 |   -13.5   -10.8 |   2.00
+entity.vex.hurt                       2 FRONT4 |  -34.9  -28.9  -19.8 |   -39.3   -33.2 |   0.48
+entity.guardian.attack                1 FRONT4 |  -33.9  -33.2  -20.8 |   -38.2   -37.5 |   2.00
+entity.ravager.ambient                8 FRONT4 |  -12.6   -8.4   -0.0 |   -16.9   -12.7 |   1.84
+entity.slime.squish                   4 FRONT4 |  -23.0  -15.5   +0.2 |   -27.3   -19.8 |   0.67
+entity.slime.death                    4 FRONT4 |  -23.0  -15.5   +0.2 |   -27.3   -19.8 |   0.67
+
+шаги и ломание блоков через SoundType (шаг ×0,15 в FEET; ломание ×1,0 в BLOCK):
+   block.slime_block.step       шаг: слыш.I  -38.6  слыш.L  -45.3
+   block.mud.step               шаг: слыш.I  -36.0  слыш.L  -42.1
+   block.gravel.step            шаг: слыш.I  -34.8  слыш.L  -41.4
+   block.honey_block.step       шаг: слыш.I  -40.3  слыш.L  -45.6
+   block.soul_soil.step         шаг: слыш.I  -41.2  слыш.L  -47.3
+   block.wood.step              шаг: слыш.I  -39.8  слыш.L  -48.6
+   block.bamboo.step            шаг: слыш.I  -39.8  слыш.L  -48.4
+   block.bone_block.step        шаг: слыш.I  -41.5  слыш.L  -51.2
+   block.wool.step              шаг: слыш.I  -42.7  слыш.L  -51.9
+   block.stone.step             шаг: слыш.I  -43.0  слыш.L  -53.1
+   block.dripstone_block.step   шаг: слыш.I  -44.1  слыш.L  -52.5
+   block.moss.step              шаг: слыш.I  -51.9  слыш.L  -54.7
+   block.sculk.step             шаг: слыш.I  -51.2  слыш.L  -54.7
+   block.grass.step             шаг: слыш.I  -55.2  слыш.L  -57.1
+   block.glass.break            ломание: слыш.I  -15.2  слыш.L  -20.9
+   block.slime_block.break      ломание: слыш.I  -18.2  слыш.L  -25.8
+   block.gravel.break           ломание: слыш.I  -20.8  слыш.L  -26.4
+   block.grass.break            ломание: слыш.I  -19.6  слыш.L  -24.4
+   block.bone_block.break       ломание: слыш.I  -18.9  слыш.L  -28.3
+   block.wood.break             ломание: слыш.I  -21.2  слыш.L  -31.0
+   block.stone.break            ломание: слыш.I  -21.4  слыш.L  -31.3
+   block.mud.break              ломание: слыш.I  -16.5  слыш.L  -23.4
+   block.moss.break             ломание: слыш.I  -33.1  слыш.L  -37.1
+   block.sculk.break            ломание: слыш.I  -30.7  слыш.L  -33.9
+
+=== D. Заражённые против ванили (слышимая LUFS-M, FRONT4) ===
+  ambient  в игре n=13  Δ к ванили: min  -5.0  медиана  +0.0  max  +2.8
+  ambient  задел  n=17  Δ к ванили: min -10.9  медиана  -2.3  max +12.5
+  hurt     в игре n=16  Δ к ванили: min  -6.7  медиана  -0.0  max +12.3
+  hurt     задел  n=15  Δ к ванили: min  -9.3  медиана  +0.5  max  +4.2
+  death    в игре n=16  Δ к ванили: min  -4.2  медиана  +1.5  max  +4.0
+  death    задел  n=15  Δ к ванили: min  -6.1  медиана  +1.5  max  +6.7
+  attack   в игре n= 5  Δ к ванили: min  -4.9  медиана  -0.0  max  +1.1
+  attack   задел  n= 6  Δ к ванили: min  -8.1  медиана  -1.7  max +19.3
+  всего событий: 132 | в игре: 57 | с аналогом: 103 | сейчас вне ±3 дБ к ванили: 38 | |Δ к ванили| > 6 дБ: 14 | сейчас вне допуска к цели: 17 | цель требует v_json > 1: 59
+  в игре, вне допуска:
+  задел, вне допуска (первые 12):
+     entity.infected_blaze.ambient            слышно  -24.5 → цель  -21.3 ( -3.2)  v_json 0.80 → 1.69  файл +4.6 дБ
+     entity.infected_guardian.ambient         слышно  -25.2 → цель  -33.5 ( +8.3)  v_json 0.80 → 0.31  v_json
+     entity.infected_guardian.attack          слышно  -18.9 → цель  -27.5 ( +8.6)  v_json 1.00 → 0.37  v_json
+     entity.infected_guardian.hurt            слышно  -21.2 → цель  -25.0 ( +3.9)  v_json 1.00 → 0.64  v_json
+     entity.infected_guardian.death           слышно  -17.7 → цель  -22.7 ( +5.0)  v_json 1.00 → 0.56  v_json
+     entity.infected_phantom.ambient          слышно  -24.7 → цель  -28.8 ( +4.1)  v_json 0.80 → 0.50  v_json
+     entity.infected_ghast.death              слышно  -18.5 → цель  -25.0 ( +6.5)  v_json 1.00 → 0.47  v_json
+     entity.infected_wither_skeleton.ambient  слышно  -24.8 → цель  -32.4 ( +7.6)  v_json 0.80 → 0.33  v_json
+     entity.infected_drowned.ambient          слышно  -25.1 → цель  -29.1 ( +4.0)  v_json 0.80 → 0.50  v_json
+     entity.infected_drowned.hurt             слышно  -20.7 → цель  -24.9 ( +4.2)  v_json 1.00 → 0.62  v_json
+     entity.infected_drowned.death            слышно  -17.7 → цель  -22.9 ( +5.2)  v_json 1.00 → 0.55  v_json
+     entity.infected_piglin_brute.hurt        слышно  -22.3 → цель  -25.9 ( +3.6)  v_json 1.00 → 0.66  v_json
+
+=== E. Сводка по ролям ===
+роль               соб | слыш.min медиана     max | цель min цель max | v_json нужно (min…max)
+accent.heart         2 |   -33.2   -32.0   -30.8 |   -25.5   -25.5 | 0.43…1.03
+accent.heart_block   1 |   -30.7   -30.7   -30.7 |   -22.3   -22.3 | 0.38…0.38
+accent.pulse         1 |   -30.3   -30.3   -30.3 |   -35.8   -35.8 | 1.00…1.00
+accent.stinger       1 |   -34.9   -34.9   -34.9 |   -38.0   -38.0 | 0.15…0.15
+accent.zone          3 |   -23.5   -20.3   -17.7 |   -25.6   -22.1 | 0.95…1.01
+bed                  5 |   -39.1   -37.1   -34.4 |   -41.7   -41.7 | 0.28…0.51
+block.break          1 |   -28.2   -28.2   -28.2 |   -19.8   -19.8 | 0.60…0.60
+block.place          2 |   -31.0   -29.4   -27.8 |   -20.2   -20.2 | 0.54…0.66
+block.step           2 |   -39.8   -39.7   -39.7 |   -31.3   -31.3 | 1.01…1.21
+boss.death           1 |   -22.9   -22.9   -22.9 |   -20.1   -20.1 | 0.55…0.55
+boss.fuse            1 |   -24.2   -24.2   -24.2 |   -21.3   -21.3 | 0.63…0.63
+boss.hurt            1 |   -24.3   -24.3   -24.3 |   -22.0   -22.0 | 0.40…0.40
+boss.move            3 |   -34.5   -29.4   -29.2 |   -34.6   -26.0 | 0.25…0.35
+boss.roar            1 |   -21.7   -21.7   -21.7 |   -19.5   -19.5 | 0.42…0.42
+boss.smash           2 |   -25.3   -23.2   -21.1 |   -21.3   -17.3 | 0.55…0.60
+burst                6 |   -26.3   -25.5   -22.5 |   -19.8   -19.8 | 0.38…0.47
+burst.detonate       1 |   -26.6   -26.6   -26.6 |   -18.7   -18.7 | 0.40…0.40
+close                1 |   -27.9   -27.9   -27.9 |   -31.7   -31.7 | 1.37…1.37
+combat.deflect       3 |   -27.7   -27.3   -25.4 |   -19.7   -19.7 | 0.52…0.60
+combat.dismember     1 |   -23.5   -23.5   -23.5 |   -17.8   -17.8 | 0.66…0.66
+combat.hit           1 |   -27.7   -27.7   -27.7 |   -19.5   -19.5 | 0.66…0.66
+combat.hit_deep      1 |   -25.7   -25.7   -25.7 |   -16.3   -16.3 | 0.61…0.61
+combat.stab          1 |   -28.9   -28.9   -28.9 |   -20.3   -20.3 | 0.53…0.53
+detail               5 |   -33.1   -32.1   -30.4 |   -37.1   -37.1 | 0.89…1.41
+hallucination        3 |   -32.6   -28.0   -28.0 |   -29.7   -28.0 | 0.52…1.69
+infected.ambient    33 |   -33.5   -25.1   -18.0 |   -33.5   -18.0 | 0.28…1.98
+infected.attack     33 |   -27.4   -19.3   -17.4 |   -27.5   -17.3 | 0.37…2.18
+infected.death      33 |   -25.0   -18.5   -16.4 |   -25.0   -16.7 | 0.38…1.63
+infected.hurt       33 |   -27.0   -21.2   -19.3 |   -27.0   -19.3 | 0.44…2.12
+item.break           1 |   -21.2   -21.2   -21.2 |   -16.7   -16.7 | 0.65…0.65
+item.fire            1 |   -29.2   -29.2   -29.2 |   -21.3   -21.3 | 0.35…0.35
+item.hit             2 |   -28.3   -27.0   -25.7 |   -19.5   -19.5 | 0.47…0.63
+item.loop            1 |   -31.6   -31.6   -31.6 |   -33.9   -33.9 | 0.43…0.43
+item.swing           2 |   -26.9   -25.5   -24.2 |   -23.9   -23.9 | 0.48…0.54
+item.use             2 |   -24.7   -24.2   -23.6 |   -23.9   -22.8 | 0.45…0.53
+mob.alert            3 |   -31.2   -27.2   -26.8 |   -27.4   -27.4 | 0.32…0.33
+mob.attack           3 |   -29.5   -28.1   -25.9 |   -24.6   -22.1 | 0.34…0.37
+mob.attack_crawl     1 |   -31.5   -31.5   -31.5 |   -28.7   -28.7 | 0.30…0.30
+mob.attack_sac       1 |   -29.8   -29.8   -29.8 |   -27.1   -27.1 | 0.32…0.32
+mob.death            1 |   -28.4   -28.4   -28.4 |   -24.6   -24.6 | 0.30…0.30
+mob.hurt             1 |   -29.7   -29.7   -29.7 |   -24.0   -24.0 | 0.33…0.33
+mob.hurt_crit        1 |   -28.4   -28.4   -28.4 |   -28.4   -28.4 | 0.52…0.52
+mob.idle             1 |   -37.0   -37.0   -37.0 |   -34.5   -34.5 | 0.31…0.31
+mob.idle_texture     1 |   -31.4   -31.4   -31.4 |   -29.7   -29.7 | 0.46…0.46
+projectile           2 |   -24.9   -22.4   -19.9 |   -20.1   -19.6 | 0.61…1.09
+spread               1 |   -34.4   -34.4   -34.4 |   -36.6   -36.6 | 0.47…0.47
+unused               1 |   -21.9   -21.9   -21.9 |       —       — | —
+world.event          1 |   -31.9   -31.9   -31.9 |   -26.3   -26.3 | 0.32…0.32
+world.loop           4 |   -34.9   -32.0   -31.1 |   -34.3   -34.3 | 0.24…0.54
+
+=== F. Копание блока плоти (SoundType.hit = combat.flesh_hit: v 0,25, pitch 0,5, каждые 0,2 с) ===
+   combat/combat_flesh_hit_01.ogg pitch 0,5: длит 0.31 с, impact  -10.7, RMS  -19.4 (pitch 1,0: 0.61 с, impact  -10.7)
+   combat/combat_flesh_hit_02.ogg pitch 0,5: длит 0.40 с, impact  -11.4, RMS  -21.6 (pitch 1,0: 0.80 с, impact  -11.4)
+   combat/combat_flesh_hit_03.ogg pitch 0,5: длит 0.26 с, impact  -15.7, RMS  -24.2 (pitch 1,0: 0.51 с, impact  -15.7)
+
+=== G. Одно событие — разные контексты (слышимое) ===
+   flesh_block_step         v_код 0.15 FEET  : слыш.I  -31.4  слыш.L  -39.8  — игрок на блоке плоти: SoundType ×0,15
+   flesh_block_step         v_код 1.00 FRONT4: слыш.I  -15.3  слыш.L  -23.7  — InfectedSkeletonEntity.java:376 — 1.0F вместо ×0,15
+   heartbeat_loop           v_код 1.00 NONPOS: слыш.I   -9.2  слыш.L  -16.7  — HiveAmbientSoundHandler:366 — forAmbientAddition, 1.0
+   heartbeat_loop           v_код 1.00 FRONT4: слыш.I  -12.1  слыш.L  -19.6  — HeartAmbientTicker:28 — 0,2 + proximity×0,8 (макс. 1,0)
+   heartbeat_loop           v_код 0.75 BEHIND: слыш.I  -16.5  слыш.L  -24.0  — PlayerHallucinationHandler:66 — до 0,75 при config 0,75
+   hive.zone_stinger_deep   v_код 0.65 NONPOS: слыш.I  -20.7  слыш.L  -21.5  — сейчас НЕ играет: клиентский playSound(null, …) немой
+
+=== H. Пофайловые рекомендации для событий вне допуска ===
+событие                            файл                                         v_сейч  v_нов файл+дБ   Δ слыш
+hive.block_break                   block/hive_block_break_01_tear.ogg             0.46   0.46    +0.0     -2.9
+                                   block/hive_block_break_02_pop.ogg              0.41   0.41    +0.0     -3.0
+                                   block/hive_block_break_03_crunch.ogg           0.42   0.42    +0.0     -2.9
+hive.block_place                   block/hive_block_place_01_soft.ogg             0.54   0.54    +0.0     -2.0
+                                   block/hive_block_place_02_dense.ogg            0.55   0.55    +0.0     -2.0
+                                   block/hive_block_place_03_wet.ogg              0.49   0.49    +0.0     -2.1
+block.hive_membrane.step           block/hive_membrane_step_01.ogg                1.00   1.00    +1.7     -1.7
+hive.spawn_creeper_detonate        hive/spawn_creeper_detonate_01.ogg             0.28   0.28    +0.0     -3.0
+                                   hive/spawn_creeper_detonate_02.ogg             0.28   0.28    +0.0     -3.0
+hive.ambient_close                 amb/hive_ambient_close_01.ogg                  1.00   1.00    +2.8     -2.8
+                                   amb/hive_ambient_close_02.ogg                  1.00   1.00    +2.7     -2.7
+combat.armor_deflect               combat/combat_deflect_01_chitin.ogg            0.54   0.54    +0.0     -0.6
+                                   combat/combat_deflect_02_bone.ogg              0.53   0.53    +0.0     -0.4
+                                   combat/combat_deflect_03_metal.ogg             0.60   0.60    +0.0     -0.5
+                                   combat/combat_deflect_04_glance.ogg            0.53   0.53    +0.0     -0.5
+                                   combat/combat_deflect_05_parry.ogg             0.53   0.53    +0.0     -0.4
+combat.dismember                   combat/dismember_01.ogg                        0.51   0.51    +0.0     -2.1
+                                   combat/dismember_02.ogg                        0.60   0.60    +0.0     -2.0
+                                   combat/dismember_03.ogg                        0.60   0.60    +0.0     -2.0
+                                   combat/dismember_04.ogg                        0.48   0.48    +0.0     -2.1
+                                   combat/dismember_05.ogg                        0.43   0.43    +0.0     -2.1
+combat.flesh_hit                   combat/combat_flesh_hit_01.ogg                 0.50   0.50    +0.0     -0.5
+                                   combat/combat_flesh_hit_02.ogg                 0.55   0.55    +0.0     -0.4
+                                   combat/combat_flesh_hit_03.ogg                 0.89   0.89    +0.0     -0.5
+combat.flesh_hit_deep              combat/combat_flesh_hit_deep_01_axe.ogg        0.41   0.41    +0.0     -2.9
+                                   combat/combat_flesh_hit_deep_02_crit.ogg       0.47   0.47    +0.0     -3.0
+                                   combat/combat_flesh_hit_deep_03_blast.ogg      0.41   0.41    +0.0     -3.0
+phantom_whisper                    hallucination/phantom_whisper.ogg              1.00   1.00    +4.6     -2.9
+hive.spawn_attack                  hive/hive_spawn_attack_01.ogg                  0.36   0.36    +0.0     -0.5
+                                   hive/hive_spawn_attack_02.ogg                  0.36   0.36    +0.0     -0.5
+                                   hive/hive_spawn_attack_03.ogg                  0.33   0.33    +0.0     -0.4
+                                   hive/hive_spawn_attack_04.ogg                  0.35   0.35    +0.0     -0.5
+hive.spawn_hurt                    hive/hive_spawn_hurt_01.ogg                    0.34   0.34    +0.0     -0.5
+                                   hive/hive_spawn_hurt_02.ogg                    0.27   0.27    +0.0     -0.6
+                                   hive/hive_spawn_hurt_03.ogg                    0.31   0.31    +0.0     -0.5
+                                   hive/hive_spawn_hurt_04.ogg                    0.32   0.32    +0.0     -0.5
+событий с рекомендацией: 12
+
+=== Гейт Г5: слышимое против цели после предложения, допуск ±3.0 дБ ===
+событий в игре с целевым контрактом: 137 | вне допуска: 0 []
+запас под толпу/сцены применён к событиям: 9 | событий в предложении: 12

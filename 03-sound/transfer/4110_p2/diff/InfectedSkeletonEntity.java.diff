@@ -1,0 +1,42 @@
+--- a/src/main/java/com/carnis/mod/entity/InfectedSkeletonEntity.java
++++ b/src/main/java/com/carnis/mod/entity/InfectedSkeletonEntity.java
+@@ -210,9 +210,20 @@
+         return damaged;
+     }
+ 
++    // Свой голос: набор заражённого зимогоры вместо голоса детёныша. Sound 4.11.0-p2.
+     @Override
+     protected SoundEvent getHurtSound(DamageSource source) {
+-        return ModSounds.HIVE_SPAWN_HURT.get();
++        return HiveVoices.INFECTED_SKELETON.hurt();
++    }
++
++    /**
++     * Свой голос хурта при любом здоровье: критический звук флешборна (HiveEntity) его не подменяет.
++     * Sound 4.11.0-p2.
++     */
++    @Override
++    protected void playHurtSound(DamageSource source) {
++        SoundEvent sound = getHurtSound(source);
++        if (sound != null) playSound(sound, getSoundVolume(), getVoicePitch());
+     }
+ 
+     @Override
+@@ -221,7 +232,7 @@
+             cancelWhipAnimation();
+             entityData.set(BONE_RATTLE_ACTIVE, false);
+             triggerAnim("action", "death");
+-            level().playSound(null, blockPosition(), ModSounds.HIVE_SPAWN_DEATH.get(),
++            level().playSound(null, blockPosition(), HiveVoices.INFECTED_SKELETON.death(),
+                     SoundSource.HOSTILE, 1.0F, 1.0F);
+         }
+         super.die(source);
+@@ -368,7 +379,7 @@
+ 
+     @Override
+     protected SoundEvent getAmbientSound() {
+-        return ModSounds.HIVE_SPAWN_SKELETON_BONECRACK.get();
++        return HiveVoices.INFECTED_SKELETON.ambient();
+     }
+ 
+     @Override
