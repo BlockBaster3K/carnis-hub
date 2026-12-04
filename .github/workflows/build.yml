@@ -957,7 +957,19 @@ jobs:
         shell: bash
         env:
           CARNIS_WINDOWS_SMOKE: '1'
-        run: bash 01-coder/staging/economy-overhaul/tests/run.sh
+        run: |
+          set +e
+          bash 01-coder/staging/economy-overhaul/tests/run.sh > win-smoke.log 2>&1
+          rc=$?
+          cat win-smoke.log
+          if [ "$rc" -ne 0 ]; then
+            while IFS= read -r line; do
+              line=${line//%/%25}
+              line=${line//$'\r'/%0D}
+              echo "::error::$line"
+            done < <(tail -50 win-smoke.log)
+          fi
+          exit "$rc"
 
   staging-check:
     if: ${{ github.ref_name == 'arena/183bee1c-carnis-hub' }}
