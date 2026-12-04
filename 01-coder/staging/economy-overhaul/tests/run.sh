@@ -10,7 +10,7 @@ if [[ -n "${ECJ_JAR:-}" ]]; then
 elif [[ "${CARNIS_WINDOWS_SMOKE:-0}" == "1" ]]; then
   # Windows CreateProcess has a command-length limit; javac reads a native-path argfile.
   for source in "${SOURCES[@]}"; do printf '"%s"\n' "$(cygpath -m "$source")"; done > "$OUT/sources.txt"
-  "${JAVAC:-javac}" --release 17 -d "$(cygpath -m "$OUT")" "@$(cygpath -m "$OUT/sources.txt")"
+  "${JAVAC:-javac}" --release 17 -encoding UTF-8 -d "$(cygpath -m "$OUT")" "@$(cygpath -m "$OUT/sources.txt")"
 else
   "${JAVAC:-javac}" --release 17 -d "$OUT" "${SOURCES[@]}"
 fi
