@@ -1,0 +1,18 @@
+# cmd: python3 tools/volume_double_check.py /tmp/work/p0
+# cwd: /tmp/work/repo_p0p1
+# date: 2026-12-04T12:46:06Z
+Громкость: двойное применение (R24 §4)
+  событий с громкостью в КОДЕ != 1.0: 16
+  событий с volume в JSON != 1.0:      53
+
+  ~ hive.detail_flow: множитель в JSON объявлен спекой — допустим
+
+  ~ hive.spread: множитель в JSON объявлен спекой — допустим
+
+ДВОЙНОЕ ПРИМЕНЕНИЕ (1):
+  ↯ ✗ entity.infected_enderman.ambient
+      код: [1.2] | JSON: [0.8] | итог: 0.960
+      · RiftTeleportGoal.java передаёт 1.200
+
+ИТОГ: ЕСТЬ РАСХОЖДЕНИЯ — 1 событий задают громкость в двух местах
+# exit: 2

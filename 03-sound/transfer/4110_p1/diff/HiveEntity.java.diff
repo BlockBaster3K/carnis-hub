@@ -1,0 +1,30 @@
+--- a/src/main/java/com/carnis/mod/entity/HiveEntity.java
++++ b/src/main/java/com/carnis/mod/entity/HiveEntity.java
+@@ -37,10 +37,13 @@
+         return ModSounds.HIVE_SPAWN_DEATH.get();
+     }
+ 
++    /**
++     * A critical wound REPLACES the regular hurt sound instead of playing over it: the override
++     * returns without calling {@code super.playHurtSound} while the cooldown holds. Sound 4.11.0-p1.
++     */
+     @Override
+-    public boolean hurt(DamageSource source, float amount) {
+-        boolean hurt = super.hurt(source, amount);
+-        if (hurt && !level().isClientSide && isAlive() && getMaxHealth() > 0.0F
++    protected void playHurtSound(DamageSource source) {
++        if (!level().isClientSide && isAlive() && getMaxHealth() > 0.0F
+                 && getHealth() / getMaxHealth() < 0.25F) {
+             long now = System.currentTimeMillis();
+             long last = getPersistentData().getLong(CRITICAL_HURT_COOLDOWN);
+@@ -48,8 +51,9 @@
+                 getPersistentData().putLong(CRITICAL_HURT_COOLDOWN, now);
+                 level().playSound(null, blockPosition(), ModSounds.HIVE_SPAWN_HURT_CRITICAL.get(),
+                         SoundSource.HOSTILE, 1.0F, 1.0F);
++                return;
+             }
+         }
+-        return hurt;
++        super.playHurtSound(source);
+     }
+ }

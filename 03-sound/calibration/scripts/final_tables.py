@@ -136,8 +136,13 @@ BEHIND = {"phantom_footsteps", "phantom_creeper", "phantom_whisper"}
 STEP = {"flesh_block_step", "block.hive_membrane.step"}       # SoundType: шаг ×0,15 (Entity.playStepSound)
 VCODE = {"hive.ambient": 0.45, "hive.ambient_surface": 0.45, "hive.ambient_deep": 0.45, "hive.ambient_core": 0.45,
          "hive.ambient_threshold": 0.45, "hive.ambient_close": 0.2475, "hive.detail_bubbles": 0.30, "hive.detail_creak": 0.30,
-         "hive.detail_flow": 0.30, "hive.detail_membrane": 0.30, "hive.detail_scuttle": 0.30, "hive.pulse": 1.0,
-         "hive.ambient_tonal_stinger": 1.0, "hive.heartbeat": 1.0, "heartbeat_loop": 1.0,
+         "hive.detail_flow": 0.30, "hive.detail_membrane": 0.30, "hive.detail_scuttle": 0.30,
+         # фоновый пульс HiveAmbientSoundHandler: громкость на вызове (событие делят блоки
+         # AbyssalMaw 0,7F / SentinelBeacon 1,1F / BroodLarva 1,1F — их volume в json не трогаем)
+         "hive.pulse": 0.21,
+         # heartbeat_loop: 0,15F на вызове фонового пульса (событие делят сердце-блок и галлюцинации)
+         "heartbeat_loop": 0.15,
+         "hive.ambient_tonal_stinger": 1.0, "hive.heartbeat": 1.0,
          # галлюцинации: CarnisConfig hallucination_sound_volume = 0.75 по умолчанию, максимум стадии
          "phantom_whisper": 0.75, "phantom_footsteps": 0.75, "phantom_creeper": 0.75,
          # ScytheItem: soundVolume из конструктора (BoneScytheItem 0.8F, OssifiedScytheItem 1.0F)
@@ -307,7 +312,7 @@ TARGET = {
     "item.fire": ("imp", -17.0, "П: уровень ATTACK"),
     "item.use": ("imp", -20.0, "П: уровень HURT"),
     "item.break": ("imp", -12.4, "П: ваниль block.glass.break"),
-    "item.loop": ("rms", -30.0, "П: сумма 6 копий"),
+    "item.loop": ("rms", -30.0, "П: уровень 6 копий 4.11.0 (в Пакете 1 — одна копия)"),
     "world.event": ("imp", -22.0, "П: ниже ALERT"),
     "world.loop": ("rms", -30.0, "П: между DETAILS и IDLE"),
 }
@@ -322,6 +327,11 @@ VOL_CONTRACT = {
     "amalgam_step": (0.35, "W17"),
 }
 HALLU_HEARD = -28.0   # слышимая LUFS-M за спиной при hallucination_sound_volume = 0.75
+# Очиститель: в 4.11.0 файл 2,9 с перезапускается каждые 0,5 с (6 копий сразу); в Пакете 1
+# это одна копия 5-секундного файла с перезапуском каждые 4 с. Число копий берётся из длины
+# файла в банке (≥ 4 с → одна копия), если не задано CARNIS_ITEM_LOOP_COPIES.
+ITEM_LOOP_COPIES = float(os.environ.get(
+    "CARNIS_ITEM_LOOP_COPIES", "1" if mmeter.get("item/purifier_loop.ogg", {}).get("duration_s", 0) >= 4.0 else "6"))
 
 # Заражённые: слышимая LUFS-M (FRONT4) = ванильный аналог, зажатый в коридор роли (p10…p90 ванили)
 pairs = {}
@@ -387,12 +397,12 @@ def target_of(ev, m):
                 "level": None, "vol_contract": v, "copies": 1, "used": True}
     if role == "accent.zone":
         return {"role": role, "metric": "rms", "unit": "вход тракта", "tol": 1.0, "why": TARGET[role][2],
-                "level": ZONE_T[ev], "copies": 1, "used": True, "silent": True}
+                "level": ZONE_T[ev], "copies": 1, "used": True}
     if role not in TARGET:
         return {"role": role, "metric": None, "why": "роль без цели"}
     metric, lvl, why = TARGET[role]
     return {"role": role, "metric": metric, "unit": "вход тракта", "tol": 1.0, "why": why, "level": lvl,
-            "copies": 6 if role == "item.loop" else 1, "used": True}
+            "copies": ITEM_LOOP_COPIES if role == "item.loop" else 1, "used": True}
 
 
 def finish(ev, m):
@@ -429,7 +439,7 @@ def finish(ev, m):
     t["file_max_gain_db"] = max(x["file_gain_db"] for x in m["files"])
     if abs(t["delta"]) <= t.get("tol", 1.0):
         t["action"] = "ок"
-    elif t["v_json"] > 1.0:
+    elif t["v_json"] > 10.0 ** (0.1 / 20.0):          # больше 1,0 на 0,1 дБ и выше — нужен подъём файла
         if abs(t["delta"]) <= 3.0:
             t["action"] = "принять ≤3 дБ"
         elif t["delta"] < 0 and m["v_code"] < 1.0:
@@ -445,6 +455,45 @@ def finish(ev, m):
 for ev, m in M.items():
     m["t"] = target_of(ev, m)
     finish(ev, m)
+
+# ── Запас под «толпу» и сцены (Пакета 1) ───────────────────────────────────
+# p1_headroom.py уменьшает volume части событий в пределах окна Г5, чтобы «толпа» k=2
+# и сцены не клиппировали. Итоговые volume лежат в headroom.json (CARNIS_HEADROOM).
+G5_TOL = 3.0
+HEADROOM = os.environ.get("CARNIS_HEADROOM")
+_hr = json.load(open(HEADROOM, encoding="utf-8"))["events"] if HEADROOM else {}
+
+
+def in_proposal(ev, m):
+    """Событие попадает в proposed_volumes.json (и значит, меняется в sounds.json)."""
+    t = m["t"]
+    return (t.get("metric") is not None and t["action"] != "ок"
+            and not (m["role"].startswith("infected.") and not t.get("used")))
+
+
+for ev, m in M.items():
+    t = m["t"]
+    if t.get("metric") is None:
+        continue
+    h = _hr.get(ev)
+    if h:
+        for x in m["files"]:
+            x["v_target"] = x["v_new"]
+            x["v_new"] = h["v_final"][x["file"]]
+            x["file_gain_db"] = 0.0
+        t["headroom_db"] = h["trim_db"]
+        t["why"] = t["why"] + "; запас под " + ", ".join(h["why"])
+        t["action"] = ("запас −%.1f дБ" % h["trim_db"]) if t["action"] == "ок" else \
+            (t["action"] + " + запас −%.1f дБ" % h["trim_db"])
+    # итог: что будет в sounds.json (предложение или текущее значение) и насколько это
+    # отличается от цели по «слышимому» уровню — в среднем по файлам события
+    key = {"imp": "imp", "rms": "rms", "lufs": "lufs_m"}[t["metric"]]
+    extra = 10.0 * math.log10(t.get("copies", 1))
+    vf = [x["v_new"] if in_proposal(ev, m) else x["v"] for x in m["files"]]
+    t["applied"] = in_proposal(ev, m)
+    t["v_json_final"] = gmean(vf)
+    t["delta_final"] = statistics.mean(heard(x[key], v * m["v_code"], m["sit"], extra) - x["h_tgt"]
+                                       for x, v in zip(m["files"], vf))
 
 json.dump({"mod": M, "van": V, "sit": SIT, "corridors": CORR, "medians": MED},
           open(os.path.join(OUT, "heard_all.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -463,7 +512,7 @@ with open(os.path.join(OUT, "heard_events.tsv"), "w", encoding="utf-8") as fh:
     fh.write("\t".join(["source", "event", "role", "used", "n_files", "sit", "v_json", "v_code", "v_eff",
                          "lufs_m", "impact", "rms", "dbtp", "dur_s", "heard_lufs", "heard_impact", "heard_rms",
                          "t_metric", "t_level", "t_need_eff", "t_v_json", "t_heard_now", "t_heard_target",
-                         "t_delta", "t_action", "t_why"]) + "\n")
+                         "t_delta", "t_delta_final", "t_v_json_final", "t_headroom_db", "t_action", "t_why"]) + "\n")
     for src, table in (("mod", M), ("van", V)):
         for ev, m in table.items():
             t = m.get("t") or {}
@@ -473,7 +522,8 @@ with open(os.path.join(OUT, "heard_events.tsv"), "w", encoding="utf-8") as fh:
                 _n(m["lufs_m"], 1), _n(m["imp"], 1), _n(m["rms"], 1), _n(m["tp"], 1), _n(m["dur"], 2),
                 _n(m["h"]["lufs"], 1), _n(m["h"]["imp"], 1), _n(m["h"]["rms"], 1),
                 _s(t.get("metric")), _n(t.get("level"), 1), _n(t.get("need_eff"), 3), _n(t.get("v_json")),
-                _n(t.get("heard_now"), 1), _n(t.get("heard_target"), 1), _n(t.get("delta"), 1),
+                _n(t.get("heard_now"), 1), _n(t.get("heard_target"), 1), _n(t.get("delta"), 1), _n(t.get("delta_final"), 2), _n(t.get("v_json_final"), 3),
+                _n(t.get("headroom_db") or 0.0, 2),
                 _s(t.get("action")), _s(t.get("why"))]) + "\n")
 
 with open(os.path.join(OUT, "heard_files.tsv"), "w", encoding="utf-8") as fh:
@@ -513,17 +563,18 @@ for role in sorted({m["role"] for m in M.values()}):
             m["h"]["lufs"], m["h"]["imp"], m["h"]["rms"], m["dur"]))
 
 print("\n=== B. Цели по ролям → нужный v_json ===")
-print("%-18s %-34s %-4s %7s %7s | %6s %6s %6s | %7s %7s %+6s | %-14s %s" % (
-    "роль", "событие", "метр", "файл", "цель", "v_эфф", "v_json", "v_сейч", "слыш.с", "цель.с", "Δ", "действие", "источник"))
+print("%-18s %-34s %-4s %7s %7s | %6s %6s %6s %6s | %7s %7s %+6s %+6s | %-26s %s" % (
+    "роль", "событие", "метр", "файл", "цель", "v_эфф", "v_json", "v_сейч", "v_итог", "слыш.с", "цель.с", "Δ", "Δ итог",
+    "действие", "источник"))
 rows = sorted(((ev, m, m["t"]) for ev, m in M.items() if m["t"].get("metric") is not None), key=lambda r: (r[2]["role"], r[0]))
 for ev, m, t in rows:
     if m["role"].startswith("infected.") and not t.get("used"):
         continue
     key = {"imp": m["imp"], "rms": m["rms"], "lufs": m["lufs_m"]}[t["metric"]]
     lvl = t["level"] if t.get("level") is not None else (key + db(t["need_eff"]))
-    print("%-18s %-34s %-4s %7.1f %7.1f | %6.3f %6.2f %6.2f | %7.1f %7.1f %+6.1f | %-14s %s" % (
-        t["role"], ev, t["metric"], key, lvl, min(t["need_eff"], 9.9), t["v_json"], m["v_json"],
-        t["heard_now"], t["heard_target"], t["delta"], t["action"], t["why"]))
+    print("%-18s %-34s %-4s %7.1f %7.1f | %6.3f %6.2f %6.2f %6.2f | %7.1f %7.1f %+6.1f %+6.1f | %-26s %s" % (
+        t["role"], ev, t["metric"], key, lvl, min(t["need_eff"], 9.9), t["v_json"], m["v_json"], t["v_json_final"],
+        t["heard_now"], t["heard_target"], t["delta"], t["delta_final"], t["action"], t["why"]))
 
 print("\n=== C. Ванильные якоря (слышимое в своей ситуации) ===")
 print("%-36s %2s %-6s | %6s %6s %6s | %7s %7s | %6s" % ("событие", "n", "сит.", "LUFS-M", "impact", "dBTP", "слыш.L", "слыш.I", "длит"))
@@ -642,12 +693,11 @@ print("\n=== H. Пофайловые рекомендации для событ�
 print("%-34s %-44s %6s %6s %6s %8s" % ("событие", "файл", "v_сейч", "v_нов", "файл+дБ", "Δ слыш"))
 P = {}
 for ev, m, t in rows:
-    if m["role"].startswith("infected.") and not t.get("used"):
-        continue
-    if t["action"] == "ок":
+    if not in_proposal(ev, m):
         continue
     P[ev] = {"role": t["role"], "action": t["action"], "why": t["why"], "v_code": m["v_code"],
-             "files": [{"file": x["file"], "v_now": x["v"], "v_new": round(x["v_new"], 2),
+             "headroom_db": t.get("headroom_db", 0.0),
+             "files": [{"file": x["file"], "v_now": x["v"], "v_new": round(x["v_new"], 3),
                         "file_gain_db": round(x["file_gain_db"], 1), "h_now": round(x["h_now"], 1),
                         "h_tgt": round(x["h_tgt"], 1)} for x in m["files"]]}
     for x in m["files"]:
@@ -656,3 +706,12 @@ for ev, m, t in rows:
             x["file_gain_db"] if x["file_gain_db"] > 0 else 0.0, x["h_now"] - x["h_tgt"]))
 json.dump(P, open(os.path.join(OUT, "proposed_volumes.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("событий с рекомендацией:", len(P))
+
+# ── Гейт Г5 на итоговом sounds.json ────────────────────────────────────────
+_g5 = [(ev, m["t"]) for ev, m in M.items()
+       if m["t"].get("metric") is not None and m["t"].get("used") and abs(m["t"]["delta_final"]) > G5_TOL]
+print("\n=== Гейт Г5: слышимое против цели после предложения, допуск ±%.1f дБ ===" % G5_TOL)
+print("событий в игре с целевым контрактом: %d | вне допуска: %d %s" % (
+    sum(1 for m in M.values() if m["t"].get("metric") is not None and m["t"].get("used")), len(_g5),
+    [ev for ev, _ in _g5]))
+print("запас под толпу/сцены применён к событиям: %d | событий в предложении: %d" % (len(_hr), len(P)))

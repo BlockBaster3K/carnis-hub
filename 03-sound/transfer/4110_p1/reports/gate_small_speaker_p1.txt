@@ -1,0 +1,38 @@
+Гейт «малый динамик»: Δsmall = LUFS-M(max) − уровень после ФВЧ 150 Гц (2-й порядок), дБ
+пакет: /tmp/work/p1
+файлов: 276 | предел: 3.0 дБ | выше предела: 0 | худший: 2.98 дБ (combat/combat_flesh_hit_deep_02_crit.ogg)
+
+Изменённые файлы (было → стало):
+   block/hive_heartbeat.ogg                              7.26 →  0.72  (-6.55)
+   block/synapse_node_pulse_01.ogg                       7.24 →  1.09  (-6.16)
+   hive/hive_spawn_death_02.ogg                          5.98 →  0.26  (-5.71)
+   hive/zone_stinger_release.ogg                         5.72 →  0.56  (-5.15)
+   hive/hive_spawn_death_01.ogg                          5.67 →  2.38  (-3.29)
+   hive/hive_spawn_death_04.ogg                          5.20 →  2.20  (-3.01)
+   hive/zone_stinger_deep.ogg                            5.15 →  0.37  (-4.77)
+   hive/hive_spawn_death_03.ogg                          5.02 →  2.54  (-2.48)
+   hive/amalgam_slam_01.ogg                              4.18 →  1.48  (-2.70)
+   hive/hive_spawn_hurt_critical_01.ogg                  4.09 →  2.62  (-1.47)
+   hive/zone_stinger_intensify.ogg                       4.04 →  2.29  (-1.75)
+   block/digestor_churn.ogg                              3.80 →  1.46  (-2.34)
+   hive/amalgam_slam_02.ogg                              3.68 →  1.75  (-1.93)
+   hive/hive_spawn_attack_01.ogg                         3.61 →  2.78  (-0.83)
+   hive/hive_spawn_attack_03.ogg                         3.60 →  2.68  (-0.92)
+   hive/hive_spawn_attack_02.ogg                         3.55 →  2.72  (-0.83)
+   hive/hive_spawn_attack_04.ogg                         3.54 →  2.71  (-0.83)
+   combat/combat_flesh_hit_deep_01_axe.ogg               3.35 →  2.77  (-0.58)
+   amb/hive_ambient_tonal_stinger.ogg                    3.20 →  2.23  (-0.97)
+   flesh/flesh_block_step_02.ogg                         2.75 →  2.72  (-0.03)
+   hive/hive_spawn_idle_02.ogg                           2.20 →  0.36  (-1.84)
+   flesh/flesh_block_step_01.ogg                         2.12 →  2.12  (+0.01)
+   hive/hive_spawn_idle_04.ogg                           2.06 →  0.35  (-1.71)
+   hive/hive_spawn_idle_01.ogg                           1.90 →  0.62  (-1.28)
+   entity/incubation_cyst_rupture_01.ogg                 1.48 →  1.48  (+0.00)
+   hive/hive_spawn_idle_03.ogg                           1.14 →  0.61  (-0.53)
+   item/purifier_loop.ogg                                0.49 →  0.49  (+0.00)
+   entity/flamethrower_fire.ogg                          0.39 →  0.39  (+0.00)
+   entity/infected_pillager_ambient_01.ogg               0.08 →  0.08  (-0.00)
+   entity/infected_vindicator_ambient_01.ogg             0.06 →  0.06  (+0.00)
+   entity/infected_ravager_ambient_01.ogg                0.06 →  0.06  (-0.00)
+
+изменено файлов: 31 | из них было выше предела: 19 | стало выше предела: 0

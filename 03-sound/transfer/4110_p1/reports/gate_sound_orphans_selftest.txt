@@ -1,0 +1,9 @@
+# cmd: python3 -m unittest tools.sound_orphans_allowlist_test tools.sound_orphans_alias_test
+# cwd: /tmp/work/repo_p0p1
+# date: 2026-12-04T12:46:09Z
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.102s
+
+OK
+# exit: 0

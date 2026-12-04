@@ -21,7 +21,6 @@ import soundlab as S  # noqa: E402
 ROOT = os.environ.get("CARNIS_P0", "/tmp/pkg0/p0src/src/main/resources/assets/carnis")
 DATA = os.environ.get("CARNIS_CALIB_DATA", "/tmp/pkg0")
 OUT = os.environ.get("CARNIS_CALIB_OUT", DATA)
-ROOT = "/tmp/pkg0/p0src/src/main/resources/assets/carnis"
 sj = json.load(open(os.path.join(ROOT, "sounds.json"), encoding="utf-8"))
 calls = {e["event"]: e for e in json.load(open(os.path.join(DATA, "callsites.json"), encoding="utf-8"))["events"]}
 meter = {m["path"].split("assets/carnis/sounds/")[-1][:-4]: m for m in json.load(open(os.path.join(DATA, "p0_meter.json"), encoding="utf-8"))}

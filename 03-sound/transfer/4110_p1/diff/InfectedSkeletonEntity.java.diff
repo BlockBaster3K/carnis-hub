@@ -1,0 +1,12 @@
+--- a/src/main/java/com/carnis/mod/entity/InfectedSkeletonEntity.java
++++ b/src/main/java/com/carnis/mod/entity/InfectedSkeletonEntity.java
+@@ -373,7 +373,8 @@
+ 
+     @Override
+     protected void playStepSound(BlockPos pos, BlockState state) {
+-        level().playSound(null, pos, ModSounds.FLESH_BLOCK_STEP.get(), SoundSource.HOSTILE, 1.0F, 1.0F);
++        // Same step level as the player on flesh (SoundType ×0.15). Sound 4.11.0-p1.
++        level().playSound(null, pos, ModSounds.FLESH_BLOCK_STEP.get(), SoundSource.HOSTILE, 0.15F, 1.0F);
+     }
+ 
+     /** One melee goal handles both close blade strikes and the mid-range whip. */

@@ -1,0 +1,6 @@
+# cmd: python3 tools/manifest_canon_test.py
+# cwd: /tmp/work/repo_p0p1
+# date: 2026-12-04T12:46:07Z
+манифест канона: 03-sound/MANIFEST_canon_144.txt (144 записей), банк: 03-sound/sounds (144 файлов)
+ИТОГ: АКТУАЛЬНО — 144 файлов, все SHA256 сходятся
+# exit: 0

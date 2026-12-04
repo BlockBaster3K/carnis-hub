@@ -1,0 +1,2213 @@
+{
+ "limit_db": 3.0,
+ "files": [
+  {
+   "file": "amb/hive_ambient_01.ogg",
+   "duration_s": 120.0,
+   "lufs_m_max": -16.39,
+   "l_small": -16.54,
+   "delta_small_db": 0.16,
+   "energy_below_150_pct": 32.1
+  },
+  {
+   "file": "amb/hive_ambient_02.ogg",
+   "duration_s": 120.0,
+   "lufs_m_max": -15.02,
+   "l_small": -15.15,
+   "delta_small_db": 0.12,
+   "energy_below_150_pct": 36.9
+  },
+  {
+   "file": "amb/hive_ambient_03.ogg",
+   "duration_s": 120.0,
+   "lufs_m_max": -15.8,
+   "l_small": -16.05,
+   "delta_small_db": 0.26,
+   "energy_below_150_pct": 35.7
+  },
+  {
+   "file": "amb/hive_ambient_close_01.ogg",
+   "duration_s": 120.0,
+   "lufs_m_max": -15.06,
+   "l_small": -15.19,
+   "delta_small_db": 0.13,
+   "energy_below_150_pct": 32.2
+  },
+  {
+   "file": "amb/hive_ambient_close_02.ogg",
+   "duration_s": 120.0,
+   "lufs_m_max": -13.45,
+   "l_small": -13.57,
+   "delta_small_db": 0.12,
+   "energy_below_150_pct": 34.1
+  },
+  {
+   "file": "amb/hive_ambient_tonal_stinger.ogg",
+   "duration_s": 10.0,
+   "lufs_m_max": -16.73,
+   "l_small": -18.96,
+   "delta_small_db": 2.23,
+   "energy_below_150_pct": 52.5
+  },
+  {
+   "file": "amb/hive_pulse_01.ogg",
+   "duration_s": 13.4,
+   "lufs_m_max": -15.02,
+   "l_small": -15.59,
+   "delta_small_db": 0.57,
+   "energy_below_150_pct": 38.4
+  },
+  {
+   "file": "amb/hive_pulse_02.ogg",
+   "duration_s": 13.4,
+   "lufs_m_max": -15.12,
+   "l_small": -15.71,
+   "delta_small_db": 0.59,
+   "energy_below_150_pct": 38.6
+  },
+  {
+   "file": "amb/hive_pulse_03.ogg",
+   "duration_s": 13.4,
+   "lufs_m_max": -15.49,
+   "l_small": -16.18,
+   "delta_small_db": 0.69,
+   "energy_below_150_pct": 40.3
+  },
+  {
+   "file": "block/bone_deflect.ogg",
+   "duration_s": 0.357,
+   "lufs_m_max": -17.65,
+   "l_small": -17.65,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.0
+  },
+  {
+   "file": "block/creeper_rupture.ogg",
+   "duration_s": 0.897,
+   "lufs_m_max": -14.06,
+   "l_small": -14.89,
+   "delta_small_db": 0.83,
+   "energy_below_150_pct": 17.0
+  },
+  {
+   "file": "block/digestor_churn.ogg",
+   "duration_s": 2.3,
+   "lufs_m_max": -18.24,
+   "l_small": -19.71,
+   "delta_small_db": 1.46,
+   "energy_below_150_pct": 36.8
+  },
+  {
+   "file": "block/heart_pulse.ogg",
+   "duration_s": 0.597,
+   "lufs_m_max": -17.84,
+   "l_small": -19.31,
+   "delta_small_db": 1.48,
+   "energy_below_150_pct": 34.0
+  },
+  {
+   "file": "block/heartbeat_loop.ogg",
+   "duration_s": 1.4,
+   "lufs_m_max": -15.24,
+   "l_small": -16.74,
+   "delta_small_db": 1.5,
+   "energy_below_150_pct": 37.8
+  },
+  {
+   "file": "block/hive_alarm.ogg",
+   "duration_s": 1.55,
+   "lufs_m_max": -14.03,
+   "l_small": -14.13,
+   "delta_small_db": 0.1,
+   "energy_below_150_pct": 4.0
+  },
+  {
+   "file": "block/hive_block_break_01_tear.ogg",
+   "duration_s": 0.617,
+   "lufs_m_max": -18.2,
+   "l_small": -18.65,
+   "delta_small_db": 0.45,
+   "energy_below_150_pct": 9.8
+  },
+  {
+   "file": "block/hive_block_break_02_pop.ogg",
+   "duration_s": 0.717,
+   "lufs_m_max": -18.35,
+   "l_small": -18.76,
+   "delta_small_db": 0.41,
+   "energy_below_150_pct": 4.7
+  },
+  {
+   "file": "block/hive_block_break_03_crunch.ogg",
+   "duration_s": 0.747,
+   "lufs_m_max": -17.77,
+   "l_small": -18.35,
+   "delta_small_db": 0.59,
+   "energy_below_150_pct": 15.6
+  },
+  {
+   "file": "block/hive_block_place_01_soft.ogg",
+   "duration_s": 0.297,
+   "lufs_m_max": -22.98,
+   "l_small": -23.39,
+   "delta_small_db": 0.41,
+   "energy_below_150_pct": 2.4
+  },
+  {
+   "file": "block/hive_block_place_02_dense.ogg",
+   "duration_s": 0.337,
+   "lufs_m_max": -22.94,
+   "l_small": -23.47,
+   "delta_small_db": 0.52,
+   "energy_below_150_pct": 1.9
+  },
+  {
+   "file": "block/hive_block_place_03_wet.ogg",
+   "duration_s": 0.257,
+   "lufs_m_max": -22.11,
+   "l_small": -22.53,
+   "delta_small_db": 0.41,
+   "energy_below_150_pct": 2.7
+  },
+  {
+   "file": "block/hive_eye_screech.ogg",
+   "duration_s": 1.9,
+   "lufs_m_max": -12.67,
+   "l_small": -12.69,
+   "delta_small_db": 0.03,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "block/hive_heartbeat.ogg",
+   "duration_s": 2.34,
+   "lufs_m_max": -21.97,
+   "l_small": -22.69,
+   "delta_small_db": 0.72,
+   "energy_below_150_pct": 25.9
+  },
+  {
+   "file": "block/hive_membrane_place_01.ogg",
+   "duration_s": 0.421,
+   "lufs_m_max": -19.65,
+   "l_small": -21.12,
+   "delta_small_db": 1.47,
+   "energy_below_150_pct": 40.4
+  },
+  {
+   "file": "block/hive_membrane_step_01.ogg",
+   "duration_s": 0.517,
+   "lufs_m_max": -19.31,
+   "l_small": -20.8,
+   "delta_small_db": 1.49,
+   "energy_below_150_pct": 40.2
+  },
+  {
+   "file": "block/pustule_burst.ogg",
+   "duration_s": 0.797,
+   "lufs_m_max": -13.61,
+   "l_small": -13.65,
+   "delta_small_db": 0.03,
+   "energy_below_150_pct": 0.2
+  },
+  {
+   "file": "block/synapse_node_pulse_01.ogg",
+   "duration_s": 1.54,
+   "lufs_m_max": -21.92,
+   "l_small": -23.01,
+   "delta_small_db": 1.09,
+   "energy_below_150_pct": 32.5
+  },
+  {
+   "file": "block/synapse_rupture.ogg",
+   "duration_s": 0.697,
+   "lufs_m_max": -14.07,
+   "l_small": -14.08,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.0
+  },
+  {
+   "file": "block/synapse_shock.ogg",
+   "duration_s": 0.551,
+   "lufs_m_max": -15.58,
+   "l_small": -15.79,
+   "delta_small_db": 0.21,
+   "energy_below_150_pct": 5.8
+  },
+  {
+   "file": "combat/bone_scythe_hit_01.ogg",
+   "duration_s": 0.337,
+   "lufs_m_max": -19.01,
+   "l_small": -19.02,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "combat/bone_scythe_swing_01.ogg",
+   "duration_s": 0.437,
+   "lufs_m_max": -15.65,
+   "l_small": -15.65,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.0
+  },
+  {
+   "file": "combat/combat_deflect_01_chitin.ogg",
+   "duration_s": 0.337,
+   "lufs_m_max": -19.66,
+   "l_small": -19.68,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.2
+  },
+  {
+   "file": "combat/combat_deflect_02_bone.ogg",
+   "duration_s": 0.377,
+   "lufs_m_max": -18.54,
+   "l_small": -18.54,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "combat/combat_deflect_03_metal.ogg",
+   "duration_s": 0.297,
+   "lufs_m_max": -19.02,
+   "l_small": -19.03,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.2
+  },
+  {
+   "file": "combat/combat_deflect_04_glance.ogg",
+   "duration_s": 0.457,
+   "lufs_m_max": -19.23,
+   "l_small": -19.23,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "combat/combat_deflect_05_parry.ogg",
+   "duration_s": 0.397,
+   "lufs_m_max": -18.92,
+   "l_small": -18.95,
+   "delta_small_db": 0.03,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "combat/combat_flesh_hit_01.ogg",
+   "duration_s": 0.611,
+   "lufs_m_max": -18.26,
+   "l_small": -18.55,
+   "delta_small_db": 0.29,
+   "energy_below_150_pct": 1.2
+  },
+  {
+   "file": "combat/combat_flesh_hit_02.ogg",
+   "duration_s": 0.797,
+   "lufs_m_max": -19.27,
+   "l_small": -19.58,
+   "delta_small_db": 0.32,
+   "energy_below_150_pct": 4.2
+  },
+  {
+   "file": "combat/combat_flesh_hit_03.ogg",
+   "duration_s": 0.511,
+   "lufs_m_max": -23.45,
+   "l_small": -23.57,
+   "delta_small_db": 0.12,
+   "energy_below_150_pct": 3.1
+  },
+  {
+   "file": "combat/combat_flesh_hit_deep_01_axe.ogg",
+   "duration_s": 1.05,
+   "lufs_m_max": -14.86,
+   "l_small": -17.63,
+   "delta_small_db": 2.77,
+   "energy_below_150_pct": 50.5
+  },
+  {
+   "file": "combat/combat_flesh_hit_deep_02_crit.ogg",
+   "duration_s": 0.877,
+   "lufs_m_max": -16.68,
+   "l_small": -19.66,
+   "delta_small_db": 2.98,
+   "energy_below_150_pct": 53.4
+  },
+  {
+   "file": "combat/combat_flesh_hit_deep_03_blast.ogg",
+   "duration_s": 1.18,
+   "lufs_m_max": -13.51,
+   "l_small": -15.99,
+   "delta_small_db": 2.48,
+   "energy_below_150_pct": 32.6
+  },
+  {
+   "file": "combat/combat_stab_01_bone.ogg",
+   "duration_s": 0.377,
+   "lufs_m_max": -19.04,
+   "l_small": -19.25,
+   "delta_small_db": 0.21,
+   "energy_below_150_pct": 22.5
+  },
+  {
+   "file": "combat/combat_stab_02_chitin.ogg",
+   "duration_s": 0.277,
+   "lufs_m_max": -20.83,
+   "l_small": -22.51,
+   "delta_small_db": 1.68,
+   "energy_below_150_pct": 32.1
+  },
+  {
+   "file": "combat/combat_stab_03_shield.ogg",
+   "duration_s": 0.337,
+   "lufs_m_max": -20.22,
+   "l_small": -21.34,
+   "delta_small_db": 1.12,
+   "energy_below_150_pct": 23.6
+  },
+  {
+   "file": "combat/dismember_01.ogg",
+   "duration_s": 1.28,
+   "lufs_m_max": -13.64,
+   "l_small": -13.81,
+   "delta_small_db": 0.17,
+   "energy_below_150_pct": 2.7
+  },
+  {
+   "file": "combat/dismember_02.ogg",
+   "duration_s": 1.14,
+   "lufs_m_max": -15.53,
+   "l_small": -15.73,
+   "delta_small_db": 0.2,
+   "energy_below_150_pct": 3.1
+  },
+  {
+   "file": "combat/dismember_03.ogg",
+   "duration_s": 1.42,
+   "lufs_m_max": -15.87,
+   "l_small": -16.09,
+   "delta_small_db": 0.22,
+   "energy_below_150_pct": 3.6
+  },
+  {
+   "file": "combat/dismember_04.ogg",
+   "duration_s": 0.937,
+   "lufs_m_max": -14.14,
+   "l_small": -14.35,
+   "delta_small_db": 0.21,
+   "energy_below_150_pct": 3.4
+  },
+  {
+   "file": "combat/dismember_05.ogg",
+   "duration_s": 1.36,
+   "lufs_m_max": -13.17,
+   "l_small": -13.37,
+   "delta_small_db": 0.2,
+   "energy_below_150_pct": 3.2
+  },
+  {
+   "file": "combat/ossified_scythe_hit_01.ogg",
+   "duration_s": 0.597,
+   "lufs_m_max": -15.9,
+   "l_small": -16.14,
+   "delta_small_db": 0.24,
+   "energy_below_150_pct": 4.9
+  },
+  {
+   "file": "combat/ossified_scythe_swing_01.ogg",
+   "duration_s": 0.717,
+   "lufs_m_max": -13.84,
+   "l_small": -13.84,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.0
+  },
+  {
+   "file": "entity/acid_splash.ogg",
+   "duration_s": 0.697,
+   "lufs_m_max": -11.39,
+   "l_small": -11.39,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.0
+  },
+  {
+   "file": "entity/amalgamation_fuse.ogg",
+   "duration_s": 2.2,
+   "lufs_m_max": -15.93,
+   "l_small": -17.0,
+   "delta_small_db": 1.07,
+   "energy_below_150_pct": 23.6
+  },
+  {
+   "file": "entity/flamethrower_fire.ogg",
+   "duration_s": 1.64,
+   "lufs_m_max": -17.54,
+   "l_small": -17.93,
+   "delta_small_db": 0.39,
+   "energy_below_150_pct": 12.4
+  },
+  {
+   "file": "entity/flesh_amalgam_ambient.ogg",
+   "duration_s": 2.3,
+   "lufs_m_max": -19.79,
+   "l_small": -20.2,
+   "delta_small_db": 0.41,
+   "energy_below_150_pct": 5.4
+  },
+  {
+   "file": "entity/flesh_amalgam_death_01.ogg",
+   "duration_s": 2.6,
+   "lufs_m_max": -13.38,
+   "l_small": -14.99,
+   "delta_small_db": 1.61,
+   "energy_below_150_pct": 35.2
+  },
+  {
+   "file": "entity/flesh_amalgam_hurt_01.ogg",
+   "duration_s": 1.15,
+   "lufs_m_max": -11.97,
+   "l_small": -12.38,
+   "delta_small_db": 0.4,
+   "energy_below_150_pct": 8.0
+  },
+  {
+   "file": "entity/flesh_amalgam_roar_01.ogg",
+   "duration_s": 1.85,
+   "lufs_m_max": -11.09,
+   "l_small": -12.01,
+   "delta_small_db": 0.93,
+   "energy_below_150_pct": 15.3
+  },
+  {
+   "file": "entity/flesh_amalgam_roar_02.ogg",
+   "duration_s": 1.05,
+   "lufs_m_max": -11.66,
+   "l_small": -12.6,
+   "delta_small_db": 0.94,
+   "energy_below_150_pct": 16.2
+  },
+  {
+   "file": "entity/flesh_amalgam_smash_01.ogg",
+   "duration_s": 2.6,
+   "lufs_m_max": -12.27,
+   "l_small": -13.45,
+   "delta_small_db": 1.18,
+   "energy_below_150_pct": 43.5
+  },
+  {
+   "file": "entity/flesh_amalgam_smash_02.ogg",
+   "duration_s": 1.9,
+   "lufs_m_max": -12.44,
+   "l_small": -13.72,
+   "delta_small_db": 1.28,
+   "energy_below_150_pct": 43.1
+  },
+  {
+   "file": "entity/flesh_amalgam_step_01.ogg",
+   "duration_s": 1.15,
+   "lufs_m_max": -15.49,
+   "l_small": -16.48,
+   "delta_small_db": 0.99,
+   "energy_below_150_pct": 23.3
+  },
+  {
+   "file": "entity/flesh_amalgam_step_02.ogg",
+   "duration_s": 0.817,
+   "lufs_m_max": -16.36,
+   "l_small": -17.79,
+   "delta_small_db": 1.43,
+   "energy_below_150_pct": 39.5
+  },
+  {
+   "file": "entity/incubation_cyst_ambient_01.ogg",
+   "duration_s": 2.3,
+   "lufs_m_max": -19.1,
+   "l_small": -20.61,
+   "delta_small_db": 1.51,
+   "energy_below_150_pct": 43.7
+  },
+  {
+   "file": "entity/incubation_cyst_rupture_01.ogg",
+   "duration_s": 0.872,
+   "lufs_m_max": -14.88,
+   "l_small": -16.36,
+   "delta_small_db": 1.48,
+   "energy_below_150_pct": 36.7
+  },
+  {
+   "file": "entity/infected_blaze_ambient_01.ogg",
+   "duration_s": 3.159,
+   "lufs_m_max": -18.23,
+   "l_small": -18.23,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.0
+  },
+  {
+   "file": "entity/infected_blaze_attack_01.ogg",
+   "duration_s": 0.817,
+   "lufs_m_max": -13.36,
+   "l_small": -13.37,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.0
+  },
+  {
+   "file": "entity/infected_blaze_death_01.ogg",
+   "duration_s": 1.563,
+   "lufs_m_max": -12.51,
+   "l_small": -12.51,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.0
+  },
+  {
+   "file": "entity/infected_blaze_hurt_01.ogg",
+   "duration_s": 0.473,
+   "lufs_m_max": -15.67,
+   "l_small": -15.67,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.0
+  },
+  {
+   "file": "entity/infected_bogged_ambient_01.ogg",
+   "duration_s": 2.717,
+   "lufs_m_max": -18.66,
+   "l_small": -18.67,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.5
+  },
+  {
+   "file": "entity/infected_bogged_attack_01.ogg",
+   "duration_s": 0.843,
+   "lufs_m_max": -13.47,
+   "l_small": -13.49,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.7
+  },
+  {
+   "file": "entity/infected_bogged_death_01.ogg",
+   "duration_s": 1.952,
+   "lufs_m_max": -14.26,
+   "l_small": -14.27,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 1.2
+  },
+  {
+   "file": "entity/infected_bogged_hurt_01.ogg",
+   "duration_s": 0.434,
+   "lufs_m_max": -16.41,
+   "l_small": -16.43,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.5
+  },
+  {
+   "file": "entity/infected_breeze_ambient_01.ogg",
+   "duration_s": 3.001,
+   "lufs_m_max": -18.18,
+   "l_small": -18.19,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.6
+  },
+  {
+   "file": "entity/infected_breeze_attack_01.ogg",
+   "duration_s": 0.837,
+   "lufs_m_max": -13.31,
+   "l_small": -13.33,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.9
+  },
+  {
+   "file": "entity/infected_breeze_death_01.ogg",
+   "duration_s": 2.023,
+   "lufs_m_max": -12.79,
+   "l_small": -12.81,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 1.0
+  },
+  {
+   "file": "entity/infected_breeze_hurt_01.ogg",
+   "duration_s": 0.409,
+   "lufs_m_max": -16.26,
+   "l_small": -16.27,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.7
+  },
+  {
+   "file": "entity/infected_cave_spider_ambient_01.ogg",
+   "duration_s": 3.091,
+   "lufs_m_max": -17.99,
+   "l_small": -17.99,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.5
+  },
+  {
+   "file": "entity/infected_cave_spider_attack_01.ogg",
+   "duration_s": 0.714,
+   "lufs_m_max": -13.7,
+   "l_small": -13.71,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.5
+  },
+  {
+   "file": "entity/infected_cave_spider_death_01.ogg",
+   "duration_s": 1.592,
+   "lufs_m_max": -12.38,
+   "l_small": -12.39,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.6
+  },
+  {
+   "file": "entity/infected_cave_spider_hurt_01.ogg",
+   "duration_s": 0.47,
+   "lufs_m_max": -15.53,
+   "l_small": -15.53,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.5
+  },
+  {
+   "file": "entity/infected_creaking_ambient_01.ogg",
+   "duration_s": 2.765,
+   "lufs_m_max": -19.23,
+   "l_small": -19.25,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.2
+  },
+  {
+   "file": "entity/infected_creaking_attack_01.ogg",
+   "duration_s": 0.586,
+   "lufs_m_max": -15.74,
+   "l_small": -15.77,
+   "delta_small_db": 0.03,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "entity/infected_creaking_death_01.ogg",
+   "duration_s": 1.507,
+   "lufs_m_max": -14.83,
+   "l_small": -14.86,
+   "delta_small_db": 0.04,
+   "energy_below_150_pct": 0.5
+  },
+  {
+   "file": "entity/infected_creaking_hurt_01.ogg",
+   "duration_s": 0.518,
+   "lufs_m_max": -16.35,
+   "l_small": -16.38,
+   "delta_small_db": 0.03,
+   "energy_below_150_pct": 0.3
+  },
+  {
+   "file": "entity/infected_drowned_ambient_01.ogg",
+   "duration_s": 2.556,
+   "lufs_m_max": -18.79,
+   "l_small": -18.82,
+   "delta_small_db": 0.03,
+   "energy_below_150_pct": 0.6
+  },
+  {
+   "file": "entity/infected_drowned_attack_01.ogg",
+   "duration_s": 0.684,
+   "lufs_m_max": -14.97,
+   "l_small": -14.99,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.7
+  },
+  {
+   "file": "entity/infected_drowned_death_01.ogg",
+   "duration_s": 1.881,
+   "lufs_m_max": -13.35,
+   "l_small": -13.37,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 1.1
+  },
+  {
+   "file": "entity/infected_drowned_hurt_01.ogg",
+   "duration_s": 0.492,
+   "lufs_m_max": -16.37,
+   "l_small": -16.4,
+   "delta_small_db": 0.03,
+   "energy_below_150_pct": 1.0
+  },
+  {
+   "file": "entity/infected_elder_guardian_ambient_01.ogg",
+   "duration_s": 2.621,
+   "lufs_m_max": -18.8,
+   "l_small": -18.81,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.4
+  },
+  {
+   "file": "entity/infected_elder_guardian_attack_01.ogg",
+   "duration_s": 0.846,
+   "lufs_m_max": -13.91,
+   "l_small": -13.93,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.4
+  },
+  {
+   "file": "entity/infected_elder_guardian_death_01.ogg",
+   "duration_s": 1.501,
+   "lufs_m_max": -14.41,
+   "l_small": -14.43,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.6
+  },
+  {
+   "file": "entity/infected_elder_guardian_hurt_01.ogg",
+   "duration_s": 0.527,
+   "lufs_m_max": -16.12,
+   "l_small": -16.14,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.2
+  },
+  {
+   "file": "entity/infected_enderman_ambient_01.ogg",
+   "duration_s": 3.157,
+   "lufs_m_max": -19.87,
+   "l_small": -20.23,
+   "delta_small_db": 0.36,
+   "energy_below_150_pct": 12.0
+  },
+  {
+   "file": "entity/infected_enderman_attack_01.ogg",
+   "duration_s": 0.788,
+   "lufs_m_max": -15.18,
+   "l_small": -15.26,
+   "delta_small_db": 0.08,
+   "energy_below_150_pct": 3.0
+  },
+  {
+   "file": "entity/infected_enderman_death_01.ogg",
+   "duration_s": 1.558,
+   "lufs_m_max": -14.4,
+   "l_small": -14.58,
+   "delta_small_db": 0.18,
+   "energy_below_150_pct": 7.0
+  },
+  {
+   "file": "entity/infected_enderman_hurt_01.ogg",
+   "duration_s": 0.521,
+   "lufs_m_max": -16.75,
+   "l_small": -16.8,
+   "delta_small_db": 0.05,
+   "energy_below_150_pct": 1.0
+  },
+  {
+   "file": "entity/infected_endermite_ambient_01.ogg",
+   "duration_s": 2.641,
+   "lufs_m_max": -18.18,
+   "l_small": -18.19,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.5
+  },
+  {
+   "file": "entity/infected_endermite_attack_01.ogg",
+   "duration_s": 0.821,
+   "lufs_m_max": -13.06,
+   "l_small": -13.07,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.5
+  },
+  {
+   "file": "entity/infected_endermite_death_01.ogg",
+   "duration_s": 1.525,
+   "lufs_m_max": -12.61,
+   "l_small": -12.61,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.9
+  },
+  {
+   "file": "entity/infected_endermite_hurt_01.ogg",
+   "duration_s": 0.403,
+   "lufs_m_max": -16.15,
+   "l_small": -16.16,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.5
+  },
+  {
+   "file": "entity/infected_evoker_ambient_01.ogg",
+   "duration_s": 2.813,
+   "lufs_m_max": -19.65,
+   "l_small": -19.66,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.2
+  },
+  {
+   "file": "entity/infected_evoker_attack_01.ogg",
+   "duration_s": 0.592,
+   "lufs_m_max": -16.2,
+   "l_small": -16.21,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.2
+  },
+  {
+   "file": "entity/infected_evoker_death_01.ogg",
+   "duration_s": 1.791,
+   "lufs_m_max": -13.6,
+   "l_small": -13.62,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.5
+  },
+  {
+   "file": "entity/infected_evoker_hurt_01.ogg",
+   "duration_s": 0.483,
+   "lufs_m_max": -17.17,
+   "l_small": -17.19,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.2
+  },
+  {
+   "file": "entity/infected_ghast_ambient_01.ogg",
+   "duration_s": 2.513,
+   "lufs_m_max": -21.02,
+   "l_small": -21.87,
+   "delta_small_db": 0.84,
+   "energy_below_150_pct": 28.3
+  },
+  {
+   "file": "entity/infected_ghast_attack_01.ogg",
+   "duration_s": 0.637,
+   "lufs_m_max": -16.96,
+   "l_small": -17.8,
+   "delta_small_db": 0.84,
+   "energy_below_150_pct": 28.8
+  },
+  {
+   "file": "entity/infected_ghast_death_01.ogg",
+   "duration_s": 2.078,
+   "lufs_m_max": -14.16,
+   "l_small": -14.84,
+   "delta_small_db": 0.68,
+   "energy_below_150_pct": 12.1
+  },
+  {
+   "file": "entity/infected_ghast_hurt_01.ogg",
+   "duration_s": 0.47,
+   "lufs_m_max": -18.21,
+   "l_small": -18.98,
+   "delta_small_db": 0.77,
+   "energy_below_150_pct": 27.4
+  },
+  {
+   "file": "entity/infected_guardian_ambient_01.ogg",
+   "duration_s": 2.383,
+   "lufs_m_max": -18.99,
+   "l_small": -19.01,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.5
+  },
+  {
+   "file": "entity/infected_guardian_attack_01.ogg",
+   "duration_s": 0.785,
+   "lufs_m_max": -14.57,
+   "l_small": -14.59,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.3
+  },
+  {
+   "file": "entity/infected_guardian_death_01.ogg",
+   "duration_s": 2.014,
+   "lufs_m_max": -13.43,
+   "l_small": -13.45,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 1.0
+  },
+  {
+   "file": "entity/infected_guardian_hurt_01.ogg",
+   "duration_s": 0.448,
+   "lufs_m_max": -16.84,
+   "l_small": -16.87,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.3
+  },
+  {
+   "file": "entity/infected_hoglin_ambient_01.ogg",
+   "duration_s": 3.012,
+   "lufs_m_max": -19.02,
+   "l_small": -19.08,
+   "delta_small_db": 0.06,
+   "energy_below_150_pct": 1.9
+  },
+  {
+   "file": "entity/infected_hoglin_attack_01.ogg",
+   "duration_s": 0.604,
+   "lufs_m_max": -15.55,
+   "l_small": -15.62,
+   "delta_small_db": 0.07,
+   "energy_below_150_pct": 2.1
+  },
+  {
+   "file": "entity/infected_hoglin_death_01.ogg",
+   "duration_s": 1.935,
+   "lufs_m_max": -14.33,
+   "l_small": -14.39,
+   "delta_small_db": 0.06,
+   "energy_below_150_pct": 2.0
+  },
+  {
+   "file": "entity/infected_hoglin_hurt_01.ogg",
+   "duration_s": 0.535,
+   "lufs_m_max": -16.18,
+   "l_small": -16.29,
+   "delta_small_db": 0.11,
+   "energy_below_150_pct": 1.2
+  },
+  {
+   "file": "entity/infected_husk_ambient_01.ogg",
+   "duration_s": 2.622,
+   "lufs_m_max": -20.69,
+   "l_small": -20.79,
+   "delta_small_db": 0.11,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "entity/infected_husk_attack_01.ogg",
+   "duration_s": 0.84,
+   "lufs_m_max": -15.53,
+   "l_small": -15.64,
+   "delta_small_db": 0.11,
+   "energy_below_150_pct": 0.0
+  },
+  {
+   "file": "entity/infected_husk_death_01.ogg",
+   "duration_s": 1.955,
+   "lufs_m_max": -14.26,
+   "l_small": -14.37,
+   "delta_small_db": 0.11,
+   "energy_below_150_pct": 0.3
+  },
+  {
+   "file": "entity/infected_husk_hurt_01.ogg",
+   "duration_s": 0.418,
+   "lufs_m_max": -18.52,
+   "l_small": -18.63,
+   "delta_small_db": 0.11,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "entity/infected_illusioner_ambient_01.ogg",
+   "duration_s": 2.56,
+   "lufs_m_max": -19.87,
+   "l_small": -19.89,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.5
+  },
+  {
+   "file": "entity/infected_illusioner_attack_01.ogg",
+   "duration_s": 0.781,
+   "lufs_m_max": -15.0,
+   "l_small": -15.03,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.5
+  },
+  {
+   "file": "entity/infected_illusioner_death_01.ogg",
+   "duration_s": 2.068,
+   "lufs_m_max": -13.3,
+   "l_small": -13.32,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.7
+  },
+  {
+   "file": "entity/infected_illusioner_hurt_01.ogg",
+   "duration_s": 0.489,
+   "lufs_m_max": -17.25,
+   "l_small": -17.27,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.5
+  },
+  {
+   "file": "entity/infected_magma_cube_ambient_01.ogg",
+   "duration_s": 2.457,
+   "lufs_m_max": -18.77,
+   "l_small": -18.86,
+   "delta_small_db": 0.08,
+   "energy_below_150_pct": 4.8
+  },
+  {
+   "file": "entity/infected_magma_cube_attack_01.ogg",
+   "duration_s": 0.643,
+   "lufs_m_max": -14.7,
+   "l_small": -14.76,
+   "delta_small_db": 0.06,
+   "energy_below_150_pct": 2.5
+  },
+  {
+   "file": "entity/infected_magma_cube_death_01.ogg",
+   "duration_s": 1.782,
+   "lufs_m_max": -13.47,
+   "l_small": -13.57,
+   "delta_small_db": 0.1,
+   "energy_below_150_pct": 3.3
+  },
+  {
+   "file": "entity/infected_magma_cube_hurt_01.ogg",
+   "duration_s": 0.48,
+   "lufs_m_max": -16.16,
+   "l_small": -16.3,
+   "delta_small_db": 0.14,
+   "energy_below_150_pct": 3.3
+  },
+  {
+   "file": "entity/infected_phantom_ambient_01.ogg",
+   "duration_s": 2.403,
+   "lufs_m_max": -18.45,
+   "l_small": -18.48,
+   "delta_small_db": 0.03,
+   "energy_below_150_pct": 2.1
+  },
+  {
+   "file": "entity/infected_phantom_attack_01.ogg",
+   "duration_s": 0.802,
+   "lufs_m_max": -13.45,
+   "l_small": -13.47,
+   "delta_small_db": 0.03,
+   "energy_below_150_pct": 2.5
+  },
+  {
+   "file": "entity/infected_phantom_death_01.ogg",
+   "duration_s": 1.787,
+   "lufs_m_max": -13.17,
+   "l_small": -13.2,
+   "delta_small_db": 0.03,
+   "energy_below_150_pct": 1.8
+  },
+  {
+   "file": "entity/infected_phantom_hurt_01.ogg",
+   "duration_s": 0.451,
+   "lufs_m_max": -16.2,
+   "l_small": -16.22,
+   "delta_small_db": 0.03,
+   "energy_below_150_pct": 2.4
+  },
+  {
+   "file": "entity/infected_piglin_ambient_01.ogg",
+   "duration_s": 3.021,
+   "lufs_m_max": -20.52,
+   "l_small": -20.59,
+   "delta_small_db": 0.06,
+   "energy_below_150_pct": 0.4
+  },
+  {
+   "file": "entity/infected_piglin_attack_01.ogg",
+   "duration_s": 0.666,
+   "lufs_m_max": -16.51,
+   "l_small": -16.57,
+   "delta_small_db": 0.06,
+   "energy_below_150_pct": 0.5
+  },
+  {
+   "file": "entity/infected_piglin_brute_ambient_01.ogg",
+   "duration_s": 2.339,
+   "lufs_m_max": -20.69,
+   "l_small": -20.78,
+   "delta_small_db": 0.1,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "entity/infected_piglin_brute_attack_01.ogg",
+   "duration_s": 0.591,
+   "lufs_m_max": -17.08,
+   "l_small": -17.17,
+   "delta_small_db": 0.09,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "entity/infected_piglin_brute_death_01.ogg",
+   "duration_s": 1.718,
+   "lufs_m_max": -14.85,
+   "l_small": -14.94,
+   "delta_small_db": 0.09,
+   "energy_below_150_pct": 0.3
+  },
+  {
+   "file": "entity/infected_piglin_brute_hurt_01.ogg",
+   "duration_s": 0.473,
+   "lufs_m_max": -17.94,
+   "l_small": -18.04,
+   "delta_small_db": 0.1,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "entity/infected_piglin_death_01.ogg",
+   "duration_s": 1.721,
+   "lufs_m_max": -14.79,
+   "l_small": -14.85,
+   "delta_small_db": 0.06,
+   "energy_below_150_pct": 0.7
+  },
+  {
+   "file": "entity/infected_piglin_hurt_01.ogg",
+   "duration_s": 0.523,
+   "lufs_m_max": -17.5,
+   "l_small": -17.56,
+   "delta_small_db": 0.06,
+   "energy_below_150_pct": 0.4
+  },
+  {
+   "file": "entity/infected_pillager_ambient_01.ogg",
+   "duration_s": 2.509,
+   "lufs_m_max": -15.33,
+   "l_small": -15.41,
+   "delta_small_db": 0.08,
+   "energy_below_150_pct": 2.2
+  },
+  {
+   "file": "entity/infected_pillager_attack_01.ogg",
+   "duration_s": 0.767,
+   "lufs_m_max": -15.82,
+   "l_small": -15.9,
+   "delta_small_db": 0.08,
+   "energy_below_150_pct": 2.0
+  },
+  {
+   "file": "entity/infected_pillager_death_01.ogg",
+   "duration_s": 1.986,
+   "lufs_m_max": -13.99,
+   "l_small": -14.08,
+   "delta_small_db": 0.09,
+   "energy_below_150_pct": 2.3
+  },
+  {
+   "file": "entity/infected_pillager_hurt_01.ogg",
+   "duration_s": 0.421,
+   "lufs_m_max": -18.42,
+   "l_small": -18.5,
+   "delta_small_db": 0.08,
+   "energy_below_150_pct": 2.1
+  },
+  {
+   "file": "entity/infected_ravager_ambient_01.ogg",
+   "duration_s": 2.694,
+   "lufs_m_max": -13.64,
+   "l_small": -13.7,
+   "delta_small_db": 0.06,
+   "energy_below_150_pct": 1.4
+  },
+  {
+   "file": "entity/infected_ravager_attack_01.ogg",
+   "duration_s": 0.756,
+   "lufs_m_max": -14.68,
+   "l_small": -14.74,
+   "delta_small_db": 0.06,
+   "energy_below_150_pct": 1.5
+  },
+  {
+   "file": "entity/infected_ravager_death_01.ogg",
+   "duration_s": 1.898,
+   "lufs_m_max": -13.69,
+   "l_small": -13.75,
+   "delta_small_db": 0.06,
+   "energy_below_150_pct": 1.8
+  },
+  {
+   "file": "entity/infected_ravager_hurt_01.ogg",
+   "duration_s": 0.491,
+   "lufs_m_max": -16.62,
+   "l_small": -16.67,
+   "delta_small_db": 0.06,
+   "energy_below_150_pct": 1.8
+  },
+  {
+   "file": "entity/infected_shulker_ambient_01.ogg",
+   "duration_s": 2.322,
+   "lufs_m_max": -19.61,
+   "l_small": -19.66,
+   "delta_small_db": 0.05,
+   "energy_below_150_pct": 0.5
+  },
+  {
+   "file": "entity/infected_shulker_attack_01.ogg",
+   "duration_s": 0.79,
+   "lufs_m_max": -14.55,
+   "l_small": -14.6,
+   "delta_small_db": 0.05,
+   "energy_below_150_pct": 0.8
+  },
+  {
+   "file": "entity/infected_shulker_death_01.ogg",
+   "duration_s": 1.68,
+   "lufs_m_max": -13.83,
+   "l_small": -13.88,
+   "delta_small_db": 0.06,
+   "energy_below_150_pct": 0.9
+  },
+  {
+   "file": "entity/infected_shulker_hurt_01.ogg",
+   "duration_s": 0.477,
+   "lufs_m_max": -16.9,
+   "l_small": -16.98,
+   "delta_small_db": 0.08,
+   "energy_below_150_pct": 0.6
+  },
+  {
+   "file": "entity/infected_silverfish_ambient_01.ogg",
+   "duration_s": 2.823,
+   "lufs_m_max": -18.1,
+   "l_small": -18.1,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "entity/infected_silverfish_attack_01.ogg",
+   "duration_s": 0.653,
+   "lufs_m_max": -14.09,
+   "l_small": -14.1,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "entity/infected_silverfish_death_01.ogg",
+   "duration_s": 1.77,
+   "lufs_m_max": -12.1,
+   "l_small": -12.1,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.3
+  },
+  {
+   "file": "entity/infected_silverfish_hurt_01.ogg",
+   "duration_s": 0.509,
+   "lufs_m_max": -15.35,
+   "l_small": -15.35,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "entity/infected_slime_ambient_01.ogg",
+   "duration_s": 2.976,
+   "lufs_m_max": -18.9,
+   "l_small": -19.0,
+   "delta_small_db": 0.1,
+   "energy_below_150_pct": 3.5
+  },
+  {
+   "file": "entity/infected_slime_attack_01.ogg",
+   "duration_s": 0.782,
+   "lufs_m_max": -14.3,
+   "l_small": -14.4,
+   "delta_small_db": 0.09,
+   "energy_below_150_pct": 3.3
+  },
+  {
+   "file": "entity/infected_slime_death_01.ogg",
+   "duration_s": 1.832,
+   "lufs_m_max": -14.28,
+   "l_small": -14.36,
+   "delta_small_db": 0.09,
+   "energy_below_150_pct": 2.0
+  },
+  {
+   "file": "entity/infected_slime_hurt_01.ogg",
+   "duration_s": 0.421,
+   "lufs_m_max": -16.96,
+   "l_small": -17.0,
+   "delta_small_db": 0.04,
+   "energy_below_150_pct": 2.3
+  },
+  {
+   "file": "entity/infected_stray_ambient_01.ogg",
+   "duration_s": 3.178,
+   "lufs_m_max": -18.07,
+   "l_small": -18.08,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.4
+  },
+  {
+   "file": "entity/infected_stray_attack_01.ogg",
+   "duration_s": 0.731,
+   "lufs_m_max": -13.86,
+   "l_small": -13.87,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.2
+  },
+  {
+   "file": "entity/infected_stray_death_01.ogg",
+   "duration_s": 1.688,
+   "lufs_m_max": -13.8,
+   "l_small": -13.81,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.9
+  },
+  {
+   "file": "entity/infected_stray_hurt_01.ogg",
+   "duration_s": 0.545,
+   "lufs_m_max": -15.0,
+   "l_small": -15.01,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.2
+  },
+  {
+   "file": "entity/infected_vex_ambient_01.ogg",
+   "duration_s": 2.411,
+   "lufs_m_max": -18.55,
+   "l_small": -18.57,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 1.3
+  },
+  {
+   "file": "entity/infected_vex_attack_01.ogg",
+   "duration_s": 0.803,
+   "lufs_m_max": -13.57,
+   "l_small": -13.59,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 1.5
+  },
+  {
+   "file": "entity/infected_vex_death_01.ogg",
+   "duration_s": 1.929,
+   "lufs_m_max": -12.52,
+   "l_small": -12.54,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 1.4
+  },
+  {
+   "file": "entity/infected_vex_hurt_01.ogg",
+   "duration_s": 0.499,
+   "lufs_m_max": -15.53,
+   "l_small": -15.54,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 1.5
+  },
+  {
+   "file": "entity/infected_vindicator_ambient_01.ogg",
+   "duration_s": 2.882,
+   "lufs_m_max": -16.31,
+   "l_small": -16.37,
+   "delta_small_db": 0.06,
+   "energy_below_150_pct": 0.9
+  },
+  {
+   "file": "entity/infected_vindicator_attack_01.ogg",
+   "duration_s": 0.826,
+   "lufs_m_max": -15.48,
+   "l_small": -15.54,
+   "delta_small_db": 0.06,
+   "energy_below_150_pct": 0.9
+  },
+  {
+   "file": "entity/infected_vindicator_death_01.ogg",
+   "duration_s": 1.99,
+   "lufs_m_max": -13.64,
+   "l_small": -13.7,
+   "delta_small_db": 0.06,
+   "energy_below_150_pct": 1.1
+  },
+  {
+   "file": "entity/infected_vindicator_hurt_01.ogg",
+   "duration_s": 0.509,
+   "lufs_m_max": -17.54,
+   "l_small": -17.6,
+   "delta_small_db": 0.06,
+   "energy_below_150_pct": 0.9
+  },
+  {
+   "file": "entity/infected_warden_ambient_01.ogg",
+   "duration_s": 2.986,
+   "lufs_m_max": -18.68,
+   "l_small": -18.69,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "entity/infected_warden_attack_01.ogg",
+   "duration_s": 0.598,
+   "lufs_m_max": -15.18,
+   "l_small": -15.19,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "entity/infected_warden_death_01.ogg",
+   "duration_s": 1.912,
+   "lufs_m_max": -14.08,
+   "l_small": -14.09,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.8
+  },
+  {
+   "file": "entity/infected_warden_hurt_01.ogg",
+   "duration_s": 0.489,
+   "lufs_m_max": -16.28,
+   "l_small": -16.29,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "entity/infected_witch_ambient_01.ogg",
+   "duration_s": 3.198,
+   "lufs_m_max": -20.51,
+   "l_small": -20.57,
+   "delta_small_db": 0.06,
+   "energy_below_150_pct": 0.8
+  },
+  {
+   "file": "entity/infected_witch_attack_01.ogg",
+   "duration_s": 0.572,
+   "lufs_m_max": -17.18,
+   "l_small": -17.23,
+   "delta_small_db": 0.06,
+   "energy_below_150_pct": 0.8
+  },
+  {
+   "file": "entity/infected_witch_death_01.ogg",
+   "duration_s": 1.539,
+   "lufs_m_max": -15.34,
+   "l_small": -15.4,
+   "delta_small_db": 0.06,
+   "energy_below_150_pct": 1.3
+  },
+  {
+   "file": "entity/infected_witch_hurt_01.ogg",
+   "duration_s": 0.456,
+   "lufs_m_max": -18.06,
+   "l_small": -18.12,
+   "delta_small_db": 0.05,
+   "energy_below_150_pct": 0.8
+  },
+  {
+   "file": "entity/infected_wither_ambient_01.ogg",
+   "duration_s": 2.906,
+   "lufs_m_max": -18.11,
+   "l_small": -18.12,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.5
+  },
+  {
+   "file": "entity/infected_wither_attack_01.ogg",
+   "duration_s": 0.66,
+   "lufs_m_max": -14.31,
+   "l_small": -14.32,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.5
+  },
+  {
+   "file": "entity/infected_wither_death_01.ogg",
+   "duration_s": 1.686,
+   "lufs_m_max": -13.32,
+   "l_small": -13.33,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.7
+  },
+  {
+   "file": "entity/infected_wither_hurt_01.ogg",
+   "duration_s": 0.418,
+   "lufs_m_max": -16.18,
+   "l_small": -16.2,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.9
+  },
+  {
+   "file": "entity/infected_wither_skeleton_ambient_01.ogg",
+   "duration_s": 2.677,
+   "lufs_m_max": -18.54,
+   "l_small": -18.55,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.4
+  },
+  {
+   "file": "entity/infected_wither_skeleton_attack_01.ogg",
+   "duration_s": 0.644,
+   "lufs_m_max": -14.42,
+   "l_small": -14.43,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.7
+  },
+  {
+   "file": "entity/infected_wither_skeleton_death_01.ogg",
+   "duration_s": 1.709,
+   "lufs_m_max": -14.37,
+   "l_small": -14.4,
+   "delta_small_db": 0.03,
+   "energy_below_150_pct": 0.8
+  },
+  {
+   "file": "entity/infected_wither_skeleton_hurt_01.ogg",
+   "duration_s": 0.524,
+   "lufs_m_max": -15.41,
+   "l_small": -15.42,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.5
+  },
+  {
+   "file": "entity/infected_zoglin_ambient_01.ogg",
+   "duration_s": 2.694,
+   "lufs_m_max": -19.2,
+   "l_small": -19.26,
+   "delta_small_db": 0.06,
+   "energy_below_150_pct": 1.5
+  },
+  {
+   "file": "entity/infected_zoglin_attack_01.ogg",
+   "duration_s": 0.572,
+   "lufs_m_max": -15.93,
+   "l_small": -16.0,
+   "delta_small_db": 0.06,
+   "energy_below_150_pct": 1.7
+  },
+  {
+   "file": "entity/infected_zoglin_death_01.ogg",
+   "duration_s": 1.522,
+   "lufs_m_max": -15.06,
+   "l_small": -15.14,
+   "delta_small_db": 0.08,
+   "energy_below_150_pct": 2.0
+  },
+  {
+   "file": "entity/infected_zoglin_hurt_01.ogg",
+   "duration_s": 0.454,
+   "lufs_m_max": -16.88,
+   "l_small": -16.94,
+   "delta_small_db": 0.06,
+   "energy_below_150_pct": 0.9
+  },
+  {
+   "file": "entity/infected_zombie_villager_ambient_01.ogg",
+   "duration_s": 3.054,
+   "lufs_m_max": -20.58,
+   "l_small": -20.66,
+   "delta_small_db": 0.08,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "entity/infected_zombie_villager_attack_01.ogg",
+   "duration_s": 0.826,
+   "lufs_m_max": -15.53,
+   "l_small": -15.61,
+   "delta_small_db": 0.08,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "entity/infected_zombie_villager_death_01.ogg",
+   "duration_s": 1.558,
+   "lufs_m_max": -15.07,
+   "l_small": -15.15,
+   "delta_small_db": 0.08,
+   "energy_below_150_pct": 0.4
+  },
+  {
+   "file": "entity/infected_zombie_villager_hurt_01.ogg",
+   "duration_s": 0.436,
+   "lufs_m_max": -18.35,
+   "l_small": -18.43,
+   "delta_small_db": 0.07,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "entity/organic_creak.ogg",
+   "duration_s": 1.25,
+   "lufs_m_max": -20.74,
+   "l_small": -20.75,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.0
+  },
+  {
+   "file": "entity/pustule_grenade_impact_01.ogg",
+   "duration_s": 1.1,
+   "lufs_m_max": -12.05,
+   "l_small": -12.4,
+   "delta_small_db": 0.35,
+   "energy_below_150_pct": 10.8
+  },
+  {
+   "file": "entity/pustule_grenade_throw_01.ogg",
+   "duration_s": 0.562,
+   "lufs_m_max": -15.54,
+   "l_small": -15.55,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.0
+  },
+  {
+   "file": "entity/sinew_shield_block_01.ogg",
+   "duration_s": 0.547,
+   "lufs_m_max": -18.22,
+   "l_small": -19.52,
+   "delta_small_db": 1.3,
+   "energy_below_150_pct": 34.5
+  },
+  {
+   "file": "flesh/flesh_block_step_01.ogg",
+   "duration_s": 0.394,
+   "lufs_m_max": -18.88,
+   "l_small": -21.0,
+   "delta_small_db": 2.12,
+   "energy_below_150_pct": 35.5
+  },
+  {
+   "file": "flesh/flesh_block_step_02.ogg",
+   "duration_s": 0.434,
+   "lufs_m_max": -18.99,
+   "l_small": -21.71,
+   "delta_small_db": 2.72,
+   "energy_below_150_pct": 61.0
+  },
+  {
+   "file": "flesh/flesh_block_step_03.ogg",
+   "duration_s": 0.334,
+   "lufs_m_max": -20.16,
+   "l_small": -22.05,
+   "delta_small_db": 1.9,
+   "energy_below_150_pct": 62.0
+  },
+  {
+   "file": "hallucination/phantom_creeper.ogg",
+   "duration_s": 1.9,
+   "lufs_m_max": -13.44,
+   "l_small": -13.45,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.5
+  },
+  {
+   "file": "hallucination/phantom_footsteps.ogg",
+   "duration_s": 2.4,
+   "lufs_m_max": -15.83,
+   "l_small": -18.48,
+   "delta_small_db": 2.65,
+   "energy_below_150_pct": 52.9
+  },
+  {
+   "file": "hallucination/phantom_whisper.ogg",
+   "duration_s": 1.6,
+   "lufs_m_max": -23.77,
+   "l_small": -23.77,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.0
+  },
+  {
+   "file": "hive/amalgam_breath_01.ogg",
+   "duration_s": 2.0,
+   "lufs_m_max": -17.23,
+   "l_small": -17.3,
+   "delta_small_db": 0.07,
+   "energy_below_150_pct": 4.8
+  },
+  {
+   "file": "hive/amalgam_breath_02.ogg",
+   "duration_s": 2.4,
+   "lufs_m_max": -17.47,
+   "l_small": -17.57,
+   "delta_small_db": 0.1,
+   "energy_below_150_pct": 5.7
+  },
+  {
+   "file": "hive/amalgam_shuffle_01.ogg",
+   "duration_s": 1.3,
+   "lufs_m_max": -16.0,
+   "l_small": -17.66,
+   "delta_small_db": 1.66,
+   "energy_below_150_pct": 46.0
+  },
+  {
+   "file": "hive/amalgam_shuffle_02.ogg",
+   "duration_s": 1.55,
+   "lufs_m_max": -16.05,
+   "l_small": -17.88,
+   "delta_small_db": 1.83,
+   "energy_below_150_pct": 40.2
+  },
+  {
+   "file": "hive/amalgam_shuffle_03.ogg",
+   "duration_s": 1.1,
+   "lufs_m_max": -15.3,
+   "l_small": -16.68,
+   "delta_small_db": 1.38,
+   "energy_below_150_pct": 35.4
+  },
+  {
+   "file": "hive/amalgam_slam_01.ogg",
+   "duration_s": 1.6,
+   "lufs_m_max": -16.03,
+   "l_small": -17.51,
+   "delta_small_db": 1.48,
+   "energy_below_150_pct": 52.0
+  },
+  {
+   "file": "hive/amalgam_slam_02.ogg",
+   "duration_s": 1.35,
+   "lufs_m_max": -15.51,
+   "l_small": -17.26,
+   "delta_small_db": 1.75,
+   "energy_below_150_pct": 54.9
+  },
+  {
+   "file": "hive/amb_core.ogg",
+   "duration_s": 120.0,
+   "lufs_m_max": -24.78,
+   "l_small": -24.86,
+   "delta_small_db": 0.08,
+   "energy_below_150_pct": 8.0
+  },
+  {
+   "file": "hive/amb_deep.ogg",
+   "duration_s": 120.0,
+   "lufs_m_max": -21.73,
+   "l_small": -21.95,
+   "delta_small_db": 0.22,
+   "energy_below_150_pct": 14.7
+  },
+  {
+   "file": "hive/amb_surface.ogg",
+   "duration_s": 120.0,
+   "lufs_m_max": -24.37,
+   "l_small": -24.38,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 2.2
+  },
+  {
+   "file": "hive/amb_threshold.ogg",
+   "duration_s": 120.0,
+   "lufs_m_max": -19.02,
+   "l_small": -19.1,
+   "delta_small_db": 0.07,
+   "energy_below_150_pct": 18.0
+  },
+  {
+   "file": "hive/detail_bubbles_01.ogg",
+   "duration_s": 0.777,
+   "lufs_m_max": -17.86,
+   "l_small": -17.86,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.0
+  },
+  {
+   "file": "hive/detail_creak_01.ogg",
+   "duration_s": 1.12,
+   "lufs_m_max": -16.0,
+   "l_small": -16.0,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.0
+  },
+  {
+   "file": "hive/detail_flow_01.ogg",
+   "duration_s": 1.32,
+   "lufs_m_max": -24.41,
+   "l_small": -24.41,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.0
+  },
+  {
+   "file": "hive/detail_flow_02.ogg",
+   "duration_s": 0.477,
+   "lufs_m_max": -18.64,
+   "l_small": -18.64,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.0
+  },
+  {
+   "file": "hive/detail_membrane_01.ogg",
+   "duration_s": 0.537,
+   "lufs_m_max": -17.65,
+   "l_small": -17.65,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.0
+  },
+  {
+   "file": "hive/detail_scuttle_01.ogg",
+   "duration_s": 0.617,
+   "lufs_m_max": -17.36,
+   "l_small": -17.36,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.0
+  },
+  {
+   "file": "hive/hive_spawn_alert_01.ogg",
+   "duration_s": 0.577,
+   "lufs_m_max": -18.81,
+   "l_small": -19.36,
+   "delta_small_db": 0.54,
+   "energy_below_150_pct": 15.1
+  },
+  {
+   "file": "hive/hive_spawn_alert_02.ogg",
+   "duration_s": 0.717,
+   "lufs_m_max": -17.2,
+   "l_small": -17.76,
+   "delta_small_db": 0.56,
+   "energy_below_150_pct": 11.6
+  },
+  {
+   "file": "hive/hive_spawn_alert_03.ogg",
+   "duration_s": 0.877,
+   "lufs_m_max": -17.94,
+   "l_small": -18.59,
+   "delta_small_db": 0.65,
+   "energy_below_150_pct": 17.6
+  },
+  {
+   "file": "hive/hive_spawn_alert_04.ogg",
+   "duration_s": 1.12,
+   "lufs_m_max": -17.33,
+   "l_small": -17.92,
+   "delta_small_db": 0.59,
+   "energy_below_150_pct": 16.7
+  },
+  {
+   "file": "hive/hive_spawn_attack_01.ogg",
+   "duration_s": 0.451,
+   "lufs_m_max": -17.49,
+   "l_small": -20.27,
+   "delta_small_db": 2.78,
+   "energy_below_150_pct": 56.1
+  },
+  {
+   "file": "hive/hive_spawn_attack_02.ogg",
+   "duration_s": 0.615,
+   "lufs_m_max": -16.74,
+   "l_small": -19.46,
+   "delta_small_db": 2.72,
+   "energy_below_150_pct": 57.6
+  },
+  {
+   "file": "hive/hive_spawn_attack_03.ogg",
+   "duration_s": 0.791,
+   "lufs_m_max": -15.01,
+   "l_small": -17.7,
+   "delta_small_db": 2.68,
+   "energy_below_150_pct": 56.9
+  },
+  {
+   "file": "hive/hive_spawn_attack_04.ogg",
+   "duration_s": 0.955,
+   "lufs_m_max": -15.0,
+   "l_small": -17.71,
+   "delta_small_db": 2.71,
+   "energy_below_150_pct": 56.7
+  },
+  {
+   "file": "hive/hive_spawn_death_01.ogg",
+   "duration_s": 2.42,
+   "lufs_m_max": -12.7,
+   "l_small": -15.07,
+   "delta_small_db": 2.38,
+   "energy_below_150_pct": 50.7
+  },
+  {
+   "file": "hive/hive_spawn_death_02.ogg",
+   "duration_s": 2.87,
+   "lufs_m_max": -13.71,
+   "l_small": -13.98,
+   "delta_small_db": 0.26,
+   "energy_below_150_pct": 49.4
+  },
+  {
+   "file": "hive/hive_spawn_death_03.ogg",
+   "duration_s": 3.02,
+   "lufs_m_max": -15.43,
+   "l_small": -17.97,
+   "delta_small_db": 2.54,
+   "energy_below_150_pct": 65.5
+  },
+  {
+   "file": "hive/hive_spawn_death_04.ogg",
+   "duration_s": 1.97,
+   "lufs_m_max": -12.17,
+   "l_small": -14.37,
+   "delta_small_db": 2.2,
+   "energy_below_150_pct": 58.9
+  },
+  {
+   "file": "hive/hive_spawn_hurt_01.ogg",
+   "duration_s": 0.398,
+   "lufs_m_max": -14.46,
+   "l_small": -14.64,
+   "delta_small_db": 0.18,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "hive/hive_spawn_hurt_02.ogg",
+   "duration_s": 0.358,
+   "lufs_m_max": -14.1,
+   "l_small": -14.3,
+   "delta_small_db": 0.2,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "hive/hive_spawn_hurt_03.ogg",
+   "duration_s": 0.414,
+   "lufs_m_max": -14.75,
+   "l_small": -14.93,
+   "delta_small_db": 0.17,
+   "energy_below_150_pct": 0.8
+  },
+  {
+   "file": "hive/hive_spawn_hurt_04.ogg",
+   "duration_s": 0.27,
+   "lufs_m_max": -17.32,
+   "l_small": -17.49,
+   "delta_small_db": 0.18,
+   "energy_below_150_pct": 0.0
+  },
+  {
+   "file": "hive/hive_spawn_hurt_critical_01.ogg",
+   "duration_s": 1.1,
+   "lufs_m_max": -18.59,
+   "l_small": -21.21,
+   "delta_small_db": 2.62,
+   "energy_below_150_pct": 56.1
+  },
+  {
+   "file": "hive/hive_spawn_hurt_critical_02.ogg",
+   "duration_s": 0.971,
+   "lufs_m_max": -18.1,
+   "l_small": -19.11,
+   "delta_small_db": 1.0,
+   "energy_below_150_pct": 28.9
+  },
+  {
+   "file": "hive/hive_spawn_hurt_critical_03.ogg",
+   "duration_s": 1.1,
+   "lufs_m_max": -18.35,
+   "l_small": -18.99,
+   "delta_small_db": 0.64,
+   "energy_below_150_pct": 9.5
+  },
+  {
+   "file": "hive/hive_spawn_hurt_critical_04.ogg",
+   "duration_s": 0.997,
+   "lufs_m_max": -18.68,
+   "l_small": -19.63,
+   "delta_small_db": 0.95,
+   "energy_below_150_pct": 30.1
+  },
+  {
+   "file": "hive/hive_spawn_idle_01.ogg",
+   "duration_s": 7.02,
+   "lufs_m_max": -28.15,
+   "l_small": -28.76,
+   "delta_small_db": 0.62,
+   "energy_below_150_pct": 44.6
+  },
+  {
+   "file": "hive/hive_spawn_idle_02.ogg",
+   "duration_s": 5.02,
+   "lufs_m_max": -20.3,
+   "l_small": -20.66,
+   "delta_small_db": 0.36,
+   "energy_below_150_pct": 37.4
+  },
+  {
+   "file": "hive/hive_spawn_idle_03.ogg",
+   "duration_s": 4.02,
+   "lufs_m_max": -20.58,
+   "l_small": -21.19,
+   "delta_small_db": 0.61,
+   "energy_below_150_pct": 45.5
+  },
+  {
+   "file": "hive/hive_spawn_idle_04.ogg",
+   "duration_s": 9.02,
+   "lufs_m_max": -20.81,
+   "l_small": -21.17,
+   "delta_small_db": 0.35,
+   "energy_below_150_pct": 35.9
+  },
+  {
+   "file": "hive/hive_spread_01_creep.ogg",
+   "duration_s": 0.897,
+   "lufs_m_max": -22.18,
+   "l_small": -22.49,
+   "delta_small_db": 0.3,
+   "energy_below_150_pct": 4.2
+  },
+  {
+   "file": "hive/hive_spread_02_pulse.ogg",
+   "duration_s": 0.797,
+   "lufs_m_max": -20.91,
+   "l_small": -21.09,
+   "delta_small_db": 0.18,
+   "energy_below_150_pct": 4.5
+  },
+  {
+   "file": "hive/hive_spread_03_swell.ogg",
+   "duration_s": 1.05,
+   "lufs_m_max": -21.54,
+   "l_small": -21.89,
+   "delta_small_db": 0.35,
+   "energy_below_150_pct": 4.4
+  },
+  {
+   "file": "hive/spawn_creeper_crawl_01.ogg",
+   "duration_s": 0.747,
+   "lufs_m_max": -16.84,
+   "l_small": -17.41,
+   "delta_small_db": 0.57,
+   "energy_below_150_pct": 9.6
+  },
+  {
+   "file": "hive/spawn_creeper_crawl_02.ogg",
+   "duration_s": 0.897,
+   "lufs_m_max": -16.65,
+   "l_small": -17.27,
+   "delta_small_db": 0.62,
+   "energy_below_150_pct": 12.2
+  },
+  {
+   "file": "hive/spawn_creeper_detonate_01.ogg",
+   "duration_s": 0.547,
+   "lufs_m_max": -11.22,
+   "l_small": -11.35,
+   "delta_small_db": 0.13,
+   "energy_below_150_pct": 13.2
+  },
+  {
+   "file": "hive/spawn_creeper_detonate_02.ogg",
+   "duration_s": 0.447,
+   "lufs_m_max": -11.38,
+   "l_small": -11.52,
+   "delta_small_db": 0.14,
+   "energy_below_150_pct": 10.5
+  },
+  {
+   "file": "hive/spawn_creeper_sac_01.ogg",
+   "duration_s": 0.847,
+   "lufs_m_max": -15.47,
+   "l_small": -16.23,
+   "delta_small_db": 0.76,
+   "energy_below_150_pct": 29.0
+  },
+  {
+   "file": "hive/spawn_creeper_sac_02.ogg",
+   "duration_s": 0.697,
+   "lufs_m_max": -15.69,
+   "l_small": -16.49,
+   "delta_small_db": 0.8,
+   "energy_below_150_pct": 31.7
+  },
+  {
+   "file": "hive/spawn_creeper_sac_03.ogg",
+   "duration_s": 0.971,
+   "lufs_m_max": -15.48,
+   "l_small": -16.16,
+   "delta_small_db": 0.68,
+   "energy_below_150_pct": 25.9
+  },
+  {
+   "file": "hive/spawn_skeleton_blade_01.ogg",
+   "duration_s": 0.497,
+   "lufs_m_max": -13.12,
+   "l_small": -13.14,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.3
+  },
+  {
+   "file": "hive/spawn_skeleton_blade_02.ogg",
+   "duration_s": 0.657,
+   "lufs_m_max": -12.52,
+   "l_small": -12.54,
+   "delta_small_db": 0.02,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "hive/spawn_skeleton_blade_03.ogg",
+   "duration_s": 0.577,
+   "lufs_m_max": -12.4,
+   "l_small": -12.42,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.2
+  },
+  {
+   "file": "hive/spawn_skeleton_bonecrack_01.ogg",
+   "duration_s": 0.437,
+   "lufs_m_max": -20.48,
+   "l_small": -20.6,
+   "delta_small_db": 0.12,
+   "energy_below_150_pct": 3.3
+  },
+  {
+   "file": "hive/spawn_skeleton_bonecrack_02.ogg",
+   "duration_s": 0.497,
+   "lufs_m_max": -20.1,
+   "l_small": -20.24,
+   "delta_small_db": 0.14,
+   "energy_below_150_pct": 3.3
+  },
+  {
+   "file": "hive/spawn_skeleton_whip_01.ogg",
+   "duration_s": 0.617,
+   "lufs_m_max": -14.25,
+   "l_small": -14.33,
+   "delta_small_db": 0.09,
+   "energy_below_150_pct": 0.2
+  },
+  {
+   "file": "hive/spawn_skeleton_whip_02.ogg",
+   "duration_s": 0.437,
+   "lufs_m_max": -15.39,
+   "l_small": -15.42,
+   "delta_small_db": 0.03,
+   "energy_below_150_pct": 0.0
+  },
+  {
+   "file": "hive/spawn_skeleton_whip_03.ogg",
+   "duration_s": 0.717,
+   "lufs_m_max": -13.7,
+   "l_small": -13.74,
+   "delta_small_db": 0.05,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "hive/zone_stinger_deep.ogg",
+   "duration_s": 2.8,
+   "lufs_m_max": -16.24,
+   "l_small": -16.61,
+   "delta_small_db": 0.37,
+   "energy_below_150_pct": 28.3
+  },
+  {
+   "file": "hive/zone_stinger_intensify.ogg",
+   "duration_s": 2.4,
+   "lufs_m_max": -21.55,
+   "l_small": -23.84,
+   "delta_small_db": 2.29,
+   "energy_below_150_pct": 45.5
+  },
+  {
+   "file": "hive/zone_stinger_release.ogg",
+   "duration_s": 1.7,
+   "lufs_m_max": -18.85,
+   "l_small": -19.42,
+   "delta_small_db": 0.56,
+   "energy_below_150_pct": 30.0
+  },
+  {
+   "file": "item/dart_hit.ogg",
+   "duration_s": 0.421,
+   "lufs_m_max": -16.29,
+   "l_small": -16.32,
+   "delta_small_db": 0.03,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "item/inoculator_fire.ogg",
+   "duration_s": 0.697,
+   "lufs_m_max": -15.91,
+   "l_small": -16.66,
+   "delta_small_db": 0.74,
+   "energy_below_150_pct": 7.6
+  },
+  {
+   "file": "item/purification_vial_break_01.ogg",
+   "duration_s": 0.697,
+   "lufs_m_max": -13.08,
+   "l_small": -13.08,
+   "delta_small_db": 0.0,
+   "energy_below_150_pct": 0.0
+  },
+  {
+   "file": "item/purifier_ignite.ogg",
+   "duration_s": 0.903,
+   "lufs_m_max": -13.85,
+   "l_small": -13.86,
+   "delta_small_db": 0.01,
+   "energy_below_150_pct": 0.1
+  },
+  {
+   "file": "item/purifier_lamp_ignite_01.ogg",
+   "duration_s": 1.3,
+   "lufs_m_max": -15.33,
+   "l_small": -15.7,
+   "delta_small_db": 0.37,
+   "energy_below_150_pct": 14.7
+  },
+  {
+   "file": "item/purifier_loop.ogg",
+   "duration_s": 5.0,
+   "lufs_m_max": -20.34,
+   "l_small": -20.83,
+   "delta_small_db": 0.49,
+   "energy_below_150_pct": 12.0
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+--- a/src/main/java/com/carnis/mod/item/BioPurifierItem.java
++++ b/src/main/java/com/carnis/mod/item/BioPurifierItem.java
+@@ -46,6 +46,8 @@
+ public final class BioPurifierItem extends Item implements GeoItem {
+     public static final int MAX_DURABILITY = 500;
+     private static final int DURATION = 72000;
++    /** One 5 s loop file restarted every 4 s: the 1 s overlap crossfades, so at most two copies sound at once (was a 2.89 s file every 0.5 s — up to six). Sound 4.11.0-p1. */
++    private static final int PURIFIER_LOOP_TICKS = 80;
+     private static final int SHOCK_TICKS = 60;
+     private static final double RANGE = 6.5D;
+     // 25 degrees is the cone half-angle, measured from its axis.
+@@ -86,7 +88,7 @@
+         if (!(level instanceof ServerLevel server)) return;
+         if (stack.isEmpty()) { user.stopUsingItem(); return; }
+         int elapsed = DURATION - count;
+-        if (elapsed % 10 == 0) server.playSound(null, user.blockPosition(), ModSounds.PURIFIER_LOOP.get(),
++        if (elapsed % PURIFIER_LOOP_TICKS == 0) server.playSound(null, user.blockPosition(), ModSounds.PURIFIER_LOOP.get(),
+                 SoundSource.PLAYERS, 1.0F, 1.0F);
+         if (elapsed % 2 == 0 && (!(user instanceof Player player) || !player.getAbilities().instabuild)) {
+             stack.hurtAndBreak(1, user, entity -> entity.broadcastBreakEvent(entity.getUsedItemHand()));

@@ -1,0 +1,57 @@
+1. sounds.json Пакета 1 против решений калибровки
+  [ок] набор событий тот же (213)
+  [ок] изменено записей volume: 132, stream: 1, событий: 75; расхождений с решением: 0
+2. Множители громкости в коде Пакета 1 — те, что считала калибровка
+  [ок] hive.pulse: 0,21F на вызове (client/sound/HiveAmbientSoundHandler.java)
+  [ок] heartbeat_loop: 0,15F на вызове (client/sound/HiveAmbientSoundHandler.java)
+  [ок] hive.heartbeat: 1,0F на вызове (client/sound/HiveAmbientSoundHandler.java)
+  [ок] playOneShot: громкость на вызове (client/sound/HiveAmbientSoundHandler.java)
+  [ок] стингеры зон: 1,0F (client/sound/HiveAmbientSoundHandler.java)
+  [ок] детали атмосферы: 0,30F (client/sound/HiveAmbientSoundHandler.java)
+  [ок] подложка зоны: до 0,45F (client/sound/HiveAmbientSoundHandler.java)
+  [ок] hive.ambient_close: до 0,2475F (client/sound/HiveAmbientSoundHandler.java)
+  [ок] шаг скелета: 0,15F (entity/InfectedSkeletonEntity.java)
+  [ок] петля очистителя: 1,0F (item/BioPurifierItem.java)
+3. Java Пакета 1 против Пакета 0
+  [ок] изменено файлов Java: 4 ['com/carnis/mod/client/sound/HiveAmbientSoundHandler.java', 'com/carnis/mod/entity/HiveEntity.java', 'com/carnis/mod/entity/InfectedSkeletonEntity.java', 'com/carnis/mod/item/BioPurifierItem.java']
+4. События с изменённой громкостью, которые гейт не проверяет (множитель — из калибровки)
+   block.hive_membrane.place          v_code 1.0    режимы getter                                               вызовов 1
+   block.purifier_lamp.ignite         v_code 1.0    режимы positional                                           вызовов 1
+   block.synapse_node.pulse           v_code 1.0    режимы positional                                           вызовов 1
+   combat.dismember                   v_code 1.0    режимы reference                                            вызовов 1
+   entity.dart.hit                    v_code 1.0    режимы entity_getter,getter                                 вызовов 6
+   entity.incubation_cyst.ambient     v_code 1.0    режимы positional                                           вызовов 1
+   entity.incubation_cyst.rupture     v_code 1.0    режимы positional                                           вызовов 1
+   entity.infected_pillager.ambient   v_code 1.0    режимы reference                                            вызовов 1
+   entity.infected_ravager.ambient    v_code 1.0    режимы reference                                            вызовов 1
+   entity.infected_slime.attack       v_code 1.0    режимы reference                                            вызовов 1
+   entity.infected_slime.death        v_code 1.0    режимы reference                                            вызовов 1
+   entity.infected_slime.hurt         v_code 1.0    режимы reference                                            вызовов 1
+   entity.infected_vindicator.ambient v_code 1.0    режимы reference                                            вызовов 1
+   entity.infected_witch.attack       v_code 1.0    режимы reference                                            вызовов 1
+   entity.pustule_grenade.impact      v_code 1.0    режимы positional                                           вызовов 1
+   entity.sinew_shield.block          v_code 1.0    режимы positional                                           вызовов 1
+   hive.ambient                       v_code 0.45   режимы getter                                               вызовов 1
+   hive.ambient_close                 v_code 0.2475 режимы bed_loop                                             вызовов 1
+   hive.ambient_core                  v_code 0.45   режимы reference                                            вызовов 1
+   hive.ambient_surface               v_code 0.45   режимы reference                                            вызовов 1
+   hive.ambient_tonal_stinger         v_code 1.0    режимы reference                                            вызовов 1
+   hive.block_break                   v_code 1.0    режимы getter                                               вызовов 2
+   hive.block_place                   v_code 1.0    режимы getter                                               вызовов 1
+   hive.heartbeat                     v_code 1.0    режимы reference                                            вызовов 1
+   hive.spawn_hurt                    v_code 1.0    режимы getter,reference                                     вызовов 5
+   hive.spawn_idle                    v_code 1.0    режимы getter,reference                                     вызовов 4
+   hive.zone_stinger_deep             v_code 1.0    режимы reference                                            вызовов 1
+   hive.zone_stinger_intensify        v_code 1.0    режимы reference                                            вызовов 1
+   hive.zone_stinger_release          v_code 1.0    режимы reference                                            вызовов 1
+   item.bone_scythe.hit               v_code 0.8    режимы reference                                            вызовов 1
+   item.bone_scythe.swing             v_code 0.8    режимы reference                                            вызовов 1
+   item.inoculator.fire               v_code 1.0    режимы positional                                           вызовов 1
+   item.ossified_scythe.hit           v_code 1.0    режимы reference                                            вызовов 1
+   item.ossified_scythe.swing         v_code 1.0    режимы reference                                            вызовов 1
+   item.purification_vial.break       v_code 1.0    режимы positional                                           вызовов 1
+   item.purifier.ignite               v_code 1.0    режимы positional                                           вызовов 1
+   item.purifier.loop                 v_code 1.0    режимы positional                                           вызовов 2
+   phantom_creeper                    v_code 0.75   режимы reference                                            вызовов 1
+   phantom_footsteps                  v_code 0.75   режимы reference                                            вызовов 2
+   всего вне спеки: 39 из 75 событий с изменённой громкостью

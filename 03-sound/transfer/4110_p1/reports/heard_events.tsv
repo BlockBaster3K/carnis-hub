@@ -1,0 +1,571 @@
+source	event	role	used	n_files	sit	v_json	v_code	v_eff	lufs_m	impact	rms	dbtp	dur_s	heard_lufs	heard_impact	heard_rms	t_metric	t_level	t_need_eff	t_v_json	t_heard_now	t_heard_target	t_delta	t_delta_final	t_v_json_final	t_headroom_db	t_action	t_why
+mod	item.inoculator.fire	item.fire	True	1	FRONT4	1.00	1.00	1.000	-15.9	-8.0	-17.5	-3.4	0.70	-20.2	-12.3	-21.8	imp	-17.0	0.355	0.35	-12.3	-21.3	9.0	0.00	0.355	0.00	v_json	П: уровень ATTACK
+mod	entity.dart.hit	projectile	True	1	FRONT4	0.80	1.00	0.800	-16.3	-11.0	-18.0	-3.1	0.42	-22.6	-17.2	-24.3	imp	-15.3	0.608	0.61	-17.2	-19.6	2.4	0.00	0.608	0.00	v_json	П: ваниль entity.arrow.hit
+mod	item.purifier.ignite	item.use	True	1	FEET	1.00	1.00	1.000	-13.9	-13.0	-18.5	-5.4	0.90	-17.8	-17.0	-22.5	imp	-20.0	0.449	0.45	-17.0	-23.9	7.0	0.00	0.449	0.00	v_json	П: уровень HURT
+mod	item.purifier.loop	item.loop	True	1	FEET	1.00	1.00	1.000	-20.3	-19.3	-22.6	-8.1	5.00	-24.3	-23.3	-26.6	rms	-30.0	0.428	0.43	-26.6	-33.9	7.4	0.00	0.428	0.00	v_json	П: уровень 6 копий 4.11.0 (в Пакете 1 — одна копия)
+mod	flamethrower_fire	unused	False	1	FRONT4	1.00	1.00	1.000	-17.5	-16.8	-19.5	-6.3	1.64	-21.9	-21.1	-23.8										0.00		роль без цели
+mod	amalgam_smash	boss.smash	True	2	FRONT4	1.00	1.00	1.000	-12.4	-8.6	-17.6	-3.0	2.25	-16.7	-12.9	-21.9	imp	-13.0	0.599	0.60	-12.9	-17.3	4.4	0.00	0.599	0.00	v_json	W17: volume 0,60
+mod	organic_creak	world.loop	True	1	FRONT4	1.00	1.00	1.000	-20.7	-21.1	-24.0	-10.2	1.25	-25.1	-25.4	-28.3	rms	-30.0	0.502	0.50	-28.3	-34.3	6.0	0.00	0.502	0.00	v_json	П: между DETAILS и IDLE
+mod	amalgam_roar	boss.roar	True	2	FRONT4	1.00	1.20	1.000	-11.4	-9.2	-13.6	-5.1	1.45	-15.2	-13.0	-17.4	imp	-15.2	0.502	0.42	-13.0	-19.5	6.5	0.00	0.419	0.00	v_json	W17: volume 0,50
+mod	heartbeat_loop	accent.heart	True	1	NONPOS	1.00	0.15	0.150	-15.2	-7.7	-18.6	-3.1	1.40	-33.2	-25.7	-36.5	imp	-24.0	0.154	1.03	-25.7	-25.5	-0.2	-0.22	1.000	0.00	ок	П: между ALERT и STEP
+mod	amalgam_step	boss.move	True	2	FRONT4	0.90	1.00	0.900	-15.9	-12.5	-18.3	-10.1	0.98	-21.2	-17.8	-23.5	imp		0.350	0.35	-17.8	-26.0	8.2	0.00	0.350	0.00	v_json	W17: volume 0.35
+mod	phantom_creeper	hallucination	True	1	BEHIND	1.00	0.75	0.750	-13.4	-15.1	-19.0	-5.9	1.90	-22.2	-23.9	-27.8	lufs	-28.0	0.387	0.52	-22.2	-28.0	5.8	0.00	0.516	0.00	v_json	П: галлюцинация
+mod	phantom_footsteps	hallucination	True	1	BEHIND	1.00	0.75	0.750	-15.8	-9.0	-20.0	-6.4	2.40	-24.6	-17.8	-28.8	lufs	-28.0	0.509	0.68	-24.6	-28.0	3.4	0.00	0.679	0.00	v_json	П: галлюцинация
+mod	phantom_whisper	hallucination	True	1	BEHIND	1.00	0.75	0.750	-23.8	-24.1	-29.1	-17.2	1.60	-32.6	-32.9	-37.9	lufs	-28.0	1.271	1.69	-32.6	-29.7	-2.9	-2.87	1.000	0.00	принять ≤3 дБ	П: галлюцинация
+mod	pulsing_heart_beat	accent.heart_block	True	1	FRONT4	1.00	1.00	1.000	-17.8	-9.5	-18.6	-2.4	0.60	-22.2	-13.8	-22.9	imp	-18.0	0.375	0.38	-13.8	-22.3	8.5	0.00	0.375	0.00	v_json	П: между HURT и BLOCK_BREAK
+mod	synapse_shock	world.event	True	1	FRONT4	1.00	0.80	0.800	-15.6	-10.1	-18.0	-3.0	0.55	-21.8	-16.3	-24.3	imp	-22.0	0.253	0.32	-16.3	-26.3	10.0	0.00	0.316	0.00	v_json	П: ниже ALERT
+mod	synapse_rupture	burst	True	1	FRONT4	1.00	1.00	1.000	-14.1	-8.9	-17.8	-2.5	0.70	-18.4	-13.2	-22.1	imp	-15.5	0.466	0.47	-13.2	-19.8	6.6	0.00	0.466	0.00	v_json	П: по аналогии с W15 detonate
+mod	digestor_churn	world.loop	True	1	FRONT4	0.90	1.00	0.900	-18.2	-14.0	-17.7	-5.3	2.30	-23.5	-19.2	-22.9	rms	-30.0	0.243	0.24	-22.9	-34.3	11.4	0.00	0.243	0.00	v_json	П: между DETAILS и IDLE
+mod	flesh_block_step	block.step	True	3	FEET	1.00	0.15	0.150	-19.3	-11.0	-18.0	-1.3	0.39	-39.8	-31.4	-38.4	imp	-27.4	0.151	1.01	-31.4	-31.3	-0.0	-0.05	1.000	0.00	ок	факт SoundType 0,15 (W7 −25,3 недостижимо без кода)
+mod	hive.spread	spread	True	3	FRONT4	1.63	0.80	1.000	-21.5	-15.4	-23.8	-4.0	0.90	-25.1	-19.0	-27.4	rms	-32.3	0.376	0.47	-27.4	-36.6	9.2	0.00	0.470	0.00	v_json	W9: −31,1…−33,5
+mod	combat.flesh_hit	combat.hit	True	3	MELEE	1.30	1.00	1.000	-20.3	-12.6	-21.7	-1.4	0.61	-23.3	-15.6	-24.7	imp	-16.2	0.662	0.66	-15.6	-19.5	4.0	-0.50	0.626	0.50	v_json + запас −0.5 дБ	W7; запас под сцена «бой»
+mod	combat.flesh_hit_deep	combat.hit_deep	True	3	MELEE	1.00	1.00	1.000	-15.0	-8.6	-16.7	-1.2	1.05	-18.3	-12.0	-20.0	imp	-13.0	0.606	0.61	-12.0	-16.3	4.4	-2.97	0.430	3.00	v_json + запас −3.0 дБ	W8; запас под сцена «взрыв»
+mod	combat.dismember	combat.dismember	True	5	MELEE	1.00	1.00	1.000	-14.5	-10.9	-18.9	-1.2	1.28	-17.8	-14.2	-22.2	imp	-14.5	0.659	0.66	-14.2	-17.8	3.6	-2.06	0.520	2.00	v_json + запас −2.0 дБ	W8; запас под толпа k=2
+mod	combat.armor_deflect	combat.deflect	True	5	MELEE	1.00	1.00	1.000	-19.1	-11.6	-20.1	-1.3	0.38	-22.4	-14.9	-23.5	imp	-16.4	0.576	0.58	-14.9	-19.7	4.8	-0.48	0.545	0.50	v_json + запас −0.5 дБ	W10; запас под толпа k=2
+mod	combat.block_stab	combat.stab	True	3	MELEE	1.00	1.00	1.000	-20.0	-11.4	-19.5	-1.2	0.34	-23.4	-14.8	-22.9	imp	-17.0	0.527	0.53	-14.8	-20.3	5.6	0.00	0.527	0.00	v_json	W10
+mod	creeper_rupture	burst	True	1	FRONT4	1.00	1.00	1.000	-14.1	-7.6	-17.1	-3.1	0.90	-18.4	-11.9	-21.4	imp	-15.5	0.402	0.40	-11.9	-19.8	7.9	0.00	0.402	0.00	v_json	П: по аналогии с W15 detonate
+mod	amalgamation_fuse	boss.fuse	True	1	FRONT4	1.10	1.00	1.000	-15.9	-13.0	-17.6	-5.6	2.20	-20.0	-17.1	-21.7	imp	-17.0	0.634	0.63	-17.1	-21.3	4.2	0.00	0.634	0.00	v_json	П: между hurt и smash
+mod	bone_deflect	combat.deflect	True	1	MELEE	1.00	1.00	1.000	-17.6	-11.9	-20.0	-3.8	0.36	-21.0	-15.3	-23.3	imp	-16.4	0.598	0.60	-15.3	-19.7	4.5	0.00	0.598	0.00	v_json	W10
+mod	acid_splash	burst	True	1	FRONT4	1.00	1.20	1.000	-11.4	-8.7	-16.5	-3.1	0.70	-15.2	-12.6	-20.3	imp	-15.5	0.460	0.38	-12.6	-19.8	7.3	0.00	0.383	0.00	v_json	П: по аналогии с W15 detonate
+mod	pustule_burst	burst	True	1	FRONT4	1.00	1.00	1.000	-13.6	-7.4	-17.0	-3.1	0.80	-17.9	-11.7	-21.3	imp	-15.5	0.392	0.39	-11.7	-19.8	8.1	0.00	0.392	0.00	v_json	П: по аналогии с W15 detonate
+mod	flesh_amalgam_hurt	boss.hurt	True	1	FRONT4	1.00	1.00	1.000	-12.0	-9.7	-16.3	-8.1	1.15	-16.3	-14.0	-20.6	imp	-17.7	0.397	0.40	-14.0	-22.0	8.0	0.00	0.397	0.00	v_json	W17: volume 0,40
+mod	flesh_amalgam_death	boss.death	True	1	FRONT4	1.10	1.00	1.000	-13.4	-10.6	-16.5	-8.4	2.60	-17.4	-14.6	-20.5	imp	-15.8	0.547	0.55	-14.6	-20.1	5.5	0.00	0.547	0.00	v_json	W17: volume 0,55
+mod	hive.spawn_creeper_sac	mob.attack_sac	True	3	FRONT4	1.00	1.00	1.000	-15.5	-12.9	-19.0	-9.8	0.85	-19.9	-17.3	-23.3	imp		0.320	0.32	-17.3	-27.1	9.9	0.00	0.320	0.00	v_json	W15: volume 0.32
+mod	hive.spawn_creeper_crawl	mob.attack_crawl	True	2	FRONT4	1.00	1.00	1.000	-16.7	-13.9	-17.2	-9.0	0.82	-21.1	-18.2	-21.5	imp		0.300	0.30	-18.2	-28.7	10.5	0.00	0.300	0.00	v_json	W15: volume 0.30
+mod	hive.spawn_creeper_detonate	burst.detonate	True	2	FRONT4	1.00	1.00	1.000	-11.3	-6.4	-13.7	-3.2	0.50	-15.6	-10.7	-18.1	imp		0.400	0.40	-10.7	-18.7	8.0	-3.00	0.283	3.00	v_json + запас −3.0 дБ	W15: volume 0.40; запас под сцена «взрыв»
+mod	hive.amalgam_shuffle	boss.move	True	3	FRONT4	1.00	1.00	1.000	-15.8	-13.1	-16.5	-8.3	1.30	-20.1	-17.4	-20.9	imp		0.350	0.35	-17.4	-26.5	9.1	0.00	0.350	0.00	v_json	W16: volume 0.35
+mod	hive.amalgam_breath	boss.move	True	3	FRONT4	0.31	1.00	0.313	-18.2	-18.2	-21.2	-9.8	2.30	-32.6	-32.6	-35.6	imp		0.250	0.25	-32.6	-34.6	1.9	0.00	0.250	0.00	v_json	W16: volume 0.25
+mod	hive.amalgam_slam	boss.smash	True	2	FRONT4	1.00	1.00	1.000	-15.8	-11.8	-18.9	-5.5	1.48	-20.1	-16.1	-23.2	imp		0.550	0.55	-16.1	-21.3	5.2	0.00	0.550	0.00	v_json	W16: volume 0.55
+mod	hive.block_place	block.place	True	3	BLOCK	1.00	1.00	1.000	-22.7	-13.8	-21.5	-1.3	0.30	-25.4	-16.6	-24.2	imp	-17.4	0.664	0.66	-16.6	-20.2	3.6	-2.02	0.526	2.00	v_json + запас −2.0 дБ	W9; запас под толпа k=2
+mod	hive.block_break	block.break	True	3	BLOCK	1.00	1.00	1.000	-18.1	-12.6	-20.1	-1.2	0.72	-20.9	-15.4	-22.9	imp	-17.0	0.604	0.60	-15.4	-19.8	4.4	-2.96	0.430	3.00	v_json + запас −3.0 дБ	W9; запас под сцена «взрыв»
+mod	hive.detail_flow	detail	True	2	FEET	1.56	0.30	0.468	-21.5	-21.3	-25.7	-7.2	0.90	-32.1	-31.8	-36.2	rms	-33.2	0.422	1.41	-36.2	-37.1	0.9	0.91	1.561	0.00	ок	W7
+mod	hive.detail_membrane	detail	True	1	FEET	1.00	0.30	0.300	-17.6	-13.9	-21.7	-4.9	0.54	-32.0	-28.3	-36.1	rms	-33.2	0.267	0.89	-36.1	-37.1	1.0	0.00	0.890	0.00	v_json	W7
+mod	hive.detail_bubbles	detail	True	1	FEET	1.00	0.30	0.300	-17.9	-15.0	-22.0	-5.3	0.78	-32.3	-29.4	-36.4	rms	-33.2	0.275	0.92	-36.4	-37.1	0.7	0.74	1.000	0.00	ок	W7
+mod	hive.detail_creak	detail	True	1	FEET	1.00	0.30	0.300	-16.0	-15.8	-22.0	-6.0	1.12	-30.4	-30.2	-36.4	rms	-33.2	0.274	0.91	-36.4	-37.1	0.8	0.77	1.000	0.00	ок	W7
+mod	hive.detail_scuttle	detail	True	1	FEET	1.00	0.30	0.300	-17.4	-16.1	-22.1	-2.7	0.62	-31.8	-30.5	-36.5	rms	-33.2	0.277	0.92	-36.5	-37.1	0.7	0.69	1.000	0.00	ок	W7
+mod	hive.spawn_alert	mob.alert	True	4	FRONT4	1.00	1.10	1.000	-17.8	-14.0	-20.4	-1.4	0.80	-21.9	-18.0	-24.4	imp	-23.1	0.351	0.32	-18.0	-27.4	9.4	0.00	0.319	0.00	v_json	W7
+mod	hive.spawn_attack	mob.attack	True	4	FRONT4	0.70	1.00	0.700	-16.1	-9.2	-16.8	-1.3	0.70	-23.5	-16.6	-24.2	imp	-17.8	0.369	0.37	-16.6	-22.1	5.6	-0.48	0.350	0.50	v_json + запас −0.5 дБ	W7; запас под сцена «бой»
+mod	hive.spawn_idle	mob.idle	True	4	FRONT4	1.23	1.00	1.000	-22.5	-20.0	-26.2	-8.2	6.02	-26.2	-23.7	-29.9	imp	-30.2	0.308	0.31	-23.7	-34.5	10.8	0.00	0.308	0.00	v_json	W7
+mod	hive.spawn_hurt	mob.hurt	True	4	FRONT4	1.00	1.00	1.000	-15.2	-10.0	-14.6	-1.2	0.38	-19.5	-14.3	-18.9	imp	-19.7	0.328	0.33	-14.3	-24.0	9.7	-0.52	0.309	0.50	v_json + запас −0.5 дБ	W7; запас под сцена «бой»
+mod	hive.spawn_hurt_critical	mob.hurt_crit	True	4	FRONT4	1.00	1.00	1.000	-18.4	-15.8	-18.5	-10.5	1.05	-22.8	-20.1	-22.8	rms	-24.1	0.523	0.52	-22.8	-28.4	5.6	0.00	0.523	0.00	v_json	W13: не громче HURT
+mod	hive.spawn_death	mob.death	True	4	FRONT4	1.00	1.00	1.000	-13.5	-9.7	-15.1	-2.2	2.65	-17.8	-14.1	-19.4	imp	-20.3	0.296	0.30	-14.1	-24.6	10.6	0.00	0.296	0.00	v_json	W7
+mod	hive.spawn_skeleton_whip	mob.attack	True	3	FRONT4	1.00	1.00	1.000	-14.4	-10.9	-16.4	-8.0	0.62	-18.8	-15.2	-20.8	imp		0.340	0.34	-15.2	-24.6	9.4	0.00	0.340	0.00	v_json	W14: volume 0.34
+mod	hive.spawn_skeleton_blade	mob.attack	True	3	FRONT4	1.00	1.00	1.000	-12.7	-10.3	-15.5	-6.5	0.58	-17.0	-14.6	-19.8	imp		0.360	0.36	-14.6	-23.5	8.9	0.00	0.360	0.00	v_json	W14: volume 0.36
+mod	hive.spawn_skeleton_bonecrack	mob.idle_texture	True	2	FRONT4	1.00	1.00	1.000	-20.3	-18.6	-21.9	-9.3	0.47	-24.6	-23.0	-26.3	imp		0.460	0.46	-23.0	-29.7	6.7	0.00	0.460	0.00	v_json	W14: volume 0.46
+mod	hive.alarm	mob.alert	True	1	FRONT4	1.00	1.10	1.000	-14.0	-14.2	-17.2	-3.1	1.55	-18.1	-18.3	-21.2	imp	-23.1	0.360	0.33	-18.3	-27.4	9.2	0.00	0.328	0.00	v_json	W7
+mod	hive.ambient	bed	True	3	NONPOS	0.45	0.45	0.202	-15.7	-14.5	-22.1	-5.6	120.00	-31.1	-29.9	-37.5	rms	-40.2	0.125	0.28	-37.5	-41.7	4.2	0.00	0.278	0.00	v_json	W7
+mod	hive.ambient_close	close	True	2	NONPOS	0.25	0.25	0.062	-14.3	-12.6	-20.8	-3.6	120.00	-39.9	-38.3	-46.5	rms	-30.2	0.339	1.37	-46.5	-31.7	-14.8	-2.74	1.000	0.00	код + файл +2.8 дБ	W7
+mod	hive.ambient_tonal_stinger	accent.stinger	True	1	NONPOS	1.00	1.00	1.000	-16.7	-15.3	-19.8	-5.2	10.00	-18.2	-16.8	-21.3	rms	-36.5	0.146	0.15	-21.3	-38.0	16.7	0.00	0.146	0.00	v_json	W7
+mod	hive.eye_screech	mob.alert	True	1	FRONT4	1.00	1.00	1.000	-12.7	-13.3	-17.0	-4.1	1.90	-17.0	-17.7	-21.3	imp	-23.1	0.325	0.32	-17.7	-27.4	9.8	0.00	0.325	0.00	v_json	W7
+mod	hive.heartbeat	accent.heart	True	1	NONPOS	1.00	1.00	1.000	-22.0	-16.6	-25.7	-7.9	2.34	-23.5	-18.1	-27.2	imp	-24.0	0.429	0.43	-18.1	-25.5	7.4	0.00	0.429	0.00	v_json	П: между ALERT и STEP
+mod	hive.pulse	accent.pulse	True	3	NONPOS	1.00	0.21	0.210	-15.2	-12.8	-20.7	-2.2	13.40	-30.3	-27.9	-35.8	rms	-34.3	0.210	1.00	-35.8	-35.8	0.0	0.00	1.000	0.00	ок	W7
+mod	hive.ambient_surface	bed	True	1	NONPOS	0.45	0.45	0.202	-24.4	-24.1	-27.4	-13.2	120.00	-39.7	-39.5	-42.8	rms	-40.2	0.230	0.51	-42.8	-41.7	-1.1	0.00	0.512	0.00	v_json	W7
+mod	hive.ambient_deep	bed	True	1	NONPOS	0.45	0.45	0.202	-21.7	-18.3	-26.6	-9.9	120.00	-37.1	-33.6	-42.0	rms	-40.2	0.210	0.47	-42.0	-41.7	-0.3	-0.32	0.450	0.00	ок	W7
+mod	hive.ambient_core	bed	True	1	NONPOS	0.45	0.45	0.202	-24.8	-21.4	-27.4	-12.2	120.00	-40.1	-36.7	-42.8	rms	-40.2	0.229	0.51	-42.8	-41.7	-1.1	0.00	0.509	0.00	v_json	W7
+mod	hive.ambient_threshold	bed	True	1	NONPOS	0.45	0.45	0.202	-19.0	-17.2	-26.6	-8.3	120.00	-34.4	-32.5	-42.0	rms	-40.2	0.210	0.47	-42.0	-41.7	-0.3	-0.30	0.450	0.00	ок	W7
+mod	hive.zone_stinger_intensify	accent.zone	True	1	NONPOS	0.65	1.00	0.650	-21.6	-19.2	-23.7	-12.5	2.40	-26.8	-24.4	-28.9	rms	-24.1	0.953	0.95	-28.9	-25.6	-3.3	0.00	0.953	0.00	v_json	W12: −24,1 / −23,2 / −20,5
+mod	hive.zone_stinger_release	accent.zone	True	1	NONPOS	0.65	1.00	0.650	-18.9	-17.3	-23.2	-7.7	1.70	-24.1	-22.5	-28.4	rms	-23.2	0.995	1.00	-28.4	-24.7	-3.7	0.00	0.995	0.00	v_json	W12: −24,1 / −23,2 / −20,5
+mod	hive.zone_stinger_deep	accent.zone	True	1	NONPOS	0.65	1.00	0.650	-16.2	-15.5	-20.6	-4.7	2.80	-21.5	-20.7	-25.8	rms	-20.5	1.007	1.01	-25.8	-22.1	-3.7	0.00	1.000	0.00	v_json	W12: −24,1 / −23,2 / −20,5
+mod	block.hive_membrane.place	block.place	True	1	BLOCK	1.00	1.00	1.000	-19.6	-12.0	-19.0	-4.0	0.42	-22.4	-14.8	-21.8	imp	-17.4	0.539	0.54	-14.8	-20.2	5.4	0.00	0.539	0.00	v_json	W9
+mod	block.hive_membrane.step	block.step	True	1	FEET	1.00	0.15	0.150	-19.3	-12.6	-19.5	-4.2	0.52	-39.7	-33.0	-39.9	imp	-27.4	0.182	1.21	-33.0	-31.3	-1.7	-1.66	1.000	0.00	принять ≤3 дБ	факт SoundType 0,15 (W7 −25,3 недостижимо без кода)
+mod	block.synapse_node.pulse	world.loop	True	1	FRONT4	1.00	1.00	1.000	-21.9	-17.2	-24.7	-7.3	1.54	-26.2	-21.5	-29.0	rms	-30.0	0.542	0.54	-29.0	-34.3	5.3	0.00	0.542	0.00	v_json	П: между DETAILS и IDLE
+mod	entity.incubation_cyst.rupture	burst	True	1	FRONT4	1.00	1.00	1.000	-14.9	-8.7	-17.1	-3.0	0.87	-19.2	-13.1	-21.5	imp	-15.5	0.460	0.46	-13.1	-19.8	6.8	0.00	0.460	0.00	v_json	П: по аналогии с W15 detonate
+mod	entity.incubation_cyst.ambient	world.loop	True	1	FRONT4	1.00	1.00	1.000	-19.1	-16.5	-21.0	-9.5	2.30	-23.4	-20.8	-25.3	rms	-30.0	0.354	0.35	-25.3	-34.3	9.0	0.00	0.354	0.00	v_json	П: между DETAILS и IDLE
+mod	entity.sinew_shield.block	combat.deflect	True	1	MELEE	1.00	1.00	1.000	-18.2	-10.6	-18.5	-3.5	0.55	-21.6	-14.0	-21.8	imp	-16.4	0.516	0.52	-14.0	-19.7	5.8	0.00	0.516	0.00	v_json	W10
+mod	item.ossified_scythe.swing	item.swing	True	1	FEET	1.00	1.00	1.000	-13.8	-13.6	-18.0	-4.9	0.72	-17.8	-17.5	-22.0	imp	-20.0	0.477	0.48	-17.5	-23.9	6.4	0.00	0.477	0.00	v_json	П: ниже ATTACK, выше ALERT
+mod	item.ossified_scythe.hit	item.hit	True	1	MELEE	1.00	1.00	1.000	-15.9	-9.7	-18.6	-3.0	0.60	-19.2	-13.1	-21.9	imp	-16.2	0.475	0.47	-13.1	-19.5	6.5	0.00	0.475	0.00	v_json	П: уровень COMBAT_HIT
+mod	item.bone_scythe.swing	item.swing	True	1	FEET	1.00	0.80	0.800	-15.7	-12.7	-18.6	-3.5	0.44	-21.5	-18.6	-24.4	imp	-20.0	0.432	0.54	-18.6	-23.9	5.4	0.00	0.540	0.00	v_json	П: ниже ATTACK, выше ALERT
+mod	item.bone_scythe.hit	item.hit	True	1	MELEE	1.00	0.80	0.800	-19.0	-10.3	-18.5	-2.6	0.34	-24.3	-15.5	-23.8	imp	-16.2	0.505	0.63	-15.5	-19.5	4.0	0.00	0.631	0.00	v_json	П: уровень COMBAT_HIT
+mod	entity.pustule_grenade.impact	burst	True	1	FRONT4	1.00	1.00	1.000	-12.0	-7.5	-17.0	-2.9	1.10	-16.4	-11.8	-21.3	imp	-15.5	0.398	0.40	-11.8	-19.8	8.0	0.00	0.398	0.00	v_json	П: по аналогии с W15 detonate
+mod	entity.pustule_grenade.throw	projectile	True	1	FRONT4	1.00	1.00	1.000	-15.5	-16.0	-19.0	-5.8	0.56	-19.9	-20.4	-23.3	imp	-15.3	1.088	1.09	-20.4	-20.1	-0.3	-0.26	1.000	0.00	ок	П: ваниль entity.arrow.hit
+mod	block.purifier_lamp.ignite	item.use	True	1	BLOCK	1.00	1.00	1.000	-15.3	-14.5	-20.0	-8.0	1.30	-18.1	-17.3	-22.8	imp	-20.0	0.532	0.53	-17.3	-22.8	5.5	0.00	0.532	0.00	v_json	П: уровень HURT
+mod	item.purification_vial.break	item.break	True	1	FRONT4	1.00	1.00	1.000	-13.1	-8.6	-18.4	-2.1	0.70	-17.4	-13.0	-22.7	imp	-12.4	0.649	0.65	-13.0	-16.7	3.8	0.00	0.649	0.00	v_json	П: ваниль block.glass.break
+mod	entity.infected_slime.ambient	infected.ambient	True	1	FRONT4	0.80	1.00	0.800	-18.9	-20.1	-23.1	-8.8	2.98	-25.2	-26.4	-29.3	lufs	-24.1	0.900	0.90	-25.2	-24.1	-1.0	-1.02	0.800	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_slime.attack	infected.attack	True	1	FRONT4	1.00	1.00	1.000	-14.3	-10.2	-19.0	-2.3	0.78	-18.6	-14.5	-23.3	lufs	-27.3	0.366	0.37	-18.6	-27.3	8.7	0.00	0.366	0.00	v_json	ваниль entity.slime.squish
+mod	entity.infected_slime.hurt	infected.hurt	True	1	FRONT4	1.00	1.00	1.000	-17.0	-11.5	-19.0	-1.8	0.42	-21.3	-15.8	-23.4	lufs	-27.0	0.518	0.52	-21.3	-27.0	5.7	0.00	0.518	0.00	v_json	ваниль entity.slime.hurt +0.3
+mod	entity.infected_slime.death	infected.death	True	1	FRONT4	1.00	1.00	1.000	-14.3	-11.8	-20.0	-1.7	1.83	-18.6	-16.1	-24.3	lufs	-25.0	0.479	0.48	-18.6	-25.0	6.4	0.00	0.479	0.00	v_json	ваниль entity.slime.death +2.3
+mod	entity.infected_witch.ambient	infected.ambient	True	1	FRONT4	0.80	1.00	0.800	-20.5	-20.1	-23.0	-9.0	3.20	-26.8	-26.4	-29.3	lufs	-21.8	1.425	1.42	-26.8	-23.9	-2.8	-2.85	0.800	0.00	ок	ваниль entity.witch.ambient
+mod	entity.infected_witch.attack	infected.attack	True	1	FRONT4	1.00	1.00	1.000	-17.2	-11.4	-19.0	-2.7	0.57	-21.5	-15.8	-23.3	lufs	-26.0	0.596	0.60	-21.5	-26.0	4.5	0.00	0.596	0.00	v_json	ваниль entity.witch.throw
+mod	entity.infected_witch.hurt	infected.hurt	True	1	FRONT4	1.00	1.00	1.000	-18.1	-11.3	-18.9	-2.6	0.46	-22.4	-15.7	-23.3	lufs	-20.9	1.184	1.18	-22.4	-21.9	-0.5	-0.49	1.000	0.00	ок	ваниль entity.witch.hurt
+mod	entity.infected_witch.death	infected.death	True	1	FRONT4	1.00	1.00	1.000	-15.3	-12.5	-20.0	-3.0	1.54	-19.7	-16.8	-24.3	lufs	-18.9	1.092	1.09	-19.7	-19.4	-0.3	-0.27	1.000	0.00	ок	ваниль entity.witch.death
+mod	entity.infected_enderman.ambient	infected.ambient	True	1	FRONT4	0.80	1.20	0.960	-19.9	-20.3	-23.0	-9.5	3.16	-24.5	-25.0	-27.7	lufs	-22.6	1.204	1.00	-24.5	-23.7	-0.9	-0.88	0.800	0.00	ок	ваниль entity.enderman.ambient
+mod	entity.infected_enderman.attack	infected.attack	True	1	FRONT4	1.00	1.00	1.000	-15.2	-10.2	-19.1	-2.6	0.79	-19.5	-14.5	-23.4	lufs	-14.6	1.767	1.77	-19.5	-18.2	-1.3	-1.29	1.000	0.00	ок	ваниль entity.enderman.scream
+mod	entity.infected_enderman.hurt	infected.hurt	True	1	FRONT4	1.00	1.00	1.000	-16.8	-10.7	-19.0	-2.3	0.52	-21.1	-15.1	-23.3	lufs	-21.0	1.008	1.01	-21.1	-21.0	-0.0	-0.03	1.000	0.00	ок	ваниль entity.enderman.hurt
+mod	entity.infected_enderman.death	infected.death	True	1	FRONT4	1.00	1.00	1.000	-14.4	-11.9	-20.0	-2.2	1.56	-18.7	-16.2	-24.3	lufs	-14.5	1.626	1.63	-18.7	-17.6	-1.2	-1.15	1.000	0.00	ок	ваниль entity.enderman.death
+mod	entity.infected_pillager.ambient	infected.ambient	True	1	FRONT4	0.80	1.00	0.800	-15.3	-15.0	-17.6	-3.5	2.51	-21.6	-21.3	-23.9	lufs	-19.6	1.005	1.01	-21.6	-19.6	-2.0	-1.95	0.800	0.00	ок	ваниль entity.pillager.ambient
+mod	entity.infected_pillager.attack	infected.attack	True	1	FRONT4	1.00	1.00	1.000	-15.8	-10.3	-19.0	-1.8	0.77	-20.1	-14.6	-23.3	lufs	-18.3	1.237	1.24	-20.1	-19.5	-0.6	-0.59	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_pillager.hurt	infected.hurt	True	1	FRONT4	1.00	1.00	1.000	-18.4	-11.8	-19.0	-2.3	0.42	-22.7	-16.1	-23.3	lufs	-17.1	1.922	1.92	-22.7	-21.3	-1.4	-1.42	1.000	0.00	ок	ваниль entity.pillager.hurt
+mod	entity.infected_pillager.death	infected.death	True	1	FRONT4	1.00	1.00	1.000	-14.0	-11.3	-20.0	-2.3	1.99	-18.3	-15.6	-24.3	lufs	-17.6	1.088	1.09	-18.3	-18.1	-0.3	-0.26	1.000	0.00	ок	ваниль entity.pillager.death
+mod	entity.infected_blaze.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-18.2	-20.4	-23.1	-7.8	3.16	-24.5	-26.6	-29.4	lufs	-18.0	1.689	1.69	-24.5	-21.3	-3.2	-3.16	0.800	0.00	файл +4.6 дБ	ваниль entity.blaze.ambient -1.1
+mod	entity.infected_blaze.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-13.4	-10.2	-19.1	-3.1	0.82	-17.7	-14.5	-23.4	lufs	-18.3	0.933	0.93	-17.7	-18.3	0.6	0.61	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_blaze.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-15.7	-11.2	-19.1	-2.1	0.47	-20.0	-15.5	-23.4	lufs	-22.1	0.784	0.78	-20.0	-22.1	2.1	2.12	1.000	0.00	ок	ваниль entity.blaze.hurt
+mod	entity.infected_blaze.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-12.5	-11.9	-20.1	-3.5	1.56	-16.8	-16.2	-24.4	lufs	-18.3	0.846	0.85	-16.8	-18.3	1.5	1.46	1.000	0.00	ок	ваниль entity.blaze.death
+mod	entity.infected_guardian.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-19.0	-18.2	-23.1	-5.2	2.38	-25.2	-24.5	-29.3	lufs	-33.5	0.309	0.31	-25.2	-33.5	8.3	8.25	0.800	0.00	v_json	ваниль entity.guardian.ambient +4.2
+mod	entity.infected_guardian.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-14.6	-9.4	-19.1	-1.8	0.79	-18.9	-13.7	-23.4	lufs	-27.5	0.371	0.37	-18.9	-27.5	8.6	8.61	1.000	0.00	v_json	ваниль entity.guardian.attack +10.7
+mod	entity.infected_guardian.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-16.8	-11.6	-19.2	-2.3	0.45	-21.2	-15.9	-23.5	lufs	-25.0	0.640	0.64	-21.2	-25.0	3.9	3.87	1.000	0.00	v_json	ваниль entity.guardian.hurt
+mod	entity.infected_guardian.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-13.4	-11.1	-20.0	-2.7	2.01	-17.7	-15.4	-24.3	lufs	-22.7	0.562	0.56	-17.7	-22.7	5.0	5.00	1.000	0.00	v_json	ваниль entity.guardian.death
+mod	entity.infected_phantom.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-18.4	-18.1	-23.1	-4.8	2.40	-24.7	-24.4	-29.4	lufs	-28.8	0.498	0.50	-24.7	-28.8	4.1	4.12	0.800	0.00	v_json	ваниль entity.phantom.ambient
+mod	entity.infected_phantom.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-13.4	-9.1	-19.0	-2.5	0.80	-17.8	-13.5	-23.4	lufs	-16.4	1.167	1.17	-17.8	-17.3	-0.4	-0.45	1.000	0.00	ок	ваниль entity.phantom.bite
+mod	entity.infected_phantom.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-16.2	-10.8	-19.2	-2.3	0.45	-20.5	-15.1	-23.5	lufs	-23.9	0.678	0.68	-20.5	-23.9	3.4	3.37	1.000	0.00	v_json	ваниль entity.phantom.hurt
+mod	entity.infected_phantom.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-13.2	-10.9	-20.1	-2.4	1.79	-17.5	-15.2	-24.4	lufs	-19.4	0.800	0.80	-17.5	-19.4	1.9	1.94	1.000	0.00	ок	ваниль entity.phantom.death
+mod	entity.infected_ravager.ambient	infected.ambient	True	1	FRONT4	0.80	1.00	0.800	-13.6	-14.1	-17.5	-1.5	2.69	-19.9	-20.4	-23.7	lufs	-18.0	0.995	1.00	-19.9	-18.0	-1.9	-1.90	0.800	0.00	ок	ваниль entity.ravager.ambient -1.1
+mod	entity.infected_ravager.attack	infected.attack	True	1	FRONT4	1.00	1.00	1.000	-14.7	-10.9	-19.2	-2.0	0.76	-19.0	-15.2	-23.5	lufs	-18.3	1.085	1.09	-19.0	-18.8	-0.2	-0.25	1.000	0.00	ок	ваниль entity.ravager.attack
+mod	entity.infected_ravager.hurt	infected.hurt	True	1	FRONT4	1.00	1.00	1.000	-16.6	-11.0	-19.0	-1.5	0.49	-20.9	-15.3	-23.3	lufs	-16.0	1.766	1.77	-20.9	-19.6	-1.3	-1.29	1.000	0.00	ок	ваниль entity.ravager.hurt -1.7
+mod	entity.infected_ravager.death	infected.death	True	1	FRONT4	1.00	1.00	1.000	-13.7	-12.4	-20.0	-3.2	1.90	-18.0	-16.7	-24.4	lufs	-14.5	1.498	1.50	-18.0	-17.0	-1.0	-1.01	1.000	0.00	ок	ваниль entity.ravager.death -0.1
+mod	entity.infected_ghast.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-21.0	-20.2	-23.0	-9.5	2.51	-27.3	-26.4	-29.3	lufs	-25.5	0.985	0.98	-27.3	-25.5	-1.8	-1.80	0.800	0.00	ок	ваниль entity.ghast.ambient
+mod	entity.infected_ghast.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-17.0	-10.9	-19.0	-2.4	0.64	-21.3	-15.2	-23.3	lufs	-14.5	2.184	2.18	-21.3	-19.7	-1.6	-1.59	1.000	0.00	ок	ваниль entity.ghast.scream -1.3
+mod	entity.infected_ghast.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-18.2	-11.1	-19.0	-1.7	0.47	-22.5	-15.4	-23.3	lufs	-16.0	2.121	2.12	-22.5	-21.0	-1.5	-1.55	1.000	0.00	ок	ваниль entity.ghast.hurt -2.7
+mod	entity.infected_ghast.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-14.2	-11.0	-20.0	-2.0	2.08	-18.5	-15.3	-24.3	lufs	-25.0	0.472	0.47	-18.5	-25.0	6.5	6.51	1.000	0.00	v_json	ваниль entity.ghast.death +0.2
+mod	entity.infected_wither_skeleton.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-18.5	-19.4	-23.1	-3.0	2.68	-24.8	-25.7	-29.3	lufs	-32.4	0.333	0.33	-24.8	-32.4	7.6	7.62	0.800	0.00	v_json	ваниль entity.wither_skeleton.ambient
+mod	entity.infected_wither_skeleton.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-14.4	-11.2	-19.0	0.4	0.64	-18.7	-15.6	-23.4	lufs	-18.3	1.053	1.05	-18.7	-18.6	-0.2	-0.16	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_wither_skeleton.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-15.4	-11.0	-19.2	-3.3	0.52	-19.7	-15.4	-23.5	lufs	-18.9	1.103	1.10	-19.7	-19.4	-0.3	-0.29	1.000	0.00	ок	ваниль entity.wither_skeleton.hurt
+mod	entity.infected_wither_skeleton.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-14.4	-13.3	-20.0	-3.1	1.71	-18.7	-17.7	-24.3	lufs	-16.4	1.296	1.30	-18.7	-18.0	-0.7	-0.70	1.000	0.00	ок	ваниль entity.wither_skeleton.death
+mod	entity.infected_drowned.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-18.8	-17.9	-23.1	-6.5	2.56	-25.1	-24.2	-29.3	lufs	-29.1	0.502	0.50	-25.1	-29.1	4.0	4.04	0.800	0.00	v_json	ваниль entity.drowned.ambient
+mod	entity.infected_drowned.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-15.0	-10.6	-19.1	-2.3	0.68	-19.3	-14.9	-23.4	lufs	-18.3	1.122	1.12	-19.3	-19.0	-0.3	-0.34	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_drowned.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-16.4	-11.1	-19.0	-2.5	0.49	-20.7	-15.4	-23.3	lufs	-24.9	0.615	0.62	-20.7	-24.9	4.2	4.22	1.000	0.00	v_json	ваниль entity.drowned.hurt
+mod	entity.infected_drowned.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-13.3	-11.9	-20.0	-3.2	1.88	-17.7	-16.3	-24.4	lufs	-22.9	0.547	0.55	-17.7	-22.9	5.2	5.23	1.000	0.00	v_json	ваниль entity.drowned.death
+mod	entity.infected_vindicator.ambient	infected.ambient	True	1	FRONT4	0.80	1.00	0.800	-16.3	-16.1	-18.9	-5.2	2.88	-22.6	-22.4	-25.2	lufs	-20.6	0.999	1.00	-22.6	-20.6	-1.9	-1.93	0.800	0.00	ок	ваниль entity.vindicator.ambient
+mod	entity.infected_vindicator.attack	infected.attack	True	1	FRONT4	1.00	1.00	1.000	-15.5	-10.1	-19.0	-1.6	0.83	-19.8	-14.5	-23.3	lufs	-18.3	1.190	1.19	-19.8	-19.3	-0.5	-0.50	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_vindicator.hurt	infected.hurt	True	1	FRONT4	1.00	1.00	1.000	-17.5	-10.9	-19.0	-2.3	0.51	-21.9	-15.3	-23.3	lufs	-21.1	1.092	1.09	-21.9	-21.6	-0.3	-0.27	1.000	0.00	ок	ваниль entity.vindicator.hurt
+mod	entity.infected_vindicator.death	infected.death	True	1	FRONT4	1.00	1.00	1.000	-13.6	-11.1	-20.0	-2.6	1.99	-18.0	-15.4	-24.3	lufs	-19.1	0.878	0.88	-18.0	-19.1	1.1	1.13	1.000	0.00	ок	ваниль entity.vindicator.death
+mod	entity.infected_evoker.ambient	infected.ambient	True	1	FRONT4	0.80	1.00	0.800	-19.6	-20.5	-23.0	-9.7	2.81	-25.9	-26.8	-29.3	lufs	-23.7	1.031	1.03	-25.9	-23.9	-2.0	-2.03	0.800	0.00	ок	ваниль entity.evoker.ambient
+mod	entity.infected_evoker.attack	infected.attack	True	1	FRONT4	1.00	1.00	1.000	-16.2	-11.4	-19.0	-3.3	0.59	-20.5	-15.8	-23.3	lufs	-21.7	0.877	0.88	-20.5	-21.7	1.1	1.14	1.000	0.00	ок	ваниль entity.evoker.cast_spell
+mod	entity.infected_evoker.hurt	infected.hurt	True	1	FRONT4	1.00	1.00	1.000	-17.2	-11.2	-19.1	-2.1	0.48	-21.5	-15.6	-23.4	lufs	-22.1	0.929	0.93	-21.5	-22.1	0.6	0.64	1.000	0.00	ок	ваниль entity.evoker.hurt
+mod	entity.infected_evoker.death	infected.death	True	1	FRONT4	1.00	1.00	1.000	-13.6	-11.5	-20.0	-2.8	1.79	-17.9	-15.8	-24.3	lufs	-20.0	0.789	0.79	-17.9	-20.0	2.1	2.06	1.000	0.00	ок	ваниль entity.evoker.death
+mod	entity.infected_piglin_brute.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-20.7	-20.3	-23.0	-9.0	2.34	-26.9	-26.6	-29.3	lufs	-25.9	0.902	0.90	-26.9	-25.9	-1.0	-1.04	0.800	0.00	ок	ваниль entity.piglin_brute.ambient
+mod	entity.infected_piglin_brute.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-17.1	-11.3	-19.1	-2.8	0.59	-21.4	-15.7	-23.4	lufs	-18.3	1.430	1.43	-21.4	-20.5	-0.9	-0.92	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_piglin_brute.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-17.9	-11.1	-18.9	-2.4	0.47	-22.3	-15.4	-23.3	lufs	-25.9	0.658	0.66	-22.3	-25.9	3.6	3.63	1.000	0.00	v_json	ваниль entity.piglin_brute.hurt
+mod	entity.infected_piglin_brute.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-14.9	-11.8	-20.0	-2.6	1.72	-19.2	-16.1	-24.3	lufs	-18.8	1.045	1.05	-19.2	-19.0	-0.1	-0.14	1.000	0.00	ок	ваниль entity.piglin_brute.death
+mod	entity.infected_hoglin.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-19.0	-19.8	-23.1	-7.4	3.01	-25.3	-26.0	-29.3	lufs	-20.4	1.401	1.40	-25.3	-22.5	-2.8	-2.81	0.800	0.00	ок	ваниль entity.hoglin.ambient
+mod	entity.infected_hoglin.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-15.5	-11.3	-19.0	-2.4	0.60	-19.9	-15.6	-23.4	lufs	-17.7	1.281	1.28	-19.9	-19.2	-0.7	-0.68	1.000	0.00	ок	ваниль entity.hoglin.attack
+mod	entity.infected_hoglin.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-16.2	-10.5	-19.0	-1.7	0.53	-20.5	-14.9	-23.3	lufs	-17.4	1.422	1.42	-20.5	-19.6	-0.9	-0.90	1.000	0.00	ок	ваниль entity.hoglin.hurt
+mod	entity.infected_hoglin.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-14.3	-12.7	-20.0	-3.0	1.94	-18.7	-17.0	-24.3	lufs	-14.5	1.613	1.61	-18.7	-17.5	-1.1	-1.14	1.000	0.00	ок	ваниль entity.hoglin.death -1.7
+mod	entity.infected_shulker.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-19.6	-19.9	-23.1	-6.7	2.32	-25.9	-26.1	-29.3	lufs	-18.0	1.980	1.98	-25.9	-22.5	-3.4	-3.40	0.800	0.00	файл +5.9 дБ	ваниль entity.shulker.ambient
+mod	entity.infected_shulker.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-14.6	-10.3	-19.0	-1.7	0.79	-18.9	-14.6	-23.4	lufs	-18.3	1.069	1.07	-18.9	-18.7	-0.2	-0.21	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_shulker.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-16.9	-11.4	-19.0	-1.9	0.48	-21.2	-15.7	-23.3	lufs	-17.2	1.594	1.59	-21.2	-20.1	-1.1	-1.12	1.000	0.00	ок	ваниль entity.shulker.hurt
+mod	entity.infected_shulker.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-13.8	-12.5	-20.0	-2.6	1.68	-18.2	-16.8	-24.4	lufs	-19.9	0.814	0.81	-18.2	-19.9	1.8	1.78	1.000	0.00	ок	ваниль entity.shulker.death
+mod	entity.infected_magma_cube.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-18.8	-20.4	-23.1	-7.9	2.46	-25.0	-26.7	-29.3	lufs	-27.3	0.613	0.61	-25.0	-27.3	2.3	2.31	0.800	0.00	ок	ваниль entity.magma_cube.squish
+mod	entity.infected_magma_cube.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-14.7	-11.1	-19.1	-2.6	0.64	-19.0	-15.4	-23.5	lufs	-18.3	1.088	1.09	-19.0	-18.8	-0.3	-0.26	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_magma_cube.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-16.2	-11.2	-19.2	-2.2	0.48	-20.5	-15.5	-23.5	lufs	-27.0	0.472	0.47	-20.5	-27.0	6.5	6.52	1.000	0.00	v_json	ваниль entity.magma_cube.hurt +0.3
+mod	entity.infected_magma_cube.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-13.5	-12.2	-20.0	-3.0	1.78	-17.8	-16.6	-24.4	lufs	-25.0	0.436	0.44	-17.8	-25.0	7.2	7.21	1.000	0.00	v_json	ваниль entity.magma_cube.death +2.3
+mod	entity.infected_husk.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-20.7	-20.5	-23.0	-9.0	2.62	-26.9	-26.7	-29.3	lufs	-27.1	0.786	0.79	-26.9	-27.1	0.2	0.15	0.800	0.00	ок	ваниль entity.husk.ambient
+mod	entity.infected_husk.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-15.5	-10.4	-19.1	-3.0	0.84	-19.9	-14.7	-23.4	lufs	-18.3	1.197	1.20	-19.9	-19.3	-0.5	-0.51	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_husk.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-18.5	-11.8	-19.0	-2.8	0.42	-22.8	-16.1	-23.3	lufs	-27.0	0.620	0.62	-22.8	-27.0	4.2	4.15	1.000	0.00	v_json	ваниль entity.husk.hurt +0.2
+mod	entity.infected_husk.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-14.3	-11.6	-20.0	-2.4	1.96	-18.6	-15.9	-24.3	lufs	-24.4	0.512	0.51	-18.6	-24.4	5.8	5.81	1.000	0.00	v_json	ваниль entity.husk.death
+mod	entity.infected_stray.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-18.1	-19.9	-23.1	-2.1	3.18	-24.3	-26.1	-29.3	lufs	-33.5	0.279	0.28	-24.3	-33.5	9.2	9.17	0.800	0.00	v_json	ваниль entity.stray.ambient +0.1
+mod	entity.infected_stray.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-13.9	-10.5	-19.1	-1.6	0.73	-18.2	-14.8	-23.4	lufs	-18.3	0.987	0.99	-18.2	-18.3	0.1	0.11	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_stray.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-15.0	-10.9	-19.0	-0.7	0.55	-19.3	-15.3	-23.3	lufs	-21.7	0.765	0.76	-19.3	-21.7	2.3	2.33	1.000	0.00	ок	ваниль entity.stray.hurt
+mod	entity.infected_stray.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-13.8	-13.3	-20.0	-2.7	1.69	-18.1	-17.6	-24.3	lufs	-19.9	0.815	0.82	-18.1	-19.9	1.8	1.77	1.000	0.00	ок	ваниль entity.stray.death
+mod	entity.infected_cave_spider.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-18.0	-20.1	-23.1	-7.9	3.09	-24.2	-26.4	-29.4	lufs	-25.6	0.685	0.68	-24.2	-25.6	1.3	1.35	0.800	0.00	ок	ваниль entity.spider.ambient
+mod	entity.infected_cave_spider.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-13.7	-10.5	-19.1	-2.1	0.71	-18.0	-14.8	-23.4	lufs	-18.3	0.970	0.97	-18.0	-18.3	0.3	0.27	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_cave_spider.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-15.5	-11.3	-19.1	-1.6	0.47	-19.9	-15.6	-23.4	lufs	-25.6	0.516	0.52	-19.9	-25.6	5.7	5.75	1.000	0.00	v_json	ваниль entity.spider.hurt
+mod	entity.infected_cave_spider.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-12.4	-12.1	-20.1	-2.9	1.59	-16.7	-16.5	-24.4	lufs	-25.0	0.385	0.38	-16.7	-25.0	8.3	8.30	1.000	0.00	v_json	ваниль entity.spider.death +4.0
+mod	entity.infected_silverfish.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-18.1	-20.3	-23.1	-7.7	2.82	-24.4	-26.6	-29.4	lufs	-26.7	0.613	0.61	-24.4	-26.7	2.3	2.31	0.800	0.00	ок	ваниль entity.silverfish.ambient
+mod	entity.infected_silverfish.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-14.1	-10.9	-19.1	-2.3	0.65	-18.4	-15.2	-23.4	lufs	-18.3	1.014	1.01	-18.4	-18.4	-0.0	-0.04	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_silverfish.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-15.4	-11.2	-19.3	-2.0	0.51	-19.7	-15.6	-23.6	lufs	-20.4	0.915	0.92	-19.7	-20.4	0.8	0.77	1.000	0.00	ок	ваниль entity.silverfish.hurt
+mod	entity.infected_silverfish.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-12.1	-11.8	-20.1	-1.9	1.77	-16.4	-16.1	-24.4	lufs	-19.1	0.734	0.73	-16.4	-19.1	2.7	2.68	1.000	0.00	ок	ваниль entity.silverfish.death
+mod	entity.infected_endermite.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-18.2	-20.1	-23.1	-7.1	2.64	-24.4	-26.4	-29.4	lufs	-26.7	0.619	0.62	-24.4	-26.7	2.2	2.22	0.800	0.00	ок	ваниль entity.endermite.ambient
+mod	entity.infected_endermite.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-13.1	-10.0	-19.1	-1.6	0.82	-17.4	-14.3	-23.4	lufs	-18.3	0.901	0.90	-17.4	-18.3	0.9	0.91	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_endermite.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-16.2	-11.8	-19.1	-2.4	0.40	-20.5	-16.1	-23.4	lufs	-20.4	1.004	1.00	-20.5	-20.5	-0.0	-0.01	1.000	0.00	ок	ваниль entity.endermite.hurt
+mod	entity.infected_endermite.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-12.6	-12.3	-20.1	-2.8	1.52	-16.9	-16.6	-24.4	lufs	-19.1	0.779	0.78	-16.9	-19.1	2.2	2.17	1.000	0.00	ок	ваниль entity.endermite.death
+mod	entity.infected_piglin.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-20.5	-20.1	-23.0	-9.4	3.02	-26.8	-26.3	-29.3	lufs	-21.6	1.455	1.46	-26.8	-23.9	-2.9	-2.89	0.800	0.00	ок	ваниль entity.piglin.ambient
+mod	entity.infected_piglin.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-16.5	-10.8	-19.0	-2.0	0.67	-20.8	-15.1	-23.3	lufs	-18.3	1.340	1.34	-20.8	-20.1	-0.8	-0.78	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_piglin.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-17.5	-10.7	-18.9	-2.2	0.52	-21.8	-15.0	-23.3	lufs	-23.8	0.800	0.80	-21.8	-23.8	1.9	1.94	1.000	0.00	ок	ваниль entity.piglin.hurt
+mod	entity.infected_piglin.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-14.8	-11.7	-20.0	-2.5	1.72	-19.1	-16.0	-24.3	lufs	-17.0	1.275	1.27	-19.1	-18.4	-0.7	-0.67	1.000	0.00	ок	ваниль entity.piglin.death
+mod	entity.infected_zoglin.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-19.2	-19.9	-23.1	-9.2	2.69	-25.5	-26.1	-29.3	lufs	-20.1	1.482	1.48	-25.5	-22.5	-2.9	-2.92	0.800	0.00	ок	ваниль entity.zoglin.ambient
+mod	entity.infected_zoglin.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-15.9	-11.6	-19.1	-2.9	0.57	-20.3	-15.9	-23.4	lufs	-19.2	1.125	1.12	-20.3	-19.9	-0.3	-0.35	1.000	0.00	ок	ваниль entity.zoglin.attack
+mod	entity.infected_zoglin.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-16.9	-11.4	-19.1	-1.9	0.45	-21.2	-15.7	-23.5	lufs	-19.2	1.259	1.26	-21.2	-20.6	-0.6	-0.64	1.000	0.00	ок	ваниль entity.zoglin.hurt
+mod	entity.infected_zoglin.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-15.1	-13.6	-20.0	-3.0	1.52	-19.4	-17.9	-24.4	lufs	-17.6	1.227	1.23	-19.4	-18.8	-0.6	-0.57	1.000	0.00	ок	ваниль entity.zoglin.death
+mod	entity.infected_vex.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-18.6	-18.1	-23.1	-6.2	2.41	-24.8	-24.4	-29.4	lufs	-33.5	0.294	0.29	-24.8	-33.5	8.7	8.69	0.800	0.00	v_json	ваниль entity.vex.ambient +2.8
+mod	entity.infected_vex.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-13.6	-9.6	-19.2	-2.9	0.80	-17.9	-13.9	-23.5	lufs	-18.3	0.955	0.96	-17.9	-18.3	0.4	0.40	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_vex.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-15.5	-10.2	-19.0	-1.7	0.50	-19.9	-14.5	-23.4	lufs	-27.0	0.439	0.44	-19.9	-27.0	7.1	7.15	1.000	0.00	v_json	ваниль entity.vex.hurt +12.3
+mod	entity.infected_vex.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-12.5	-10.2	-20.1	-1.6	1.93	-16.8	-14.5	-24.4	lufs	-22.2	0.537	0.54	-16.8	-22.2	5.4	5.41	1.000	0.00	v_json	ваниль entity.vex.death
+mod	entity.infected_illusioner.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-19.9	-20.6	-23.0	-8.4	2.56	-26.1	-26.8	-29.3	lufs	-23.5	1.084	1.08	-26.1	-24.0	-2.2	-2.18	0.800	0.00	ок	ваниль entity.illusioner.ambient
+mod	entity.infected_illusioner.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-15.0	-10.2	-19.0	-2.5	0.78	-19.3	-14.5	-23.3	lufs	-18.3	1.126	1.13	-19.3	-19.0	-0.4	-0.35	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_illusioner.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-17.2	-11.4	-19.2	-2.6	0.49	-21.6	-15.7	-23.5	lufs	-22.6	0.892	0.89	-21.6	-22.6	1.0	1.00	1.000	0.00	ок	ваниль entity.illusioner.hurt
+mod	entity.infected_illusioner.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-13.3	-11.1	-20.0	-3.1	2.07	-17.6	-15.4	-24.3	lufs	-19.3	0.823	0.82	-17.6	-19.3	1.7	1.69	1.000	0.00	ок	ваниль entity.illusioner.death
+mod	entity.infected_bogged.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-18.7	-20.3	-23.1	-2.2	2.72	-24.9	-26.6	-29.3	lufs	-33.5	0.298	0.30	-24.9	-33.5	8.6	8.58	0.800	0.00	v_json	ваниль entity.stray.ambient +0.1
+mod	entity.infected_bogged.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-13.5	-10.4	-19.0	-1.0	0.84	-17.8	-14.7	-23.4	lufs	-18.3	0.944	0.94	-17.8	-18.3	0.5	0.50	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_bogged.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-16.4	-11.8	-19.1	2.1	0.43	-20.7	-16.1	-23.5	lufs	-21.7	0.899	0.90	-20.7	-21.7	0.9	0.93	1.000	0.00	ок	ваниль entity.stray.hurt
+mod	entity.infected_bogged.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-14.3	-13.0	-20.0	-2.3	1.95	-18.6	-17.4	-24.3	lufs	-19.9	0.859	0.86	-18.6	-19.9	1.3	1.32	1.000	0.00	ок	ваниль entity.stray.death
+mod	entity.infected_breeze.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-18.2	-18.2	-23.1	-6.9	3.00	-24.4	-24.4	-29.4	lufs	-24.1	0.828	0.83	-24.4	-24.1	-0.3	-0.30	0.800	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_breeze.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-13.3	-9.5	-19.2	-3.0	0.84	-17.6	-13.8	-23.5	lufs	-18.3	0.927	0.93	-17.6	-18.3	0.7	0.66	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_breeze.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-16.3	-13.0	-19.1	-3.1	0.41	-20.6	-17.3	-23.4	lufs	-21.7	0.884	0.88	-20.6	-21.7	1.1	1.07	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_breeze.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-12.8	-13.0	-20.1	-1.4	2.02	-17.1	-17.4	-24.4	lufs	-19.3	0.776	0.78	-17.1	-19.3	2.2	2.20	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_creaking.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-19.2	-19.5	-23.1	-7.4	2.76	-25.5	-25.8	-29.3	lufs	-24.1	0.934	0.93	-25.5	-24.1	-1.3	-1.35	0.800	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_creaking.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-15.7	-10.8	-19.0	-2.3	0.59	-20.1	-15.1	-23.4	lufs	-18.3	1.226	1.23	-20.1	-19.5	-0.6	-0.57	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_creaking.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-16.4	-10.7	-19.1	-3.0	0.52	-20.7	-15.0	-23.5	lufs	-21.7	0.893	0.89	-20.7	-21.7	1.0	0.98	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_creaking.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-14.8	-12.6	-20.0	-2.1	1.51	-19.2	-16.9	-24.4	lufs	-19.3	0.982	0.98	-19.2	-19.3	0.2	0.16	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_warden.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-18.7	-19.9	-23.1	-8.6	2.99	-24.9	-26.2	-29.3	lufs	-21.9	1.134	1.13	-24.9	-22.6	-2.3	-2.31	0.800	0.00	ок	ваниль entity.warden.ambient
+mod	entity.infected_warden.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-15.2	-11.5	-19.1	-3.0	0.60	-19.5	-15.8	-23.4	lufs	-15.2	1.641	1.64	-19.5	-18.3	-1.2	-1.17	1.000	0.00	ок	ваниль entity.warden.roar
+mod	entity.infected_warden.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-16.3	-11.4	-19.3	-2.5	0.49	-20.6	-15.7	-23.6	lufs	-16.2	1.658	1.66	-20.6	-19.4	-1.2	-1.19	1.000	0.00	ок	ваниль entity.warden.hurt
+mod	entity.infected_warden.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-14.1	-12.9	-20.0	-2.6	1.91	-18.4	-17.3	-24.3	lufs	-18.2	1.020	1.02	-18.4	-18.3	-0.1	-0.06	1.000	0.00	ок	ваниль entity.warden.death
+mod	entity.infected_wither.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-18.1	-19.6	-23.1	-2.9	2.91	-24.4	-25.9	-29.3	lufs	-18.0	1.666	1.67	-24.4	-21.2	-3.1	-3.13	0.800	0.00	файл +4.4 дБ	ваниль entity.wither.ambient -4.5
+mod	entity.infected_wither.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-14.3	-11.5	-19.1	1.0	0.66	-18.6	-15.9	-23.4	lufs	-18.3	1.040	1.04	-18.6	-18.5	-0.1	-0.12	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_wither.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-16.2	-11.9	-19.0	-0.0	0.42	-20.5	-16.2	-23.3	lufs	-16.0	1.679	1.68	-20.5	-19.3	-1.2	-1.21	1.000	0.00	ок	ваниль entity.wither.hurt -2.2
+mod	entity.infected_wither.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-13.3	-12.9	-20.0	-0.3	1.69	-17.6	-17.2	-24.4	lufs	-14.5	1.436	1.44	-17.6	-16.7	-0.9	-0.92	1.000	0.00	ок	ваниль entity.wither.death -3.0
+mod	entity.infected_zombie_villager.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-20.6	-20.1	-23.0	-8.9	3.05	-26.8	-26.4	-29.3	lufs	-24.6	1.038	1.04	-26.8	-24.8	-2.1	-2.06	0.800	0.00	ок	ваниль entity.zombie_villager.ambient
+mod	entity.infected_zombie_villager.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-15.5	-10.4	-19.0	-3.0	0.83	-19.9	-14.7	-23.3	lufs	-18.3	1.197	1.20	-19.9	-19.3	-0.5	-0.51	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_zombie_villager.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-18.4	-11.6	-19.0	-2.6	0.44	-22.7	-15.9	-23.3	lufs	-23.0	0.962	0.96	-22.7	-23.0	0.3	0.34	1.000	0.00	ок	ваниль entity.zombie_villager.hurt
+mod	entity.infected_zombie_villager.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-15.1	-12.4	-20.0	-2.7	1.56	-19.4	-16.7	-24.3	lufs	-21.7	0.764	0.76	-19.4	-21.7	2.3	2.34	1.000	0.00	ок	ваниль entity.zombie_villager.death
+mod	entity.infected_elder_guardian.ambient	infected.ambient	False	1	FRONT4	0.80	1.00	0.800	-18.8	-18.3	-23.1	-6.7	2.62	-25.1	-24.5	-29.3	lufs	-19.3	1.560	1.56	-25.1	-22.0	-3.0	-3.02	0.800	0.00	файл +3.9 дБ	ваниль entity.elder_guardian.ambient
+mod	entity.infected_elder_guardian.attack	infected.attack	False	1	FRONT4	1.00	1.00	1.000	-13.9	-11.4	-19.0	-1.9	0.85	-18.2	-15.7	-23.3	lufs	-18.3	0.993	0.99	-18.2	-18.3	0.1	0.06	1.000	0.00	ок	медиана роли (нет аналога)
+mod	entity.infected_elder_guardian.hurt	infected.hurt	False	1	FRONT4	1.00	1.00	1.000	-16.1	-10.7	-19.0	-1.7	0.53	-20.4	-15.0	-23.3	lufs	-20.9	0.944	0.94	-20.4	-20.9	0.5	0.50	1.000	0.00	ок	ваниль entity.elder_guardian.hurt
+mod	entity.infected_elder_guardian.death	infected.death	False	1	FRONT4	1.00	1.00	1.000	-14.4	-12.4	-20.0	-1.5	1.50	-18.7	-16.8	-24.3	lufs	-22.8	0.627	0.63	-18.7	-22.8	4.1	4.05	1.000	0.00	v_json	ваниль entity.elder_guardian.death
+van	ambient.cave	vanilla		19	NONPOS	1.00	1.00	1.000	-16.9	-13.2	-22.1	0.1	6.40	-18.4	-14.7	-23.5										0.00		
+van	ambient.underwater.loop	vanilla		1	NONPOS	0.65	1.00	0.650	-39.2	-37.6	-45.0	-25.7	27.40	-44.5	-42.8	-50.2										0.00		
+van	ambient.underwater.loop.additions	vanilla		8	NONPOS	1.00	1.00	1.000	-43.0	-39.5	-52.0	-21.0	2.37	-44.5	-41.0	-53.5										0.00		
+van	block.amethyst_block.break	vanilla		4	FRONT4	1.00	1.00	1.000	-25.8	-18.3	-31.7	-2.0	1.26	-30.2	-22.6	-36.0										0.00		
+van	block.amethyst_block.chime	vanilla		1	FRONT4	0.20	1.00	0.200	-40.6	-40.7	-50.5	-29.3	4.32	-58.9	-59.0	-68.8										0.00		
+van	block.ancient_debris.break	vanilla		5	FRONT4	1.00	1.00	1.000	-27.7	-18.7	-28.3	-2.4	0.50	-32.0	-23.0	-32.6										0.00		
+van	block.ancient_debris.place	vanilla		5	FRONT4	1.00	1.00	1.000	-27.7	-18.7	-28.3	-2.4	0.50	-32.0	-23.0	-32.6										0.00		
+van	block.anvil.break	vanilla		4	FRONT4	1.00	1.00	1.000	-28.5	-18.6	-28.5	-2.5	0.50	-32.8	-22.9	-32.9										0.00		
+van	block.anvil.fall	vanilla		6	FRONT4	1.00	1.00	1.000	-32.7	-22.6	-32.8	-5.5	0.55	-37.1	-26.9	-37.1										0.00		
+van	block.anvil.hit	vanilla		6	FRONT4	1.00	1.00	1.000	-32.7	-22.6	-32.8	-5.5	0.55	-37.1	-26.9	-37.1										0.00		
+van	block.anvil.land	vanilla		1	FRONT4	1.00	1.00	1.000	-8.7	-7.0	-13.9	2.1	0.75	-13.0	-11.3	-18.2										0.00		
+van	block.anvil.place	vanilla		1	FRONT4	1.00	1.00	1.000	-8.7	-7.0	-13.9	2.1	0.75	-13.0	-11.3	-18.2										0.00		
+van	block.anvil.step	vanilla		6	FRONT4	1.00	1.00	1.000	-32.7	-22.6	-32.8	-5.5	0.55	-37.1	-26.9	-37.1										0.00		
+van	block.bamboo.break	vanilla		6	FRONT4	0.80	1.00	0.800	-31.0	-22.8	-32.3	-4.2	0.44	-37.2	-29.0	-38.6										0.00		
+van	block.bamboo.fall	vanilla		6	FRONT4	1.00	1.00	1.000	-27.9	-19.3	-26.7	-1.5	0.30	-32.3	-23.7	-31.1										0.00		
+van	block.bamboo.hit	vanilla		6	FRONT4	1.00	1.00	1.000	-27.9	-19.3	-26.7	-1.5	0.30	-32.3	-23.7	-31.1										0.00		
+van	block.bamboo.place	vanilla		6	FRONT4	0.80	1.00	0.800	-31.0	-22.8	-32.3	-4.2	0.44	-37.2	-29.0	-38.6										0.00		
+van	block.bamboo.step	vanilla		6	FRONT4	1.00	1.00	1.000	-27.9	-19.3	-26.7	-1.5	0.30	-32.3	-23.7	-31.1										0.00		
+van	block.bamboo_wood_pressure_plate.click_off	vanilla		1	FRONT4	0.30	1.00	0.300	-26.4	-19.4	-26.9	-0.1	0.28	-41.2	-34.2	-41.7										0.00		
+van	block.bamboo_wood_pressure_plate.click_on	vanilla		1	FRONT4	0.30	1.00	0.300	-26.4	-19.4	-26.9	-0.1	0.28	-41.2	-34.2	-41.7										0.00		
+van	block.bell.use	vanilla		6	FRONT4	12.00	1.00	1.000	-27.1	-24.0	-35.4	-13.5	2.49	-28.9	-25.8	-37.2										0.00		
+van	block.bone_block.break	vanilla		5	FRONT4	0.90	1.00	0.900	-25.6	-16.2	-25.3	-0.1	0.42	-30.8	-21.4	-30.5										0.00		
+van	block.bone_block.fall	vanilla		5	FRONT4	1.00	1.00	1.000	-30.8	-21.0	-31.1	-2.4	0.55	-35.1	-25.4	-35.5										0.00		
+van	block.bone_block.hit	vanilla		5	FRONT4	1.00	1.00	1.000	-30.8	-21.0	-31.1	-2.4	0.55	-35.1	-25.4	-35.5										0.00		
+van	block.bone_block.place	vanilla		5	FRONT4	0.90	1.00	0.900	-25.6	-16.2	-25.3	-0.1	0.42	-30.8	-21.4	-30.5										0.00		
+van	block.bone_block.step	vanilla		5	FRONT4	1.00	1.00	1.000	-30.8	-21.0	-31.1	-2.4	0.55	-35.1	-25.4	-35.5										0.00		
+van	block.cherry_wood_pressure_plate.click_off	vanilla		1	FRONT4	0.30	1.00	0.300	-26.4	-19.4	-26.9	-0.1	0.28	-41.2	-34.2	-41.7										0.00		
+van	block.cherry_wood_pressure_plate.click_on	vanilla		1	FRONT4	0.30	1.00	0.300	-26.4	-19.4	-26.9	-0.1	0.28	-41.2	-34.2	-41.7										0.00		
+van	block.comparator.click	vanilla		1	FRONT4	1.00	1.00	1.000	-26.4	-19.4	-26.9	-0.1	0.28	-30.8	-23.8	-31.2										0.00		
+van	block.conduit.ambient	vanilla		1	FRONT4	1.00	1.00	1.000	-22.3	-12.7	-22.2	-4.8	4.55	-26.7	-17.0	-26.6										0.00		
+van	block.dispenser.dispense	vanilla		1	FRONT4	1.00	1.00	1.000	-26.4	-19.4	-26.9	-0.1	0.28	-30.8	-23.8	-31.2										0.00		
+van	block.dispenser.fail	vanilla		1	FRONT4	1.00	1.00	1.000	-26.4	-19.4	-26.9	-0.1	0.28	-30.8	-23.8	-31.2										0.00		
+van	block.dripstone_block.break	vanilla		5	FRONT4	1.00	1.00	1.000	-29.9	-20.9	-29.9	-4.1	0.43	-34.2	-25.3	-34.2										0.00		
+van	block.dripstone_block.fall	vanilla		6	FRONT4	1.00	1.00	1.000	-32.1	-23.6	-32.4	-4.4	0.42	-36.4	-28.0	-36.7										0.00		
+van	block.dripstone_block.hit	vanilla		6	FRONT4	1.00	1.00	1.000	-32.1	-23.6	-32.4	-4.4	0.42	-36.4	-28.0	-36.7										0.00		
+van	block.dripstone_block.place	vanilla		5	FRONT4	1.00	1.00	1.000	-29.9	-20.9	-29.9	-4.1	0.43	-34.2	-25.3	-34.2										0.00		
+van	block.dripstone_block.step	vanilla		6	FRONT4	1.00	1.00	1.000	-32.1	-23.6	-32.4	-4.4	0.42	-36.4	-28.0	-36.7										0.00		
+van	block.end_gateway.spawn	vanilla		4	FRONT4	1.00	1.00	1.000	-10.2	-6.4	-15.4	1.2	3.25	-14.5	-10.7	-19.8										0.00		
+van	block.end_portal.spawn	vanilla		1	FRONT4	1.00	1.00	1.000	-9.1	-9.1	-20.9	0.4	7.07	-13.4	-13.4	-25.2										0.00		
+van	block.fungus.step	vanilla		12	FRONT4	0.90	1.00	0.900	-34.2	-27.6	-36.6	-12.4	0.45	-39.4	-32.8	-41.8										0.00		
+van	block.glass.break	vanilla		3	FRONT4	1.00	1.00	1.000	-18.1	-12.4	-23.0	2.5	0.69	-22.4	-16.7	-27.3										0.00		
+van	block.glass.fall	vanilla		6	FRONT4	1.00	1.00	1.000	-32.7	-22.6	-32.8	-5.5	0.55	-37.1	-26.9	-37.1										0.00		
+van	block.glass.hit	vanilla		6	FRONT4	1.00	1.00	1.000	-32.7	-22.6	-32.8	-5.5	0.55	-37.1	-26.9	-37.1										0.00		
+van	block.glass.place	vanilla		4	FRONT4	1.00	1.00	1.000	-28.5	-18.6	-28.5	-2.5	0.50	-32.8	-22.9	-32.9										0.00		
+van	block.glass.step	vanilla		6	FRONT4	1.00	1.00	1.000	-32.7	-22.6	-32.8	-5.5	0.55	-37.1	-26.9	-37.1										0.00		
+van	block.grass.break	vanilla		4	FRONT4	1.00	1.00	1.000	-21.6	-16.8	-24.5	-1.5	0.50	-25.9	-21.2	-28.9										0.00		
+van	block.grass.fall	vanilla		6	FRONT4	1.00	1.00	1.000	-36.7	-34.7	-41.3	-17.8	0.54	-41.0	-39.1	-45.6										0.00		
+van	block.grass.hit	vanilla		6	FRONT4	1.00	1.00	1.000	-36.7	-34.7	-41.3	-17.8	0.54	-41.0	-39.1	-45.6										0.00		
+van	block.grass.place	vanilla		4	FRONT4	1.00	1.00	1.000	-21.6	-16.8	-24.5	-1.5	0.50	-25.9	-21.2	-28.9										0.00		
+van	block.grass.step	vanilla		6	FRONT4	1.00	1.00	1.000	-36.7	-34.7	-41.3	-17.8	0.54	-41.0	-39.1	-45.6										0.00		
+van	block.gravel.break	vanilla		4	FRONT4	1.00	1.00	1.000	-23.6	-18.0	-27.0	-0.6	0.50	-28.0	-22.4	-31.3										0.00		
+van	block.gravel.fall	vanilla		4	FRONT4	1.00	1.00	1.000	-21.0	-14.4	-22.2	-0.5	0.52	-25.3	-18.7	-26.5										0.00		
+van	block.gravel.hit	vanilla		4	FRONT4	1.00	1.00	1.000	-21.0	-14.4	-22.2	-0.5	0.52	-25.3	-18.7	-26.5										0.00		
+van	block.gravel.place	vanilla		4	FRONT4	1.00	1.00	1.000	-23.6	-18.0	-27.0	-0.6	0.50	-28.0	-22.4	-31.3										0.00		
+van	block.gravel.step	vanilla		4	FRONT4	1.00	1.00	1.000	-21.0	-14.4	-22.2	-0.5	0.52	-25.3	-18.7	-26.5										0.00		
+van	block.honey_block.break	vanilla		5	FRONT4	1.00	1.00	1.000	-29.4	-24.1	-33.7	-3.0	0.60	-33.7	-28.4	-38.1										0.00		
+van	block.honey_block.fall	vanilla		5	FRONT4	1.00	1.00	1.000	-25.1	-19.8	-29.9	-0.1	1.03	-29.5	-24.2	-34.2										0.00		
+van	block.honey_block.hit	vanilla		5	FRONT4	1.00	1.00	1.000	-25.1	-19.8	-29.9	-0.1	1.03	-29.5	-24.2	-34.2										0.00		
+van	block.honey_block.place	vanilla		5	FRONT4	1.00	1.00	1.000	-29.4	-24.1	-33.7	-3.0	0.60	-33.7	-28.4	-38.1										0.00		
+van	block.honey_block.step	vanilla		5	FRONT4	1.00	1.00	1.000	-25.1	-19.8	-29.9	-0.1	1.03	-29.5	-24.2	-34.2										0.00		
+van	block.iron_door.open	vanilla		4	FRONT4	0.90	1.00	0.900	-22.0	-18.2	-23.8	-0.1	0.40	-27.3	-23.5	-29.0										0.00		
+van	block.ladder.break	vanilla		4	FRONT4	1.00	1.00	1.000	-28.3	-18.5	-28.3	-1.9	0.50	-32.6	-22.8	-32.6										0.00		
+van	block.ladder.place	vanilla		4	FRONT4	1.00	1.00	1.000	-28.3	-18.5	-28.3	-1.9	0.50	-32.6	-22.8	-32.6										0.00		
+van	block.lever.click	vanilla		1	FRONT4	1.00	1.00	1.000	-26.4	-19.4	-26.9	-0.1	0.28	-30.8	-23.8	-31.2										0.00		
+van	block.lodestone.break	vanilla		4	FRONT4	1.00	1.00	1.000	-28.5	-18.6	-28.5	-2.5	0.50	-32.8	-22.9	-32.9										0.00		
+van	block.lodestone.fall	vanilla		6	FRONT4	1.00	1.00	1.000	-32.7	-22.6	-32.8	-5.5	0.55	-37.1	-26.9	-37.1										0.00		
+van	block.lodestone.hit	vanilla		6	FRONT4	1.00	1.00	1.000	-32.7	-22.6	-32.8	-5.5	0.55	-37.1	-26.9	-37.1										0.00		
+van	block.lodestone.step	vanilla		6	FRONT4	1.00	1.00	1.000	-32.7	-22.6	-32.8	-5.5	0.55	-37.1	-26.9	-37.1										0.00		
+van	block.metal.break	vanilla		4	FRONT4	1.00	1.00	1.000	-28.5	-18.6	-28.5	-2.5	0.50	-32.8	-22.9	-32.9										0.00		
+van	block.metal.fall	vanilla		6	FRONT4	1.00	1.00	1.000	-32.7	-22.6	-32.8	-5.5	0.55	-37.1	-26.9	-37.1										0.00		
+van	block.metal.hit	vanilla		6	FRONT4	1.00	1.00	1.000	-32.7	-22.6	-32.8	-5.5	0.55	-37.1	-26.9	-37.1										0.00		
+van	block.metal.place	vanilla		4	FRONT4	1.00	1.00	1.000	-28.5	-18.6	-28.5	-2.5	0.50	-32.8	-22.9	-32.9										0.00		
+van	block.metal.step	vanilla		6	FRONT4	1.00	1.00	1.000	-32.7	-22.6	-32.8	-5.5	0.55	-37.1	-26.9	-37.1										0.00		
+van	block.metal_pressure_plate.click_off	vanilla		1	FRONT4	0.30	1.00	0.300	-26.4	-19.4	-26.9	-0.1	0.28	-41.2	-34.2	-41.7										0.00		
+van	block.metal_pressure_plate.click_on	vanilla		1	FRONT4	0.30	1.00	0.300	-26.4	-19.4	-26.9	-0.1	0.28	-41.2	-34.2	-41.7										0.00		
+van	block.moss.break	vanilla		5	FRONT4	0.93	1.00	0.934	-34.3	-30.3	-38.8	-13.4	0.58	-39.3	-35.3	-43.8										0.00		
+van	block.moss.fall	vanilla		6	FRONT4	1.00	1.00	1.000	-34.3	-31.5	-38.2	-11.4	0.50	-38.6	-35.8	-42.5										0.00		
+van	block.moss.hit	vanilla		6	FRONT4	1.00	1.00	1.000	-34.3	-31.5	-38.2	-11.4	0.50	-38.6	-35.8	-42.5										0.00		
+van	block.moss.place	vanilla		5	FRONT4	0.93	1.00	0.930	-34.3	-30.3	-38.8	-13.4	0.58	-39.3	-35.3	-43.8										0.00		
+van	block.moss.step	vanilla		6	FRONT4	1.00	1.00	1.000	-34.3	-31.5	-38.2	-11.4	0.50	-38.6	-35.8	-42.5										0.00		
+van	block.moss_carpet.break	vanilla		5	FRONT4	0.90	1.00	0.900	-34.3	-30.3	-38.8	-13.4	0.58	-39.6	-35.6	-44.1										0.00		
+van	block.moss_carpet.fall	vanilla		6	FRONT4	0.90	1.00	0.900	-34.3	-31.5	-38.2	-11.4	0.50	-39.5	-36.7	-43.4										0.00		
+van	block.moss_carpet.hit	vanilla		6	FRONT4	0.90	1.00	0.900	-34.3	-31.5	-38.2	-11.4	0.50	-39.5	-36.7	-43.4										0.00		
+van	block.moss_carpet.place	vanilla		5	FRONT4	0.90	1.00	0.900	-34.3	-30.3	-38.8	-13.4	0.58	-39.6	-35.6	-44.1										0.00		
+van	block.moss_carpet.step	vanilla		6	FRONT4	0.90	1.00	0.900	-34.3	-31.5	-38.2	-11.4	0.50	-39.5	-36.7	-43.4										0.00		
+van	block.mud.break	vanilla		6	FRONT4	0.50	1.00	0.500	-20.6	-13.8	-22.6	-0.9	0.39	-31.0	-24.1	-33.0										0.00		
+van	block.mud.fall	vanilla		6	FRONT4	0.50	1.00	0.500	-21.7	-15.6	-20.8	-0.9	0.21	-32.0	-26.0	-31.1										0.00		
+van	block.mud.hit	vanilla		6	FRONT4	0.50	1.00	0.500	-21.7	-15.6	-20.8	-0.9	0.21	-32.0	-26.0	-31.1										0.00		
+van	block.mud.place	vanilla		6	FRONT4	0.50	1.00	0.500	-20.6	-13.8	-22.6	-0.9	0.39	-31.0	-24.1	-33.0										0.00		
+van	block.mud.step	vanilla		6	FRONT4	0.50	1.00	0.500	-21.7	-15.6	-20.8	-0.9	0.21	-32.0	-26.0	-31.1										0.00		
+van	block.nether_wart.break	vanilla		6	FRONT4	0.90	1.00	0.900	-34.2	-27.6	-36.6	-12.4	0.45	-39.4	-32.8	-41.8										0.00		
+van	block.nether_wood_pressure_plate.click_off	vanilla		1	FRONT4	0.30	1.00	0.300	-26.4	-19.4	-26.9	-0.1	0.28	-41.2	-34.2	-41.7										0.00		
+van	block.nether_wood_pressure_plate.click_on	vanilla		1	FRONT4	0.30	1.00	0.300	-26.4	-19.4	-26.9	-0.1	0.28	-41.2	-34.2	-41.7										0.00		
+van	block.note_block.bass	vanilla		1	FRONT4	1.00	1.00	1.000	-18.5	-9.3	-17.2	-1.8	0.47	-22.9	-13.7	-21.6										0.00		
+van	block.pointed_dripstone.break	vanilla		5	FRONT4	1.00	1.00	1.000	-29.9	-20.9	-29.9	-4.1	0.43	-34.2	-25.3	-34.2										0.00		
+van	block.pointed_dripstone.fall	vanilla		6	FRONT4	1.00	1.00	1.000	-32.1	-23.6	-32.4	-4.4	0.42	-36.4	-28.0	-36.7										0.00		
+van	block.pointed_dripstone.hit	vanilla		6	FRONT4	1.00	1.00	1.000	-32.1	-23.6	-32.4	-4.4	0.42	-36.4	-28.0	-36.7										0.00		
+van	block.pointed_dripstone.place	vanilla		5	FRONT4	1.00	1.00	1.000	-29.9	-20.9	-29.9	-4.1	0.43	-34.2	-25.3	-34.2										0.00		
+van	block.pointed_dripstone.step	vanilla		6	FRONT4	1.00	1.00	1.000	-32.1	-23.6	-32.4	-4.4	0.42	-36.4	-28.0	-36.7										0.00		
+van	block.sand.fall	vanilla		5	FRONT4	1.00	1.00	1.000	-27.2	-22.1	-26.8	0.1	0.22	-31.5	-26.4	-31.2										0.00		
+van	block.sand.hit	vanilla		5	FRONT4	1.00	1.00	1.000	-27.2	-22.1	-26.8	0.1	0.22	-31.5	-26.4	-31.2										0.00		
+van	block.sand.step	vanilla		5	FRONT4	1.00	1.00	1.000	-27.2	-22.1	-26.8	0.1	0.22	-31.5	-26.4	-31.2										0.00		
+van	block.sculk.break	vanilla		14	FRONT4	1.00	1.00	1.000	-31.1	-28.0	-38.3	-9.0	1.47	-35.5	-32.3	-42.7										0.00		
+van	block.sculk.fall	vanilla		6	FRONT4	1.00	1.00	1.000	-34.3	-30.8	-40.3	-9.0	1.18	-38.6	-35.1	-44.6										0.00		
+van	block.sculk.hit	vanilla		6	FRONT4	1.00	1.00	1.000	-34.3	-30.8	-40.3	-9.0	1.18	-38.6	-35.1	-44.6										0.00		
+van	block.sculk.step	vanilla		6	FRONT4	1.00	1.00	1.000	-34.3	-30.8	-40.3	-9.0	1.18	-38.6	-35.1	-44.6										0.00		
+van	block.sculk_catalyst.bloom	vanilla		13	FRONT4	0.25	1.00	0.250	-32.1	-30.6	-41.1	-14.9	3.09	-48.5	-46.9	-57.5										0.00		
+van	block.sculk_sensor.clicking	vanilla		6	FRONT4	0.73	1.00	0.730	-18.5	-13.3	-22.6	-0.5	1.26	-25.5	-20.3	-29.7										0.00		
+van	block.sculk_sensor.fall	vanilla		6	FRONT4	1.00	1.00	1.000	-34.3	-30.8	-40.3	-9.0	1.18	-38.6	-35.1	-44.6										0.00		
+van	block.sculk_sensor.hit	vanilla		6	FRONT4	1.00	1.00	1.000	-34.3	-30.8	-40.3	-9.0	1.18	-38.6	-35.1	-44.6										0.00		
+van	block.sculk_sensor.step	vanilla		6	FRONT4	1.00	1.00	1.000	-34.3	-30.8	-40.3	-9.0	1.18	-38.6	-35.1	-44.6										0.00		
+van	block.sculk_shrieker.fall	vanilla		6	FRONT4	1.00	1.00	1.000	-34.3	-30.8	-40.3	-9.0	1.18	-38.6	-35.1	-44.6										0.00		
+van	block.sculk_shrieker.hit	vanilla		6	FRONT4	1.00	1.00	1.000	-34.3	-30.8	-40.3	-9.0	1.18	-38.6	-35.1	-44.6										0.00		
+van	block.sculk_shrieker.shriek	vanilla		5	FRONT4	0.85	1.00	0.850	-13.0	-12.3	-22.2	-1.1	6.48	-18.7	-18.0	-28.0										0.00		
+van	block.sculk_shrieker.step	vanilla		6	FRONT4	1.00	1.00	1.000	-34.3	-30.8	-40.3	-9.0	1.18	-38.6	-35.1	-44.6										0.00		
+van	block.sculk_vein.fall	vanilla		6	FRONT4	1.00	1.00	1.000	-34.3	-30.8	-40.3	-9.0	1.18	-38.6	-35.1	-44.6										0.00		
+van	block.sculk_vein.hit	vanilla		6	FRONT4	1.00	1.00	1.000	-34.3	-30.8	-40.3	-9.0	1.18	-38.6	-35.1	-44.6										0.00		
+van	block.sculk_vein.step	vanilla		6	FRONT4	1.00	1.00	1.000	-34.3	-30.8	-40.3	-9.0	1.18	-38.6	-35.1	-44.6										0.00		
+van	block.slime_block.break	vanilla		4	FRONT4	1.00	1.00	1.000	-23.0	-15.5	-25.6	0.2	0.67	-27.3	-19.8	-29.9										0.00		
+van	block.slime_block.fall	vanilla		5	FRONT4	1.00	1.00	1.000	-24.9	-18.2	-25.2	-0.2	0.25	-29.2	-22.5	-29.5										0.00		
+van	block.slime_block.hit	vanilla		5	FRONT4	1.00	1.00	1.000	-24.9	-18.2	-25.2	-0.2	0.25	-29.2	-22.5	-29.5										0.00		
+van	block.slime_block.place	vanilla		4	FRONT4	1.00	1.00	1.000	-23.0	-15.5	-25.6	0.2	0.67	-27.3	-19.8	-29.9										0.00		
+van	block.slime_block.step	vanilla		5	FRONT4	1.00	1.00	1.000	-24.9	-18.2	-25.2	-0.2	0.25	-29.2	-22.5	-29.5										0.00		
+van	block.soul_soil.break	vanilla		6	FRONT4	0.80	1.00	0.800	-26.3	-20.7	-32.4	-3.9	1.09	-32.5	-27.0	-38.7										0.00		
+van	block.soul_soil.fall	vanilla		5	FRONT4	1.00	1.00	1.000	-26.9	-20.8	-30.3	-3.0	0.80	-31.2	-25.1	-34.6										0.00		
+van	block.soul_soil.hit	vanilla		5	FRONT4	0.66	1.00	0.660	-26.9	-20.8	-30.3	-3.0	0.80	-34.8	-28.7	-38.2										0.00		
+van	block.soul_soil.place	vanilla		6	FRONT4	0.80	1.00	0.800	-26.3	-20.7	-32.4	-3.9	1.09	-32.5	-27.0	-38.7										0.00		
+van	block.soul_soil.step	vanilla		5	FRONT4	1.00	1.00	1.000	-26.9	-20.8	-30.3	-3.0	0.80	-31.2	-25.1	-34.6										0.00		
+van	block.stone.break	vanilla		4	FRONT4	1.00	1.00	1.000	-28.5	-18.6	-28.5	-2.5	0.50	-32.8	-22.9	-32.9										0.00		
+van	block.stone.fall	vanilla		6	FRONT4	1.00	1.00	1.000	-32.7	-22.6	-32.8	-5.5	0.55	-37.1	-26.9	-37.1										0.00		
+van	block.stone.hit	vanilla		6	FRONT4	1.00	1.00	1.000	-32.7	-22.6	-32.8	-5.5	0.55	-37.1	-26.9	-37.1										0.00		
+van	block.stone.place	vanilla		4	FRONT4	1.00	1.00	1.000	-28.5	-18.6	-28.5	-2.5	0.50	-32.8	-22.9	-32.9										0.00		
+van	block.stone.step	vanilla		6	FRONT4	1.00	1.00	1.000	-32.7	-22.6	-32.8	-5.5	0.55	-37.1	-26.9	-37.1										0.00		
+van	block.stone_button.click_off	vanilla		1	FRONT4	0.30	1.00	0.300	-26.4	-19.4	-26.9	-0.1	0.28	-41.2	-34.2	-41.7										0.00		
+van	block.stone_button.click_on	vanilla		1	FRONT4	0.30	1.00	0.300	-26.4	-19.4	-26.9	-0.1	0.28	-41.2	-34.2	-41.7										0.00		
+van	block.stone_pressure_plate.click_off	vanilla		1	FRONT4	0.30	1.00	0.300	-26.4	-19.4	-26.9	-0.1	0.28	-41.2	-34.2	-41.7										0.00		
+van	block.stone_pressure_plate.click_on	vanilla		1	FRONT4	0.30	1.00	0.300	-26.4	-19.4	-26.9	-0.1	0.28	-41.2	-34.2	-41.7										0.00		
+van	block.tripwire.attach	vanilla		1	FRONT4	1.00	1.00	1.000	-26.4	-19.4	-26.9	-0.1	0.28	-30.8	-23.8	-31.2										0.00		
+van	block.tripwire.click_off	vanilla		1	FRONT4	1.00	1.00	1.000	-26.4	-19.4	-26.9	-0.1	0.28	-30.8	-23.8	-31.2										0.00		
+van	block.tripwire.click_on	vanilla		1	FRONT4	1.00	1.00	1.000	-26.4	-19.4	-26.9	-0.1	0.28	-30.8	-23.8	-31.2										0.00		
+van	block.tripwire.detach	vanilla		4	FRONT4	1.00	1.00	1.000	-21.4	-15.3	-26.0	2.1	0.82	-25.7	-19.6	-30.3										0.00		
+van	block.vine.hit	vanilla		6	FRONT4	1.00	1.00	1.000	-36.7	-34.7	-41.3	-17.8	0.54	-41.0	-39.1	-45.6										0.00		
+van	block.wet_grass.fall	vanilla		6	FRONT4	1.00	1.00	1.000	-31.4	-26.9	-34.8	-8.8	0.53	-35.8	-31.2	-39.1										0.00		
+van	block.wet_grass.hit	vanilla		6	FRONT4	1.00	1.00	1.000	-31.4	-26.9	-34.8	-8.8	0.53	-35.8	-31.2	-39.1										0.00		
+van	block.wet_grass.step	vanilla		6	FRONT4	1.00	1.00	1.000	-31.4	-26.9	-34.8	-8.8	0.53	-35.8	-31.2	-39.1										0.00		
+van	block.wood.break	vanilla		4	FRONT4	1.00	1.00	1.000	-28.3	-18.5	-28.3	-1.9	0.50	-32.6	-22.8	-32.6										0.00		
+van	block.wood.fall	vanilla		6	FRONT4	1.00	1.00	1.000	-28.2	-19.4	-28.9	-2.8	0.55	-32.5	-23.7	-33.2										0.00		
+van	block.wood.hit	vanilla		6	FRONT4	1.00	1.00	1.000	-28.2	-19.4	-28.9	-2.8	0.55	-32.5	-23.7	-33.2										0.00		
+van	block.wood.place	vanilla		4	FRONT4	1.00	1.00	1.000	-28.3	-18.5	-28.3	-1.9	0.50	-32.6	-22.8	-32.6										0.00		
+van	block.wood.step	vanilla		6	FRONT4	1.00	1.00	1.000	-28.2	-19.4	-28.9	-2.8	0.55	-32.5	-23.7	-33.2										0.00		
+van	block.wooden_door.open	vanilla		2	FRONT4	0.90	1.00	0.900	-24.1	-20.4	-25.1	-0.1	0.39	-29.3	-25.7	-30.3										0.00		
+van	block.wooden_pressure_plate.click_off	vanilla		1	FRONT4	0.30	1.00	0.300	-26.4	-19.4	-26.9	-0.1	0.28	-41.2	-34.2	-41.7										0.00		
+van	block.wooden_pressure_plate.click_on	vanilla		1	FRONT4	0.30	1.00	0.300	-26.4	-19.4	-26.9	-0.1	0.28	-41.2	-34.2	-41.7										0.00		
+van	block.wool.break	vanilla		4	FRONT4	1.00	1.00	1.000	-31.5	-22.3	-27.7	-6.9	0.20	-35.8	-26.6	-32.1										0.00		
+van	block.wool.fall	vanilla		4	FRONT4	1.00	1.00	1.000	-31.5	-22.3	-27.7	-6.9	0.20	-35.8	-26.6	-32.1										0.00		
+van	block.wool.hit	vanilla		4	FRONT4	1.00	1.00	1.000	-31.5	-22.3	-27.7	-6.9	0.20	-35.8	-26.6	-32.1										0.00		
+van	block.wool.place	vanilla		4	FRONT4	1.00	1.00	1.000	-31.5	-22.3	-27.7	-6.9	0.20	-35.8	-26.6	-32.1										0.00		
+van	block.wool.step	vanilla		4	FRONT4	1.00	1.00	1.000	-31.5	-22.3	-27.7	-6.9	0.20	-35.8	-26.6	-32.1										0.00		
+van	entity.armor_stand.fall	vanilla		4	FRONT4	1.00	1.00	1.000	-28.3	-18.5	-28.3	-1.9	0.50	-32.6	-22.8	-32.6										0.00		
+van	entity.armor_stand.place	vanilla		4	FRONT4	1.00	1.00	1.000	-28.5	-18.6	-28.5	-2.5	0.50	-32.8	-22.9	-32.9										0.00		
+van	entity.arrow.hit	vanilla		4	FRONT4	1.00	1.00	1.000	-21.4	-15.3	-26.0	2.1	0.82	-25.7	-19.6	-30.3										0.00		
+van	entity.arrow.hit_player	vanilla		1	FRONT4	1.00	1.00	1.000	-17.8	-13.4	-23.7	-1.8	0.75	-22.1	-17.7	-28.0										0.00		
+van	entity.blaze.ambient	vanilla		4	FRONT4	1.00	1.00	1.000	-12.6	-8.5	-18.2	-0.2	2.50	-16.9	-12.9	-22.5										0.00		
+van	entity.blaze.death	vanilla		1	FRONT4	1.00	1.00	1.000	-14.0	-10.9	-19.6	-0.2	3.50	-18.3	-15.2	-23.9										0.00		
+van	entity.blaze.hurt	vanilla		4	FRONT4	1.00	1.00	1.000	-17.8	-12.6	-20.3	1.0	0.50	-22.1	-16.9	-24.6										0.00		
+van	entity.creeper.death	vanilla		1	FRONT4	1.00	1.00	1.000	-27.8	-25.6	-34.1	-11.7	1.22	-32.1	-29.9	-38.4										0.00		
+van	entity.creeper.hurt	vanilla		4	FRONT4	1.00	1.00	1.000	-21.9	-18.9	-25.7	0.8	0.47	-26.2	-23.2	-30.0										0.00		
+van	entity.creeper.primed	vanilla		1	FRONT4	1.00	1.00	1.000	-23.1	-23.7	-33.9	-4.5	2.83	-27.4	-28.0	-38.2										0.00		
+van	entity.dragon_fireball.explode	vanilla		4	FRONT4	1.00	1.00	1.000	-10.2	-6.4	-15.4	1.2	3.25	-14.5	-10.7	-19.8										0.00		
+van	entity.drowned.ambient	vanilla		5	FRONT4	0.90	1.00	0.900	-23.9	-21.1	-27.5	-3.0	2.11	-29.1	-26.4	-32.7										0.00		
+van	entity.drowned.death	vanilla		2	FRONT4	0.90	1.00	0.900	-17.7	-15.1	-23.5	0.1	1.41	-22.9	-20.4	-28.7										0.00		
+van	entity.drowned.hurt	vanilla		3	FRONT4	0.90	1.00	0.900	-19.7	-16.8	-22.2	-0.8	0.72	-24.9	-22.0	-27.5										0.00		
+van	entity.drowned.step	vanilla		5	FRONT4	1.00	1.00	1.000	-28.7	-22.3	-35.1	0.7	1.08	-33.0	-26.6	-39.4										0.00		
+van	entity.drowned.swim	vanilla		4	FRONT4	1.00	1.00	1.000	-18.5	-13.6	-20.6	-0.3	0.62	-22.8	-18.0	-24.9										0.00		
+van	entity.elder_guardian.ambient	vanilla		4	FRONT4	1.00	1.00	1.000	-14.9	-7.8	-16.4	0.0	2.75	-19.3	-12.2	-20.7										0.00		
+van	entity.elder_guardian.death	vanilla		1	FRONT4	1.00	1.00	1.000	-18.5	-7.9	-20.2	0.3	3.00	-22.8	-12.2	-24.6										0.00		
+van	entity.elder_guardian.hurt	vanilla		4	FRONT4	1.00	1.00	1.000	-16.6	-8.9	-16.8	0.4	1.00	-20.9	-13.2	-21.1										0.00		
+van	entity.ender_dragon.ambient	vanilla		4	FRONT4	1.00	1.00	1.000	-8.0	-4.9	-10.0	1.8	3.00	-12.4	-9.3	-14.3										0.00		
+van	entity.ender_dragon.growl	vanilla		4	FRONT4	1.00	1.00	1.000	-8.0	-4.9	-10.0	1.8	3.00	-12.4	-9.3	-14.3										0.00		
+van	entity.enderman.ambient	vanilla		5	FRONT4	1.00	1.00	1.000	-18.3	-11.6	-19.3	0.4	0.75	-22.6	-15.9	-23.6										0.00		
+van	entity.enderman.death	vanilla		1	FRONT4	1.00	1.00	1.000	-10.2	-10.4	-15.2	0.5	1.56	-14.5	-14.7	-19.6										0.00		
+van	entity.enderman.hurt	vanilla		4	FRONT4	1.00	1.00	1.000	-16.7	-11.6	-16.7	0.4	0.42	-21.0	-15.9	-21.0										0.00		
+van	entity.enderman.scream	vanilla		4	FRONT4	1.00	1.00	1.000	-10.2	-9.9	-14.2	1.9	0.90	-14.6	-14.2	-18.5										0.00		
+van	entity.enderman.stare	vanilla		1	FRONT4	1.00	1.00	1.000	-14.4	-13.7	-19.6	-0.4	14.46	-18.7	-18.1	-23.9										0.00		
+van	entity.endermite.ambient	vanilla		4	FRONT4	1.00	1.00	1.000	-22.3	-19.9	-25.9	1.0	0.36	-26.7	-24.2	-30.2										0.00		
+van	entity.endermite.death	vanilla		1	FRONT4	1.00	1.00	1.000	-14.8	-12.0	-21.4	-0.3	0.88	-19.1	-16.4	-25.7										0.00		
+van	entity.endermite.hurt	vanilla		3	FRONT4	1.00	1.00	1.000	-16.1	-13.5	-20.1	1.0	0.46	-20.4	-17.9	-24.4										0.00		
+van	entity.endermite.step	vanilla		4	FRONT4	1.00	1.00	1.000	-30.8	-28.7	-34.6	0.9	0.50	-35.1	-33.0	-39.0										0.00		
+van	entity.evoker.ambient	vanilla		4	FRONT4	1.00	1.00	1.000	-19.4	-15.0	-20.5	-0.9	0.84	-23.7	-19.3	-24.8										0.00		
+van	entity.evoker.cast_spell	vanilla		2	FRONT4	1.00	1.00	1.000	-17.3	-13.9	-21.0	-2.1	1.79	-21.7	-18.2	-25.3										0.00		
+van	entity.evoker.celebrate	vanilla		2	FRONT4	1.00	1.00	1.000	-17.9	-12.7	-19.0	-0.9	0.52	-22.2	-17.0	-23.3										0.00		
+van	entity.evoker.death	vanilla		2	FRONT4	1.00	1.00	1.000	-15.7	-9.3	-16.0	0.4	0.40	-20.0	-13.6	-20.3										0.00		
+van	entity.evoker.hurt	vanilla		2	FRONT4	1.00	1.00	1.000	-17.8	-10.1	-13.5	0.7	0.17	-22.1	-14.5	-17.8										0.00		
+van	entity.evoker.prepare_attack	vanilla		2	FRONT4	1.00	1.00	1.000	-14.7	-9.8	-16.7	-1.9	2.92	-19.1	-14.1	-21.1										0.00		
+van	entity.experience_orb.pickup	vanilla		1	FRONT4	1.00	1.00	1.000	-17.8	-13.4	-23.7	-1.8	0.75	-22.1	-17.7	-28.0										0.00		
+van	entity.generic.death	vanilla		3	FEET	1.00	1.00	1.000	-19.8	-13.0	-23.2	1.2	0.50	-23.8	-17.0	-27.2										0.00		
+van	entity.generic.eat	vanilla		3	FRONT4	1.00	1.00	1.000	-24.0	-19.6	-24.3	-0.5	0.30	-28.3	-23.9	-28.6										0.00		
+van	entity.generic.explode	vanilla		4	FRONT4	1.00	4.00	1.000	-10.2	-6.4	-15.4	1.2	3.25	-12.4	-8.6	-17.6										0.00		
+van	entity.generic.hurt	vanilla		3	FEET	1.00	1.00	1.000	-19.8	-13.0	-23.2	1.2	0.50	-23.8	-17.0	-27.2										0.00		
+van	entity.generic.splash	vanilla		2	FRONT4	1.00	1.00	1.000	-24.7	-18.5	-31.7	-1.4	2.76	-29.0	-22.8	-36.0										0.00		
+van	entity.generic.swim	vanilla		4	FRONT4	1.00	1.00	1.000	-18.5	-13.6	-20.6	-0.3	0.62	-22.8	-18.0	-24.9										0.00		
+van	entity.ghast.ambient	vanilla		7	FRONT4	1.00	1.00	1.000	-21.2	-18.0	-22.9	-7.1	0.81	-25.5	-22.3	-27.2										0.00		
+van	entity.ghast.death	vanilla		1	FRONT4	1.00	1.00	1.000	-20.9	-17.9	-31.1	-3.5	3.06	-25.2	-22.3	-35.4										0.00		
+van	entity.ghast.hurt	vanilla		5	FRONT4	1.00	1.00	1.000	-8.9	-7.6	-12.5	1.7	1.13	-13.3	-11.9	-16.8										0.00		
+van	entity.ghast.scream	vanilla		1	FRONT4	1.00	1.00	1.000	-8.9	-5.2	-11.9	0.4	0.88	-13.2	-9.5	-16.3										0.00		
+van	entity.guardian.ambient	vanilla		4	FRONT4	0.10	1.00	0.100	-13.4	-9.8	-16.3	-0.9	2.01	-37.7	-34.1	-40.7										0.00		
+van	entity.guardian.attack	vanilla		1	FRONT4	1.00	1.00	1.000	-33.9	-33.2	-34.9	-20.8	2.00	-38.2	-37.5	-39.2										0.00		
+van	entity.guardian.death	vanilla		1	FRONT4	1.00	1.00	1.000	-18.4	-8.3	-22.8	0.3	2.00	-22.7	-12.6	-27.1										0.00		
+van	entity.guardian.hurt	vanilla		4	FRONT4	1.00	1.00	1.000	-20.7	-11.8	-22.0	0.2	1.00	-25.0	-16.1	-26.3										0.00		
+van	entity.hoglin.ambient	vanilla		11	FRONT4	0.85	1.00	0.854	-14.7	-8.9	-15.1	-0.0	0.69	-20.4	-14.6	-20.8										0.00		
+van	entity.hoglin.attack	vanilla		4	FRONT4	0.80	1.00	0.800	-11.5	-7.6	-13.6	0.0	0.83	-17.7	-13.9	-19.8										0.00		
+van	entity.hoglin.death	vanilla		3	FRONT4	0.90	1.00	0.900	-7.6	-6.6	-12.7	0.2	1.60	-12.8	-11.8	-17.9										0.00		
+van	entity.hoglin.hurt	vanilla		4	FRONT4	0.80	1.00	0.800	-11.2	-5.9	-13.9	0.2	0.89	-17.4	-12.2	-20.2										0.00		
+van	entity.hoglin.retreat	vanilla		1	FRONT4	0.80	1.00	0.800	-13.4	-7.1	-13.6	-0.1	0.73	-19.6	-13.4	-19.8										0.00		
+van	entity.hoglin.step	vanilla		6	FRONT4	1.00	1.00	1.000	-16.6	-5.9	-17.3	-0.1	0.79	-20.9	-10.3	-21.6										0.00		
+van	entity.hostile.death	vanilla		3	FRONT4	1.00	1.00	1.000	-19.8	-13.0	-23.2	1.2	0.50	-24.2	-17.4	-27.5										0.00		
+van	entity.hostile.hurt	vanilla		3	FRONT4	1.00	1.00	1.000	-19.8	-13.0	-23.2	1.2	0.50	-24.2	-17.4	-27.5										0.00		
+van	entity.hostile.splash	vanilla		2	FRONT4	1.00	1.00	1.000	-24.7	-18.5	-31.7	-1.4	2.76	-29.0	-22.8	-36.0										0.00		
+van	entity.hostile.swim	vanilla		4	FRONT4	1.00	1.00	1.000	-18.5	-13.6	-20.6	-0.3	0.62	-22.8	-18.0	-24.9										0.00		
+van	entity.husk.ambient	vanilla		3	FRONT4	1.00	1.00	1.000	-22.8	-21.0	-27.1	-10.1	1.88	-27.1	-25.3	-31.4										0.00		
+van	entity.husk.death	vanilla		2	FRONT4	1.00	1.00	1.000	-20.1	-16.8	-24.6	-5.8	1.19	-24.4	-21.1	-28.9										0.00		
+van	entity.husk.hurt	vanilla		2	FRONT4	1.00	1.00	1.000	-22.9	-20.2	-27.0	-9.0	0.83	-27.2	-24.5	-31.3										0.00		
+van	entity.husk.step	vanilla		5	FRONT4	1.00	1.00	1.000	-27.9	-21.9	-31.1	-1.0	0.59	-32.2	-26.2	-35.4										0.00		
+van	entity.illusioner.ambient	vanilla		4	FRONT4	1.00	1.00	1.000	-19.2	-15.0	-21.7	-0.7	0.59	-23.5	-19.3	-26.0										0.00		
+van	entity.illusioner.cast_spell	vanilla		2	FRONT4	1.00	1.00	1.000	-17.3	-13.9	-21.0	-2.1	1.79	-21.7	-18.2	-25.3										0.00		
+van	entity.illusioner.death	vanilla		2	FRONT4	1.00	1.00	1.000	-15.0	-8.8	-17.6	0.8	0.73	-19.3	-13.2	-21.9										0.00		
+van	entity.illusioner.hurt	vanilla		3	FRONT4	1.00	1.00	1.000	-18.2	-10.8	-16.5	-0.0	0.24	-22.6	-15.1	-20.8										0.00		
+van	entity.iron_golem.attack	vanilla		1	FRONT4	1.00	1.00	1.000	-29.5	-24.3	-29.8	-13.9	0.27	-33.8	-28.6	-34.1										0.00		
+van	entity.iron_golem.death	vanilla		1	FRONT4	1.00	1.00	1.000	-12.1	-8.3	-17.5	0.6	2.02	-16.4	-12.6	-21.8										0.00		
+van	entity.iron_golem.hurt	vanilla		4	FRONT4	1.00	1.00	1.000	-16.4	-11.7	-18.2	-0.1	0.75	-20.7	-16.0	-22.5										0.00		
+van	entity.iron_golem.step	vanilla		4	FRONT4	1.00	1.00	1.000	-29.4	-20.0	-28.6	-5.8	0.50	-33.7	-24.4	-32.9										0.00		
+van	entity.item.break	vanilla		1	FRONT4	1.00	1.00	1.000	-20.4	-15.0	-21.5	-0.8	0.39	-24.8	-19.4	-25.8										0.00		
+van	entity.item.pickup	vanilla		1	FRONT4	1.00	1.00	1.000	-23.8	-14.7	-20.0	-1.2	0.17	-28.2	-19.0	-24.3										0.00		
+van	entity.lightning_bolt.impact	vanilla		4	FRONT4	1.00	1.00	1.000	-10.2	-6.4	-15.4	1.2	3.25	-14.5	-10.7	-19.8										0.00		
+van	entity.magma_cube.death	vanilla		4	FRONT4	1.00	1.00	1.000	-23.0	-15.5	-25.6	0.2	0.67	-27.3	-19.8	-29.9										0.00		
+van	entity.magma_cube.death_small	vanilla		5	FRONT4	1.00	1.00	1.000	-24.9	-18.2	-25.2	-0.2	0.25	-29.2	-22.5	-29.5										0.00		
+van	entity.magma_cube.hurt	vanilla		4	FRONT4	1.00	1.00	1.000	-23.0	-15.5	-25.6	0.2	0.67	-27.3	-19.8	-29.9										0.00		
+van	entity.magma_cube.hurt_small	vanilla		5	FRONT4	1.00	1.00	1.000	-24.9	-18.2	-25.2	-0.2	0.25	-29.2	-22.5	-29.5										0.00		
+van	entity.magma_cube.squish	vanilla		4	FRONT4	1.00	1.00	1.000	-23.0	-15.5	-25.6	0.2	0.67	-27.3	-19.8	-29.9										0.00		
+van	entity.phantom.ambient	vanilla		5	FRONT4	0.80	1.00	0.800	-22.6	-21.8	-29.6	-5.9	1.49	-28.8	-28.0	-35.8										0.00		
+van	entity.phantom.bite	vanilla		2	FRONT4	1.00	1.00	1.000	-12.1	-10.8	-18.0	0.6	1.29	-16.4	-15.1	-22.3										0.00		
+van	entity.phantom.death	vanilla		3	FRONT4	1.00	1.00	1.000	-15.1	-14.1	-21.2	-2.6	1.86	-19.4	-18.5	-25.6										0.00		
+van	entity.phantom.hurt	vanilla		3	FRONT4	0.75	1.00	0.750	-17.1	-16.0	-21.0	-4.7	0.61	-23.9	-22.8	-27.8										0.00		
+van	entity.piglin.ambient	vanilla		5	FRONT4	0.66	1.00	0.660	-13.7	-8.2	-15.2	-0.0	0.87	-21.6	-16.1	-23.2										0.00		
+van	entity.piglin.death	vanilla		4	FRONT4	0.75	1.00	0.748	-10.2	-8.3	-14.8	0.3	0.95	-17.0	-15.1	-21.7										0.00		
+van	entity.piglin.hurt	vanilla		3	FRONT4	0.70	1.00	0.700	-16.3	-11.4	-20.2	0.2	0.69	-23.8	-18.8	-27.6										0.00		
+van	entity.piglin.step	vanilla		5	FRONT4	0.75	1.00	0.750	-21.5	-11.4	-21.2	-0.1	0.49	-28.3	-18.2	-28.0										0.00		
+van	entity.piglin_brute.ambient	vanilla		9	FRONT4	0.90	1.00	0.900	-20.7	-16.0	-21.7	-1.4	0.90	-25.9	-21.3	-27.0										0.00		
+van	entity.piglin_brute.death	vanilla		3	FRONT4	0.80	1.00	0.800	-12.5	-10.8	-17.5	-0.1	1.44	-18.8	-17.1	-23.8										0.00		
+van	entity.piglin_brute.hurt	vanilla		4	FRONT4	0.64	1.00	0.642	-17.7	-13.3	-21.3	0.1	0.79	-25.9	-21.4	-29.5										0.00		
+van	entity.piglin_brute.step	vanilla		5	FRONT4	0.75	1.00	0.750	-19.7	-9.5	-19.6	-0.1	0.55	-26.5	-16.3	-26.4										0.00		
+van	entity.pillager.ambient	vanilla		4	FRONT4	1.00	1.00	1.000	-15.3	-11.7	-19.1	-0.1	1.02	-19.6	-16.0	-23.4										0.00		
+van	entity.pillager.death	vanilla		2	FRONT4	1.00	1.00	1.000	-13.3	-9.4	-17.9	-0.1	1.06	-17.6	-13.7	-22.2										0.00		
+van	entity.pillager.hurt	vanilla		3	FRONT4	1.00	1.00	1.000	-12.7	-9.5	-15.7	-0.1	0.75	-17.1	-13.9	-20.0										0.00		
+van	entity.player.attack.crit	vanilla		3	FEET	0.70	1.00	0.700	-14.7	-6.3	-15.5	0.8	0.50	-21.8	-13.3	-22.5										0.00		
+van	entity.player.attack.knockback	vanilla		4	FEET	0.70	1.00	0.700	-18.0	-9.9	-19.0	0.8	0.56	-25.0	-17.0	-26.0										0.00		
+van	entity.player.attack.nodamage	vanilla		4	FEET	0.70	1.00	0.700	-25.3	-14.9	-17.5	-1.4	0.09	-32.4	-22.0	-24.5										0.00		
+van	entity.player.attack.strong	vanilla		6	FEET	0.63	1.00	0.632	-17.7	-8.5	-14.1	0.8	0.20	-25.7	-16.5	-22.0										0.00		
+van	entity.player.attack.weak	vanilla		4	FEET	0.70	1.00	0.700	-25.3	-14.9	-17.5	-1.4	0.09	-32.4	-22.0	-24.5										0.00		
+van	entity.player.death	vanilla		3	FEET	1.00	1.00	1.000	-19.8	-13.0	-23.2	1.2	0.50	-23.8	-17.0	-27.2										0.00		
+van	entity.player.hurt	vanilla		3	FEET	1.00	1.00	1.000	-19.8	-13.0	-23.2	1.2	0.50	-23.8	-17.0	-27.2										0.00		
+van	entity.player.splash	vanilla		2	FEET	1.00	1.00	1.000	-24.7	-18.5	-31.7	-1.4	2.76	-28.6	-22.5	-35.6										0.00		
+van	entity.ravager.ambient	vanilla		8	FRONT4	1.00	1.00	1.000	-12.6	-8.4	-14.8	-0.0	1.84	-16.9	-12.7	-19.1										0.00		
+van	entity.ravager.attack	vanilla		3	FRONT4	1.00	1.00	1.000	-14.0	-10.0	-16.5	-0.1	0.98	-18.3	-14.4	-20.9										0.00		
+van	entity.ravager.death	vanilla		3	FRONT4	1.00	1.00	1.000	-10.1	-8.2	-16.0	0.1	3.15	-14.4	-12.5	-20.3										0.00		
+van	entity.ravager.hurt	vanilla		4	FRONT4	1.00	1.00	1.000	-10.0	-7.0	-13.7	0.0	1.22	-14.3	-11.4	-18.0										0.00		
+van	entity.ravager.roar	vanilla		4	FRONT4	1.00	1.00	1.000	-7.9	-5.0	-12.4	0.1	3.75	-12.2	-9.3	-16.8										0.00		
+van	entity.shulker.ambient	vanilla		7	FRONT4	1.00	1.00	1.000	-13.7	-8.9	-13.5	0.6	0.41	-18.0	-13.2	-17.9										0.00		
+van	entity.shulker.death	vanilla		4	FRONT4	1.00	1.00	1.000	-15.6	-10.6	-18.5	0.3	0.96	-19.9	-14.9	-22.8										0.00		
+van	entity.shulker.hurt	vanilla		4	FRONT4	1.00	1.00	1.000	-12.9	-6.2	-11.0	1.1	0.30	-17.2	-10.5	-15.3										0.00		
+van	entity.silverfish.ambient	vanilla		4	FRONT4	1.00	1.00	1.000	-22.3	-19.9	-25.9	1.0	0.36	-26.7	-24.2	-30.2										0.00		
+van	entity.silverfish.death	vanilla		1	FRONT4	1.00	1.00	1.000	-14.8	-12.0	-21.4	-0.3	0.88	-19.1	-16.4	-25.7										0.00		
+van	entity.silverfish.hurt	vanilla		3	FRONT4	1.00	1.00	1.000	-16.1	-13.5	-20.1	1.0	0.46	-20.4	-17.9	-24.4										0.00		
+van	entity.silverfish.step	vanilla		4	FRONT4	1.00	1.00	1.000	-30.8	-28.7	-34.6	0.9	0.50	-35.1	-33.0	-39.0										0.00		
+van	entity.skeleton.ambient	vanilla		3	FRONT4	1.00	1.00	1.000	-36.5	-33.8	-39.5	-16.7	0.65	-40.8	-38.1	-43.9										0.00		
+van	entity.skeleton.death	vanilla		1	FRONT4	1.00	1.00	1.000	-12.6	-10.2	-21.2	1.2	1.50	-16.9	-14.6	-25.5										0.00		
+van	entity.skeleton.hurt	vanilla		4	FRONT4	1.00	1.00	1.000	-14.1	-10.2	-17.8	1.0	0.50	-18.4	-14.5	-22.1										0.00		
+van	entity.skeleton.step	vanilla		4	FRONT4	1.00	1.00	1.000	-23.0	-19.4	-26.8	-1.2	0.50	-27.4	-23.7	-31.1										0.00		
+van	entity.slime.death	vanilla		4	FRONT4	1.00	1.00	1.000	-23.0	-15.5	-25.6	0.2	0.67	-27.3	-19.8	-29.9										0.00		
+van	entity.slime.death_small	vanilla		5	FRONT4	1.00	1.00	1.000	-24.9	-18.2	-25.2	-0.2	0.25	-29.2	-22.5	-29.5										0.00		
+van	entity.slime.hurt	vanilla		4	FRONT4	1.00	1.00	1.000	-23.0	-15.5	-25.6	0.2	0.67	-27.3	-19.8	-29.9										0.00		
+van	entity.slime.hurt_small	vanilla		5	FRONT4	1.00	1.00	1.000	-24.9	-18.2	-25.2	-0.2	0.25	-29.2	-22.5	-29.5										0.00		
+van	entity.slime.jump	vanilla		4	FRONT4	1.00	1.00	1.000	-23.0	-15.5	-25.6	0.2	0.67	-27.3	-19.8	-29.9										0.00		
+van	entity.slime.jump_small	vanilla		5	FRONT4	1.00	1.00	1.000	-24.9	-18.2	-25.2	-0.2	0.25	-29.2	-22.5	-29.5										0.00		
+van	entity.slime.squish	vanilla		4	FRONT4	1.00	1.00	1.000	-23.0	-15.5	-25.6	0.2	0.67	-27.3	-19.8	-29.9										0.00		
+van	entity.slime.squish_small	vanilla		5	FRONT4	1.00	1.00	1.000	-24.9	-18.2	-25.2	-0.2	0.25	-29.2	-22.5	-29.5										0.00		
+van	entity.sniffer.drop_seed	vanilla		3	FRONT4	0.80	1.00	0.800	-23.8	-14.7	-20.0	-1.2	0.17	-30.1	-20.9	-26.3										0.00		
+van	entity.spider.ambient	vanilla		4	FRONT4	1.00	1.00	1.000	-21.3	-22.0	-25.3	-4.5	0.53	-25.6	-26.3	-29.6										0.00		
+van	entity.spider.death	vanilla		1	FRONT4	1.00	1.00	1.000	-24.7	-26.2	-31.8	-8.0	1.38	-29.0	-30.5	-36.2										0.00		
+van	entity.spider.hurt	vanilla		4	FRONT4	1.00	1.00	1.000	-21.3	-22.0	-25.3	-4.5	0.53	-25.6	-26.3	-29.6										0.00		
+van	entity.spider.step	vanilla		4	FRONT4	1.00	1.00	1.000	-24.1	-20.6	-26.3	-0.3	0.50	-28.4	-24.9	-30.6										0.00		
+van	entity.splash_potion.break	vanilla		3	FRONT4	1.00	1.00	1.000	-18.1	-12.4	-23.0	2.5	0.69	-22.4	-16.7	-27.3										0.00		
+van	entity.stray.ambient	vanilla		4	FRONT4	1.00	1.00	1.000	-29.2	-27.4	-32.0	-9.4	0.51	-33.6	-31.7	-36.3										0.00		
+van	entity.stray.death	vanilla		2	FRONT4	1.00	1.00	1.000	-15.6	-14.7	-24.5	-2.2	1.76	-19.9	-19.0	-28.8										0.00		
+van	entity.stray.hurt	vanilla		4	FRONT4	1.00	1.00	1.000	-17.3	-14.2	-21.0	0.2	0.53	-21.7	-18.5	-25.4										0.00		
+van	entity.stray.step	vanilla		4	FRONT4	1.00	1.00	1.000	-29.5	-26.4	-32.2	-10.4	0.40	-33.8	-30.7	-36.5										0.00		
+van	entity.tnt.primed	vanilla		1	FRONT4	1.00	1.00	1.000	-23.1	-23.7	-33.9	-4.5	2.83	-27.4	-28.0	-38.2										0.00		
+van	entity.vex.ambient	vanilla		4	FRONT4	1.00	1.00	1.000	-32.0	-31.5	-40.8	-18.0	2.53	-36.3	-35.8	-45.1										0.00		
+van	entity.vex.death	vanilla		2	FRONT4	1.00	1.00	1.000	-17.9	-18.7	-24.4	-7.4	1.39	-22.2	-23.0	-28.7										0.00		
+van	entity.vex.hurt	vanilla		2	FRONT4	1.00	1.00	1.000	-34.9	-28.9	-35.2	-19.8	0.48	-39.3	-33.2	-39.5										0.00		
+van	entity.vindicator.ambient	vanilla		5	FRONT4	1.00	1.00	1.000	-16.3	-12.5	-18.5	-0.4	0.44	-20.6	-16.8	-22.8										0.00		
+van	entity.vindicator.death	vanilla		2	FRONT4	1.00	1.00	1.000	-14.8	-10.6	-15.9	0.9	0.45	-19.1	-15.0	-20.2										0.00		
+van	entity.vindicator.hurt	vanilla		3	FRONT4	1.00	1.00	1.000	-16.8	-11.8	-17.1	-0.7	0.35	-21.1	-16.1	-21.4										0.00		
+van	entity.warden.agitated	vanilla		6	FRONT4	1.00	1.00	1.000	-17.2	-13.9	-21.2	-1.3	3.36	-21.5	-18.2	-25.5										0.00		
+van	entity.warden.ambient	vanilla		12	FRONT4	1.00	4.00	1.000	-19.7	-16.4	-23.5	-4.6	3.45	-21.9	-18.6	-25.7										0.00		
+van	entity.warden.angry	vanilla		6	FRONT4	1.00	1.00	1.000	-20.1	-16.5	-23.7	-6.5	4.14	-24.5	-20.8	-28.0										0.00		
+van	entity.warden.death	vanilla		2	FRONT4	1.00	4.00	1.000	-16.0	-12.4	-23.4	-2.5	4.26	-18.2	-14.6	-25.6										0.00		
+van	entity.warden.dig	vanilla		1	FRONT4	1.00	1.00	1.000	-13.6	-8.1	-18.3	-0.1	6.82	-17.9	-12.4	-22.6										0.00		
+van	entity.warden.emerge	vanilla		1	FRONT4	1.00	1.00	1.000	-9.6	-5.0	-13.1	0.1	8.53	-14.0	-9.4	-17.4										0.00		
+van	entity.warden.heartbeat	vanilla		4	FRONT4	1.00	5.00	1.000	-16.6	-9.5	-19.5	-1.1	1.27	-18.7	-11.6	-21.5										0.00		
+van	entity.warden.hurt	vanilla		4	FRONT4	1.00	4.00	1.000	-14.0	-9.7	-21.4	-1.2	2.65	-16.2	-11.9	-23.6										0.00		
+van	entity.warden.roar	vanilla		5	FRONT4	1.00	4.00	1.000	-13.0	-10.2	-16.7	-0.3	3.31	-15.2	-12.4	-18.9										0.00		
+van	entity.warden.sniff	vanilla		4	FRONT4	0.75	1.00	0.750	-18.3	-15.2	-22.0	-4.8	2.44	-25.1	-22.0	-28.9										0.00		
+van	entity.warden.sonic_boom	vanilla		4	FRONT4	1.00	1.00	1.000	-11.4	-7.8	-16.2	-0.9	4.00	-15.7	-12.1	-20.5										0.00		
+van	entity.warden.step	vanilla		4	FRONT4	0.30	10.00	1.000	-28.6	-23.7	-32.3	-7.3	1.21	-31.1	-26.1	-34.7										0.00		
+van	entity.warden.tendril_clicks	vanilla		6	FRONT4	1.00	1.00	1.000	-18.5	-13.3	-22.6	-0.5	1.26	-22.8	-17.6	-26.9										0.00		
+van	entity.witch.ambient	vanilla		6	FRONT4	1.00	1.00	1.000	-17.4	-11.3	-19.3	-0.5	0.86	-21.8	-15.7	-23.6										0.00		
+van	entity.witch.celebrate	vanilla		2	FRONT4	1.00	1.00	1.000	-15.7	-9.9	-19.6	-0.8	0.96	-20.0	-14.2	-23.9										0.00		
+van	entity.witch.death	vanilla		3	FRONT4	1.00	1.00	1.000	-14.6	-8.6	-16.7	1.0	0.78	-18.9	-12.9	-21.0										0.00		
+van	entity.witch.drink	vanilla		4	FRONT4	1.00	1.00	1.000	-17.5	-9.9	-15.9	-0.0	0.35	-21.9	-14.2	-20.2										0.00		
+van	entity.witch.hurt	vanilla		3	FRONT4	1.00	1.00	1.000	-16.6	-8.7	-15.7	1.0	0.36	-20.9	-13.0	-20.0										0.00		
+van	entity.witch.throw	vanilla		3	FRONT4	1.00	1.00	1.000	-21.7	-12.5	-17.0	-0.2	0.13	-26.0	-16.8	-21.4										0.00		
+van	entity.wither.ambient	vanilla		4	FRONT4	1.00	1.00	1.000	-9.1	-6.5	-11.6	1.7	2.00	-13.5	-10.8	-15.9										0.00		
+van	entity.wither.death	vanilla		1	FRONT4	1.00	1.00	1.000	-7.2	-3.0	-10.9	1.1	8.00	-11.5	-7.4	-15.2										0.00		
+van	entity.wither.hurt	vanilla		4	FRONT4	1.00	1.00	1.000	-9.5	-5.9	-16.3	1.8	2.00	-13.8	-10.2	-20.7										0.00		
+van	entity.wither.spawn	vanilla		1	FRONT4	1.00	1.00	1.000	-5.5	-5.1	-17.0	0.3	12.00	-9.8	-9.4	-21.4										0.00		
+van	entity.wither_skeleton.ambient	vanilla		3	FRONT4	1.00	1.00	1.000	-28.1	-25.6	-31.8	-13.5	0.94	-32.4	-29.9	-36.1										0.00		
+van	entity.wither_skeleton.death	vanilla		2	FRONT4	1.00	1.00	1.000	-12.1	-7.3	-19.4	1.6	1.62	-16.4	-11.6	-23.7										0.00		
+van	entity.wither_skeleton.hurt	vanilla		4	FRONT4	1.00	1.00	1.000	-14.6	-9.7	-19.7	0.8	0.97	-18.9	-14.0	-24.0										0.00		
+van	entity.wither_skeleton.step	vanilla		4	FRONT4	1.00	1.00	1.000	-20.1	-16.2	-22.6	-0.2	0.52	-24.5	-20.6	-26.9										0.00		
+van	entity.zoglin.ambient	vanilla		7	FRONT4	0.90	1.00	0.900	-14.9	-10.0	-16.1	-0.1	1.30	-20.1	-15.3	-21.4										0.00		
+van	entity.zoglin.attack	vanilla		4	FRONT4	0.80	1.00	0.800	-13.0	-8.7	-14.3	-0.1	0.83	-19.2	-14.9	-20.6										0.00		
+van	entity.zoglin.death	vanilla		3	FRONT4	0.93	1.00	0.930	-12.7	-10.6	-15.9	-0.1	1.77	-17.6	-15.5	-20.9										0.00		
+van	entity.zoglin.hurt	vanilla		3	FRONT4	0.88	1.00	0.876	-13.7	-8.9	-16.6	-0.0	1.06	-19.2	-14.4	-22.1										0.00		
+van	entity.zoglin.step	vanilla		5	FRONT4	1.00	1.00	1.000	-18.7	-8.7	-21.7	-0.6	1.12	-23.0	-13.0	-26.0										0.00		
+van	entity.zombie.ambient	vanilla		3	FRONT4	1.00	1.00	1.000	-19.1	-17.1	-22.7	-6.6	1.50	-23.4	-21.4	-27.0										0.00		
+van	entity.zombie.attack_iron_door	vanilla		3	FRONT4	1.00	1.00	1.000	-9.0	-3.5	-13.1	3.7	0.75	-13.3	-7.8	-17.4										0.00		
+van	entity.zombie.attack_wooden_door	vanilla		4	FRONT4	1.00	1.00	1.000	-9.5	-2.1	-9.5	1.8	0.50	-13.8	-6.4	-13.8										0.00		
+van	entity.zombie.death	vanilla		1	FRONT4	1.00	1.00	1.000	-18.6	-15.7	-19.9	-6.2	0.75	-22.9	-20.0	-24.2										0.00		
+van	entity.zombie.hurt	vanilla		2	FRONT4	1.00	1.00	1.000	-18.9	-15.9	-23.8	-2.9	0.97	-23.3	-20.2	-28.1										0.00		
+van	entity.zombie.infect	vanilla		1	FRONT4	1.00	1.00	1.000	-21.2	-14.3	-27.2	-2.8	2.00	-25.5	-18.6	-31.5										0.00		
+van	entity.zombie.step	vanilla		5	FRONT4	1.00	1.00	1.000	-28.0	-21.6	-33.8	0.1	1.06	-32.3	-25.9	-38.1										0.00		
+van	entity.zombie_villager.ambient	vanilla		3	FRONT4	1.00	1.00	1.000	-20.3	-16.6	-23.6	-4.0	1.33	-24.6	-21.0	-27.9										0.00		
+van	entity.zombie_villager.death	vanilla		1	FRONT4	1.00	1.00	1.000	-17.4	-15.2	-19.2	-4.0	0.77	-21.7	-19.5	-23.5										0.00		
+van	entity.zombie_villager.hurt	vanilla		2	FRONT4	1.00	1.00	1.000	-18.7	-14.6	-23.2	-2.9	0.99	-23.0	-18.9	-27.6										0.00		
+van	entity.zombie_villager.step	vanilla		5	FRONT4	1.00	1.00	1.000	-28.0	-21.6	-33.8	0.1	1.06	-32.3	-25.9	-38.1										0.00		
+van	item.bucket.empty	vanilla		4	FRONT4	1.00	1.00	1.000	-23.4	-20.2	-27.8	-4.8	0.79	-27.7	-24.5	-32.1										0.00		
+van	item.crossbow.hit	vanilla		4	FRONT4	1.00	1.00	1.000	-21.4	-15.3	-26.0	2.1	0.82	-25.7	-19.6	-30.3										0.00		
+van	item.nether_wart.plant	vanilla		12	FRONT4	0.90	1.00	0.900	-34.2	-27.6	-36.6	-12.4	0.45	-39.4	-32.8	-41.8										0.00		
+van	item.shield.break	vanilla		1	FRONT4	1.00	1.00	1.000	-20.4	-15.0	-21.5	-0.8	0.39	-24.8	-19.4	-25.8										0.00		
+van	item.trident.return	vanilla		9	FRONT4	0.80	1.00	0.800	-22.0	-18.3	-26.9	-9.7	2.07	-28.3	-24.6	-33.2										0.00		
+van	music.creative	vanilla		6	NONPOS	1.00	1.00	1.000	-11.3	-11.5	-21.7	-3.6	372.31	-12.8	-13.0	-23.2										0.00		
+van	music.credits	vanilla		1	NONPOS	1.00	1.00	1.000	-9.2	-10.7	-23.5	-3.3	603.00	-10.7	-12.2	-25.0										0.00		
+van	particle.soul_escape	vanilla		13	FRONT4	0.25	1.00	0.250	-32.1	-30.6	-41.1	-14.9	3.09	-48.5	-46.9	-57.5										0.00		
+van	ui.button.click	vanilla		1	NONPOS	1.00	1.00	1.000	-22.8	-20.0	-27.4	0.7	0.28	-24.3	-21.5	-28.9										0.00		
+van	ui.stonecutter.select_recipe	vanilla		1	NONPOS	1.00	1.00	1.000	-26.4	-19.4	-26.9	-0.1	0.28	-27.9	-20.9	-28.4										0.00		
+van	ui.toast.challenge_complete	vanilla		1	NONPOS	0.60	1.00	0.600	-9.7	-8.0	-20.4	-0.1	6.79	-15.6	-14.0	-26.4										0.00		

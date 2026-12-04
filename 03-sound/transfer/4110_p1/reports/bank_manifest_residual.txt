@@ -1,0 +1,156 @@
+Остаточные расхождения манифестов банка (03-sound)
+до:    /tmp/c4110/03-sound
+после: /tmp/work/bank_p0/03-sound
+
+SHA256SUMS_all.txt: строк 159 → 159
+   строк с расхождением (файл отсутствует или не тот, что в манифесте): 60 → 52
+   из них строк без файла на диске: 15 → 15
+   исправлено оверлеем Пакета 1 (8): amb/hive_ambient_tonal_stinger.ogg, combat/combat_flesh_hit_deep_01_axe.ogg, flesh/flesh_block_step_01.ogg, hive/hive_spawn_attack_02.ogg, hive/hive_spawn_attack_04.ogg, hive/hive_spawn_idle_02.ogg, hive/hive_spawn_idle_03.ogg, hive/hive_spawn_idle_04.ogg
+   осталось строк с расхождением (52):
+      amb/hive_ambient_01.ogg
+      amb/hive_ambient_02.ogg
+      amb/hive_ambient_03.ogg
+      amb/hive_ambient_close_01.ogg
+      amb/hive_ambient_close_02.ogg
+      archive/hive/amalgam_breath_01_w1516.ogg
+      archive/hive/amalgam_breath_02_w1516.ogg
+      archive/hive/amalgam_shuffle_01_w1516.ogg
+      archive/hive/amalgam_shuffle_02_w1516.ogg
+      archive/hive/amalgam_shuffle_03_w1516.ogg
+      archive/hive/amalgam_slam_01_w1516.ogg
+      archive/hive/amalgam_slam_02_w1516.ogg
+      archive/hive/spawn_creeper_crawl_01_w1516.ogg
+      archive/hive/spawn_creeper_crawl_02_w1516.ogg
+      archive/hive/spawn_creeper_detonate_01_w1516.ogg
+      archive/hive/spawn_creeper_detonate_02_w1516.ogg
+      archive/hive/spawn_creeper_sac_01_w1516.ogg
+      archive/hive/spawn_creeper_sac_02_w1516.ogg
+      archive/hive/spawn_creeper_sac_03_w1516.ogg
+      block/hive_block_break_01_tear.ogg
+      block/hive_block_break_02_pop.ogg
+      block/hive_block_break_03_crunch.ogg
+      block/nervous_twitch.ogg
+      combat/combat_deflect_01_chitin.ogg
+      combat/combat_deflect_02_bone.ogg
+      combat/combat_deflect_03_metal.ogg
+      combat/combat_deflect_04_glance.ogg
+      combat/combat_deflect_05_parry.ogg
+      combat/combat_flesh_hit_01.ogg
+      combat/combat_flesh_hit_02.ogg
+      combat/combat_flesh_hit_03.ogg
+      combat/combat_flesh_hit_deep_02_crit.ogg
+      combat/combat_flesh_hit_deep_03_blast.ogg
+      combat/combat_stab_01_bone.ogg
+      combat/combat_stab_02_chitin.ogg
+      combat/combat_stab_03_shield.ogg
+      combat/dismember_01.ogg
+      hive/amb_core.ogg
+      hive/amb_deep.ogg
+      hive/amb_surface.ogg
+      hive/amb_threshold.ogg
+      hive/detail_bubbles_01.ogg
+      hive/detail_creak_01.ogg
+      hive/detail_flow_02.ogg
+      hive/detail_membrane_01.ogg
+      hive/detail_scuttle_01.ogg
+      hive/hive_spawn_hurt_01.ogg
+      hive/hive_spawn_hurt_02.ogg
+      hive/hive_spawn_hurt_04.ogg
+      hive/hive_spread_01_creep.ogg
+      hive/hive_spread_02_pulse.ogg
+      hive/hive_spread_03_swell.ogg
+   осталось строк без файла (15):
+      archive/hive/amalgam_breath_01_w1516.ogg
+      archive/hive/amalgam_breath_02_w1516.ogg
+      archive/hive/amalgam_shuffle_01_w1516.ogg
+      archive/hive/amalgam_shuffle_02_w1516.ogg
+      archive/hive/amalgam_shuffle_03_w1516.ogg
+      archive/hive/amalgam_slam_01_w1516.ogg
+      archive/hive/amalgam_slam_02_w1516.ogg
+      archive/hive/spawn_creeper_crawl_01_w1516.ogg
+      archive/hive/spawn_creeper_crawl_02_w1516.ogg
+      archive/hive/spawn_creeper_detonate_01_w1516.ogg
+      archive/hive/spawn_creeper_detonate_02_w1516.ogg
+      archive/hive/spawn_creeper_sac_01_w1516.ogg
+      archive/hive/spawn_creeper_sac_02_w1516.ogg
+      archive/hive/spawn_creeper_sac_03_w1516.ogg
+      block/nervous_twitch.ogg
+
+MANIFEST_ogg.txt: строк 159 → 159
+   строк с расхождением (файл отсутствует или не тот, что в манифесте): 60 → 52
+   из них строк без файла на диске: 15 → 15
+   исправлено оверлеем Пакета 1 (8): amb/hive_ambient_tonal_stinger.ogg, combat/combat_flesh_hit_deep_01_axe.ogg, flesh/flesh_block_step_01.ogg, hive/hive_spawn_attack_02.ogg, hive/hive_spawn_attack_04.ogg, hive/hive_spawn_idle_02.ogg, hive/hive_spawn_idle_03.ogg, hive/hive_spawn_idle_04.ogg
+   осталось строк с расхождением (52):
+      amb/hive_ambient_01.ogg
+      amb/hive_ambient_02.ogg
+      amb/hive_ambient_03.ogg
+      amb/hive_ambient_close_01.ogg
+      amb/hive_ambient_close_02.ogg
+      archive/hive/amalgam_breath_01_w1516.ogg
+      archive/hive/amalgam_breath_02_w1516.ogg
+      archive/hive/amalgam_shuffle_01_w1516.ogg
+      archive/hive/amalgam_shuffle_02_w1516.ogg
+      archive/hive/amalgam_shuffle_03_w1516.ogg
+      archive/hive/amalgam_slam_01_w1516.ogg
+      archive/hive/amalgam_slam_02_w1516.ogg
+      archive/hive/spawn_creeper_crawl_01_w1516.ogg
+      archive/hive/spawn_creeper_crawl_02_w1516.ogg
+      archive/hive/spawn_creeper_detonate_01_w1516.ogg
+      archive/hive/spawn_creeper_detonate_02_w1516.ogg
+      archive/hive/spawn_creeper_sac_01_w1516.ogg
+      archive/hive/spawn_creeper_sac_02_w1516.ogg
+      archive/hive/spawn_creeper_sac_03_w1516.ogg
+      block/hive_block_break_01_tear.ogg
+      block/hive_block_break_02_pop.ogg
+      block/hive_block_break_03_crunch.ogg
+      block/nervous_twitch.ogg
+      combat/combat_deflect_01_chitin.ogg
+      combat/combat_deflect_02_bone.ogg
+      combat/combat_deflect_03_metal.ogg
+      combat/combat_deflect_04_glance.ogg
+      combat/combat_deflect_05_parry.ogg
+      combat/combat_flesh_hit_01.ogg
+      combat/combat_flesh_hit_02.ogg
+      combat/combat_flesh_hit_03.ogg
+      combat/combat_flesh_hit_deep_02_crit.ogg
+      combat/combat_flesh_hit_deep_03_blast.ogg
+      combat/combat_stab_01_bone.ogg
+      combat/combat_stab_02_chitin.ogg
+      combat/combat_stab_03_shield.ogg
+      combat/dismember_01.ogg
+      hive/amb_core.ogg
+      hive/amb_deep.ogg
+      hive/amb_surface.ogg
+      hive/amb_threshold.ogg
+      hive/detail_bubbles_01.ogg
+      hive/detail_creak_01.ogg
+      hive/detail_flow_02.ogg
+      hive/detail_membrane_01.ogg
+      hive/detail_scuttle_01.ogg
+      hive/hive_spawn_hurt_01.ogg
+      hive/hive_spawn_hurt_02.ogg
+      hive/hive_spawn_hurt_04.ogg
+      hive/hive_spread_01_creep.ogg
+      hive/hive_spread_02_pulse.ogg
+      hive/hive_spread_03_swell.ogg
+   осталось строк без файла (15):
+      archive/hive/amalgam_breath_01_w1516.ogg
+      archive/hive/amalgam_breath_02_w1516.ogg
+      archive/hive/amalgam_shuffle_01_w1516.ogg
+      archive/hive/amalgam_shuffle_02_w1516.ogg
+      archive/hive/amalgam_shuffle_03_w1516.ogg
+      archive/hive/amalgam_slam_01_w1516.ogg
+      archive/hive/amalgam_slam_02_w1516.ogg
+      archive/hive/spawn_creeper_crawl_01_w1516.ogg
+      archive/hive/spawn_creeper_crawl_02_w1516.ogg
+      archive/hive/spawn_creeper_detonate_01_w1516.ogg
+      archive/hive/spawn_creeper_detonate_02_w1516.ogg
+      archive/hive/spawn_creeper_sac_01_w1516.ogg
+      archive/hive/spawn_creeper_sac_02_w1516.ogg
+      archive/hive/spawn_creeper_sac_03_w1516.ogg
+      block/nervous_twitch.ogg
+
+Вывод: оверлей Пакета 1 не добавляет расхождений и исправляет 8 строк (свои файлы).
+Остаток — предсуществующий: строки файлов, которых Пакет 1 не касается, и строки
+файлов, отсутствующих в банке релиза (архивные варианты и nervous_twitch).
+Эти строки оверлей не трогает: они не относятся к его файлам.

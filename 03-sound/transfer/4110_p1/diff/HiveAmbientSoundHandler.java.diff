@@ -1,0 +1,45 @@
+--- a/src/main/java/com/carnis/mod/client/sound/HiveAmbientSoundHandler.java
++++ b/src/main/java/com/carnis/mod/client/sound/HiveAmbientSoundHandler.java
+@@ -318,14 +318,17 @@
+         };
+         if (stinger == null) return;
+ 
+-        level.playSound(null, player.blockPosition(), stinger, SoundSource.AMBIENT, 1.0F, 1.0F);
++        // Client-side playback at the listener: Level.playSound(null, …) is a no-op on the client
++        // (ClientLevel.playSeededSound needs player == this.minecraft.player), so the stingers never
++        // reached the mixer. Sound 4.11.0-p1.
++        level.playLocalSound(player.getX(), player.getEyeY(), player.getZ(), stinger, SoundSource.AMBIENT, 1.0F, 1.0F, false);
+     }
+ 
+     private static void playPeriodicEvents(Minecraft client, ClientLevel level) {
+         long now = level.getGameTime();
+         if (nextPulseAt == NO_SCHEDULED_TIME) nextPulseAt = now + PULSE_INTERVAL_TICKS;
+         if (now >= nextPulseAt) {
+-            playOneShot(client, ModSounds.HIVE_PULSE.get());
++            playOneShot(client, ModSounds.HIVE_PULSE.get(), 0.21F);
+             do {
+                 nextPulseAt += PULSE_INTERVAL_TICKS;
+             } while (nextPulseAt <= now);
+@@ -363,7 +366,7 @@
+                         heartbeatSound = null;
+                     }
+                     if (!heartbeatPlaying) {
+-                        heartbeatSound = SimpleSoundInstance.forAmbientAddition(heartbeat);
++                        heartbeatSound = SimpleSoundInstance.forLocalAmbience(heartbeat, 1.0F, 0.15F);
+                         client.getSoundManager().play(heartbeatSound);
+                         heartbeatPlaying = true;
+                     }
+@@ -403,7 +406,12 @@
+     }
+ 
+     private static void playOneShot(Minecraft client, SoundEvent event) {
+-        client.getSoundManager().play(SimpleSoundInstance.forAmbientAddition(event));
++        playOneShot(client, event, 1.0F);
++    }
++
++    /** Non-positional one-shot with the volume on the call (Sound 4.11.0-p1). */
++    private static void playOneShot(Minecraft client, SoundEvent event, float volume) {
++        client.getSoundManager().play(SimpleSoundInstance.forLocalAmbience(event, 1.0F, volume));
+     }
+ 
+     private static void stopHeartbeat(Minecraft client) {

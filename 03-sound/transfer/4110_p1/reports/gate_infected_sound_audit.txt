@@ -1,0 +1,154 @@
+# cmd: python3 02-reviewer/tools/infected_sound_audit.py --sounds-dir 03-sound/sounds_380
+# cwd: /tmp/work/repo_p0p1
+# date: 2026-12-04T12:46:07Z
+Банк: 03-sound/sounds_380/entity
+Существ в реестре: 33, ожидается файлов: 132, найдено: 132
+
+
+существо                   событие   длит.     RMS     пик  crest   центр  <80Гц
+------------------------------------------------------------------------------
+infected_blaze             ambient   3.16с  -23.10   -7.78   15.3   3575Гц  0.00%
+infected_blaze             attack    0.82с  -19.06   -3.15   15.9   3604Гц  0.01%
+infected_blaze             death     1.56с  -20.09   -3.47   16.6   3434Гц  0.02%
+infected_blaze             hurt      0.47с  -19.06   -2.06   17.0   3628Гц  0.00%
+infected_bogged            ambient   2.72с  -23.08   -3.36   19.7   3137Гц  0.00%
+infected_bogged            attack    0.84с  -19.03   -3.11   15.9   3072Гц  0.01%
+infected_bogged            death     1.95с  -20.01   -3.39   16.6   1713Гц  0.35%
+infected_bogged            hurt      0.43с  -19.14   -3.01   16.1   3087Гц  0.01%
+infected_breeze            ambient   3.00с  -23.10   -6.94   16.2   3459Гц  0.00%
+infected_breeze            attack    0.84с  -19.20   -3.01   16.2   3824Гц  0.00%
+infected_breeze            death     2.02с  -20.08   -1.80   18.3   3011Гц  0.13%
+infected_breeze            hurt      0.41с  -19.07   -3.11   16.0   3514Гц  0.00%
+infected_cave_spider       ambient   3.09с  -23.12   -8.12   15.0   4100Гц  0.00%
+infected_cave_spider       attack    0.71с  -19.08   -2.24   16.8   4084Гц  0.00%
+infected_cave_spider       death     1.59с  -20.10   -3.22   16.9   3850Гц  0.07%
+infected_cave_spider       hurt      0.47с  -19.08   -1.63   17.5   4019Гц  0.00%
+infected_creaking          ambient   2.76с  -23.08   -7.45   15.6   2411Гц  0.03%
+infected_creaking          attack    0.59с  -19.05   -2.26   16.8   2570Гц  0.03%
+infected_creaking          death     1.51с  -20.04   -2.15   17.9   1684Гц  0.20%
+infected_creaking          hurt      0.52с  -19.14   -3.01   16.1   2654Гц  0.03%
+infected_drowned           ambient   2.56с  -23.06   -6.55   16.5   2340Гц  0.02%
+infected_drowned           attack    0.68с  -19.10   -2.38   16.7   2173Гц  0.01%
+infected_drowned           death     1.88с  -20.03   -3.37   16.7   1807Гц  0.26%
+infected_drowned           hurt      0.49с  -18.97   -2.54   16.4   2194Гц  0.01%
+infected_elder_guardian    ambient   2.62с  -23.06   -6.68   16.4   2391Гц  0.00%
+infected_elder_guardian    attack    0.85с  -19.00   -1.95   17.0   2102Гц  0.00%
+infected_elder_guardian    death     1.50с  -20.01   -1.53   18.5   1735Гц  0.13%
+infected_elder_guardian    hurt      0.53с  -18.95   -1.72   17.2   1743Гц  0.00%
+infected_enderman          ambient   3.16с  -23.02   -9.79   13.2   1628Гц  0.00%
+infected_enderman          attack    0.79с  -19.11   -2.61   16.5   1633Гц  0.00%
+infected_enderman          death     1.56с  -20.00   -2.37   17.6   1451Гц  0.14%
+infected_enderman          hurt      0.52с  -18.97   -2.28   16.7   1664Гц  0.00%
+infected_endermite         ambient   2.64с  -23.11   -7.43   15.7   4150Гц  0.00%
+infected_endermite         attack    0.82с  -19.07   -1.64   17.4   4163Гц  0.00%
+infected_endermite         death     1.52с  -20.11   -3.04   17.1   3809Гц  0.12%
+infected_endermite         hurt      0.40с  -19.08   -2.41   16.7   4176Гц  0.00%
+infected_evoker            ambient   2.81с  -23.01   -9.91   13.1   1816Гц  0.05%
+infected_evoker            attack    0.59с  -18.98   -3.38   15.6   1777Гц  0.06%
+infected_evoker            death     1.79с  -20.00   -2.84   17.2   1597Гц  0.17%
+infected_evoker            hurt      0.48с  -19.09   -2.18   16.9   1790Гц  0.05%
+infected_ghast             ambient   2.51с  -23.00   -9.53   13.5    804Гц  0.00%
+infected_ghast             attack    0.64с  -18.97   -2.45   16.5    803Гц  0.01%
+infected_ghast             death     2.08с  -20.00   -2.03   18.0    824Гц  0.19%
+infected_ghast             hurt      0.47с  -18.96   -1.73   17.2    815Гц  0.01%
+infected_guardian          ambient   2.38с  -23.06   -5.24   17.8   2495Гц  0.01%
+infected_guardian          attack    0.79с  -19.12   -1.76   17.4   2118Гц  0.01%
+infected_guardian          death     2.01с  -20.02   -2.72   17.3   1712Гц  0.32%
+infected_guardian          hurt      0.45с  -19.16   -2.34   16.8   2226Гц  0.01%
+infected_hoglin            ambient   3.01с  -23.07   -7.49   15.6   2191Гц  0.52%
+infected_hoglin            attack    0.60с  -19.03   -2.40   16.6   2246Гц  0.55%
+infected_hoglin            death     1.94с  -20.01   -3.05   17.0   1420Гц  0.68%
+infected_hoglin            hurt      0.53с  -18.99   -1.84   17.2   2169Гц  0.54%
+infected_husk              ambient   2.62с  -23.00   -9.01   14.0   1026Гц  0.02%
+infected_husk              attack    0.84с  -19.08   -3.03   16.1   1047Гц  0.03%
+infected_husk              death     1.96с  -19.99   -2.36   17.6    968Гц  0.14%
+infected_husk              hurt      0.42с  -18.99   -2.84   16.1   1005Гц  0.02%
+infected_illusioner        ambient   2.56с  -23.01   -8.51   14.5   1839Гц  0.00%
+infected_illusioner        attack    0.78с  -18.98   -2.60   16.4   1803Гц  0.00%
+infected_illusioner        death     2.07с  -19.99   -3.14   16.9   1556Гц  0.12%
+infected_illusioner        hurt      0.49с  -19.19   -2.64   16.6   1813Гц  0.00%
+infected_magma_cube        ambient   2.46с  -23.09   -8.20   14.9   3087Гц  0.03%
+infected_magma_cube        attack    0.64с  -19.14   -2.57   16.6   3167Гц  0.01%
+infected_magma_cube        death     1.78с  -20.04   -3.18   16.9   2247Гц  0.15%
+infected_magma_cube        hurt      0.48с  -19.15   -2.31   16.8   3182Гц  0.03%
+infected_phantom           ambient   2.40с  -23.09   -4.95   18.1   3491Гц  0.00%
+infected_phantom           attack    0.80с  -19.03   -2.50   16.5   3669Гц  0.00%
+infected_phantom           death     1.79с  -20.05   -2.43   17.6   2428Гц  0.20%
+infected_phantom           hurt      0.45с  -19.18   -2.35   16.8   3599Гц  0.00%
+infected_piglin            ambient   3.02с  -22.99   -9.52   13.5   1031Гц  0.02%
+infected_piglin            attack    0.67с  -18.97   -2.01   17.0   1037Гц  0.02%
+infected_piglin            death     1.72с  -19.99   -2.58   17.4   1024Гц  0.12%
+infected_piglin            hurt      0.52с  -18.95   -2.23   16.7   1030Гц  0.02%
+infected_piglin_brute      ambient   2.34с  -23.00   -9.09   13.9   1048Гц  0.06%
+infected_piglin_brute      attack    0.59с  -19.06   -2.80   16.3   1031Гц  0.06%
+infected_piglin_brute      death     1.72с  -19.99   -2.64   17.3   1033Гц  0.15%
+infected_piglin_brute      hurt      0.47с  -18.94   -2.37   16.6   1026Гц  0.06%
+infected_pillager          ambient   2.51с  -17.59   -3.64   14.0   1096Гц  0.00%
+infected_pillager          attack    0.77с  -18.97   -1.83   17.1   1083Гц  0.00%
+infected_pillager          death     1.99с  -20.00   -2.26   17.7   1047Гц  0.11%
+infected_pillager          hurt      0.42с  -18.97   -2.37   16.6   1074Гц  0.00%
+infected_ravager           ambient   2.69с  -17.47   -1.50   16.0   2208Гц  0.06%
+infected_ravager           attack    0.76с  -19.17   -2.02   17.1   2286Гц  0.06%
+infected_ravager           death     1.90с  -20.04   -3.23   16.8   1651Гц  0.34%
+infected_ravager           hurt      0.49с  -19.03   -1.51   17.5   2249Гц  0.05%
+infected_shulker           ambient   2.32с  -23.07   -7.06   16.0   2251Гц  0.03%
+infected_shulker           attack    0.79с  -19.04   -1.75   17.3   2368Гц  0.04%
+infected_shulker           death     1.68с  -20.03   -2.74   17.3   1846Гц  0.18%
+infected_shulker           hurt      0.48с  -19.01   -1.99   17.0   2110Гц  0.04%
+infected_silverfish        ambient   2.82с  -23.12   -7.70   15.4   4157Гц  0.00%
+infected_silverfish        attack    0.65с  -19.09   -2.30   16.8   4268Гц  0.00%
+infected_silverfish        death     1.77с  -20.09   -1.88   18.2   3685Гц  0.11%
+infected_silverfish        hurt      0.51с  -19.27   -2.12   17.2   4244Гц  0.00%
+infected_slime             ambient   2.98с  -23.08   -8.82   14.3   2053Гц  0.03%
+infected_slime             attack    0.78с  -19.01   -2.36   16.6   2067Гц  0.05%
+infected_slime             death     1.83с  -20.02   -1.72   18.3   1388Гц  0.17%
+infected_slime             hurt      0.42с  -19.03   -1.90   17.1   2049Гц  0.04%
+infected_stray             ambient   3.18с  -23.09   -3.30   19.8   3691Гц  0.00%
+infected_stray             attack    0.73с  -19.07   -1.64   17.4   3667Гц  0.00%
+infected_stray             death     1.69с  -20.03   -2.70   17.3   2350Гц  0.25%
+infected_stray             hurt      0.55с  -18.98   -2.80   16.2   4190Гц  0.01%
+infected_vex               ambient   2.41с  -23.10   -6.25   16.8   3584Гц  0.00%
+infected_vex               attack    0.80с  -19.18   -2.90   16.3   3734Гц  0.01%
+infected_vex               death     1.93с  -20.05   -1.60   18.4   2550Гц  0.27%
+infected_vex               hurt      0.50с  -19.04   -1.79   17.3   3755Гц  0.00%
+infected_vindicator        ambient   2.88с  -18.89   -5.16   13.7   1124Гц  0.00%
+infected_vindicator        attack    0.83с  -18.97   -1.60   17.4   1115Гц  0.00%
+infected_vindicator        death     1.99с  -20.00   -2.66   17.3   1165Гц  0.06%
+infected_vindicator        hurt      0.51с  -18.97   -2.35   16.6   1146Гц  0.00%
+infected_warden            ambient   2.99с  -23.08   -8.63   14.5   2489Гц  0.00%
+infected_warden            attack    0.60с  -19.07   -3.03   16.0   2523Гц  0.00%
+infected_warden            death     1.91с  -20.02   -2.65   17.4   1598Гц  0.32%
+infected_warden            hurt      0.49с  -19.26   -2.54   16.7   2514Гц  0.00%
+infected_witch             ambient   3.20с  -22.99   -9.09   13.9   1067Гц  0.00%
+infected_witch             attack    0.57с  -18.99   -2.75   16.2   1054Гц  0.00%
+infected_witch             death     1.54с  -20.00   -3.00   17.0   1003Гц  0.20%
+infected_witch             hurt      0.46с  -18.95   -2.65   16.3   1065Гц  0.00%
+infected_wither            ambient   2.91с  -23.08   -3.75   19.3   3423Гц  0.00%
+infected_wither            attack    0.66с  -19.08   -2.98   16.1   4383Гц  0.00%
+infected_wither            death     1.69с  -20.03   -3.37   16.7   2757Гц  0.16%
+infected_wither            hurt      0.42с  -19.00   -2.79   16.2   4263Гц  0.01%
+infected_wither_skeleton   ambient   2.68с  -23.08   -3.65   19.4   3628Гц  0.00%
+infected_wither_skeleton   attack    0.64с  -19.03   -2.94   16.1   3803Гц  0.01%
+infected_wither_skeleton   death     1.71с  -20.02   -3.40   16.6   1982Гц  0.27%
+infected_wither_skeleton   hurt      0.52с  -19.15   -3.36   15.8   3621Гц  0.00%
+infected_zoglin            ambient   2.69с  -23.07   -9.18   13.9   2349Гц  0.20%
+infected_zoglin            attack    0.57с  -19.05   -2.93   16.1   2293Гц  0.19%
+infected_zoglin            death     1.52с  -20.03   -2.98   17.0   1455Гц  0.61%
+infected_zoglin            hurt      0.45с  -19.14   -1.91   17.2   2387Гц  0.19%
+infected_zombie_villager   ambient   3.05с  -23.00   -9.00   14.0   1008Гц  0.08%
+infected_zombie_villager   attack    0.83с  -18.99   -3.00   16.0   1024Гц  0.09%
+infected_zombie_villager   death     1.56с  -19.99   -2.68   17.3    983Гц  0.21%
+infected_zombie_villager   hurt      0.44с  -18.96   -2.66   16.3   1001Гц  0.08%
+
+Семейства (единообразие):
+  ambient  файлов  33 | RMS -23.1…-17.5 (разброс 5.6 дБ) | crest 13.1…19.8 | пик -9.91…-1.50
+  attack   файлов  33 | RMS -19.2…-19.0 (разброс 0.2 дБ) | crest 15.6…17.4 | пик -3.38…-1.60
+  hurt     файлов  33 | RMS -19.3…-18.9 (разброс 0.3 дБ) | crest 15.8…17.5 | пик -3.36…-1.51
+  death    файлов  33 | RMS -20.1…-20.0 (разброс 0.1 дБ) | crest 16.6…18.5 | пик -3.47…-1.53
+
+sounds.json: событий 132, ссылок на файлы 132, файлов в банке 132
+
+------------------------------------------------------------------------------
+Файлов: 132, провалов: 0, предупреждений: 0, худший пик -1.50 dBFS (infected_ravager/ambient)
+ИТОГ: СХОДИТСЯ
+# exit: 0

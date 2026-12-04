@@ -1,0 +1,46 @@
+A. Состав патча
+  ok   файлов в патче 36 (ожидалось 36: 4 Java, sounds.json, 31 .ogg)
+  ok   все файлы патча есть в эталоне (только замена)
+  ok   все файлы патча отличаются от эталона
+  ok   набор файлов пакета тот же (2115)
+  ok   в пакете изменено файлов 37 — ровно патч (36) и пересчитанный MANIFEST.txt
+  ok   внутренний MANIFEST.txt сходится с содержимым (2114 строк)
+B. Правки Java
+  ok   client/sound/HiveAmbientSoundHandler.java: разбор без ошибок
+  ok   client/sound/HiveAmbientSoundHandler.java: стингер зон играется на клиенте
+  ok   client/sound/HiveAmbientSoundHandler.java: пульс Улья 0,21F
+  ok   client/sound/HiveAmbientSoundHandler.java: сердце в фоновом пульсе 0,15F
+  ok   client/sound/HiveAmbientSoundHandler.java: перегрузка playOneShot с громкостью
+  ok   client/sound/HiveAmbientSoundHandler.java: громкость на вызове
+  ok   client/sound/HiveAmbientSoundHandler.java: нет — старый вызов стингера через playSound(null, …)
+  ok   client/sound/HiveAmbientSoundHandler.java: нет — пульс без громкости
+  ok   client/sound/HiveAmbientSoundHandler.java: нет — forAmbientAddition
+  ok   client/sound/HiveAmbientSoundHandler.java: строк +12 −4 (ожидалось +12 −4)
+  ok   entity/HiveEntity.java: разбор без ошибок
+  ok   entity/HiveEntity.java: критический звук заменяет обычный
+  ok   entity/HiveEntity.java: после критического звука — выход
+  ok   entity/HiveEntity.java: обычный звук — только если критического не было
+  ok   entity/HiveEntity.java: нет — переопределение hurt
+  ok   entity/HiveEntity.java: строк +8 −4 (ожидалось +8 −4)
+  ok   item/BioPurifierItem.java: разбор без ошибок
+  ok   item/BioPurifierItem.java: период петли 80 тиков
+  ok   item/BioPurifierItem.java: перезапуск раз в 80 тиков
+  ok   item/BioPurifierItem.java: нет — перезапуск раз в 10 тиков
+  ok   item/BioPurifierItem.java: строк +3 −1 (ожидалось +3 −1)
+  ok   entity/InfectedSkeletonEntity.java: разбор без ошибок
+  ok   entity/InfectedSkeletonEntity.java: шаг скелета 0,15F
+  ok   entity/InfectedSkeletonEntity.java: нет — шаг скелета 1,0F
+  ok   entity/InfectedSkeletonEntity.java: строк +2 −1 (ожидалось +2 −1)
+C. sounds.json
+  ok   формат записи тот же (2 пробела, без завершающего перевода)
+  ok   набор событий тот же (213)
+  ok   изменено записей volume: 132, stream: 1; изменённого сверх этого нет
+D. Звук (31 файл)
+  ok   все 31 файл декодируются, 44,1 кГц, моно
+  ok   длина потока (granulepos) равна эталонной у 30 файлов; петля очистителя — 220500 отсчётов (5,000 с)
+  ok   пик не выше -1.20 dBFS (худший -1.27)
+E. Оверлей банка
+  ok   31 файл оверлея, 31 файл пакета, 31 мастер и исходные sha сходятся с overlay.json
+  ok   7 записей baseline_master.json указывают на файлы банка после оверлея
+
+ИТОГ: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ

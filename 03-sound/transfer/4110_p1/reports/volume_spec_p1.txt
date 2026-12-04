@@ -1,0 +1,89 @@
+# Спека громкостей Пакета 1: что в неё вошло и что не вошло
+# гейт: tools/volume_effective_check.py --pkg <пакет> --spec spec/volume_spec_4110_p1.json
+
+событий в спеке: 40 — изменённых Пакетом 1 и проверяемых гейтом 36, без изменений (из прежней спеки) 4
+событий вне спеки: 41 (см. ниже; их проверяет scripts/p1_volume_check.py)
+
+acid_splash                        вызов com/carnis/mod/entity/BroodLarvaEntity.java:663 (1.2F) v_code 1.2    targets_by_sample acid_splash=0.4596
+amalgam_roar                       вызов com/carnis/mod/world/GastricBasins.java:253 (1.2F) v_code 1.2    targets_by_sample flesh_amalgam_roar_01=0.4800, flesh_amalgam_roar_02=0.5256
+amalgam_smash                      вызов com/carnis/mod/entity/FleshAmalgamEntity.java:300 (1.0F) v_code 1.0    targets_by_sample flesh_amalgam_smash_01=0.6140, flesh_amalgam_smash_02=0.5850
+amalgam_step                       вызов com/carnis/mod/entity/FleshAmalgamEntity.java:61 (1.0F) v_code 1.0    target 0.3500
+amalgamation_fuse                  вызов com/carnis/mod/event/AmalgamationHandler.java:241 (1.0F) v_code 1.0    target 0.6340
+bone_deflect                       вызов com/carnis/mod/entity/FleshAmalgamEntity.java:485 (1.0F) v_code 1.0    target 0.5980
+combat.armor_deflect               no_code_multiplier доказано гейтом v_code 1.0    targets_by_sample combat_deflect_01_chitin=0.5400, combat_deflect_02_bone=0.5300, combat_deflect_03_metal=0.6000, combat_deflect_04_glance=0.5300, combat_deflect_05_parry=0.5300
+combat.block_stab                  no_code_multiplier доказано гейтом v_code 1.0    targets_by_sample combat_stab_01_bone=0.5500, combat_stab_02_chitin=0.5130, combat_stab_03_shield=0.5190
+combat.flesh_hit                   no_code_multiplier доказано гейтом v_code 1.0    targets_by_sample combat_flesh_hit_01=0.5000, combat_flesh_hit_02=0.5500, combat_flesh_hit_03=0.8900
+combat.flesh_hit_deep              no_code_multiplier доказано гейтом v_code 1.0    targets_by_sample combat_flesh_hit_deep_01_axe=0.4100, combat_flesh_hit_deep_02_crit=0.4720, combat_flesh_hit_deep_03_blast=0.4110
+creeper_rupture                    вызов com/carnis/mod/event/CarnisEvents.java:52 (1.0F) v_code 1.0    target 0.4020
+digestor_churn                     вызов com/carnis/mod/entity/ai/CarnisFeedingGoal.java:120 (1.0F) v_code 1.0    target 0.2430
+flesh_amalgam_death                no_code_multiplier доказано гейтом v_code 1.0    target 0.5470
+flesh_amalgam_hurt                 no_code_multiplier доказано гейтом v_code 1.0    target 0.3970
+hive.alarm                         вызов com/carnis/mod/block/entity/SentinelBeaconBlockEntity.java:90 (1.1F) v_code 1.1    targets_by_sample hive_alarm=0.3608
+hive.amalgam_breath                no_code_multiplier доказано гейтом v_code 1.0    target 0.2500
+hive.amalgam_shuffle               вызов com/carnis/mod/entity/FleshAmalgamEntity.java:64 (1.0F) v_code 1.0    target 0.3500
+hive.amalgam_slam                  вызов com/carnis/mod/entity/ai/FleshAmalgamAbilityGoal.java:62 (1.0F) v_code 1.0    target 0.5500
+hive.detail_bubbles                без изменений — запись прежней спеки перенесена
+hive.detail_creak                  без изменений — запись прежней спеки перенесена
+hive.detail_flow                   без изменений — запись прежней спеки перенесена
+hive.detail_membrane               маркер 'detail,'                   v_code 0.3    targets_by_sample detail_membrane_01=0.2670
+hive.detail_scuttle                без изменений — запись прежней спеки перенесена
+hive.eye_screech                   вызов com/carnis/mod/block/entity/HiveEyeBlockEntity.java:754 (1.0F) v_code 1.0    target 0.3250
+hive.spawn_alert                   вызов com/carnis/mod/world/SkystalkerBirths.java:51 (1.1F) v_code 1.1    targets_by_sample hive_spawn_alert_01=0.3872, hive_spawn_alert_02=0.3014, hive_spawn_alert_03=0.3762, hive_spawn_alert_04=0.3454
+hive.spawn_attack                  вызов com/carnis/mod/entity/FleshbornEntity.java:156 (1.0F) v_code 1.0    targets_by_sample hive_spawn_attack_01=0.3600, hive_spawn_attack_02=0.3600, hive_spawn_attack_03=0.3300, hive_spawn_attack_04=0.3500
+hive.spawn_creeper_crawl           вызов com/carnis/mod/entity/InfectedCreeperEntity.java:372 (1.0F) v_code 1.0    target 0.3000
+hive.spawn_creeper_detonate        вызов com/carnis/mod/entity/InfectedCreeperEntity.java:309 (1.0F) v_code 1.0    target 0.2830
+hive.spawn_creeper_sac             вызов com/carnis/mod/entity/InfectedCreeperEntity.java:299 (1.0F) v_code 1.0    target 0.3200
+hive.spawn_death                   вызов com/carnis/mod/entity/InfectedSkeletonEntity.java:224 (1.0F) v_code 1.0    targets_by_sample hive_spawn_death_01=0.2610, hive_spawn_death_02=0.3230, hive_spawn_death_03=0.3690, hive_spawn_death_04=0.2470
+hive.spawn_hurt_critical           вызов com/carnis/mod/entity/HiveEntity.java:49 (1.0F) v_code 1.0    targets_by_sample hive_spawn_hurt_critical_01=0.5210, hive_spawn_hurt_critical_02=0.4980, hive_spawn_hurt_critical_03=0.5230, hive_spawn_hurt_critical_04=0.5520
+hive.spawn_skeleton_blade          вызов com/carnis/mod/entity/InfectedSkeletonEntity.java:334 (1.0F) v_code 1.0    target 0.3600
+hive.spawn_skeleton_bonecrack      вызов com/carnis/mod/entity/InfectedSkeletonEntity.java:183 (1.0F) v_code 1.0    target 0.4600
+hive.spawn_skeleton_whip           вызов com/carnis/mod/entity/InfectedSkeletonEntity.java:365 (1.0F) v_code 1.0    target 0.3400
+hive.spread                        вызов com/carnis/mod/world/infection/VeinTierEngine.java:232 (0.8F) v_code 0.8    targets_by_sample hive_spread_01_creep=0.4424, hive_spread_02_pulse=0.3072, hive_spread_03_swell=0.3920
+organic_creak                      вызов com/carnis/mod/entity/ai/FleshAmalgamAbilityGoal.java:89 (1.0F) v_code 1.0    target 0.5020
+pulsing_heart_beat                 вызов com/carnis/mod/block/entity/FleshBulbBlockEntity.java:62 (1.0F) v_code 1.0    targets_by_sample heart_pulse=0.3750
+pustule_burst                      вызов com/carnis/mod/block/PustuleClusterBlock.java:116 (1F) v_code 1.0    target 0.3920
+synapse_rupture                    вызов com/carnis/mod/block/NervePillarBlock.java:86 (1.0F) v_code 1.0    target 0.4660
+synapse_shock                      вызов com/carnis/mod/block/SynapseNodeBlock.java:69 (0.8F) v_code 0.8    targets_by_sample synapse_shock=0.2528
+
+вне спеки:
+   block.hive_membrane.place          гейт не может подтвердить множитель кода (v_code 1.0, режимы getter)
+   block.hive_membrane.step           гейт не может подтвердить множитель кода (v_code 0.15, режимы getter)
+   block.purifier_lamp.ignite         гейт не может подтвердить множитель кода (v_code 1.0, режимы positional)
+   block.synapse_node.pulse           гейт не может подтвердить множитель кода (v_code 1.0, режимы positional)
+   combat.dismember                   гейт не может подтвердить множитель кода (v_code 1.0, режимы reference)
+   entity.dart.hit                    гейт не может подтвердить множитель кода (v_code 1.0, режимы entity_getter,getter)
+   entity.incubation_cyst.ambient     гейт не может подтвердить множитель кода (v_code 1.0, режимы positional)
+   entity.incubation_cyst.rupture     гейт не может подтвердить множитель кода (v_code 1.0, режимы positional)
+   entity.infected_pillager.ambient   гейт не может подтвердить множитель кода (v_code 1.0, режимы reference)
+   entity.infected_ravager.ambient    гейт не может подтвердить множитель кода (v_code 1.0, режимы reference)
+   entity.infected_slime.attack       гейт не может подтвердить множитель кода (v_code 1.0, режимы reference)
+   entity.infected_slime.death        гейт не может подтвердить множитель кода (v_code 1.0, режимы reference)
+   entity.infected_slime.hurt         гейт не может подтвердить множитель кода (v_code 1.0, режимы reference)
+   entity.infected_vindicator.ambient гейт не может подтвердить множитель кода (v_code 1.0, режимы reference)
+   entity.infected_witch.attack       гейт не может подтвердить множитель кода (v_code 1.0, режимы reference)
+   entity.pustule_grenade.impact      гейт не может подтвердить множитель кода (v_code 1.0, режимы positional)
+   entity.sinew_shield.block          гейт не может подтвердить множитель кода (v_code 1.0, режимы positional)
+   hive.ambient                       гейт не может подтвердить множитель кода (v_code 0.45, режимы getter)
+   hive.ambient_close                 гейт не может подтвердить множитель кода (v_code 0.2475, режимы bed_loop)
+   hive.ambient_core                  гейт не может подтвердить множитель кода (v_code 0.45, режимы reference)
+   hive.ambient_surface               гейт не может подтвердить множитель кода (v_code 0.45, режимы reference)
+   hive.ambient_tonal_stinger         гейт не может подтвердить множитель кода (v_code 1.0, режимы reference)
+   hive.block_break                   гейт не может подтвердить множитель кода (v_code 1.0, режимы getter)
+   hive.block_place                   гейт не может подтвердить множитель кода (v_code 1.0, режимы getter)
+   hive.heartbeat                     гейт не может подтвердить множитель кода (v_code 1.0, режимы reference)
+   hive.spawn_hurt                    гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,reference)
+   hive.spawn_idle                    гейт не может подтвердить множитель кода (v_code 1.0, режимы getter,reference)
+   hive.zone_stinger_deep             гейт не может подтвердить множитель кода (v_code 1.0, режимы reference)
+   hive.zone_stinger_intensify        гейт не может подтвердить множитель кода (v_code 1.0, режимы reference)
+   hive.zone_stinger_release          гейт не может подтвердить множитель кода (v_code 1.0, режимы reference)
+   item.bone_scythe.hit               гейт не может подтвердить множитель кода (v_code 0.8, режимы reference)
+   item.bone_scythe.swing             гейт не может подтвердить множитель кода (v_code 0.8, режимы reference)
+   item.inoculator.fire               гейт не может подтвердить множитель кода (v_code 1.0, режимы positional)
+   item.ossified_scythe.hit           гейт не может подтвердить множитель кода (v_code 1.0, режимы reference)
+   item.ossified_scythe.swing         гейт не может подтвердить множитель кода (v_code 1.0, режимы reference)
+   item.purification_vial.break       гейт не может подтвердить множитель кода (v_code 1.0, режимы positional)
+   item.purifier.ignite               гейт не может подтвердить множитель кода (v_code 1.0, режимы positional)
+   item.purifier.loop                 гейт не может подтвердить множитель кода (v_code 1.0, режимы positional)
+   phantom_creeper                    гейт не может подтвердить множитель кода (v_code 0.75, режимы reference)
+   phantom_footsteps                  гейт не может подтвердить множитель кода (v_code 0.75, режимы reference)
+   phantom_whisper                    гейт не может подтвердить множитель кода (v_code 0.75, режимы client_positional,getter,positional,reference)

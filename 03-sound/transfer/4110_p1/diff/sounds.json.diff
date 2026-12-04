@@ -1,0 +1,1018 @@
+--- a/src/main/resources/assets/carnis/sounds.json
++++ b/src/main/resources/assets/carnis/sounds.json
+@@ -4,7 +4,7 @@
+     "sounds": [
+       {
+         "name": "carnis:item/inoculator_fire",
+-        "volume": 1.0,
++        "volume": 0.355,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -15,7 +15,7 @@
+     "sounds": [
+       {
+         "name": "carnis:item/dart_hit",
+-        "volume": 0.8,
++        "volume": 0.608,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -26,7 +26,7 @@
+     "sounds": [
+       {
+         "name": "carnis:item/purifier_ignite",
+-        "volume": 1.0,
++        "volume": 0.449,
+         "pitch": 1.0
+       }
+     ]
+@@ -36,9 +36,9 @@
+     "sounds": [
+       {
+         "name": "carnis:item/purifier_loop",
+-        "volume": 1.0,
++        "volume": 0.428,
+         "pitch": 1.0,
+-        "stream": true
++        "stream": false
+       }
+     ]
+   },
+@@ -56,13 +56,13 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/flesh_amalgam_smash_01",
+-        "volume": 1.0,
++        "volume": 0.614,
+         "pitch": 0.95,
+         "weight": 1
+       },
+       {
+         "name": "carnis:entity/flesh_amalgam_smash_02",
+-        "volume": 1.0,
++        "volume": 0.585,
+         "pitch": 1.05,
+         "weight": 1
+       }
+@@ -72,7 +72,8 @@
+     "subtitle": "carnis.subtitle.organic_creak",
+     "sounds": [
+       {
+-        "name": "carnis:entity/organic_creak"
++        "name": "carnis:entity/organic_creak",
++        "volume": 0.502
+       }
+     ]
+   },
+@@ -81,13 +82,13 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/flesh_amalgam_roar_01",
+-        "volume": 1.0,
++        "volume": 0.4,
+         "pitch": 0.75,
+         "weight": 1
+       },
+       {
+         "name": "carnis:entity/flesh_amalgam_roar_02",
+-        "volume": 1.0,
++        "volume": 0.438,
+         "pitch": 0.75,
+         "weight": 1
+       }
+@@ -107,13 +108,13 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/flesh_amalgam_step_01",
+-        "volume": 0.9,
++        "volume": 0.35,
+         "pitch": 0.95,
+         "weight": 1
+       },
+       {
+         "name": "carnis:entity/flesh_amalgam_step_02",
+-        "volume": 0.9,
++        "volume": 0.35,
+         "pitch": 1.05,
+         "weight": 1
+       }
+@@ -124,7 +125,7 @@
+     "sounds": [
+       {
+         "name": "carnis:hallucination/phantom_creeper",
+-        "volume": 1.0,
++        "volume": 0.516,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -134,7 +135,8 @@
+     "subtitle": "carnis.subtitle.phantom_footsteps",
+     "sounds": [
+       {
+-        "name": "carnis:hallucination/phantom_footsteps"
++        "name": "carnis:hallucination/phantom_footsteps",
++        "volume": 0.679
+       }
+     ]
+   },
+@@ -152,14 +154,18 @@
+   "pulsing_heart_beat": {
+     "subtitle": "carnis.subtitle.pulsing_heart_beat",
+     "sounds": [
+-      "carnis:block/heart_pulse"
++      {
++        "name": "carnis:block/heart_pulse",
++        "volume": 0.375
++      }
+     ]
+   },
+   "synapse_shock": {
+     "subtitle": "carnis.subtitle.synapse_shock",
+     "sounds": [
+       {
+-        "name": "carnis:block/synapse_shock"
++        "name": "carnis:block/synapse_shock",
++        "volume": 0.316
+       }
+     ]
+   },
+@@ -168,6 +174,7 @@
+     "sounds": [
+       {
+         "name": "carnis:block/synapse_rupture",
++        "volume": 0.466,
+         "pitch": 1.0
+       }
+     ]
+@@ -177,7 +184,7 @@
+     "sounds": [
+       {
+         "name": "carnis:block/digestor_churn",
+-        "volume": 0.9,
++        "volume": 0.243,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -206,17 +213,17 @@
+       {
+         "name": "carnis:hive/hive_spread_01_creep",
+         "pitch": 0.9,
+-        "volume": 1.921
++        "volume": 0.553
+       },
+       {
+         "name": "carnis:hive/hive_spread_02_pulse",
+         "pitch": 1.0,
+-        "volume": 1.336
++        "volume": 0.384
+       },
+       {
+         "name": "carnis:hive/hive_spread_03_swell",
+         "pitch": 1.1,
+-        "volume": 1.702
++        "volume": 0.49
+       }
+     ]
+   },
+@@ -227,19 +234,19 @@
+         "name": "carnis:combat/combat_flesh_hit_01",
+         "pitch": 0.9,
+         "weight": 1,
+-        "volume": 0.995
++        "volume": 0.5
+       },
+       {
+         "name": "carnis:combat/combat_flesh_hit_02",
+         "pitch": 1.0,
+         "weight": 1,
+-        "volume": 1.27
++        "volume": 0.55
+       },
+       {
+         "name": "carnis:combat/combat_flesh_hit_03",
+         "pitch": 1.1,
+         "weight": 1,
+-        "volume": 1.729
++        "volume": 0.89
+       }
+     ]
+   },
+@@ -248,16 +255,19 @@
+     "sounds": [
+       {
+         "name": "carnis:combat/combat_flesh_hit_deep_01_axe",
++        "volume": 0.41,
+         "pitch": 0.9,
+         "weight": 1
+       },
+       {
+         "name": "carnis:combat/combat_flesh_hit_deep_02_crit",
++        "volume": 0.472,
+         "pitch": 1.0,
+         "weight": 1
+       },
+       {
+         "name": "carnis:combat/combat_flesh_hit_deep_03_blast",
++        "volume": 0.411,
+         "pitch": 1.1,
+         "weight": 1
+       }
+@@ -268,26 +278,31 @@
+     "sounds": [
+       {
+         "name": "carnis:combat/dismember_01",
++        "volume": 0.51,
+         "pitch": 0.85,
+         "weight": 1
+       },
+       {
+         "name": "carnis:combat/dismember_02",
++        "volume": 0.6,
+         "pitch": 0.92,
+         "weight": 1
+       },
+       {
+         "name": "carnis:combat/dismember_03",
++        "volume": 0.6,
+         "pitch": 1.0,
+         "weight": 1
+       },
+       {
+         "name": "carnis:combat/dismember_04",
++        "volume": 0.48,
+         "pitch": 1.08,
+         "weight": 1
+       },
+       {
+         "name": "carnis:combat/dismember_05",
++        "volume": 0.43,
+         "pitch": 1.15,
+         "weight": 1
+       }
+@@ -298,26 +313,31 @@
+     "sounds": [
+       {
+         "name": "carnis:combat/combat_deflect_01_chitin",
++        "volume": 0.54,
+         "pitch": 0.85,
+         "weight": 1
+       },
+       {
+         "name": "carnis:combat/combat_deflect_02_bone",
++        "volume": 0.53,
+         "pitch": 0.92,
+         "weight": 1
+       },
+       {
+         "name": "carnis:combat/combat_deflect_03_metal",
++        "volume": 0.6,
+         "pitch": 1.0,
+         "weight": 1
+       },
+       {
+         "name": "carnis:combat/combat_deflect_04_glance",
++        "volume": 0.53,
+         "pitch": 1.08,
+         "weight": 1
+       },
+       {
+         "name": "carnis:combat/combat_deflect_05_parry",
++        "volume": 0.53,
+         "pitch": 1.15,
+         "weight": 1
+       }
+@@ -328,16 +348,19 @@
+     "sounds": [
+       {
+         "name": "carnis:combat/combat_stab_01_bone",
++        "volume": 0.55,
+         "pitch": 0.9,
+         "weight": 1
+       },
+       {
+         "name": "carnis:combat/combat_stab_02_chitin",
++        "volume": 0.513,
+         "pitch": 1.0,
+         "weight": 1
+       },
+       {
+         "name": "carnis:combat/combat_stab_03_shield",
++        "volume": 0.519,
+         "pitch": 1.1,
+         "weight": 1
+       }
+@@ -349,7 +372,7 @@
+       {
+         "name": "carnis:block/creeper_rupture",
+         "pitch": 0.9,
+-        "volume": 1.0
++        "volume": 0.402
+       }
+     ]
+   },
+@@ -358,7 +381,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/amalgamation_fuse",
+-        "volume": 1.1,
++        "volume": 0.634,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -368,7 +391,8 @@
+     "subtitle": "carnis.subtitle.bone_deflect",
+     "sounds": [
+       {
+-        "name": "carnis:block/bone_deflect"
++        "name": "carnis:block/bone_deflect",
++        "volume": 0.598
+       }
+     ]
+   },
+@@ -377,7 +401,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/acid_splash",
+-        "volume": 1.0,
++        "volume": 0.383,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -386,7 +410,10 @@
+   "pustule_burst": {
+     "subtitle": "carnis.subtitle.pustule_burst",
+     "sounds": [
+-      "carnis:block/pustule_burst"
++      {
++        "name": "carnis:block/pustule_burst",
++        "volume": 0.392
++      }
+     ]
+   },
+   "flesh_amalgam_hurt": {
+@@ -394,7 +421,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/flesh_amalgam_hurt_01",
+-        "volume": 1.0,
++        "volume": 0.397,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -405,7 +432,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/flesh_amalgam_death_01",
+-        "volume": 1.1,
++        "volume": 0.547,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -415,13 +442,16 @@
+     "subtitle": "carnis.subtitle.hive_spawn_creeper_sac",
+     "sounds": [
+       {
+-        "name": "carnis:hive/spawn_creeper_sac_01"
++        "name": "carnis:hive/spawn_creeper_sac_01",
++        "volume": 0.32
+       },
+       {
+-        "name": "carnis:hive/spawn_creeper_sac_02"
++        "name": "carnis:hive/spawn_creeper_sac_02",
++        "volume": 0.32
+       },
+       {
+-        "name": "carnis:hive/spawn_creeper_sac_03"
++        "name": "carnis:hive/spawn_creeper_sac_03",
++        "volume": 0.32
+       }
+     ]
+   },
+@@ -429,10 +459,12 @@
+     "subtitle": "carnis.subtitle.hive_spawn_creeper_crawl",
+     "sounds": [
+       {
+-        "name": "carnis:hive/spawn_creeper_crawl_01"
++        "name": "carnis:hive/spawn_creeper_crawl_01",
++        "volume": 0.3
+       },
+       {
+-        "name": "carnis:hive/spawn_creeper_crawl_02"
++        "name": "carnis:hive/spawn_creeper_crawl_02",
++        "volume": 0.3
+       }
+     ]
+   },
+@@ -440,10 +472,12 @@
+     "subtitle": "carnis.subtitle.hive_spawn_creeper_detonate",
+     "sounds": [
+       {
+-        "name": "carnis:hive/spawn_creeper_detonate_01"
++        "name": "carnis:hive/spawn_creeper_detonate_01",
++        "volume": 0.283
+       },
+       {
+-        "name": "carnis:hive/spawn_creeper_detonate_02"
++        "name": "carnis:hive/spawn_creeper_detonate_02",
++        "volume": 0.283
+       }
+     ]
+   },
+@@ -451,13 +485,16 @@
+     "subtitle": "carnis.subtitle.hive_amalgam_shuffle",
+     "sounds": [
+       {
+-        "name": "carnis:hive/amalgam_shuffle_01"
++        "name": "carnis:hive/amalgam_shuffle_01",
++        "volume": 0.35
+       },
+       {
+-        "name": "carnis:hive/amalgam_shuffle_02"
++        "name": "carnis:hive/amalgam_shuffle_02",
++        "volume": 0.35
+       },
+       {
+-        "name": "carnis:hive/amalgam_shuffle_03"
++        "name": "carnis:hive/amalgam_shuffle_03",
++        "volume": 0.35
+       }
+     ]
+   },
+@@ -472,12 +509,12 @@
+       },
+       {
+         "name": "carnis:hive/amalgam_breath_01",
+-        "volume": 0.35,
++        "volume": 0.25,
+         "weight": 1
+       },
+       {
+         "name": "carnis:hive/amalgam_breath_02",
+-        "volume": 0.35,
++        "volume": 0.25,
+         "weight": 1
+       }
+     ]
+@@ -486,10 +523,12 @@
+     "subtitle": "carnis.subtitle.hive_amalgam_slam",
+     "sounds": [
+       {
+-        "name": "carnis:hive/amalgam_slam_01"
++        "name": "carnis:hive/amalgam_slam_01",
++        "volume": 0.55
+       },
+       {
+-        "name": "carnis:hive/amalgam_slam_02"
++        "name": "carnis:hive/amalgam_slam_02",
++        "volume": 0.55
+       }
+     ]
+   },
+@@ -498,14 +537,17 @@
+     "sounds": [
+       {
+         "name": "carnis:block/hive_block_place_01_soft",
++        "volume": 0.54,
+         "pitch": 0.9
+       },
+       {
+         "name": "carnis:block/hive_block_place_02_dense",
++        "volume": 0.55,
+         "pitch": 1.0
+       },
+       {
+         "name": "carnis:block/hive_block_place_03_wet",
++        "volume": 0.49,
+         "pitch": 1.1
+       }
+     ]
+@@ -515,14 +557,17 @@
+     "sounds": [
+       {
+         "name": "carnis:block/hive_block_break_01_tear",
++        "volume": 0.46,
+         "pitch": 0.9
+       },
+       {
+         "name": "carnis:block/hive_block_break_02_pop",
++        "volume": 0.41,
+         "pitch": 1.0
+       },
+       {
+         "name": "carnis:block/hive_block_break_03_crunch",
++        "volume": 0.42,
+         "pitch": 1.1
+       }
+     ]
+@@ -546,7 +591,8 @@
+     "subtitle": "carnis.subtitle.hive_detail_membrane",
+     "sounds": [
+       {
+-        "name": "carnis:hive/detail_membrane_01"
++        "name": "carnis:hive/detail_membrane_01",
++        "volume": 0.89
+       }
+     ]
+   },
+@@ -578,16 +624,20 @@
+     "subtitle": "carnis.subtitle.hive_spawn_alert",
+     "sounds": [
+       {
+-        "name": "carnis:hive/hive_spawn_alert_01"
++        "name": "carnis:hive/hive_spawn_alert_01",
++        "volume": 0.352
+       },
+       {
+-        "name": "carnis:hive/hive_spawn_alert_02"
++        "name": "carnis:hive/hive_spawn_alert_02",
++        "volume": 0.274
+       },
+       {
+-        "name": "carnis:hive/hive_spawn_alert_03"
++        "name": "carnis:hive/hive_spawn_alert_03",
++        "volume": 0.342
+       },
+       {
+-        "name": "carnis:hive/hive_spawn_alert_04"
++        "name": "carnis:hive/hive_spawn_alert_04",
++        "volume": 0.314
+       }
+     ]
+   },
+@@ -596,25 +646,25 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/hive_spawn_attack_01",
+-        "volume": 0.7,
++        "volume": 0.36,
+         "pitch": 0.94,
+         "weight": 1
+       },
+       {
+         "name": "carnis:hive/hive_spawn_attack_02",
+-        "volume": 0.7,
++        "volume": 0.36,
+         "pitch": 0.98,
+         "weight": 1
+       },
+       {
+         "name": "carnis:hive/hive_spawn_attack_03",
+-        "volume": 0.7,
++        "volume": 0.33,
+         "pitch": 1.02,
+         "weight": 1
+       },
+       {
+         "name": "carnis:hive/hive_spawn_attack_04",
+-        "volume": 0.7,
++        "volume": 0.35,
+         "pitch": 1.06,
+         "weight": 1
+       }
+@@ -625,16 +675,19 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/hive_spawn_idle_01",
+-        "volume": 2.263
++        "volume": 0.563
+       },
+       {
+-        "name": "carnis:hive/hive_spawn_idle_02"
++        "name": "carnis:hive/hive_spawn_idle_02",
++        "volume": 0.25
+       },
+       {
+-        "name": "carnis:hive/hive_spawn_idle_03"
++        "name": "carnis:hive/hive_spawn_idle_03",
++        "volume": 0.257
+       },
+       {
+-        "name": "carnis:hive/hive_spawn_idle_04"
++        "name": "carnis:hive/hive_spawn_idle_04",
++        "volume": 0.249
+       }
+     ]
+   },
+@@ -642,16 +695,20 @@
+     "subtitle": "carnis.subtitle.hive_spawn_hurt",
+     "sounds": [
+       {
+-        "name": "carnis:hive/hive_spawn_hurt_01"
++        "name": "carnis:hive/hive_spawn_hurt_01",
++        "volume": 0.34
+       },
+       {
+-        "name": "carnis:hive/hive_spawn_hurt_02"
++        "name": "carnis:hive/hive_spawn_hurt_02",
++        "volume": 0.27
+       },
+       {
+-        "name": "carnis:hive/hive_spawn_hurt_03"
++        "name": "carnis:hive/hive_spawn_hurt_03",
++        "volume": 0.31
+       },
+       {
+-        "name": "carnis:hive/hive_spawn_hurt_04"
++        "name": "carnis:hive/hive_spawn_hurt_04",
++        "volume": 0.32
+       }
+     ]
+   },
+@@ -659,16 +716,20 @@
+     "subtitle": "carnis.subtitle.hive_spawn_hurt_critical",
+     "sounds": [
+       {
+-        "name": "carnis:hive/hive_spawn_hurt_critical_01"
++        "name": "carnis:hive/hive_spawn_hurt_critical_01",
++        "volume": 0.521
+       },
+       {
+-        "name": "carnis:hive/hive_spawn_hurt_critical_02"
++        "name": "carnis:hive/hive_spawn_hurt_critical_02",
++        "volume": 0.498
+       },
+       {
+-        "name": "carnis:hive/hive_spawn_hurt_critical_03"
++        "name": "carnis:hive/hive_spawn_hurt_critical_03",
++        "volume": 0.523
+       },
+       {
+-        "name": "carnis:hive/hive_spawn_hurt_critical_04"
++        "name": "carnis:hive/hive_spawn_hurt_critical_04",
++        "volume": 0.552
+       }
+     ]
+   },
+@@ -676,16 +737,20 @@
+     "subtitle": "carnis.subtitle.hive_spawn_death",
+     "sounds": [
+       {
+-        "name": "carnis:hive/hive_spawn_death_01"
++        "name": "carnis:hive/hive_spawn_death_01",
++        "volume": 0.261
+       },
+       {
+-        "name": "carnis:hive/hive_spawn_death_02"
++        "name": "carnis:hive/hive_spawn_death_02",
++        "volume": 0.323
+       },
+       {
+-        "name": "carnis:hive/hive_spawn_death_03"
++        "name": "carnis:hive/hive_spawn_death_03",
++        "volume": 0.369
+       },
+       {
+-        "name": "carnis:hive/hive_spawn_death_04"
++        "name": "carnis:hive/hive_spawn_death_04",
++        "volume": 0.247
+       }
+     ]
+   },
+@@ -693,13 +758,16 @@
+     "subtitle": "carnis.subtitle.spawn_skeleton_whip",
+     "sounds": [
+       {
+-        "name": "carnis:hive/spawn_skeleton_whip_01"
++        "name": "carnis:hive/spawn_skeleton_whip_01",
++        "volume": 0.34
+       },
+       {
+-        "name": "carnis:hive/spawn_skeleton_whip_02"
++        "name": "carnis:hive/spawn_skeleton_whip_02",
++        "volume": 0.34
+       },
+       {
+-        "name": "carnis:hive/spawn_skeleton_whip_03"
++        "name": "carnis:hive/spawn_skeleton_whip_03",
++        "volume": 0.34
+       }
+     ]
+   },
+@@ -707,13 +775,16 @@
+     "subtitle": "carnis.subtitle.spawn_skeleton_blade",
+     "sounds": [
+       {
+-        "name": "carnis:hive/spawn_skeleton_blade_01"
++        "name": "carnis:hive/spawn_skeleton_blade_01",
++        "volume": 0.36
+       },
+       {
+-        "name": "carnis:hive/spawn_skeleton_blade_02"
++        "name": "carnis:hive/spawn_skeleton_blade_02",
++        "volume": 0.36
+       },
+       {
+-        "name": "carnis:hive/spawn_skeleton_blade_03"
++        "name": "carnis:hive/spawn_skeleton_blade_03",
++        "volume": 0.36
+       }
+     ]
+   },
+@@ -721,10 +792,12 @@
+     "subtitle": "carnis.subtitle.spawn_skeleton_bonecrack",
+     "sounds": [
+       {
+-        "name": "carnis:hive/spawn_skeleton_bonecrack_01"
++        "name": "carnis:hive/spawn_skeleton_bonecrack_01",
++        "volume": 0.46
+       },
+       {
+-        "name": "carnis:hive/spawn_skeleton_bonecrack_02"
++        "name": "carnis:hive/spawn_skeleton_bonecrack_02",
++        "volume": 0.46
+       }
+     ]
+   },
+@@ -733,7 +806,7 @@
+     "sounds": [
+       {
+         "name": "carnis:block/hive_alarm",
+-        "volume": 1.0,
++        "volume": 0.328,
+         "pitch": 0.9,
+         "stream": false
+       }
+@@ -745,17 +818,17 @@
+       {
+         "name": "carnis:amb/hive_ambient_01",
+         "stream": true,
+-        "volume": 0.45
++        "volume": 0.277
+       },
+       {
+         "name": "carnis:amb/hive_ambient_02",
+         "stream": true,
+-        "volume": 0.45
++        "volume": 0.278
+       },
+       {
+         "name": "carnis:amb/hive_ambient_03",
+         "stream": true,
+-        "volume": 0.45
++        "volume": 0.278
+       }
+     ]
+   },
+@@ -765,12 +838,12 @@
+       {
+         "name": "carnis:amb/hive_ambient_close_01",
+         "stream": true,
+-        "volume": 0.25
++        "volume": 1.0
+       },
+       {
+         "name": "carnis:amb/hive_ambient_close_02",
+         "stream": true,
+-        "volume": 0.25
++        "volume": 1.0
+       }
+     ]
+   },
+@@ -779,6 +852,7 @@
+     "sounds": [
+       {
+         "name": "carnis:amb/hive_ambient_tonal_stinger",
++        "volume": 0.146,
+         "stream": false
+       }
+     ]
+@@ -788,7 +862,7 @@
+     "sounds": [
+       {
+         "name": "carnis:block/hive_eye_screech",
+-        "volume": 1.0,
++        "volume": 0.325,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -798,7 +872,8 @@
+     "subtitle": "carnis.subtitle.hive_heartbeat",
+     "sounds": [
+       {
+-        "name": "carnis:block/hive_heartbeat"
++        "name": "carnis:block/hive_heartbeat",
++        "volume": 0.429
+       }
+     ]
+   },
+@@ -828,7 +903,7 @@
+       {
+         "name": "carnis:hive/amb_surface",
+         "stream": true,
+-        "volume": 0.45
++        "volume": 0.512
+       }
+     ]
+   },
+@@ -848,7 +923,7 @@
+       {
+         "name": "carnis:hive/amb_core",
+         "stream": true,
+-        "volume": 0.45
++        "volume": 0.509
+       }
+     ]
+   },
+@@ -867,7 +942,7 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/zone_stinger_intensify",
+-        "volume": 0.65,
++        "volume": 0.953,
+         "pitch": 1.0
+       }
+     ]
+@@ -877,7 +952,7 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/zone_stinger_release",
+-        "volume": 0.65,
++        "volume": 1.0,
+         "pitch": 1.0
+       }
+     ]
+@@ -887,7 +962,7 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/zone_stinger_deep",
+-        "volume": 0.65,
++        "volume": 1.0,
+         "pitch": 1.0
+       }
+     ]
+@@ -896,7 +971,8 @@
+     "subtitle": "carnis.subtitle.hive_membrane_place",
+     "sounds": [
+       {
+-        "name": "carnis:block/hive_membrane_place_01"
++        "name": "carnis:block/hive_membrane_place_01",
++        "volume": 0.539
+       }
+     ]
+   },
+@@ -913,6 +989,7 @@
+     "sounds": [
+       {
+         "name": "carnis:block/synapse_node_pulse_01",
++        "volume": 0.542,
+         "stream": true
+       }
+     ]
+@@ -921,7 +998,8 @@
+     "subtitle": "carnis.subtitle.incubation_cyst_rupture",
+     "sounds": [
+       {
+-        "name": "carnis:entity/incubation_cyst_rupture_01"
++        "name": "carnis:entity/incubation_cyst_rupture_01",
++        "volume": 0.46
+       }
+     ]
+   },
+@@ -930,6 +1008,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/incubation_cyst_ambient_01",
++        "volume": 0.354,
+         "stream": true
+       }
+     ]
+@@ -938,7 +1017,8 @@
+     "subtitle": "carnis.subtitle.sinew_shield_block",
+     "sounds": [
+       {
+-        "name": "carnis:entity/sinew_shield_block_01"
++        "name": "carnis:entity/sinew_shield_block_01",
++        "volume": 0.516
+       }
+     ]
+   },
+@@ -946,7 +1026,8 @@
+     "subtitle": "carnis.subtitle.ossified_scythe_swing",
+     "sounds": [
+       {
+-        "name": "carnis:combat/ossified_scythe_swing_01"
++        "name": "carnis:combat/ossified_scythe_swing_01",
++        "volume": 0.477
+       }
+     ]
+   },
+@@ -954,7 +1035,8 @@
+     "subtitle": "carnis.subtitle.ossified_scythe_hit",
+     "sounds": [
+       {
+-        "name": "carnis:combat/ossified_scythe_hit_01"
++        "name": "carnis:combat/ossified_scythe_hit_01",
++        "volume": 0.475
+       }
+     ]
+   },
+@@ -963,6 +1045,7 @@
+     "sounds": [
+       {
+         "name": "carnis:combat/bone_scythe_swing_01",
++        "volume": 0.54,
+         "stream": false
+       }
+     ]
+@@ -972,6 +1055,7 @@
+     "sounds": [
+       {
+         "name": "carnis:combat/bone_scythe_hit_01",
++        "volume": 0.631,
+         "stream": false
+       }
+     ]
+@@ -980,7 +1064,8 @@
+     "subtitle": "carnis.subtitle.pustule_grenade_impact",
+     "sounds": [
+       {
+-        "name": "carnis:entity/pustule_grenade_impact_01"
++        "name": "carnis:entity/pustule_grenade_impact_01",
++        "volume": 0.398
+       }
+     ]
+   },
+@@ -996,7 +1081,8 @@
+     "subtitle": "carnis.subtitle.purifier_lamp_ignite",
+     "sounds": [
+       {
+-        "name": "carnis:item/purifier_lamp_ignite_01"
++        "name": "carnis:item/purifier_lamp_ignite_01",
++        "volume": 0.532
+       }
+     ]
+   },
+@@ -1004,7 +1090,8 @@
+     "subtitle": "carnis.subtitle.purification_vial_break",
+     "sounds": [
+       {
+-        "name": "carnis:item/purification_vial_break_01"
++        "name": "carnis:item/purification_vial_break_01",
++        "volume": 0.649
+       }
+     ]
+   },
+@@ -1024,7 +1111,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/infected_slime_attack_01",
+-        "volume": 1.0,
++        "volume": 0.366,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -1035,7 +1122,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/infected_slime_hurt_01",
+-        "volume": 1.0,
++        "volume": 0.518,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -1046,7 +1133,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/infected_slime_death_01",
+-        "volume": 1.0,
++        "volume": 0.479,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -1068,7 +1155,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/infected_witch_attack_01",
+-        "volume": 1.0,
++        "volume": 0.596,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -1145,7 +1232,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/infected_pillager_ambient_01",
+-        "volume": 0.8,
++        "volume": 1.0,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -1321,7 +1408,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/infected_ravager_ambient_01",
+-        "volume": 0.8,
++        "volume": 1.0,
+         "pitch": 1.0,
+         "stream": false
+       }
+@@ -1497,7 +1584,7 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/infected_vindicator_ambient_01",
+-        "volume": 0.8,
++        "volume": 1.0,
+         "pitch": 1.0,
+         "stream": false
+       }

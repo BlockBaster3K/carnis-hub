@@ -1,0 +1,602 @@
+{
+ "schema": "carnis.volume_spec/4",
+ "note": "ТЗ громкостей Пакета 1 (4.11.0-p1). effective = call_site_volume × sounds.json volume каждого сэмпла. Цели — решение калибровки «что слышит игрок» (final_tables.py), а не слепок sounds.json: гейт сверяет пакет с решением. Прежняя volume_spec_t3202.json описывала прежние множители и после Пакета 1 неприменима. События с вычисляемой в коде громкостью (hive.ambient*, hive.pulse, heartbeat_loop, hive.ambient_tonal_stinger, phantom_*, item.bone_scythe.*) и события, чей множитель гейт не разбирает, в спеку не входят — их проверяет scripts/p1_volume_check.py.",
+ "tolerance": 0.005,
+ "targets_mode": "effective",
+ "declared_multiplier_rule": "effective = множитель кода × sounds.json volume; события с множителем в коде объявлены по сэмплам (targets_by_sample), как требует tools/volume_double_check.py",
+ "events": [
+  {
+   "event": "acid_splash",
+   "targets_by_sample": {
+    "acid_splash": 0.4596
+   },
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/entity/BroodLarvaEntity.java",
+    "volume": 1.2,
+    "other_call_sites": [
+     "com/carnis/mod/block/StomachPoolBlock.java:118 (1.0F)",
+     "com/carnis/mod/block/entity/FleshBulbBlockEntity.java:44 (1.0F)",
+     "com/carnis/mod/entity/AmalgamBileProjectile.java:47 (1.0F)",
+     "com/carnis/mod/entity/BroodLarvaEntity.java:663 (1.2F)",
+     "com/carnis/mod/entity/FleshAmalgamEntity.java:540 (1.0F)",
+     "com/carnis/mod/entity/ParasiticTendrilEntity.java:131 (1.0F)",
+     "com/carnis/mod/entity/ai/FleshAmalgamAbilityGoal.java:108 (1.0F)",
+     "com/carnis/mod/event/DartTreatmentEvents.java:133 (1F)",
+     "com/carnis/mod/event/InfectionHandler.java:155 (1.0F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; П: по аналогии с W15 detonate"
+  },
+  {
+   "event": "amalgam_roar",
+   "targets_by_sample": {
+    "flesh_amalgam_roar_01": 0.48,
+    "flesh_amalgam_roar_02": 0.5256
+   },
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/world/GastricBasins.java",
+    "volume": 1.2,
+    "other_call_sites": [
+     "com/carnis/mod/block/entity/HiveEyeBlockEntity.java:489 (1.0F)",
+     "com/carnis/mod/block/entity/PulsingHeartBlockEntity.java:508 (1.0F)",
+     "com/carnis/mod/entity/ai/AmalgamBiomassFeast.java:73 (1.0F)",
+     "com/carnis/mod/entity/ai/CarnisGestationGoal.java:57 (1.0F)",
+     "com/carnis/mod/event/AmalgamationHandler.java:198 (1.0F)",
+     "com/carnis/mod/world/GastricBasins.java:253 (1.2F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; W17: volume 0,50"
+  },
+  {
+   "event": "amalgam_smash",
+   "targets_by_sample": {
+    "flesh_amalgam_smash_01": 0.614,
+    "flesh_amalgam_smash_02": 0.585
+   },
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/entity/FleshAmalgamEntity.java",
+    "volume": 1.0,
+    "other_call_sites": [
+     "com/carnis/mod/entity/FleshAmalgamEntity.java:300 (1.0F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; W17: volume 0,60"
+  },
+  {
+   "event": "amalgam_step",
+   "target": 0.35,
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/entity/FleshAmalgamEntity.java",
+    "volume": 1.0,
+    "other_call_sites": [
+     "com/carnis/mod/entity/FleshAmalgamEntity.java:61 (1.0F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; W17: volume 0.35"
+  },
+  {
+   "event": "amalgamation_fuse",
+   "target": 0.634,
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/event/AmalgamationHandler.java",
+    "volume": 1.0,
+    "other_call_sites": [
+     "com/carnis/mod/event/AmalgamationHandler.java:241 (1.0F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; П: между hurt и smash"
+  },
+  {
+   "event": "bone_deflect",
+   "target": 0.598,
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/entity/FleshAmalgamEntity.java",
+    "volume": 1.0,
+    "other_call_sites": [
+     "com/carnis/mod/entity/FleshAmalgamEntity.java:485 (1.0F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; W10"
+  },
+  {
+   "event": "combat.armor_deflect",
+   "targets_by_sample": {
+    "combat_deflect_01_chitin": 0.54,
+    "combat_deflect_02_bone": 0.53,
+    "combat_deflect_03_metal": 0.6,
+    "combat_deflect_04_glance": 0.53,
+    "combat_deflect_05_parry": 0.53
+   },
+   "call_site": {
+    "kind": "no_code_multiplier",
+    "volume": null,
+    "file": "src/main/java/com/carnis/mod/sound/CarnisCombatSounds.java",
+    "note": "множителя в коде нет: константа COMBAT_ARMOR_DEFLECT: 1 использований, все маршруты с unity-volume"
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json + запас −0.5 дБ; W10; запас под толпа k=2"
+  },
+  {
+   "event": "combat.block_stab",
+   "targets_by_sample": {
+    "combat_stab_01_bone": 0.55,
+    "combat_stab_02_chitin": 0.513,
+    "combat_stab_03_shield": 0.519
+   },
+   "call_site": {
+    "kind": "no_code_multiplier",
+    "volume": null,
+    "file": "src/main/java/com/carnis/mod/sound/CarnisCombatSounds.java",
+    "note": "множителя в коде нет: константа COMBAT_BLOCK_STAB: 1 использований, все маршруты с unity-volume"
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; W10"
+  },
+  {
+   "event": "combat.flesh_hit",
+   "targets_by_sample": {
+    "combat_flesh_hit_01": 0.5,
+    "combat_flesh_hit_02": 0.55,
+    "combat_flesh_hit_03": 0.89
+   },
+   "call_site": {
+    "kind": "no_code_multiplier",
+    "volume": null,
+    "file": "src/main/java/com/carnis/mod/sound/CarnisCombatSounds.java",
+    "note": "множителя в коде нет: константа COMBAT_FLESH_HIT: 3 использований, все маршруты с unity-volume"
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json + запас −0.5 дБ; W7; запас под сцена «бой»"
+  },
+  {
+   "event": "combat.flesh_hit_deep",
+   "targets_by_sample": {
+    "combat_flesh_hit_deep_01_axe": 0.41,
+    "combat_flesh_hit_deep_02_crit": 0.472,
+    "combat_flesh_hit_deep_03_blast": 0.411
+   },
+   "call_site": {
+    "kind": "no_code_multiplier",
+    "volume": null,
+    "file": "src/main/java/com/carnis/mod/sound/CarnisCombatSounds.java",
+    "note": "множителя в коде нет: константа COMBAT_FLESH_HIT_DEEP: 1 использований, все маршруты с unity-volume"
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json + запас −3.0 дБ; W8; запас под сцена «взрыв»"
+  },
+  {
+   "event": "creeper_rupture",
+   "target": 0.402,
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/event/CarnisEvents.java",
+    "volume": 1.0,
+    "other_call_sites": [
+     "com/carnis/mod/event/CarnisEvents.java:52 (1.0F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; П: по аналогии с W15 detonate"
+  },
+  {
+   "event": "digestor_churn",
+   "target": 0.243,
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/entity/ai/CarnisFeedingGoal.java",
+    "volume": 1.0,
+    "other_call_sites": [
+     "com/carnis/mod/block/AbyssalMawBlock.java:136 (1.0F)",
+     "com/carnis/mod/entity/ai/CarnisFeedingGoal.java:120 (1.0F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; П: между DETAILS и IDLE"
+  },
+  {
+   "event": "flesh_amalgam_death",
+   "target": 0.547,
+   "call_site": {
+    "kind": "no_code_multiplier",
+    "volume": null,
+    "file": "src/main/java/com/carnis/mod/entity/FleshAmalgamEntity.java",
+    "note": "множителя в коде нет: константа FLESH_AMALGAM_DEATH: 1 использований, все маршруты с unity-volume"
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; W17: volume 0,55"
+  },
+  {
+   "event": "flesh_amalgam_hurt",
+   "target": 0.397,
+   "call_site": {
+    "kind": "no_code_multiplier",
+    "volume": null,
+    "file": "src/main/java/com/carnis/mod/entity/FleshAmalgamEntity.java",
+    "note": "множителя в коде нет: константа FLESH_AMALGAM_HURT: 1 использований, все маршруты с unity-volume"
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; W17: volume 0,40"
+  },
+  {
+   "event": "hive.alarm",
+   "targets_by_sample": {
+    "hive_alarm": 0.3608
+   },
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/block/entity/SentinelBeaconBlockEntity.java",
+    "volume": 1.1,
+    "other_call_sites": [
+     "com/carnis/mod/block/entity/AllSeeingEyeBlockEntity.java:118 (0.9F)",
+     "com/carnis/mod/block/entity/HiveEyeBlockEntity.java:371 (1.0F)",
+     "com/carnis/mod/block/entity/HiveEyeBlockEntity.java:775 (1.0F)",
+     "com/carnis/mod/block/entity/SentinelBeaconBlockEntity.java:90 (1.1F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; W7"
+  },
+  {
+   "event": "hive.amalgam_breath",
+   "target": 0.25,
+   "call_site": {
+    "kind": "no_code_multiplier",
+    "volume": null,
+    "file": "src/main/java/com/carnis/mod/entity/FleshAmalgamEntity.java",
+    "note": "множителя в коде нет: константа HIVE_AMALGAM_BREATH: 1 использований, все маршруты с unity-volume"
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; W16: volume 0.25"
+  },
+  {
+   "event": "hive.amalgam_shuffle",
+   "target": 0.35,
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/entity/FleshAmalgamEntity.java",
+    "volume": 1.0,
+    "other_call_sites": [
+     "com/carnis/mod/entity/FleshAmalgamEntity.java:64 (1.0F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; W16: volume 0.35"
+  },
+  {
+   "event": "hive.amalgam_slam",
+   "target": 0.55,
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/entity/ai/FleshAmalgamAbilityGoal.java",
+    "volume": 1.0,
+    "other_call_sites": [
+     "com/carnis/mod/entity/ai/FleshAmalgamAbilityGoal.java:62 (1.0F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; W16: volume 0.55"
+  },
+  {
+   "event": "hive.detail_bubbles",
+   "target": 0.3,
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/client/sound/HiveAmbientSoundHandler.java",
+    "volume": 0.3,
+    "arg_marker": "detail,",
+    "note": "общий вызов через selectHiveDetail(); событие выбирается в том же файле"
+   }
+  },
+  {
+   "event": "hive.detail_creak",
+   "target": 0.3,
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/client/sound/HiveAmbientSoundHandler.java",
+    "volume": 0.3,
+    "arg_marker": "detail,",
+    "note": "общий вызов через selectHiveDetail(); событие выбирается в том же файле"
+   }
+  },
+  {
+   "event": "hive.detail_flow",
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/client/sound/HiveAmbientSoundHandler.java",
+    "volume": 0.3,
+    "arg_marker": "detail,",
+    "note": "общий вызов через selectHiveDetail(); событие выбирается в том же файле"
+   },
+   "targets_by_sample": {
+    "detail_flow_01": 0.731,
+    "detail_flow_02": 0.3
+   },
+   "why": "S17 предлагал частичную компенсацию 0.45 (остаток 4.22 дБ). В S80 измерено, что полное выравнивание даёт 0.731 при разрыве 0.00 дБ и пике -7.38 dBFS, запас до потолка -1.20 dBFS = 6.18 дБ. Цель 0.45 снята: автор (Звук) признал её половинчатой.",
+   "source": "выравнивание пары по измерению — S80 (таблица решений), S82, reviewer_detail_flow_decision.md §3. Решение Звука, НЕ норма доски",
+   "board_target": 0.3,
+   "deviation": "доска даёт одно число 0.30 на событие; здесь пара выровнена: flow_01 тише на 7.74 дБ (RMS -29.57 против -21.86), поэтому множитель 2.437 даёт 0.30*2.437=0.731 и разрыв 0.00 дБ. Компромисс 0.45 (S17) снят автором в S80/S82."
+  },
+  {
+   "event": "hive.detail_membrane",
+   "targets_by_sample": {
+    "detail_membrane_01": 0.267
+   },
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/client/sound/HiveAmbientSoundHandler.java",
+    "volume": 0.3,
+    "arg_marker": "detail,",
+    "note": "общий вызов через переменную; событие выбирается в том же файле"
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; W7"
+  },
+  {
+   "event": "hive.detail_scuttle",
+   "target": 0.3,
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/client/sound/HiveAmbientSoundHandler.java",
+    "volume": 0.3,
+    "arg_marker": "detail,",
+    "note": "общий вызов через selectHiveDetail(); событие выбирается в том же файле"
+   }
+  },
+  {
+   "event": "hive.eye_screech",
+   "target": 0.325,
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/block/entity/HiveEyeBlockEntity.java",
+    "volume": 1.0,
+    "other_call_sites": [
+     "com/carnis/mod/block/entity/HiveEyeBlockEntity.java:754 (1.0F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; W7"
+  },
+  {
+   "event": "hive.spawn_alert",
+   "targets_by_sample": {
+    "hive_spawn_alert_01": 0.3872,
+    "hive_spawn_alert_02": 0.3014,
+    "hive_spawn_alert_03": 0.3762,
+    "hive_spawn_alert_04": 0.3454
+   },
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/world/SkystalkerBirths.java",
+    "volume": 1.1,
+    "other_call_sites": [
+     "com/carnis/mod/entity/ai/HiveCombatSignal.java:31 (1.0F)",
+     "com/carnis/mod/world/FleshbornBirths.java:95 (0.9F)",
+     "com/carnis/mod/world/SkystalkerBirths.java:51 (1.1F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; W7"
+  },
+  {
+   "event": "hive.spawn_attack",
+   "targets_by_sample": {
+    "hive_spawn_attack_01": 0.36,
+    "hive_spawn_attack_02": 0.36,
+    "hive_spawn_attack_03": 0.33,
+    "hive_spawn_attack_04": 0.35
+   },
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/entity/FleshbornEntity.java",
+    "volume": 1.0,
+    "other_call_sites": [
+     "com/carnis/mod/entity/FleshbornEntity.java:156 (1.0F)",
+     "com/carnis/mod/entity/InfectedZombieEntity.java:184 (1.0F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json + запас −0.5 дБ; W7; запас под сцена «бой»"
+  },
+  {
+   "event": "hive.spawn_creeper_crawl",
+   "target": 0.3,
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/entity/InfectedCreeperEntity.java",
+    "volume": 1.0,
+    "other_call_sites": [
+     "com/carnis/mod/entity/InfectedCreeperEntity.java:372 (1.0F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; W15: volume 0.30"
+  },
+  {
+   "event": "hive.spawn_creeper_detonate",
+   "target": 0.283,
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/entity/InfectedCreeperEntity.java",
+    "volume": 1.0,
+    "other_call_sites": [
+     "com/carnis/mod/entity/InfectedCreeperEntity.java:309 (1.0F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json + запас −3.0 дБ; W15: volume 0.40; запас под сцена «взрыв»"
+  },
+  {
+   "event": "hive.spawn_creeper_sac",
+   "target": 0.32,
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/entity/InfectedCreeperEntity.java",
+    "volume": 1.0,
+    "other_call_sites": [
+     "com/carnis/mod/entity/InfectedCreeperEntity.java:299 (1.0F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; W15: volume 0.32"
+  },
+  {
+   "event": "hive.spawn_death",
+   "targets_by_sample": {
+    "hive_spawn_death_01": 0.261,
+    "hive_spawn_death_02": 0.323,
+    "hive_spawn_death_03": 0.369,
+    "hive_spawn_death_04": 0.247
+   },
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/entity/InfectedSkeletonEntity.java",
+    "volume": 1.0,
+    "other_call_sites": [
+     "com/carnis/mod/entity/InfectedSkeletonEntity.java:224 (1.0F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; W7"
+  },
+  {
+   "event": "hive.spawn_hurt_critical",
+   "targets_by_sample": {
+    "hive_spawn_hurt_critical_01": 0.521,
+    "hive_spawn_hurt_critical_02": 0.498,
+    "hive_spawn_hurt_critical_03": 0.523,
+    "hive_spawn_hurt_critical_04": 0.552
+   },
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/entity/HiveEntity.java",
+    "volume": 1.0,
+    "other_call_sites": [
+     "com/carnis/mod/entity/HiveEntity.java:49 (1.0F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; W13: не громче HURT"
+  },
+  {
+   "event": "hive.spawn_skeleton_blade",
+   "target": 0.36,
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/entity/InfectedSkeletonEntity.java",
+    "volume": 1.0,
+    "other_call_sites": [
+     "com/carnis/mod/entity/InfectedSkeletonEntity.java:334 (1.0F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; W14: volume 0.36"
+  },
+  {
+   "event": "hive.spawn_skeleton_bonecrack",
+   "target": 0.46,
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/entity/InfectedSkeletonEntity.java",
+    "volume": 1.0,
+    "other_call_sites": [
+     "com/carnis/mod/entity/InfectedSkeletonEntity.java:183 (1.0F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; W14: volume 0.46"
+  },
+  {
+   "event": "hive.spawn_skeleton_whip",
+   "target": 0.34,
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/entity/InfectedSkeletonEntity.java",
+    "volume": 1.0,
+    "other_call_sites": [
+     "com/carnis/mod/entity/InfectedSkeletonEntity.java:365 (1.0F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; W14: volume 0.34"
+  },
+  {
+   "event": "hive.spread",
+   "targets_by_sample": {
+    "hive_spread_01_creep": 0.4424,
+    "hive_spread_02_pulse": 0.3072,
+    "hive_spread_03_swell": 0.392
+   },
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/world/infection/VeinTierEngine.java",
+    "volume": 0.8,
+    "other_call_sites": [
+     "com/carnis/mod/event/WaterInfectionEvents.java:139 (0.6F)",
+     "com/carnis/mod/world/infection/VeinMutationEngine.java:245 (0.65F)",
+     "com/carnis/mod/world/infection/VeinTierEngine.java:232 (0.8F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; W9: −31,1…−33,5"
+  },
+  {
+   "event": "organic_creak",
+   "target": 0.502,
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/entity/ai/FleshAmalgamAbilityGoal.java",
+    "volume": 1.0,
+    "other_call_sites": [
+     "com/carnis/mod/block/SporeSproutBlock.java:111 (1.0F)",
+     "com/carnis/mod/block/entity/ThornWhipBlockEntity.java:101 (1.0F)",
+     "com/carnis/mod/entity/ai/FleshAmalgamAbilityGoal.java:89 (1.0F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; П: между DETAILS и IDLE"
+  },
+  {
+   "event": "pulsing_heart_beat",
+   "targets_by_sample": {
+    "heart_pulse": 0.375
+   },
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/block/entity/FleshBulbBlockEntity.java",
+    "volume": 1.0,
+    "other_call_sites": [
+     "com/carnis/mod/block/PulsingHeartBlock.java:145 (1.0F)",
+     "com/carnis/mod/block/entity/FleshBulbBlockEntity.java:62 (1.0F)",
+     "com/carnis/mod/block/entity/PulsingHeartBlockEntity.java:216 (1.0F)",
+     "com/carnis/mod/block/entity/PulsingHeartBlockEntity.java:335 (1.0F)",
+     "com/carnis/mod/entity/BroodLarvaEntity.java:853 (0.8F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; П: между HURT и BLOCK_BREAK"
+  },
+  {
+   "event": "pustule_burst",
+   "target": 0.392,
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/block/PustuleClusterBlock.java",
+    "volume": 1.0,
+    "other_call_sites": [
+     "com/carnis/mod/block/PustuleClusterBlock.java:116 (1F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; П: по аналогии с W15 detonate"
+  },
+  {
+   "event": "synapse_rupture",
+   "target": 0.466,
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/block/NervePillarBlock.java",
+    "volume": 1.0,
+    "other_call_sites": [
+     "com/carnis/mod/block/NervePillarBlock.java:86 (1.0F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; П: по аналогии с W15 detonate"
+  },
+  {
+   "event": "synapse_shock",
+   "targets_by_sample": {
+    "synapse_shock": 0.2528
+   },
+   "call_site": {
+    "file": "src/main/java/com/carnis/mod/block/SynapseNodeBlock.java",
+    "volume": 0.8,
+    "other_call_sites": [
+     "com/carnis/mod/block/SynapseNodeBlock.java:69 (0.8F)"
+    ]
+   },
+   "source": "Пакет 1 «Слышно»: калибровка «что слышит игрок» — final_tables.py (proposed_volumes.json, heard_all.json, headroom.json)",
+   "why": "v_json; П: ниже ALERT"
+  }
+ ]
+}

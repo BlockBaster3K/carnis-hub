@@ -1,0 +1,48 @@
+# Записи baseline_master.json файлов, которых Пакет 1 не трогал
+# extend — файл перекодирован до Пакета 1: числа записи подтверждены пересчётом, обновлены sha256 и размер;
+# refresh — файл изменён до Пакета 1: запись пересчитана по мастеру банка
+# допуск = max(порог типа, baseline + 0,05); атака — отчётная метрика (R22), нормой не является
+файл                                         тип   crest M crest F  Δcrest  допуск baseline                   Δатаки
+
+hive/hive_spread_01_creep.ogg                транз  18.139  18.139   0.000   0.600 baseline(M), перекод 160k  —
+
+файлов: 1 | сверх допуска: 0 | худший Δcrest 0.000 дБ (hive/hive_spread_01_creep.ogg)
+
+класс  refresh 1
+   refresh sounds/hive/hive_spread_01_creep.ogg: Δcrest 0.009 → 0.000, baseline(M) 0.066 → 0.005, допуск 0.600 → 0.600
+# Записи baseline_master.json файлов, которых Пакет 1 не трогал
+# extend — файл перекодирован до Пакета 1: числа записи подтверждены пересчётом, обновлены sha256 и размер;
+# refresh — файл изменён до Пакета 1: запись пересчитана по мастеру банка
+# допуск = max(порог типа, baseline + 0,05); атака — отчётная метрика (R22), нормой не является
+файл                                         тип   crest M crest F  Δcrest  допуск baseline                   Δатаки
+
+hive/hive_spread_01_creep.ogg                транз  18.139  18.139   0.000   0.600 baseline(M), перекод 160k  —
+
+файлов: 1 | сверх допуска: 0 | худший Δcrest 0.000 дБ (hive/hive_spread_01_creep.ogg)
+
+класс  refresh 1
+   refresh sounds/hive/hive_spread_01_creep.ogg: Δcrest 0.009 → 0.000, baseline(M) 0.066 → 0.005, допуск 0.600 → 0.600
+# Записи baseline_master.json файлов, которых Пакет 1 не трогал
+# extend — файл перекодирован до Пакета 1: числа записи подтверждены пересчётом, обновлены sha256 и размер;
+# refresh — файл изменён до Пакета 1: запись пересчитана по мастеру банка
+# допуск = max(порог типа, baseline + 0,05); атака — отчётная метрика (R22), нормой не является
+файл                                         тип   crest M crest F  Δcrest  допуск baseline                   Δатаки
+
+hive/hive_spread_01_creep.ogg                транз  18.139  18.139   0.000   0.600 baseline(M), перекод 160k  —
+
+файлов: 1 | сверх допуска: 0 | худший Δcrest 0.000 дБ (hive/hive_spread_01_creep.ogg)
+
+класс  refresh 1
+   refresh sounds/hive/hive_spread_01_creep.ogg: Δcrest 0.009 → 0.000, baseline(M) 0.066 → 0.005, допуск 0.600 → 0.600
+# Записи baseline_master.json файлов, которых Пакет 1 не трогал
+# extend — файл перекодирован до Пакета 1: числа записи подтверждены пересчётом, обновлены sha256 и размер;
+# refresh — файл изменён до Пакета 1: запись пересчитана по мастеру банка
+# допуск = max(порог типа, baseline + 0,05); атака — отчётная метрика (R22), нормой не является
+файл                                         тип   crest M crest F  Δcrest  допуск baseline                   Δатаки
+
+hive/hive_spread_01_creep.ogg                транз  18.139  18.139   0.000   0.600 baseline(M), перекод 160k  —
+
+файлов: 1 | сверх допуска: 0 | худший Δcrest 0.000 дБ (hive/hive_spread_01_creep.ogg)
+
+класс  refresh 1
+   refresh sounds/hive/hive_spread_01_creep.ogg: Δcrest 0.009 → 0.000, baseline(M) 0.066 → 0.005, допуск 0.600 → 0.600

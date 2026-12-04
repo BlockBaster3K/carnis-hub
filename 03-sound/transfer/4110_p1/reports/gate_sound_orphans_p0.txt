@@ -1,0 +1,119 @@
+# cmd: python3 tools/sound_orphans.py /tmp/pkg0/out/project-4.11.0-p0.zip
+# cwd: /tmp/work/repo_p0p1
+# date: 2026-12-04T12:45:45Z
+Аудит сирот .ogg (K8-S, ТЗ 3.7.0 §3)
+Пакет:     /tmp/pkg0/out/project-4.11.0-p0.zip
+Событий в sounds.json: 213, ссылок на файлы: 276, файлов .ogg: 276
+
+Сирот нет: 0
+
+ЗАДЕЛ ПО ALLOWLIST (105) — недостижимо сознательно (З-26):
+  ~ ModSounds.FLAMETHROWER_FIRE            (ключ "flamethrower_fire") — механики огнемёта в моде нет; звук 1,64 с записан,
+  ~ ModSounds.INFECTED_BLAZE_AMBIENT       (ключ "entity.infected_blaze.ambient") — задел Пакета 0: сущности `infected_blaze` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_BLAZE_ATTACK        (ключ "entity.infected_blaze.attack") — задел Пакета 0: сущности `infected_blaze` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_BLAZE_DEATH         (ключ "entity.infected_blaze.death") — задел Пакета 0: сущности `infected_blaze` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_BLAZE_HURT          (ключ "entity.infected_blaze.hurt") — задел Пакета 0: сущности `infected_blaze` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_BOGGED_AMBIENT      (ключ "entity.infected_bogged.ambient") — задел Пакета 0: сущности `infected_bogged` в 4.11.0 нет (моба нет в MC 1.20.1), вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_BOGGED_ATTACK       (ключ "entity.infected_bogged.attack") — задел Пакета 0: сущности `infected_bogged` в 4.11.0 нет (моба нет в MC 1.20.1), вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_BOGGED_DEATH        (ключ "entity.infected_bogged.death") — задел Пакета 0: сущности `infected_bogged` в 4.11.0 нет (моба нет в MC 1.20.1), вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_BOGGED_HURT         (ключ "entity.infected_bogged.hurt") — задел Пакета 0: сущности `infected_bogged` в 4.11.0 нет (моба нет в MC 1.20.1), вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_BREEZE_AMBIENT      (ключ "entity.infected_breeze.ambient") — задел Пакета 0: сущности `infected_breeze` в 4.11.0 нет (моба нет в MC 1.20.1), вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_BREEZE_ATTACK       (ключ "entity.infected_breeze.attack") — задел Пакета 0: сущности `infected_breeze` в 4.11.0 нет (моба нет в MC 1.20.1), вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_BREEZE_DEATH        (ключ "entity.infected_breeze.death") — задел Пакета 0: сущности `infected_breeze` в 4.11.0 нет (моба нет в MC 1.20.1), вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_BREEZE_HURT         (ключ "entity.infected_breeze.hurt") — задел Пакета 0: сущности `infected_breeze` в 4.11.0 нет (моба нет в MC 1.20.1), вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_CAVE_SPIDER_AMBIENT (ключ "entity.infected_cave_spider.ambient") — задел Пакета 0: сущности `infected_cave_spider` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_CAVE_SPIDER_ATTACK  (ключ "entity.infected_cave_spider.attack") — задел Пакета 0: сущности `infected_cave_spider` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_CAVE_SPIDER_DEATH   (ключ "entity.infected_cave_spider.death") — задел Пакета 0: сущности `infected_cave_spider` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_CAVE_SPIDER_HURT    (ключ "entity.infected_cave_spider.hurt") — задел Пакета 0: сущности `infected_cave_spider` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_CREAKING_AMBIENT    (ключ "entity.infected_creaking.ambient") — задел Пакета 0: сущности `infected_creaking` в 4.11.0 нет (моба нет в MC 1.20.1), вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_CREAKING_ATTACK     (ключ "entity.infected_creaking.attack") — задел Пакета 0: сущности `infected_creaking` в 4.11.0 нет (моба нет в MC 1.20.1), вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_CREAKING_DEATH      (ключ "entity.infected_creaking.death") — задел Пакета 0: сущности `infected_creaking` в 4.11.0 нет (моба нет в MC 1.20.1), вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_CREAKING_HURT       (ключ "entity.infected_creaking.hurt") — задел Пакета 0: сущности `infected_creaking` в 4.11.0 нет (моба нет в MC 1.20.1), вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_DROWNED_AMBIENT     (ключ "entity.infected_drowned.ambient") — задел Пакета 0: сущности `infected_drowned` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_DROWNED_ATTACK      (ключ "entity.infected_drowned.attack") — задел Пакета 0: сущности `infected_drowned` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_DROWNED_DEATH       (ключ "entity.infected_drowned.death") — задел Пакета 0: сущности `infected_drowned` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_DROWNED_HURT        (ключ "entity.infected_drowned.hurt") — задел Пакета 0: сущности `infected_drowned` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_ELDER_GUARDIAN_AMBIENT (ключ "entity.infected_elder_guardian.ambient") — задел Пакета 0: сущности `infected_elder_guardian` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_ELDER_GUARDIAN_ATTACK (ключ "entity.infected_elder_guardian.attack") — задел Пакета 0: сущности `infected_elder_guardian` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_ELDER_GUARDIAN_DEATH (ключ "entity.infected_elder_guardian.death") — задел Пакета 0: сущности `infected_elder_guardian` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_ELDER_GUARDIAN_HURT (ключ "entity.infected_elder_guardian.hurt") — задел Пакета 0: сущности `infected_elder_guardian` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_ENDERMITE_AMBIENT   (ключ "entity.infected_endermite.ambient") — задел Пакета 0: сущности `infected_endermite` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_ENDERMITE_ATTACK    (ключ "entity.infected_endermite.attack") — задел Пакета 0: сущности `infected_endermite` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_ENDERMITE_DEATH     (ключ "entity.infected_endermite.death") — задел Пакета 0: сущности `infected_endermite` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_ENDERMITE_HURT      (ключ "entity.infected_endermite.hurt") — задел Пакета 0: сущности `infected_endermite` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_GHAST_AMBIENT       (ключ "entity.infected_ghast.ambient") — задел Пакета 0: сущности `infected_ghast` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_GHAST_ATTACK        (ключ "entity.infected_ghast.attack") — задел Пакета 0: сущности `infected_ghast` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_GHAST_DEATH         (ключ "entity.infected_ghast.death") — задел Пакета 0: сущности `infected_ghast` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_GHAST_HURT          (ключ "entity.infected_ghast.hurt") — задел Пакета 0: сущности `infected_ghast` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_GUARDIAN_AMBIENT    (ключ "entity.infected_guardian.ambient") — задел Пакета 0: сущности `infected_guardian` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_GUARDIAN_ATTACK     (ключ "entity.infected_guardian.attack") — задел Пакета 0: сущности `infected_guardian` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_GUARDIAN_DEATH      (ключ "entity.infected_guardian.death") — задел Пакета 0: сущности `infected_guardian` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_GUARDIAN_HURT       (ключ "entity.infected_guardian.hurt") — задел Пакета 0: сущности `infected_guardian` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_HOGLIN_AMBIENT      (ключ "entity.infected_hoglin.ambient") — задел Пакета 0: сущности `infected_hoglin` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_HOGLIN_ATTACK       (ключ "entity.infected_hoglin.attack") — задел Пакета 0: сущности `infected_hoglin` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_HOGLIN_DEATH        (ключ "entity.infected_hoglin.death") — задел Пакета 0: сущности `infected_hoglin` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_HOGLIN_HURT         (ключ "entity.infected_hoglin.hurt") — задел Пакета 0: сущности `infected_hoglin` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_HUSK_AMBIENT        (ключ "entity.infected_husk.ambient") — задел Пакета 0: сущности `infected_husk` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_HUSK_ATTACK         (ключ "entity.infected_husk.attack") — задел Пакета 0: сущности `infected_husk` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_HUSK_DEATH          (ключ "entity.infected_husk.death") — задел Пакета 0: сущности `infected_husk` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_HUSK_HURT           (ключ "entity.infected_husk.hurt") — задел Пакета 0: сущности `infected_husk` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_ILLUSIONER_AMBIENT  (ключ "entity.infected_illusioner.ambient") — задел Пакета 0: сущности `infected_illusioner` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_ILLUSIONER_ATTACK   (ключ "entity.infected_illusioner.attack") — задел Пакета 0: сущности `infected_illusioner` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_ILLUSIONER_DEATH    (ключ "entity.infected_illusioner.death") — задел Пакета 0: сущности `infected_illusioner` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_ILLUSIONER_HURT     (ключ "entity.infected_illusioner.hurt") — задел Пакета 0: сущности `infected_illusioner` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_MAGMA_CUBE_AMBIENT  (ключ "entity.infected_magma_cube.ambient") — задел Пакета 0: сущности `infected_magma_cube` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_MAGMA_CUBE_ATTACK   (ключ "entity.infected_magma_cube.attack") — задел Пакета 0: сущности `infected_magma_cube` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_MAGMA_CUBE_DEATH    (ключ "entity.infected_magma_cube.death") — задел Пакета 0: сущности `infected_magma_cube` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_MAGMA_CUBE_HURT     (ключ "entity.infected_magma_cube.hurt") — задел Пакета 0: сущности `infected_magma_cube` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_PHANTOM_AMBIENT     (ключ "entity.infected_phantom.ambient") — задел Пакета 0: сущности `infected_phantom` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_PHANTOM_ATTACK      (ключ "entity.infected_phantom.attack") — задел Пакета 0: сущности `infected_phantom` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_PHANTOM_DEATH       (ключ "entity.infected_phantom.death") — задел Пакета 0: сущности `infected_phantom` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_PHANTOM_HURT        (ключ "entity.infected_phantom.hurt") — задел Пакета 0: сущности `infected_phantom` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_PIGLIN_AMBIENT      (ключ "entity.infected_piglin.ambient") — задел Пакета 0: сущности `infected_piglin` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_PIGLIN_ATTACK       (ключ "entity.infected_piglin.attack") — задел Пакета 0: сущности `infected_piglin` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_PIGLIN_BRUTE_AMBIENT (ключ "entity.infected_piglin_brute.ambient") — задел Пакета 0: сущности `infected_piglin_brute` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_PIGLIN_BRUTE_ATTACK (ключ "entity.infected_piglin_brute.attack") — задел Пакета 0: сущности `infected_piglin_brute` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_PIGLIN_BRUTE_DEATH  (ключ "entity.infected_piglin_brute.death") — задел Пакета 0: сущности `infected_piglin_brute` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_PIGLIN_BRUTE_HURT   (ключ "entity.infected_piglin_brute.hurt") — задел Пакета 0: сущности `infected_piglin_brute` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_PIGLIN_DEATH        (ключ "entity.infected_piglin.death") — задел Пакета 0: сущности `infected_piglin` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_PIGLIN_HURT         (ключ "entity.infected_piglin.hurt") — задел Пакета 0: сущности `infected_piglin` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_SHULKER_AMBIENT     (ключ "entity.infected_shulker.ambient") — задел Пакета 0: сущности `infected_shulker` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_SHULKER_ATTACK      (ключ "entity.infected_shulker.attack") — задел Пакета 0: сущности `infected_shulker` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_SHULKER_DEATH       (ключ "entity.infected_shulker.death") — задел Пакета 0: сущности `infected_shulker` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_SHULKER_HURT        (ключ "entity.infected_shulker.hurt") — задел Пакета 0: сущности `infected_shulker` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_SILVERFISH_AMBIENT  (ключ "entity.infected_silverfish.ambient") — задел Пакета 0: сущности `infected_silverfish` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_SILVERFISH_ATTACK   (ключ "entity.infected_silverfish.attack") — задел Пакета 0: сущности `infected_silverfish` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_SILVERFISH_DEATH    (ключ "entity.infected_silverfish.death") — задел Пакета 0: сущности `infected_silverfish` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_SILVERFISH_HURT     (ключ "entity.infected_silverfish.hurt") — задел Пакета 0: сущности `infected_silverfish` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_STRAY_AMBIENT       (ключ "entity.infected_stray.ambient") — задел Пакета 0: сущности `infected_stray` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_STRAY_ATTACK        (ключ "entity.infected_stray.attack") — задел Пакета 0: сущности `infected_stray` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_STRAY_DEATH         (ключ "entity.infected_stray.death") — задел Пакета 0: сущности `infected_stray` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_STRAY_HURT          (ключ "entity.infected_stray.hurt") — задел Пакета 0: сущности `infected_stray` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_VEX_AMBIENT         (ключ "entity.infected_vex.ambient") — задел Пакета 0: сущности `infected_vex` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_VEX_ATTACK          (ключ "entity.infected_vex.attack") — задел Пакета 0: сущности `infected_vex` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_VEX_DEATH           (ключ "entity.infected_vex.death") — задел Пакета 0: сущности `infected_vex` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_VEX_HURT            (ключ "entity.infected_vex.hurt") — задел Пакета 0: сущности `infected_vex` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_WARDEN_AMBIENT      (ключ "entity.infected_warden.ambient") — задел Пакета 0: сущности `infected_warden` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_WARDEN_ATTACK       (ключ "entity.infected_warden.attack") — задел Пакета 0: сущности `infected_warden` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_WARDEN_DEATH        (ключ "entity.infected_warden.death") — задел Пакета 0: сущности `infected_warden` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_WARDEN_HURT         (ключ "entity.infected_warden.hurt") — задел Пакета 0: сущности `infected_warden` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_WITHER_AMBIENT      (ключ "entity.infected_wither.ambient") — задел Пакета 0: сущности `infected_wither` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_WITHER_ATTACK       (ключ "entity.infected_wither.attack") — задел Пакета 0: сущности `infected_wither` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_WITHER_DEATH        (ключ "entity.infected_wither.death") — задел Пакета 0: сущности `infected_wither` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_WITHER_HURT         (ключ "entity.infected_wither.hurt") — задел Пакета 0: сущности `infected_wither` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_WITHER_SKELETON_AMBIENT (ключ "entity.infected_wither_skeleton.ambient") — задел Пакета 0: сущности `infected_wither_skeleton` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_WITHER_SKELETON_ATTACK (ключ "entity.infected_wither_skeleton.attack") — задел Пакета 0: сущности `infected_wither_skeleton` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_WITHER_SKELETON_DEATH (ключ "entity.infected_wither_skeleton.death") — задел Пакета 0: сущности `infected_wither_skeleton` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_WITHER_SKELETON_HURT (ключ "entity.infected_wither_skeleton.hurt") — задел Пакета 0: сущности `infected_wither_skeleton` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_ZOGLIN_AMBIENT      (ключ "entity.infected_zoglin.ambient") — задел Пакета 0: сущности `infected_zoglin` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_ZOGLIN_ATTACK       (ключ "entity.infected_zoglin.attack") — задел Пакета 0: сущности `infected_zoglin` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_ZOGLIN_DEATH        (ключ "entity.infected_zoglin.death") — задел Пакета 0: сущности `infected_zoglin` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_ZOGLIN_HURT         (ключ "entity.infected_zoglin.hurt") — задел Пакета 0: сущности `infected_zoglin` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_ZOMBIE_VILLAGER_AMBIENT (ключ "entity.infected_zombie_villager.ambient") — задел Пакета 0: сущности `infected_zombie_villager` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_ZOMBIE_VILLAGER_ATTACK (ключ "entity.infected_zombie_villager.attack") — задел Пакета 0: сущности `infected_zombie_villager` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_ZOMBIE_VILLAGER_DEATH (ключ "entity.infected_zombie_villager.death") — задел Пакета 0: сущности `infected_zombie_villager` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+  ~ ModSounds.INFECTED_ZOMBIE_VILLAGER_HURT (ключ "entity.infected_zombie_villager.hurt") — задел Пакета 0: сущности `infected_zombie_villager` в 4.11.0 нет, вызова нет; событие и субтитры зарегистрированы
+
+
+ИТОГ: СХОДИТСЯ — сирот 0, ссылок в пустоту 0, недостижимых событий 0
+# exit: 0
