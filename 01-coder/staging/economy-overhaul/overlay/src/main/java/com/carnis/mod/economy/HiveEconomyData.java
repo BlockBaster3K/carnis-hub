@@ -76,7 +76,7 @@ public final class HiveEconomyData extends SavedData {
             image.bootstrapConsumed = true;
             Files.createLink(target, temp); // CREATE_NEW semantics, no overwrite of existing file/symlink.
             Files.delete(temp); temp = null;
-            try (FileChannel dir = FileChannel.open(target.getParent(), StandardOpenOption.READ)) { dir.force(true); }
+            DirectorySync.sync(target.getParent());
             return openExisting(target);
         } finally {
             if (temp != null) try { Files.deleteIfExists(temp); } catch (IOException ignored) { }
@@ -182,9 +182,9 @@ public final class HiveEconomyData extends SavedData {
             requireRegularFile(target);
             Files.move(temp, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
             temp = null;
-            // Explicitly sync directory metadata where supported. A failure is
-            // surfaced and leaves dirty true; never silently acknowledge it.
-            try (FileChannel dir = FileChannel.open(target.getParent(), StandardOpenOption.READ)) { dir.force(true); }
+            // DirectorySync warns and tolerates only the known Windows directory-open
+            // denial; other failures quarantine this writer, including force/close.
+            DirectorySync.sync(target.getParent());
             setDirty(false);
         } catch (IOException | RuntimeException failure) {
             // A replacement may already have succeeded when directory sync failed.

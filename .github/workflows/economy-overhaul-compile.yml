@@ -36,8 +36,8 @@ jobs:
           python3 -m zipfile -e "$BASE" "$RUNNER_TEMP/carnis-base"
           cp -a "$RUNNER_TEMP/carnis-base/." "$RUNNER_TEMP/carnis-staging/"
           cp -a 01-coder/staging/economy-overhaul/overlay/. "$RUNNER_TEMP/carnis-staging/"
-          sed -i 's/^mod_version=4\.11\.0$/mod_version=4.11.0-economy-test.1/' "$RUNNER_TEMP/carnis-staging/gradle.properties"
-          grep -qx 'mod_version=4.11.0-economy-test.1' "$RUNNER_TEMP/carnis-staging/gradle.properties"
+          sed -i 's/^mod_version=4\.11\.0$/mod_version=4.11.0-economy-test.2/' "$RUNNER_TEMP/carnis-staging/gradle.properties"
+          grep -qx 'mod_version=4.11.0-economy-test.2' "$RUNNER_TEMP/carnis-staging/gradle.properties"
       - name: Run isolated tests
         shell: bash
         env:
@@ -67,9 +67,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          JAR="$RUNNER_TEMP/carnis-staging/build/libs/carnis-4.11.0-economy-test.1.jar"
+          JAR="$RUNNER_TEMP/carnis-staging/build/libs/carnis-4.11.0-economy-test.2.jar"
           test -s "$JAR"
-          unzip -p "$JAR" META-INF/mods.toml | grep -F '4.11.0-economy-test.1'
+          unzip -p "$JAR" META-INF/mods.toml | grep -F '4.11.0-economy-test.2'
           unzip -Z1 "$JAR" | grep -Fx 'com/carnis/mod/economy/EyeEconomy.class'
           unzip -Z1 "$JAR" | grep -Fx 'com/carnis/mod/event/AmalgamationHandler.class'
           mkdir "$RUNNER_TEMP/economy-artifact"

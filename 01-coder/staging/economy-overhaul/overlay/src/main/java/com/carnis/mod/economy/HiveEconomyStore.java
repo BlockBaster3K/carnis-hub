@@ -40,7 +40,7 @@ public final class HiveEconomyStore {
         // Marker before first publication: a crash here may require manual repair,
         // but will not silently create a second economy on restart.
         try (var f = java.nio.channels.FileChannel.open(marker, java.nio.file.StandardOpenOption.WRITE)) { f.force(true); }
-        try (var d = java.nio.channels.FileChannel.open(dir, java.nio.file.StandardOpenOption.READ)) { d.force(true); }
+        DirectorySync.sync(dir);
         HiveEconomyData data;
         try { data = HiveEconomyData.bootstrapNew(file, HiveEconomyData.emptyImage()); }
         catch (java.nio.file.FileAlreadyExistsException exists) { return attachExisting(level); }
