@@ -940,7 +940,7 @@ jobs:
           if-no-files-found: ignore
 
   windows-economy:
-    if: ${{ github.ref_name == 'arena/183bee1c-carnis-hub' && inputs.package != 'promote-economy-test3' }}
+    if: ${{ github.ref_name == 'arena/183bee1c-carnis-hub' && inputs.package != 'promote-economy-test3' && !(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'publish-economy-test3:')) }}
     runs-on: windows-latest
     timeout-minutes: 20
     permissions:
@@ -1069,7 +1069,7 @@ jobs:
             --notes-file "$GITHUB_WORKSPACE/01-coder/staging/economy-overhaul/TEST-RELEASE.md"
 
   publish-verified-economy-test3:
-    if: ${{ github.event_name == 'workflow_dispatch' && github.ref_name == 'arena/183bee1c-carnis-hub' && inputs.package == 'promote-economy-test3' }}
+    if: ${{ github.event_name == 'push' && github.ref_name == 'arena/183bee1c-carnis-hub' && startsWith(github.event.head_commit.message, 'publish-economy-test3:') }}
     permissions:
       contents: write
       actions: read
