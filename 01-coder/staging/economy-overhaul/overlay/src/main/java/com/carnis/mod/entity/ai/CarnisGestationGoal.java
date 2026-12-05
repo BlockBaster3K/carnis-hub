@@ -26,13 +26,29 @@ public final class CarnisGestationGoal extends Goal {
     public static final int ASSIMILATIONS_FOR_HEART = 2;
     private final Mob mob;
     private int ticks;
+    private long nextBlockedLog;
     public CarnisGestationGoal(Mob mob) { this.mob = mob; setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
     @Override public boolean canUse() {
-        if (!(mob.level() instanceof ServerLevel level) || mob.getTarget() != null || !mob.onGround()
-                || mob.getPersistentData().contains(CarnisFeedingGoal.DEADLINE)
-                || mob.getPersistentData().getInt(CarnisFeedingGoal.ASSIMILATED) < ASSIMILATIONS_FOR_HEART
-                || !level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) return false;
-        return safeGround(level) && noHeartInLoadedArea(level);
+        if (!(mob.level() instanceof ServerLevel level)
+                || mob.getPersistentData().getInt(CarnisFeedingGoal.ASSIMILATED) < ASSIMILATIONS_FOR_HEART) return false;
+        String reason = blockedReason(level);
+        if (!"ok".equals(reason)) {
+            if (level.getGameTime() >= nextBlockedLog) {
+                nextBlockedLog = level.getGameTime() + 200L;
+                com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=gestation_blocked member={} pos={} assimilated={} reason={}",
+                        mob.getUUID(), mob.blockPosition(), mob.getPersistentData().getInt(CarnisFeedingGoal.ASSIMILATED), reason);
+            }
+            return false;
+        }
+        return true;
+    }
+    private String blockedReason(ServerLevel level) {
+        if (mob.getTarget() != null) return "has_target";
+        if (!mob.onGround()) return "not_on_ground";
+        if (mob.getPersistentData().contains(CarnisFeedingGoal.DEADLINE)) return "feeding";
+        if (!level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) return "mob_griefing_disabled";
+        if (!safeGround(level)) return "unsafe_ground";
+        return areaReason(level);
     }
     @Override public boolean canContinueToUse() {
         return ticks < 60 && mob.isAlive() && mob.level() instanceof ServerLevel level && mob.getTarget() == null
@@ -46,10 +62,13 @@ public final class CarnisGestationGoal extends Goal {
         ticks = 0;
         mob.getNavigation().stop();
         setAssimilating(true);
+        com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=gestation_started member={} pos={} assimilated={}", mob.getUUID(), mob.blockPosition(), mob.getPersistentData().getInt(CarnisFeedingGoal.ASSIMILATED));
     }
     @Override public void stop() {
         setAssimilating(false);
         mob.getNavigation().stop();
+        if (ticks < 60 && mob.level() instanceof ServerLevel level)
+            com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=gestation_interrupted member={} pos={} ticks={} reason={}", mob.getUUID(), mob.blockPosition(), ticks, blockedReason(level));
     }
     @Override public void tick() {
         if (!(mob.level() instanceof ServerLevel level)) return;
@@ -89,18 +108,19 @@ public final class CarnisGestationGoal extends Goal {
         return !state.isAir() && state.getFluidState().isEmpty() && !state.hasBlockEntity()
                 && state.isSolidRender(level, pos) && state.getDestroySpeed(level, pos) >= 0;
     }
-    private boolean noHeartInLoadedArea(ServerLevel level) {
+    private boolean noHeartInLoadedArea(ServerLevel level) { return "ok".equals(areaReason(level)); }
+    private String areaReason(ServerLevel level) {
         BlockPos origin = mob.blockPosition();
         int minX = (origin.getX() - 48) >> 4, maxX = (origin.getX() + 48) >> 4;
         int minZ = (origin.getZ() - 48) >> 4, maxZ = (origin.getZ() + 48) >> 4;
         Vec3 center = mob.position();
         for (int x = minX; x <= maxX; x++) for (int z = minZ; z <= maxZ; z++) {
             var chunk = level.getChunkSource().getChunkNow(x, z);
-            if (chunk == null) return false; // do not create a competing heart near unloaded terrain
+            if (chunk == null) return "unloaded_chunk";
             for (var blockEntity : chunk.getBlockEntities().values()) {
-                if (blockEntity instanceof PulsingHeartBlockEntity && Vec3.atCenterOf(blockEntity.getBlockPos()).distanceToSqr(center) <= 48D * 48D) return false;
+                if (blockEntity instanceof PulsingHeartBlockEntity && Vec3.atCenterOf(blockEntity.getBlockPos()).distanceToSqr(center) <= 48D * 48D) return "near_heart";
             }
         }
-        return true;
+        return "ok";
     }
 }

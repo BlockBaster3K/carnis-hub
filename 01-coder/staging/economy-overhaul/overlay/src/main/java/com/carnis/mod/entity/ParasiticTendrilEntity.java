@@ -17,6 +17,11 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.level.ServerLevelAccessor;
+import java.util.UUID;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -82,6 +87,23 @@ public final class ParasiticTendrilEntity extends Monster implements GeoEntity {
         nextStealthAt = Math.max(0L, tag.getLong("CarnisStealthReadyAt"));
         if (!level().isClientSide) entityData.set(STEALTH, level().getGameTime() < stealthUntil);
     }
+    /** Share one economic source across one vanilla NATURAL spawn group. Commands,
+     * eggs and spawners are deliberately not upgraded to natural starters. */
+    @Override @Nullable public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
+            MobSpawnType reason, @Nullable SpawnGroupData group, @Nullable CompoundTag tag) {
+        SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, group, tag);
+        SpawnGroupData selected = com.carnis.mod.economy.NaturalSpawnSource.group(reason, result, getUUID());
+        UUID source = com.carnis.mod.economy.NaturalSpawnSource.source(reason, selected);
+        if (source != null) {
+            getPersistentData().putUUID(com.carnis.mod.economy.HiveFocusGame.NATURAL_SOURCE, source);
+            // The custom night event may replace this source with its own shared group source.
+            com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=natural_source_initial entity={} source={} pos={}", getUUID(), source, blockPosition());
+        } else if (reason == MobSpawnType.NATURAL) {
+            com.carnis.mod.CarnisMod.LOGGER.warn("[CarnisEconomy] event=natural_source_unavailable entity={} reason=foreign_group_data", getUUID());
+        }
+        return selected;
+    }
+
     public ParasiticTendrilEntity(EntityType<? extends Monster> type, Level level) { super(type, level); }
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 10).add(Attributes.MOVEMENT_SPEED, .27)

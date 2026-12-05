@@ -139,6 +139,11 @@ public final class CarnisFeedingGoal extends Goal {
             if (consumed) {
                 int assimilated = tag.getInt(ASSIMILATED) + 1;
                 tag.putInt(ASSIMILATED, assimilated);
+                com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=gestation_progress member={} pos={} assimilated={} required={} world_save_atomic=false",
+                        mob.getUUID(), mob.blockPosition(), assimilated, CarnisGestationGoal.ASSIMILATIONS_FOR_HEART);
+            } else {
+                com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=feeding_unconfirmed member={} pos={} corpse={} reason=no_eligible_or_consumption_failed",
+                        mob.getUUID(), mob.blockPosition(), corpse);
             }
         } else {
             tag.putInt(DEADLINE, tag.getInt(DEADLINE) + 1);

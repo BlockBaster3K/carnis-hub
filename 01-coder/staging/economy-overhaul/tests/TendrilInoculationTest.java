@@ -23,6 +23,8 @@ public final class TendrilInoculationTest {
        && data.available(hive)==150,"natural grant and exact host binding");
    var sibling=spawn(l);sibling.getPersistentData().putUUID(HiveFocusGame.NATURAL_SOURCE,seed);var host2=spawn(l);
    check(infect(l,sibling,host2) && hive.equals(HiveFocusGame.memberHive(l,host2)) && data.available(hive)==150,"group no duplicate grant");
+   var rival=spawn(l);rival.getPersistentData().putUUID(HiveFocusGame.NATURAL_SOURCE,UUID.randomUUID());var nearby=spawn(l);
+   check(!infect(l,rival,nearby) && !infected(nearby) && !TendrilInoculation.unresolved(nearby),"overlapping natural focus rejected before infection");
    var bound=spawn(l);check(HiveFocusGame.bindProduced(l,hive,bound),"bound tendril");var host3=spawn(l);
    check(infect(l,bound,host3) && hive.equals(HiveFocusGame.memberHive(l,host3)),"bound inheritance");
    var legacy=spawn(l);var plain=spawn(l);check(infect(l,legacy,plain) && LegacyMemberFence.allowed(l,plain),"genuine legacy still works");
@@ -39,8 +41,13 @@ public final class TendrilInoculationTest {
    check(!TendrilInoculation.begin(l,attacker,swap,()->{swap.getPersistentData().putBoolean("test-infected",true);l.testEntities.put(other.uuid,other);},()->infected(swap))
        && TendrilInoculation.unresolved(swap),"replaced host remains unresolved");
    var invalid=spawn(l);invalid.testLevel=null;check(!infect(l,legacy,invalid),"not loaded in level refused");
+   var race=new ServerLevel(server,"race");var r1=spawn(race);var r2=spawn(race);var h1=spawn(race);var h2=spawn(race);
+   var s1=UUID.randomUUID();var s2=UUID.randomUUID();r1.getPersistentData().putUUID(HiveFocusGame.NATURAL_SOURCE,s1);r2.getPersistentData().putUUID(HiveFocusGame.NATURAL_SOURCE,s2);
+   check(!TendrilInoculation.begin(race,r1,h1,()->{h1.getPersistentData().putBoolean("test-infected",true);check(infect(race,r2,h2),"competing source during callback");},()->infected(h1))
+      && infected(h1) && TendrilInoculation.unresolved(h1),"recheck after callback fences contested infection");
+   check(HiveEconomyStore.attachExisting(race).starter(s1)==null,"no second contested grant");
    var fresh=new ServerLevel(server,"write-failure");var nt=spawn(fresh);var ns=UUID.randomUUID();nt.getPersistentData().putUUID(HiveFocusGame.NATURAL_SOURCE,ns);var nh=spawn(fresh);
-   NbtIo.failWrites=true;try{check(!infect(fresh,nt,nh) && infected(nh) && TendrilInoculation.unresolved(nh),"failed focus write cannot become legacy infection");}finally{NbtIo.failWrites=false;}
+   try{check(!TendrilInoculation.begin(fresh,nt,nh,()->{nh.getPersistentData().putBoolean("test-infected",true);NbtIo.failWrites=true;},()->infected(nh)) && infected(nh) && TendrilInoculation.unresolved(nh),"failed focus write cannot become legacy infection");}finally{NbtIo.failWrites=false;}
    check(!LegacyMemberFence.allowed(fresh,nh),"quarantined or unresolved host fenced");
    var throwing=spawn(l);var tt=spawn(l);
    check(!TendrilInoculation.begin(l,tt,throwing,()->{throw new IllegalStateException("injected callback");},()->true)

@@ -67,7 +67,7 @@ public final class ReinfectBufferEconomyTest {
       && !mismatch.data.hasPendingReinfection(mismatch.hive),"no money no operation");
    var foreign=fixture(root,"foreign",ModBlocks.VEINED_SOIL,Direction.NORTH);
    var visitor=new Mob();var visitorSeed=UUID.randomUUID();
-   check(HiveFocusGame.infect(foreign.level,visitorSeed,visitor,new BlockPos(20,64,0)),"second hive");
+   check(HiveFocusGame.infect(foreign.level,visitorSeed,visitor,new BlockPos(80,64,0)),"second hive");
    var visitorTissue=new BlockPos(21,64,0);check(SeedFleshEconomy.seed(foreign.level,visitor,visitorTissue,ground(foreign.level,visitorTissue)),"foreign tissue");
    removeSource(foreign);var foreignVein=ModBlocks.FLESH_VEINS.get().defaultBlockState();foreignVein.testFace=Direction.NORTH;
    check(VeinGrowthEconomy.grow(foreign.level,visitorTissue,foreign.source,Direction.NORTH,foreignVein,()->true),"foreign vein on buffer");

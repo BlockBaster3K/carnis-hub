@@ -31,6 +31,10 @@ public final class TendrilInoculation {
                 ? tendril.getPersistentData().getUUID(HiveFocusGame.NATURAL_SOURCE) : null;
         if (identity.isBound() ? !hive.equals(HiveFocusGame.memberHive(level, tendril))
                 : !LegacyMemberFence.allowed(level, tendril)) return rejected(sourceId, hostId, "source_owner_unconfirmed");
+        if (seed != null) {
+            String area = NaturalSeedArea.check(level, host.blockPosition(), seed);
+            if (!"ok".equals(area)) return rejected(sourceId, hostId, "natural_area_" + area);
+        }
         // Set before effects/callbacks. If any part is ambiguous, never downgrade this host to legacy.
         host.getPersistentData().putBoolean(UNRESOLVED, true);
         try {
@@ -59,6 +63,8 @@ public final class TendrilInoculation {
             if (!bound || !live(level, host, hostId) || !live(level, tendril, sourceId))
                 return uncertain(sourceId, hostId, "ownership_unconfirmed");
             host.getPersistentData().remove(UNRESOLVED);
+            CarnisMod.LOGGER.info("[CarnisEconomy] event=inoculation_route source={} host={} route={} natural_source={} world_save_atomic=false",
+                    sourceId, hostId, identity.isBound() ? "bound" : seed != null ? "natural" : "unbound", seed);
             return true;
         } catch (java.io.IOException | RuntimeException failure) {
             CarnisMod.LOGGER.info("[CarnisEconomy] event=inoculation_uncertain source={} host={} reason={} world_save_atomic=false", sourceId, hostId, failure.toString());

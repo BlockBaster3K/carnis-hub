@@ -31,7 +31,7 @@ assert 'level.noCollision(guard)' in sentinel_helper and 'level.addFreshEntity(g
 assert 'removeBlock' not in sentinel_helper and 'setBlock' not in sentinel_helper
 assert birth.index('prepareSpendDurably(plan)') < birth.index('bindProduced(level, hive, child)') < birth.index('attempt.run()')
 assert 'HiveFocusGame.forgetUnspawned' in birth and 'heart_birth_uncertain' in birth
-assert 'NATURAL_SOURCE' in spawn and 'getChunkNow' in spawn and 'getBiomassPoints() >= BIOMASS_LIMIT' not in spawn
+assert 'NATURAL_SOURCE' in spawn and 'NaturalSeedArea.check' in spawn and 'getBiomassPoints() >= BIOMASS_LIMIT' not in spawn
 inoculation = (p / 'economy/TendrilInoculation.java').read_text()
 assert 'TendrilInoculation.begin(server, this, host' in tendril
 assert 'HiveFocusGame.infect' in inoculation and 'HiveFocusGame.inherit' in inoculation

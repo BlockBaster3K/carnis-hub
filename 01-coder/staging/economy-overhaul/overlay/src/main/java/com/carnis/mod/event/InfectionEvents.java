@@ -115,27 +115,12 @@ public final class InfectionEvents {
 
     /** No forced loading and no guessing near an unloaded chunk or recorded focus. */
     private static boolean seedAreaAvailable(ServerLevel level, BlockPos center) {
-        int radius = 48;
-        int minX = (center.getX() - radius) >> 4, maxX = (center.getX() + radius) >> 4;
-        int minZ = (center.getZ() - radius) >> 4, maxZ = (center.getZ() + radius) >> 4;
-        for (int x = minX; x <= maxX; x++) for (int z = minZ; z <= maxZ; z++) {
-            var chunk = level.getChunkSource().getChunkNow(x, z);
-            if (chunk == null) return false;
-            for (var be : chunk.getBlockEntities().values())
-                if (be instanceof com.carnis.mod.block.entity.PulsingHeartBlockEntity
-                        && be.getBlockPos().distSqr(center) <= (double) radius * radius) return false;
-        }
-        try {
-            var data = com.carnis.mod.economy.HiveEconomyStore.openOrInitializeNewWorld(level);
-            for (var b : data.knownBlocks())
-                if ((b.kind() == com.carnis.mod.economy.HiveOwnership.BlockKind.FOCUS
-                        || b.kind() == com.carnis.mod.economy.HiveOwnership.BlockKind.HEART)
-                        && BlockPos.of(b.position()).distSqr(center) <= (double) radius * radius) return false;
-            return true;
-        } catch (java.io.IOException | IllegalStateException failure) {
-            CarnisMod.LOGGER.info("[CarnisEconomy] event=seed_area_unavailable pos={} reason={}", center, failure.toString());
+        String result = com.carnis.mod.economy.NaturalSeedArea.check(level, center, null);
+        if (!"ok".equals(result)) {
+            CarnisMod.LOGGER.info("[CarnisEconomy] event=seed_area_unavailable pos={} reason={}", center, result);
             return false;
         }
+        return true;
     }
 
     private static boolean containsTendril(ServerLevel level, ChunkPos chunk) {

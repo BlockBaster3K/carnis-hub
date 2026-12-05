@@ -244,6 +244,8 @@ public final class InfectionHandler {
                 throw new IllegalStateException("cannot unbind rejected infection conversion");
             return;
         }
+        com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=infection_converted parent={} child={} type={} bound={} world_save_atomic=false",
+                host.getUUID(), converted.getUUID(), converted.getType(), economicId.isBound());
         applySlow(host, false);
         host.discard();
     }

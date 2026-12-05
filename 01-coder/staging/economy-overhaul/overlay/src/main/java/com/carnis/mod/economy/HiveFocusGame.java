@@ -49,6 +49,11 @@ public final class HiveFocusGame {
             if (!hostIdentity.isValid() || hostIdentity.hive() != null && !hive.equals(hostIdentity.hive())
                     || prior != null && (prior.kind() != HiveOwnership.EntityKind.MEMBER || !hive.equals(prior.hive()))) return false;
             if (existing == null) {
+                String area = NaturalSeedArea.check(level, origin, data, source);
+                if (!"ok".equals(area)) {
+                    CarnisMod.LOGGER.info("[CarnisEconomy] event=focus_rejected source={} pos={} reason={}", source, origin, area);
+                    return false;
+                }
                 var plan = new HiveStarterJournal.Plan(source, hive, origin.asLong(), derived("anchor", source));
                 var result = data.startFocusDurably(plan);
                 if (result != HiveStarterJournal.Result.APPLIED && result != HiveStarterJournal.Result.ALREADY_APPLIED) {

@@ -14,6 +14,23 @@ public class ServerLevel extends net.minecraft.world.level.Level {
     public com.carnis.mod.block.entity.PulsingHeartBlockEntity testHeart;
     public Object testBlockEntity;
     public boolean testChunkLoaded = true;
+    public final java.util.Set<String> testUnloadedChunks = new java.util.HashSet<>();
+    public final class TestChunk {
+        private final int x,z;
+        TestChunk(int x, int z) { this.x=x; this.z=z; }
+        public java.util.Map<net.minecraft.core.BlockPos,Object> getBlockEntities() {
+            java.util.Map<net.minecraft.core.BlockPos,Object> result = new java.util.HashMap<>();
+            for (var e : testBlockEntities.entrySet())
+                if ((e.getKey().getX() >> 4) == x && (e.getKey().getZ() >> 4) == z) result.put(e.getKey(),e.getValue());
+            return result;
+        }
+    }
+    public final class TestChunkSource {
+        public TestChunk getChunkNow(int x,int z) {
+            return !testChunkLoaded || testUnloadedChunks.contains(x + "," + z) ? null : new TestChunk(x,z);
+        }
+    }
+    public TestChunkSource getChunkSource() { return new TestChunkSource(); }
     public long testTime;
     public java.util.Random random = new java.util.Random();
     public boolean testBasinIntact = true;
