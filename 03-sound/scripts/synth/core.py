@@ -4,16 +4,18 @@
 Всё считается в numpy/scipy на 44,1 кГц, моно. Модели подобраны так, чтобы
 материал читался на слух без фоли-записей:
 
-  * жидкость и плоть — пузырьки Миннарта с падением/ростом тона (van den Doel,
-    «Physically based models for liquid sounds», 2005): именно они дают «мокрое»;
+  * плоть, мембраны, гель — зернистый шум (grit), вязкое трение (friction) и
+    брызги (spatter): короткие полосовые всплески с падающими формантами.
+    Пузырьков (затухающих синусов с растущим тоном) в банке нет: они дают
+    «подводный» мультяшный оттенок, а Улей растёт на поверхности и в пещерах;
   * кость, хитин, металл, стекло — модальный синтез (сумма затухающих синусоид
     с негармоническими отношениями), возбуждаемый коротким импульсом силы;
   * скрип, разрыв, треск — трение «stick-slip» (импульсная последовательность с
     переменной частотой) через резонаторы тела;
-  * голоса — глоттальный источник (пульс потока) с джиттером, шиммером и
-    субгармониками через формантные резонаторы.
+  * гортань существ — нерегулярные срывы (rasp) через неподвижные резонаторы:
+    без гласных, без «аоаоао».
 
-Никаких «просто шумов»: шум используется только как возбуждение или воздух.
+Никаких «просто шумов»: шум используется как возбуждение, воздух или зерно.
 """
 import math
 import zlib
@@ -146,6 +148,105 @@ def fade(x, fin=0.0, fout=0.0):
     return y
 
 
+# ───────────────────────────── нерегулярные процессы ─────────────────────────────
+
+def wander(n, rng, fc, lo=0.0, hi=1.0):
+    """Плавный случайный сигнал управления в [lo, hi] с полосой fc Гц.
+
+    Не синус: медленное блуждание вместо «тремоло» и «вибрато».
+    """
+    m = n + int(4.0 * SR / max(fc, 0.5)) + 64
+    x = lp(rng.standard_normal(m), fc, order=2)[m - n:]
+    x = x / (np.std(x) + 1e-12)
+    u = 0.5 + 0.5 * np.tanh(0.7 * x)
+    return lo + (hi - lo) * u
+
+
+def wander_loop(n, rng, period, f_lo, f_hi, lo=0.0, hi=1.0, tilt=0.5):
+    """То же, но периодично: период period (отсчётов) → петля бесшовна.
+
+    Сумма синусов с частотами k/T (k целое) через обратное БПФ.
+    """
+    T = period / SR
+    X = np.zeros(period // 2 + 1, dtype=complex)
+    k0 = max(1, int(round(f_lo * T)))
+    k1 = max(k0 + 1, min(int(round(f_hi * T)), period // 2))
+    ks = np.arange(k0, k1 + 1)
+    X[ks] = (rng.uniform(0.5, 1.0, len(ks)) * ks ** -tilt) * np.exp(1j * rng.uniform(0.0, TAU, len(ks)))
+    x = np.fft.irfft(X, period)
+    x = x / (np.std(x) + 1e-12)
+    u = 0.5 + 0.5 * np.tanh(0.7 * x)
+    u = lo + (hi - lo) * u
+    if n <= period:
+        return u[:n]
+    return np.tile(u, int(math.ceil(n / period)))[:n]
+
+
+def _times(rng, count, t0, t1, shape, tau):
+    u = rng.uniform(0.0, 1.0, count)
+    t0 = float(t0)
+    t1 = max(float(t1), t0 + 1e-3)      # иначе логарифм от отрицательного → NaN
+    tau = max(float(tau), 1e-4)
+    if shape == "decay":
+        return t0 + (-tau * np.log(1.0 - u * (1.0 - math.exp(-(t1 - t0) / tau))))
+    if shape == "rise":
+        return t1 - (-tau * np.log(1.0 - u * (1.0 - math.exp(-(t1 - t0) / tau))))
+    if shape == "bell":
+        return t0 + (t1 - t0) * 0.5 * (1.0 + np.sin(np.pi * (u - 0.5)))
+    return t0 + (t1 - t0) * u
+
+
+def grit(rng, dur, count, f_lo=300.0, f_hi=3000.0, d_lo=0.002, d_hi=0.02, t0=0.0, t1=None,
+         shape="decay", tau=0.1, amp_jit=0.6, q=3.0, sweep=0.0, attack=0.0004, f_tilt=0.0):
+    """Зернистый шум: count коротких полосовых всплесков — основа «мокрого».
+
+    sweep < 0 — форманта зерна падает (чавканье), > 0 — растёт (отрыв).
+    """
+    n = n_of(dur)
+    out = np.zeros(n)
+    t1 = dur if t1 is None else t1
+    for tm in _times(rng, int(count), t0, t1, shape, tau):
+        d = d_lo * (d_hi / d_lo) ** rng.uniform()
+        m = n_of(d) + 32
+        fc = f_lo * (f_hi / f_lo) ** (rng.uniform() ** (1.0 + f_tilt))
+        g = rng.standard_normal(m) * env_exp(m, d * 0.35, attack)
+        if abs(sweep) > 1e-6:
+            f = fc * (1.0 + sweep * np.linspace(0.0, 1.0, m))
+            g = tv_band(g, f, max(1.5 * fc / q, 60.0))
+        else:
+            g = reson(g, fc, q)
+        g = g[32:]
+        i = int(tm * SR)
+        k = min(len(g), n - i)
+        if k > 0:
+            out[i:i + k] += (1.0 - amp_jit * rng.uniform()) * g[:k] / (np.max(np.abs(g[:k])) + 1e-12)
+    return out
+
+
+def spatter(rng, dur, count, t0=0.0, t1=None, tau=0.12, f_lo=500.0, f_hi=4000.0, heavy=0.3):
+    """Брызги и капли на поверхности: короткие глухие «шлепки» с затухающей плотностью."""
+    x = grit(rng, dur, count, f_lo, f_hi, 0.0015, 0.007, t0, t1, "decay", tau, amp_jit=0.7, q=1.6)
+    k = int(count * heavy * 0.3) + 1
+    for tm in _times(rng, k, t0, dur if t1 is None else t1, "decay", tau):
+        m = n_of(0.03)
+        g = bp(rng.standard_normal(m + 32), 140, 600)[32:] * env_exp(m, 0.008, 0.0008)
+        place(x, norm(g), float(tm), rng.uniform(0.3, 0.8))
+    return x
+
+
+def friction(rng, dur, rate0, rate1, res, q=4.0, jitter=0.5, amp_jit=0.6, noise=0.5, noise_band=None):
+    """Вязкое трение: нерегулярные срывы через резонаторы + шум, промодулированный срывами."""
+    n = n_of(dur)
+    imp = stick_slip(rng, dur, [(0.0, rate0), (dur, rate1)], jitter=jitter, amp_jit=amp_jit)
+    y = norm(body(imp, list(res), [q] * len(res), [1.0 / (1.0 + 0.4 * i) for i in range(len(res))]))
+    if noise > 0:
+        lo, hi = noise_band or (res[0] * 0.7, res[-1] * 1.6)
+        env = lp(np.abs(imp), 180.0)
+        env = np.sqrt(np.maximum(env, 0.0) / (env.max() + 1e-12))   # ФНЧ может дать выброс ниже нуля
+        y = y + noise * norm(bp(rng.standard_normal(n), lo, hi) * env)
+    return y
+
+
 # ───────────────────────────── тональные модели ─────────────────────────────
 
 def sweep_sine(f_t, phase=0.0):
@@ -167,6 +268,24 @@ def thump(f0, f1, tau_f, tau_a, dur, attack=0.002, h2=0.0, h3=0.0):
     a = min(n, max(1, int(attack * SR)))
     x[:a] *= np.linspace(0.0, 1.0, a)
     return x
+
+
+def thud(rng, dur, lo=90.0, hi=380.0, tau=0.05, attack=0.0012):
+    """Глухое «тело» удара: полосовой шум с быстрым спадом. Не синус — нет «бочки» и высоты."""
+    n = n_of(dur)
+    return norm(bp(rng.standard_normal(n + 64), lo, hi)[64:] * env_exp(n, tau, attack))
+
+
+def knock(rng, dur, f_lo, f_hi, tau, q=1.4, attack=0.0006):
+    """Стук без высоты: шумовой всплеск через широкую полосу со случайным центром f_lo…f_hi.
+
+    В отличие от modal() не даёт узких пиков в спектре — «тук», а не «ксилофон».
+    """
+    n = n_of(dur)
+    fc = math.exp(rng.uniform(math.log(f_lo), math.log(f_hi)))
+    h = 0.5 / q
+    x = bp(rng.standard_normal(n + 64), fc / (1.0 + h), fc * (1.0 + h))[64:]
+    return norm(x * env_exp(n, tau, attack))
 
 
 def modal(freqs, taus, amps, dur, rng, drop=0.0, rand_phase=True):
@@ -197,58 +316,6 @@ def excite(ir, rng, contact=0.001, noise=0.3, lp_fc=None):
         f = lp(f, lp_fc)
     f = f / (np.sqrt(np.sum(f ** 2)) + 1e-12)
     return signal.fftconvolve(ir, f)[:len(ir)]
-
-
-# ───────────────────────────── жидкость: пузырьки ─────────────────────────────
-
-def bubble(rng, f0, visc=1.0, xi=None, amp_pow=1.0):
-    """Один пузырёк Миннарта: затухающий синус с РАСТУЩЕЙ частотой.
-
-    r = 3/f0 (м) — радиус; d = 0.13/r + 0.0072·r^(-3/2) — затухание (1/с);
-    f(t) = f0·(1 + ξ·d·t); вязкость visc>1 укорачивает звук (плоть гуще воды).
-    """
-    r = 3.0 / f0
-    d = (0.13 / r + 0.0072 * r ** -1.5) * visc
-    if xi is None:
-        xi = rng.uniform(0.05, 0.45)
-    tau = 1.0 / d
-    dur = min(max(6.0 * tau, 0.004), 0.30)
-    n = n_of(dur)
-    t = np.arange(n) / SR
-    f = f0 * (1.0 + xi * d * t)
-    x = np.sin(TAU * np.cumsum(f) / SR) * np.exp(-d * t)
-    a = min(n, max(2, int(0.0006 * SR)))
-    x[:a] *= np.linspace(0.0, 1.0, a) ** 2
-    return x * (r ** amp_pow)
-
-
-def bubbles(rng, dur, count, f_lo, f_hi, t0=0.0, t1=None, shape="decay", tau=0.08,
-            visc=1.0, amp_pow=1.0, xi=None, f_tilt=0.0, amp_jit=0.5):
-    """Скопление пузырьков — «мокрое», «хлюпанье», «бульканье».
-
-    shape: decay (плотность спадает), rise (нарастает), flat, bell.
-    f_tilt > 0 смещает распределение к низким частотам.
-    """
-    n = n_of(dur)
-    out = np.zeros(n)
-    t1 = dur if t1 is None else t1
-    u = rng.uniform(0.0, 1.0, count)
-    if shape == "decay":
-        times = t0 + (-tau * np.log(1.0 - u * (1.0 - math.exp(-(t1 - t0) / tau))))
-    elif shape == "rise":
-        times = t1 - (-tau * np.log(1.0 - u * (1.0 - math.exp(-(t1 - t0) / tau))))
-    elif shape == "bell":
-        times = t0 + (t1 - t0) * 0.5 * (1.0 + np.sin(np.pi * (u - 0.5)))
-    else:
-        times = t0 + (t1 - t0) * u
-    for tm in times:
-        f0 = f_lo * (f_hi / f_lo) ** (rng.uniform() ** (1.0 + f_tilt))
-        b = bubble(rng, f0, visc=visc, xi=xi, amp_pow=amp_pow)
-        i = int(tm * SR)
-        m = min(len(b), n - i)
-        if m > 0:
-            out[i:i + m] += (1.0 - amp_jit * rng.uniform()) * b[:m]
-    return out
 
 
 # ───────────────────────────── трение: stick-slip ─────────────────────────────
@@ -322,43 +389,7 @@ def click_grain(rng, f_lo, f_hi, tau_lo, tau_hi, modes=3, noise=0.5, noise_ms=1.
     return norm(x)
 
 
-# ───────────────────────────── голос ─────────────────────────────
-
-def glottal(rng, dur, f0_pts, oq=0.55, jitter=0.02, shimmer=0.1, sub=0.0, fry=0.0, tilt_fc=2600.0,
-            vib_depth=0.0, vib_rate=5.0):
-    """Глоттальный источник: пульс потока с джиттером, шиммером и субгармониками.
-
-    oq — доля открытой фазы; sub — глубина субгармонической модуляции (рык);
-    fry — нерегулярность (вокальный фрай, «хрип»); vib_* — вибрато.
-    """
-    n = n_of(dur)
-    f0 = track(n, f0_pts)
-    jn = lp(rng.standard_normal(n), 30.0)
-    jn /= np.std(jn) + 1e-12
-    f = f0 * (1.0 + jitter * jn)
-    if vib_depth > 0:
-        f = f * (1.0 + vib_depth * np.sin(TAU * vib_rate * np.arange(n) / SR))
-    if fry > 0:
-        fn = lp(rng.standard_normal(n), 9.0)
-        fn /= np.std(fn) + 1e-12
-        f = f * (1.0 + fry * np.clip(fn, -2.5, 2.5))
-    ph = np.cumsum(np.clip(f, 8.0, 4000.0)) / SR
-    p = ph % 1.0
-    g = np.zeros(n)
-    op = p < oq
-    g[op] = np.sin(0.5 * np.pi * p[op] / oq) ** 2
-    cl = (p >= oq) & (p < oq + 0.14)
-    g[cl] = np.cos(0.5 * np.pi * (p[cl] - oq) / 0.14) ** 2
-    src = np.diff(g, prepend=0.0)
-    if sub > 0:
-        cyc = np.floor(ph).astype(np.int64)
-        src *= np.where(cyc % 2 == 0, 1.0, 1.0 - sub)
-    if shimmer > 0:
-        sn = lp(rng.standard_normal(n), 25.0)
-        sn /= np.std(sn) + 1e-12
-        src *= 1.0 + shimmer * sn
-    return lp(src, tilt_fc, order=1)
-
+# ───────────────────────────── гортань ─────────────────────────────
 
 def formants(x, tracks):
     """Формантный фильтр. tracks — [(F или [(t, F), ...], полоса Гц, усиление), ...]."""
@@ -374,8 +405,54 @@ def formants(x, tracks):
     return y
 
 
+def rasp(rng, dur, f0, tracks, jitter=0.8, drop=0.3, drift=0.3, drift_hz=5.0, breath=0.3,
+         pulse=0.0007, env=None, f0_pts=None, alt=0.45):
+    """Гортанный хрип без гласных: нерегулярные срывы через неподвижные резонаторы.
+
+    f0 — средняя частота срывов (Гц) или траектория f0_pts; jitter — дрожание
+    периода (доля); drop — доля пропущенных срывов; drift — глубина медленного
+    блуждания частоты; tracks — форманты [(F, полоса, усиление), ...];
+    breath — доля шумового дыхания через те же форманты.
+    """
+    n = n_of(dur)
+    if f0_pts is not None:
+        rate = track(n, f0_pts)
+        fm = float(np.mean(rate))
+    else:
+        rate = np.full(n, float(f0))
+        fm = float(f0)
+    rate = rate * (1.0 + drift * wander(n, rng, drift_hz, -1.0, 1.0))
+    ph = np.cumsum(np.maximum(rate, 1.0)) / SR
+    idx = np.nonzero(np.diff(np.floor(ph)) > 0)[0]
+    imp = np.zeros(n)
+    per = SR / max(fm, 1.0)
+    for k, i in enumerate(idx):
+        if rng.uniform() < drop:
+            continue
+        j = i + int(rng.normal(0.0, 0.5 * jitter * per))
+        if 0 <= j < n:
+            a = 1.0 - 0.7 * rng.uniform()
+            if alt > 0.0 and (k % 2):
+                a *= 1.0 - alt                      # диплофония: слабый срыв через раз
+            imp[j] += a
+    m = max(3, int(pulse * SR))
+    k = np.exp(-np.arange(m) / (0.3 * m))
+    src = signal.fftconvolve(imp, k)[:n]
+    y = formants(src, tracks)
+    y = y / (np.max(np.abs(y)) + 1e-12)
+    if breath > 0:
+        br = formants(rng.standard_normal(n), [(f, bw * 2.0, g) for f, bw, g in tracks])
+        br = br / (np.max(np.abs(br)) + 1e-12)
+        dens = lp(np.abs(imp), max(4.0, fm * 0.5))
+        dens = np.maximum(dens, 0.0) / (dens.max() + 1e-12)
+        y = y + breath * br * (0.4 + 0.6 * dens)
+    if env is not None:
+        y = y * env
+    return y
+
+
 def vowels(base=1.0):
-    """Гласные-мишени (F1, F2, F3) для «ротовой» артикуляции."""
+    """Гласные-мишени (F1, F2, F3) — только для шёпота (шум без высоты)."""
     return {
         "a": (730 * base, 1090 * base, 2440 * base),
         "o": (570 * base, 840 * base, 2410 * base),
@@ -419,6 +496,18 @@ def place(buf, x, t, gain=1.0):
     m = min(len(x), len(buf) - i)
     if m > 0:
         buf[i:i + m] += gain * x[:m]
+
+
+def place_circ(buf, x, t, gain=1.0):
+    """Добавить x в круговой буфер (петля): хвост заворачивается в начало."""
+    n = len(buf)
+    i = int(round(t * SR)) % n
+    k = 0
+    while k < len(x):
+        c = min(n - i, len(x) - k)
+        buf[i:i + c] += gain * x[k:k + c]
+        k += c
+        i = 0
 
 
 def mix(dur, *layers):

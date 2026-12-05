@@ -1,6 +1,6 @@
 # cmd: python3 tools/sound_check.py /home/user/carnis-hub/03-sound
 # cwd: /home/user/carnis-hub
-# date: 2026-12-04T23:00:42Z
+# date: 2026-12-05T14:12:37Z
 банк: /home/user/carnis-hub/03-sound
 файлов .ogg на диске: 290
 

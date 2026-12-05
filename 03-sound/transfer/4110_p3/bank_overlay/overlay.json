@@ -16,8 +16,8 @@
    ],
    "source_sha256": "c4e1d70612046beca0af5b78e4471a6dfd77e5b066b2487081289a09306f9b5f",
    "source_bytes": 1002904,
-   "new_sha256": "187e03a3d22ea7b37cd90305ac2505fbc12f5e0514c0c3ce72290adf7373e30f",
-   "new_bytes": 1042011
+   "new_sha256": "ab12e84b81acaac178b2a2adaf561b87a3fdee98cecc661f9905718f32a8e6fb",
+   "new_bytes": 1261396
   },
   {
    "rel": "amb/hive_ambient_02.ogg",
@@ -28,8 +28,8 @@
    ],
    "source_sha256": "660d49ab2cc1e0fc3a58ffc0349b0bc88f5768680d817cded2771b8990bc8436",
    "source_bytes": 934128,
-   "new_sha256": "e6d441c7384d8f3c7cf8f4032c7ad7035bcd9f8a516b9f1f80d54b6f2845cc88",
-   "new_bytes": 1014725
+   "new_sha256": "63f55dd5fff8107f975d451cd49f4c1eea4dbe0d54382cfd51719e656cadffe4",
+   "new_bytes": 1263473
   },
   {
    "rel": "amb/hive_ambient_03.ogg",
@@ -40,8 +40,8 @@
    ],
    "source_sha256": "97981e9b0051edf6d5a7bf46cdd9feda17bf2317bd54aa5c1cb541b70e76fc20",
    "source_bytes": 1047249,
-   "new_sha256": "695671cce9e49e71b4c582636b1cf215bc11030e78f0054aa434b76b2905505d",
-   "new_bytes": 1044583
+   "new_sha256": "7c84f022dfe096f4245802fcbdb94dca574d2a7d0a5f832b1af01e0febf2d6a4",
+   "new_bytes": 1258079
   },
   {
    "rel": "amb/hive_ambient_close_01.ogg",
@@ -52,8 +52,8 @@
    ],
    "source_sha256": "9cb3e12e976c43534a35388f36e12747a0a6f97cb8f24a57d4da4e886acea199",
    "source_bytes": 1072496,
-   "new_sha256": "6818e24f372dd264820fe98266635ffff9dc74d7ff8bb1b2cdc82e6e344fa7ca",
-   "new_bytes": 1042066
+   "new_sha256": "d80b42f3bf942460bcc50faa7f3379036f7f41ebf51d84f71efa48937940bf28",
+   "new_bytes": 1270348
   },
   {
    "rel": "amb/hive_ambient_close_02.ogg",
@@ -64,8 +64,8 @@
    ],
    "source_sha256": "070203056551c13d53bf50e3c4e1d9b1ca880ab86335a023dac4f8aa83434ea6",
    "source_bytes": 1033483,
-   "new_sha256": "df22094426d6ccb806cadcd2581f6a9b121e7bd9cf4bde890e8e1c1554e05eb8",
-   "new_bytes": 1050803
+   "new_sha256": "0177831e4a120643623a99488d8c11fc468aa51abddea5712bc0592276d180c5",
+   "new_bytes": 1275402
   },
   {
    "rel": "amb/hive_ambient_tonal_stinger.ogg",
@@ -76,8 +76,8 @@
    ],
    "source_sha256": "65d7fc70bee6a13c257121a8e433e959aeca0dd4850356c400607292b9fa4710",
    "source_bytes": 79413,
-   "new_sha256": "d700f6a0f9aaa7c3e30642815c6302f5184aa96a62a2bdc5bf8c4652d8fffcf1",
-   "new_bytes": 86930
+   "new_sha256": "f812f82284959b20757079820219d7e426c0f9e745f71c3028488746d67a5543",
+   "new_bytes": 106722
   },
   {
    "rel": "amb/hive_pulse_01.ogg",
@@ -88,8 +88,8 @@
    ],
    "source_sha256": "e80beb73317ae7afb69460893d5607c16e905c632a4dc7e04e8f5f7919e5749e",
    "source_bytes": 98999,
-   "new_sha256": "4a71ccbcfd91266db987461ea03588cb8e2f7be1ea719956b5f6008f927f9984",
-   "new_bytes": 86724
+   "new_sha256": "79b5990c618b1d806dffa8826f953cefa449f05b3cd487f5a9deea842ddb240c",
+   "new_bytes": 101811
   },
   {
    "rel": "amb/hive_pulse_02.ogg",
@@ -100,8 +100,8 @@
    ],
    "source_sha256": "6c3461d073fbfc76765928e72427047095b8b7e4ded4c3d83a79ed3ce6f5e927",
    "source_bytes": 98907,
-   "new_sha256": "cd6963ad986bbdb8d1f5487d455ebdcd0b1d38e2f0deadb119e7bc24a1c2ad95",
-   "new_bytes": 88587
+   "new_sha256": "b9a7e646c95675f2f31e8e959423f6d3b5d0aa02fab3bedb881980ae07dfdbd2",
+   "new_bytes": 100887
   },
   {
    "rel": "amb/hive_pulse_03.ogg",
@@ -112,8 +112,8 @@
    ],
    "source_sha256": "15e95b647bff35cad1f14a3f7b791f9543208e4155b098bbdff64bb9f45e75d4",
    "source_bytes": 98576,
-   "new_sha256": "5b836e2ec11e416deb8176a5648b9eb4a71b0c19faa6070a690c8ad4cdf04e41",
-   "new_bytes": 87131
+   "new_sha256": "5f0b35552dd4fa118b9290c5787faa72c3f5db81683d8459aeee04ecf777c17b",
+   "new_bytes": 98386
   },
   {
    "rel": "block/bone_deflect.ogg",
@@ -136,8 +136,8 @@
    ],
    "source_sha256": "16af1ff0477a9907756ab27e30f01b8e08bfa772f16fbe6286619ab1829589c1",
    "source_bytes": 16898,
-   "new_sha256": "46e2a9a77e41146e7403244d89202f1368123f122c82050bee640596e9463b22",
-   "new_bytes": 12716
+   "new_sha256": "e8d796b7e1dfc834dbeaca7f85eb42fc6c5b538f78c6ff0d9c71714aeba18950",
+   "new_bytes": 13895
   },
   {
    "rel": "block/digestor_churn.ogg",
@@ -148,8 +148,8 @@
    ],
    "source_sha256": "7bc0ebe9bdeb46d1bd2c606a0ed7074059a37e960876622a3cb392476b50a10b",
    "source_bytes": 31410,
-   "new_sha256": "ae66db3fdea5bbfe5ffdb10cdedf287175f6d532ab11ff4aba2211eba7d25d8d",
-   "new_bytes": 24062
+   "new_sha256": "d51afd9dd5c76225948c9823e5dd2891604b4cf06116fe1647445b3c9dd616c6",
+   "new_bytes": 34544
   },
   {
    "rel": "block/heart_pulse.ogg",
@@ -160,8 +160,8 @@
    ],
    "source_sha256": "17f42e3076ee1d0bc8212ea4d817d43ac3e78ebbee8d6c7544e87b4832f7e905",
    "source_bytes": 10926,
-   "new_sha256": "34617294222d0660d51d49060d00c496dec927a414bd780519f79c8808c0ee98",
-   "new_bytes": 7721
+   "new_sha256": "1a4f6b516fb3718f08d54067109377d72d1893058fd83074424a6e0f503b5cf5",
+   "new_bytes": 8031
   },
   {
    "rel": "block/heartbeat_loop.ogg",
@@ -184,8 +184,8 @@
    ],
    "source_sha256": "7e0f10297b72278cd35aadeaa9b4e211d2e0b46783360897b46a8af13943e5ac",
    "source_bytes": 28916,
-   "new_sha256": "0afa094c4eb6e54fe62e2c7de9ed193141b185826309e9210e114f18945b78ef",
-   "new_bytes": 27851
+   "new_sha256": "d454c62c805840239e00b5b8799c19ab47a2bbcc46d926f9bd872717ab1953f5",
+   "new_bytes": 24710
   },
   {
    "rel": "block/hive_block_break_01_tear.ogg",
@@ -196,8 +196,8 @@
    ],
    "source_sha256": "51a6f4ca99249babf11f71d2e7d0ce43925b7af5551838b5ee731791a64f361b",
    "source_bytes": 9627,
-   "new_sha256": "0ba7d9f78b16f74e1b4e1d020759f384470fc13f9734ba0f7994e87ac828f824",
-   "new_bytes": 11794
+   "new_sha256": "a5d84889e598abde783baa7be33bc94df977b63348b4a1aceccd4cc5ba6f7222",
+   "new_bytes": 12385
   },
   {
    "rel": "block/hive_block_break_02_pop.ogg",
@@ -208,8 +208,8 @@
    ],
    "source_sha256": "da762cf13969818f721b850d073110f6ca4243d40df516d409c10547034870b2",
    "source_bytes": 10195,
-   "new_sha256": "5d51005f6ed56729ed621bfb65e60d17f817850695b432050f74aa7d6d4d1a04",
-   "new_bytes": 8770
+   "new_sha256": "c18504058ca8708ff9c11738389e7a72f473f2e5130259af1aa43c98ad298981",
+   "new_bytes": 12596
   },
   {
    "rel": "block/hive_block_break_03_crunch.ogg",
@@ -220,8 +220,8 @@
    ],
    "source_sha256": "f9263825841c8a9ee30880772046dc459f79144b9d77e30569c1bdec0d347e11",
    "source_bytes": 11257,
-   "new_sha256": "f451e146682340c1066590f69618ba0a4e667e1ce5a92061bd456f1d9c564aa3",
-   "new_bytes": 12046
+   "new_sha256": "facece0a1fda3b9a0d25250d9fa1a1ca900aee221bf04a1b180da6d369710e96",
+   "new_bytes": 12269
   },
   {
    "rel": "block/hive_block_place_01_soft.ogg",
@@ -232,8 +232,8 @@
    ],
    "source_sha256": "a37addb4841b758c92939b862d8903a9a4b32acb562bb08c3f895f5d6bd8e891",
    "source_bytes": 5965,
-   "new_sha256": "70d915fdfc5edd0dfea34009f80ff8e38e4bdfad7444075f2b32a1447559f41d",
-   "new_bytes": 6497
+   "new_sha256": "9b688c349a2f1fadbb120029cca394c4d7b84268720f2d83abb30a89bb2c75a0",
+   "new_bytes": 7453
   },
   {
    "rel": "block/hive_block_place_02_dense.ogg",
@@ -244,8 +244,8 @@
    ],
    "source_sha256": "48f9cd109a5d48c04fffc9f5d9b61b1584aef46e46bd8838b385cf94f9d8e8eb",
    "source_bytes": 5667,
-   "new_sha256": "2d339caf615ede9c0d89ab55e9f0e6d3a139858badb6f78e7b567beedda9921d",
-   "new_bytes": 7266
+   "new_sha256": "4485998e3d84a6418f83541c24639ed1d8debfb07969e696a54e5d2d1d2fcc2e",
+   "new_bytes": 8063
   },
   {
    "rel": "block/hive_block_place_03_wet.ogg",
@@ -256,8 +256,8 @@
    ],
    "source_sha256": "ce9cb1d24c9875c8291041c4d6edd59ac31c951022305bb7e832bb9dd83dee98",
    "source_bytes": 5723,
-   "new_sha256": "2ceb39f2501032093b215d79a102e029fa6a78086957faeed0edf68a5a19676f",
-   "new_bytes": 6242
+   "new_sha256": "66df3e274e0beda898e6b8e974d48c07570499a6b6a67fc272e017ea1fd756f4",
+   "new_bytes": 6832
   },
   {
    "rel": "block/hive_eye_screech.ogg",
@@ -268,8 +268,8 @@
    ],
    "source_sha256": "366ff41eaa649f19a9a7f3f0d44327371722128b55fb755532cb3785c680d163",
    "source_bytes": 33697,
-   "new_sha256": "9e62c1aed9a86bf9417029df34304730cf9a6a3a23c01ae8905c51ac4b8c984b",
-   "new_bytes": 26364
+   "new_sha256": "39f3cb1739e1c7c64307435dde67c5665575850d0bada198fbdcef7b428f028f",
+   "new_bytes": 24767
   },
   {
    "rel": "block/hive_heartbeat.ogg",
@@ -280,8 +280,8 @@
    ],
    "source_sha256": "8a37aac4909ab7d6f4de3fa8a50c2ba985a5624bea3ac10f944f70b01d17c5e3",
    "source_bytes": 40156,
-   "new_sha256": "3624c4e6ca2774a24d6879da26a1257b29cac36835ea8a10627cfdc339200fbf",
-   "new_bytes": 24678
+   "new_sha256": "6dbc5f2a101028c1d9c0ac28171cda5a68a32692acf7873b53090b85287fee12",
+   "new_bytes": 29439
   },
   {
    "rel": "block/hive_membrane_place_01.ogg",
@@ -292,8 +292,8 @@
    ],
    "source_sha256": "3e90c5dbc2194df6c524d2b2cd3b9416ddb74ada5c25db2a5fc93a986048da4d",
    "source_bytes": 10556,
-   "new_sha256": "ce12f550a2a3cf87a5945ddeab3388c5b07940d770dfa491eaa697afc24b0e0c",
-   "new_bytes": 7777
+   "new_sha256": "38f138b57cc9034eaf4acb5b16810d764926898f4379c6c175d5b68e6391798a",
+   "new_bytes": 9385
   },
   {
    "rel": "block/hive_membrane_step_01.ogg",
@@ -304,8 +304,8 @@
    ],
    "source_sha256": "527c3ef946cc5d1b64069ad8de03293d6e866e9c82d805ea486d2715875d6e93",
    "source_bytes": 12458,
-   "new_sha256": "f92ad10a4bcc879d71f4864d4a12b47ac98b645b4ccb05682d4bdee30ca80567",
-   "new_bytes": 8250
+   "new_sha256": "18d358330633f4ccda66e89804949ee5996cac9a654e4d02820cf3617e6684f2",
+   "new_bytes": 10490
   },
   {
    "rel": "block/pustule_burst.ogg",
@@ -316,8 +316,8 @@
    ],
    "source_sha256": "5755dadccf10d1485d4443a335e6addcdb1cca797963b7c66ebbd0cd44e5a006",
    "source_bytes": 16297,
-   "new_sha256": "558a9ca8ad970db6bc28362b4fe22dfe3a99fb97204abc5c864cc0ae6785b4c5",
-   "new_bytes": 11572
+   "new_sha256": "753bc1564479a40d9c76f9387d508898ac726092c169cf21d5c98ad8f5281bfa",
+   "new_bytes": 13372
   },
   {
    "rel": "block/synapse_node_pulse_01.ogg",
@@ -328,8 +328,8 @@
    ],
    "source_sha256": "54f8caf82e2052fd7dc77efdbb0c0a7670d191c528709a072afe34e96078bda3",
    "source_bytes": 27195,
-   "new_sha256": "55d7939eee7e8a81cf18e6f7c95d2cc2a2225eabee8c9af0f7083c4436bad1c6",
-   "new_bytes": 11316
+   "new_sha256": "b8302f296b4c5cf1615cd3c5c7b0b841a1fdabbbaabf0afeb0e6abf5d18db9d7",
+   "new_bytes": 20960
   },
   {
    "rel": "block/synapse_rupture.ogg",
@@ -340,8 +340,8 @@
    ],
    "source_sha256": "6e0ca3b333f5bf1e373f906a9c49ed00796d254a0e9d71eb14b7152d45905a43",
    "source_bytes": 16192,
-   "new_sha256": "370ffce8e761b3f60c4d92b9712efa415660f477cbd68142dc6a828054b6620f",
-   "new_bytes": 11533
+   "new_sha256": "c893744378bb630b42a76316a7001bd1d291d0d2a7e3dbeae0401b8f5832ef54",
+   "new_bytes": 8771
   },
   {
    "rel": "block/synapse_shock.ogg",
@@ -352,8 +352,8 @@
    ],
    "source_sha256": "e9d8d862c8ac69b8989bcdbf036662890e128913d924f6e92a7dd6384346627c",
    "source_bytes": 13424,
-   "new_sha256": "4f92cd2ec0ad4ff4608a2b9372a6e88909a90d1297010e08588ba5e19a46464e",
-   "new_bytes": 12250
+   "new_sha256": "2e3e4e5741510d8fae7fdb366b761d76f8134be4c7757232b8abb858ce15b663",
+   "new_bytes": 10108
   },
   {
    "rel": "combat/bone_scythe_hit_01.ogg",
@@ -364,8 +364,8 @@
    ],
    "source_sha256": "b0f6504a97bf8739cd972c16d245665795a24ab4ab71ed3253de49694c411722",
    "source_bytes": 7458,
-   "new_sha256": "23b086a0d5a88673ab604e5eef7ea2e0322a14e0d5aad9cdab099d6c1faa8438",
-   "new_bytes": 7188
+   "new_sha256": "1e6a4f4260eead0beb258c8c8eb58059676de304a7d28544840578f8e6375e6a",
+   "new_bytes": 8083
   },
   {
    "rel": "combat/bone_scythe_swing_01.ogg",
@@ -376,8 +376,8 @@
    ],
    "source_sha256": "11cbb014d7dfb63b723c50183924f0251e2f8a1b355805f38589b180630f28fa",
    "source_bytes": 11167,
-   "new_sha256": "950d95df9ebe95300e83d09d0ffed31017443364a3ada214bb9cafaf5b768280",
-   "new_bytes": 8245
+   "new_sha256": "99556991943dc24c56231f6636fe0645163cf6068d21c18e07f907addc866370",
+   "new_bytes": 9803
   },
   {
    "rel": "combat/combat_deflect_01_chitin.ogg",
@@ -448,8 +448,8 @@
    ],
    "source_sha256": "f66b4db4b85f6b0aaa674ab1f8445b2ba00dca1e461e079c2b19522f3b6e45b1",
    "source_bytes": 10004,
-   "new_sha256": "170c93d7a651e62b44c72aa7873bcf8933dc10984a50e5fc495e610637a8dc8f",
-   "new_bytes": 9610
+   "new_sha256": "910a7364a9acb176add9739b4e512336680a94d6a025e602fedf76b9796d266c",
+   "new_bytes": 10312
   },
   {
    "rel": "combat/combat_flesh_hit_02.ogg",
@@ -460,8 +460,8 @@
    ],
    "source_sha256": "b76ff6ed517ec8d5feab484f8a5c5bbae22127fbd504007dd0742446bff02ebe",
    "source_bytes": 21871,
-   "new_sha256": "2b3634cdffc62094d97f65295a1e5cf3f929fe8bd38a5d9c0e3657c53e4c640d",
-   "new_bytes": 11755
+   "new_sha256": "d4031b1cbaef6d65d19ad86a5f7db1dd985bac1ba6e085be12a9d5becc6fe1ce",
+   "new_bytes": 11578
   },
   {
    "rel": "combat/combat_flesh_hit_03.ogg",
@@ -472,8 +472,8 @@
    ],
    "source_sha256": "1c5a3c4020f56203ca1c3aa1ea6cc0835b02a03f65538595894a44c93c13193e",
    "source_bytes": 15902,
-   "new_sha256": "d3e02c1c6cb7227f306f46868c8d5348c1fd47c603bb49aeab8e2d139487c921",
-   "new_bytes": 8614
+   "new_sha256": "db7b938b585fe7135a13a8e19c54e2100f87dfafcd9f02f40aa8d8ba99fc38de",
+   "new_bytes": 9505
   },
   {
    "rel": "combat/combat_flesh_hit_deep_01_axe.ogg",
@@ -484,8 +484,8 @@
    ],
    "source_sha256": "2e47e17513e0f7c23fbf411e146e34c39e0a0ebe62f9198d978f9964ce793f54",
    "source_bytes": 15049,
-   "new_sha256": "4a7fa69a6de65868453ef54dce894bb37fa1ccdd85dc0ed94a9741bdb4ea4875",
-   "new_bytes": 15097
+   "new_sha256": "24ae5afdd0c2247890ad014578265a3d82a7bb62590f2ae8763f6ec8e09f295c",
+   "new_bytes": 16934
   },
   {
    "rel": "combat/combat_flesh_hit_deep_02_crit.ogg",
@@ -496,8 +496,8 @@
    ],
    "source_sha256": "13e239e80d1fa0323d5e4f8018dac2dd2d392c2720951dbcf43b55eb644ead72",
    "source_bytes": 9769,
-   "new_sha256": "84fae3d0869156e10e90fca6da0d19cd898b12cd2f39305f8d5721d64a840106",
-   "new_bytes": 12114
+   "new_sha256": "ba6d0c4ebc4413260e0c6fcab8a811a8eb1ec9c3da54119d90c74305a889ca6a",
+   "new_bytes": 14161
   },
   {
    "rel": "combat/combat_flesh_hit_deep_03_blast.ogg",
@@ -508,8 +508,8 @@
    ],
    "source_sha256": "daa12edff0900c07147c7db5846b77d215cdfcd64c9dd28f995e13572e80b5f9",
    "source_bytes": 11860,
-   "new_sha256": "93bd26b40ba5ca5048c8bb75f3e4648f6c2b4d3ec8f1743afb848339b1044797",
-   "new_bytes": 16061
+   "new_sha256": "dcedc9b4c744bbdee47d9cfe2e2dd377484e2a1b3cffeebe291a6e26c7b84c54",
+   "new_bytes": 18548
   },
   {
    "rel": "combat/combat_stab_01_bone.ogg",
@@ -556,8 +556,8 @@
    ],
    "source_sha256": "3941104e74d20860ba9cb5b40ca5d49c330472486d9aba74a6ff15e8118bba46",
    "source_bytes": 29263,
-   "new_sha256": "fde967c16cfd605aac780c2203f382e243fe0e70b89c60d92ca9ece466f8de5d",
-   "new_bytes": 18427
+   "new_sha256": "00fb7ec3bc9674d4387289b5266065c92cb610ba04417d3e667c62b38d253472",
+   "new_bytes": 18504
   },
   {
    "rel": "combat/dismember_02.ogg",
@@ -568,8 +568,8 @@
    ],
    "source_sha256": "daf892e18cad559adb5d3edd506b25ba7195727936bdc930574c3e775a61a2f5",
    "source_bytes": 14863,
-   "new_sha256": "207ee0036bad53efb3aa4b488b3653c512c3d934d07d3ff527ad73b7f3a31b1d",
-   "new_bytes": 14872
+   "new_sha256": "c34297784184978192b707f1f40b95c6fb9278deece8dab68a2890b2b22488e7",
+   "new_bytes": 16686
   },
   {
    "rel": "combat/dismember_03.ogg",
@@ -580,8 +580,8 @@
    ],
    "source_sha256": "12aa3811c8d48bdb159b86b2ad8daf332d70d84d2d256b71f7548136b40292dd",
    "source_bytes": 16638,
-   "new_sha256": "7a2192f3948ed683e279563cca771908f37cd01afcaf28d4dc07d5e81d6b7cb7",
-   "new_bytes": 19546
+   "new_sha256": "5512753244a15d55f1043a34bec9d0c05f9a51cfdf282ef2abab421f563c4176",
+   "new_bytes": 20518
   },
   {
    "rel": "combat/dismember_04.ogg",
@@ -592,8 +592,8 @@
    ],
    "source_sha256": "d31c746dd5bfc63aab569efa112a18a8044eecdc6a4747a081eeb39bb2a0ad73",
    "source_bytes": 12415,
-   "new_sha256": "e6dd878807cbefeaf172975a4ebc63c4894cfb2b8dfc9b07ed33e1347507c96f",
-   "new_bytes": 15338
+   "new_sha256": "dd16eaa2f75a6e22b88c35b9d6605c098cd6d7dca4f18b9632926d17a8ba5094",
+   "new_bytes": 15808
   },
   {
    "rel": "combat/dismember_05.ogg",
@@ -604,8 +604,8 @@
    ],
    "source_sha256": "6a25ee4c6e448d7458032f4aa8ec791fcbd8c884c86f8bc02ac4347125563114",
    "source_bytes": 16827,
-   "new_sha256": "dd174d0a5ef26e96a42b8b0cf4040553620e3539d6ed28663a9b25f374f1c666",
-   "new_bytes": 17871
+   "new_sha256": "d1b002f64e1334301f294ea4053fb1152ff70f5fec6870c9685bc410b4a6a732",
+   "new_bytes": 20677
   },
   {
    "rel": "combat/ossified_scythe_hit_01.ogg",
@@ -616,8 +616,8 @@
    ],
    "source_sha256": "19ca388a9e46a3478ec71ee2b5f19968177ffdcd6784a46279e45a728b01de05",
    "source_bytes": 13163,
-   "new_sha256": "4e5d4ffbdefe2c9f936a47c582db6d6b38246a96f3e7a0b4dd253b98c68464c8",
-   "new_bytes": 9577
+   "new_sha256": "01b13b18a933b0c3548b5bd8a91fce8fdfd731f2c87e7c546c5592e6b1be2ff3",
+   "new_bytes": 10152
   },
   {
    "rel": "combat/ossified_scythe_swing_01.ogg",
@@ -628,8 +628,8 @@
    ],
    "source_sha256": "8c21c1730568dd2aefba6e5608e70bb0862146bb051c9130e6ab94e231003c6d",
    "source_bytes": 16267,
-   "new_sha256": "78ee5ce965c7cf139257cb9c94edec6fdf135082eae4f469dbc2812ebb8b0995",
-   "new_bytes": 10291
+   "new_sha256": "e1619c35f1014a983436a48a1e2986457c3ff77ffe7dd79be18cc6ddbef3df4c",
+   "new_bytes": 13115
   },
   {
    "rel": "entity/acid_splash.ogg",
@@ -640,8 +640,8 @@
    ],
    "source_sha256": "419d5d8a26159d45a1ff3cbb3739e2c656ebfaee7a40ad60e21d99d63876fe73",
    "source_bytes": 17264,
-   "new_sha256": "f01ec4a4544c77af231af1b7138ff4f6cd1ecaa2c2e648eb9da08e3af694b190",
-   "new_bytes": 13142
+   "new_sha256": "4bac68c76c1232431f25a195b632462b114adb0c011ac676461b612897f92c9f",
+   "new_bytes": 12823
   },
   {
    "rel": "entity/amalgamation_fuse.ogg",
@@ -652,8 +652,8 @@
    ],
    "source_sha256": "726bf7d58d99c32557e8fe68a13118c36aadac86dbe16bd14c487caafd892c15",
    "source_bytes": 33321,
-   "new_sha256": "ae84c3b0b57e6a02a8825440f088ae13c5d993885db284e8338ef6d7fab8da5b",
-   "new_bytes": 26278
+   "new_sha256": "e8b6f7252c93b9721cf3ee001ed1812b77c3465c69fa7effb3fb922f7ce357ef",
+   "new_bytes": 36557
   },
   {
    "rel": "entity/flamethrower_fire.ogg",
@@ -676,8 +676,8 @@
    ],
    "source_sha256": "ad970c15bf49799b82a83508f965f187584d098cb6a0339087a75941799c4dfe",
    "source_bytes": 32407,
-   "new_sha256": "b4e5d266510e09ec6bfd8bd86a24b647a24a60557f7d9802a8077a364dabd854",
-   "new_bytes": 30867
+   "new_sha256": "a0d5229f2726673c7082ea8295c13d36a8f0e23591b342cc4916e2c83e2e14ee",
+   "new_bytes": 27607
   },
   {
    "rel": "entity/flesh_amalgam_death_01.ogg",
@@ -688,8 +688,8 @@
    ],
    "source_sha256": "6914c55412f94186ffe3f4db607dd56040c8fa685b20d2ef9127ccc07783d95c",
    "source_bytes": 43857,
-   "new_sha256": "6be745e784630e9e3cdfcc174dc30e3848c407ea6e2e42ac783a2c3af09be8a2",
-   "new_bytes": 34748
+   "new_sha256": "d9ad8443dd3628cac038a314ac66445d3cfb8830f551948a3893440a6722e5c5",
+   "new_bytes": 37538
   },
   {
    "rel": "entity/flesh_amalgam_hurt_01.ogg",
@@ -700,8 +700,8 @@
    ],
    "source_sha256": "1db99a63e9756a9d946ecd83932c0bb8105ffadb7a88766daf65522d18fcdb3f",
    "source_bytes": 23888,
-   "new_sha256": "39228031b596e0954cddc75b60bd621a75e7846f500f13876ae67f7234de1702",
-   "new_bytes": 20574
+   "new_sha256": "fc5a3d60425e924b55d30d4a3a358e3a824e7953694f5db58eb1e3b1a729dde3",
+   "new_bytes": 17484
   },
   {
    "rel": "entity/flesh_amalgam_roar_01.ogg",
@@ -712,8 +712,8 @@
    ],
    "source_sha256": "de813795fa70e51216c5c2d598d3788942f4f5cd449d22587944d36e5eff9931",
    "source_bytes": 31238,
-   "new_sha256": "c6b7004cfc0adba087f206f486d2b17df26007901fd00b212b557a22885ba15e",
-   "new_bytes": 29506
+   "new_sha256": "457edbc27c47b5eb3751fe000a270bd8fc353fa1f9dce3e8e69d7b2b23812f3c",
+   "new_bytes": 23594
   },
   {
    "rel": "entity/flesh_amalgam_roar_02.ogg",
@@ -724,8 +724,8 @@
    ],
    "source_sha256": "ec6a005deca646cdf2c91edde1859dc360cadb41fed9838e1a9137559f2d14e7",
    "source_bytes": 19726,
-   "new_sha256": "877f2883ba6e70ba47b9590e7cc5421767213ae0ba37ea3480c8ee2fc7cee057",
-   "new_bytes": 18720
+   "new_sha256": "2c8258f093510b9011b7cf893d306677daca8afee63c56d5b255191d808fa7bd",
+   "new_bytes": 14987
   },
   {
    "rel": "entity/flesh_amalgam_smash_01.ogg",
@@ -736,8 +736,8 @@
    ],
    "source_sha256": "80c36d999c0537e426eafd14769035afe80695f8f46aa79d088c7c0c0442fa51",
    "source_bytes": 24183,
-   "new_sha256": "e9e94ba4e193a1371a2f537ba27350d519e3e188ad25a27fdb3dbaafadd711c5",
-   "new_bytes": 24690
+   "new_sha256": "250c85b0c9abc8f78ac2cf13afff08a4c99b4c92f882d7a7a327e14cb1b3eba2",
+   "new_bytes": 20969
   },
   {
    "rel": "entity/flesh_amalgam_smash_02.ogg",
@@ -748,8 +748,8 @@
    ],
    "source_sha256": "6337a2b9d65dc65bd291c09c81a818bb092a9451af47bbc66e83475bbb433d7d",
    "source_bytes": 23817,
-   "new_sha256": "bdb2ffaf3d9fb7874134749758e39d417fd9f97275315f004ac8898bba0537bb",
-   "new_bytes": 22306
+   "new_sha256": "f5c009e5b5a4cd9e7a7e2ec53c934b60f5fc3f7225db484d3ada83136111fb92",
+   "new_bytes": 19336
   },
   {
    "rel": "entity/flesh_amalgam_step_01.ogg",
@@ -760,8 +760,8 @@
    ],
    "source_sha256": "8b6d49ffd4976efb05a81d7f3ae84ffb76595cde07895c82ea19fe8bcb890936",
    "source_bytes": 20741,
-   "new_sha256": "87c620b6125651d6eb596b5b767d320d5e41cc65163eeb9ca7d2df55d84896d6",
-   "new_bytes": 14124
+   "new_sha256": "540120650135a7666b1d6fb87c49bbbf29ec2bcb7d84f8c3b390b249b7c680c3",
+   "new_bytes": 15888
   },
   {
    "rel": "entity/flesh_amalgam_step_02.ogg",
@@ -772,8 +772,8 @@
    ],
    "source_sha256": "7903baed3e9ddaf8baf9b206122028c261e549e02a74b3f8734c379bcac95cd7",
    "source_bytes": 15204,
-   "new_sha256": "73092c326101e50ba556b4af9170ffdb43503b20e69c48a2ed1335ba7671aaba",
-   "new_bytes": 11155
+   "new_sha256": "0826e6cf8e754c3e9c93ff6e4a5c4296f18a218f42efab86bf50703c81854023",
+   "new_bytes": 13171
   },
   {
    "rel": "entity/incubation_cyst_ambient_01.ogg",
@@ -784,8 +784,8 @@
    ],
    "source_sha256": "01895f4a9f0748bc0633adeb289c290a0355a109626ca1edcf4679f8178f2d55",
    "source_bytes": 32376,
-   "new_sha256": "14da36c2bc0d07d7d51e8fdc362337b59dd8b203f8dfff14e6382e6b51b2bce0",
-   "new_bytes": 26450
+   "new_sha256": "ad9de6accd2aa7a9eb46c9588cc48ac1f40e20b6cebb3606dc6984a793b68a21",
+   "new_bytes": 27837
   },
   {
    "rel": "entity/incubation_cyst_rupture_01.ogg",
@@ -796,8 +796,8 @@
    ],
    "source_sha256": "fba0f3367c2c76bbcf0a458f16525aaa62d31764359ea8fdc6e4fec889157a26",
    "source_bytes": 16955,
-   "new_sha256": "b63f1ee86cc98047d04eea8e07b24d159026947bed2180d538e3271e270999e3",
-   "new_bytes": 11994
+   "new_sha256": "23d826382b1964050a095945e4bfc0c2febb62515d6d5082b5f645dbbe107c06",
+   "new_bytes": 14501
   },
   {
    "rel": "entity/infected_blaze_ambient_01.ogg",
@@ -808,8 +808,8 @@
    ],
    "source_sha256": "91eabc7b21aeb8a7ff5d10d8250e985ae485e294339342e34b30edff5ae3d085",
    "source_bytes": 62032,
-   "new_sha256": "d5324b9cc36f022284a0a3d00c3a8a9a0a572cf3641218cedd65b77426eecc21",
-   "new_bytes": 35766
+   "new_sha256": "70fc1c4304b7df3334636c27071f3fdb19b1d8900cb3b5063d28d6c380f74640",
+   "new_bytes": 41071
   },
   {
    "rel": "entity/infected_blaze_attack_01.ogg",
@@ -820,8 +820,8 @@
    ],
    "source_sha256": "943d479f1e47cca4be24bef7b3f99f7a670cc0887849df76cf4b71206ef16b8e",
    "source_bytes": 19489,
-   "new_sha256": "69997a596c90c6b7b7183d67b48e3d2fa130de1f7ebcf395b7cafa4b82bba762",
-   "new_bytes": 12435
+   "new_sha256": "d8afacf981479ef2d3f1ed939f390893f810645ee94023b5be4bda6af1744ef7",
+   "new_bytes": 13904
   },
   {
    "rel": "entity/infected_blaze_death_01.ogg",
@@ -832,8 +832,8 @@
    ],
    "source_sha256": "e1d0fc63a9e4721ec9425b23ff86ac881a10bfb0aaf953a0a96ebc32ce93c2c8",
    "source_bytes": 33574,
-   "new_sha256": "b7bd41551b703cc52d5a614aa42ced06ac1cc0bd0c1baa2e2c9c921ab643ef7f",
-   "new_bytes": 19780
+   "new_sha256": "6b1b2dad63f930e89e5f05312f5a68179420096742846d021933b2846615718f",
+   "new_bytes": 23293
   },
   {
    "rel": "entity/infected_blaze_hurt_01.ogg",
@@ -844,8 +844,8 @@
    ],
    "source_sha256": "609f7893d125d2bd2a17ab798222dee6f0f679e491a9fbb7fa7594c4c63a05ac",
    "source_bytes": 13333,
-   "new_sha256": "7b40f39bff67950a7df83c3d43e3db867040e9ea8c84385f7a80a3b5e6d64676",
-   "new_bytes": 8933
+   "new_sha256": "de6473f6af924373a728969a4f2417d08636ee418daa4ca83b352b274e3b28e9",
+   "new_bytes": 10057
   },
   {
    "rel": "entity/infected_bogged_ambient_01.ogg",
@@ -856,8 +856,8 @@
    ],
    "source_sha256": "22efe2478ebadc758a38440bc68702be3cd33b73475456c0261a62935c6584c7",
    "source_bytes": 57457,
-   "new_sha256": "31376b6482276805a38a1dbf15502eee51482cec3ebabe49e8ba68b1ccf95581",
-   "new_bytes": 31514
+   "new_sha256": "1aa1069e0197f11468facbcbfc0863579e6885b1bf70649449ea53e6336e566e",
+   "new_bytes": 34032
   },
   {
    "rel": "entity/infected_bogged_attack_01.ogg",
@@ -868,8 +868,8 @@
    ],
    "source_sha256": "610d9ce2c1beafb381658e6bdee63b5d7ef32d69c79c02a9cfac7072802e956e",
    "source_bytes": 23129,
-   "new_sha256": "1e2c70138c43d897fa0a90f394765d3c140dddabd5e20b13313419560f84e3f6",
-   "new_bytes": 12489
+   "new_sha256": "47016ae149463b0403ae764e16c9ebb5a56543eb73d1f04011b8c9cc66ffa346",
+   "new_bytes": 13337
   },
   {
    "rel": "entity/infected_bogged_death_01.ogg",
@@ -880,8 +880,8 @@
    ],
    "source_sha256": "5dc6c4d2c7855d640cde9588882ab48f9fdb17036e50b8be153dd7268f919434",
    "source_bytes": 42839,
-   "new_sha256": "56573072146bcc033d3bcf17f8ea9805299be1a2c377994e43b997973db94b98",
-   "new_bytes": 23319
+   "new_sha256": "f70dbf0c10f65dc31249a954e8768a933fdd4ae5323dd5c407b1a938a1f3b108",
+   "new_bytes": 26804
   },
   {
    "rel": "entity/infected_bogged_hurt_01.ogg",
@@ -892,8 +892,8 @@
    ],
    "source_sha256": "cb0f4b35f34d355bb1f97afc9b03d1f0794d8a4a060520d57b7c78eaa926dd4f",
    "source_bytes": 14808,
-   "new_sha256": "3a6265980f6c2bc4786b51b1a5f11cc6aff3129c30b416442518cdac78d28c4a",
-   "new_bytes": 8399
+   "new_sha256": "e7896856d4d7805145bd155ac3588954ec49eb19928b9fdf8a8d7d0fbf8b7a18",
+   "new_bytes": 9424
   },
   {
    "rel": "entity/infected_breeze_ambient_01.ogg",
@@ -904,8 +904,8 @@
    ],
    "source_sha256": "9a499b31a3f8b4c3fd8bcf5375feb4342356a8dd613ce07120939d28061c07ee",
    "source_bytes": 59449,
-   "new_sha256": "7a15079d43088717d32c2a1d191e39ca4850191acddaa195b51cc24e2856314c",
-   "new_bytes": 34245
+   "new_sha256": "ce25ea9b81ed4e5a07d1069b86bb85d18b582961d88136a3864d364b86657bea",
+   "new_bytes": 31825
   },
   {
    "rel": "entity/infected_breeze_attack_01.ogg",
@@ -916,8 +916,8 @@
    ],
    "source_sha256": "e7ad5b2647c62532395543e146201460e0e9e084c399a40ce38a0bc728436d96",
    "source_bytes": 19280,
-   "new_sha256": "8cc546ba65e411012a57345e79661dee275d339fe7d777a1d0cb106c196d4917",
-   "new_bytes": 12528
+   "new_sha256": "ccc10138e9d097bcdb0c081acbaee3a58180ff456add828047e8b711e09ca2f6",
+   "new_bytes": 12388
   },
   {
    "rel": "entity/infected_breeze_death_01.ogg",
@@ -928,8 +928,8 @@
    ],
    "source_sha256": "d1bec4dc10e471b54096ab357a4a96f044005304bb59d75ec5b793951ed1f3c5",
    "source_bytes": 41352,
-   "new_sha256": "7ccf94f415f10b408aeea284239aa4ab4edeca48532a5639552035b5faa1f1de",
-   "new_bytes": 24644
+   "new_sha256": "a0b0ecf3e2c21278fb14cceacb5e2500502cee7a8df135e703345fc58d439608",
+   "new_bytes": 23465
   },
   {
    "rel": "entity/infected_breeze_hurt_01.ogg",
@@ -940,8 +940,8 @@
    ],
    "source_sha256": "a9ddee90ba485e32b872818fed1450a2b9dd4ea63f5907df6cc794eeb74a5a3b",
    "source_bytes": 12289,
-   "new_sha256": "7cf0aee63bed5dcd85335a54d80bf5e9ef270abbcfbf7afb508648eeecd713cb",
-   "new_bytes": 8224
+   "new_sha256": "b943e3d878b32a28d1de41f04b4af48fed6f27e5fc96a9fb22653504b7c72be0",
+   "new_bytes": 7996
   },
   {
    "rel": "entity/infected_cave_spider_ambient_01.ogg",
@@ -952,8 +952,8 @@
    ],
    "source_sha256": "961da3ba645c509e560e7df1f0a94a3cf5c4ecb6bd87198f9c33495b331b4d6e",
    "source_bytes": 61938,
-   "new_sha256": "6f8b71b4169700a430e70887a76285d00d925533c35fd06e326e4a0cb08f03e7",
-   "new_bytes": 37703
+   "new_sha256": "96fdf624802b4df81567dab7572cd0ff56da0eb0ddc1c8f5d1268ddaaae0748c",
+   "new_bytes": 39074
   },
   {
    "rel": "entity/infected_cave_spider_attack_01.ogg",
@@ -964,8 +964,8 @@
    ],
    "source_sha256": "d7fecbd27b3fdb292bc142faf76b3e2d7b182190e39056e8ab698f1da2dc6541",
    "source_bytes": 17435,
-   "new_sha256": "dc0f210bda06618f6d5db851350ff75e22eb20500ce2bdb66f8032f631d92acb",
-   "new_bytes": 11686
+   "new_sha256": "593b3ce034b2439e4816c911afeedbe9af1e49d08e9367f0c8fc0640b3f17b55",
+   "new_bytes": 12864
   },
   {
    "rel": "entity/infected_cave_spider_death_01.ogg",
@@ -976,8 +976,8 @@
    ],
    "source_sha256": "bb4bff009beb1087b4ebd8503e2567779774292679f5a3fdc89afd6d81baecca",
    "source_bytes": 33768,
-   "new_sha256": "2f1a487c2a12a53f5476e7355e98b790e6b6895eaee8ceaafb43e91a7ed65ed6",
-   "new_bytes": 20757
+   "new_sha256": "52e9fa955cf2e48bfb5a51256213e8d9bdca1927deeb6d34dd966644c01c5c8f",
+   "new_bytes": 22635
   },
   {
    "rel": "entity/infected_cave_spider_hurt_01.ogg",
@@ -988,8 +988,8 @@
    ],
    "source_sha256": "93b338cf3d19dfa63f40ffbe997b078f4befab98cf24b8d8395c469dce3a0cce",
    "source_bytes": 13158,
-   "new_sha256": "70203e6a7b942c6e3d7f667cb55b4cdabc729af96849d6590c995694219d143d",
-   "new_bytes": 9208
+   "new_sha256": "1fc39af14fa348b704e2171bcdbac9a75a1a3668940665493c2af71d53b5bb67",
+   "new_bytes": 8861
   },
   {
    "rel": "entity/infected_creaking_ambient_01.ogg",
@@ -1000,8 +1000,8 @@
    ],
    "source_sha256": "5177fca09caa07a72557c84669b243687d98b631afd4c8304294e75f5d371d23",
    "source_bytes": 55370,
-   "new_sha256": "b5bb50e2eafa825aee35c77b41229e95c4bd0c518bfdafde29aec716fa48cfb1",
-   "new_bytes": 47431
+   "new_sha256": "078b1494bda5e45db3af0f769b11e87b99e9f36cc9721128ce6096d68a2112b7",
+   "new_bytes": 32974
   },
   {
    "rel": "entity/infected_creaking_attack_01.ogg",
@@ -1012,8 +1012,8 @@
    ],
    "source_sha256": "440d311cbbc1a45dbddb27d72fc40926dea80ca2dd0d09b89458f27be71eed7f",
    "source_bytes": 15734,
-   "new_sha256": "e479c809d01e0fc03087750f371e8927aecee76837e0ec7e4c575a79df94a200",
-   "new_bytes": 13440
+   "new_sha256": "cafcfd23f4a679cd9b2a06a5578809d52a2eaa3a82645e98dda3390c13553114",
+   "new_bytes": 10566
   },
   {
    "rel": "entity/infected_creaking_death_01.ogg",
@@ -1024,8 +1024,8 @@
    ],
    "source_sha256": "70c0d912d8beacaee85ba4eaaef447272d3a8a600007afbce167fb7e4d3fd5c0",
    "source_bytes": 32083,
-   "new_sha256": "99fe3837fbeb1fac5e8b965bb74855f088fb9be6f59825c97a6ba9ab30126f56",
-   "new_bytes": 27417
+   "new_sha256": "49f10e918b6d81ad7e207a98b396e8a8e8ccd759838a60b02f56c21510448b45",
+   "new_bytes": 23542
   },
   {
    "rel": "entity/infected_creaking_hurt_01.ogg",
@@ -1036,8 +1036,8 @@
    ],
    "source_sha256": "275344ac294fc1af216c808794abff7972a427e221302059eb3c2c23237d28f8",
    "source_bytes": 13761,
-   "new_sha256": "1b6440f28c8b2ccb7eab7885ac8a031547435f914fd52936ab9ef78c4f9b9cdd",
-   "new_bytes": 12089
+   "new_sha256": "97e45c57e7cf98272a90b91b7c9ccc3f6dba0290365fea7862c454441579595a",
+   "new_bytes": 11520
   },
   {
    "rel": "entity/infected_drowned_ambient_01.ogg",
@@ -1048,8 +1048,8 @@
    ],
    "source_sha256": "bc7ce17269ffdda65dcbec07145c1f0560c2a2d5bddac202388eeaa59759a8a0",
    "source_bytes": 53004,
-   "new_sha256": "b54ffdf0e7244cd9abeac7b52eac550842dc0ad85aa8ac278ad21e8c9e5b1d04",
-   "new_bytes": 40207
+   "new_sha256": "018d4fab39345120185268ed12d8432b98e94970b836e75fd648bf8a4e02a517",
+   "new_bytes": 25063
   },
   {
    "rel": "entity/infected_drowned_attack_01.ogg",
@@ -1060,8 +1060,8 @@
    ],
    "source_sha256": "732f80b7ca87b3142e968e6163bc627553e04d67e2e58d6960f49eba1b0471c8",
    "source_bytes": 18735,
-   "new_sha256": "279fa54289d4cbaa155bf47594ff28eecec56f0da9a26f272b9f4ec7c282d347",
-   "new_bytes": 12353
+   "new_sha256": "44a0e8fb8360b7925846a75c948f1ab2a5c73048b12ad38cc237d9ec637e54fe",
+   "new_bytes": 9950
   },
   {
    "rel": "entity/infected_drowned_death_01.ogg",
@@ -1072,8 +1072,8 @@
    ],
    "source_sha256": "f4306d76d077745d6e6591d7d06a12a49d22c80118d4b10c9e37b30c305b1ed8",
    "source_bytes": 41591,
-   "new_sha256": "ab9497dfbd21e3e4f8d8b7218a331dd98a00eb4d78141851ff72de95a28ef15d",
-   "new_bytes": 28993
+   "new_sha256": "245a838174c39c76a5941063e1dc6b7b226a9bb47c0af619248fe39eef34dc5f",
+   "new_bytes": 20879
   },
   {
    "rel": "entity/infected_drowned_hurt_01.ogg",
@@ -1084,8 +1084,8 @@
    ],
    "source_sha256": "ee08b2630e7930835837bb0a66507729849d3247f0fff0435c12d0882b265d2e",
    "source_bytes": 14912,
-   "new_sha256": "6174e6cffbbcae47a89a7b09e85e88f454a2d3de571a0fe907974403fc567a99",
-   "new_bytes": 9299
+   "new_sha256": "563346fcb8b4327684d7d798d1ebd71eb04a14678b3726df0167525a4c847fbc",
+   "new_bytes": 9079
   },
   {
    "rel": "entity/infected_elder_guardian_ambient_01.ogg",
@@ -1096,8 +1096,8 @@
    ],
    "source_sha256": "267a5844e7dc25c5ff90553614df0cc2554ee9b035a9f3bcc63eb23fc94748ed",
    "source_bytes": 55912,
-   "new_sha256": "607007c589b4d9b2d849ad921981cabceaf73ae56bea593fc2f17a8e4dcc1640",
-   "new_bytes": 42593
+   "new_sha256": "ba5c6415017181024844a5456b666e0f2e17da03e4c26f0cecf77baa5425be9f",
+   "new_bytes": 35010
   },
   {
    "rel": "entity/infected_elder_guardian_attack_01.ogg",
@@ -1108,8 +1108,8 @@
    ],
    "source_sha256": "d2cf8d2f8e34c41dbecd8f41137f3720dc98e720e2ff242ea5017994502a4288",
    "source_bytes": 21491,
-   "new_sha256": "752b9bc656f8a51bab7d89e569956e7feab833f7657ef1ce22eb7c6a83273760",
-   "new_bytes": 17326
+   "new_sha256": "f5cfa4dff972a8df699da5278a1cfd701a921c1b2ec538ba41790cb9a0af8386",
+   "new_bytes": 14132
   },
   {
    "rel": "entity/infected_elder_guardian_death_01.ogg",
@@ -1120,8 +1120,8 @@
    ],
    "source_sha256": "3b18ed9f191beabd68284ff333522063919f2e45b1c0cc9d8827ced7e349fa08",
    "source_bytes": 34773,
-   "new_sha256": "538932a5d49267edf58baeb327561d6c9e60d776320d91549688fe809c0ea26c",
-   "new_bytes": 25663
+   "new_sha256": "ecb05cdbf2d6df17973c0c88a3493e63a1d753e85108b770443bb55bdf9a5b86",
+   "new_bytes": 22353
   },
   {
    "rel": "entity/infected_elder_guardian_hurt_01.ogg",
@@ -1132,8 +1132,8 @@
    ],
    "source_sha256": "35458c3f04bf313a74035180b813194c4c43449f3bb5d32ce9971817fa620e2b",
    "source_bytes": 16173,
-   "new_sha256": "0ca349a5362001abb6aecfe96c24a03e902530f063474a6a82c03a119b417e53",
-   "new_bytes": 11966
+   "new_sha256": "2ee261d6e8b8b587381327d232a4219d059398fc422f05b7077d737dfb40afc7",
+   "new_bytes": 9944
   },
   {
    "rel": "entity/infected_enderman_ambient_01.ogg",
@@ -1144,8 +1144,8 @@
    ],
    "source_sha256": "1c57da2dcd98634df6569efa90c223bda1e65dd5a0bf89253b283e58fce86491",
    "source_bytes": 60663,
-   "new_sha256": "643daa2c8f2323d361d748a06c729f3deb049e2bf10b665f353bdca668edd2b3",
-   "new_bytes": 35221
+   "new_sha256": "06645fb7979699e594a11bd554beee607657e2193188b2032a3be8fb296327cc",
+   "new_bytes": 35763
   },
   {
    "rel": "entity/infected_enderman_attack_01.ogg",
@@ -1156,8 +1156,8 @@
    ],
    "source_sha256": "a4e09e4597d7eef0b373acc691f1df51204dc735e30ba55fe55f9d4aa3b12a00",
    "source_bytes": 17992,
-   "new_sha256": "a02924e94c015615b30f400652bd1157ffdf8d6582468180bb803c5f4e68f1ee",
-   "new_bytes": 11911
+   "new_sha256": "fb8133822da9417b81d3c859d39c44bbc5ea1b54464e743e9ef4669a1bd50d22",
+   "new_bytes": 12161
   },
   {
    "rel": "entity/infected_enderman_death_01.ogg",
@@ -1168,8 +1168,8 @@
    ],
    "source_sha256": "8b3dc5d2aa0cbf261241b56bb926377db74ce26bacc2e4f01b19a41f65c8cfb2",
    "source_bytes": 32673,
-   "new_sha256": "c1dac0fb7988777f102ba18daf5b3037e7b8d2acab7c37b97d37bc2ce89a5e81",
-   "new_bytes": 19451
+   "new_sha256": "72894e4b351757469d25e0086b75a1d3614da68f9d25b5dab0cc6ed056b6f078",
+   "new_bytes": 19817
   },
   {
    "rel": "entity/infected_enderman_hurt_01.ogg",
@@ -1180,8 +1180,8 @@
    ],
    "source_sha256": "5cf865c710b81de8c6c9009d3def8daae7fff1a6a50081ce2f57eb3b38cc0096",
    "source_bytes": 14354,
-   "new_sha256": "28b33a524523b7858b03d728c99de12eb9059b6fceeb87cf7605580aedcdcc13",
-   "new_bytes": 9353
+   "new_sha256": "6a207186dc1559e9952f77b6b47a2eb80f81354d94af57c95115c725e231b88d",
+   "new_bytes": 9942
   },
   {
    "rel": "entity/infected_endermite_ambient_01.ogg",
@@ -1192,8 +1192,8 @@
    ],
    "source_sha256": "353ebe71f89bd01a536612c2dd75dd6704e537e6705e3f7bc39b4321fab80701",
    "source_bytes": 52084,
-   "new_sha256": "a852340746a9cd8b4c5e4920bcbe6d7854f19cbb502c8e8271c98fd74cd546ad",
-   "new_bytes": 32099
+   "new_sha256": "d97d42524a78b367a8e6d1612958891717ddba862806120ccb7a3aed0f2d3b95",
+   "new_bytes": 35259
   },
   {
    "rel": "entity/infected_endermite_attack_01.ogg",
@@ -1204,8 +1204,8 @@
    ],
    "source_sha256": "97df0daff10f3e11a6d1b0275c3458d0a174a8361969b1b0aa9e1794f4ab138e",
    "source_bytes": 19408,
-   "new_sha256": "0ca27f53b6007d96020b83d8b3463cbe904822cc089f8d64d5abff0d11637f08",
-   "new_bytes": 13391
+   "new_sha256": "430c6276c17fab8ce9f0a2564294f4ebc5e1e0e6d64d59456f013c8ae62c0bf0",
+   "new_bytes": 13272
   },
   {
    "rel": "entity/infected_endermite_death_01.ogg",
@@ -1216,8 +1216,8 @@
    ],
    "source_sha256": "f3e3a2785f4f104202c17bb47c333f57313703a696b72bd1c60b153e3efa700f",
    "source_bytes": 32979,
-   "new_sha256": "6556345565da7a92d0bf999d6f1a2e343f919629c6528670fc9fb87bc5caddbc",
-   "new_bytes": 20050
+   "new_sha256": "4cbd9668b1a8dfd2531da5e9425df4fc90ca1aa0ae204e9b457e683b6acebd5a",
+   "new_bytes": 22170
   },
   {
    "rel": "entity/infected_endermite_hurt_01.ogg",
@@ -1228,8 +1228,8 @@
    ],
    "source_sha256": "c86a983512422d4a642548576409b38445fff2fcfd9c1c0d5f66652cba7c7d39",
    "source_bytes": 12015,
-   "new_sha256": "be2b9183fa371cdbcbd6b76e07820bb091790dbe9b904e164c015444a5f797b5",
-   "new_bytes": 8358
+   "new_sha256": "da9daeb4fb28c65e7f07db7be1722e57a91da29471fa41194f660794885948b3",
+   "new_bytes": 8727
   },
   {
    "rel": "entity/infected_evoker_ambient_01.ogg",
@@ -1240,8 +1240,8 @@
    ],
    "source_sha256": "0ee775cc5985ec7c62bfc44a9614872cfde2aa02a3464a4e116de664719a2fa2",
    "source_bytes": 53595,
-   "new_sha256": "d2d36c3e59f6563c796808bfaba67ccb833a602d808399d255cdda839caf7e33",
-   "new_bytes": 46670
+   "new_sha256": "74b819b080035ef5a061072bb9714d1b2902f8f74437168a827f85e53e25b159",
+   "new_bytes": 31701
   },
   {
    "rel": "entity/infected_evoker_attack_01.ogg",
@@ -1252,8 +1252,8 @@
    ],
    "source_sha256": "f4afe4f2b29c8fb74a92854a9f821a22aa1e2884c5d40f64afacc3d166c7f4c1",
    "source_bytes": 15061,
-   "new_sha256": "ea74ad47ac92fafec8e81d5a46157e88b177973acd995b51db323f7418457cd4",
-   "new_bytes": 13025
+   "new_sha256": "7a9a29b01687bb36a4843e52a8df3dc2d48b03c4fa98eb3d2894db9e72e3a0ad",
+   "new_bytes": 10047
   },
   {
    "rel": "entity/infected_evoker_death_01.ogg",
@@ -1264,8 +1264,8 @@
    ],
    "source_sha256": "72769d00b4a5e91d8b60d719bcfea5f633911c550c8ecfdf9e342109466fdde9",
    "source_bytes": 36550,
-   "new_sha256": "33367161899d92755358d1c17ad47e4c496c9e766e933a657814ec60de5577ab",
-   "new_bytes": 30112
+   "new_sha256": "a7b2c38ebc403cbd6af8dbfe8a96ce7bdfec44c3e217dd864d3d1bdf8759adfa",
+   "new_bytes": 24554
   },
   {
    "rel": "entity/infected_evoker_hurt_01.ogg",
@@ -1276,8 +1276,8 @@
    ],
    "source_sha256": "9d79cc78e846354858b0ab36230e51c5558956a018e0154699e60e7473e6753f",
    "source_bytes": 13090,
-   "new_sha256": "85e2701ae33dc77782fbf7db17b72685c35412399666949bc50197a175ae0c3a",
-   "new_bytes": 9186
+   "new_sha256": "5cad6a21e5145682f4fff23e76cd870194c55ab0d249be700d8e95667956c8c9",
+   "new_bytes": 9446
   },
   {
    "rel": "entity/infected_ghast_ambient_01.ogg",
@@ -1288,8 +1288,8 @@
    ],
    "source_sha256": "0ab69d589d500c5fc148d3b70262b96c82ca74806823dd73b7b3a0471223652b",
    "source_bytes": 48488,
-   "new_sha256": "a3d353bb9582ef354500df91c73307d04ef50c4abe128afd618961fa1589a1c8",
-   "new_bytes": 29402
+   "new_sha256": "2cfab5c51919d580466faf9ecc31f846a15291da735e5dd12d5630d0962894e5",
+   "new_bytes": 27406
   },
   {
    "rel": "entity/infected_ghast_attack_01.ogg",
@@ -1300,8 +1300,8 @@
    ],
    "source_sha256": "9dfeb90f093dcbce5039ad2dc206458d214a37d1f3c9040cba3c2d977c61dcbd",
    "source_bytes": 15823,
-   "new_sha256": "a9270e163301cfbeec0933cc7bf62b45685b578267e48aba934a09fe58933fe7",
-   "new_bytes": 10537
+   "new_sha256": "bcd3c18c6a3feb85d64b50d325a91ba0521c3afbdfaa8f549ab39f14ae51cd6a",
+   "new_bytes": 10401
   },
   {
    "rel": "entity/infected_ghast_death_01.ogg",
@@ -1312,8 +1312,8 @@
    ],
    "source_sha256": "35a19db046825332fe6937c368e8e924b7866e7ff754f9fa2d4073957a90ef37",
    "source_bytes": 40678,
-   "new_sha256": "df16300bf3431f2f72ff5d1334615911d0950cb67bddf4eabd3407678820b597",
-   "new_bytes": 24957
+   "new_sha256": "97f3474457fad197956bc10cb9535fd20ec51f547f9707d6870c0be8175e8abb",
+   "new_bytes": 24068
   },
   {
    "rel": "entity/infected_ghast_hurt_01.ogg",
@@ -1324,8 +1324,8 @@
    ],
    "source_sha256": "8d32cbb37dd22f21fa0afbde517fb4dc0510e6b0a2ec8fbee74420258282e939",
    "source_bytes": 12936,
-   "new_sha256": "1b2609acb722eb56a9d90290da88a6b2d58dd8fd97d648730f778e1ebae27edf",
-   "new_bytes": 8792
+   "new_sha256": "7f56a76d5623dd53c345a3628e03e0a976f4ea170c4a92e97cec9d8599bb0254",
+   "new_bytes": 8487
   },
   {
    "rel": "entity/infected_guardian_ambient_01.ogg",
@@ -1336,8 +1336,8 @@
    ],
    "source_sha256": "1aa77496afac55ef926f302575bbf0cfe187d85116ef7f055bb9c40adf64dfd5",
    "source_bytes": 51175,
-   "new_sha256": "70b8bbde3efe68d87abb84b61ee44988b845115c49adacae6db0a61b913beb76",
-   "new_bytes": 40649
+   "new_sha256": "73b5980ab1e7da1a38ff8d71c99ed0e25740eb026893ebdeb80b0eac32261d45",
+   "new_bytes": 31813
   },
   {
    "rel": "entity/infected_guardian_attack_01.ogg",
@@ -1348,8 +1348,8 @@
    ],
    "source_sha256": "a57bedb8b0200f2f0b295fadea427905a50cb9481e6d35be5653f9570c1577b4",
    "source_bytes": 19632,
-   "new_sha256": "352fa4d914036aa15fab60558696dfa4e3ee0267ee31c3948bcdab9f8c186bda",
-   "new_bytes": 15752
+   "new_sha256": "bbde703e54569d872aa28b7b73f8bae329e73621480c846151db4ecd82011709",
+   "new_bytes": 13238
   },
   {
    "rel": "entity/infected_guardian_death_01.ogg",
@@ -1360,8 +1360,8 @@
    ],
    "source_sha256": "86a8561d4ee58220480703662ccf2fe9b8a2013f21b10a5d1a75180088867c55",
    "source_bytes": 43988,
-   "new_sha256": "f98898ab02d3269a300de783a6ed5ff0b62e51e5a487cd10a749edf79d7ca637",
-   "new_bytes": 33339
+   "new_sha256": "6061b09d19ececaf1f746968f0bcf43726a9fe374de7619abc6ab7d658745698",
+   "new_bytes": 27954
   },
   {
    "rel": "entity/infected_guardian_hurt_01.ogg",
@@ -1372,8 +1372,8 @@
    ],
    "source_sha256": "ba87fa7fb09bfb9e139a6c3bf368828ff738cbda542858c8e54a0cf77e8b5243",
    "source_bytes": 13278,
-   "new_sha256": "388c3199f6dd6f291a32bb30fc6061136f72a87d75086c69f86f9ee9283269ec",
-   "new_bytes": 10286
+   "new_sha256": "7a0145b45f7be493e66355739e214db53607215a3909fa5349c86002b4864f55",
+   "new_bytes": 8826
   },
   {
    "rel": "entity/infected_hoglin_ambient_01.ogg",
@@ -1384,8 +1384,8 @@
    ],
    "source_sha256": "b3215be2d96a4307cb7e0c23e94edcc7b775ffa5aa4cc526fc2cc85b564a7d6f",
    "source_bytes": 59490,
-   "new_sha256": "aef4a3eb1b38e9d89900db765b5ea385147509461ccc5e61d2266c35ae0090f4",
-   "new_bytes": 33141
+   "new_sha256": "21c8d20162d7cc4e1702ce2394f310b809af533a8f6298c39c3b12e9dfd694b1",
+   "new_bytes": 33049
   },
   {
    "rel": "entity/infected_hoglin_attack_01.ogg",
@@ -1396,8 +1396,8 @@
    ],
    "source_sha256": "2238b5bdf8cc4f7fa7b785e8b8db1c96f063f4841966b6499c44f9c5054c47e2",
    "source_bytes": 15409,
-   "new_sha256": "6632f5763948bc6339ad163ed7c34ed2cd357fff76e0174547d5396e3afb6bd2",
-   "new_bytes": 9975
+   "new_sha256": "69056ab0504c31fc8107a668eb2fa331d8da30c936f0b969d6293fdd1bf50c89",
+   "new_bytes": 10078
   },
   {
    "rel": "entity/infected_hoglin_death_01.ogg",
@@ -1408,8 +1408,8 @@
    ],
    "source_sha256": "c89d378225330d304f60e9bb88e1f9e4d26463f149f128366e2f37591385feca",
    "source_bytes": 38618,
-   "new_sha256": "7309bfcc3d0370cada419ae5802627b8275557e44c1466b7eaea4fdca3fdaffd",
-   "new_bytes": 23748
+   "new_sha256": "ff8d8af7419b7399b55ddc6d5d1b6a05bac1810807217fcf67064a458e429624",
+   "new_bytes": 25022
   },
   {
    "rel": "entity/infected_hoglin_hurt_01.ogg",
@@ -1420,8 +1420,8 @@
    ],
    "source_sha256": "b8e8c86fdf0d0295cac72e9d7eb0061cb98f903bab31a833c013bea82140c64b",
    "source_bytes": 14178,
-   "new_sha256": "6560b8060f3cd64c635228c9985226c1deedfd83932c13a85a1f1298e0e8cc9a",
-   "new_bytes": 9226
+   "new_sha256": "bce83d295f4318b02c39b0e98319edf47b93a143e04b3eeff65cb23a5f5218cb",
+   "new_bytes": 9880
   },
   {
    "rel": "entity/infected_husk_ambient_01.ogg",
@@ -1432,8 +1432,8 @@
    ],
    "source_sha256": "a4c3c4c6cd413219da15044af413e2aff12d5bce45261600cc8ea226583c629d",
    "source_bytes": 50403,
-   "new_sha256": "1ab1c0a680e98c29b7543be8dc26d058df0f53e8245a2780407511539c68fdd4",
-   "new_bytes": 29408
+   "new_sha256": "2583977e97c607237b1d66e0bb5ed3803848166bc0b62cec7ce9b31339887edf",
+   "new_bytes": 29819
   },
   {
    "rel": "entity/infected_husk_attack_01.ogg",
@@ -1444,8 +1444,8 @@
    ],
    "source_sha256": "03ac5f0dbbff2dbdb947d6f56e43286c332b0f63cdc9000f8dafa7febdba8f1d",
    "source_bytes": 18698,
-   "new_sha256": "3303ee169eeb96dbfccc34a1b7ac65ebdc905feca24ba2cd8da7d4720ca1d190",
-   "new_bytes": 12388
+   "new_sha256": "aba8387f4c79e0d50e727f73a7ec45e77d2ec62b7e6bdc4ab2af8e1ed1617955",
+   "new_bytes": 12455
   },
   {
    "rel": "entity/infected_husk_death_01.ogg",
@@ -1456,8 +1456,8 @@
    ],
    "source_sha256": "cead5056e3ce2f6fddf9968bcc861d61fe7c8cde463d5204a0ebca445f03d2a4",
    "source_bytes": 40030,
-   "new_sha256": "0f35d54adb94e3c8209ae2d45372d3f732bead5f835ebe2ce1ed198cbb634798",
-   "new_bytes": 23598
+   "new_sha256": "c66eb81cc9b1ed392094c89caacd98a43da8f55784b1b5deca5b21e4ff4978bb",
+   "new_bytes": 24562
   },
   {
    "rel": "entity/infected_husk_hurt_01.ogg",
@@ -1468,8 +1468,8 @@
    ],
    "source_sha256": "9d9f051098c092eb2246695fd3ce69f766b49956b1f2d280f869b17c87f5f3a9",
    "source_bytes": 11917,
-   "new_sha256": "23dcc47a73f431e68158ef9f333155d513658cd03a106df047d7672d094ea176",
-   "new_bytes": 8091
+   "new_sha256": "7e1dbf15a4247604e1d73705ca5b5dd19c2db9fd9e168bdb28d7ea4c2067053b",
+   "new_bytes": 8226
   },
   {
    "rel": "entity/infected_illusioner_ambient_01.ogg",
@@ -1480,8 +1480,8 @@
    ],
    "source_sha256": "75e4648ff10804a346969ab6d6530c09567a08751d039221736ede9f7eb56fb9",
    "source_bytes": 49830,
-   "new_sha256": "c5937e1fd410e4c14067783c85d920e275764e4dcad6c5aa1d379eb24e62da5a",
-   "new_bytes": 28572
+   "new_sha256": "e57fe0da6b14c5b4a27826ab5aca79979aa98bf7b9d36aa8f56b66bd9da7135b",
+   "new_bytes": 29989
   },
   {
    "rel": "entity/infected_illusioner_attack_01.ogg",
@@ -1492,8 +1492,8 @@
    ],
    "source_sha256": "a760846bea03e04fa5bdd1b2c3585e1e0c3efdb005240fb76491646c76bedead",
    "source_bytes": 18164,
-   "new_sha256": "a8ee653381b5ed98ac38d36bc7f941b765e8c575eaccb052fa8154eda0019950",
-   "new_bytes": 11561
+   "new_sha256": "52c3657df6e316576ad3d07b16a0182cf0e046880fd0cbc41cf0964186f89ab4",
+   "new_bytes": 11849
   },
   {
    "rel": "entity/infected_illusioner_death_01.ogg",
@@ -1504,8 +1504,8 @@
    ],
    "source_sha256": "ac87a6b3a5cb3e4532594a61829d1e4cd6f85018fc0ef23b881db4856c60e927",
    "source_bytes": 41266,
-   "new_sha256": "eb597fd2f1ed277a0d92ed3b178c647b8f9fe87ef495230226c3b342e777d95d",
-   "new_bytes": 24121
+   "new_sha256": "e0c190788d7c53dda4c7b5cbdfa2f0e748df6a23bde2cbb3a5d1adcc352561f6",
+   "new_bytes": 26710
   },
   {
    "rel": "entity/infected_illusioner_hurt_01.ogg",
@@ -1516,8 +1516,8 @@
    ],
    "source_sha256": "56b982334ae00b91ac92b44e1a8b56102131df7a5e278c7cfba96ecffb31e9fc",
    "source_bytes": 12818,
-   "new_sha256": "7c4d51e0005b26196bebcedb3380192f4d5838567845194096c1ea3c3507e571",
-   "new_bytes": 8664
+   "new_sha256": "f1a713e3926f5b6754493b6cb157262b9b78a9d29e57c792f1701cdcc4c2b6d5",
+   "new_bytes": 10231
   },
   {
    "rel": "entity/infected_magma_cube_ambient_01.ogg",
@@ -1528,8 +1528,8 @@
    ],
    "source_sha256": "66f6d3496e1951fd5f0bdb7b0a91ffcd020d5724bda4bf81c7972afcf091ada0",
    "source_bytes": 49618,
-   "new_sha256": "a17ba8ac898890d03afe96e137e3729c853448e1b5aad0dde1c18f0c398883aa",
-   "new_bytes": 39149
+   "new_sha256": "2b944525c44c94c31e95597fac7121385f7021d5b738c6dcace849fb37aa9c4d",
+   "new_bytes": 33728
   },
   {
    "rel": "entity/infected_magma_cube_attack_01.ogg",
@@ -1540,8 +1540,8 @@
    ],
    "source_sha256": "a3225784050dd242e3b619252d26f7060a188df20d6a58783a30070e7cc16bc3",
    "source_bytes": 16104,
-   "new_sha256": "daece4f3cdb60e80ef343f1b81c138917490c5dce86d25442b4462865f2859d9",
-   "new_bytes": 10165
+   "new_sha256": "fe3bb3514d0479558527dce7c1ad7e1de64a7dab7b8b26878c492a3353229e97",
+   "new_bytes": 11023
   },
   {
    "rel": "entity/infected_magma_cube_death_01.ogg",
@@ -1552,8 +1552,8 @@
    ],
    "source_sha256": "7cd587efc454696375c4908573b83ba849af8ea5d552fff59d9cc1649b9bd556",
    "source_bytes": 37330,
-   "new_sha256": "2e83ccafe7fe7e8220a84a5ce99dd835836530ad3e7506c1aba0f5c50f59bc17",
-   "new_bytes": 24006
+   "new_sha256": "557297f93d0191498b22bf76921467681ba78116474ac630f200bf96d503906d",
+   "new_bytes": 24817
   },
   {
    "rel": "entity/infected_magma_cube_hurt_01.ogg",
@@ -1564,8 +1564,8 @@
    ],
    "source_sha256": "79aead1fc29bb9ad90fc204311046dfbafcd2f687ac79bb9e5ea3957b5ec59ad",
    "source_bytes": 13606,
-   "new_sha256": "f38465bd3d2760f1ed963d8b316bf4f77a96c09c10702e2b81c3fe20d2edebee",
-   "new_bytes": 10070
+   "new_sha256": "2eded4436d657680c0469f4690089384eb88f9a60470cc87fefb3660ee829883",
+   "new_bytes": 8781
   },
   {
    "rel": "entity/infected_phantom_ambient_01.ogg",
@@ -1576,8 +1576,8 @@
    ],
    "source_sha256": "68a99be242a6601e1d53bedc56382f2d53d2149c7e93ee876a2de71a57c97bc3",
    "source_bytes": 48132,
-   "new_sha256": "845908392b5697627280b64c7e3313014096c29c18553797fb872e236131c2a3",
-   "new_bytes": 28479
+   "new_sha256": "08b00456b11f4a966c817c03e8884b78c288bdc5b1a5aa5ca349c552bd1c6af6",
+   "new_bytes": 28224
   },
   {
    "rel": "entity/infected_phantom_attack_01.ogg",
@@ -1588,8 +1588,8 @@
    ],
    "source_sha256": "959fa2276646947f11c8a476b2c642ad6f250aa21d6dee91e8d196496e9b6d34",
    "source_bytes": 19054,
-   "new_sha256": "07290c7410808182b5ed26a2cf86786c7f017507764836ed35885eafdcd69995",
-   "new_bytes": 12391
+   "new_sha256": "cb8d08c3004b73dfa8dd7094f5d9a2c00d8db13760ae3724ddc08ccd93ccfc6f",
+   "new_bytes": 12663
   },
   {
    "rel": "entity/infected_phantom_death_01.ogg",
@@ -1600,8 +1600,8 @@
    ],
    "source_sha256": "38292c7a1cbf10cbf03401155780f34fd9cd86d613b28a83c4b90c0948907d7c",
    "source_bytes": 37451,
-   "new_sha256": "72bdab7f40b03e8383c8d495d178144847ca7489b5c99593bb6fe3f0ec98d4c3",
-   "new_bytes": 22314
+   "new_sha256": "35a7f4ebb7dc178b0c7a8d538658ea052c01875e20edc52274da99db7a387c91",
+   "new_bytes": 22430
   },
   {
    "rel": "entity/infected_phantom_hurt_01.ogg",
@@ -1612,8 +1612,8 @@
    ],
    "source_sha256": "6a611503a5634bd367df4be99b5084226fe8ddc39f6d5f266a85e945c2cf19e3",
    "source_bytes": 12941,
-   "new_sha256": "15e8a3fa757f2c41bc285c14beebb64cee5e2ea11f4e926038ce2b4155209273",
-   "new_bytes": 8819
+   "new_sha256": "759ec73b23d628c1e1e09dbdaed13eceb272970340b9b5725d6cc91126d03187",
+   "new_bytes": 9427
   },
   {
    "rel": "entity/infected_piglin_ambient_01.ogg",
@@ -1624,8 +1624,8 @@
    ],
    "source_sha256": "f2755cce20e2d81c5b09e124f2dd16eb4c0ff71c17ffcc4909ae5e4ad887d63a",
    "source_bytes": 57166,
-   "new_sha256": "2a6f0dcd67831cf2a62230b81aa8309877feb8d47e049a231ddc090aac9c2bb2",
-   "new_bytes": 33387
+   "new_sha256": "e550c2b592da1a18f79471f0142ae74fefe20d62df00e6da6b312453048a7d38",
+   "new_bytes": 33993
   },
   {
    "rel": "entity/infected_piglin_attack_01.ogg",
@@ -1636,8 +1636,8 @@
    ],
    "source_sha256": "862510a59da1c6744fa5b096adbdfffc035a7bcac3dc2cfaf05be15b4fb90980",
    "source_bytes": 16200,
-   "new_sha256": "fb93e7e272eecc12f9615e552cabde85abb84fa2e0784763be6520ebe4e77695",
-   "new_bytes": 10737
+   "new_sha256": "0e40ba4a053ccab538566a3d21cea1f935b90b301a575f0ee8bfae9e2b4b8354",
+   "new_bytes": 10634
   },
   {
    "rel": "entity/infected_piglin_brute_ambient_01.ogg",
@@ -1648,8 +1648,8 @@
    ],
    "source_sha256": "079f7b3ab6a1c39499eb75a48f16dc9b8ff9f0de7b21201c47ce69d0932ff0c2",
    "source_bytes": 46087,
-   "new_sha256": "f371d7af69c28ae7d3691dd63a14007334dd286fd860421fb1ec2be265afcd40",
-   "new_bytes": 27161
+   "new_sha256": "6bc7bbd208d3fe625b8033aaa4622cbc0f13b461aa872fff361e3d32ee4cf3cb",
+   "new_bytes": 27274
   },
   {
    "rel": "entity/infected_piglin_brute_attack_01.ogg",
@@ -1660,8 +1660,8 @@
    ],
    "source_sha256": "e33b2cc407cb60b3dc9258a5494f8ee6fbd53bfa291a86b47284de6ee75057c2",
    "source_bytes": 15044,
-   "new_sha256": "92501531aa1bac64ec9e5c2a84404ac4769199e422504c7e6f25bffb79241f55",
-   "new_bytes": 9948
+   "new_sha256": "a5d3868c5416bf89fdd5bf15a4d4e9406a7538ceff85b8d4bb53201bfc87f0bd",
+   "new_bytes": 10011
   },
   {
    "rel": "entity/infected_piglin_brute_death_01.ogg",
@@ -1672,8 +1672,8 @@
    ],
    "source_sha256": "61c1254924f092d25566bbabf9019220311d9d3f0421777c0ac2410cf05bd982",
    "source_bytes": 35680,
-   "new_sha256": "0edd7f6aaf8db1bb36c81a22ca67bf10c816e54d31cd28cc7611eb3060b52c06",
-   "new_bytes": 20963
+   "new_sha256": "2146dd2dcb742758c3755fd65000f1dc83a5e25d17a5ef1de84de6506b99c537",
+   "new_bytes": 22048
   },
   {
    "rel": "entity/infected_piglin_brute_hurt_01.ogg",
@@ -1684,8 +1684,8 @@
    ],
    "source_sha256": "1db51ecbf07d828c98af7789f9107ff18029a5cc0204e345787bfe28e71c7f1b",
    "source_bytes": 13163,
-   "new_sha256": "6ada258438a4cd03b47a81dd61dc4ac4b23490fe620fc1a1a48dfe21e11942cb",
-   "new_bytes": 8737
+   "new_sha256": "1d56a7a0b211e27c94348402512b5611f5517ddee456e7a104fa64158268e3ea",
+   "new_bytes": 9393
   },
   {
    "rel": "entity/infected_piglin_death_01.ogg",
@@ -1696,8 +1696,8 @@
    ],
    "source_sha256": "cc4cd4e2fdae0df535f8ebfeebf6821cf0d3ab45862db1a532de880668dce9c1",
    "source_bytes": 35131,
-   "new_sha256": "5af4f2dc2d1151af62743098ed7d8601975eee7cd990917dcc5cc3c88ba44c6e",
-   "new_bytes": 21281
+   "new_sha256": "55556ea5951ce35a43be393d6b30df40b03253e67f978b445cacc091563cf28b",
+   "new_bytes": 23621
   },
   {
    "rel": "entity/infected_piglin_hurt_01.ogg",
@@ -1708,8 +1708,8 @@
    ],
    "source_sha256": "83069988f5c3a32e60200047fe6386a6e0c1e01d662f3c8f4a44a9fa1f76b9f6",
    "source_bytes": 13744,
-   "new_sha256": "84990862ebbe5ad9ce869f2f334b2032155631fc94500aa1bcbc2346ea167eea",
-   "new_bytes": 9283
+   "new_sha256": "1dbfc6f6c18db95cbfd81a894f98507507ced93c161d29ac8d6bd4a1d7bca95f",
+   "new_bytes": 9422
   },
   {
    "rel": "entity/infected_pillager_ambient_01.ogg",
@@ -1720,8 +1720,8 @@
    ],
    "source_sha256": "f1bcc45b542f8c75d055ffa00dc33fc30a0d401e304f68aed95d8cd24c9017f7",
    "source_bytes": 48829,
-   "new_sha256": "b7e9168a9697d58f66c47fd15bd1909e2fdb13879c8261831aadfa4536d176c9",
-   "new_bytes": 28783
+   "new_sha256": "4322502f3a797bbceaa7d5e84aacaf098aade7e925480519f9195242ed42036b",
+   "new_bytes": 28684
   },
   {
    "rel": "entity/infected_pillager_attack_01.ogg",
@@ -1732,8 +1732,8 @@
    ],
    "source_sha256": "ca31c6a1000899dd7a731e87235b23067b65cee54491f956202d44da7305aad3",
    "source_bytes": 17831,
-   "new_sha256": "0aeb27590de9afcc976abca067420a6c2513af010adb06819971c8aae272869e",
-   "new_bytes": 11707
+   "new_sha256": "5e1f6c294b80bb96f0ecf6fd6ebceeda694efe06cd8aa6ffa7fe32facfce49a1",
+   "new_bytes": 11828
   },
   {
    "rel": "entity/infected_pillager_death_01.ogg",
@@ -1744,8 +1744,8 @@
    ],
    "source_sha256": "225d9e5feae587269f59fb9a477a41a497d0f3e6d597c7fe85ed603b9aa17708",
    "source_bytes": 40518,
-   "new_sha256": "0476003ca2b1b049fddfd5ecd308fcf26122556fae8aa6263a9e43057b65fd74",
-   "new_bytes": 23701
+   "new_sha256": "b77686b4386b339b0338b8b5064f0e3144b59df966b237353d4cfcfe088bfae6",
+   "new_bytes": 25257
   },
   {
    "rel": "entity/infected_pillager_hurt_01.ogg",
@@ -1756,8 +1756,8 @@
    ],
    "source_sha256": "dc3f64904a9420ff515c22a33e9258bc10d35d658a2d7d3f60d4cc992a5f0b22",
    "source_bytes": 12273,
-   "new_sha256": "727d2d9c4c3643b890abf10466341dd2fcea4c960dd0066962d1f2725d232b3f",
-   "new_bytes": 8216
+   "new_sha256": "ca2678723f2314897e1f2dd1a8a35e6f916c448db5666ae2684a930dbc05798e",
+   "new_bytes": 8824
   },
   {
    "rel": "entity/infected_ravager_ambient_01.ogg",
@@ -1768,8 +1768,8 @@
    ],
    "source_sha256": "5367d9ff8072376c988158b02b711fbc0601359815ae865aacbc48354e97f62a",
    "source_bytes": 54254,
-   "new_sha256": "9f08b659546f6c9b4d81be922d31fa9310ff7fd832c1c9a1b495dae04407f212",
-   "new_bytes": 30469
+   "new_sha256": "5c86964e1924927841c958e9fb2659e7866e09747f9b8430c0f352c4fb46134f",
+   "new_bytes": 30026
   },
   {
    "rel": "entity/infected_ravager_attack_01.ogg",
@@ -1780,8 +1780,8 @@
    ],
    "source_sha256": "147454fc29c01029c3fa45feb4804502294375f3755a1fca403007c7870f391d",
    "source_bytes": 17792,
-   "new_sha256": "d610f63bfef3b2126ff25aa48c595ff09ea64755367b634ea9e3b08434f776ee",
-   "new_bytes": 11800
+   "new_sha256": "2c70e7b61b864f54a2cf4cca45abf405917bedd3ed1ae9c5c1b6725ff7fddcb1",
+   "new_bytes": 11935
   },
   {
    "rel": "entity/infected_ravager_death_01.ogg",
@@ -1792,8 +1792,8 @@
    ],
    "source_sha256": "e3f5d4a559ecf99cfc6941eb0f14e936cc9df66929de67fc65080b2008827737",
    "source_bytes": 39454,
-   "new_sha256": "5d1362796078be7da159072548cea1a3b0f607ba47c1395900f31d4d46c0aa93",
-   "new_bytes": 22646
+   "new_sha256": "c39b87d3fc8c791104e81ad712a50a4acb872d645bdd3f994e2a104fdd12e183",
+   "new_bytes": 24415
   },
   {
    "rel": "entity/infected_ravager_hurt_01.ogg",
@@ -1804,8 +1804,8 @@
    ],
    "source_sha256": "114f4ce73f9b8b363380c9275abba2b9f656f216b2788294d29ebc82374a8ae0",
    "source_bytes": 13420,
-   "new_sha256": "1a6e0c079673fea86bff8227c7d5af7779163431c53dbcd0664fff992399f406",
-   "new_bytes": 8796
+   "new_sha256": "1dff2f0e542256a0d68b110dd9842a79be49124bf5a113192a92e8c9034aeabd",
+   "new_bytes": 9665
   },
   {
    "rel": "entity/infected_shulker_ambient_01.ogg",
@@ -1816,8 +1816,8 @@
    ],
    "source_sha256": "bfe2ce35b3167a8118f3dfcdfe7c19d5568a770ae3dbbebb7e156f161c285f63",
    "source_bytes": 47469,
-   "new_sha256": "b41fdd2cd7346a55a0de83238094d478facf6ff240b7625b1e126efcd8568285",
-   "new_bytes": 26585
+   "new_sha256": "a8800457a705ad751dc2d4796f3d76ceb97b250af795cf2403f7e6c0e66fd84e",
+   "new_bytes": 30765
   },
   {
    "rel": "entity/infected_shulker_attack_01.ogg",
@@ -1828,8 +1828,8 @@
    ],
    "source_sha256": "fe2286835bcd7377e343bbf070aae31e4700c66a818dacd4fa6d40e273a6e964",
    "source_bytes": 18756,
-   "new_sha256": "14edf7d1526d02c8b5074aefdab3b98bf9b894f30e7c8c77b888da36ecfd44dd",
-   "new_bytes": 11833
+   "new_sha256": "4c2c4330439aa7f4c98458540c448f67221e4700c55e0de9a41f8867c7e3d410",
+   "new_bytes": 12280
   },
   {
    "rel": "entity/infected_shulker_death_01.ogg",
@@ -1840,8 +1840,8 @@
    ],
    "source_sha256": "efcb1890117020e1052705a770e2188d81e63fcd83b4eba30d395ea2fadb8015",
    "source_bytes": 35005,
-   "new_sha256": "3b3c2c4e081dabb2d05e1f516d063f16e12900d14be6ccfa2d9f4bdeb50f3025",
-   "new_bytes": 20319
+   "new_sha256": "08e34cc65841a3c1cc559ce6816a0074b8d9436282646ab5d470d437f1b65f89",
+   "new_bytes": 23526
   },
   {
    "rel": "entity/infected_shulker_hurt_01.ogg",
@@ -1852,8 +1852,8 @@
    ],
    "source_sha256": "80fd8f94533b86eadae0f9760b3ae6d381dadc3b7b998fcc2b986e66ad00ce76",
    "source_bytes": 13197,
-   "new_sha256": "8553bdec0d5c0a853bcdad5e1b64a1afaa54e27e67dfb080bf49f462d1b103ca",
-   "new_bytes": 8781
+   "new_sha256": "54d6cf0f2c0b4c88900f9e2f714b8f83c6137b0b702a47575c83bceb2f22a575",
+   "new_bytes": 9338
   },
   {
    "rel": "entity/infected_silverfish_ambient_01.ogg",
@@ -1864,8 +1864,8 @@
    ],
    "source_sha256": "0bc400b83cbd0f5523ab5ffce52a6bb73c7982d4ed435e343a316066097ac2de",
    "source_bytes": 56146,
-   "new_sha256": "d280a16ee9f36d3d9f785ae572a4ee2e55c1b8d5a647f7f554b2f15f3782c030",
-   "new_bytes": 34884
+   "new_sha256": "86dda80f878a9f3a31132e5be27c226597e93baaaa2a307eb4d6ef2ddcd58629",
+   "new_bytes": 38497
   },
   {
    "rel": "entity/infected_silverfish_attack_01.ogg",
@@ -1876,8 +1876,8 @@
    ],
    "source_sha256": "08a8362797121d0e9d59d304d573a6480fa281259ff0e50fe0d5c5e2be29ad6b",
    "source_bytes": 16493,
-   "new_sha256": "4eaf26eac69f7f57cc8aa14957b8629345ddf191cb0e4ea0243cd986d7f3df98",
-   "new_bytes": 11260
+   "new_sha256": "dd39bd18637a5fd15ff6816ea5cbfc5e5cb2ebc1b7f9e45027cb9843d402bd98",
+   "new_bytes": 10995
   },
   {
    "rel": "entity/infected_silverfish_death_01.ogg",
@@ -1888,8 +1888,8 @@
    ],
    "source_sha256": "7972a01a82563950046a8f205f66cd3e64672ad395392c62bc5cc0eb836fe5fe",
    "source_bytes": 37369,
-   "new_sha256": "5e6e20757330d1fe1599bb1194e243856ebd16013ccb9c16ee5b9bb6acbf37e3",
-   "new_bytes": 22411
+   "new_sha256": "bc57c36df9f58cfebb31bcca652cac465142f81b15364f00d28f13a8dc313870",
+   "new_bytes": 24477
   },
   {
    "rel": "entity/infected_silverfish_hurt_01.ogg",
@@ -1900,8 +1900,8 @@
    ],
    "source_sha256": "fb3d39398cf989f21378cf3ef2d5046e6f4f303a6fe0560d9c7ef970db00d14a",
    "source_bytes": 13361,
-   "new_sha256": "c40ed9d733ac004c7defc37f8f87937cac957ca2b411101a453c547d9d0db4ed",
-   "new_bytes": 9965
+   "new_sha256": "fdd1e4e14cd450041a3d67c2de9e32e9c45ecab4cae1ef93260c233646cd8b48",
+   "new_bytes": 9245
   },
   {
    "rel": "entity/infected_slime_ambient_01.ogg",
@@ -1912,8 +1912,8 @@
    ],
    "source_sha256": "c5aac5bf0c68b26b58ebc9ff77d74af28d01ccb227ea18beeecd8547a7b7301f",
    "source_bytes": 56681,
-   "new_sha256": "a0e35ac1aea18f4a92452500b8b988af8c0ab89d288fa65ad2720b78be467ba1",
-   "new_bytes": 49602
+   "new_sha256": "5d4d3c0bf383e232dbcf2e614b7a2b815b91661709a860891cce80ab3845ebab",
+   "new_bytes": 35617
   },
   {
    "rel": "entity/infected_slime_attack_01.ogg",
@@ -1924,8 +1924,8 @@
    ],
    "source_sha256": "8c76f80ebac53b1d3dceea9afac96de4994646fc9840db3b8bc8c3bb91029d8f",
    "source_bytes": 18117,
-   "new_sha256": "a995b08c4ad612a57b8ca6933cf41957708d90e22eb45599700447a3962d2120",
-   "new_bytes": 14699
+   "new_sha256": "ed359309de7dd8c231d96886aa34752897888179400f7617c7d7b2d8dcfb0095",
+   "new_bytes": 13567
   },
   {
    "rel": "entity/infected_slime_death_01.ogg",
@@ -1936,8 +1936,8 @@
    ],
    "source_sha256": "c1b80a3ac0971dd05e53d763713999e0b740ac89fc437abfe54c2113058c758e",
    "source_bytes": 37526,
-   "new_sha256": "6bbc6630a4629f659b4e31283f4d78f781eb7177418493fb2a4f947badbb482a",
-   "new_bytes": 27648
+   "new_sha256": "9c34838f7c4cb7c413a8b1383c7c9be4090799e08916fe1b84a1ef46448bd14f",
+   "new_bytes": 25994
   },
   {
    "rel": "entity/infected_slime_hurt_01.ogg",
@@ -1948,8 +1948,8 @@
    ],
    "source_sha256": "32b83266a4cf5d9fc6bd850d4114ed3cf15e7a15a53158a844a8c430de6d93a6",
    "source_bytes": 11939,
-   "new_sha256": "c03dbb554233109f93dd93f588bac7fd5681f2b2b8205b7e03e20649e01ea9ff",
-   "new_bytes": 7824
+   "new_sha256": "7dacbb765c71474ca75f907da268cd2c90ef32098e5153ea3d5bd2dcb2f3fb51",
+   "new_bytes": 9074
   },
   {
    "rel": "entity/infected_stray_ambient_01.ogg",
@@ -1960,8 +1960,8 @@
    ],
    "source_sha256": "d961b707b1e215df363066177837a837f0a1f9a5db353792215587d51cb39c5a",
    "source_bytes": 67970,
-   "new_sha256": "79cd76b84fc1d3a1e894b7383405af442c2caca89b7bee68d8109ae4fb671ec2",
-   "new_bytes": 36371
+   "new_sha256": "15904f48176a5f621abf7a2411c3e8c7e85ecdd1b49e1f275857a63665d09688",
+   "new_bytes": 38989
   },
   {
    "rel": "entity/infected_stray_attack_01.ogg",
@@ -1972,8 +1972,8 @@
    ],
    "source_sha256": "67d5bd1471e8357b33f80a4668a6012cd6ccf7ee6ff4f189d3f9ae5ed0b8a1f6",
    "source_bytes": 19796,
-   "new_sha256": "0e28bbb933be2ded4ff1121c40064f290a91783681d85d64a3ee039c1653f7dd",
-   "new_bytes": 11521
+   "new_sha256": "94b14533eba123f8a720182e5d30bf24be6880b2b72caceceba69c18a5c4f0bb",
+   "new_bytes": 12047
   },
   {
    "rel": "entity/infected_stray_death_01.ogg",
@@ -1984,8 +1984,8 @@
    ],
    "source_sha256": "9b20cabddc5a648d1928ea4e54772e6089779914e27dfd1ad0c63ec46d661c71",
    "source_bytes": 39410,
-   "new_sha256": "2e6320c083401195889530fe836ea5bf064b24cb46511c6f2e3b9a63075c05ea",
-   "new_bytes": 21148
+   "new_sha256": "24b62f5bb4affff959488c150069560c12a1adacac72ea5b97bf1ee1e1dbfabe",
+   "new_bytes": 23584
   },
   {
    "rel": "entity/infected_stray_hurt_01.ogg",
@@ -1996,8 +1996,8 @@
    ],
    "source_sha256": "26c3d3cf7836a0bcacbad5696d93d4ab5e4a607602683bc99e375235b925fd7b",
    "source_bytes": 16956,
-   "new_sha256": "71e00090f304123a6e7ae609a997561eafdaeb442e57b825d8e3d5d9bf37fd43",
-   "new_bytes": 9551
+   "new_sha256": "5d594c307cb33ad5e9fe6f96c13777465c74864cc861f27d6e16215838231eee",
+   "new_bytes": 10597
   },
   {
    "rel": "entity/infected_vex_ambient_01.ogg",
@@ -2008,8 +2008,8 @@
    ],
    "source_sha256": "ae36d977de260aa870f2ca42292f1223ac3a22912bbd61fb3eb9dc36d8ce0e52",
    "source_bytes": 48680,
-   "new_sha256": "3b12dc6f00fcab1263ed9ec34921136936f6243786897b31339b43545ace5975",
-   "new_bytes": 28337
+   "new_sha256": "32e93293c6a63445701c258fac5e75c08e572a2d41d5395683236f3d74eded24",
+   "new_bytes": 26467
   },
   {
    "rel": "entity/infected_vex_attack_01.ogg",
@@ -2020,8 +2020,8 @@
    ],
    "source_sha256": "3686434267902deb7098c26d6d2783ceb727c6023038090af3048bbcad224c45",
    "source_bytes": 18919,
-   "new_sha256": "d6d0f0bec8e5cf8f3a8127fa505b1a3bdfbfd32210bef89b4ca6ecad10a78f6d",
-   "new_bytes": 12317
+   "new_sha256": "6e45d0880de849daee2b9b3880f6b7c5fcb6117e95943b2f8a2f5484203d9cca",
+   "new_bytes": 12134
   },
   {
    "rel": "entity/infected_vex_death_01.ogg",
@@ -2032,8 +2032,8 @@
    ],
    "source_sha256": "2518f6f6f5f9a09c923881334a11606df5fbbd82cfa3e977bf00aefc576a9f6d",
    "source_bytes": 40007,
-   "new_sha256": "0b9ea080e29ff7aad5cf57c400f735c0a04efcf5988d5b4a19336376dae20e5b",
-   "new_bytes": 23871
+   "new_sha256": "9426cd5e5bcad233ee3b07b94b521a3bb5dd65792569bb083249dc2805068bd8",
+   "new_bytes": 22674
   },
   {
    "rel": "entity/infected_vex_hurt_01.ogg",
@@ -2044,8 +2044,8 @@
    ],
    "source_sha256": "20f46cd2d15f5178ec88a58e2ea441c6016d45a1a6632098f327c9f3591c5dc8",
    "source_bytes": 13764,
-   "new_sha256": "e8646524aab9fabe22eeb20530dc4a2f61873521a205d1e26dcf193464b02659",
-   "new_bytes": 9263
+   "new_sha256": "0cf6bcad836ed0345b79f6e3fbdc9eb3d67e331ccfa8509d398153d7d9566b95",
+   "new_bytes": 8698
   },
   {
    "rel": "entity/infected_vindicator_ambient_01.ogg",
@@ -2056,8 +2056,8 @@
    ],
    "source_sha256": "7d422528a2c104e831047b42f72ff88706a0b9581769e3fb882039fb02d22e12",
    "source_bytes": 55365,
-   "new_sha256": "bf09bd7d0712beaea13085b8757ce3690bb381ac829c61ea616ba80b87da16b0",
-   "new_bytes": 32567
+   "new_sha256": "376b8dadf13a82827533c05dba7edc1adf0548b7a35c6cc40026d29f4ba9027c",
+   "new_bytes": 33078
   },
   {
    "rel": "entity/infected_vindicator_attack_01.ogg",
@@ -2068,8 +2068,8 @@
    ],
    "source_sha256": "af5117620b55101645777cbc30bb322a47401af64d10dbaeda2f3cf157ee2fee",
    "source_bytes": 18799,
-   "new_sha256": "c43e975f8d1ff08272e2f8ec3c2a10a0cc3d748f8cbfdc70fabc9f3893368557",
-   "new_bytes": 12374
+   "new_sha256": "fc1132b7dda531452ab7235e0a13d386e1c08688a0fde45aea2ad65c0faa0474",
+   "new_bytes": 12337
   },
   {
    "rel": "entity/infected_vindicator_death_01.ogg",
@@ -2080,8 +2080,8 @@
    ],
    "source_sha256": "b43a92002c687cf747914f950e1a372a3674095ea73decc9033728cdef0278ad",
    "source_bytes": 39504,
-   "new_sha256": "c34fed0ae037003f7b3e6ccaf1a0eac0b751920bdc56485a3d3a3f03d0a08734",
-   "new_bytes": 23557
+   "new_sha256": "42a241efbe4cbba889d32f6e15f9052ee530571033eece6bc5fc77f68d4fceef",
+   "new_bytes": 26788
   },
   {
    "rel": "entity/infected_vindicator_hurt_01.ogg",
@@ -2092,8 +2092,8 @@
    ],
    "source_sha256": "70e6bc447b4ec9c54d6bca7670f17284b012730c4b9194e320ff68b1e7677d42",
    "source_bytes": 13481,
-   "new_sha256": "4b739c1c66959ace43fda3f69d57696a587bde1cdfd6f37fb816ed4bf3a1b9be",
-   "new_bytes": 9100
+   "new_sha256": "4acdba5bf9fe64281a896f26c321e1dfc8462a0730265cd9225ffcb909547f9c",
+   "new_bytes": 9854
   },
   {
    "rel": "entity/infected_warden_ambient_01.ogg",
@@ -2104,8 +2104,8 @@
    ],
    "source_sha256": "c18350f74fd95ff210740747316507c2a240e9e531654a458195fda3db8730eb",
    "source_bytes": 58808,
-   "new_sha256": "757a3a420a11e2afbd8db4b4f3e43036bfed5fa69b2c812c54512952edc0e87d",
-   "new_bytes": 47118
+   "new_sha256": "c9b57b371c365732d9e314cacb00586f6d34707c72e73f103a8a9918076d86eb",
+   "new_bytes": 33919
   },
   {
    "rel": "entity/infected_warden_attack_01.ogg",
@@ -2116,8 +2116,8 @@
    ],
    "source_sha256": "ba848936fa184edbe06c8881bfd731d8059ef6389fd75857a95c13b7f7dc83b3",
    "source_bytes": 15319,
-   "new_sha256": "0cad2c7a79102be350daae34a4a0e4801b65922197ea05d4d5ee1400074f2f62",
-   "new_bytes": 12983
+   "new_sha256": "3aca90a92f8e6cb7d9eae51ff1a2e697a161cf3310e613442d6893726ee74fe0",
+   "new_bytes": 10050
   },
   {
    "rel": "entity/infected_warden_death_01.ogg",
@@ -2128,8 +2128,8 @@
    ],
    "source_sha256": "7ccdb224bd8f873d14e0e60ae8c60ec87728815e3f98ae5202fb1934267bc417",
    "source_bytes": 40027,
-   "new_sha256": "759fd16e90ae47f38d7c7eeb68c046cc1a46ce190ed274fef1f9716138c244ac",
-   "new_bytes": 30277
+   "new_sha256": "074e8ad8531b6e210783eb4d759e1fdef11fcadd14ed00911e306eaf36ff81c4",
+   "new_bytes": 25617
   },
   {
    "rel": "entity/infected_warden_hurt_01.ogg",
@@ -2140,8 +2140,8 @@
    ],
    "source_sha256": "011aa494fd02855c72b30ac165a516a04cc3d356823c0b0c90f20c9bc23470b1",
    "source_bytes": 12922,
-   "new_sha256": "06b0261402938b3a79a7f1fdaf3cef47cfaca31d43d41051dc6ffc4f56322619",
-   "new_bytes": 10882
+   "new_sha256": "772da7c6de4728473910bcbf6b67e9554e158b4bc322f28148ec4860c98f3705",
+   "new_bytes": 9980
   },
   {
    "rel": "entity/infected_witch_ambient_01.ogg",
@@ -2152,8 +2152,8 @@
    ],
    "source_sha256": "cebc7add5ed2a374086105fedf51c3b4660b6e27128657f2b497aea00e648e93",
    "source_bytes": 60907,
-   "new_sha256": "ad5366a44db164c4a80d3ba99c7608841c041190c69ee1017a2a42c01df2194a",
-   "new_bytes": 35959
+   "new_sha256": "63d02139eaf5fba3762fcd7adbe5edfd0de28356f2d36ff6496aa5b57d9bdf27",
+   "new_bytes": 34924
   },
   {
    "rel": "entity/infected_witch_attack_01.ogg",
@@ -2164,8 +2164,8 @@
    ],
    "source_sha256": "61d74795f998d0ef1830a227862096004086cd734d0a1e199b0c5c52e8a1afa2",
    "source_bytes": 14682,
-   "new_sha256": "9dba19d2abfb999c35da788d7c4ad30899598208a00b96e1cef17a586ea0de31",
-   "new_bytes": 9962
+   "new_sha256": "a1aacca385fe074a4521e27c6a674ed5c6131788c97d9ba0ad7308d9db56ad24",
+   "new_bytes": 9771
   },
   {
    "rel": "entity/infected_witch_death_01.ogg",
@@ -2176,8 +2176,8 @@
    ],
    "source_sha256": "a19328ad46b4ae42097cfde7e87c055726694e584b1e4d1b1b35c2b005cc8c31",
    "source_bytes": 32346,
-   "new_sha256": "e330ea0588ae67a2668ace1941bef22823bb9edb197875081ddc18c3d6730d1c",
-   "new_bytes": 19359
+   "new_sha256": "c1013c6fd1a5fff3e212f4b02cf80798cc4882dabd64afba1af88a17ef59374d",
+   "new_bytes": 20017
   },
   {
    "rel": "entity/infected_witch_hurt_01.ogg",
@@ -2188,8 +2188,8 @@
    ],
    "source_sha256": "491a6bee48a82d23efb3dd0544e5dcf5af6938e3f9654b41b456d3a39d26d6c1",
    "source_bytes": 12885,
-   "new_sha256": "517218cd01b75739020e595fed9451f30ea696e71b744c6949bafece53b88a46",
-   "new_bytes": 8640
+   "new_sha256": "3f98a385fe288ec416a8ff337e45c06fd4289d3016280915cfd99872d68dcf6d",
+   "new_bytes": 9241
   },
   {
    "rel": "entity/infected_wither_ambient_01.ogg",
@@ -2200,8 +2200,8 @@
    ],
    "source_sha256": "e56004378288843b0009e23b8801bbbf4fb725248177eb94cd733c5842fd2049",
    "source_bytes": 61031,
-   "new_sha256": "1a47f31535ed44173531cf1ca1ab91fcfb790e7a98d50fae0ca95fe3bdc8d4da",
-   "new_bytes": 32996
+   "new_sha256": "57ecae39db87d205764be25e5744d990521dacad76759f066fa827dcabd6d160",
+   "new_bytes": 38432
   },
   {
    "rel": "entity/infected_wither_attack_01.ogg",
@@ -2212,8 +2212,8 @@
    ],
    "source_sha256": "7504fd2e7c5c016acf9b0552a54625421400ea39dfb970f6c47582dc63d17e23",
    "source_bytes": 20897,
-   "new_sha256": "b9b144e001fabaf10c55fda48d33923b60290417a19392e56a0b084a402f2309",
-   "new_bytes": 10706
+   "new_sha256": "299a643fa4fba02b47750b9b6bd45219f2e610394e332e9e101415c82a780076",
+   "new_bytes": 11948
   },
   {
    "rel": "entity/infected_wither_death_01.ogg",
@@ -2224,8 +2224,8 @@
    ],
    "source_sha256": "539f359da6885318de3392c3f0aa25545f8a3affeae844a1253c73fa94605fd1",
    "source_bytes": 39662,
-   "new_sha256": "0e7e38b8993ff68ac7f0bd435c70cdd6768580630c87393cc6e7327ff73d1d61",
-   "new_bytes": 20777
+   "new_sha256": "f9db27586631af84093f4248e049017d7a7dba90938f05ab33de0bdd72302988",
+   "new_bytes": 24661
   },
   {
    "rel": "entity/infected_wither_hurt_01.ogg",
@@ -2236,8 +2236,8 @@
    ],
    "source_sha256": "c2b122ea3be1b547896334cf62699ae3ce9a10563ae8a7ffad8d1bd560318f5a",
    "source_bytes": 15471,
-   "new_sha256": "52d733b21caffa48a71198d42501866ebaf407fd7f85a715fe65793574702d88",
-   "new_bytes": 8447
+   "new_sha256": "240e8ba2730cb1ffef3d73b7e07ea09bebf715d2ccf425fe8a4a8e777714038a",
+   "new_bytes": 9548
   },
   {
    "rel": "entity/infected_wither_skeleton_ambient_01.ogg",
@@ -2248,8 +2248,8 @@
    ],
    "source_sha256": "fc1ec709292aaf70646e38f5ca3714012d35121a3efd8b7557e106108c0e08ed",
    "source_bytes": 58975,
-   "new_sha256": "3862946658cbce8c0174a034fe67434e07d08bca71e792107f63242cde235eaa",
-   "new_bytes": 31161
+   "new_sha256": "3f89d414804f712c8e27edd0111011920dac4a06adb197ecd4e6db165369fd5a",
+   "new_bytes": 34836
   },
   {
    "rel": "entity/infected_wither_skeleton_attack_01.ogg",
@@ -2260,8 +2260,8 @@
    ],
    "source_sha256": "cbab20ab8ecf10f60d67de13f8ca168c1f53197c308033672231296986a515bf",
    "source_bytes": 18621,
-   "new_sha256": "9748bb68b7f05dd79dd7608106d8a7227f960e8cc0a2acdb81b2be1575d2f0c6",
-   "new_bytes": 10813
+   "new_sha256": "680e794e47fdf5350ead5ba51584ecad14c56e3d54c58a1b826f25f17edb4a0f",
+   "new_bytes": 12174
   },
   {
    "rel": "entity/infected_wither_skeleton_death_01.ogg",
@@ -2272,8 +2272,8 @@
    ],
    "source_sha256": "154fe7dbfdfab0a9ad23906bb489cc947f4647f48f8c6fc258c0c9e332239253",
    "source_bytes": 38723,
-   "new_sha256": "b4a8f7cc1fee465b21fdf2edba851087b9a969577072676a0ee534888eba0705",
-   "new_bytes": 21749
+   "new_sha256": "487cc5cfbe4becc9c9daa338d8347006f345faa74efa650f108619c1af1facb8",
+   "new_bytes": 24752
   },
   {
    "rel": "entity/infected_wither_skeleton_hurt_01.ogg",
@@ -2284,8 +2284,8 @@
    ],
    "source_sha256": "8259849b61d5312f91a64c9d45a705245d14263289ce5a72161fb3548cfee43a",
    "source_bytes": 15883,
-   "new_sha256": "309c14d6335dc2e740580193dbdf0ce44d91ef6a0e8ce6f573930cff4663528e",
-   "new_bytes": 9460
+   "new_sha256": "2018ab7b9af6efad48d159f5f455f6bc7a575c97711fff2f339e74625c54d48c",
+   "new_bytes": 10160
   },
   {
    "rel": "entity/infected_zoglin_ambient_01.ogg",
@@ -2296,8 +2296,8 @@
    ],
    "source_sha256": "b2799a141e058a07f789f443ed864621b8225bb2cd94ad9648040fd6f3855091",
    "source_bytes": 53715,
-   "new_sha256": "69e78c84e93d88440641e65a94f98da2b86bbb90006dc4beca28af0e538ca72a",
-   "new_bytes": 30388
+   "new_sha256": "f62800c1ee11b29dc2c40bb43a918662e251a4c738d6a1812deb58b58e246f32",
+   "new_bytes": 30015
   },
   {
    "rel": "entity/infected_zoglin_attack_01.ogg",
@@ -2308,8 +2308,8 @@
    ],
    "source_sha256": "8d992cdf1d2871ac99db8bba85a86b3a2fc9c0d4ad257a966a1186d71156ec8c",
    "source_bytes": 15097,
-   "new_sha256": "6869bb001d2f9e90ec5e576ebc99cec5e16a794ee41607d432491b6bff3f0e38",
-   "new_bytes": 9604
+   "new_sha256": "3c4d0f6984d4818980e5d8cf7372527b386c3b3279affffdadcf9c0848f1b625",
+   "new_bytes": 9957
   },
   {
    "rel": "entity/infected_zoglin_death_01.ogg",
@@ -2320,8 +2320,8 @@
    ],
    "source_sha256": "d29f36448356d37a5a8b177b6bdb9280e0fce5ed8359bc429ebeecef0c2cbb03",
    "source_bytes": 32465,
-   "new_sha256": "db716ef1920517225674c9a278713e0d31aff913cd469d8d56e6188c2856966d",
-   "new_bytes": 19153
+   "new_sha256": "3c5f3de8d80d9eda8bb1b9b9e3e4653781f3d6eec3d8aa71a6e9a88cfa53ca19",
+   "new_bytes": 20555
   },
   {
    "rel": "entity/infected_zoglin_hurt_01.ogg",
@@ -2332,8 +2332,8 @@
    ],
    "source_sha256": "12034585cbfa53d30e44665513853ad0314392113fee49e2638db499dc83e3b8",
    "source_bytes": 12976,
-   "new_sha256": "28440d2d236c4f9f3079ac4da6946df279d39ecc0ea8b1f6cf3f21074cf0cb2d",
-   "new_bytes": 8470
+   "new_sha256": "909f5b5286a707032e6be760019f71ce57be369ec1a77a51b046245325e8c1d0",
+   "new_bytes": 9391
   },
   {
    "rel": "entity/infected_zombie_villager_ambient_01.ogg",
@@ -2344,8 +2344,8 @@
    ],
    "source_sha256": "061649c4e34dfc6a98ccbd7038d8734ef8289b7caf4d2cebdd9da8f62812fb36",
    "source_bytes": 58012,
-   "new_sha256": "29c3b42a8969c3431ac1e82c7c2257be38904692bc4daa55df76233e5e6acb08",
-   "new_bytes": 34092
+   "new_sha256": "cf6400075aadba59d2626ac24d6500e45e8bb939575a919a66515aaaa043be58",
+   "new_bytes": 33998
   },
   {
    "rel": "entity/infected_zombie_villager_attack_01.ogg",
@@ -2356,8 +2356,8 @@
    ],
    "source_sha256": "8f3e3067faaea4d16a01ae6e3bd507fb606f803e7db4e65a40826b59fb1964db",
    "source_bytes": 18796,
-   "new_sha256": "a6e621a2581cdd6bef8e6002d2f1b10c88dd7d5eb1efdd860d9d2894efeb440d",
-   "new_bytes": 12323
+   "new_sha256": "5bd85cfd24c0e4877822e76ac5d07b71ed3aecbd1d4ca85947f2a162a3f00093",
+   "new_bytes": 12314
   },
   {
    "rel": "entity/infected_zombie_villager_death_01.ogg",
@@ -2368,8 +2368,8 @@
    ],
    "source_sha256": "2b1c43b42a3d497dcfbe5a3431dc458b2d12de26e5ff2eec7cf37aa8ae83752c",
    "source_bytes": 31992,
-   "new_sha256": "738d56f1d724ba8d52f62f7639df3bd0cb4c1e829f935bc653188eff96f0ec3a",
-   "new_bytes": 19496
+   "new_sha256": "8952999eaba1da2298ce3a0e4691ce2ef66d910568f75cda89a7e09e8f14434a",
+   "new_bytes": 21819
   },
   {
    "rel": "entity/infected_zombie_villager_hurt_01.ogg",
@@ -2380,8 +2380,8 @@
    ],
    "source_sha256": "87fc2b76895f5579469f36fa205b0858321cb4ff93b452bf53411a8cfb1fbdb4",
    "source_bytes": 12315,
-   "new_sha256": "3b82ab1c007e1c9f1968b840daac728bfe5a9b3cbb2254b30cf4cda8000bcf3b",
-   "new_bytes": 8357
+   "new_sha256": "2fb087f8fea8423f08a855b9b0da2dc5d709a9a506e236036db9d7729bb82e89",
+   "new_bytes": 8794
   },
   {
    "rel": "entity/organic_creak.ogg",
@@ -2392,8 +2392,8 @@
    ],
    "source_sha256": "c119d75d24a850fafc891495ce32386fe5db7325adf3b9ead0ba4534f66ff0d5",
    "source_bytes": 24038,
-   "new_sha256": "9aa24206a52346cdcd66e8f4ed47e54b83e96afb83bd73faad328797fd8c036d",
-   "new_bytes": 21826
+   "new_sha256": "6ee3a759f606940da32b4aa6c76b31d4fa10ebdcc9d8979dbb2fabac2ea0d3bf",
+   "new_bytes": 19835
   },
   {
    "rel": "entity/pustule_grenade_impact_01.ogg",
@@ -2404,8 +2404,8 @@
    ],
    "source_sha256": "41e76653bbe8fea20a5005544a27ef156f615300f01b0f3cd0e71cfd08a2d15a",
    "source_bytes": 19194,
-   "new_sha256": "3faca910a38935eca0c1cc440303e9b48a3ecb5f7798bd544892ff05fd277b36",
-   "new_bytes": 14894
+   "new_sha256": "05f78b3f038321c619626a965df49c8c86a0308ddb8f821ab66e40f6f0a2da22",
+   "new_bytes": 16457
   },
   {
    "rel": "entity/pustule_grenade_throw_01.ogg",
@@ -2416,8 +2416,8 @@
    ],
    "source_sha256": "6f27bec00f300035a6d4611209ea9815eb0a09f0055f32bd021c732a154ce292",
    "source_bytes": 13683,
-   "new_sha256": "cbdf521fc4f7b211c3edc595a6269f96ec9c21ff89db12499f48858d5a2ac28c",
-   "new_bytes": 8519
+   "new_sha256": "bf75ae413cdea7db341502339339992ed4d76f94e46e67152269e5f2737adf4c",
+   "new_bytes": 10658
   },
   {
    "rel": "entity/sinew_shield_block_01.ogg",
@@ -2452,8 +2452,8 @@
    ],
    "source_sha256": "194898e4d7d554832e95b48504dae10179b04cbfaecb5fd7dcc1e90ec15b6f8e",
    "source_bytes": 7678,
-   "new_sha256": "db246875b32d4456101af1bf848aa6e6186d53442f74cb516f12e27dfdb53a4a",
-   "new_bytes": 7652
+   "new_sha256": "7297cbe42b7906ecaba1efe9c0bab180baa383b5bf812a0c932eff9383924f6e",
+   "new_bytes": 8202
   },
   {
    "rel": "flesh/flesh_block_step_03.ogg",
@@ -2476,8 +2476,8 @@
    ],
    "source_sha256": "90d2cc2e80c066087e110441f2b9a6d44593079afb1f51d2fb73723b6de1f2b1",
    "source_bytes": 37850,
-   "new_sha256": "a449b68e8fc3e69661abe499e26856ca2fcf6da6ddbfff7b5152d3280a125c11",
-   "new_bytes": 23118
+   "new_sha256": "ca5cf360056de606626e062cc1b2bc26fb2fd94ae6c00e3eab9fc28e0417207c",
+   "new_bytes": 23583
   },
   {
    "rel": "hallucination/phantom_footsteps.ogg",
@@ -2488,8 +2488,8 @@
    ],
    "source_sha256": "ed227d08304a31ff6f7b8f403b58a06b35d98d66f629299b0f579716c7adda0d",
    "source_bytes": 36176,
-   "new_sha256": "565edc67c771f763ddc5c730e47362ac512ee30fc5e3588cb71c30e8a5f98735",
-   "new_bytes": 23662
+   "new_sha256": "b027f79058ead1bb5e9639c30345864cf9c81ae267d6d8ef22d1fd5626f740f4",
+   "new_bytes": 23399
   },
   {
    "rel": "hallucination/phantom_whisper.ogg",
@@ -2500,8 +2500,8 @@
    ],
    "source_sha256": "23fc5ca68545cdb9d432833a6928d8e795e0877f3f956fce1f217e0a19d05f22",
    "source_bytes": 32398,
-   "new_sha256": "16e105b2c09d6d58bc7e9355fb44975018e2c2b2f59274b7ed50752f3112aa75",
-   "new_bytes": 20466
+   "new_sha256": "5a7326211f45613d3cebac6184337e428198577db3e769b72ad9dececd89dcaf",
+   "new_bytes": 20360
   },
   {
    "rel": "hive/amalgam_breath_01.ogg",
@@ -2512,8 +2512,8 @@
    ],
    "source_sha256": "88faa04fb83af23eade78f1bc87ce36648a7144223d80bc555c489570c012a00",
    "source_bytes": 38924,
-   "new_sha256": "02a92ec4c05684d20d566a131a8114eeb3169e42c0bde45d25a098a3bf09d19d",
-   "new_bytes": 26876
+   "new_sha256": "884ede8c1a9027f1ceb7967b75e749f6a0453b2efa94cb26769eefe635812a0e",
+   "new_bytes": 24317
   },
   {
    "rel": "hive/amalgam_breath_02.ogg",
@@ -2524,8 +2524,8 @@
    ],
    "source_sha256": "b22c82b2ca5a8d11ade49281fb8b6b677f2ca4024690511e5c0e9f022ce4739d",
    "source_bytes": 47090,
-   "new_sha256": "c866de2b19723bd8431bb77693d974919443d6a53a2b1aa7663d810cd2b59126",
-   "new_bytes": 31833
+   "new_sha256": "60832e9548bfe4dcaf27731161bd7d267e9ef905eaeaa7445d7ba11e1d551c7a",
+   "new_bytes": 28226
   },
   {
    "rel": "hive/amalgam_shuffle_01.ogg",
@@ -2536,8 +2536,8 @@
    ],
    "source_sha256": "0413f3b07c07476a1ffbe16a3a927c7faa6fba77aae93ad0f04b8c7698a99139",
    "source_bytes": 21534,
-   "new_sha256": "1636f4619114f049878bf549df10265bcdbd23e5c5db74bff12491d173ccc440",
-   "new_bytes": 18685
+   "new_sha256": "b5f9b9579379487ea243e075a1c38f82f7839c7a4ba89b26b488f2ff0306db33",
+   "new_bytes": 24684
   },
   {
    "rel": "hive/amalgam_shuffle_02.ogg",
@@ -2548,8 +2548,8 @@
    ],
    "source_sha256": "3b1616a347d92ba87252ae6db5cec22445b21e9a5a9bc9a191ea7a9016cb5e5e",
    "source_bytes": 24032,
-   "new_sha256": "db182036d4e3b61230e0bf07080b512a6517f08dade3bb1e361c377f3675294b",
-   "new_bytes": 21649
+   "new_sha256": "a97eb612366b6870a610fad9010b9609dc1a53c92b73533f627ac6967cbf7991",
+   "new_bytes": 28175
   },
   {
    "rel": "hive/amalgam_shuffle_03.ogg",
@@ -2560,8 +2560,8 @@
    ],
    "source_sha256": "1cdb54d169821f36927e08b44ba96adac9592da12f0dae236a88a71e7b8e6b0a",
    "source_bytes": 19130,
-   "new_sha256": "a81cd27b0dcd0e08da64fc78bf6063a232f88b9261f668c0ed8e525fb0d4d83b",
-   "new_bytes": 16451
+   "new_sha256": "f387726ca8bb941de7d158ebc3ee9bbfcc95a15140ed06ef81573069e4233eb1",
+   "new_bytes": 21064
   },
   {
    "rel": "hive/amalgam_slam_01.ogg",
@@ -2572,8 +2572,8 @@
    ],
    "source_sha256": "15ebeb0caf357e31f90f49bb1c5a380481ac2f5d68b0ecd245047c319b4df523",
    "source_bytes": 27769,
-   "new_sha256": "3613354207598682ced97291b48d882fbf39f952d34339613aa5fc643c4688a0",
-   "new_bytes": 19589
+   "new_sha256": "196345c07ab06ef2071f537aa306c6ef8eb635ee56a3c4c2f96cf0d3428a3853",
+   "new_bytes": 18371
   },
   {
    "rel": "hive/amalgam_slam_02.ogg",
@@ -2584,8 +2584,8 @@
    ],
    "source_sha256": "a89eb79c81c9e42339feeda4ff286444808dcc198fb58ba428c4966c392315ca",
    "source_bytes": 24593,
-   "new_sha256": "63c0e4783755e5cfcd047923a594225fc0a433735a7ac3220004f3b51b1602e9",
-   "new_bytes": 19058
+   "new_sha256": "824b37f14af5098a7bae597bb4f5850c18001ed8a08311a0a7d81eee6dadaa48",
+   "new_bytes": 19690
   },
   {
    "rel": "hive/amb_core.ogg",
@@ -2596,8 +2596,8 @@
    ],
    "source_sha256": "3588b90942480facbddeaa266e742122322115d27ad88259b355ea876c15d455",
    "source_bytes": 1182203,
-   "new_sha256": "3ec1a1d13335fbb7359273ccf28f460a405a6abefb2f2687cfddd0768d0ec547",
-   "new_bytes": 969966
+   "new_sha256": "22ba00c70886848ec574909542966aea5d66fc05ec8994db4749b6629db28c02",
+   "new_bytes": 1122343
   },
   {
    "rel": "hive/amb_deep.ogg",
@@ -2608,8 +2608,8 @@
    ],
    "source_sha256": "5fbe049487a3daf51e3db5fc726594a95a48b5c15bcb59ab0694ef43baa01c99",
    "source_bytes": 873195,
-   "new_sha256": "614cbcf6f970513589b4ea252ba91ce83c631d99a0dc0e2c3938d05bd9f500f9",
-   "new_bytes": 964765
+   "new_sha256": "e2adb48e9965fdf7f60095d4208602b392ddd6e508fc1c7209135e823cbaebe6",
+   "new_bytes": 1023141
   },
   {
    "rel": "hive/amb_surface.ogg",
@@ -2620,8 +2620,8 @@
    ],
    "source_sha256": "bf1c07221d40d0a5710bd9ae61cd6ef244a7402e409e47823489ba6344bc8cdc",
    "source_bytes": 1236485,
-   "new_sha256": "0a5be72f4c2ff6be2304fd42f3790daf0f9d887623611157d5620f4fba961c6b",
-   "new_bytes": 1091183
+   "new_sha256": "58e520e9e68feb7eaf7c111c2a5795d06e4ac3dd0ba73a51bd253fce3c4d2b0a",
+   "new_bytes": 1202011
   },
   {
    "rel": "hive/amb_threshold.ogg",
@@ -2632,8 +2632,8 @@
    ],
    "source_sha256": "05bf7c2e21d70efe131775e79ba445abbf7193d84506005f912eb715c94fef2e",
    "source_bytes": 896662,
-   "new_sha256": "00d0f21b714360c640b3ab34f8027bbd116aafb2ffe08d6597929a70848cd7ef",
-   "new_bytes": 1046046
+   "new_sha256": "b9986adbcad1d45b914e31e3040ab86149cc813a31609c63c2825bc94cec9284",
+   "new_bytes": 1229845
   },
   {
    "rel": "hive/detail_bubbles_01.ogg",
@@ -2644,8 +2644,8 @@
    ],
    "source_sha256": "5f1c469eba59fb5b5686e01fbf4d733cfa4494a3062767cfac2bea52e892aa04",
    "source_bytes": 10711,
-   "new_sha256": "917195ddabbf0c4bd5e2552ccb130ed07fdf5f974303828a407f9cfe9ef228ff",
-   "new_bytes": 10765
+   "new_sha256": "ee1169ef473c78b6e18bae40c87cfe32f51b3cb82abca095d3e77f77d35b92e7",
+   "new_bytes": 15390
   },
   {
    "rel": "hive/detail_creak_01.ogg",
@@ -2656,8 +2656,8 @@
    ],
    "source_sha256": "9d64dd252b4611faca6f07f2f72b158d35acfdcbbc0c2840a1cf14f23dcc092b",
    "source_bytes": 14816,
-   "new_sha256": "a25fba0a82fb99d30bb8b1cfe7f1fe6bac6965faf4509c9d7b7a0cf9d0cd54b8",
-   "new_bytes": 20181
+   "new_sha256": "6fc01ef3d4ee858e183378bda56b5751f2c22ff1733d349b406f84c215d2a340",
+   "new_bytes": 18114
   },
   {
    "rel": "hive/detail_flow_01.ogg",
@@ -2668,8 +2668,8 @@
    ],
    "source_sha256": "6c824884be9fcfe59d7a6c2260e4161be0629b25762ddf45b5cef13b97926e91",
    "source_bytes": 16071,
-   "new_sha256": "7a60a6936419d06ef9493c6b4b2b0cc73b95d224dee2da06ee173853a95504f7",
-   "new_bytes": 16183
+   "new_sha256": "98e2b4817bf7df48d058b3d1f0a3deb618a4b3e09a59e57baed7fe0938a7f091",
+   "new_bytes": 17981
   },
   {
    "rel": "hive/detail_flow_02.ogg",
@@ -2680,8 +2680,8 @@
    ],
    "source_sha256": "4c506b8560171bbbb945e0a4c43038c6daf1b17ce7bbd9cc10fa6038b37154a0",
    "source_bytes": 8368,
-   "new_sha256": "25321dd435984ba03cdbba94bdff893eb4bb458f02a9399ecafc675f6df48eb4",
-   "new_bytes": 8465
+   "new_sha256": "6c5c7d885fecff740760d2bd15fadfa5a55e87407e1a450e07ae70965f213142",
+   "new_bytes": 9333
   },
   {
    "rel": "hive/detail_membrane_01.ogg",
@@ -2692,8 +2692,8 @@
    ],
    "source_sha256": "6c53d1b846c883627e32fb6b2d52f229d3558dda4c90449411ddbe52a8257fd1",
    "source_bytes": 9297,
-   "new_sha256": "0ce33bfc433a85e0281a813481f11b89bec377c7879a101af8f34bfcf0d3d68d",
-   "new_bytes": 10597
+   "new_sha256": "314a29490556381e70c0254209f72d0d2c985b145a15f59e6b87d78b777ca2b4",
+   "new_bytes": 12843
   },
   {
    "rel": "hive/detail_scuttle_01.ogg",
@@ -2704,8 +2704,8 @@
    ],
    "source_sha256": "763462276110cb39175b162e4bab70be7826cba4bba5c269327e101b1d353fde",
    "source_bytes": 10144,
-   "new_sha256": "b0ec148d60da05b206bd8dec40d675850939a6e0397eadc7b2d159a42014d8cc",
-   "new_bytes": 13008
+   "new_sha256": "8a15c08893cf56d5aa42b0124d0278894e42502f03329f56717e520c9c355269",
+   "new_bytes": 11023
   },
   {
    "rel": "hive/hive_spawn_alert_01.ogg",
@@ -2716,8 +2716,8 @@
    ],
    "source_sha256": "3e4797a11162838ef7f7a5b665a5413b2ce1d66b250a6ba74f59cfaea54760fd",
    "source_bytes": 11520,
-   "new_sha256": "9b021734598c2d8187fa736b1f219f5a94285fe0d5ba65df6e76845406aac79b",
-   "new_bytes": 12914
+   "new_sha256": "fa5424a6da497829576415dae5936f1ce6f13ee73a8cfe7cb137a822e618288f",
+   "new_bytes": 10915
   },
   {
    "rel": "hive/hive_spawn_alert_02.ogg",
@@ -2728,8 +2728,8 @@
    ],
    "source_sha256": "ac299ff160bff4fa7bc82de98fabdc5a6bba7343968c08f4dfc510722d7fdeb2",
    "source_bytes": 12274,
-   "new_sha256": "63319e90366c4d7019ba5838b361b623c80690eeaf45d851d9de0d75ecd7a951",
-   "new_bytes": 15210
+   "new_sha256": "90904b0e526cf39fb24c5df171e152680a6b726c6b3fb90335bb4f3854e835d9",
+   "new_bytes": 12334
   },
   {
    "rel": "hive/hive_spawn_alert_03.ogg",
@@ -2740,8 +2740,8 @@
    ],
    "source_sha256": "39ff58369bcb1b3d4da5e7d5b48cb8eed41755ff13e6beb029e17a4263f932f6",
    "source_bytes": 15631,
-   "new_sha256": "4f68d6d71d5ea636f01143cb4c44240d369eeb976046d5d72dbd9682a3f3036f",
-   "new_bytes": 13341
+   "new_sha256": "209cdd5187e3551557237c51d09c235a15dd6928c1a5b25df800720caca9394a",
+   "new_bytes": 13948
   },
   {
    "rel": "hive/hive_spawn_alert_04.ogg",
@@ -2752,8 +2752,8 @@
    ],
    "source_sha256": "c637b334a6d2a69ca4de92bc91dc8b7f50e7feec0f2b956120b396003f1a9ecc",
    "source_bytes": 17284,
-   "new_sha256": "6ee2ceb3b40d23b79a9731532653f595c3d29955a110f2dbd918949b32677e5f",
-   "new_bytes": 15884
+   "new_sha256": "fd9a9da0886b847c60be47ce3a844a160b9ac65c35c87815d2506ddd054776d9",
+   "new_bytes": 17099
   },
   {
    "rel": "hive/hive_spawn_attack_01.ogg",
@@ -2764,8 +2764,8 @@
    ],
    "source_sha256": "08c9aba1159b13bc532af9a06a43ba7e5569435bd5dc988faa2498b235b85fcc",
    "source_bytes": 7005,
-   "new_sha256": "0271b08e688fd733caa713366edcccd7c08c1cf4193943dfebd34f18df9d705d",
-   "new_bytes": 8865
+   "new_sha256": "87e8b16f531cc9bacabcacbc4c3aa4b2cddba38343ea1ecc31f072acf5194b92",
+   "new_bytes": 8667
   },
   {
    "rel": "hive/hive_spawn_attack_02.ogg",
@@ -2776,8 +2776,8 @@
    ],
    "source_sha256": "853f733f3205f03c30a1373a4c09f2be205cf2ce9684a94e4aa387b17bb5d1c5",
    "source_bytes": 11656,
-   "new_sha256": "572ee98a9cb021c824c2edeecd56b1a4d1606e27a7701d860d4aac13edb5472d",
-   "new_bytes": 10569
+   "new_sha256": "ab236c6eb008507e0024a85bb697369c1bebe271ad1f2916aac6d62534807b82",
+   "new_bytes": 10408
   },
   {
    "rel": "hive/hive_spawn_attack_03.ogg",
@@ -2788,8 +2788,8 @@
    ],
    "source_sha256": "49b673011ea79f5346ffc054f9faf821af4206e3df66448ed1a01c017642c7bf",
    "source_bytes": 9104,
-   "new_sha256": "6f47c41fd718f807744c962ab174515a03a8854da335e48b4514852972314b8c",
-   "new_bytes": 12189
+   "new_sha256": "3e7549d884a8643e11697554a41a12d78f49c7a4dabf8c28760cfbf6f71f1bef",
+   "new_bytes": 11919
   },
   {
    "rel": "hive/hive_spawn_attack_04.ogg",
@@ -2800,8 +2800,8 @@
    ],
    "source_sha256": "59bf4c02dc5689896febac18e1b2e13008a6c696867cb61a435b3923f876a3cf",
    "source_bytes": 10119,
-   "new_sha256": "bfadd906db470cb7081b2e48395c9ecd2d9143960b028a6b416a3cdbbb9465e4",
-   "new_bytes": 14670
+   "new_sha256": "f515f8dd482ca87038631d43663abcf36e5d64cffa52acfcf6abf20453b40bff",
+   "new_bytes": 13597
   },
   {
    "rel": "hive/hive_spawn_death_01.ogg",
@@ -2812,8 +2812,8 @@
    ],
    "source_sha256": "9f4f678e56cded85aa5eeaf6424b0f744e40b90d8d39a48177bf2bcdad9dbbdd",
    "source_bytes": 18045,
-   "new_sha256": "105afa42fa0014b11a18f4a90c79ce6dcdf51dd5471debd73246ec9dbf73fdfe",
-   "new_bytes": 37899
+   "new_sha256": "bfe958e911e00c340d40cdb4ff3fc8a00ff8679049cec75777ea949bb64a56c7",
+   "new_bytes": 34308
   },
   {
    "rel": "hive/hive_spawn_death_02.ogg",
@@ -2824,8 +2824,8 @@
    ],
    "source_sha256": "0833851bf6301f9b1b955681aadbe51e7a3f237f24fb26cbcce6240124dbfdee",
    "source_bytes": 21226,
-   "new_sha256": "014bc2a18723f0e82c88128eb5dc42063d461f4da57769d6dd6bf778c224b137",
-   "new_bytes": 41979
+   "new_sha256": "14f45f5b847c61e14e253c2dfaadc0a9d64abca63278f6fa0e859d6d858dab95",
+   "new_bytes": 38812
   },
   {
    "rel": "hive/hive_spawn_death_03.ogg",
@@ -2836,8 +2836,8 @@
    ],
    "source_sha256": "805e593ad5c8dff303cf03ae61518b6bbe13c645274cae72eb80785b0931d2d0",
    "source_bytes": 21478,
-   "new_sha256": "b70c68b201bc03f8a0409c7baf7c2131726b6af13807f82ee4ff73bf74dc8db0",
-   "new_bytes": 40757
+   "new_sha256": "b449128d77eb6148b890dd55f82b3f44956faa4ee712bc8c1a059ed98b097abd",
+   "new_bytes": 40188
   },
   {
    "rel": "hive/hive_spawn_death_04.ogg",
@@ -2848,8 +2848,8 @@
    ],
    "source_sha256": "b8e0c08dcf204a680b0f31c3110de6a3820914935261f319d86360a1d0f53ec2",
    "source_bytes": 15639,
-   "new_sha256": "7296b49ccc8b3def068eb275b7c08730b616c441a14c2755b0eb2ffabc3683b6",
-   "new_bytes": 28614
+   "new_sha256": "d8ad6f35905402364a0a415e1efb1b26c1e39795f43c350e23534a686580065c",
+   "new_bytes": 27983
   },
   {
    "rel": "hive/hive_spawn_hurt_01.ogg",
@@ -2860,8 +2860,8 @@
    ],
    "source_sha256": "a872da23bb7cfdc56ae07918e2f7d62fcc88bec6509481c384929ef93b018261",
    "source_bytes": 7620,
-   "new_sha256": "1499b3eeb44c6d7f75cb6b5e750bc83b99e73816bad6b3536627cec8ac395608",
-   "new_bytes": 9401
+   "new_sha256": "459dcdff370a629ca3a27fcddc35f7c4bfbdb7c3c7a514dea3c2df96aea866b5",
+   "new_bytes": 8364
   },
   {
    "rel": "hive/hive_spawn_hurt_02.ogg",
@@ -2872,8 +2872,8 @@
    ],
    "source_sha256": "658d5145a11716af0497a63f3a577f68d8249012cfd7f4a2a68b165fa64d1753",
    "source_bytes": 6590,
-   "new_sha256": "e5d883443cb7805b8def591bcad4e59e6f3feee204ca38d4a45c32ec5b62e4bb",
-   "new_bytes": 9732
+   "new_sha256": "668f85e214c940ed745d14ac7ef08c6c1fc42252505f35584b3b34658afe0aa8",
+   "new_bytes": 8294
   },
   {
    "rel": "hive/hive_spawn_hurt_03.ogg",
@@ -2884,8 +2884,8 @@
    ],
    "source_sha256": "cb5e9c56bf79048fd666c2e14b508b19e20d7e6080a1c7c44e749bb4307f879d",
    "source_bytes": 7617,
-   "new_sha256": "ea1a8d466b784bcd0eb1e055c1c4a527ace1b54037b78c2c43a1e8f2e2c2cea1",
-   "new_bytes": 8357
+   "new_sha256": "6ec586991bc6ae162d25f3d50d3adfc72f2d8a160c310b75e411ef9c003407cc",
+   "new_bytes": 8932
   },
   {
    "rel": "hive/hive_spawn_hurt_04.ogg",
@@ -2896,8 +2896,8 @@
    ],
    "source_sha256": "916bd2c90b987cf991cce961498c607229aa10a00c780ff1c2cc1d48a4df47a3",
    "source_bytes": 10180,
-   "new_sha256": "91f6f2d6a47ce32254f30dff439d734dd266527cf3aa7719fe24da17ea79ff32",
-   "new_bytes": 6928
+   "new_sha256": "100df0c63bf4e04078f4da8d5dd5161936d577aa7f1bbf4a1448e6272359f45d",
+   "new_bytes": 7012
   },
   {
    "rel": "hive/hive_spawn_hurt_critical_01.ogg",
@@ -2908,8 +2908,8 @@
    ],
    "source_sha256": "986a566c7c07ab66639e88055df4756ae7c5e43ac139dbb788673f1144012f55",
    "source_bytes": 10011,
-   "new_sha256": "83eba2d764d3a2f6ccfdbea15c3598a94c9f344739f7977882dffe7ab5cecaa5",
-   "new_bytes": 18559
+   "new_sha256": "34419369b66390a7ea2ddf8b52face9fd6ec75fd28df4efecd60b3e5efd8120a",
+   "new_bytes": 16100
   },
   {
    "rel": "hive/hive_spawn_hurt_critical_02.ogg",
@@ -2920,8 +2920,8 @@
    ],
    "source_sha256": "dd768dbf75baab8be02cc0f0288b0bb5572997acba6ffb7f0fcb00f2229b1bf7",
    "source_bytes": 8267,
-   "new_sha256": "a3b672635856eef81de785fcd92f5eb46f8e516e402618c30f83e4154c9b844c",
-   "new_bytes": 16896
+   "new_sha256": "7f3ed2236ff528cdb59c90ac13fa6bc8fc04ca09c05ea1afb789e75926bead39",
+   "new_bytes": 14492
   },
   {
    "rel": "hive/hive_spawn_hurt_critical_03.ogg",
@@ -2932,8 +2932,8 @@
    ],
    "source_sha256": "1f4e7b9f0d0257f8dd17a6be2316d634437900d8ae65ec23a5f0dc4aabb47766",
    "source_bytes": 8898,
-   "new_sha256": "7ea837cd1ea63c39c8188e176731627bb90cd814d7311aaa2fee43c387993c19",
-   "new_bytes": 17744
+   "new_sha256": "c36b86253cbd071a5cba14ec689b24cbd84687b486773348fd23e27a6086913b",
+   "new_bytes": 16695
   },
   {
    "rel": "hive/hive_spawn_hurt_critical_04.ogg",
@@ -2944,8 +2944,8 @@
    ],
    "source_sha256": "dffe15d185c2698992517e5bf3a84621a7b105394cb866040d6ef25de2a1b298",
    "source_bytes": 9328,
-   "new_sha256": "98fcb64f385d9c2e9da01281b47b9ffc51cc8bc5a3e3173f4a94e67f8dd2552b",
-   "new_bytes": 14941
+   "new_sha256": "ecf7d4e0ff543a49c1a995c3d20e50814e6cb7fb5b041f28673dc3c267cf0325",
+   "new_bytes": 15006
   },
   {
    "rel": "hive/hive_spawn_idle_01.ogg",
@@ -2956,8 +2956,8 @@
    ],
    "source_sha256": "50b449070d4f21d28dddece3684d974e724bf6f091f27a75ebd3c107b465a304",
    "source_bytes": 47791,
-   "new_sha256": "1127b6f8e66779f3452b18cfa0479f3f08c98b0f8e65699a62b932ab0194f172",
-   "new_bytes": 71179
+   "new_sha256": "19e036938ee07974d5848cbd23098dc831622c512c6a553959bdee87c0407bb0",
+   "new_bytes": 67661
   },
   {
    "rel": "hive/hive_spawn_idle_02.ogg",
@@ -2968,8 +2968,8 @@
    ],
    "source_sha256": "eabb5574d55e6c25a5d78c25974baa3dbd9fa4b5ec1506e8e2b0396ecd9d16aa",
    "source_bytes": 39470,
-   "new_sha256": "fe6723d16d9f03326f1d98b706fe01eba86756733090ba52cdd2a8d301ddb74f",
-   "new_bytes": 62809
+   "new_sha256": "6813a1f25f6369cc8b7f4695721330beafa0164ab22a480eea6c954b51a480ff",
+   "new_bytes": 48910
   },
   {
    "rel": "hive/hive_spawn_idle_03.ogg",
@@ -2980,8 +2980,8 @@
    ],
    "source_sha256": "71515cc6d36de28914b42cdba52f99a5417ac469a2bba0959fcb6004df9ac8f1",
    "source_bytes": 32235,
-   "new_sha256": "42c8b71fdebe8fba8091ca1bc5d78f5a92c4e91fab785292b1480862ac2242fa",
-   "new_bytes": 46882
+   "new_sha256": "88847af8889b2b1c3c560833259666d45df28ab48d48f5cd7d6cb2e5648c5bbc",
+   "new_bytes": 41458
   },
   {
    "rel": "hive/hive_spawn_idle_04.ogg",
@@ -2992,8 +2992,8 @@
    ],
    "source_sha256": "b957f38c611097169744d58d3a771e54d99cd19b69649680765c95a7c5b41143",
    "source_bytes": 68484,
-   "new_sha256": "6470ce239d739c696675e28d4d5dda231349c68dad95b435a417ff51f949b990",
-   "new_bytes": 96935
+   "new_sha256": "80083cef323816041fb59dbc9e8b3794d0b8a0a250a4134ae877934be846f675",
+   "new_bytes": 85720
   },
   {
    "rel": "hive/hive_spread_01_creep.ogg",
@@ -3004,8 +3004,8 @@
    ],
    "source_sha256": "09543286bbe37b53538f86ce5c938659daa28632b5fd7762857fe587004b0824",
    "source_bytes": 10296,
-   "new_sha256": "22230084a1e1e13a8ab7dfe91be338c87244ed9fc63cf3cf39b386a4eb8e63c0",
-   "new_bytes": 15571
+   "new_sha256": "18fc2bcbf3c0d246ed427e976849eabcafef938bf17e9c811d072cad52043fb8",
+   "new_bytes": 16571
   },
   {
    "rel": "hive/hive_spread_02_pulse.ogg",
@@ -3016,8 +3016,8 @@
    ],
    "source_sha256": "0b98b61b508026d2bdb33ae30e796c107284cde5c53a63a52013462eee58e55a",
    "source_bytes": 16866,
-   "new_sha256": "d29123327f043ea42df6a0a41672f7224f278210f10ebca0245a367c2e47dc2a",
-   "new_bytes": 9634
+   "new_sha256": "4e25fcb3b5bcb28fc0b93422680034b6e22913cd43c38bd16193afd7191a5027",
+   "new_bytes": 11377
   },
   {
    "rel": "hive/hive_spread_03_swell.ogg",
@@ -3028,8 +3028,8 @@
    ],
    "source_sha256": "5e3f6ad4733186bdbe55c3c06bac157d798fd74ecadd0cae742f31b4f224916c",
    "source_bytes": 25855,
-   "new_sha256": "1610d09a67117d9647d0202315669d05d506c360c19eacd7c00e568d933b3e25",
-   "new_bytes": 16838
+   "new_sha256": "b5e92b4c56d8afc47525ec58c31771c0efcad4db23d586a3fb359316d067ca72",
+   "new_bytes": 17497
   },
   {
    "rel": "hive/spawn_creeper_crawl_01.ogg",
@@ -3040,8 +3040,8 @@
    ],
    "source_sha256": "79278b146c45c73eb4b063c6975ae3a8dd52e2e73687702c6250845ffa87f9dc",
    "source_bytes": 19662,
-   "new_sha256": "cc45c6c26deaa11cfdee80cd8783c8d87828bd9fc62e84717a99ee8f4db1bd20",
-   "new_bytes": 16227
+   "new_sha256": "bfd6beb27fc4f4c7a4d80ea013cccaf64aaf767afdd86c5acbe51a33bf483659",
+   "new_bytes": 15193
   },
   {
    "rel": "hive/spawn_creeper_crawl_02.ogg",
@@ -3052,8 +3052,8 @@
    ],
    "source_sha256": "2bf9b24c1b5012eb02db0fa612dcb4200169171a12e8ef2ccefde58ac20f4d62",
    "source_bytes": 21906,
-   "new_sha256": "9d1c975756229736cf57b13f972859c479053df44fbf4153141636aa37c34898",
-   "new_bytes": 18470
+   "new_sha256": "7364ca7362badee604ef72a5c3c65665db14a5095936d362581d78f2d1e4bf96",
+   "new_bytes": 16944
   },
   {
    "rel": "hive/spawn_creeper_detonate_01.ogg",
@@ -3064,8 +3064,8 @@
    ],
    "source_sha256": "f1dbeb66abb1d5c93637182211b533d26cf27cf32ad4849dbb808cea35bbc37a",
    "source_bytes": 12919,
-   "new_sha256": "a45011162aed5f1c5f8faa9157a0f28ffd024093fc2688c47f52612abc9313af",
-   "new_bytes": 10024
+   "new_sha256": "f734c0df617a20474e4a339f58158b8c310f05836465f532b7a69850563eaf55",
+   "new_bytes": 12207
   },
   {
    "rel": "hive/spawn_creeper_detonate_02.ogg",
@@ -3076,8 +3076,8 @@
    ],
    "source_sha256": "19094a68ab496d7c3307004802b3db5139943f6401a98c0077d434d70b1cccd5",
    "source_bytes": 11723,
-   "new_sha256": "eeb947da0799525ccce7e3c42ed6c5c7c5c31111d671aa6e7db7b8c44ef17ec8",
-   "new_bytes": 8940
+   "new_sha256": "8be1b9922254f9740f3274ea329e619e489cf38aafe406f7194ad5905fe752f5",
+   "new_bytes": 10053
   },
   {
    "rel": "hive/spawn_creeper_sac_01.ogg",
@@ -3088,8 +3088,8 @@
    ],
    "source_sha256": "9233040b13dd4b70717f7ef62efb9a715840931120aac03e807ed3d504980b5f",
    "source_bytes": 18010,
-   "new_sha256": "b3c9a985d4be8d30bc4f2de7ca6800eb6c76b0db058536389cd3d7678b873547",
-   "new_bytes": 11051
+   "new_sha256": "1a18c4cfebeeb43054a5bf91e236f2b0c94e71d394c48c65a12c4b455a99cd1b",
+   "new_bytes": 13094
   },
   {
    "rel": "hive/spawn_creeper_sac_02.ogg",
@@ -3100,8 +3100,8 @@
    ],
    "source_sha256": "bf29f52c8eabc57e17148b4bbfa8d431c6986149b78647fa534e891598167fb5",
    "source_bytes": 15793,
-   "new_sha256": "e3239b6086aecc4cd3e01a42ed761c48fa16261eb78fe210b0527d0c1abe6a0d",
-   "new_bytes": 9898
+   "new_sha256": "fa50624db339371b70df534be845b0ec5b6220a65ca3fe826dda5b8b990ec4f4",
+   "new_bytes": 12095
   },
   {
    "rel": "hive/spawn_creeper_sac_03.ogg",
@@ -3112,8 +3112,8 @@
    ],
    "source_sha256": "0ad91ce7dbea86c8102b67c46268e8d628680cdc92b532dc92d30c0dc5335463",
    "source_bytes": 22846,
-   "new_sha256": "a9e3f8d5a196cc833dcd62e593aa3fd711f8cf10ac05498008d610df61405080",
-   "new_bytes": 10992
+   "new_sha256": "661995ee9b9f4f3dacfd296635c74ca6799552ad4aa93bf2a149b2cc202e5787",
+   "new_bytes": 13127
   },
   {
    "rel": "hive/spawn_skeleton_blade_01.ogg",
@@ -3124,8 +3124,8 @@
    ],
    "source_sha256": "413dfe9507c0f48daf49555d7450ab9ca0f0e3440fc39edfa2f06104924d08fa",
    "source_bytes": 15245,
-   "new_sha256": "7706b84a4aad45d0a116616ab609968f6a2680a7c71de35d86e061638242ac29",
-   "new_bytes": 9201
+   "new_sha256": "0eb243ae6a28e79b440d77c1b2163200819f52264d0cda48c6b88b10dd414d3e",
+   "new_bytes": 10275
   },
   {
    "rel": "hive/spawn_skeleton_blade_02.ogg",
@@ -3136,8 +3136,8 @@
    ],
    "source_sha256": "0da971725104c9f492c6f8a1fefb6c42568e9c83d3fe85f81b980a6de5e42e1a",
    "source_bytes": 18133,
-   "new_sha256": "0973687108d40ceebb62d7a2b0773d41fcbd29dbde3135e045133b1dc935baa0",
-   "new_bytes": 10485
+   "new_sha256": "d89466abbe9563b37d8f629df7d2cc59f7fcb7e6fc64f370e86776a67c75d1fa",
+   "new_bytes": 11784
   },
   {
    "rel": "hive/spawn_skeleton_blade_03.ogg",
@@ -3148,8 +3148,8 @@
    ],
    "source_sha256": "989771ecc6b7476fd0d1f2d9837b4eb392781e0b0d58aeeaa799fc1eb718a0cb",
    "source_bytes": 13665,
-   "new_sha256": "1cba816025920a8c78aab3a7d14aca9bfe042bc9366278f97ab8b6a7659e3370",
-   "new_bytes": 9998
+   "new_sha256": "2f505221b932b400cdf0b8fcae349eac339b20ff6dffac58d7fdb5b5ee5621ab",
+   "new_bytes": 9821
   },
   {
    "rel": "hive/spawn_skeleton_bonecrack_01.ogg",
@@ -3160,8 +3160,8 @@
    ],
    "source_sha256": "6c7097a013f4ea2fc87fe986843621f1190ecb72a3d0e8bfcaa1d0aec5117b2b",
    "source_bytes": 9645,
-   "new_sha256": "76a47420413d9525c3eae88d6df7f7def5f896a10d91a829e350a72705e1090f",
-   "new_bytes": 9020
+   "new_sha256": "a4f1feb7224dcbd8ee447523314dffb776131b1ca429848275b051b8e52ae583",
+   "new_bytes": 9249
   },
   {
    "rel": "hive/spawn_skeleton_bonecrack_02.ogg",
@@ -3172,8 +3172,8 @@
    ],
    "source_sha256": "654de688239167ee4f8ae8463e9ddea9ca019ddd3d045e822edbb489ee9ce218",
    "source_bytes": 9742,
-   "new_sha256": "485a7aa325ed6fd219f75fbee6be38368fd7c17d3f9b05ce786a7df8d956a49c",
-   "new_bytes": 9813
+   "new_sha256": "803778fb245b59383109aed2a0c8376273830e47fac95f7d913bc38aa9cf0849",
+   "new_bytes": 8874
   },
   {
    "rel": "hive/spawn_skeleton_whip_01.ogg",
@@ -3184,8 +3184,8 @@
    ],
    "source_sha256": "15f1cf6602246ba37a6ffc04d79a8c7b426a6d70c1b2c797565239d2d0151a29",
    "source_bytes": 15227,
-   "new_sha256": "8d8fc41d65e7b0f359267b699929c58707bbb466c4ccbc33a8d3d47c37eb36a5",
-   "new_bytes": 10552
+   "new_sha256": "99c1c9a874429766eb67c7f02aeeb09ecefb42a62aeee49942d230673616fc6c",
+   "new_bytes": 11617
   },
   {
    "rel": "hive/spawn_skeleton_whip_02.ogg",
@@ -3196,8 +3196,8 @@
    ],
    "source_sha256": "e0e6ee4d65ab5e46b8509c5b070f6e0b3d20cb0cb2b3e2d4fb168287393b7aba",
    "source_bytes": 12223,
-   "new_sha256": "422046d0503bd82087b589bb0ee3fe3b36b48911cb83f76cc141914873ebccb2",
-   "new_bytes": 8802
+   "new_sha256": "53664d82cff928274ad449e5267a15eb67e4c74ac705c11358ac585119a31277",
+   "new_bytes": 9275
   },
   {
    "rel": "hive/spawn_skeleton_whip_03.ogg",
@@ -3208,8 +3208,8 @@
    ],
    "source_sha256": "1a4dc9d9802fae64e19f24c814c06c77d3c74d7ecd06c761eb1fddce78a726cf",
    "source_bytes": 18122,
-   "new_sha256": "b5abafda40ca54d01218e9ec897169cac577ec49222f0ed05985d740aa5f4144",
-   "new_bytes": 11681
+   "new_sha256": "1dbec97728ebdf64498f5795b7ef797997322db9f8f2edc62a3caa7e8bd1f452",
+   "new_bytes": 13055
   },
   {
    "rel": "hive/zone_stinger_deep.ogg",
@@ -3220,8 +3220,8 @@
    ],
    "source_sha256": "ae1a19c14a241ef2a904e8c62279443d01eb30d31f5ea81240d9ff7e3f54a819",
    "source_bytes": 23451,
-   "new_sha256": "1e76ab058342619fb529d2960e1e88ac7d1f9e9ff3e6dc5dead3a7cbe72ace78",
-   "new_bytes": 37438
+   "new_sha256": "bed443ffe37f64715050ecee251a019d2adcabc18e7f70d9cf7d4ffba48087be",
+   "new_bytes": 34555
   },
   {
    "rel": "hive/zone_stinger_intensify.ogg",
@@ -3232,8 +3232,8 @@
    ],
    "source_sha256": "8e69ddb299aa8ad45c13ee857ba5131848abe6d1c45dc5bb3d921559f115fc52",
    "source_bytes": 19305,
-   "new_sha256": "026381cf29e1d0f55b5210160bc5544b6c584a2a6df3b8476aadd312dddc6b0f",
-   "new_bytes": 31455
+   "new_sha256": "7850fa4f72d49eb912535318b9220d53f3a6de30d8b624d86e74b82b58f86e2c",
+   "new_bytes": 33510
   },
   {
    "rel": "hive/zone_stinger_release.ogg",
@@ -3244,8 +3244,8 @@
    ],
    "source_sha256": "b01c8d08b146e3de57d2030292369b5176b87fd13310256de4cf2425e6c363ff",
    "source_bytes": 14715,
-   "new_sha256": "357ec61628f1044440a4a981dc043af93dbe4c1b86c201e7d7cfbe19bb07a6c4",
-   "new_bytes": 22346
+   "new_sha256": "10f414ca1e4f5870f587b97a8db18c4b298e1d88fde8d909cc5a2ea1f7ed03c0",
+   "new_bytes": 20841
   },
   {
    "rel": "item/dart_hit.ogg",
@@ -3256,8 +3256,8 @@
    ],
    "source_sha256": "1a28ac24cad31453ee13544d12023fc59b0de4dc73452f4c8068212a06bc523e",
    "source_bytes": 11504,
-   "new_sha256": "a35e7ca710e06cd9af2f696d4165033519b40a5d68fb95798380e4358ef7395d",
-   "new_bytes": 8056
+   "new_sha256": "54e275c3aa965738a2d51a9b0c1b1415a4eb6b1af6f5f6a48525a0a6733c429f",
+   "new_bytes": 8405
   },
   {
    "rel": "item/inoculator_fire.ogg",
@@ -3268,8 +3268,8 @@
    ],
    "source_sha256": "042b258ca33eadee5c02b0d528e431a33679c28d2a1c1ffbeec561ecba439f96",
    "source_bytes": 10490,
-   "new_sha256": "8a67aff15f2a2a1f70b597da54ae48f15231770036a9fc9afdfc9e3a2bfa3553",
-   "new_bytes": 8717
+   "new_sha256": "1dbb8c25974b2f31c81af5aad9157f8d88d73801bbbece2aefba292b0a2186dc",
+   "new_bytes": 7410
   },
   {
    "rel": "item/purification_vial_break_01.ogg",
@@ -3280,8 +3280,8 @@
    ],
    "source_sha256": "fdb3d4bbfa7e9d0ef7b5b235049dc57eeceb687104d96a20a5d215ebf139d955",
    "source_bytes": 14939,
-   "new_sha256": "ddac0ba839c42307ca874c81c6a25054c21c38acf225566f08f9e20ab55277bf",
-   "new_bytes": 9605
+   "new_sha256": "3f5b9b7711bbb8d25a32709e93bace325748b5170b3c00c4171257d24de5bd27",
+   "new_bytes": 13172
   },
   {
    "rel": "item/purifier_ignite.ogg",
@@ -3292,8 +3292,8 @@
    ],
    "source_sha256": "93f47f77f888bb28280c6e854d644fe447646a6cb2eed06b144312db2adae7d0",
    "source_bytes": 19819,
-   "new_sha256": "4dbbf7a2815eeced3579916654281395780642f22dc7f6f3e1c5b53574e0c241",
-   "new_bytes": 12566
+   "new_sha256": "1be1fba61c3b305ea86473c74e3694db12a1add133f013ef4d960598b6d32d12",
+   "new_bytes": 15101
   },
   {
    "rel": "item/purifier_lamp_ignite_01.ogg",
@@ -3304,8 +3304,8 @@
    ],
    "source_sha256": "ccb0a123d0fbc24b14d912f3dcb613fa94cbaf7cc52c574afbd2a1f363edcf17",
    "source_bytes": 25511,
-   "new_sha256": "65c19b9f7cff8e6bdc045a58692d9ad45c26170eabcb362ac126e39ae413b6c8",
-   "new_bytes": 16542
+   "new_sha256": "8988e01a2fce59b5d44cba3763501ffa6ce483d7ecd99b0fc413734bf4245ece",
+   "new_bytes": 20600
   },
   {
    "rel": "item/purifier_loop.ogg",
@@ -3316,8 +3316,8 @@
    ],
    "source_sha256": "5e22b5c0957ed7b7abd41759cb70d69692c4eee537ab56b1bceecd12cd06adb4",
    "source_bytes": 78472,
-   "new_sha256": "73904a7806cb4580d5a43631d1746fd32502e9edf3fca95e0e0ebdabdcffb458",
-   "new_bytes": 52536
+   "new_sha256": "9e3220960056b357e41d0ae8b05af62aadddeb26f4f28b40fadd80dfeb2861e1",
+   "new_bytes": 57927
   }
  ]
 }

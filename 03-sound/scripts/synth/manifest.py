@@ -91,7 +91,7 @@ def build_manifest():
     add("entity/pustule_grenade_impact_01.ogg", M.grenade_impact)
     add("entity/flamethrower_fire.ogg", E.flamethrower)
     # ── Улей: детали, распространение, стингеры
-    add("hive/detail_bubbles_01.ogg", E.bubbles_detail)
+    add("hive/detail_bubbles_01.ogg", E.tissue_crackle)   # имя слота задано sounds.json; содержимое — сухой треск ткани
     add("hive/detail_creak_01.ogg", E.creak)
     add("hive/detail_flow_01.ogg", E.flow)
     add("hive/detail_flow_02.ogg", E.flow)
@@ -134,7 +134,7 @@ def build_manifest():
         add("hive/%s.ogg" % name, E.ambient_bed, profile=name, loop=4.0)
     add("amb/hive_ambient_tonal_stinger.ogg", E.tonal_stinger)
     for i in (1, 2, 3):
-        add("amb/hive_pulse_%02d.ogg" % i, E.hive_pulse, v=i - 1, loop=1.0)
+        add("amb/hive_pulse_%02d.ogg" % i, E.hive_pulse, v=i - 1)   # не петля: один удар и затухающие отклики
     # ── заражённые мобы: 33 набора
     for mob in MOBS:
         for role in ("ambient", "attack", "hurt", "death"):

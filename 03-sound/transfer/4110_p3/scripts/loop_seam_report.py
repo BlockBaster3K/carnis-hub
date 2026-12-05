@@ -5,8 +5,9 @@
     PATH=/tmp/bin:$PATH PYTHONPATH=/tmp/pylibs python3 scripts/loop_seam_report.py \
         --old <банк Пакета 2> --new <банк Пакета 3> [--report reports/loop_seam.txt]
 
-Петли берутся из манифеста синтеза (`loop > 0`): девять фоновых петель по 120 с и три
-`hive_pulse` по 13 с. Для каждого файла и каждого банка:
+Петли берутся из манифеста синтеза (`loop > 0`): девять фоновых петель по 120 с.
+`hive_pulse_01..03` (13 с) петлями не являются (`stream: false` в `sounds.json`, план §11)
+и в отчёт не входят. Для каждого файла и каждого банка:
 
   * «щелчок» — RMS первой разности на стыке (последние K отсчётов + первые K) к RMS первой
     разности по всему файлу; 1,0 — стык не отличить от любого другого места;
@@ -39,8 +40,7 @@ try:
 except Exception:  # манифест синтеза недоступен — фиксированный список
     LOOPS = ["amb/hive_ambient_01.ogg", "amb/hive_ambient_02.ogg", "amb/hive_ambient_03.ogg",
              "amb/hive_ambient_close_01.ogg", "amb/hive_ambient_close_02.ogg",
-             "hive/amb_core.ogg", "hive/amb_deep.ogg", "hive/amb_surface.ogg", "hive/amb_threshold.ogg",
-             "amb/hive_pulse_01.ogg", "amb/hive_pulse_02.ogg", "amb/hive_pulse_03.ogg"]
+             "hive/amb_core.ogg", "hive/amb_deep.ogg", "hive/amb_surface.ogg", "hive/amb_threshold.ogg"]
 
 BANDS = [(30, 120), (400, 4000)]
 K = 4096
@@ -144,7 +144,7 @@ def main():
             say("  %4d–%-4d Гц  начало: %s" % (lo, hi, " ".join("%+5.1f" % v for v in ends[bi][0])))
             say("               конец:  %s" % " ".join("%+5.1f" % v for v in ends[bi][1]))
     say()
-    say("Сводка по девяти длинным петлям (без hive_pulse)")
+    say("Сводка по девяти длинным петлям")
     for name in ("старый", "новый"):
         rows = [r for r in res[name] if "hive_pulse" not in r[0]]
         say("  %s банк:" % name)
