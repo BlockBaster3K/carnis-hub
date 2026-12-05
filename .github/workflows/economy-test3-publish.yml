@@ -1,0 +1,47 @@
+name: Publish verified economy test 3
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/arena/183bee1c-carnis-hub'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 310ec07b3de5c8eb23bcaafb906992a1444468f3
+      - name: Verify source workflow and release do not conflict
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run view 47455110241 --json status,conclusion,headSha,headBranch,event \
+            | jq -e '.status == "completed" and .conclusion == "success" and .headSha == "310ec07b3de5c8eb23bcaafb906992a1444468f3" and .headBranch == "arena/183bee1c-carnis-hub" and .event == "push"' > /dev/null
+          if gh release view v4.11.0-economy-test.3 >/dev/null 2>&1 || git ls-remote --exit-code --tags origin refs/tags/v4.11.0-economy-test.3 >/dev/null 2>&1; then
+            echo '::error::Tag or release already exists; refusing to overwrite'
+            exit 1
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: carnis-economy-test
+          path: verified-artifact
+          github-token: ${{ github.token }}
+          run-id: 47455110241
+      - name: Verify artifact and publish prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd verified-artifact
+          test -s carnis-4.11.0-economy-test.3.jar
+          test -s SHA256SUMS.txt
+          test "$(wc -l < SHA256SUMS.txt)" -eq 1
+          grep -E '^[a-f0-9]{64}  carnis-4\.11\.0-economy-test\.3\.jar$' SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          unzip -p carnis-4.11.0-economy-test.3.jar META-INF/mods.toml | grep -F '4.11.0-economy-test.3'
+          gh release create v4.11.0-economy-test.3 carnis-4.11.0-economy-test.3.jar SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target 310ec07b3de5c8eb23bcaafb906992a1444468f3 --prerelease --latest=false \
+            --title 'Carnis 4.11.0 — экономика, тест 3' \
+            --notes-file "$GITHUB_WORKSPACE/01-coder/staging/economy-overhaul/TEST-RELEASE.md"
