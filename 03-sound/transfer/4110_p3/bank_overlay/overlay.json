@@ -1,0 +1,3323 @@
+{
+ "schema": "carnis.bank_overlay/1",
+ "package": "4110_p3",
+ "date": "2026-12-04",
+ "built_from": "банк project-4.11.0-p2.zip (Пакеты 0–2 поверх тега v4.11.0)",
+ "what": "Наложение Пакета 3 на банк релиза: все 276 файлов заменяются файлами нового синтеза там, где они лежат (sounds/ или sounds_380/). Мастера и baseline_master.json не меняются.",
+ "fail_closed": "apply_bank_overlay.py требует, чтобы sha256 заменяемого файла совпадал с source_sha256; иначе файл перечисляется в --accept-source (осознанное принятие чужого исходника).",
+ "masters": "нет: файлы собраны синтезом из PCM (первое поколение кодека); банк воспроизводится скриптами 03-sound/scripts/synth/ — full_build.sh даёт те же sha256",
+ "files": [
+  {
+   "rel": "amb/hive_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "c4e1d70612046beca0af5b78e4471a6dfd77e5b066b2487081289a09306f9b5f",
+   "source_bytes": 1002904,
+   "new_sha256": "187e03a3d22ea7b37cd90305ac2505fbc12f5e0514c0c3ce72290adf7373e30f",
+   "new_bytes": 1042011
+  },
+  {
+   "rel": "amb/hive_ambient_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "660d49ab2cc1e0fc3a58ffc0349b0bc88f5768680d817cded2771b8990bc8436",
+   "source_bytes": 934128,
+   "new_sha256": "e6d441c7384d8f3c7cf8f4032c7ad7035bcd9f8a516b9f1f80d54b6f2845cc88",
+   "new_bytes": 1014725
+  },
+  {
+   "rel": "amb/hive_ambient_03.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "97981e9b0051edf6d5a7bf46cdd9feda17bf2317bd54aa5c1cb541b70e76fc20",
+   "source_bytes": 1047249,
+   "new_sha256": "695671cce9e49e71b4c582636b1cf215bc11030e78f0054aa434b76b2905505d",
+   "new_bytes": 1044583
+  },
+  {
+   "rel": "amb/hive_ambient_close_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "9cb3e12e976c43534a35388f36e12747a0a6f97cb8f24a57d4da4e886acea199",
+   "source_bytes": 1072496,
+   "new_sha256": "6818e24f372dd264820fe98266635ffff9dc74d7ff8bb1b2cdc82e6e344fa7ca",
+   "new_bytes": 1042066
+  },
+  {
+   "rel": "amb/hive_ambient_close_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "070203056551c13d53bf50e3c4e1d9b1ca880ab86335a023dac4f8aa83434ea6",
+   "source_bytes": 1033483,
+   "new_sha256": "df22094426d6ccb806cadcd2581f6a9b121e7bd9cf4bde890e8e1c1554e05eb8",
+   "new_bytes": 1050803
+  },
+  {
+   "rel": "amb/hive_ambient_tonal_stinger.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "65d7fc70bee6a13c257121a8e433e959aeca0dd4850356c400607292b9fa4710",
+   "source_bytes": 79413,
+   "new_sha256": "d700f6a0f9aaa7c3e30642815c6302f5184aa96a62a2bdc5bf8c4652d8fffcf1",
+   "new_bytes": 86930
+  },
+  {
+   "rel": "amb/hive_pulse_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "e80beb73317ae7afb69460893d5607c16e905c632a4dc7e04e8f5f7919e5749e",
+   "source_bytes": 98999,
+   "new_sha256": "4a71ccbcfd91266db987461ea03588cb8e2f7be1ea719956b5f6008f927f9984",
+   "new_bytes": 86724
+  },
+  {
+   "rel": "amb/hive_pulse_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "6c3461d073fbfc76765928e72427047095b8b7e4ded4c3d83a79ed3ce6f5e927",
+   "source_bytes": 98907,
+   "new_sha256": "cd6963ad986bbdb8d1f5487d455ebdcd0b1d38e2f0deadb119e7bc24a1c2ad95",
+   "new_bytes": 88587
+  },
+  {
+   "rel": "amb/hive_pulse_03.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "15e95b647bff35cad1f14a3f7b791f9543208e4155b098bbdff64bb9f45e75d4",
+   "source_bytes": 98576,
+   "new_sha256": "5b836e2ec11e416deb8176a5648b9eb4a71b0c19faa6070a690c8ad4cdf04e41",
+   "new_bytes": 87131
+  },
+  {
+   "rel": "block/bone_deflect.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "3a2c855d6736e7535278ee83bd7c1244c3c92a720e45a923795791ac82dcdd7c",
+   "source_bytes": 10767,
+   "new_sha256": "723b958897ea47bfc7efba9e15b0396d81a947da38847504cc90a40464a442cc",
+   "new_bytes": 8395
+  },
+  {
+   "rel": "block/creeper_rupture.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "16af1ff0477a9907756ab27e30f01b8e08bfa772f16fbe6286619ab1829589c1",
+   "source_bytes": 16898,
+   "new_sha256": "46e2a9a77e41146e7403244d89202f1368123f122c82050bee640596e9463b22",
+   "new_bytes": 12716
+  },
+  {
+   "rel": "block/digestor_churn.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "7bc0ebe9bdeb46d1bd2c606a0ed7074059a37e960876622a3cb392476b50a10b",
+   "source_bytes": 31410,
+   "new_sha256": "ae66db3fdea5bbfe5ffdb10cdedf287175f6d532ab11ff4aba2211eba7d25d8d",
+   "new_bytes": 24062
+  },
+  {
+   "rel": "block/heart_pulse.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "17f42e3076ee1d0bc8212ea4d817d43ac3e78ebbee8d6c7544e87b4832f7e905",
+   "source_bytes": 10926,
+   "new_sha256": "34617294222d0660d51d49060d00c496dec927a414bd780519f79c8808c0ee98",
+   "new_bytes": 7721
+  },
+  {
+   "rel": "block/heartbeat_loop.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "39de4db0d9938af9dba8b1f6b637988003410dd7daf85b17df8284c49a513079",
+   "source_bytes": 19819,
+   "new_sha256": "238697632484367b966e2dc5c41592961704b2e376bcd696520531ceb6f8efb1",
+   "new_bytes": 14489
+  },
+  {
+   "rel": "block/hive_alarm.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "7e0f10297b72278cd35aadeaa9b4e211d2e0b46783360897b46a8af13943e5ac",
+   "source_bytes": 28916,
+   "new_sha256": "0afa094c4eb6e54fe62e2c7de9ed193141b185826309e9210e114f18945b78ef",
+   "new_bytes": 27851
+  },
+  {
+   "rel": "block/hive_block_break_01_tear.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "51a6f4ca99249babf11f71d2e7d0ce43925b7af5551838b5ee731791a64f361b",
+   "source_bytes": 9627,
+   "new_sha256": "0ba7d9f78b16f74e1b4e1d020759f384470fc13f9734ba0f7994e87ac828f824",
+   "new_bytes": 11794
+  },
+  {
+   "rel": "block/hive_block_break_02_pop.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "da762cf13969818f721b850d073110f6ca4243d40df516d409c10547034870b2",
+   "source_bytes": 10195,
+   "new_sha256": "5d51005f6ed56729ed621bfb65e60d17f817850695b432050f74aa7d6d4d1a04",
+   "new_bytes": 8770
+  },
+  {
+   "rel": "block/hive_block_break_03_crunch.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "f9263825841c8a9ee30880772046dc459f79144b9d77e30569c1bdec0d347e11",
+   "source_bytes": 11257,
+   "new_sha256": "f451e146682340c1066590f69618ba0a4e667e1ce5a92061bd456f1d9c564aa3",
+   "new_bytes": 12046
+  },
+  {
+   "rel": "block/hive_block_place_01_soft.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "a37addb4841b758c92939b862d8903a9a4b32acb562bb08c3f895f5d6bd8e891",
+   "source_bytes": 5965,
+   "new_sha256": "70d915fdfc5edd0dfea34009f80ff8e38e4bdfad7444075f2b32a1447559f41d",
+   "new_bytes": 6497
+  },
+  {
+   "rel": "block/hive_block_place_02_dense.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "48f9cd109a5d48c04fffc9f5d9b61b1584aef46e46bd8838b385cf94f9d8e8eb",
+   "source_bytes": 5667,
+   "new_sha256": "2d339caf615ede9c0d89ab55e9f0e6d3a139858badb6f78e7b567beedda9921d",
+   "new_bytes": 7266
+  },
+  {
+   "rel": "block/hive_block_place_03_wet.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "ce9cb1d24c9875c8291041c4d6edd59ac31c951022305bb7e832bb9dd83dee98",
+   "source_bytes": 5723,
+   "new_sha256": "2ceb39f2501032093b215d79a102e029fa6a78086957faeed0edf68a5a19676f",
+   "new_bytes": 6242
+  },
+  {
+   "rel": "block/hive_eye_screech.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "366ff41eaa649f19a9a7f3f0d44327371722128b55fb755532cb3785c680d163",
+   "source_bytes": 33697,
+   "new_sha256": "9e62c1aed9a86bf9417029df34304730cf9a6a3a23c01ae8905c51ac4b8c984b",
+   "new_bytes": 26364
+  },
+  {
+   "rel": "block/hive_heartbeat.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "8a37aac4909ab7d6f4de3fa8a50c2ba985a5624bea3ac10f944f70b01d17c5e3",
+   "source_bytes": 40156,
+   "new_sha256": "3624c4e6ca2774a24d6879da26a1257b29cac36835ea8a10627cfdc339200fbf",
+   "new_bytes": 24678
+  },
+  {
+   "rel": "block/hive_membrane_place_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "3e90c5dbc2194df6c524d2b2cd3b9416ddb74ada5c25db2a5fc93a986048da4d",
+   "source_bytes": 10556,
+   "new_sha256": "ce12f550a2a3cf87a5945ddeab3388c5b07940d770dfa491eaa697afc24b0e0c",
+   "new_bytes": 7777
+  },
+  {
+   "rel": "block/hive_membrane_step_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "527c3ef946cc5d1b64069ad8de03293d6e866e9c82d805ea486d2715875d6e93",
+   "source_bytes": 12458,
+   "new_sha256": "f92ad10a4bcc879d71f4864d4a12b47ac98b645b4ccb05682d4bdee30ca80567",
+   "new_bytes": 8250
+  },
+  {
+   "rel": "block/pustule_burst.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "5755dadccf10d1485d4443a335e6addcdb1cca797963b7c66ebbd0cd44e5a006",
+   "source_bytes": 16297,
+   "new_sha256": "558a9ca8ad970db6bc28362b4fe22dfe3a99fb97204abc5c864cc0ae6785b4c5",
+   "new_bytes": 11572
+  },
+  {
+   "rel": "block/synapse_node_pulse_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "54f8caf82e2052fd7dc77efdbb0c0a7670d191c528709a072afe34e96078bda3",
+   "source_bytes": 27195,
+   "new_sha256": "55d7939eee7e8a81cf18e6f7c95d2cc2a2225eabee8c9af0f7083c4436bad1c6",
+   "new_bytes": 11316
+  },
+  {
+   "rel": "block/synapse_rupture.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "6e0ca3b333f5bf1e373f906a9c49ed00796d254a0e9d71eb14b7152d45905a43",
+   "source_bytes": 16192,
+   "new_sha256": "370ffce8e761b3f60c4d92b9712efa415660f477cbd68142dc6a828054b6620f",
+   "new_bytes": 11533
+  },
+  {
+   "rel": "block/synapse_shock.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "e9d8d862c8ac69b8989bcdbf036662890e128913d924f6e92a7dd6384346627c",
+   "source_bytes": 13424,
+   "new_sha256": "4f92cd2ec0ad4ff4608a2b9372a6e88909a90d1297010e08588ba5e19a46464e",
+   "new_bytes": 12250
+  },
+  {
+   "rel": "combat/bone_scythe_hit_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "b0f6504a97bf8739cd972c16d245665795a24ab4ab71ed3253de49694c411722",
+   "source_bytes": 7458,
+   "new_sha256": "23b086a0d5a88673ab604e5eef7ea2e0322a14e0d5aad9cdab099d6c1faa8438",
+   "new_bytes": 7188
+  },
+  {
+   "rel": "combat/bone_scythe_swing_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "11cbb014d7dfb63b723c50183924f0251e2f8a1b355805f38589b180630f28fa",
+   "source_bytes": 11167,
+   "new_sha256": "950d95df9ebe95300e83d09d0ffed31017443364a3ada214bb9cafaf5b768280",
+   "new_bytes": 8245
+  },
+  {
+   "rel": "combat/combat_deflect_01_chitin.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "75c770dcc9670ea135a1182deebb45a3322ea0eea8e23ad01042b31ff586dad4",
+   "source_bytes": 7695,
+   "new_sha256": "c13558e5ca9d74b2aa73100b65470796b0dc3816d40fbc8f52b051fd22589e28",
+   "new_bytes": 7192
+  },
+  {
+   "rel": "combat/combat_deflect_02_bone.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "2849483f39eff12602b9a104268b75f98bd714415de56e5c10eae45de01206ad",
+   "source_bytes": 6728,
+   "new_sha256": "695c91370149ecff114afdd4d64564c56255b8813c5a7be2c38eebe651fad444",
+   "new_bytes": 9188
+  },
+  {
+   "rel": "combat/combat_deflect_03_metal.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "7cec24040f4207895c93c25b341207c1e500cb71ad23670a81dfab3a089d8bb2",
+   "source_bytes": 5841,
+   "new_sha256": "743bc638c721ee1435ce4a5e0993c20edbfdd7ace6415e1347976c062f6b558b",
+   "new_bytes": 7128
+  },
+  {
+   "rel": "combat/combat_deflect_04_glance.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "1b5e5ce5b286e3d003c6e85704be192e2e6c10f15a52e1ba140cdf02c6da69ba",
+   "source_bytes": 9767,
+   "new_sha256": "4313883e3d8a2aaef99abc584ef932eb6f1a8150bc6171617c17575113e92be4",
+   "new_bytes": 9003
+  },
+  {
+   "rel": "combat/combat_deflect_05_parry.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "1411a91edae30ff2961aa4a4b749b30d68e7cf3fcb167ad6ddc09d6614e34238",
+   "source_bytes": 7248,
+   "new_sha256": "e4adf50f4f32a80d34cb5388c0e106476e1670554642069ccf07f523cbc6379f",
+   "new_bytes": 7937
+  },
+  {
+   "rel": "combat/combat_flesh_hit_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "f66b4db4b85f6b0aaa674ab1f8445b2ba00dca1e461e079c2b19522f3b6e45b1",
+   "source_bytes": 10004,
+   "new_sha256": "170c93d7a651e62b44c72aa7873bcf8933dc10984a50e5fc495e610637a8dc8f",
+   "new_bytes": 9610
+  },
+  {
+   "rel": "combat/combat_flesh_hit_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "b76ff6ed517ec8d5feab484f8a5c5bbae22127fbd504007dd0742446bff02ebe",
+   "source_bytes": 21871,
+   "new_sha256": "2b3634cdffc62094d97f65295a1e5cf3f929fe8bd38a5d9c0e3657c53e4c640d",
+   "new_bytes": 11755
+  },
+  {
+   "rel": "combat/combat_flesh_hit_03.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "1c5a3c4020f56203ca1c3aa1ea6cc0835b02a03f65538595894a44c93c13193e",
+   "source_bytes": 15902,
+   "new_sha256": "d3e02c1c6cb7227f306f46868c8d5348c1fd47c603bb49aeab8e2d139487c921",
+   "new_bytes": 8614
+  },
+  {
+   "rel": "combat/combat_flesh_hit_deep_01_axe.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "2e47e17513e0f7c23fbf411e146e34c39e0a0ebe62f9198d978f9964ce793f54",
+   "source_bytes": 15049,
+   "new_sha256": "4a7fa69a6de65868453ef54dce894bb37fa1ccdd85dc0ed94a9741bdb4ea4875",
+   "new_bytes": 15097
+  },
+  {
+   "rel": "combat/combat_flesh_hit_deep_02_crit.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "13e239e80d1fa0323d5e4f8018dac2dd2d392c2720951dbcf43b55eb644ead72",
+   "source_bytes": 9769,
+   "new_sha256": "84fae3d0869156e10e90fca6da0d19cd898b12cd2f39305f8d5721d64a840106",
+   "new_bytes": 12114
+  },
+  {
+   "rel": "combat/combat_flesh_hit_deep_03_blast.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "daa12edff0900c07147c7db5846b77d215cdfcd64c9dd28f995e13572e80b5f9",
+   "source_bytes": 11860,
+   "new_sha256": "93bd26b40ba5ca5048c8bb75f3e4648f6c2b4d3ec8f1743afb848339b1044797",
+   "new_bytes": 16061
+  },
+  {
+   "rel": "combat/combat_stab_01_bone.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "d12092c20f12936e1ff262b20724b4f9188697d98d6a2138eaba11bec7380438",
+   "source_bytes": 7393,
+   "new_sha256": "4ba3111deaba7f36672962a8b849d8c62f83993b2b2e74fa1de8ad6c02ea9dcb",
+   "new_bytes": 6438
+  },
+  {
+   "rel": "combat/combat_stab_02_chitin.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "9ceb0c0e8af8f8451ded2f20f11c97bd39ca90cde6d43c23aaff71b3cf8eb7fd",
+   "source_bytes": 6819,
+   "new_sha256": "eea273502cea7ed6840810323a55f12185b7acdc5f302fde6ef7174bb44e8d4e",
+   "new_bytes": 6303
+  },
+  {
+   "rel": "combat/combat_stab_03_shield.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "a6af60ab3fa217c6be8b0b9078ebf2904d858e57f00552c52dc1e74df23aaa6a",
+   "source_bytes": 7199,
+   "new_sha256": "5f33781be87fe215014a1fd6a280cfc89b3cd8e31cb60658c34f8317ebd909df",
+   "new_bytes": 6243
+  },
+  {
+   "rel": "combat/dismember_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "3941104e74d20860ba9cb5b40ca5d49c330472486d9aba74a6ff15e8118bba46",
+   "source_bytes": 29263,
+   "new_sha256": "fde967c16cfd605aac780c2203f382e243fe0e70b89c60d92ca9ece466f8de5d",
+   "new_bytes": 18427
+  },
+  {
+   "rel": "combat/dismember_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "daf892e18cad559adb5d3edd506b25ba7195727936bdc930574c3e775a61a2f5",
+   "source_bytes": 14863,
+   "new_sha256": "207ee0036bad53efb3aa4b488b3653c512c3d934d07d3ff527ad73b7f3a31b1d",
+   "new_bytes": 14872
+  },
+  {
+   "rel": "combat/dismember_03.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "12aa3811c8d48bdb159b86b2ad8daf332d70d84d2d256b71f7548136b40292dd",
+   "source_bytes": 16638,
+   "new_sha256": "7a2192f3948ed683e279563cca771908f37cd01afcaf28d4dc07d5e81d6b7cb7",
+   "new_bytes": 19546
+  },
+  {
+   "rel": "combat/dismember_04.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "d31c746dd5bfc63aab569efa112a18a8044eecdc6a4747a081eeb39bb2a0ad73",
+   "source_bytes": 12415,
+   "new_sha256": "e6dd878807cbefeaf172975a4ebc63c4894cfb2b8dfc9b07ed33e1347507c96f",
+   "new_bytes": 15338
+  },
+  {
+   "rel": "combat/dismember_05.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "6a25ee4c6e448d7458032f4aa8ec791fcbd8c884c86f8bc02ac4347125563114",
+   "source_bytes": 16827,
+   "new_sha256": "dd174d0a5ef26e96a42b8b0cf4040553620e3539d6ed28663a9b25f374f1c666",
+   "new_bytes": 17871
+  },
+  {
+   "rel": "combat/ossified_scythe_hit_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "19ca388a9e46a3478ec71ee2b5f19968177ffdcd6784a46279e45a728b01de05",
+   "source_bytes": 13163,
+   "new_sha256": "4e5d4ffbdefe2c9f936a47c582db6d6b38246a96f3e7a0b4dd253b98c68464c8",
+   "new_bytes": 9577
+  },
+  {
+   "rel": "combat/ossified_scythe_swing_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "8c21c1730568dd2aefba6e5608e70bb0862146bb051c9130e6ab94e231003c6d",
+   "source_bytes": 16267,
+   "new_sha256": "78ee5ce965c7cf139257cb9c94edec6fdf135082eae4f469dbc2812ebb8b0995",
+   "new_bytes": 10291
+  },
+  {
+   "rel": "entity/acid_splash.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "419d5d8a26159d45a1ff3cbb3739e2c656ebfaee7a40ad60e21d99d63876fe73",
+   "source_bytes": 17264,
+   "new_sha256": "f01ec4a4544c77af231af1b7138ff4f6cd1ecaa2c2e648eb9da08e3af694b190",
+   "new_bytes": 13142
+  },
+  {
+   "rel": "entity/amalgamation_fuse.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "726bf7d58d99c32557e8fe68a13118c36aadac86dbe16bd14c487caafd892c15",
+   "source_bytes": 33321,
+   "new_sha256": "ae84c3b0b57e6a02a8825440f088ae13c5d993885db284e8338ef6d7fab8da5b",
+   "new_bytes": 26278
+  },
+  {
+   "rel": "entity/flamethrower_fire.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "9f316fedf2669b81ba85b03a5851832bdd479fe03d7c1d96168bf60d520b795e",
+   "source_bytes": 28326,
+   "new_sha256": "0fe7e183cf905d7144ba5a54b90051885c6fe7c8c6413e032f905c83118181b3",
+   "new_bytes": 24637
+  },
+  {
+   "rel": "entity/flesh_amalgam_ambient.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "ad970c15bf49799b82a83508f965f187584d098cb6a0339087a75941799c4dfe",
+   "source_bytes": 32407,
+   "new_sha256": "b4e5d266510e09ec6bfd8bd86a24b647a24a60557f7d9802a8077a364dabd854",
+   "new_bytes": 30867
+  },
+  {
+   "rel": "entity/flesh_amalgam_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "6914c55412f94186ffe3f4db607dd56040c8fa685b20d2ef9127ccc07783d95c",
+   "source_bytes": 43857,
+   "new_sha256": "6be745e784630e9e3cdfcc174dc30e3848c407ea6e2e42ac783a2c3af09be8a2",
+   "new_bytes": 34748
+  },
+  {
+   "rel": "entity/flesh_amalgam_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "1db99a63e9756a9d946ecd83932c0bb8105ffadb7a88766daf65522d18fcdb3f",
+   "source_bytes": 23888,
+   "new_sha256": "39228031b596e0954cddc75b60bd621a75e7846f500f13876ae67f7234de1702",
+   "new_bytes": 20574
+  },
+  {
+   "rel": "entity/flesh_amalgam_roar_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "de813795fa70e51216c5c2d598d3788942f4f5cd449d22587944d36e5eff9931",
+   "source_bytes": 31238,
+   "new_sha256": "c6b7004cfc0adba087f206f486d2b17df26007901fd00b212b557a22885ba15e",
+   "new_bytes": 29506
+  },
+  {
+   "rel": "entity/flesh_amalgam_roar_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "ec6a005deca646cdf2c91edde1859dc360cadb41fed9838e1a9137559f2d14e7",
+   "source_bytes": 19726,
+   "new_sha256": "877f2883ba6e70ba47b9590e7cc5421767213ae0ba37ea3480c8ee2fc7cee057",
+   "new_bytes": 18720
+  },
+  {
+   "rel": "entity/flesh_amalgam_smash_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "80c36d999c0537e426eafd14769035afe80695f8f46aa79d088c7c0c0442fa51",
+   "source_bytes": 24183,
+   "new_sha256": "e9e94ba4e193a1371a2f537ba27350d519e3e188ad25a27fdb3dbaafadd711c5",
+   "new_bytes": 24690
+  },
+  {
+   "rel": "entity/flesh_amalgam_smash_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "6337a2b9d65dc65bd291c09c81a818bb092a9451af47bbc66e83475bbb433d7d",
+   "source_bytes": 23817,
+   "new_sha256": "bdb2ffaf3d9fb7874134749758e39d417fd9f97275315f004ac8898bba0537bb",
+   "new_bytes": 22306
+  },
+  {
+   "rel": "entity/flesh_amalgam_step_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "8b6d49ffd4976efb05a81d7f3ae84ffb76595cde07895c82ea19fe8bcb890936",
+   "source_bytes": 20741,
+   "new_sha256": "87c620b6125651d6eb596b5b767d320d5e41cc65163eeb9ca7d2df55d84896d6",
+   "new_bytes": 14124
+  },
+  {
+   "rel": "entity/flesh_amalgam_step_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "7903baed3e9ddaf8baf9b206122028c261e549e02a74b3f8734c379bcac95cd7",
+   "source_bytes": 15204,
+   "new_sha256": "73092c326101e50ba556b4af9170ffdb43503b20e69c48a2ed1335ba7671aaba",
+   "new_bytes": 11155
+  },
+  {
+   "rel": "entity/incubation_cyst_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "01895f4a9f0748bc0633adeb289c290a0355a109626ca1edcf4679f8178f2d55",
+   "source_bytes": 32376,
+   "new_sha256": "14da36c2bc0d07d7d51e8fdc362337b59dd8b203f8dfff14e6382e6b51b2bce0",
+   "new_bytes": 26450
+  },
+  {
+   "rel": "entity/incubation_cyst_rupture_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "fba0f3367c2c76bbcf0a458f16525aaa62d31764359ea8fdc6e4fec889157a26",
+   "source_bytes": 16955,
+   "new_sha256": "b63f1ee86cc98047d04eea8e07b24d159026947bed2180d538e3271e270999e3",
+   "new_bytes": 11994
+  },
+  {
+   "rel": "entity/infected_blaze_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "91eabc7b21aeb8a7ff5d10d8250e985ae485e294339342e34b30edff5ae3d085",
+   "source_bytes": 62032,
+   "new_sha256": "d5324b9cc36f022284a0a3d00c3a8a9a0a572cf3641218cedd65b77426eecc21",
+   "new_bytes": 35766
+  },
+  {
+   "rel": "entity/infected_blaze_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "943d479f1e47cca4be24bef7b3f99f7a670cc0887849df76cf4b71206ef16b8e",
+   "source_bytes": 19489,
+   "new_sha256": "69997a596c90c6b7b7183d67b48e3d2fa130de1f7ebcf395b7cafa4b82bba762",
+   "new_bytes": 12435
+  },
+  {
+   "rel": "entity/infected_blaze_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "e1d0fc63a9e4721ec9425b23ff86ac881a10bfb0aaf953a0a96ebc32ce93c2c8",
+   "source_bytes": 33574,
+   "new_sha256": "b7bd41551b703cc52d5a614aa42ced06ac1cc0bd0c1baa2e2c9c921ab643ef7f",
+   "new_bytes": 19780
+  },
+  {
+   "rel": "entity/infected_blaze_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "609f7893d125d2bd2a17ab798222dee6f0f679e491a9fbb7fa7594c4c63a05ac",
+   "source_bytes": 13333,
+   "new_sha256": "7b40f39bff67950a7df83c3d43e3db867040e9ea8c84385f7a80a3b5e6d64676",
+   "new_bytes": 8933
+  },
+  {
+   "rel": "entity/infected_bogged_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "22efe2478ebadc758a38440bc68702be3cd33b73475456c0261a62935c6584c7",
+   "source_bytes": 57457,
+   "new_sha256": "31376b6482276805a38a1dbf15502eee51482cec3ebabe49e8ba68b1ccf95581",
+   "new_bytes": 31514
+  },
+  {
+   "rel": "entity/infected_bogged_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "610d9ce2c1beafb381658e6bdee63b5d7ef32d69c79c02a9cfac7072802e956e",
+   "source_bytes": 23129,
+   "new_sha256": "1e2c70138c43d897fa0a90f394765d3c140dddabd5e20b13313419560f84e3f6",
+   "new_bytes": 12489
+  },
+  {
+   "rel": "entity/infected_bogged_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "5dc6c4d2c7855d640cde9588882ab48f9fdb17036e50b8be153dd7268f919434",
+   "source_bytes": 42839,
+   "new_sha256": "56573072146bcc033d3bcf17f8ea9805299be1a2c377994e43b997973db94b98",
+   "new_bytes": 23319
+  },
+  {
+   "rel": "entity/infected_bogged_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "cb0f4b35f34d355bb1f97afc9b03d1f0794d8a4a060520d57b7c78eaa926dd4f",
+   "source_bytes": 14808,
+   "new_sha256": "3a6265980f6c2bc4786b51b1a5f11cc6aff3129c30b416442518cdac78d28c4a",
+   "new_bytes": 8399
+  },
+  {
+   "rel": "entity/infected_breeze_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "9a499b31a3f8b4c3fd8bcf5375feb4342356a8dd613ce07120939d28061c07ee",
+   "source_bytes": 59449,
+   "new_sha256": "7a15079d43088717d32c2a1d191e39ca4850191acddaa195b51cc24e2856314c",
+   "new_bytes": 34245
+  },
+  {
+   "rel": "entity/infected_breeze_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "e7ad5b2647c62532395543e146201460e0e9e084c399a40ce38a0bc728436d96",
+   "source_bytes": 19280,
+   "new_sha256": "8cc546ba65e411012a57345e79661dee275d339fe7d777a1d0cb106c196d4917",
+   "new_bytes": 12528
+  },
+  {
+   "rel": "entity/infected_breeze_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "d1bec4dc10e471b54096ab357a4a96f044005304bb59d75ec5b793951ed1f3c5",
+   "source_bytes": 41352,
+   "new_sha256": "7ccf94f415f10b408aeea284239aa4ab4edeca48532a5639552035b5faa1f1de",
+   "new_bytes": 24644
+  },
+  {
+   "rel": "entity/infected_breeze_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "a9ddee90ba485e32b872818fed1450a2b9dd4ea63f5907df6cc794eeb74a5a3b",
+   "source_bytes": 12289,
+   "new_sha256": "7cf0aee63bed5dcd85335a54d80bf5e9ef270abbcfbf7afb508648eeecd713cb",
+   "new_bytes": 8224
+  },
+  {
+   "rel": "entity/infected_cave_spider_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "961da3ba645c509e560e7df1f0a94a3cf5c4ecb6bd87198f9c33495b331b4d6e",
+   "source_bytes": 61938,
+   "new_sha256": "6f8b71b4169700a430e70887a76285d00d925533c35fd06e326e4a0cb08f03e7",
+   "new_bytes": 37703
+  },
+  {
+   "rel": "entity/infected_cave_spider_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "d7fecbd27b3fdb292bc142faf76b3e2d7b182190e39056e8ab698f1da2dc6541",
+   "source_bytes": 17435,
+   "new_sha256": "dc0f210bda06618f6d5db851350ff75e22eb20500ce2bdb66f8032f631d92acb",
+   "new_bytes": 11686
+  },
+  {
+   "rel": "entity/infected_cave_spider_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "bb4bff009beb1087b4ebd8503e2567779774292679f5a3fdc89afd6d81baecca",
+   "source_bytes": 33768,
+   "new_sha256": "2f1a487c2a12a53f5476e7355e98b790e6b6895eaee8ceaafb43e91a7ed65ed6",
+   "new_bytes": 20757
+  },
+  {
+   "rel": "entity/infected_cave_spider_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "93b338cf3d19dfa63f40ffbe997b078f4befab98cf24b8d8395c469dce3a0cce",
+   "source_bytes": 13158,
+   "new_sha256": "70203e6a7b942c6e3d7f667cb55b4cdabc729af96849d6590c995694219d143d",
+   "new_bytes": 9208
+  },
+  {
+   "rel": "entity/infected_creaking_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "5177fca09caa07a72557c84669b243687d98b631afd4c8304294e75f5d371d23",
+   "source_bytes": 55370,
+   "new_sha256": "b5bb50e2eafa825aee35c77b41229e95c4bd0c518bfdafde29aec716fa48cfb1",
+   "new_bytes": 47431
+  },
+  {
+   "rel": "entity/infected_creaking_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "440d311cbbc1a45dbddb27d72fc40926dea80ca2dd0d09b89458f27be71eed7f",
+   "source_bytes": 15734,
+   "new_sha256": "e479c809d01e0fc03087750f371e8927aecee76837e0ec7e4c575a79df94a200",
+   "new_bytes": 13440
+  },
+  {
+   "rel": "entity/infected_creaking_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "70c0d912d8beacaee85ba4eaaef447272d3a8a600007afbce167fb7e4d3fd5c0",
+   "source_bytes": 32083,
+   "new_sha256": "99fe3837fbeb1fac5e8b965bb74855f088fb9be6f59825c97a6ba9ab30126f56",
+   "new_bytes": 27417
+  },
+  {
+   "rel": "entity/infected_creaking_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "275344ac294fc1af216c808794abff7972a427e221302059eb3c2c23237d28f8",
+   "source_bytes": 13761,
+   "new_sha256": "1b6440f28c8b2ccb7eab7885ac8a031547435f914fd52936ab9ef78c4f9b9cdd",
+   "new_bytes": 12089
+  },
+  {
+   "rel": "entity/infected_drowned_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "bc7ce17269ffdda65dcbec07145c1f0560c2a2d5bddac202388eeaa59759a8a0",
+   "source_bytes": 53004,
+   "new_sha256": "b54ffdf0e7244cd9abeac7b52eac550842dc0ad85aa8ac278ad21e8c9e5b1d04",
+   "new_bytes": 40207
+  },
+  {
+   "rel": "entity/infected_drowned_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "732f80b7ca87b3142e968e6163bc627553e04d67e2e58d6960f49eba1b0471c8",
+   "source_bytes": 18735,
+   "new_sha256": "279fa54289d4cbaa155bf47594ff28eecec56f0da9a26f272b9f4ec7c282d347",
+   "new_bytes": 12353
+  },
+  {
+   "rel": "entity/infected_drowned_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "f4306d76d077745d6e6591d7d06a12a49d22c80118d4b10c9e37b30c305b1ed8",
+   "source_bytes": 41591,
+   "new_sha256": "ab9497dfbd21e3e4f8d8b7218a331dd98a00eb4d78141851ff72de95a28ef15d",
+   "new_bytes": 28993
+  },
+  {
+   "rel": "entity/infected_drowned_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "ee08b2630e7930835837bb0a66507729849d3247f0fff0435c12d0882b265d2e",
+   "source_bytes": 14912,
+   "new_sha256": "6174e6cffbbcae47a89a7b09e85e88f454a2d3de571a0fe907974403fc567a99",
+   "new_bytes": 9299
+  },
+  {
+   "rel": "entity/infected_elder_guardian_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "267a5844e7dc25c5ff90553614df0cc2554ee9b035a9f3bcc63eb23fc94748ed",
+   "source_bytes": 55912,
+   "new_sha256": "607007c589b4d9b2d849ad921981cabceaf73ae56bea593fc2f17a8e4dcc1640",
+   "new_bytes": 42593
+  },
+  {
+   "rel": "entity/infected_elder_guardian_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "d2cf8d2f8e34c41dbecd8f41137f3720dc98e720e2ff242ea5017994502a4288",
+   "source_bytes": 21491,
+   "new_sha256": "752b9bc656f8a51bab7d89e569956e7feab833f7657ef1ce22eb7c6a83273760",
+   "new_bytes": 17326
+  },
+  {
+   "rel": "entity/infected_elder_guardian_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "3b18ed9f191beabd68284ff333522063919f2e45b1c0cc9d8827ced7e349fa08",
+   "source_bytes": 34773,
+   "new_sha256": "538932a5d49267edf58baeb327561d6c9e60d776320d91549688fe809c0ea26c",
+   "new_bytes": 25663
+  },
+  {
+   "rel": "entity/infected_elder_guardian_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "35458c3f04bf313a74035180b813194c4c43449f3bb5d32ce9971817fa620e2b",
+   "source_bytes": 16173,
+   "new_sha256": "0ca349a5362001abb6aecfe96c24a03e902530f063474a6a82c03a119b417e53",
+   "new_bytes": 11966
+  },
+  {
+   "rel": "entity/infected_enderman_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "1c57da2dcd98634df6569efa90c223bda1e65dd5a0bf89253b283e58fce86491",
+   "source_bytes": 60663,
+   "new_sha256": "643daa2c8f2323d361d748a06c729f3deb049e2bf10b665f353bdca668edd2b3",
+   "new_bytes": 35221
+  },
+  {
+   "rel": "entity/infected_enderman_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "a4e09e4597d7eef0b373acc691f1df51204dc735e30ba55fe55f9d4aa3b12a00",
+   "source_bytes": 17992,
+   "new_sha256": "a02924e94c015615b30f400652bd1157ffdf8d6582468180bb803c5f4e68f1ee",
+   "new_bytes": 11911
+  },
+  {
+   "rel": "entity/infected_enderman_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "8b3dc5d2aa0cbf261241b56bb926377db74ce26bacc2e4f01b19a41f65c8cfb2",
+   "source_bytes": 32673,
+   "new_sha256": "c1dac0fb7988777f102ba18daf5b3037e7b8d2acab7c37b97d37bc2ce89a5e81",
+   "new_bytes": 19451
+  },
+  {
+   "rel": "entity/infected_enderman_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "5cf865c710b81de8c6c9009d3def8daae7fff1a6a50081ce2f57eb3b38cc0096",
+   "source_bytes": 14354,
+   "new_sha256": "28b33a524523b7858b03d728c99de12eb9059b6fceeb87cf7605580aedcdcc13",
+   "new_bytes": 9353
+  },
+  {
+   "rel": "entity/infected_endermite_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "353ebe71f89bd01a536612c2dd75dd6704e537e6705e3f7bc39b4321fab80701",
+   "source_bytes": 52084,
+   "new_sha256": "a852340746a9cd8b4c5e4920bcbe6d7854f19cbb502c8e8271c98fd74cd546ad",
+   "new_bytes": 32099
+  },
+  {
+   "rel": "entity/infected_endermite_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "97df0daff10f3e11a6d1b0275c3458d0a174a8361969b1b0aa9e1794f4ab138e",
+   "source_bytes": 19408,
+   "new_sha256": "0ca27f53b6007d96020b83d8b3463cbe904822cc089f8d64d5abff0d11637f08",
+   "new_bytes": 13391
+  },
+  {
+   "rel": "entity/infected_endermite_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "f3e3a2785f4f104202c17bb47c333f57313703a696b72bd1c60b153e3efa700f",
+   "source_bytes": 32979,
+   "new_sha256": "6556345565da7a92d0bf999d6f1a2e343f919629c6528670fc9fb87bc5caddbc",
+   "new_bytes": 20050
+  },
+  {
+   "rel": "entity/infected_endermite_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "c86a983512422d4a642548576409b38445fff2fcfd9c1c0d5f66652cba7c7d39",
+   "source_bytes": 12015,
+   "new_sha256": "be2b9183fa371cdbcbd6b76e07820bb091790dbe9b904e164c015444a5f797b5",
+   "new_bytes": 8358
+  },
+  {
+   "rel": "entity/infected_evoker_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "0ee775cc5985ec7c62bfc44a9614872cfde2aa02a3464a4e116de664719a2fa2",
+   "source_bytes": 53595,
+   "new_sha256": "d2d36c3e59f6563c796808bfaba67ccb833a602d808399d255cdda839caf7e33",
+   "new_bytes": 46670
+  },
+  {
+   "rel": "entity/infected_evoker_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "f4afe4f2b29c8fb74a92854a9f821a22aa1e2884c5d40f64afacc3d166c7f4c1",
+   "source_bytes": 15061,
+   "new_sha256": "ea74ad47ac92fafec8e81d5a46157e88b177973acd995b51db323f7418457cd4",
+   "new_bytes": 13025
+  },
+  {
+   "rel": "entity/infected_evoker_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "72769d00b4a5e91d8b60d719bcfea5f633911c550c8ecfdf9e342109466fdde9",
+   "source_bytes": 36550,
+   "new_sha256": "33367161899d92755358d1c17ad47e4c496c9e766e933a657814ec60de5577ab",
+   "new_bytes": 30112
+  },
+  {
+   "rel": "entity/infected_evoker_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "9d79cc78e846354858b0ab36230e51c5558956a018e0154699e60e7473e6753f",
+   "source_bytes": 13090,
+   "new_sha256": "85e2701ae33dc77782fbf7db17b72685c35412399666949bc50197a175ae0c3a",
+   "new_bytes": 9186
+  },
+  {
+   "rel": "entity/infected_ghast_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "0ab69d589d500c5fc148d3b70262b96c82ca74806823dd73b7b3a0471223652b",
+   "source_bytes": 48488,
+   "new_sha256": "a3d353bb9582ef354500df91c73307d04ef50c4abe128afd618961fa1589a1c8",
+   "new_bytes": 29402
+  },
+  {
+   "rel": "entity/infected_ghast_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "9dfeb90f093dcbce5039ad2dc206458d214a37d1f3c9040cba3c2d977c61dcbd",
+   "source_bytes": 15823,
+   "new_sha256": "a9270e163301cfbeec0933cc7bf62b45685b578267e48aba934a09fe58933fe7",
+   "new_bytes": 10537
+  },
+  {
+   "rel": "entity/infected_ghast_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "35a19db046825332fe6937c368e8e924b7866e7ff754f9fa2d4073957a90ef37",
+   "source_bytes": 40678,
+   "new_sha256": "df16300bf3431f2f72ff5d1334615911d0950cb67bddf4eabd3407678820b597",
+   "new_bytes": 24957
+  },
+  {
+   "rel": "entity/infected_ghast_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "8d32cbb37dd22f21fa0afbde517fb4dc0510e6b0a2ec8fbee74420258282e939",
+   "source_bytes": 12936,
+   "new_sha256": "1b2609acb722eb56a9d90290da88a6b2d58dd8fd97d648730f778e1ebae27edf",
+   "new_bytes": 8792
+  },
+  {
+   "rel": "entity/infected_guardian_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "1aa77496afac55ef926f302575bbf0cfe187d85116ef7f055bb9c40adf64dfd5",
+   "source_bytes": 51175,
+   "new_sha256": "70b8bbde3efe68d87abb84b61ee44988b845115c49adacae6db0a61b913beb76",
+   "new_bytes": 40649
+  },
+  {
+   "rel": "entity/infected_guardian_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "a57bedb8b0200f2f0b295fadea427905a50cb9481e6d35be5653f9570c1577b4",
+   "source_bytes": 19632,
+   "new_sha256": "352fa4d914036aa15fab60558696dfa4e3ee0267ee31c3948bcdab9f8c186bda",
+   "new_bytes": 15752
+  },
+  {
+   "rel": "entity/infected_guardian_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "86a8561d4ee58220480703662ccf2fe9b8a2013f21b10a5d1a75180088867c55",
+   "source_bytes": 43988,
+   "new_sha256": "f98898ab02d3269a300de783a6ed5ff0b62e51e5a487cd10a749edf79d7ca637",
+   "new_bytes": 33339
+  },
+  {
+   "rel": "entity/infected_guardian_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "ba87fa7fb09bfb9e139a6c3bf368828ff738cbda542858c8e54a0cf77e8b5243",
+   "source_bytes": 13278,
+   "new_sha256": "388c3199f6dd6f291a32bb30fc6061136f72a87d75086c69f86f9ee9283269ec",
+   "new_bytes": 10286
+  },
+  {
+   "rel": "entity/infected_hoglin_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "b3215be2d96a4307cb7e0c23e94edcc7b775ffa5aa4cc526fc2cc85b564a7d6f",
+   "source_bytes": 59490,
+   "new_sha256": "aef4a3eb1b38e9d89900db765b5ea385147509461ccc5e61d2266c35ae0090f4",
+   "new_bytes": 33141
+  },
+  {
+   "rel": "entity/infected_hoglin_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "2238b5bdf8cc4f7fa7b785e8b8db1c96f063f4841966b6499c44f9c5054c47e2",
+   "source_bytes": 15409,
+   "new_sha256": "6632f5763948bc6339ad163ed7c34ed2cd357fff76e0174547d5396e3afb6bd2",
+   "new_bytes": 9975
+  },
+  {
+   "rel": "entity/infected_hoglin_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "c89d378225330d304f60e9bb88e1f9e4d26463f149f128366e2f37591385feca",
+   "source_bytes": 38618,
+   "new_sha256": "7309bfcc3d0370cada419ae5802627b8275557e44c1466b7eaea4fdca3fdaffd",
+   "new_bytes": 23748
+  },
+  {
+   "rel": "entity/infected_hoglin_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "b8e8c86fdf0d0295cac72e9d7eb0061cb98f903bab31a833c013bea82140c64b",
+   "source_bytes": 14178,
+   "new_sha256": "6560b8060f3cd64c635228c9985226c1deedfd83932c13a85a1f1298e0e8cc9a",
+   "new_bytes": 9226
+  },
+  {
+   "rel": "entity/infected_husk_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "a4c3c4c6cd413219da15044af413e2aff12d5bce45261600cc8ea226583c629d",
+   "source_bytes": 50403,
+   "new_sha256": "1ab1c0a680e98c29b7543be8dc26d058df0f53e8245a2780407511539c68fdd4",
+   "new_bytes": 29408
+  },
+  {
+   "rel": "entity/infected_husk_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "03ac5f0dbbff2dbdb947d6f56e43286c332b0f63cdc9000f8dafa7febdba8f1d",
+   "source_bytes": 18698,
+   "new_sha256": "3303ee169eeb96dbfccc34a1b7ac65ebdc905feca24ba2cd8da7d4720ca1d190",
+   "new_bytes": 12388
+  },
+  {
+   "rel": "entity/infected_husk_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "cead5056e3ce2f6fddf9968bcc861d61fe7c8cde463d5204a0ebca445f03d2a4",
+   "source_bytes": 40030,
+   "new_sha256": "0f35d54adb94e3c8209ae2d45372d3f732bead5f835ebe2ce1ed198cbb634798",
+   "new_bytes": 23598
+  },
+  {
+   "rel": "entity/infected_husk_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "9d9f051098c092eb2246695fd3ce69f766b49956b1f2d280f869b17c87f5f3a9",
+   "source_bytes": 11917,
+   "new_sha256": "23dcc47a73f431e68158ef9f333155d513658cd03a106df047d7672d094ea176",
+   "new_bytes": 8091
+  },
+  {
+   "rel": "entity/infected_illusioner_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "75e4648ff10804a346969ab6d6530c09567a08751d039221736ede9f7eb56fb9",
+   "source_bytes": 49830,
+   "new_sha256": "c5937e1fd410e4c14067783c85d920e275764e4dcad6c5aa1d379eb24e62da5a",
+   "new_bytes": 28572
+  },
+  {
+   "rel": "entity/infected_illusioner_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "a760846bea03e04fa5bdd1b2c3585e1e0c3efdb005240fb76491646c76bedead",
+   "source_bytes": 18164,
+   "new_sha256": "a8ee653381b5ed98ac38d36bc7f941b765e8c575eaccb052fa8154eda0019950",
+   "new_bytes": 11561
+  },
+  {
+   "rel": "entity/infected_illusioner_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "ac87a6b3a5cb3e4532594a61829d1e4cd6f85018fc0ef23b881db4856c60e927",
+   "source_bytes": 41266,
+   "new_sha256": "eb597fd2f1ed277a0d92ed3b178c647b8f9fe87ef495230226c3b342e777d95d",
+   "new_bytes": 24121
+  },
+  {
+   "rel": "entity/infected_illusioner_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "56b982334ae00b91ac92b44e1a8b56102131df7a5e278c7cfba96ecffb31e9fc",
+   "source_bytes": 12818,
+   "new_sha256": "7c4d51e0005b26196bebcedb3380192f4d5838567845194096c1ea3c3507e571",
+   "new_bytes": 8664
+  },
+  {
+   "rel": "entity/infected_magma_cube_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "66f6d3496e1951fd5f0bdb7b0a91ffcd020d5724bda4bf81c7972afcf091ada0",
+   "source_bytes": 49618,
+   "new_sha256": "a17ba8ac898890d03afe96e137e3729c853448e1b5aad0dde1c18f0c398883aa",
+   "new_bytes": 39149
+  },
+  {
+   "rel": "entity/infected_magma_cube_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "a3225784050dd242e3b619252d26f7060a188df20d6a58783a30070e7cc16bc3",
+   "source_bytes": 16104,
+   "new_sha256": "daece4f3cdb60e80ef343f1b81c138917490c5dce86d25442b4462865f2859d9",
+   "new_bytes": 10165
+  },
+  {
+   "rel": "entity/infected_magma_cube_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "7cd587efc454696375c4908573b83ba849af8ea5d552fff59d9cc1649b9bd556",
+   "source_bytes": 37330,
+   "new_sha256": "2e83ccafe7fe7e8220a84a5ce99dd835836530ad3e7506c1aba0f5c50f59bc17",
+   "new_bytes": 24006
+  },
+  {
+   "rel": "entity/infected_magma_cube_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "79aead1fc29bb9ad90fc204311046dfbafcd2f687ac79bb9e5ea3957b5ec59ad",
+   "source_bytes": 13606,
+   "new_sha256": "f38465bd3d2760f1ed963d8b316bf4f77a96c09c10702e2b81c3fe20d2edebee",
+   "new_bytes": 10070
+  },
+  {
+   "rel": "entity/infected_phantom_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "68a99be242a6601e1d53bedc56382f2d53d2149c7e93ee876a2de71a57c97bc3",
+   "source_bytes": 48132,
+   "new_sha256": "845908392b5697627280b64c7e3313014096c29c18553797fb872e236131c2a3",
+   "new_bytes": 28479
+  },
+  {
+   "rel": "entity/infected_phantom_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "959fa2276646947f11c8a476b2c642ad6f250aa21d6dee91e8d196496e9b6d34",
+   "source_bytes": 19054,
+   "new_sha256": "07290c7410808182b5ed26a2cf86786c7f017507764836ed35885eafdcd69995",
+   "new_bytes": 12391
+  },
+  {
+   "rel": "entity/infected_phantom_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "38292c7a1cbf10cbf03401155780f34fd9cd86d613b28a83c4b90c0948907d7c",
+   "source_bytes": 37451,
+   "new_sha256": "72bdab7f40b03e8383c8d495d178144847ca7489b5c99593bb6fe3f0ec98d4c3",
+   "new_bytes": 22314
+  },
+  {
+   "rel": "entity/infected_phantom_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "6a611503a5634bd367df4be99b5084226fe8ddc39f6d5f266a85e945c2cf19e3",
+   "source_bytes": 12941,
+   "new_sha256": "15e8a3fa757f2c41bc285c14beebb64cee5e2ea11f4e926038ce2b4155209273",
+   "new_bytes": 8819
+  },
+  {
+   "rel": "entity/infected_piglin_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "f2755cce20e2d81c5b09e124f2dd16eb4c0ff71c17ffcc4909ae5e4ad887d63a",
+   "source_bytes": 57166,
+   "new_sha256": "2a6f0dcd67831cf2a62230b81aa8309877feb8d47e049a231ddc090aac9c2bb2",
+   "new_bytes": 33387
+  },
+  {
+   "rel": "entity/infected_piglin_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "862510a59da1c6744fa5b096adbdfffc035a7bcac3dc2cfaf05be15b4fb90980",
+   "source_bytes": 16200,
+   "new_sha256": "fb93e7e272eecc12f9615e552cabde85abb84fa2e0784763be6520ebe4e77695",
+   "new_bytes": 10737
+  },
+  {
+   "rel": "entity/infected_piglin_brute_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "079f7b3ab6a1c39499eb75a48f16dc9b8ff9f0de7b21201c47ce69d0932ff0c2",
+   "source_bytes": 46087,
+   "new_sha256": "f371d7af69c28ae7d3691dd63a14007334dd286fd860421fb1ec2be265afcd40",
+   "new_bytes": 27161
+  },
+  {
+   "rel": "entity/infected_piglin_brute_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "e33b2cc407cb60b3dc9258a5494f8ee6fbd53bfa291a86b47284de6ee75057c2",
+   "source_bytes": 15044,
+   "new_sha256": "92501531aa1bac64ec9e5c2a84404ac4769199e422504c7e6f25bffb79241f55",
+   "new_bytes": 9948
+  },
+  {
+   "rel": "entity/infected_piglin_brute_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "61c1254924f092d25566bbabf9019220311d9d3f0421777c0ac2410cf05bd982",
+   "source_bytes": 35680,
+   "new_sha256": "0edd7f6aaf8db1bb36c81a22ca67bf10c816e54d31cd28cc7611eb3060b52c06",
+   "new_bytes": 20963
+  },
+  {
+   "rel": "entity/infected_piglin_brute_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "1db51ecbf07d828c98af7789f9107ff18029a5cc0204e345787bfe28e71c7f1b",
+   "source_bytes": 13163,
+   "new_sha256": "6ada258438a4cd03b47a81dd61dc4ac4b23490fe620fc1a1a48dfe21e11942cb",
+   "new_bytes": 8737
+  },
+  {
+   "rel": "entity/infected_piglin_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "cc4cd4e2fdae0df535f8ebfeebf6821cf0d3ab45862db1a532de880668dce9c1",
+   "source_bytes": 35131,
+   "new_sha256": "5af4f2dc2d1151af62743098ed7d8601975eee7cd990917dcc5cc3c88ba44c6e",
+   "new_bytes": 21281
+  },
+  {
+   "rel": "entity/infected_piglin_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "83069988f5c3a32e60200047fe6386a6e0c1e01d662f3c8f4a44a9fa1f76b9f6",
+   "source_bytes": 13744,
+   "new_sha256": "84990862ebbe5ad9ce869f2f334b2032155631fc94500aa1bcbc2346ea167eea",
+   "new_bytes": 9283
+  },
+  {
+   "rel": "entity/infected_pillager_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "f1bcc45b542f8c75d055ffa00dc33fc30a0d401e304f68aed95d8cd24c9017f7",
+   "source_bytes": 48829,
+   "new_sha256": "b7e9168a9697d58f66c47fd15bd1909e2fdb13879c8261831aadfa4536d176c9",
+   "new_bytes": 28783
+  },
+  {
+   "rel": "entity/infected_pillager_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "ca31c6a1000899dd7a731e87235b23067b65cee54491f956202d44da7305aad3",
+   "source_bytes": 17831,
+   "new_sha256": "0aeb27590de9afcc976abca067420a6c2513af010adb06819971c8aae272869e",
+   "new_bytes": 11707
+  },
+  {
+   "rel": "entity/infected_pillager_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "225d9e5feae587269f59fb9a477a41a497d0f3e6d597c7fe85ed603b9aa17708",
+   "source_bytes": 40518,
+   "new_sha256": "0476003ca2b1b049fddfd5ecd308fcf26122556fae8aa6263a9e43057b65fd74",
+   "new_bytes": 23701
+  },
+  {
+   "rel": "entity/infected_pillager_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "dc3f64904a9420ff515c22a33e9258bc10d35d658a2d7d3f60d4cc992a5f0b22",
+   "source_bytes": 12273,
+   "new_sha256": "727d2d9c4c3643b890abf10466341dd2fcea4c960dd0066962d1f2725d232b3f",
+   "new_bytes": 8216
+  },
+  {
+   "rel": "entity/infected_ravager_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "5367d9ff8072376c988158b02b711fbc0601359815ae865aacbc48354e97f62a",
+   "source_bytes": 54254,
+   "new_sha256": "9f08b659546f6c9b4d81be922d31fa9310ff7fd832c1c9a1b495dae04407f212",
+   "new_bytes": 30469
+  },
+  {
+   "rel": "entity/infected_ravager_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "147454fc29c01029c3fa45feb4804502294375f3755a1fca403007c7870f391d",
+   "source_bytes": 17792,
+   "new_sha256": "d610f63bfef3b2126ff25aa48c595ff09ea64755367b634ea9e3b08434f776ee",
+   "new_bytes": 11800
+  },
+  {
+   "rel": "entity/infected_ravager_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "e3f5d4a559ecf99cfc6941eb0f14e936cc9df66929de67fc65080b2008827737",
+   "source_bytes": 39454,
+   "new_sha256": "5d1362796078be7da159072548cea1a3b0f607ba47c1395900f31d4d46c0aa93",
+   "new_bytes": 22646
+  },
+  {
+   "rel": "entity/infected_ravager_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "114f4ce73f9b8b363380c9275abba2b9f656f216b2788294d29ebc82374a8ae0",
+   "source_bytes": 13420,
+   "new_sha256": "1a6e0c079673fea86bff8227c7d5af7779163431c53dbcd0664fff992399f406",
+   "new_bytes": 8796
+  },
+  {
+   "rel": "entity/infected_shulker_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "bfe2ce35b3167a8118f3dfcdfe7c19d5568a770ae3dbbebb7e156f161c285f63",
+   "source_bytes": 47469,
+   "new_sha256": "b41fdd2cd7346a55a0de83238094d478facf6ff240b7625b1e126efcd8568285",
+   "new_bytes": 26585
+  },
+  {
+   "rel": "entity/infected_shulker_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "fe2286835bcd7377e343bbf070aae31e4700c66a818dacd4fa6d40e273a6e964",
+   "source_bytes": 18756,
+   "new_sha256": "14edf7d1526d02c8b5074aefdab3b98bf9b894f30e7c8c77b888da36ecfd44dd",
+   "new_bytes": 11833
+  },
+  {
+   "rel": "entity/infected_shulker_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "efcb1890117020e1052705a770e2188d81e63fcd83b4eba30d395ea2fadb8015",
+   "source_bytes": 35005,
+   "new_sha256": "3b3c2c4e081dabb2d05e1f516d063f16e12900d14be6ccfa2d9f4bdeb50f3025",
+   "new_bytes": 20319
+  },
+  {
+   "rel": "entity/infected_shulker_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "80fd8f94533b86eadae0f9760b3ae6d381dadc3b7b998fcc2b986e66ad00ce76",
+   "source_bytes": 13197,
+   "new_sha256": "8553bdec0d5c0a853bcdad5e1b64a1afaa54e27e67dfb080bf49f462d1b103ca",
+   "new_bytes": 8781
+  },
+  {
+   "rel": "entity/infected_silverfish_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "0bc400b83cbd0f5523ab5ffce52a6bb73c7982d4ed435e343a316066097ac2de",
+   "source_bytes": 56146,
+   "new_sha256": "d280a16ee9f36d3d9f785ae572a4ee2e55c1b8d5a647f7f554b2f15f3782c030",
+   "new_bytes": 34884
+  },
+  {
+   "rel": "entity/infected_silverfish_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "08a8362797121d0e9d59d304d573a6480fa281259ff0e50fe0d5c5e2be29ad6b",
+   "source_bytes": 16493,
+   "new_sha256": "4eaf26eac69f7f57cc8aa14957b8629345ddf191cb0e4ea0243cd986d7f3df98",
+   "new_bytes": 11260
+  },
+  {
+   "rel": "entity/infected_silverfish_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "7972a01a82563950046a8f205f66cd3e64672ad395392c62bc5cc0eb836fe5fe",
+   "source_bytes": 37369,
+   "new_sha256": "5e6e20757330d1fe1599bb1194e243856ebd16013ccb9c16ee5b9bb6acbf37e3",
+   "new_bytes": 22411
+  },
+  {
+   "rel": "entity/infected_silverfish_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "fb3d39398cf989f21378cf3ef2d5046e6f4f303a6fe0560d9c7ef970db00d14a",
+   "source_bytes": 13361,
+   "new_sha256": "c40ed9d733ac004c7defc37f8f87937cac957ca2b411101a453c547d9d0db4ed",
+   "new_bytes": 9965
+  },
+  {
+   "rel": "entity/infected_slime_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "c5aac5bf0c68b26b58ebc9ff77d74af28d01ccb227ea18beeecd8547a7b7301f",
+   "source_bytes": 56681,
+   "new_sha256": "a0e35ac1aea18f4a92452500b8b988af8c0ab89d288fa65ad2720b78be467ba1",
+   "new_bytes": 49602
+  },
+  {
+   "rel": "entity/infected_slime_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "8c76f80ebac53b1d3dceea9afac96de4994646fc9840db3b8bc8c3bb91029d8f",
+   "source_bytes": 18117,
+   "new_sha256": "a995b08c4ad612a57b8ca6933cf41957708d90e22eb45599700447a3962d2120",
+   "new_bytes": 14699
+  },
+  {
+   "rel": "entity/infected_slime_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "c1b80a3ac0971dd05e53d763713999e0b740ac89fc437abfe54c2113058c758e",
+   "source_bytes": 37526,
+   "new_sha256": "6bbc6630a4629f659b4e31283f4d78f781eb7177418493fb2a4f947badbb482a",
+   "new_bytes": 27648
+  },
+  {
+   "rel": "entity/infected_slime_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "32b83266a4cf5d9fc6bd850d4114ed3cf15e7a15a53158a844a8c430de6d93a6",
+   "source_bytes": 11939,
+   "new_sha256": "c03dbb554233109f93dd93f588bac7fd5681f2b2b8205b7e03e20649e01ea9ff",
+   "new_bytes": 7824
+  },
+  {
+   "rel": "entity/infected_stray_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "d961b707b1e215df363066177837a837f0a1f9a5db353792215587d51cb39c5a",
+   "source_bytes": 67970,
+   "new_sha256": "79cd76b84fc1d3a1e894b7383405af442c2caca89b7bee68d8109ae4fb671ec2",
+   "new_bytes": 36371
+  },
+  {
+   "rel": "entity/infected_stray_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "67d5bd1471e8357b33f80a4668a6012cd6ccf7ee6ff4f189d3f9ae5ed0b8a1f6",
+   "source_bytes": 19796,
+   "new_sha256": "0e28bbb933be2ded4ff1121c40064f290a91783681d85d64a3ee039c1653f7dd",
+   "new_bytes": 11521
+  },
+  {
+   "rel": "entity/infected_stray_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "9b20cabddc5a648d1928ea4e54772e6089779914e27dfd1ad0c63ec46d661c71",
+   "source_bytes": 39410,
+   "new_sha256": "2e6320c083401195889530fe836ea5bf064b24cb46511c6f2e3b9a63075c05ea",
+   "new_bytes": 21148
+  },
+  {
+   "rel": "entity/infected_stray_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "26c3d3cf7836a0bcacbad5696d93d4ab5e4a607602683bc99e375235b925fd7b",
+   "source_bytes": 16956,
+   "new_sha256": "71e00090f304123a6e7ae609a997561eafdaeb442e57b825d8e3d5d9bf37fd43",
+   "new_bytes": 9551
+  },
+  {
+   "rel": "entity/infected_vex_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "ae36d977de260aa870f2ca42292f1223ac3a22912bbd61fb3eb9dc36d8ce0e52",
+   "source_bytes": 48680,
+   "new_sha256": "3b12dc6f00fcab1263ed9ec34921136936f6243786897b31339b43545ace5975",
+   "new_bytes": 28337
+  },
+  {
+   "rel": "entity/infected_vex_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "3686434267902deb7098c26d6d2783ceb727c6023038090af3048bbcad224c45",
+   "source_bytes": 18919,
+   "new_sha256": "d6d0f0bec8e5cf8f3a8127fa505b1a3bdfbfd32210bef89b4ca6ecad10a78f6d",
+   "new_bytes": 12317
+  },
+  {
+   "rel": "entity/infected_vex_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "2518f6f6f5f9a09c923881334a11606df5fbbd82cfa3e977bf00aefc576a9f6d",
+   "source_bytes": 40007,
+   "new_sha256": "0b9ea080e29ff7aad5cf57c400f735c0a04efcf5988d5b4a19336376dae20e5b",
+   "new_bytes": 23871
+  },
+  {
+   "rel": "entity/infected_vex_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "20f46cd2d15f5178ec88a58e2ea441c6016d45a1a6632098f327c9f3591c5dc8",
+   "source_bytes": 13764,
+   "new_sha256": "e8646524aab9fabe22eeb20530dc4a2f61873521a205d1e26dcf193464b02659",
+   "new_bytes": 9263
+  },
+  {
+   "rel": "entity/infected_vindicator_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "7d422528a2c104e831047b42f72ff88706a0b9581769e3fb882039fb02d22e12",
+   "source_bytes": 55365,
+   "new_sha256": "bf09bd7d0712beaea13085b8757ce3690bb381ac829c61ea616ba80b87da16b0",
+   "new_bytes": 32567
+  },
+  {
+   "rel": "entity/infected_vindicator_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "af5117620b55101645777cbc30bb322a47401af64d10dbaeda2f3cf157ee2fee",
+   "source_bytes": 18799,
+   "new_sha256": "c43e975f8d1ff08272e2f8ec3c2a10a0cc3d748f8cbfdc70fabc9f3893368557",
+   "new_bytes": 12374
+  },
+  {
+   "rel": "entity/infected_vindicator_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "b43a92002c687cf747914f950e1a372a3674095ea73decc9033728cdef0278ad",
+   "source_bytes": 39504,
+   "new_sha256": "c34fed0ae037003f7b3e6ccaf1a0eac0b751920bdc56485a3d3a3f03d0a08734",
+   "new_bytes": 23557
+  },
+  {
+   "rel": "entity/infected_vindicator_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "70e6bc447b4ec9c54d6bca7670f17284b012730c4b9194e320ff68b1e7677d42",
+   "source_bytes": 13481,
+   "new_sha256": "4b739c1c66959ace43fda3f69d57696a587bde1cdfd6f37fb816ed4bf3a1b9be",
+   "new_bytes": 9100
+  },
+  {
+   "rel": "entity/infected_warden_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "c18350f74fd95ff210740747316507c2a240e9e531654a458195fda3db8730eb",
+   "source_bytes": 58808,
+   "new_sha256": "757a3a420a11e2afbd8db4b4f3e43036bfed5fa69b2c812c54512952edc0e87d",
+   "new_bytes": 47118
+  },
+  {
+   "rel": "entity/infected_warden_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "ba848936fa184edbe06c8881bfd731d8059ef6389fd75857a95c13b7f7dc83b3",
+   "source_bytes": 15319,
+   "new_sha256": "0cad2c7a79102be350daae34a4a0e4801b65922197ea05d4d5ee1400074f2f62",
+   "new_bytes": 12983
+  },
+  {
+   "rel": "entity/infected_warden_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "7ccdb224bd8f873d14e0e60ae8c60ec87728815e3f98ae5202fb1934267bc417",
+   "source_bytes": 40027,
+   "new_sha256": "759fd16e90ae47f38d7c7eeb68c046cc1a46ce190ed274fef1f9716138c244ac",
+   "new_bytes": 30277
+  },
+  {
+   "rel": "entity/infected_warden_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "011aa494fd02855c72b30ac165a516a04cc3d356823c0b0c90f20c9bc23470b1",
+   "source_bytes": 12922,
+   "new_sha256": "06b0261402938b3a79a7f1fdaf3cef47cfaca31d43d41051dc6ffc4f56322619",
+   "new_bytes": 10882
+  },
+  {
+   "rel": "entity/infected_witch_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "cebc7add5ed2a374086105fedf51c3b4660b6e27128657f2b497aea00e648e93",
+   "source_bytes": 60907,
+   "new_sha256": "ad5366a44db164c4a80d3ba99c7608841c041190c69ee1017a2a42c01df2194a",
+   "new_bytes": 35959
+  },
+  {
+   "rel": "entity/infected_witch_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "61d74795f998d0ef1830a227862096004086cd734d0a1e199b0c5c52e8a1afa2",
+   "source_bytes": 14682,
+   "new_sha256": "9dba19d2abfb999c35da788d7c4ad30899598208a00b96e1cef17a586ea0de31",
+   "new_bytes": 9962
+  },
+  {
+   "rel": "entity/infected_witch_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "a19328ad46b4ae42097cfde7e87c055726694e584b1e4d1b1b35c2b005cc8c31",
+   "source_bytes": 32346,
+   "new_sha256": "e330ea0588ae67a2668ace1941bef22823bb9edb197875081ddc18c3d6730d1c",
+   "new_bytes": 19359
+  },
+  {
+   "rel": "entity/infected_witch_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "491a6bee48a82d23efb3dd0544e5dcf5af6938e3f9654b41b456d3a39d26d6c1",
+   "source_bytes": 12885,
+   "new_sha256": "517218cd01b75739020e595fed9451f30ea696e71b744c6949bafece53b88a46",
+   "new_bytes": 8640
+  },
+  {
+   "rel": "entity/infected_wither_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "e56004378288843b0009e23b8801bbbf4fb725248177eb94cd733c5842fd2049",
+   "source_bytes": 61031,
+   "new_sha256": "1a47f31535ed44173531cf1ca1ab91fcfb790e7a98d50fae0ca95fe3bdc8d4da",
+   "new_bytes": 32996
+  },
+  {
+   "rel": "entity/infected_wither_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "7504fd2e7c5c016acf9b0552a54625421400ea39dfb970f6c47582dc63d17e23",
+   "source_bytes": 20897,
+   "new_sha256": "b9b144e001fabaf10c55fda48d33923b60290417a19392e56a0b084a402f2309",
+   "new_bytes": 10706
+  },
+  {
+   "rel": "entity/infected_wither_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "539f359da6885318de3392c3f0aa25545f8a3affeae844a1253c73fa94605fd1",
+   "source_bytes": 39662,
+   "new_sha256": "0e7e38b8993ff68ac7f0bd435c70cdd6768580630c87393cc6e7327ff73d1d61",
+   "new_bytes": 20777
+  },
+  {
+   "rel": "entity/infected_wither_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "c2b122ea3be1b547896334cf62699ae3ce9a10563ae8a7ffad8d1bd560318f5a",
+   "source_bytes": 15471,
+   "new_sha256": "52d733b21caffa48a71198d42501866ebaf407fd7f85a715fe65793574702d88",
+   "new_bytes": 8447
+  },
+  {
+   "rel": "entity/infected_wither_skeleton_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "fc1ec709292aaf70646e38f5ca3714012d35121a3efd8b7557e106108c0e08ed",
+   "source_bytes": 58975,
+   "new_sha256": "3862946658cbce8c0174a034fe67434e07d08bca71e792107f63242cde235eaa",
+   "new_bytes": 31161
+  },
+  {
+   "rel": "entity/infected_wither_skeleton_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "cbab20ab8ecf10f60d67de13f8ca168c1f53197c308033672231296986a515bf",
+   "source_bytes": 18621,
+   "new_sha256": "9748bb68b7f05dd79dd7608106d8a7227f960e8cc0a2acdb81b2be1575d2f0c6",
+   "new_bytes": 10813
+  },
+  {
+   "rel": "entity/infected_wither_skeleton_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "154fe7dbfdfab0a9ad23906bb489cc947f4647f48f8c6fc258c0c9e332239253",
+   "source_bytes": 38723,
+   "new_sha256": "b4a8f7cc1fee465b21fdf2edba851087b9a969577072676a0ee534888eba0705",
+   "new_bytes": 21749
+  },
+  {
+   "rel": "entity/infected_wither_skeleton_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "8259849b61d5312f91a64c9d45a705245d14263289ce5a72161fb3548cfee43a",
+   "source_bytes": 15883,
+   "new_sha256": "309c14d6335dc2e740580193dbdf0ce44d91ef6a0e8ce6f573930cff4663528e",
+   "new_bytes": 9460
+  },
+  {
+   "rel": "entity/infected_zoglin_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "b2799a141e058a07f789f443ed864621b8225bb2cd94ad9648040fd6f3855091",
+   "source_bytes": 53715,
+   "new_sha256": "69e78c84e93d88440641e65a94f98da2b86bbb90006dc4beca28af0e538ca72a",
+   "new_bytes": 30388
+  },
+  {
+   "rel": "entity/infected_zoglin_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "8d992cdf1d2871ac99db8bba85a86b3a2fc9c0d4ad257a966a1186d71156ec8c",
+   "source_bytes": 15097,
+   "new_sha256": "6869bb001d2f9e90ec5e576ebc99cec5e16a794ee41607d432491b6bff3f0e38",
+   "new_bytes": 9604
+  },
+  {
+   "rel": "entity/infected_zoglin_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "d29f36448356d37a5a8b177b6bdb9280e0fce5ed8359bc429ebeecef0c2cbb03",
+   "source_bytes": 32465,
+   "new_sha256": "db716ef1920517225674c9a278713e0d31aff913cd469d8d56e6188c2856966d",
+   "new_bytes": 19153
+  },
+  {
+   "rel": "entity/infected_zoglin_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "12034585cbfa53d30e44665513853ad0314392113fee49e2638db499dc83e3b8",
+   "source_bytes": 12976,
+   "new_sha256": "28440d2d236c4f9f3079ac4da6946df279d39ecc0ea8b1f6cf3f21074cf0cb2d",
+   "new_bytes": 8470
+  },
+  {
+   "rel": "entity/infected_zombie_villager_ambient_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "061649c4e34dfc6a98ccbd7038d8734ef8289b7caf4d2cebdd9da8f62812fb36",
+   "source_bytes": 58012,
+   "new_sha256": "29c3b42a8969c3431ac1e82c7c2257be38904692bc4daa55df76233e5e6acb08",
+   "new_bytes": 34092
+  },
+  {
+   "rel": "entity/infected_zombie_villager_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "8f3e3067faaea4d16a01ae6e3bd507fb606f803e7db4e65a40826b59fb1964db",
+   "source_bytes": 18796,
+   "new_sha256": "a6e621a2581cdd6bef8e6002d2f1b10c88dd7d5eb1efdd860d9d2894efeb440d",
+   "new_bytes": 12323
+  },
+  {
+   "rel": "entity/infected_zombie_villager_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "2b1c43b42a3d497dcfbe5a3431dc458b2d12de26e5ff2eec7cf37aa8ae83752c",
+   "source_bytes": 31992,
+   "new_sha256": "738d56f1d724ba8d52f62f7639df3bd0cb4c1e829f935bc653188eff96f0ec3a",
+   "new_bytes": 19496
+  },
+  {
+   "rel": "entity/infected_zombie_villager_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "87fc2b76895f5579469f36fa205b0858321cb4ff93b452bf53411a8cfb1fbdb4",
+   "source_bytes": 12315,
+   "new_sha256": "3b82ab1c007e1c9f1968b840daac728bfe5a9b3cbb2254b30cf4cda8000bcf3b",
+   "new_bytes": 8357
+  },
+  {
+   "rel": "entity/organic_creak.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "c119d75d24a850fafc891495ce32386fe5db7325adf3b9ead0ba4534f66ff0d5",
+   "source_bytes": 24038,
+   "new_sha256": "9aa24206a52346cdcd66e8f4ed47e54b83e96afb83bd73faad328797fd8c036d",
+   "new_bytes": 21826
+  },
+  {
+   "rel": "entity/pustule_grenade_impact_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "41e76653bbe8fea20a5005544a27ef156f615300f01b0f3cd0e71cfd08a2d15a",
+   "source_bytes": 19194,
+   "new_sha256": "3faca910a38935eca0c1cc440303e9b48a3ecb5f7798bd544892ff05fd277b36",
+   "new_bytes": 14894
+  },
+  {
+   "rel": "entity/pustule_grenade_throw_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "6f27bec00f300035a6d4611209ea9815eb0a09f0055f32bd021c732a154ce292",
+   "source_bytes": 13683,
+   "new_sha256": "cbdf521fc4f7b211c3edc595a6269f96ec9c21ff89db12499f48858d5a2ac28c",
+   "new_bytes": 8519
+  },
+  {
+   "rel": "entity/sinew_shield_block_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "9ca2326d8b3eca316ec71bc19350782118323b45fcaa1e33dfab1f95201fcaac",
+   "source_bytes": 11958,
+   "new_sha256": "b78114825003c49e4e5d0b169c244c53049163834edcebdb950948d58a2b918d",
+   "new_bytes": 8716
+  },
+  {
+   "rel": "flesh/flesh_block_step_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "46976da454a00d23a919b37c623d046fe7c0a9a735955db63d00c37085ee443b",
+   "source_bytes": 6368,
+   "new_sha256": "083c46d462b107059facc3c115b38425ef00efb3ae4bed3234e07d7cc77e28c0",
+   "new_bytes": 7514
+  },
+  {
+   "rel": "flesh/flesh_block_step_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "194898e4d7d554832e95b48504dae10179b04cbfaecb5fd7dcc1e90ec15b6f8e",
+   "source_bytes": 7678,
+   "new_sha256": "db246875b32d4456101af1bf848aa6e6186d53442f74cb516f12e27dfdb53a4a",
+   "new_bytes": 7652
+  },
+  {
+   "rel": "flesh/flesh_block_step_03.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "a97220627ec440ae29fccaeb00b0a63bd5947889b2b83a098c8b081a1d949292",
+   "source_bytes": 7146,
+   "new_sha256": "c340b5267aa988512a31e2a81ed04d822942ba55df30adae3fe80337c7a49da3",
+   "new_bytes": 7583
+  },
+  {
+   "rel": "hallucination/phantom_creeper.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "90d2cc2e80c066087e110441f2b9a6d44593079afb1f51d2fb73723b6de1f2b1",
+   "source_bytes": 37850,
+   "new_sha256": "a449b68e8fc3e69661abe499e26856ca2fcf6da6ddbfff7b5152d3280a125c11",
+   "new_bytes": 23118
+  },
+  {
+   "rel": "hallucination/phantom_footsteps.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "ed227d08304a31ff6f7b8f403b58a06b35d98d66f629299b0f579716c7adda0d",
+   "source_bytes": 36176,
+   "new_sha256": "565edc67c771f763ddc5c730e47362ac512ee30fc5e3588cb71c30e8a5f98735",
+   "new_bytes": 23662
+  },
+  {
+   "rel": "hallucination/phantom_whisper.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "23fc5ca68545cdb9d432833a6928d8e795e0877f3f956fce1f217e0a19d05f22",
+   "source_bytes": 32398,
+   "new_sha256": "16e105b2c09d6d58bc7e9355fb44975018e2c2b2f59274b7ed50752f3112aa75",
+   "new_bytes": 20466
+  },
+  {
+   "rel": "hive/amalgam_breath_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "88faa04fb83af23eade78f1bc87ce36648a7144223d80bc555c489570c012a00",
+   "source_bytes": 38924,
+   "new_sha256": "02a92ec4c05684d20d566a131a8114eeb3169e42c0bde45d25a098a3bf09d19d",
+   "new_bytes": 26876
+  },
+  {
+   "rel": "hive/amalgam_breath_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "b22c82b2ca5a8d11ade49281fb8b6b677f2ca4024690511e5c0e9f022ce4739d",
+   "source_bytes": 47090,
+   "new_sha256": "c866de2b19723bd8431bb77693d974919443d6a53a2b1aa7663d810cd2b59126",
+   "new_bytes": 31833
+  },
+  {
+   "rel": "hive/amalgam_shuffle_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "0413f3b07c07476a1ffbe16a3a927c7faa6fba77aae93ad0f04b8c7698a99139",
+   "source_bytes": 21534,
+   "new_sha256": "1636f4619114f049878bf549df10265bcdbd23e5c5db74bff12491d173ccc440",
+   "new_bytes": 18685
+  },
+  {
+   "rel": "hive/amalgam_shuffle_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "3b1616a347d92ba87252ae6db5cec22445b21e9a5a9bc9a191ea7a9016cb5e5e",
+   "source_bytes": 24032,
+   "new_sha256": "db182036d4e3b61230e0bf07080b512a6517f08dade3bb1e361c377f3675294b",
+   "new_bytes": 21649
+  },
+  {
+   "rel": "hive/amalgam_shuffle_03.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "1cdb54d169821f36927e08b44ba96adac9592da12f0dae236a88a71e7b8e6b0a",
+   "source_bytes": 19130,
+   "new_sha256": "a81cd27b0dcd0e08da64fc78bf6063a232f88b9261f668c0ed8e525fb0d4d83b",
+   "new_bytes": 16451
+  },
+  {
+   "rel": "hive/amalgam_slam_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "15ebeb0caf357e31f90f49bb1c5a380481ac2f5d68b0ecd245047c319b4df523",
+   "source_bytes": 27769,
+   "new_sha256": "3613354207598682ced97291b48d882fbf39f952d34339613aa5fc643c4688a0",
+   "new_bytes": 19589
+  },
+  {
+   "rel": "hive/amalgam_slam_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "a89eb79c81c9e42339feeda4ff286444808dcc198fb58ba428c4966c392315ca",
+   "source_bytes": 24593,
+   "new_sha256": "63c0e4783755e5cfcd047923a594225fc0a433735a7ac3220004f3b51b1602e9",
+   "new_bytes": 19058
+  },
+  {
+   "rel": "hive/amb_core.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "3588b90942480facbddeaa266e742122322115d27ad88259b355ea876c15d455",
+   "source_bytes": 1182203,
+   "new_sha256": "3ec1a1d13335fbb7359273ccf28f460a405a6abefb2f2687cfddd0768d0ec547",
+   "new_bytes": 969966
+  },
+  {
+   "rel": "hive/amb_deep.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "5fbe049487a3daf51e3db5fc726594a95a48b5c15bcb59ab0694ef43baa01c99",
+   "source_bytes": 873195,
+   "new_sha256": "614cbcf6f970513589b4ea252ba91ce83c631d99a0dc0e2c3938d05bd9f500f9",
+   "new_bytes": 964765
+  },
+  {
+   "rel": "hive/amb_surface.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "bf1c07221d40d0a5710bd9ae61cd6ef244a7402e409e47823489ba6344bc8cdc",
+   "source_bytes": 1236485,
+   "new_sha256": "0a5be72f4c2ff6be2304fd42f3790daf0f9d887623611157d5620f4fba961c6b",
+   "new_bytes": 1091183
+  },
+  {
+   "rel": "hive/amb_threshold.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "05bf7c2e21d70efe131775e79ba445abbf7193d84506005f912eb715c94fef2e",
+   "source_bytes": 896662,
+   "new_sha256": "00d0f21b714360c640b3ab34f8027bbd116aafb2ffe08d6597929a70848cd7ef",
+   "new_bytes": 1046046
+  },
+  {
+   "rel": "hive/detail_bubbles_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "5f1c469eba59fb5b5686e01fbf4d733cfa4494a3062767cfac2bea52e892aa04",
+   "source_bytes": 10711,
+   "new_sha256": "917195ddabbf0c4bd5e2552ccb130ed07fdf5f974303828a407f9cfe9ef228ff",
+   "new_bytes": 10765
+  },
+  {
+   "rel": "hive/detail_creak_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "9d64dd252b4611faca6f07f2f72b158d35acfdcbbc0c2840a1cf14f23dcc092b",
+   "source_bytes": 14816,
+   "new_sha256": "a25fba0a82fb99d30bb8b1cfe7f1fe6bac6965faf4509c9d7b7a0cf9d0cd54b8",
+   "new_bytes": 20181
+  },
+  {
+   "rel": "hive/detail_flow_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "6c824884be9fcfe59d7a6c2260e4161be0629b25762ddf45b5cef13b97926e91",
+   "source_bytes": 16071,
+   "new_sha256": "7a60a6936419d06ef9493c6b4b2b0cc73b95d224dee2da06ee173853a95504f7",
+   "new_bytes": 16183
+  },
+  {
+   "rel": "hive/detail_flow_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "4c506b8560171bbbb945e0a4c43038c6daf1b17ce7bbd9cc10fa6038b37154a0",
+   "source_bytes": 8368,
+   "new_sha256": "25321dd435984ba03cdbba94bdff893eb4bb458f02a9399ecafc675f6df48eb4",
+   "new_bytes": 8465
+  },
+  {
+   "rel": "hive/detail_membrane_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "6c53d1b846c883627e32fb6b2d52f229d3558dda4c90449411ddbe52a8257fd1",
+   "source_bytes": 9297,
+   "new_sha256": "0ce33bfc433a85e0281a813481f11b89bec377c7879a101af8f34bfcf0d3d68d",
+   "new_bytes": 10597
+  },
+  {
+   "rel": "hive/detail_scuttle_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "763462276110cb39175b162e4bab70be7826cba4bba5c269327e101b1d353fde",
+   "source_bytes": 10144,
+   "new_sha256": "b0ec148d60da05b206bd8dec40d675850939a6e0397eadc7b2d159a42014d8cc",
+   "new_bytes": 13008
+  },
+  {
+   "rel": "hive/hive_spawn_alert_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "3e4797a11162838ef7f7a5b665a5413b2ce1d66b250a6ba74f59cfaea54760fd",
+   "source_bytes": 11520,
+   "new_sha256": "9b021734598c2d8187fa736b1f219f5a94285fe0d5ba65df6e76845406aac79b",
+   "new_bytes": 12914
+  },
+  {
+   "rel": "hive/hive_spawn_alert_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "ac299ff160bff4fa7bc82de98fabdc5a6bba7343968c08f4dfc510722d7fdeb2",
+   "source_bytes": 12274,
+   "new_sha256": "63319e90366c4d7019ba5838b361b623c80690eeaf45d851d9de0d75ecd7a951",
+   "new_bytes": 15210
+  },
+  {
+   "rel": "hive/hive_spawn_alert_03.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "39ff58369bcb1b3d4da5e7d5b48cb8eed41755ff13e6beb029e17a4263f932f6",
+   "source_bytes": 15631,
+   "new_sha256": "4f68d6d71d5ea636f01143cb4c44240d369eeb976046d5d72dbd9682a3f3036f",
+   "new_bytes": 13341
+  },
+  {
+   "rel": "hive/hive_spawn_alert_04.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "c637b334a6d2a69ca4de92bc91dc8b7f50e7feec0f2b956120b396003f1a9ecc",
+   "source_bytes": 17284,
+   "new_sha256": "6ee2ceb3b40d23b79a9731532653f595c3d29955a110f2dbd918949b32677e5f",
+   "new_bytes": 15884
+  },
+  {
+   "rel": "hive/hive_spawn_attack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "08c9aba1159b13bc532af9a06a43ba7e5569435bd5dc988faa2498b235b85fcc",
+   "source_bytes": 7005,
+   "new_sha256": "0271b08e688fd733caa713366edcccd7c08c1cf4193943dfebd34f18df9d705d",
+   "new_bytes": 8865
+  },
+  {
+   "rel": "hive/hive_spawn_attack_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "853f733f3205f03c30a1373a4c09f2be205cf2ce9684a94e4aa387b17bb5d1c5",
+   "source_bytes": 11656,
+   "new_sha256": "572ee98a9cb021c824c2edeecd56b1a4d1606e27a7701d860d4aac13edb5472d",
+   "new_bytes": 10569
+  },
+  {
+   "rel": "hive/hive_spawn_attack_03.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "49b673011ea79f5346ffc054f9faf821af4206e3df66448ed1a01c017642c7bf",
+   "source_bytes": 9104,
+   "new_sha256": "6f47c41fd718f807744c962ab174515a03a8854da335e48b4514852972314b8c",
+   "new_bytes": 12189
+  },
+  {
+   "rel": "hive/hive_spawn_attack_04.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "59bf4c02dc5689896febac18e1b2e13008a6c696867cb61a435b3923f876a3cf",
+   "source_bytes": 10119,
+   "new_sha256": "bfadd906db470cb7081b2e48395c9ecd2d9143960b028a6b416a3cdbbb9465e4",
+   "new_bytes": 14670
+  },
+  {
+   "rel": "hive/hive_spawn_death_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "9f4f678e56cded85aa5eeaf6424b0f744e40b90d8d39a48177bf2bcdad9dbbdd",
+   "source_bytes": 18045,
+   "new_sha256": "105afa42fa0014b11a18f4a90c79ce6dcdf51dd5471debd73246ec9dbf73fdfe",
+   "new_bytes": 37899
+  },
+  {
+   "rel": "hive/hive_spawn_death_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "0833851bf6301f9b1b955681aadbe51e7a3f237f24fb26cbcce6240124dbfdee",
+   "source_bytes": 21226,
+   "new_sha256": "014bc2a18723f0e82c88128eb5dc42063d461f4da57769d6dd6bf778c224b137",
+   "new_bytes": 41979
+  },
+  {
+   "rel": "hive/hive_spawn_death_03.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "805e593ad5c8dff303cf03ae61518b6bbe13c645274cae72eb80785b0931d2d0",
+   "source_bytes": 21478,
+   "new_sha256": "b70c68b201bc03f8a0409c7baf7c2131726b6af13807f82ee4ff73bf74dc8db0",
+   "new_bytes": 40757
+  },
+  {
+   "rel": "hive/hive_spawn_death_04.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "b8e0c08dcf204a680b0f31c3110de6a3820914935261f319d86360a1d0f53ec2",
+   "source_bytes": 15639,
+   "new_sha256": "7296b49ccc8b3def068eb275b7c08730b616c441a14c2755b0eb2ffabc3683b6",
+   "new_bytes": 28614
+  },
+  {
+   "rel": "hive/hive_spawn_hurt_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "a872da23bb7cfdc56ae07918e2f7d62fcc88bec6509481c384929ef93b018261",
+   "source_bytes": 7620,
+   "new_sha256": "1499b3eeb44c6d7f75cb6b5e750bc83b99e73816bad6b3536627cec8ac395608",
+   "new_bytes": 9401
+  },
+  {
+   "rel": "hive/hive_spawn_hurt_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "658d5145a11716af0497a63f3a577f68d8249012cfd7f4a2a68b165fa64d1753",
+   "source_bytes": 6590,
+   "new_sha256": "e5d883443cb7805b8def591bcad4e59e6f3feee204ca38d4a45c32ec5b62e4bb",
+   "new_bytes": 9732
+  },
+  {
+   "rel": "hive/hive_spawn_hurt_03.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "cb5e9c56bf79048fd666c2e14b508b19e20d7e6080a1c7c44e749bb4307f879d",
+   "source_bytes": 7617,
+   "new_sha256": "ea1a8d466b784bcd0eb1e055c1c4a527ace1b54037b78c2c43a1e8f2e2c2cea1",
+   "new_bytes": 8357
+  },
+  {
+   "rel": "hive/hive_spawn_hurt_04.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "916bd2c90b987cf991cce961498c607229aa10a00c780ff1c2cc1d48a4df47a3",
+   "source_bytes": 10180,
+   "new_sha256": "91f6f2d6a47ce32254f30dff439d734dd266527cf3aa7719fe24da17ea79ff32",
+   "new_bytes": 6928
+  },
+  {
+   "rel": "hive/hive_spawn_hurt_critical_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "986a566c7c07ab66639e88055df4756ae7c5e43ac139dbb788673f1144012f55",
+   "source_bytes": 10011,
+   "new_sha256": "83eba2d764d3a2f6ccfdbea15c3598a94c9f344739f7977882dffe7ab5cecaa5",
+   "new_bytes": 18559
+  },
+  {
+   "rel": "hive/hive_spawn_hurt_critical_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "dd768dbf75baab8be02cc0f0288b0bb5572997acba6ffb7f0fcb00f2229b1bf7",
+   "source_bytes": 8267,
+   "new_sha256": "a3b672635856eef81de785fcd92f5eb46f8e516e402618c30f83e4154c9b844c",
+   "new_bytes": 16896
+  },
+  {
+   "rel": "hive/hive_spawn_hurt_critical_03.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "1f4e7b9f0d0257f8dd17a6be2316d634437900d8ae65ec23a5f0dc4aabb47766",
+   "source_bytes": 8898,
+   "new_sha256": "7ea837cd1ea63c39c8188e176731627bb90cd814d7311aaa2fee43c387993c19",
+   "new_bytes": 17744
+  },
+  {
+   "rel": "hive/hive_spawn_hurt_critical_04.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "dffe15d185c2698992517e5bf3a84621a7b105394cb866040d6ef25de2a1b298",
+   "source_bytes": 9328,
+   "new_sha256": "98fcb64f385d9c2e9da01281b47b9ffc51cc8bc5a3e3173f4a94e67f8dd2552b",
+   "new_bytes": 14941
+  },
+  {
+   "rel": "hive/hive_spawn_idle_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "50b449070d4f21d28dddece3684d974e724bf6f091f27a75ebd3c107b465a304",
+   "source_bytes": 47791,
+   "new_sha256": "1127b6f8e66779f3452b18cfa0479f3f08c98b0f8e65699a62b932ab0194f172",
+   "new_bytes": 71179
+  },
+  {
+   "rel": "hive/hive_spawn_idle_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "eabb5574d55e6c25a5d78c25974baa3dbd9fa4b5ec1506e8e2b0396ecd9d16aa",
+   "source_bytes": 39470,
+   "new_sha256": "fe6723d16d9f03326f1d98b706fe01eba86756733090ba52cdd2a8d301ddb74f",
+   "new_bytes": 62809
+  },
+  {
+   "rel": "hive/hive_spawn_idle_03.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "71515cc6d36de28914b42cdba52f99a5417ac469a2bba0959fcb6004df9ac8f1",
+   "source_bytes": 32235,
+   "new_sha256": "42c8b71fdebe8fba8091ca1bc5d78f5a92c4e91fab785292b1480862ac2242fa",
+   "new_bytes": 46882
+  },
+  {
+   "rel": "hive/hive_spawn_idle_04.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "b957f38c611097169744d58d3a771e54d99cd19b69649680765c95a7c5b41143",
+   "source_bytes": 68484,
+   "new_sha256": "6470ce239d739c696675e28d4d5dda231349c68dad95b435a417ff51f949b990",
+   "new_bytes": 96935
+  },
+  {
+   "rel": "hive/hive_spread_01_creep.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "09543286bbe37b53538f86ce5c938659daa28632b5fd7762857fe587004b0824",
+   "source_bytes": 10296,
+   "new_sha256": "22230084a1e1e13a8ab7dfe91be338c87244ed9fc63cf3cf39b386a4eb8e63c0",
+   "new_bytes": 15571
+  },
+  {
+   "rel": "hive/hive_spread_02_pulse.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "0b98b61b508026d2bdb33ae30e796c107284cde5c53a63a52013462eee58e55a",
+   "source_bytes": 16866,
+   "new_sha256": "d29123327f043ea42df6a0a41672f7224f278210f10ebca0245a367c2e47dc2a",
+   "new_bytes": 9634
+  },
+  {
+   "rel": "hive/hive_spread_03_swell.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "5e3f6ad4733186bdbe55c3c06bac157d798fd74ecadd0cae742f31b4f224916c",
+   "source_bytes": 25855,
+   "new_sha256": "1610d09a67117d9647d0202315669d05d506c360c19eacd7c00e568d933b3e25",
+   "new_bytes": 16838
+  },
+  {
+   "rel": "hive/spawn_creeper_crawl_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "79278b146c45c73eb4b063c6975ae3a8dd52e2e73687702c6250845ffa87f9dc",
+   "source_bytes": 19662,
+   "new_sha256": "cc45c6c26deaa11cfdee80cd8783c8d87828bd9fc62e84717a99ee8f4db1bd20",
+   "new_bytes": 16227
+  },
+  {
+   "rel": "hive/spawn_creeper_crawl_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "2bf9b24c1b5012eb02db0fa612dcb4200169171a12e8ef2ccefde58ac20f4d62",
+   "source_bytes": 21906,
+   "new_sha256": "9d1c975756229736cf57b13f972859c479053df44fbf4153141636aa37c34898",
+   "new_bytes": 18470
+  },
+  {
+   "rel": "hive/spawn_creeper_detonate_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "f1dbeb66abb1d5c93637182211b533d26cf27cf32ad4849dbb808cea35bbc37a",
+   "source_bytes": 12919,
+   "new_sha256": "a45011162aed5f1c5f8faa9157a0f28ffd024093fc2688c47f52612abc9313af",
+   "new_bytes": 10024
+  },
+  {
+   "rel": "hive/spawn_creeper_detonate_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "19094a68ab496d7c3307004802b3db5139943f6401a98c0077d434d70b1cccd5",
+   "source_bytes": 11723,
+   "new_sha256": "eeb947da0799525ccce7e3c42ed6c5c7c5c31111d671aa6e7db7b8c44ef17ec8",
+   "new_bytes": 8940
+  },
+  {
+   "rel": "hive/spawn_creeper_sac_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "9233040b13dd4b70717f7ef62efb9a715840931120aac03e807ed3d504980b5f",
+   "source_bytes": 18010,
+   "new_sha256": "b3c9a985d4be8d30bc4f2de7ca6800eb6c76b0db058536389cd3d7678b873547",
+   "new_bytes": 11051
+  },
+  {
+   "rel": "hive/spawn_creeper_sac_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "bf29f52c8eabc57e17148b4bbfa8d431c6986149b78647fa534e891598167fb5",
+   "source_bytes": 15793,
+   "new_sha256": "e3239b6086aecc4cd3e01a42ed761c48fa16261eb78fe210b0527d0c1abe6a0d",
+   "new_bytes": 9898
+  },
+  {
+   "rel": "hive/spawn_creeper_sac_03.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "0ad91ce7dbea86c8102b67c46268e8d628680cdc92b532dc92d30c0dc5335463",
+   "source_bytes": 22846,
+   "new_sha256": "a9e3f8d5a196cc833dcd62e593aa3fd711f8cf10ac05498008d610df61405080",
+   "new_bytes": 10992
+  },
+  {
+   "rel": "hive/spawn_skeleton_blade_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "413dfe9507c0f48daf49555d7450ab9ca0f0e3440fc39edfa2f06104924d08fa",
+   "source_bytes": 15245,
+   "new_sha256": "7706b84a4aad45d0a116616ab609968f6a2680a7c71de35d86e061638242ac29",
+   "new_bytes": 9201
+  },
+  {
+   "rel": "hive/spawn_skeleton_blade_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "0da971725104c9f492c6f8a1fefb6c42568e9c83d3fe85f81b980a6de5e42e1a",
+   "source_bytes": 18133,
+   "new_sha256": "0973687108d40ceebb62d7a2b0773d41fcbd29dbde3135e045133b1dc935baa0",
+   "new_bytes": 10485
+  },
+  {
+   "rel": "hive/spawn_skeleton_blade_03.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "989771ecc6b7476fd0d1f2d9837b4eb392781e0b0d58aeeaa799fc1eb718a0cb",
+   "source_bytes": 13665,
+   "new_sha256": "1cba816025920a8c78aab3a7d14aca9bfe042bc9366278f97ab8b6a7659e3370",
+   "new_bytes": 9998
+  },
+  {
+   "rel": "hive/spawn_skeleton_bonecrack_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "6c7097a013f4ea2fc87fe986843621f1190ecb72a3d0e8bfcaa1d0aec5117b2b",
+   "source_bytes": 9645,
+   "new_sha256": "76a47420413d9525c3eae88d6df7f7def5f896a10d91a829e350a72705e1090f",
+   "new_bytes": 9020
+  },
+  {
+   "rel": "hive/spawn_skeleton_bonecrack_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "654de688239167ee4f8ae8463e9ddea9ca019ddd3d045e822edbb489ee9ce218",
+   "source_bytes": 9742,
+   "new_sha256": "485a7aa325ed6fd219f75fbee6be38368fd7c17d3f9b05ce786a7df8d956a49c",
+   "new_bytes": 9813
+  },
+  {
+   "rel": "hive/spawn_skeleton_whip_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "15f1cf6602246ba37a6ffc04d79a8c7b426a6d70c1b2c797565239d2d0151a29",
+   "source_bytes": 15227,
+   "new_sha256": "8d8fc41d65e7b0f359267b699929c58707bbb466c4ccbc33a8d3d47c37eb36a5",
+   "new_bytes": 10552
+  },
+  {
+   "rel": "hive/spawn_skeleton_whip_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "e0e6ee4d65ab5e46b8509c5b070f6e0b3d20cb0cb2b3e2d4fb168287393b7aba",
+   "source_bytes": 12223,
+   "new_sha256": "422046d0503bd82087b589bb0ee3fe3b36b48911cb83f76cc141914873ebccb2",
+   "new_bytes": 8802
+  },
+  {
+   "rel": "hive/spawn_skeleton_whip_03.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "1a4dc9d9802fae64e19f24c814c06c77d3c74d7ecd06c761eb1fddce78a726cf",
+   "source_bytes": 18122,
+   "new_sha256": "b5abafda40ca54d01218e9ec897169cac577ec49222f0ed05985d740aa5f4144",
+   "new_bytes": 11681
+  },
+  {
+   "rel": "hive/zone_stinger_deep.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "ae1a19c14a241ef2a904e8c62279443d01eb30d31f5ea81240d9ff7e3f54a819",
+   "source_bytes": 23451,
+   "new_sha256": "1e76ab058342619fb529d2960e1e88ac7d1f9e9ff3e6dc5dead3a7cbe72ace78",
+   "new_bytes": 37438
+  },
+  {
+   "rel": "hive/zone_stinger_intensify.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "8e69ddb299aa8ad45c13ee857ba5131848abe6d1c45dc5bb3d921559f115fc52",
+   "source_bytes": 19305,
+   "new_sha256": "026381cf29e1d0f55b5210160bc5544b6c584a2a6df3b8476aadd312dddc6b0f",
+   "new_bytes": 31455
+  },
+  {
+   "rel": "hive/zone_stinger_release.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "b01c8d08b146e3de57d2030292369b5176b87fd13310256de4cf2425e6c363ff",
+   "source_bytes": 14715,
+   "new_sha256": "357ec61628f1044440a4a981dc043af93dbe4c1b86c201e7d7cfbe19bb07a6c4",
+   "new_bytes": 22346
+  },
+  {
+   "rel": "item/dart_hit.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "1a28ac24cad31453ee13544d12023fc59b0de4dc73452f4c8068212a06bc523e",
+   "source_bytes": 11504,
+   "new_sha256": "a35e7ca710e06cd9af2f696d4165033519b40a5d68fb95798380e4358ef7395d",
+   "new_bytes": 8056
+  },
+  {
+   "rel": "item/inoculator_fire.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "042b258ca33eadee5c02b0d528e431a33679c28d2a1c1ffbeec561ecba439f96",
+   "source_bytes": 10490,
+   "new_sha256": "8a67aff15f2a2a1f70b597da54ae48f15231770036a9fc9afdfc9e3a2bfa3553",
+   "new_bytes": 8717
+  },
+  {
+   "rel": "item/purification_vial_break_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "fdb3d4bbfa7e9d0ef7b5b235049dc57eeceb687104d96a20a5d215ebf139d955",
+   "source_bytes": 14939,
+   "new_sha256": "ddac0ba839c42307ca874c81c6a25054c21c38acf225566f08f9e20ab55277bf",
+   "new_bytes": 9605
+  },
+  {
+   "rel": "item/purifier_ignite.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "93f47f77f888bb28280c6e854d644fe447646a6cb2eed06b144312db2adae7d0",
+   "source_bytes": 19819,
+   "new_sha256": "4dbbf7a2815eeced3579916654281395780642f22dc7f6f3e1c5b53574e0c241",
+   "new_bytes": 12566
+  },
+  {
+   "rel": "item/purifier_lamp_ignite_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "ccb0a123d0fbc24b14d912f3dcb613fa94cbaf7cc52c574afbd2a1f363edcf17",
+   "source_bytes": 25511,
+   "new_sha256": "65c19b9f7cff8e6bdc045a58692d9ad45c26170eabcb362ac126e39ae413b6c8",
+   "new_bytes": 16542
+  },
+  {
+   "rel": "item/purifier_loop.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds",
+    "sounds_380"
+   ],
+   "source_sha256": "5e22b5c0957ed7b7abd41759cb70d69692c4eee537ab56b1bceecd12cd06adb4",
+   "source_bytes": 78472,
+   "new_sha256": "73904a7806cb4580d5a43631d1746fd32502e9edf3fca95e0e0ebdabdcffb458",
+   "new_bytes": 52536
+  }
+ ]
+}

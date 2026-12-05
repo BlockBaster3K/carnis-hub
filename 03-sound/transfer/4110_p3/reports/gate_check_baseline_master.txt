@@ -1,0 +1,25 @@
+# cmd: python3 03-sound/check_baseline_master.py --bank <банк> --quiet
+# cwd: /tmp/c4110 (репозиторий тега v4.11.0 — скрипт лежит в 03-sound/)
+# date: 2026-12-05T11:30:39Z
+#
+# Банк в состоянии Пакета 2 (релиз + оверлеи Пакетов 0 и 1), до оверлея Пакета 3.
+# Устаревших записей: 7 (--quiet печатает первые пять).
+  x файл изменён, число baseline(M) устарело: 7
+      ! sounds_380/entity/infected_pillager_ambient_01.ogg
+      ! sounds_380/entity/infected_ravager_ambient_01.ogg
+      ! sounds_380/entity/infected_vindicator_ambient_01.ogg
+      ! sounds/combat/combat_flesh_hit_deep_01_axe.ogg
+      ! sounds/flesh/flesh_block_step_01.ogg
+ИТОГ: НЕАКТУАЛЬНО — пересчитать baseline(M) и обновить JSON (S48)
+# exit: 2
+#
+# Тот же банк после оверлея Пакета 3.
+# Устаревших записей: 147 — все записи baseline_master.json (Пакет 3 заменяет весь банк и мастеров не поставляет).
+  x файл изменён, число baseline(M) устарело: 147
+      ! sounds_380/entity/infected_blaze_ambient_01.ogg
+      ! sounds_380/entity/infected_blaze_attack_01.ogg
+      ! sounds_380/entity/infected_blaze_death_01.ogg
+      ! sounds_380/entity/infected_blaze_hurt_01.ogg
+      ! sounds_380/entity/infected_bogged_ambient_01.ogg
+ИТОГ: НЕАКТУАЛЬНО — пересчитать baseline(M) и обновить JSON (S48)
+# exit: 2

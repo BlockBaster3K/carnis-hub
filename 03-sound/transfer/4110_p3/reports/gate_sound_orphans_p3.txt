@@ -1,0 +1,6 @@
+# cmd: python3 tools/sound_orphans.py /tmp/work/zip_p3/project-4.11.0-p3.zip --quiet
+# cwd: /home/user/carnis-hub
+# date: 2026-12-04T23:00:42Z
+
+ИТОГ: СХОДИТСЯ — сирот 0, ссылок в пустоту 0
+# exit: 0

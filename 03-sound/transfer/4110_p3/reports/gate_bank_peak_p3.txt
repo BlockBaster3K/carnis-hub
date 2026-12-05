@@ -1,0 +1,36 @@
+# cmd: python3 02-reviewer/tools/bank_peak_audit.py /tmp/work/p3 --margin 0.20 --norm -1.00
+# cwd: /home/user/carnis-hub
+# date: 2026-12-04T23:00:21Z
+Пики банка: /tmp/work/p3
+Файлов: 276, не декодировано: 0
+Норма пика: ≤ -1.00 dBFS; требуемый запас: 0.20 дБ (то есть пик ≤ -1.20 dBFS)
+
+файл                                                      пик     запас  до нормы
+----------------------------------------------------------------------------------
+src/main/resources/assets/carnis/sounds/hive/hive_spawn_attack_01.ogg    -1.62      1.62      0.62
+src/main/resources/assets/carnis/sounds/entity/infected_guardian_attack_01.ogg    -1.63      1.63      0.63
+src/main/resources/assets/carnis/sounds/hive/hive_spawn_attack_04.ogg    -1.71      1.71      0.71
+src/main/resources/assets/carnis/sounds/hive/hive_spawn_hurt_01.ogg    -1.71      1.71      0.71
+src/main/resources/assets/carnis/sounds/entity/infected_slime_death_01.ogg    -1.76      1.76      0.76
+src/main/resources/assets/carnis/sounds/entity/infected_elder_guardian_death_01.ogg    -1.79      1.79      0.79
+src/main/resources/assets/carnis/sounds/hive/hive_spawn_hurt_02.ogg    -1.83      1.83      0.83
+src/main/resources/assets/carnis/sounds/entity/infected_hoglin_hurt_01.ogg    -1.84      1.84      0.84
+src/main/resources/assets/carnis/sounds/entity/infected_elder_guardian_hurt_01.ogg    -1.86      1.86      0.86
+src/main/resources/assets/carnis/sounds/entity/infected_ravager_attack_01.ogg    -1.87      1.87      0.87
+src/main/resources/assets/carnis/sounds/combat/combat_flesh_hit_deep_03_blast.ogg    -1.90      1.90      0.90
+src/main/resources/assets/carnis/sounds/hive/hive_spawn_attack_03.ogg    -1.92      1.92      0.92
+src/main/resources/assets/carnis/sounds/entity/infected_zoglin_hurt_01.ogg    -1.92      1.92      0.92
+src/main/resources/assets/carnis/sounds/entity/infected_elder_guardian_attack_01.ogg    -2.02      2.02      1.02
+src/main/resources/assets/carnis/sounds/hive/hive_spawn_death_01.ogg    -2.04      2.04      1.04
+src/main/resources/assets/carnis/sounds/entity/infected_creaking_death_01.ogg    -2.08      2.08      1.08
+src/main/resources/assets/carnis/sounds/entity/infected_shulker_attack_01.ogg    -2.14      2.14      1.14
+src/main/resources/assets/carnis/sounds/entity/infected_ravager_hurt_01.ogg    -2.16      2.16      1.16
+src/main/resources/assets/carnis/sounds/entity/infected_creaking_attack_01.ogg    -2.19      2.19      1.19
+src/main/resources/assets/carnis/sounds/entity/infected_vex_death_01.ogg    -2.22      2.22      1.22
+----------------------------------------------------------------------------------
+Худший пик: -1.62 dBFS (src/main/resources/assets/carnis/sounds/hive/hive_spawn_attack_01.ogg)
+Файлов громче нормы (-1.00): 0
+Файлов с запасом меньше 0.20 дБ: 0
+----------------------------------------------------------------------------------
+ИТОГ: ВСЁ В НОРМЕ — пики ≤ -1.00, запас ≥ 0.20 дБ
+# exit: 0

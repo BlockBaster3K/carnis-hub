@@ -1,0 +1,74 @@
+Цепочка оверлеев банка: релиз (/tmp/c4110/03-sound) → Пакет 0 → Пакет 1 → Пакет 3
+Дата стенда: 2026-12-04T22:59:47Z
+
+── Пакет 0
+    MANIFEST_ogg.txt         updated
+OK: 1 file(s) overlaid, manifests updated
+   exit: 0
+── Пакет 1
+OK: заменено файлов 31, мастеров 31, записей baseline_master.json 7; строк masters/SHA256SUMS.txt проверено 181
+   exit: 0
+
+── Сверка с банком Пакета 2 (.work/p2/sounds)
+   файлов в банке после Пакетов 0 и 1: sounds/ — 144, sounds_380/ — 132; набор равен банку Пакета 2: True; расхождений: 0
+
+── Пакет 3 (--dry-run)
+   exit: 0
+файлов в оверлее: 276
+план: заменить файлов 276 (sounds — 144, sounds_380 — 132), обновить манифесты: SHA256SUMS_all.txt, MANIFEST_canon_144.txt, SHA256SUMS_wave22.txt, SHA256SUMS.txt, MANIFEST_ogg.txt
+      строк обновить 440, добавить 0
+dry run: ничего не записано
+
+── Пакет 3 (запись)
+   exit: 0
+   предупреждений об устаревших строках манифестов: 74
+   по манифестам:      37 MANIFEST_ogg.txt      37 SHA256SUMS_all.txt 
+   (ожидаются: 37 строк SHA256SUMS_all и 37 строк MANIFEST_ogg устарели ещё в теге — Пакеты 0 и 1 их не обновляли)
+план: заменить файлов 276 (sounds — 144, sounds_380 — 132), обновить манифесты: SHA256SUMS_all.txt, MANIFEST_canon_144.txt, SHA256SUMS_wave22.txt, SHA256SUMS.txt, MANIFEST_ogg.txt
+      строк обновить 440, добавить 0
+OK: заменено файлов 276 (sounds — 144, sounds_380 — 132); строк манифестов обновлено 440, добавлено 0; манифесты: SHA256SUMS_all.txt, MANIFEST_canon_144.txt, SHA256SUMS_wave22.txt, SHA256SUMS.txt, MANIFEST_ogg.txt
+
+── Сверка результата с каноном шины (03-sound)
+   файлы: sounds/ — 144, sounds_380/ — 132; расхождений с каноном: 0
+   SHA256SUMS_all.txt: строк 159; строки файлов sounds/ совпадают с каноном: 144 из 144
+   MANIFEST_ogg.txt: строк 159; строки файлов sounds/ совпадают с каноном: 144 из 144
+   MANIFEST_canon_144.txt: строк 144; совпадают с файлами банка: 144
+   SHA256SUMS_wave22.txt: совпадает с каноном: True
+   SHA256SUMS.txt: совпадает с каноном: True
+   строки без файла (предсуществующие, оверлей не трогает): 15 — archive/hive/amalgam_breath_01_w1516.ogg, archive/hive/amalgam_breath_02_w1516.ogg, archive/hive/amalgam_shuffle_01_w1516.ogg, archive/hive/amalgam_shuffle_02_w1516.ogg, archive/hive/amalgam_shuffle_03_w1516.ogg, archive/hive/amalgam_slam_01_w1516.ogg, archive/hive/amalgam_slam_02_w1516.ogg, archive/hive/spawn_creeper_crawl_01_w1516.ogg, archive/hive/spawn_creeper_crawl_02_w1516.ogg, archive/hive/spawn_creeper_detonate_01_w1516.ogg, archive/hive/spawn_creeper_detonate_02_w1516.ogg, archive/hive/spawn_creeper_sac_01_w1516.ogg, archive/hive/spawn_creeper_sac_02_w1516.ogg, archive/hive/spawn_creeper_sac_03_w1516.ogg, block/nervous_twitch.ogg
+
+── tools/sound_check.py на банке после оверлея (раскладка тега)
+   exit: 1
+MANIFEST_ogg.txt:    записей 159, совпало 144, расхождений 0, отсутствует 15
+SHA256SUMS_wave22.txt: записей 4, совпало 4, расхождений 0, отсутствует 0
+
+все файлы учтены хотя бы в одном манифесте
+побайтовых дублей нет
+
+ИТОГ: ошибок 30
+
+── Раскладка канона шины: 276 файлов Пакета 2 в sounds/ + 14 архивных, манифесты эпохи Пакета 2 (коммит 9a2f065)
+   exit: 0
+   предупреждений об устаревших строках: 132
+план: заменить файлов 276 (sounds — 276), обновить манифесты: SHA256SUMS_all.txt, SHA256SUMS_wave22.txt, SHA256SUMS.txt, MANIFEST_ogg.txt
+      строк обновить 296, добавить 264 (строк не было: SHA256SUMS_all.txt — 132, MANIFEST_ogg.txt — 132)
+OK: заменено файлов 276 (sounds — 276); строк манифестов обновлено 296, добавлено 264; манифесты: SHA256SUMS_all.txt, SHA256SUMS_wave22.txt, SHA256SUMS.txt, MANIFEST_ogg.txt
+   файлов: 290 против 290 в каноне; расхождений: 0
+   SHA256SUMS_all.txt: строк 291 против 290 в каноне; строки существующих файлов совпадают: 290 из 290; строк без файла: 1 (block/nervous_twitch.ogg)
+   MANIFEST_ogg.txt: строк 291 против 290 в каноне; строки существующих файлов совпадают: 290 из 290; строк без файла: 1
+   порядок строк совпадает с каноном (после удаления строк без файла): True
+   SHA256SUMS.txt: побайтово равен канону: True
+   SHA256SUMS_wave22.txt: побайтово равен канону: True
+
+── Негативный тест: к sounds/amb/hive_ambient_01.ogg дописан 1 байт
+   --dry-run:
+   exit: 1
+файлов в оверлее: 276
+ПРОВАЛ — ничего не записано:
+  x sounds/amb/hive_ambient_01.ogg: sha банка d765ddaa8b4b… не равен исходнику Пакета 2 c4e1d7061204… (нужен --accept-source)
+   запись:
+   exit: 1
+файлов в оверлее: 276
+ПРОВАЛ — ничего не записано:
+  x sounds/amb/hive_ambient_01.ogg: sha банка d765ddaa8b4b… не равен исходнику Пакета 2 c4e1d7061204… (нужен --accept-source)
+   файл не тронут: да
