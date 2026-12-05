@@ -17,7 +17,7 @@ public final class EyeEconomy {
         if (!level.hasChunkAt(pos)) return null;
         var state = level.getBlockState(pos);
         if (!state.is(ModBlocks.HIVE_EYE.get()) && !state.is(ModBlocks.ALL_SEEING_EYE.get())) return null;
-        if (!(level.getBlockEntity(pos) instanceof EconomicEye eye) || eye.isRemoved() || !eye.economicIdentityValid()) return null;
+        if (!(level.getBlockEntity(pos) instanceof EconomicEye eye) || eye.economicEyeRemoved() || !eye.economicIdentityValid()) return null;
         return eye;
     }
     public static HiveOwnership.BlockBinding binding(ServerLevel level, BlockPos pos) {

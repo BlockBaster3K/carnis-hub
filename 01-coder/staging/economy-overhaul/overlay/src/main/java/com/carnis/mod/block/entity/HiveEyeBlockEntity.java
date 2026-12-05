@@ -57,6 +57,7 @@ import java.util.UUID;
 
 public final class HiveEyeBlockEntity extends BlockEntity implements GeoBlockEntity, GameEventListener.Holder<GameEventListener>, com.carnis.mod.economy.EconomicEye {
     private com.carnis.mod.economy.HiveNodeIdentity economicIdentity = com.carnis.mod.economy.HiveNodeIdentity.unboundBlock();
+    @Override public boolean economicEyeRemoved() { return isRemoved(); }
     @Override public boolean economicIdentityValid() { return economicIdentity.isValid(); }
     @Override public java.util.UUID economicHiveId() { return economicIdentity.hive(); }
     @Override public java.util.UUID economicInstanceId() { return economicIdentity.instance(); }

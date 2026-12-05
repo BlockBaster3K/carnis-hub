@@ -13,7 +13,7 @@ public final class HiveAlarmEconomyTest {
  static void check(boolean v,String m){if(!v)throw new AssertionError(m);}
  static final class Eye implements EconomicEye {
   HiveNodeIdentity id=HiveNodeIdentity.unboundBlock(); boolean removed;
-  public boolean isRemoved(){return removed;}
+  public boolean economicEyeRemoved(){return removed;}
   public boolean economicIdentityValid(){return id.isValid();}
   public UUID economicHiveId(){return id.hive();}
   public UUID economicInstanceId(){return id.instance();}

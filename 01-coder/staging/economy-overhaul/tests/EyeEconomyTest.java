@@ -11,7 +11,7 @@ public final class EyeEconomyTest {
     static final class Eye implements EconomicEye {
         private HiveNodeIdentity id = HiveNodeIdentity.unboundBlock();
         boolean removed;
-        public boolean isRemoved() { return removed; }
+        public boolean economicEyeRemoved() { return removed; }
         public boolean economicIdentityValid() { return id.isValid(); }
         public UUID economicHiveId() { return id.hive(); }
         public UUID economicInstanceId() { return id.instance(); }
@@ -30,6 +30,10 @@ public final class EyeEconomyTest {
             level.testStates.put(pos, ModBlocks.HIVE_EYE.get().defaultBlockState()); level.testBlockEntities.put(pos, original);
             check(EyeEconomy.bindFromMember(level, pos, builder), "register eye");
             UUID originalId = EyeEconomy.binding(level, pos).instance();
+            original.removed = true;
+            check(EyeEconomy.binding(level, pos) == null, "removed eye is rejected via mod-owned bridge");
+            original.removed = false;
+            check(EyeEconomy.binding(level, pos) != null, "live eye remains available");
             check(EyeEconomy.mayUpgrade(level, pos, builder) && !EyeEconomy.mayUpgrade(level, pos, foreign), "owner only");
             var obstruct = HiveSpendJournal.Plan.initialPriceAt(UUID.randomUUID(), hive, HiveSpendJournal.Action.INFECT_BLOCK, pos.asLong(), UUID.randomUUID());
             check(data.beginSpend(obstruct) == HiveSpendJournal.Result.APPLIED && !EyeEconomy.mayUpgrade(level,pos,builder), "claimed eye skipped");

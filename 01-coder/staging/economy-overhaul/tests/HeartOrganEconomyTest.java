@@ -14,7 +14,7 @@ public final class HeartOrganEconomyTest {
     static void check(boolean v, String m) { if (!v) throw new AssertionError(m); }
     static final class Eye implements EconomicEye {
         final HiveNodeIdentity id = HiveNodeIdentity.unboundBlock();
-        public boolean isRemoved() { return false; }
+        public boolean economicEyeRemoved() { return false; }
         public boolean economicIdentityValid() { return id.isValid(); }
         public UUID economicHiveId() { return id.hive(); }
         public UUID economicInstanceId() { return id.instance(); }

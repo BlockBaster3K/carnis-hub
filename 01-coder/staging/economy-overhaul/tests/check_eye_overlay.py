@@ -42,5 +42,10 @@ for name in ('HiveEyeBlock', 'AllSeeingEyeBlock'):
 for name in ('HiveEyeBlockEntity', 'AllSeeingEyeBlockEntity'):
     text = read(f'block/entity/{name}.java')
     assert 'implements GeoBlockEntity' in text and 'EconomicEye' in text
+    assert 'boolean economicEyeRemoved() { return isRemoved(); }' in text
     assert 'economicIdentity.write(tag)' in text and 'HiveNodeIdentity.readBlock(tag)' in text
 print('check_eye_overlay: PASS (source structure only)')
+
+interface = read('economy/EconomicEye.java')
+assert 'boolean economicEyeRemoved();' in interface and 'boolean isRemoved();' not in interface
+assert 'eye.economicEyeRemoved()' in helper and 'eye.isRemoved()' not in helper

@@ -19,14 +19,14 @@ ee27d77e7ec7a028b00b3e3e70bcb33ea4008d880a3d045a3b3541f550301770  ./src/main/jav
 21273804c7d8b0d3416b266a521b565a4f117a29e25ab00e66ccbe995920b967  ./src/main/java/com/carnis/mod/block/SynapticPylonBlock.java
 6df3fc9409a11d96bbec4ca8ec4176f9c35e3cc152be32d5f7063e6b74de8fb5  ./src/main/java/com/carnis/mod/block/ThornWhipBlock.java
 29f05f95e075aa715c18cd9f9681ec93cb5d3939cb7da26b1215f51bd1ba0d4a  ./src/main/java/com/carnis/mod/block/entity/AbyssalMawBlockEntity.java
-ca128d803a1ad16552716f8d45e87ffdd5604334e98906fc82024161f659dc54  ./src/main/java/com/carnis/mod/block/entity/AllSeeingEyeBlockEntity.java
+38a9921f73d407650493a58a2f0f37274a38f89c33f0f533a8554d3fb406d9ba  ./src/main/java/com/carnis/mod/block/entity/AllSeeingEyeBlockEntity.java
 a56041be4b606b12b9c2e342e790e3b1ebe38f7549254174ce63afc13c3ae98a  ./src/main/java/com/carnis/mod/block/entity/BiomassRemainsBlockEntity.java
 3c8ee6cd9d38bffd9dcb3586170350e142cfcdc671ad864762e46d602a040082  ./src/main/java/com/carnis/mod/block/entity/EyeRelayBlockEntity.java
 60a58fbfb516a0ba6f715321e0f354e30c6bcaea50d6ecbb05dfa1c7de4a1392  ./src/main/java/com/carnis/mod/block/entity/FleshBulbBlockEntity.java
 df7c2de6275518eed54449721f96f28a79128ebceba8abfab1c6b2e71c7484e2  ./src/main/java/com/carnis/mod/block/entity/FleshTransitionBlockEntity.java
 32402226fcf5460676abf60d36927d0b510dc47534c4ce4297ff725e504031dc  ./src/main/java/com/carnis/mod/block/entity/FleshVeinsBlockEntity.java
 462854f07e79ed96964ee6ad98c3c2153c328b50aa24ac22befd56b3ca2e04f5  ./src/main/java/com/carnis/mod/block/entity/GastricBasinAnchorBlockEntity.java
-d3461baf4e4e1689cc41c032df7a8bf563a193e6533c46a588b6fcd782ad747a  ./src/main/java/com/carnis/mod/block/entity/HiveEyeBlockEntity.java
+f8d7456ec45b80e9b039e5f8b12a0710d4ef28f8018a017f99f2f0a55a56f81f  ./src/main/java/com/carnis/mod/block/entity/HiveEyeBlockEntity.java
 b2321a47d0bf6d206f7cffc32a13e4185d346f86e2531401ef1ef93e1959a530  ./src/main/java/com/carnis/mod/block/entity/HiveStructureBlockEntity.java
 61e76249ec1d5c0221c25f011587a37964b145e240be84858683ae34318b2205  ./src/main/java/com/carnis/mod/block/entity/NerveDomeCoreBlockEntity.java
 8879dc4a486c600978e17e057d2a8ee6207607e9b9912d1fb7c11bef23a60bab  ./src/main/java/com/carnis/mod/block/entity/NervePillarBlockEntity.java
@@ -54,8 +54,8 @@ bca5cdffb84d82f50ba003e71b484b8a780f06787079bbcbd9fa14103c837052  ./src/main/jav
 5c9a077b014e2f72b152967d2beb30ef450eb4b6b096874e857922fa8de63bd4  ./src/main/java/com/carnis/mod/economy/DirectorySync.java
 321197aa33cd215c8290e7430da02dbab2cf830789efb3ca7a3ede15af3e7c8a  ./src/main/java/com/carnis/mod/economy/DomeEconomy.java
 8ab52731770ec8517315f58be62f0121c5092a807d391d99e2c8240a13e9730e  ./src/main/java/com/carnis/mod/economy/DomeShellFence.java
-4a8c81e70df27410b4b0c8f66a8fa2224e007f8609567a9705de24021b065e22  ./src/main/java/com/carnis/mod/economy/EconomicEye.java
-384683bd203217c3138fde598f4b1d1f487a279f072f0863fcae314afce3d917  ./src/main/java/com/carnis/mod/economy/EyeEconomy.java
+9cbd738b9492448729e507c4833ba32e101cc86b375d7937c5318a736ad2f464  ./src/main/java/com/carnis/mod/economy/EconomicEye.java
+c13812750097b3b68cd43141dbeebcb2ed32c42d2f302cc710acd4cbdfea283d  ./src/main/java/com/carnis/mod/economy/EyeEconomy.java
 6409735d936f8d884b7475b030cd58c1cf3fdb89713b6519c206142379d3d23c  ./src/main/java/com/carnis/mod/economy/FleshSupportEconomy.java
 e9338434454b8d4973b1e6c46ed61fe480fa9d049d3bd68bcead43d31914e32b  ./src/main/java/com/carnis/mod/economy/FloraGrowthFence.java
 ff2bc05db4465d554075b5a7afbce0ff3ba50147f4d948ba3f92a9162c29e562  ./src/main/java/com/carnis/mod/economy/HeartBirthEconomy.java

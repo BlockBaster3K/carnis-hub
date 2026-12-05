@@ -15,7 +15,7 @@ public final class EyeReinforcementSafetyTest {
  static void check(boolean b,String message){if(!b)throw new AssertionError(message);}
  static final class Eye implements EconomicEye {
   HiveNodeIdentity id=HiveNodeIdentity.unboundBlock();
-  public boolean isRemoved(){return false;}
+  public boolean economicEyeRemoved(){return false;}
   public boolean economicIdentityValid(){return id.isValid();}
   public UUID economicHiveId(){return id.hive();}
   public UUID economicInstanceId(){return id.instance();}
