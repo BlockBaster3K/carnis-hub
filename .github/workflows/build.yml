@@ -1065,7 +1065,7 @@ jobs:
           sha256sum -c SHA256SUMS.txt
           gh release create "$TAG" carnis-4.11.0-economy-test.3.jar SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false \
-            --title "Carnis 4.11.0 — экономика, тест 2" \
+            --title "Carnis 4.11.0 — экономика, тест 3" \
             --notes-file "$GITHUB_WORKSPACE/01-coder/staging/economy-overhaul/TEST-RELEASE.md"
 
   publish-verified-economy-test3:
@@ -1100,6 +1100,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          trap 'echo "::error::Artifact validation or publication failed on line $LINENO (status $?)"' ERR
           cd verified-artifact
           test -s carnis-4.11.0-economy-test.3.jar
           test -s SHA256SUMS.txt
