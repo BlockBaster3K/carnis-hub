@@ -1085,6 +1085,16 @@ jobs:
           set -euo pipefail
           gh run view 47455110241 --json status,conclusion,headSha,headBranch,event \
             | jq -e '.status == "completed" and .conclusion == "success" and .headSha == "310ec07b3de5c8eb23bcaafb906992a1444468f3" and .headBranch == "arena/183bee1c-carnis-hub" and .event == "push"' > /dev/null
+          # Promote the tested artifact at the current branch tip. Only this workflow
+          # and the explanatory notes may differ from the commit that was built.
+          git fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/arena/183bee1c-carnis-hub | cut -f1)" = "$GITHUB_SHA"
+          while IFS= read -r changed; do
+            case "$changed" in
+              '.github/workflows/build.yml'|'01-coder/staging/economy-overhaul/natural-seed-test3-notes.md') ;;
+              *) echo "::error::Untested change since artifact build: $changed"; exit 1 ;;
+            esac
+          done < <(git diff --name-only --no-renames 310ec07b3de5c8eb23bcaafb906992a1444468f3 "$GITHUB_SHA")
           if gh release view v4.11.0-economy-test.3 >/dev/null 2>&1 || git ls-remote --exit-code --tags origin refs/tags/v4.11.0-economy-test.3 >/dev/null 2>&1; then
             echo '::error::Tag or release already exists; refusing to overwrite'
             exit 1
@@ -1110,7 +1120,7 @@ jobs:
           unzip -p carnis-4.11.0-economy-test.3.jar META-INF/mods.toml | grep -F '4.11.0-economy-test.3'
           set +e
           output=$(gh release create v4.11.0-economy-test.3 carnis-4.11.0-economy-test.3.jar SHA256SUMS.txt \
-            --repo "$GITHUB_REPOSITORY" --target 310ec07b3de5c8eb23bcaafb906992a1444468f3 --prerelease --latest=false \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false \
             --title 'Carnis 4.11.0 — экономика, тест 3' \
             --notes-file "$GITHUB_WORKSPACE/01-coder/staging/economy-overhaul/TEST-RELEASE.md" 2>&1)
           rc=$?
