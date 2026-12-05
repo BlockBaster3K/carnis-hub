@@ -1108,7 +1108,19 @@ jobs:
           grep -E '^[a-f0-9]{64}  carnis-4\.11\.0-economy-test\.3\.jar$' SHA256SUMS.txt
           sha256sum -c SHA256SUMS.txt
           unzip -p carnis-4.11.0-economy-test.3.jar META-INF/mods.toml | grep -F '4.11.0-economy-test.3'
-          gh release create v4.11.0-economy-test.3 carnis-4.11.0-economy-test.3.jar SHA256SUMS.txt \
+          set +e
+          output=$(gh release create v4.11.0-economy-test.3 carnis-4.11.0-economy-test.3.jar SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --target 310ec07b3de5c8eb23bcaafb906992a1444468f3 --prerelease --latest=false \
             --title 'Carnis 4.11.0 — экономика, тест 3' \
-            --notes-file "$GITHUB_WORKSPACE/01-coder/staging/economy-overhaul/TEST-RELEASE.md"
+            --notes-file "$GITHUB_WORKSPACE/01-coder/staging/economy-overhaul/TEST-RELEASE.md" 2>&1)
+          rc=$?
+          set -e
+          if [ "$rc" -ne 0 ]; then
+            while IFS= read -r line; do
+              line=${line//%/%25}
+              line=${line//$'\r'/%0D}
+              echo "::error::$line"
+            done <<< "$output"
+            exit "$rc"
+          fi
+          echo "$output"
