@@ -1,13 +1,16 @@
 # -*- coding: utf-8 -*-
 """Существа: Улей, амальгам, заражённые мобы.
 
-Голосов-«гласных» здесь нет. Звук существа собирается из четырёх слоёв:
+Звук существа собирается из пяти слоёв:
   * удар по телу (плоть, кость, хитин, гель, воздух) — реакция на ранение и гибель;
   * гортанный хрип (core.rasp): нерегулярные срывы через неподвижные резонаторы;
+  * голос (hive.voice): слоги с высотой и широкими глиссандо, «мокрая глотка», слюна, шипение —
+    по референсам Зергов (SC2), Ксеноморфа и Тиранидов: 3–8 всплесков по 0,1–0,4 с, атака 0,1–0,4 с;
   * дыхание: шум через неподвижные форманты;
-  * «подпись» тела: костяной стук, хитиновые щелчки, скрип, шипение.
+  * «подпись» тела: костяной стук, хитиновые щелчки, стрекот, скрип, шипение.
 
-Улей не кричит и не боится: ранение — это удар по плоти, гибель — опадение массы.
+Голос — не «гласные» и не слова: существо Улья не говорит. Но теперь оно слышно «живым»:
+высота, слоги и клокотание глотки делают его похожим на рой, а не на шуршащий мешок.
 """
 import math
 
@@ -16,6 +19,7 @@ import numpy as np
 from .core import (SR, TAU, body, bp, click_grain, colored, crackle, env_bell, env_exp, env_pts, formants, friction,
                    grit, hp, knock, lp, mix, n_of, norm, rasp, reson, reverb, softclip, spatter, stick_slip, thud, thump,
                    track, tv_band, wander, whoosh)
+from .hive import bed_noise, chitter, syllables
 from .recipes_mat import (_bed, _creak, blow_air, blow_bone, blow_chitin, blow_gel, bone_snap, burst, flesh_hit,
                           flesh_hit_deep, impact, membrane_flap, slap, squelch, tear)
 
@@ -76,8 +80,14 @@ def knocks(rng, dur, count, material="bone", s_lo=1.2, s_hi=2.6, tau=None, hardn
 SPAWN = [dict(f0=22.0, size=1.0), dict(f0=25.0, size=1.1), dict(f0=20.0, size=1.25), dict(f0=27.0, size=0.9)]
 
 
+def _vf0(size, base=150.0):
+    """Высота голоса существа: обратно размеру тела (как у Зергов: крупные — низко, мелкие — высоко)."""
+    return base / size ** 0.6
+
+
 def spawn_idle(rng, dur, v=0):
-    """Существо Улья шевелится: медленное тяжёлое дыхание, низкий хрип, редкие сухие щелчки и скрип."""
+    """Существо Улья шевелится: тяжёлое дыхание, низкий хрип, гортанные «вздохи» с клокотанием,
+    редкие сухие щелчки и скрип. Голос набирает силу медленно (атака 0,2–0,45 с)."""
     P = SPAWN[v % 4]
     n = n_of(dur)
     k = 3 if dur > 6.0 else 2
@@ -85,7 +95,11 @@ def spawn_idle(rng, dur, v=0):
     e = breath_env(n, dur, k, 0.4, rng)
     br = norm(formants(hp(rng.standard_normal(n), 180.0), _tracks(res, (220.0, 300.0, 420.0)))) * e
     rt = throat(rng, dur, P["f0"], res, e, jitter=0.9, drop=0.4, drift=0.3, breath_=0.0)
-    L = [(br, 0.0, 1.0), (rt, 0.0, 0.4),
+    voc = syllables(rng, dur, 2 + int(dur / 2.0), _vf0(P["size"], 330.0), res, contour="arch", syl=(0.45, 1.0),
+                    attack=(0.18, 0.45), t0=0.1, t1=dur - 0.1, gurgle=0.7, gullet_=0.6, wet=1.0, hiss_=0.08,
+                    tone=0.55, sub=0.4, chitter_=0.15, gains=(0.7, 0.9, 0.7))
+    bed = bed_noise(rng, dur, 60.0, 5000.0, 0.6, env=np.clip(0.35 + 0.65 * e, 0.0, 1.0))
+    L = [(br, 0.0, 1.0), (rt, 0.0, 0.4), (norm(voc), 0.0, 0.9), (bed, 0.0, 0.12),
          (norm(knocks(rng, dur, int(5 + 1.2 * dur), "chitin", 1.0, 2.2)), 0.0, 0.3)]
     for _ in range(2):
         d = rng.uniform(0.5, 1.1)
@@ -96,7 +110,8 @@ def spawn_idle(rng, dur, v=0):
 
 
 def spawn_alert(rng, dur, v=0):
-    """Существо Улья подаёт сигнал: глухой «вомп» + ускоряющаяся сухая трещотка + шипение. Не лай."""
+    """Существо Улья подаёт сигнал: глухой «вомп» + ускоряющаяся сухая трещотка + шипение + зов
+    (2–3 слога с восходящим глиссандо). Не лай."""
     P = SPAWN[v % 4]
     n = n_of(dur)
     L = []
@@ -114,11 +129,17 @@ def spawn_alert(rng, dur, v=0):
     L.append((norm(hs), 0.0, 0.4))
     e = env_pts(n, [(0.0, 0.0), (0.03, 1.0), (dur * 0.7, 0.7), (dur, 0.0)])
     L.append((throat(rng, dur, P["f0"] * 1.3, (300.0, 700.0, 1500.0), e, jitter=0.9, drop=0.3, breath_=0.2), 0.0, 0.4))
+    voc = syllables(rng, dur, 2 if dur < 0.8 else 3, _vf0(P["size"], 400.0),
+                    (340.0 / P["size"], 900.0 / P["size"], 1900.0 / P["size"]), contour="call", syl=(0.14, 0.3),
+                    attack=(0.06, 0.14), t0=0.02, t1=dur * 0.95, gurgle=0.55, gullet_=0.45, wet=0.5, hiss_=0.25,
+                    chitter_=0.35, tone=0.6, sub=0.3, gains=(0.4, 1.0, 0.9), ramp=(0.6, 1.0))
+    L.append((norm(voc), 0.0, 0.9))
+    L.append((bed_noise(rng, dur, 80.0, 6000.0, 0.5), 0.0, 0.07))
     return reverb(mix(dur, *L), rng, rt=0.22, wet=0.18, lp_fc=5000.0)
 
 
 def spawn_attack(rng, dur, v=0):
-    """Существо Улья атакует: резкое шипение + низкий хрип + бросок."""
+    """Существо Улья атакует: резкое шипение + низкий хрип + бросок + два слога-зова с клокотанием."""
     P = SPAWN[v % 4]
     n = n_of(dur)
     e = env_pts(n, [(0.0, 0.0), (0.012, 1.0), (dur * 0.6, 0.75), (dur, 0.0)])
@@ -131,16 +152,27 @@ def spawn_attack(rng, dur, v=0):
     w = whoosh(rng, dur, [(0.0, 300.0), (c, 1300.0), (dur, 450.0)], 700.0) * env_bell(n, c, c)
     L.append((norm(w), 0.0, 0.5))
     L.append((flesh_hit(rng, 0.3, weight=1.2, wet=0.5, crack=0.6, splat=0.4, drip=0.0), dur * 0.62, 0.5))
+    voc = syllables(rng, dur, 2, _vf0(P["size"], 380.0), (420.0, 1100.0, 2300.0), contour="call", syl=(0.12, 0.26),
+                    attack=(0.06, 0.14), t0=0.0, t1=dur * 0.8, gurgle=0.65, gullet_=0.5, wet=0.5, hiss_=0.3,
+                    chitter_=0.25, tone=0.6, sub=0.3, gains=(0.4, 1.0, 0.9), ramp=(0.6, 1.0))
+    L.append((norm(voc), 0.0, 0.9))
+    L.append((bed_noise(rng, dur, 80.0, 6000.0, 0.5), 0.0, 0.07))
     return softclip(mix(dur, *L), 1.3)
 
 
 def spawn_hurt(rng, dur, v=0):
-    """Существо Улья получает удар: глухой удар по плоти. Без крика."""
-    return flesh_hit(rng, dur, weight=1.3 + 0.1 * v, wet=0.6, crack=0.8, splat=0.5, drip=0.0)
+    """Существо Улья получает удар: глухой удар по плоти + короткий гортанный выкрик."""
+    P = SPAWN[v % 4]
+    x = flesh_hit(rng, dur, weight=1.3 + 0.1 * v, wet=0.6, crack=0.8, splat=0.5, drip=0.0)
+    voc = syllables(rng, dur, 1, _vf0(P["size"], 420.0), (420.0, 1100.0, 2300.0), contour="arch",
+                    syl=(min(0.2, dur * 0.6), min(0.26, dur * 0.75)), attack=(0.008, 0.02), t0=0.0, t1=dur * 0.9,
+                    gurgle=0.7, gullet_=0.5, wet=0.5, hiss_=0.2, tone=0.6, sub=0.3, gains=(0.4, 1.0, 0.9))
+    return softclip(mix(dur, (norm(x), 0.0, 1.0), (norm(voc), 0.0, 0.75)), 1.3)
 
 
 def spawn_hurt_critical(rng, dur, v=0):
-    """Тяжёлый удар по существу Улья: удар + долгий разрыв + треск + сброс давления. Без визга."""
+    """Тяжёлый удар по существу Улья: удар + долгий разрыв + треск + сброс давления + три падающих слога."""
+    P = SPAWN[v % 4]
     n = n_of(dur)
     L = [(flesh_hit(rng, min(dur, 0.6), weight=1.6, wet=0.8, crack=1.0, splat=0.7, drip=0.3), 0.0, 1.0)]
     td = min(0.5, dur * 0.5)
@@ -152,6 +184,11 @@ def spawn_hurt_critical(rng, dur, v=0):
     L.append((norm(hs), 0.02, 0.35))
     L.append((norm(spatter(rng, dur, 30, 0.1, dur - 0.08, 0.3)), 0.0, 0.4))
     L.append((_creak(rng, max(0.2, dur - 0.3), 60.0, 20.0, [220.0, 500.0, 1000.0]), 0.2, 0.35))
+    voc = syllables(rng, dur, 3, _vf0(P["size"], 380.0), (420.0, 1100.0, 2300.0), contour="fall", syl=(0.16, 0.3),
+                    attack=(0.02, 0.06), t0=0.02, t1=dur * 0.9, gurgle=0.9, gullet_=0.6, wet=1.0, hiss_=0.25,
+                    tone=0.6, sub=0.4, chitter_=0.15, gains=(0.4, 1.0, 0.9))
+    L.append((norm(voc), 0.0, 0.9))
+    L.append((bed_noise(rng, dur, 70.0, 6000.0, 0.6), 0.0, 0.07))
     L.append((_bed(rng, dur, 400.0), 0.0, 0.1))
     return reverb(softclip(mix(dur, *L), 1.3), rng, rt=0.25, wet=0.2, lp_fc=5000.0)
 
@@ -183,20 +220,37 @@ def collapse_flesh(rng, dur, weight=1.4, t0=0.12, exhale=0.0, settle=2, tear_len
 
 
 def spawn_death(rng, dur, v=0):
-    """Существо Улья погибает: тело оседает — тяжёлый удар, разрыв, опадение. Без воя."""
-    return collapse_flesh(rng, dur, weight=1.6 + 0.1 * v, t0=0.10, exhale=0.0, settle=2)
+    """Существо Улья погибает: тело оседает (тяжёлый удар, разрыв, опадение), а голос падает —
+    длинное нисходящее глиссандо с клокотанием, мокрым спадом и сухой предсмертной трещоткой."""
+    P = SPAWN[v % 4]
+    x = collapse_flesh(rng, dur, weight=1.6 + 0.1 * v, t0=0.10, exhale=0.0, settle=2)
+    res = (250.0 / P["size"], 560.0 / P["size"], 1200.0 / P["size"])
+    d = min(dur * 0.7, 1.5)
+    voc = syllables(rng, dur, 2, _vf0(P["size"], 360.0), res, contour="fall", syl=(d * 0.45, d * 0.6),
+                    attack=(0.03, 0.08), t0=0.02, t1=d + 0.02, gurgle=1.0, gullet_=0.8, wet=2.0, hiss_=0.2,
+                    tone=0.6, sub=0.5, chitter_=0.2, gains=(0.7, 0.9, 0.7))
+    dr = dur * 0.5
+    rat = chitter(rng, dr, rate=(7.0, 15.0), res=(420.0, 950.0, 1900.0), q=2.5, jitter=0.4,
+                  env=env_pts(n_of(dr), [(0.0, 0.0), (0.05, 1.0), (dr, 0.0)]))
+    L = [(norm(x), 0.0, 1.0), (norm(voc), 0.0, 0.95), (rat, dur * 0.45, 0.35),
+         (bed_noise(rng, dur, 60.0, 5000.0, 0.6), 0.0, 0.08)]
+    return softclip(mix(dur, *L), 1.35)
 
 
 # ───────────────────────────── амальгам ─────────────────────────────
 
 def amalgam_roar(rng, dur):
-    """Амальгам рычит: низкий хрип с нерегулярными срывами, без гласных."""
+    """Амальгам рычит: низкий хрип с нерегулярными срывами + голос с высотой (2–3 слога «аркой»),
+    мокрая глотка, плотная подложка. Без гласных."""
     n = n_of(dur)
     e = env_pts(n, [(0.0, 0.0), (0.06, 1.0), (dur * 0.7, 0.85), (dur, 0.0)])
     y = throat(rng, dur, 26.0, (260.0, 600.0, 1300.0), e, bw=(220.0, 300.0, 420.0), gains=(1.0, 0.7, 0.35),
                jitter=0.9, drop=0.2, drift=0.3, breath_=0.5,
                f0_pts=[(0.0, 20.0), (dur * 0.2, 34.0), (dur * 0.6, 27.0), (dur, 18.0)])
-    L = [(y, 0.0, 1.0),
+    voc = syllables(rng, dur, 2 if dur < 1.5 else 3, 140.0, (260.0, 600.0, 1300.0), contour="arch", syl=(0.3, 0.6),
+                    attack=(0.05, 0.14), t0=0.0, t1=dur * 0.95, gurgle=0.8, gullet_=0.6, wet=1.0, hiss_=0.12,
+                    tone=0.6, sub=0.6, jitter=0.35)
+    L = [(y, 0.0, 1.0), (norm(voc), 0.0, 0.95), (bed_noise(rng, dur, 50.0, 5000.0, 0.6), 0.0, 0.08),
          (thud(rng, min(dur, 0.5), 80.0, 360.0, 0.09, 0.006), 0.0, 0.4),
          (_creak(rng, min(0.8, dur * 0.5), 30.0, 70.0, [180.0, 400.0, 850.0]), dur * 0.15, 0.3),
          (norm(knocks(rng, dur, int(10 * dur), "chitin", 1.0, 2.4)), 0.0, 0.15)]
@@ -243,14 +297,18 @@ def amalgam_shuffle(rng, dur):
 
 
 def amalgam_breath(rng, dur):
-    """Амальгам дышит: тяжёлое дыхание, урчащее трение, низкий хрип, скрип."""
+    """Амальгам дышит: тяжёлое дыхание, урчащее трение, низкий хрип, два гортанных «вздоха», скрип."""
     n = n_of(dur)
     e = breath_env(n, dur, 2.0, 0.4, rng)
     br = norm(formants(hp(rng.standard_normal(n), 200.0), _tracks((240.0, 560.0, 1200.0), (220.0, 300.0, 420.0)))) \
         * (0.35 + 0.65 * e)
     gur = friction(rng, dur, 6.0, 16.0, [210.0, 460.0, 820.0], q=2.5, jitter=0.8, noise=0.6) * (0.4 + 0.6 * e)
     rt = throat(rng, dur, 22.0, (240.0, 560.0, 1200.0), e, jitter=0.9, drop=0.35, breath_=0.0)
-    L = [(br, 0.0, 0.8), (norm(gur), 0.0, 0.7), (rt, 0.0, 0.4),
+    voc = syllables(rng, dur, 2, 130.0, (240.0, 560.0, 1200.0), contour="fall", syl=(0.4, 0.8),
+                    attack=(0.15, 0.35), t0=0.1, t1=dur - 0.1, gurgle=0.9, gullet_=0.7, wet=1.0, hiss_=0.05,
+                    tone=0.45, sub=0.5)
+    L = [(br, 0.0, 0.8), (norm(gur), 0.0, 0.7), (rt, 0.0, 0.4), (norm(voc), 0.0, 0.8),
+         (bed_noise(rng, dur, 50.0, 4500.0, 0.6), 0.0, 0.08),
          (norm(knocks(rng, dur, int(14 * dur), "chitin", 1.0, 2.2)), 0.0, 0.25)]
     for _ in range(2):
         d = rng.uniform(0.4, 0.8)
@@ -260,16 +318,27 @@ def amalgam_breath(rng, dur):
 
 
 def amalgam_hurt(rng, dur):
-    """Амальгам получает удар: тяжёлый удар по массе + разрыв. Без рыка."""
+    """Амальгам получает удар: тяжёлый удар по массе + разрыв + два низких выкрика."""
+    voc = syllables(rng, dur, 2, 150.0, (260.0, 600.0, 1300.0), contour="arch", syl=(0.18, 0.35),
+                    attack=(0.01, 0.03), t0=0.0, t1=dur * 0.9, gurgle=0.8, gullet_=0.6, wet=1.0, hiss_=0.12,
+                    tone=0.55, sub=0.5, jitter=0.35)
     L = [(flesh_hit(rng, min(dur, 0.7), weight=1.6, wet=0.9, crack=0.9, splat=0.7, drip=0.3), 0.0, 1.0),
          (tear(rng, min(0.45, dur * 0.45), 300.0, 1500.0, 100.0, 36.0), 0.015, 0.7),
+         (norm(voc), 0.0, 0.8), (bed_noise(rng, dur, 50.0, 4500.0, 0.6), 0.0, 0.07),
          (norm(spatter(rng, dur, 26, 0.08, dur - 0.06, 0.25)), 0.0, 0.4)]
     return reverb(softclip(mix(dur, *L), 1.35), rng, rt=0.3, wet=0.22, lp_fc=4500.0)
 
 
 def amalgam_death(rng, dur):
-    """Плотский амальгам погибает: масса оседает — удар, долгий разрыв, опадение. Без рёва."""
-    return collapse_flesh(rng, dur, weight=1.8, t0=0.12, exhale=0.0, settle=3, tear_len=0.9)
+    """Плотский амальгам погибает: масса оседает (удар, долгий разрыв, опадение), голос падает и
+    переходит в клокотание."""
+    x = collapse_flesh(rng, dur, weight=1.8, t0=0.12, exhale=0.0, settle=3, tear_len=0.9)
+    d = min(dur * 0.65, 1.7)
+    voc = syllables(rng, dur, 2, 135.0, (260.0, 600.0, 1300.0), contour="fall", syl=(d * 0.45, d * 0.6),
+                    attack=(0.04, 0.1), t0=0.02, t1=d + 0.02, gurgle=1.0, gullet_=0.8, wet=2.0, hiss_=0.15,
+                    tone=0.55, sub=0.6, jitter=0.35)
+    L = [(norm(x), 0.0, 1.0), (norm(voc), 0.0, 0.9), (bed_noise(rng, dur, 50.0, 4500.0, 0.6), 0.0, 0.08)]
+    return softclip(mix(dur, *L), 1.35)
 
 
 def amalgamation_fuse(rng, dur):
@@ -667,7 +736,59 @@ AMBIENT = {"bone": ambient_bone, "flesh": ambient_flesh, "chitin": ambient_chiti
            "air": ambient_air}
 
 
+# Голос по материалу тела: f0 — высота (Гц) для size=1; res/bw — форманты и их ширина;
+# gurgle/gullet_ — клокотание глотки; wet — слюна; hiss_ — шипение; tone/sub — высота и субгармоника;
+# chitter_ — стрекот; bubbles_ — пузыри. Высота обратна размеру тела (0,5 → ~700 Гц, 1,7 → ~150 Гц).
+VOICE = {
+    # f0 — высота (Гц) для тела размера 1; res — форманты; gains — веса формант (F2/F3 вперёд, как у Зергов:
+    # основная энергия голоса 1–2,5 кГц); gurgle/gullet_/wet — «мокрая глотка»; chitter_ — стрекот
+    "flesh":  dict(f0=230.0, res=(450.0, 1300.0, 2500.0), bw=(220.0, 320.0, 460.0), gurgle=0.65, gullet_=0.55,
+                   wet=1.0, hiss_=0.14, tone=0.55, sub=0.35),
+    "bone":   dict(f0=280.0, res=(560.0, 1400.0, 2700.0), bw=(180.0, 280.0, 420.0), gurgle=0.3, gullet_=0.2,
+                   wet=0.0, hiss_=0.22, tone=0.4, sub=0.2, chitter_=0.45),
+    "chitin": dict(f0=420.0, res=(800.0, 1900.0, 3400.0), bw=(240.0, 360.0, 520.0), gurgle=0.3, gullet_=0.15,
+                   wet=0.0, hiss_=0.35, tone=0.45, sub=0.15, chitter_=0.6),
+    "gel":    dict(f0=120.0, res=(300.0, 760.0, 1500.0), bw=(200.0, 280.0, 400.0), gurgle=1.0, gullet_=0.8,
+                   wet=2.0, hiss_=0.05, tone=0.4, sub=0.4, bubbles_=0.35),
+    "air":    dict(f0=330.0, res=(380.0, 1100.0, 2300.0), bw=(300.0, 420.0, 600.0), gurgle=0.5, gullet_=0.35,
+                   wet=0.0, hiss_=0.5, tone=0.35, sub=0.1),
+}
+
+
+def _vocal(rng, dur, spec, role, x, level=1.0):
+    """Голос заражённого поверх тела: слоги по роли (покой / атака / ранение / гибель)."""
+    V = dict(VOICE[spec["body"]])
+    V.setdefault("gains", (0.45, 1.0, 0.9))
+    s = spec["size"]
+    f0 = V.pop("f0") / s ** 0.8
+    res = tuple(f / (0.6 + 0.4 * s) for f in V.pop("res"))
+    if role == "ambient":       # 5–7 неспешных слогов, атака 0,1–0,25 с
+        voc = syllables(rng, dur, 3 + int(dur * 1.3), f0, res, contour="arch" if rng.uniform() < 0.5 else "fall",
+                        syl=(0.16, 0.4), attack=(0.08, 0.25), t0=0.05, t1=dur - 0.05, ramp=(0.65, 1.0), **V)
+        g = 0.8
+    elif role == "attack":      # 2–3 быстрых слога-зова
+        voc = syllables(rng, dur, 2 if dur < 0.7 else 3, f0 * 1.25, res, contour="call", syl=(0.12, 0.28),
+                        attack=(0.07, 0.16), t0=0.0, t1=dur * 0.85, ramp=(0.55, 1.0), **V)
+        g = 1.0
+    elif role == "hurt":        # 1–2 коротких выкрика
+        voc = syllables(rng, dur, 1 if dur < 0.5 else 2, f0 * 1.35, res, contour="arch", syl=(0.14, 0.26),
+                        attack=(0.008, 0.025), t0=0.0, t1=dur * 0.9, **V)
+        g = 0.85
+    else:                       # гибель: длинное нисходящее глиссандо с клокотанием
+        d = min(dur * 0.8, 1.4)
+        V["gurgle"] = max(V.get("gurgle", 0.0), 0.9)
+        voc = syllables(rng, dur, 1, f0 * 1.1, res, contour="fall", syl=(d, d), attack=(0.06, 0.14), t0=0.0,
+                        t1=d + 0.02, **V)
+        g = 1.0
+    if "muffle" in spec.get("ex", ()):
+        voc = lp(voc, 1500.0)
+    L = [(norm(x), 0.0, 1.0), (norm(voc), 0.0, g * level),
+         (bed_noise(rng, dur, 70.0, 6000.0, 0.6), 0.0, 0.07)]
+    return softclip(norm(mix(dur, *L)), 1.4)
+
+
 def creature_voice(rng, dur, mob, role):
-    """Звук заражённого моба: ambient / attack / hurt / death — по материалу тела."""
+    """Звук заражённого моба: ambient / attack / hurt / death — тело по материалу + голос."""
     spec = MOBS[mob]
-    return {"hurt": HURT, "death": DEATH, "attack": ATTACK, "ambient": AMBIENT}[role][spec["body"]](rng, dur, spec)
+    x = {"hurt": HURT, "death": DEATH, "attack": ATTACK, "ambient": AMBIENT}[role][spec["body"]](rng, dur, spec)
+    return _vocal(rng, dur, spec, role, x)

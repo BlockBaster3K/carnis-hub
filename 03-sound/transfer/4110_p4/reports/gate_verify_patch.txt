@@ -1,0 +1,24 @@
+# cmd: python3 /home/user/carnis-hub/03-sound/transfer/4110_p4/scripts/verify_patch.py --ref /tmp/work/p3 --patch /home/user/carnis-hub/03-sound/transfer/4110_p4/package_patch --overlay /home/user/carnis-hub/03-sound/transfer/4110_p4/bank_overlay/overlay.json --tree /tmp/work/p4 --manifest /home/user/carnis-hub/03-sound/transfer/4110_p4/project-4.11.0-p4.manifest.txt --prev-manifest /home/user/carnis-hub/03-sound/transfer/4110_p3/project-4.11.0-p3.manifest.txt --unchanged item/purifier_loop.ogg --report /tmp/work/gates_p4/verify_patch.txt
+# cwd: /home/user/carnis-hub
+# date: 2026-12-05T21:25:23Z
+A. Состав патча
+  ok   файлов в патче 276 (ожидалось 276, все — .ogg в sounds/; Java и sounds.json не менялись)
+  ok   все файлы патча есть в эталоне (только замена)
+  ok   файлы из --unchanged есть в патче (1 из 1)
+  ok   все файлы патча отличаются от эталона, кроме перечисленных в --unchanged: совпали 1 из 276 (src/main/resources/assets/carnis/sounds/item/purifier_loop.ogg)
+  ok   набор файлов патча равен набору файлов sounds.json эталона (213 событий, 276 файлов)
+B. Звук (276 файлов)
+  ok   все 276 файлов декодируются, 44,1 кГц, моно
+  ok   длина потока (granulepos) отличается от эталонной не больше 1100 отсчётов (худшая разница 0)
+  ok   пик не выше -1.20 dBFS (худший -2.53)
+  ok   LUFS-M отличается от эталонной не больше 0.50 дБ (худшая разница 0.30)
+C. Оверлей банка
+  ok   276 файлов оверлея, 276 файлов пакета и исходные sha сходятся с overlay.json
+D. Внешний манифест пакета
+  ok   набор файлов манифеста тот же, что в Пакете 3 (2116)
+  ok   все 2116 строк манифеста сходятся с собранным деревом
+  ok   в манифесте изменены ровно 275 звуков и MANIFEST.txt (изменено 276)
+
+ИТОГ: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ
+
+# exit: 0

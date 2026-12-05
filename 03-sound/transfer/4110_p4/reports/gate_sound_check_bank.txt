@@ -1,0 +1,15 @@
+# cmd: python3 tools/sound_check.py /home/user/carnis-hub/03-sound
+# cwd: /home/user/carnis-hub
+# date: 2026-12-05T21:25:41Z
+банк: /home/user/carnis-hub/03-sound
+файлов .ogg на диске: 290
+
+SHA256SUMS_all.txt:  записей 290, совпало 290, расхождений 0, отсутствует 0
+MANIFEST_ogg.txt:    записей 290, совпало 290, расхождений 0, отсутствует 0
+SHA256SUMS_wave22.txt: записей 4, совпало 4, расхождений 0, отсутствует 0
+
+все файлы учтены хотя бы в одном манифесте
+побайтовых дублей нет
+
+ИТОГ: все проверки пройдены
+# exit: 0

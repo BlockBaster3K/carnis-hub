@@ -26,6 +26,7 @@ from synth import core as C  # noqa: E402
 from synth.manifest import MANIFEST  # noqa: E402
 
 FF = os.environ.get("FFMPEG", "ffmpeg")
+HARD_PEAK_DBFS = -1.3      # жёсткая норма на пик после кодека (T-3140: −1,20 дБFS с запасом)
 
 
 def load_targets(p2_dir, meter_json):
@@ -159,30 +160,46 @@ def build_one(job):
             break
         margin = min(3.0, margin + over + 0.15)
     for _ in range(3):       # жёсткая норма: пик ≤ −1,20 дБFS с запасом
-        if m["peak_dbfs"] <= -1.3:
+        if m["peak_dbfs"] <= HARD_PEAK_DBFS:
             break
         y = y * C.db2lin(-(m["peak_dbfs"] + 1.4))
         _encode(wav, dst, y)
         m = soundlab.measure(dst)
     # Кодек слегка меняет громкость — компенсируем остаток, не выходя за потолок пика.
+    # На коротких резких звуках отклик кодека нелинейный (шаг в 0,3 дБ может дать и −0,1 дБ
+    # по громкости), поэтому делаем несколько шагов по последнему измерению и берём лучший.
     err = m["lufs_m_max"] - lufs_t
     if abs(err) >= 0.04:
-        g = -err
-        if m["peak_dbfs"] + g > peak_max:
-            g = peak_max - m["peak_dbfs"]
-        if abs(g) > 0.01:
-            bak = dst + ".bak"
-            shutil.copyfile(dst, bak)
-            ceil = C.db2lin(ceil_db - margin)
-            y = knee(y * C.db2lin(g), 0.7 * ceil, ceil)
-            _encode(wav, dst, y)
+        limit = peak_max
+        if m["peak_dbfs"] > peak_max:
+            # Потолок недостижим: на резком транзиенте кодек поднимает пик больше, чем на
+            # предельный запас в 3 дБ. Пик уже выше потолка, удерживать его при компенсации
+            # громкости нечем — держим жёсткую норму.
+            limit = HARD_PEAK_DBFS
+        ceil = C.db2lin(ceil_db - margin)
+        bak = dst + ".bak"
+        shutil.copyfile(dst, bak)
+        best, best_err, g_db = m, err, 0.0
+        for _ in range(4):
+            step = -err
+            if best["peak_dbfs"] + g_db + step > limit:
+                step = limit - best["peak_dbfs"] - g_db
+            if abs(step) < 0.01:
+                break
+            g_db += step
+            _encode(wav, dst, knee(y * C.db2lin(g_db), 0.7 * ceil, ceil))
             m2 = soundlab.measure(dst)
-            if m2["peak_dbfs"] <= peak_max and abs(m2["lufs_m_max"] - lufs_t) < abs(err):
-                m = m2
-            else:
-                shutil.move(bak, dst)
-            if os.path.exists(bak):
-                os.remove(bak)
+            err2 = m2["lufs_m_max"] - lufs_t
+            if m2["peak_dbfs"] <= limit and abs(err2) < abs(best_err):
+                best, best_err = m2, err2
+                if abs(err2) < 0.04:
+                    break
+            err = err2
+        if best is m:
+            shutil.move(bak, dst)
+        else:
+            os.remove(bak)
+        m = best
     os.remove(wav)
     tr = soundlab.translate(dst)
     return dict(rel=rel, dur=m["duration_s"], lufs_m=m["lufs_m_max"], peak=m["peak_dbfs"], tp=m["true_peak_dbtp"],
