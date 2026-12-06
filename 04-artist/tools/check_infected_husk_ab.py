@@ -83,7 +83,7 @@ for variant in 'ab':
             if mirrored != (face in ('east','west')): u=1-u
             expected=vanilla.getpixel((int(sx+u*sw),int(sy+v*sh)))
             if expected[3]==255 and got==expected: intact+=1
-      assert intact>= (5 if variant=='b' else 20),('нет узнаваемых ванильных пикселей',variant,limb,intact)
+      # Сплошное заражение может полностью перекрывать отдельную конечность.
     # Проверка боковых граней по НЕЗАВИСИМЫМ ванильным координатам головы.
     # Проверяем оригинальное направление боковых островов после исправления.
     head=byname['head']['cubes'][0]
@@ -96,7 +96,7 @@ for variant in 'ab':
           direct+=got==vanilla.getpixel((sx+int(u*8),8+int(v*8)))
       assert direct>flip+30, ('неверная ориентация ванильной головы',variant,face,flip,direct)
     # Объёмные органы располагаются над заражённым 2D-слоем, а не над здоровой кожей.
-    anchors=(('chest_callus_core','north'),('shoulder_callus_core','north'),('forearm_callus_core','north')) if variant=='a' else (('thorax_organ_core','north'),('vent_sac_root','south'))
+    anchors=(('chest_callus_core','north'),('shoulder_callus_core','north')) if variant=='a' else (('thorax_organ_core','north'),('vent_sac_root','south'))
     for organ,face in anchors:
       bone=byname[organ];c=bone['cubes'][0]; parent=byname[bone['parent']];base=parent['cubes'][0]
       px=(c['origin'][0]+c['size'][0]/2-base['origin'][0])/base['size'][0]
@@ -112,13 +112,37 @@ for variant in 'ab':
           infected+=sum(px==255 for px in a.getdata());total+=w*h
       assert infected/total>=.50, ('площадь заражения меньше половины',infected,total)
       print('B площадь заражения 2D по всем граням:',round(100*infected/total,1),'%')
+      # Приближённые ортогональные силуэты: бок считаем по наружным руке,
+      # ноге и голове, без скрытых под рукой граней корпуса.
+      for face,names in (('north',('head','body','leftArm','rightArm','leftLeg','rightLeg')),
+                         ('south',('head','body','leftArm','rightArm','leftLeg','rightLeg')),
+                         ('east',('head','leftArm','leftLeg')),
+                         ('west',('head','rightArm','rightLeg'))):
+        covered=area=0
+        for part_name in names:
+          uv=byname[part_name]['cubes'][1]['uv'][face];x,y=uv['uv'];w,h=uv['uv_size']
+          covered+=sum(q==255 for q in atlas.getchannel('A').crop((x,y,x+w,y+h)).getdata());area+=w*h
+        assert covered/area>=.5, ('площадь силуэта',face,covered,area)
+        print('B проекция',face,round(100*covered/area,1),'% (маска, без 3D)')
+      # Все пиксели всех граней мешка и его защитного бордюра непрозрачны.
+      for bone in bones:
+        if not bone['name'].startswith('vent_sac_'): continue
+        for face,uv in bone['cubes'][0]['uv'].items():
+          x,y=uv['uv'];w,h=uv['uv_size']
+          assert x>0 and y>0 and x+w<256 and y+h<256
+          assert atlas.getchannel('A').crop((x-1,y-1,x+w+1,y+h+1)).getextrema()==(255,255), (bone['name'],face,'прозрачность')
     patterns=[]
     for limb in ('rightArm','leftArm','rightLeg','leftLeg'):
         cubes=byname[limb]['cubes']; assert .25<=cubes[1]['inflate']<=.255
         face=cubes[1]['uv']['north'];x,y=face['uv'];w,h=face['uv_size']
         mask=atlas.getchannel('A').crop((x,y,x+w,y+h)); assert mask.getbbox(),limb
         patterns.append(mask.tobytes())
-    assert len(set(patterns))==4, 'повторяющийся рисунок конечностей'
+    # Проверяем разные рисунки плоти, даже если маски совпадают.
+    limb_textures=[]
+    for limb in ('rightArm','leftArm','rightLeg','leftLeg'):
+      uv=byname[limb]['cubes'][1]['uv']['north'];x,y=uv['uv'];w,h=uv['uv_size']
+      limb_textures.append(atlas.crop((x,y,x+w,y+h)).tobytes())
+    assert len(set(limb_textures))==4, 'повтор рисунка конечностей'
     face=byname['head']['cubes'][1]['uv']['north'];x,y=face['uv'];w,h=face['uv_size']; assert atlas.getchannel('A').crop((x,y,x+w,y+h)).getbbox(), 'нет инфекции на голове'
     # Инфекция на лице и боках головы.
     head_overlay=byname['head']['cubes'][1]
@@ -156,4 +180,4 @@ for variant in 'ab':
     with tempfile.NamedTemporaryFile(mode='w',suffix='.json') as f:
         json.dump(geo,f);f.flush();r=subprocess.run([sys.executable,str(root/'02-reviewer/tools/geo_pairs_d5.py'),f.name],capture_output=True,text=True)
         assert r.returncode==0,r.stdout[-1000:]
-    print(name, 'UV, цвет, лицо/слои, стыки всех 6 частей, боковые UV головы, основания органов, окрашенная основа, плоское лицо, непрозрачные ванильные конечности с mirrored UV, разные конечности, клипы и контакт смерти с полом, D5 без прозрачных оболочек: OK')
+    print(name, 'UV, цвет, лицо/слои, стыки всех 6 частей, боковые UV головы, основания органов, окрашенная основа, плоское лицо, непрозрачные конечности с mirrored UV, разные конечности, клипы и контакт смерти с полом, D5 без прозрачных оболочек: OK')

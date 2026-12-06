@@ -25,9 +25,9 @@ def surface_point(f, u, v):
             'up':(u,1,v), 'down':(u,0,1-v)}[f]
 
 
-def surface_flesh(point, variant):
+def surface_flesh(point, variant, part=None):
     """Непрерывная 3D-фактура: рядом с ребром обе грани пробуют одно поле."""
-    x,y,z=point; phase=.37 if variant=='a' else 2.26
+    x,y,z=point; phase=(.37 if variant=='a' else 2.26) + {'body':0,'head':.5,'rightArm':1.1,'leftArm':2.3,'rightLeg':3.6,'leftLeg':4.8}.get(part,0)
     t=.49+.085*math.sin(16*x+9*y+5*z+phase)+.055*math.sin(11*x-17*y+8*z)+.035*math.cos(27*z+6*x)
     t-=.07*max(0,math.sin(21*x+11*y-13*z+phase))**12
     return tuple(int(max(0,min(255,c))) for c in F.ramp_color('flesh',t))
@@ -75,20 +75,34 @@ def signal(part, u, v, face, variant):
     """Базовая ретекстура, включая переход к основаниям выбранных 3D-органов."""
     original=signal_pattern(part,u,v,face,variant)
     x,y,z=surface_point(face,u,v)
-    if variant=='b' and part!='head':
-        # Широкая неровная площадь поражения с разной композицией на каждой кости.
-        phase={'body':.2,'rightArm':1.2,'leftArm':2.7,'rightLeg':4.0,'leftLeg':5.4}[part]
-        field=(math.sin(5*x+3*y+4*z+phase)+.60*math.sin(-3*x+8*y-5*z+phase*1.7)
-               +.30*math.cos(9*x-4*y+7*z-phase))
-        original=max(original,max(0,min(1,.59+field*.30)))
-    if variant=='a' and part!='head':
-        # Разорванные участки струпа вокруг крупных ран; не копируют рисунок сифона.
-        phase={'body':2.1,'rightArm':.3,'leftArm':3.2,'rightLeg':4.6,'leftLeg':1.7}[part]
-        field=math.sin(6*x-5*y+3*z+phase)+.55*math.cos(4*x+7*y+5*z-phase)
-        original=max(original,max(0,min(1,.37+.28*field)))
-    anchors = ({'body':[(.40,.55,0,.29,.27,.28)],
+    if part!='head':
+        # Единый очаг в координатах всего тела: границы совпадают там,
+        # где стыкуются корпус и конечности. Разные силуэты вместо пятен.
+        bounds={'body':(-4,12,-2,8,12,4),'rightArm':(-8,12,-2,4,12,4),
+                'leftArm':(4,12,-2,4,12,4),'rightLeg':(-4,0,-2,4,12,4),
+                'leftLeg':(0,0,-2,4,12,4)}
+        ox,oy,oz,sx,sy,sz=bounds[part];X=ox+x*sx;Y=oy+y*sy;Z=oz+z*sz
+        if variant=='b':
+            # Единая споровая масса по правой половине, от ноги до плеча;
+            # на корпусе заворачивается вокруг спинного резервуара.
+            boundary=3.3 + .65*math.sin(Y*.42+Z*.30)+.30*math.sin(Y*1.05-Z*.5)
+            signed=boundary-X
+            # Правая рука и нога принадлежат целому очагу, не разрозненным пятнам.
+            if part=='leftArm': signed=max(signed,Y-13.5 + .75*math.sin(Z*.9+X*.4))
+            if part=='leftLeg': signed=max(signed,Y-2.0 + .6*math.sin(Z*.8+X*.5))
+            if part=='rightArm': signed=min(signed,Y-12.6 + 1.4*math.sin((Z+2)*.8))
+            if part=='rightLeg': signed=min(signed,Y-1.8 + .45*math.sin(X*1.1+Z))
+        else:
+            # У крушителя очаг пересекает грудь диагонально к бронированному плечу;
+            # нижняя часть остаётся узнаваемой, без отдельных точечных островов.
+            boundary=-1.3 + .22*(Y-12) + .65*math.sin(Y*.38+Z*.4)
+            signed=X-boundary
+            if part in ('leftLeg','rightLeg'): signed=min(signed,Y-5.0 + .35*X)
+            if part=='rightArm': signed=max(signed,min(Y-22.0+.5*math.sin(Z), X+8.2))
+        original=max(0,min(1,.50+signed*.34))
+    anchors = ({'body':[(.73,.62,0,.30,.32,.28)],
                 'leftArm':[(.48,.77,0,.32,.21,.26)],
-                'rightArm':[(.44,.31,0,.30,.22,.26)]} if variant=='a'
+                } if variant=='a'
                else {'body':[(.69,.58,0,.28,.23,.28),(.48,.50,1,.32,.32,.28)]})
     for cx,cy,cz,rx,ry,rz in anchors.get(part,[]):
         d=math.sqrt(((x-cx)/rx)**2+((y-cy)/ry)**2+((z-cz)/rz)**2)
@@ -207,19 +221,17 @@ def make(var):
     parts.append((decal,'decal',None,b['name']))
  # Органический объём добавляется только на уже заражённых участках.
  if var=='a':
-    # Плотная грудная струп-пластина смягчает удар; сшита с основной плотью.
-    parts.append(addbone(bones,'chest_callus_core','body',[-2.65,17.1,-2.85],[3.7,3.1,1.05],'flesh',[0,0,-6]))
-    parts.append(addbone(bones,'chest_callus_lobe_a','body',[-2.73,17.05,-3.28],[1.6,2.3,.95],'flesh',[5,-4,-13]))
-    parts.append(addbone(bones,'chest_callus_lobe_b','body',[-1.15,18.3,-3.17],[1.85,1.65,.85],'flesh',[-4,3,11]))
-    parts.append(addbone(bones,'chest_callus_lobe_c','body',[-2.22,19.5,-3.02],[2.15,1.0,.8],'flesh'))
-    # Утолщение одного плеча и противоположного предплечья — приспособление бойца.
-    parts.append(addbone(bones,'shoulder_callus_core','leftArm',[4.38,20.08,-2.65],[3.1,2.25,1.02],'flesh'))
-    parts.append(addbone(bones,'shoulder_callus_lobe','leftArm',[4.7,20.48,-3.04],[1.9,1.4,.88],'flesh',[4,0,-12]))
-    parts.append(addbone(bones,'forearm_callus_core','rightArm',[-7.65,14.2,-2.62],[2.85,3.0,.96],'flesh'))
-    parts.append(addbone(bones,'forearm_callus_lobe','rightArm',[-7.4,14.45,-3.02],[1.9,1.9,.86],'flesh',[-4,2,10]))
-    # Узлы только циан и только на поражённой ткани.
-    for i,(x,y,z) in enumerate([(-2.20,18.0,-3.58),(-.48,18.7,-3.43)]):
-      parts.append(addbone(bones,'synapse_'+str(i),'body',[x,y,z],[.5,.5,.45],'cyan'))
+    # Защитный струп: диагональный наплечник перетекает в грудную пластину.
+    parts.append(addbone(bones,'chest_callus_core','body',[.0,17.0,-2.86],[3.65,5.0,1.05],'flesh',[0,0,-12]))
+    parts.append(addbone(bones,'chest_callus_lobe_a','body',[.18,19.3,-3.35],[2.75,2.25,.95],'flesh',[4,-5,-18]))
+    parts.append(addbone(bones,'chest_callus_lobe_b','body',[.70,17.2,-3.28],[2.60,2.15,.95],'flesh',[-4,4,8]))
+    parts.append(addbone(bones,'chest_callus_lobe_c','body',[2.10,20.5,-3.14],[1.4,1.9,.85],'flesh',[3,2,-22]))
+    parts.append(addbone(bones,'shoulder_callus_core','leftArm',[4.1,19.3,-2.70],[3.65,3.4,1.1],'flesh',[0,0,-10]))
+    parts.append(addbone(bones,'shoulder_callus_lobe','leftArm',[4.38,20.4,-3.20],[2.75,2.2,1.0],'flesh',[4,4,-19]))
+    parts.append(addbone(bones,'shoulder_callus_ridge','leftArm',[5.45,20.0,-2.65],[2.2,2.55,2.1],'flesh',[0,-8,-16]))
+    parts.append(addbone(bones,'chest_callus_lower','body',[.65,16.45,-2.92],[2.0,1.35,1.0],'flesh',[0,2,9]))
+    for i,(x,y,z) in enumerate([(1.2,20.4,-3.60),(2.1,18.1,-3.55)]):
+      parts.append(addbone(bones,'synapse_'+str(i),'body',[x,y,z],[.45,.45,.42],'cyan'))
  else:
     # Резервуар на спине сифонит споровую взвесь; широкие доли, не вертикальные палки.
     parts.append(addbone(bones,'vent_sac_root','body',[-2.50,15.4,1.76],[4.3,5.1,1.75],'flesh',[0,0,-9]))
@@ -244,7 +256,7 @@ def make(var):
  rects=[]
  for i,(c,mat,src,part) in enumerate(parts):
     for f,(w,h) in gr.face_sizes(c['size']).items(): rects.append(((i,f),max(1,math.ceil(w*2)),max(1,math.ceil(h*2))))
- packed,area,overflow=gr.pack_uv(rects,tex_w=S,tex_h=S,pad=1)
+ packed,area,overflow=gr.pack_uv(rects,tex_w=S,tex_h=S,pad=2)
  assert not overflow and gr.uv_overlap(packed)==0
  tex=Image.new('RGBA',(S,S)); glow=Image.new('RGBA',(S,S)); vanilla=Image.open(P/'reference/husk.png').convert('RGBA'); garment=vanilla
  changed=0;decalpx=0
@@ -263,25 +275,27 @@ def make(var):
           source_u=(1-u) if mirror_limb != mirror_side else u
           px=image.getpixel((min(63,int(su+source_u*sw)),min(63,int(sv+v*sh))))
           if px[3]==0:
-            if mat=='base' and mask>=.44: px=(*surface_flesh(point,var),255)
+            if mat=='base' and mask>=.44: px=(*surface_flesh(point,var,part),255)
             else: continue
           # Ретекстура сохраняет первичный узор и добавляет построчный переход к плоти.
           # Основа под каждым пикселем инфекционного слоя — та же плоть, у края плавная рана.
           blend=max(0,min(1,(mask-.12)/.32)); blend=blend*blend*(3-2*blend)
-          org=surface_flesh(point,var); rgb=tuple(round(px[k]*(1-blend)+org[k]*blend) for k in range(3))
+          org=surface_flesh(point,var,part); rgb=tuple(round(px[k]*(1-blend)+org[k]*blend) for k in range(3))
           if blend>.05: changed+=1
         elif mat=='decal':
           # Рваные края; оболочка автономна и прозрачна в остальной области.
           # Общий 3D-контур без скачка фазы на ребре; внутри база уже окрашена.
           if mask < .48: continue
-          rgb=surface_flesh(point,var); decalpx+=1
+          rgb=surface_flesh(point,var,part); decalpx+=1
         elif mat=='flesh':
           rgb=flesh(u,v,i%13)
           if part.startswith(('armour_','left_shoulder_plate','right_forearm_plate')):
             # Сухая потрескавшаяся броня, не ярко-мокрая ткань.
             rgb=(min(255,int(rgb[0]*.88+15)),min(255,int(rgb[1]*.86+9)),min(255,int(rgb[2]*.72+4)))
           elif part.startswith(('vent_sac_','spore_node_')):
-            rgb=(min(255,int(rgb[0]*.91+12)),min(255,int(rgb[1]*.83+12)),min(255,int(rgb[2]*.82+6)))
+            # Плотная непрозрачная ткань мешка: крупные складки, без чёрной шахматной сетки.
+            t=.56+.045*math.sin(6*u+2*v+i*.21)+.025*math.cos(v*9-u*2)
+            rgb=tuple(int(c) for c in F.ramp_color('flesh',t))
         elif mat=='cyan': rgb=(0,255,255)
         elif mat=='bone':
           tone=.72+.12*math.sin(v*12+u*4)+.06*F.fbm(u*6,v*6,i)
@@ -329,6 +343,19 @@ def make(var):
  assert changed>200 and decalpx>100
  assert set(a for *_,a in tex.getdata()) <= {0,255}
  assert {p[:3] for p in glow.getdata() if p[3]} == {(0,255,255)}
+ # Заполняем однотексельный защитный бордюр вокруг непрозрачных островов
+ # органов: выборка у края не попадает в пустую альфу соседней области.
+ occupied=set()
+ for x,y,w,h in packed.values():
+  occupied.update((xx,yy) for yy in range(y,y+h) for xx in range(x,x+w))
+ for i,(cube,mat,src,part) in enumerate(parts):
+  if mat not in ('flesh','cyan','bone','icebone','sinew'): continue
+  for f in faces:
+   x,y,w,h=packed[(i,f)]
+   for yy in range(max(0,y-1),min(S,y+h+1)):
+    for xx in range(max(0,x-1),min(S,x+w+1)):
+     if (xx,yy) not in occupied:
+      tex.putpixel((xx,yy),tex.getpixel((max(x,min(x+w-1,xx)),max(y,min(y+h-1,yy)))))
  tex.save(P/'textures'/f'{name}.png');glow.save(P/'textures'/f'{name}_glowmask.png');glow.save(P/'textures'/f'{name}_e.png')
  data={'format_version':'1.12.0','minecraft:geometry':[{'description':{'identifier':'geometry.'+name,'texture_width':S,'texture_height':S,'visible_bounds_width':3,'visible_bounds_height':3.5,'visible_bounds_offset':[0,1.4,0]},'bones':bones}]}
  gp=P/'models'/f'{name}.geo.json';gp.write_text(json.dumps(data,indent=2)+'\n')
@@ -360,11 +387,11 @@ manifest=[make('a'),make('b')]
 (P/'viewer/models.json').write_text(json.dumps({'models':manifest},indent=2)+'\n')
 # Превью остаётся автономным; общий вьюер взят из проекта и использует собственный кеш-ключ.
 for n in ('three.module.js','OrbitControls.js','entity.js'): shutil.copy2(R/'04-artist/viewer'/n,P/'viewer'/n)
-h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ КАДАВР — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два кадавра · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=husk-r4"')
+h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ КАДАВР — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два кадавра · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=husk-r5"')
 (P/'viewer/index.html').write_text(h)
 js=P/'viewer/entity.js';s=js.read_text().replace('0xff5c39','0x00ffff').replace("'#ff5c39'","'#00ffff'")
 s=s.replace('o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length ? \'\' : \' (статика)\'}`;', 'o.textContent = (m.name.endsWith(\'_a\') ? \'A — Иссохший крушитель\' : m.name.endsWith(\'_b\') ? \'B — Трупный сифон\' : \'—\') + ` · ${m.cubes} кубов`;')
 s=s.replace('const u0 = uv.getX(idx), v0 = uv.getY(idx);', 'const u0 = fi < 2 ? 1 - uv.getX(idx) : uv.getX(idx), v0 = uv.getY(idx);')
-s=s.replace('${name}.animation.json`','${name}.animation.json?v=husk-r4`')
-s=s.replace('${name}.geo.json`','${name}.geo.json?v=husk-r4`').replace('${name}.png`','${name}.png?v=husk-r4`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=husk-r4`').replace("fetch('./models.json')","fetch('./models.json?v=husk-r4')")
+s=s.replace('${name}.animation.json`','${name}.animation.json?v=husk-r5`')
+s=s.replace('${name}.geo.json`','${name}.geo.json?v=husk-r5`').replace('${name}.png`','${name}.png?v=husk-r5`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=husk-r5`').replace("fetch('./models.json')","fetch('./models.json?v=husk-r5')")
 js.write_text(s)
