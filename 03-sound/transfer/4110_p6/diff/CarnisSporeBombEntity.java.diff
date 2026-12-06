@@ -1,0 +1,23 @@
+--- a/src/main/java/com/carnis/mod/entity/CarnisSporeBombEntity.java
++++ b/src/main/java/com/carnis/mod/entity/CarnisSporeBombEntity.java
+@@ -4,10 +4,12 @@
+ import com.carnis.mod.init.ModEffects;
+ import com.carnis.mod.init.ModEntities;
+ import com.carnis.mod.init.ModItems;
++import com.carnis.mod.init.ModSounds;
+ import net.minecraft.core.particles.ParticleTypes;
+ import net.minecraft.network.protocol.Packet;
+ import net.minecraft.network.protocol.game.ClientGamePacketListener;
+ import net.minecraft.server.level.ServerLevel;
++import net.minecraft.sounds.SoundSource;
+ import net.minecraft.world.entity.Entity;
+ import net.minecraft.world.entity.EntityType;
+ import net.minecraft.world.entity.LivingEntity;
+@@ -61,6 +63,7 @@
+         cloud.setWaitTime(0);
+         cloud.setRadiusPerTick(-0.015F);
+         server.addFreshEntity(cloud);
++        server.playSound(null, getX(), getY(), getZ(), ModSounds.PUSTULE_BURST.get(), SoundSource.HOSTILE, 1.0F, 1.0F);
+         server.sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, getX(), getY() + 0.2D, getZ(),
+                 16, 0.25D, 0.2D, 0.25D, 0.03D);
+         discard();

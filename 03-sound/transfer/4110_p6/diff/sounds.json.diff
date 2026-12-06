@@ -1,0 +1,85 @@
+--- a/src/main/resources/assets/carnis/sounds.json
++++ b/src/main/resources/assets/carnis/sounds.json
+@@ -262,6 +262,20 @@
+         "pitch": 1.0,
+         "stream": false,
+         "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hallucination/phantom_whisper_02",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hallucination/phantom_whisper_03",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -5322,5 +5336,60 @@
+         "attenuation_distance": 16
+       }
+     ]
++  },
++  "player_heartbeat": {
++    "subtitle": "carnis.subtitle.player_heartbeat",
++    "sounds": [
++      {
++        "name": "carnis:hallucination/player_heartbeat",
++        "volume": 0.257,
++        "attenuation_distance": 16
++      }
++    ]
++  },
++  "infection_stage_1": {
++    "subtitle": "carnis.subtitle.infection_stage_1",
++    "sounds": [
++      {
++        "name": "carnis:hallucination/infection_stage_1",
++        "volume": 0.715,
++        "attenuation_distance": 16
++      }
++    ]
++  },
++  "infection_stage_2": {
++    "subtitle": "carnis.subtitle.infection_stage_2",
++    "sounds": [
++      {
++        "name": "carnis:hallucination/infection_stage_2",
++        "volume": 0.668,
++        "attenuation_distance": 16
++      }
++    ]
++  },
++  "infection_stage_3": {
++    "subtitle": "carnis.subtitle.infection_stage_3",
++    "sounds": [
++      {
++        "name": "carnis:hallucination/infection_stage_3",
++        "volume": 0.705,
++        "attenuation_distance": 16
++      }
++    ]
++  },
++  "spore_puff": {
++    "subtitle": "carnis.subtitle.spore_puff",
++    "sounds": [
++      {
++        "name": "carnis:entity/spore_puff_01",
++        "volume": 0.669,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:entity/spore_puff_02",
++        "volume": 0.669,
++        "attenuation_distance": 12
++      }
++    ]
+   }
+ }
+\ No newline at end of file

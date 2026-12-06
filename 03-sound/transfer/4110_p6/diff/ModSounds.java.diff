@@ -1,0 +1,30 @@
+--- a/src/main/java/com/carnis/mod/init/ModSounds.java
++++ b/src/main/java/com/carnis/mod/init/ModSounds.java
+@@ -38,6 +38,16 @@
+     public static final RegistryObject<SoundEvent> PHANTOM_WHISPER =
+             registerVariableRangeSound("phantom_whisper");
+ 
++    // Пакет 6 «Игрок»: сердцебиение игрока и стингеры стадий заражения (не позиционные)
++    public static final RegistryObject<SoundEvent> PLAYER_HEARTBEAT =
++            registerVariableRangeSound("player_heartbeat");
++    public static final RegistryObject<SoundEvent> INFECTION_STAGE_1 =
++            registerVariableRangeSound("infection_stage_1");
++    public static final RegistryObject<SoundEvent> INFECTION_STAGE_2 =
++            registerVariableRangeSound("infection_stage_2");
++    public static final RegistryObject<SoundEvent> INFECTION_STAGE_3 =
++            registerVariableRangeSound("infection_stage_3");
++
+     public static final RegistryObject<SoundEvent> PULSING_HEART_BEAT =
+             registerVariableRangeSound("pulsing_heart_beat");
+ 
+@@ -155,6 +165,10 @@
+     public static final RegistryObject<SoundEvent> PUSTULE_BURST =
+             registerVariableRangeSound("pustule_burst");
+ 
++    // Пакет 6 «Игрок»: споры выходят наружу (гранула, облако)
++    public static final RegistryObject<SoundEvent> SPORE_PUFF =
++            registerVariableRangeSound("spore_puff");
++
+     public static final RegistryObject<SoundEvent> FLESH_AMALGAM_HURT =
+             registerVariableRangeSound("flesh_amalgam_hurt");
+ 

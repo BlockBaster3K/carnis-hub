@@ -12,7 +12,9 @@ from . import hive as H
 from . import recipes_env as E
 from . import recipes_mat as M
 from . import recipes_voice as V
+from . import recipes_p6 as P6
 from .variants_p5 import VARIANT_OVERRIDES, variant_rows
+from .variants_p6 import NEW_FILES, targets as p6_targets, variant_rows as p6_variant_rows
 
 MOBS = sorted(V.MOBS)
 
@@ -152,17 +154,29 @@ def build_manifest():
         for role in ("ambient", "attack", "hurt", "death"):
             add("entity/infected_%s_%s_01.ogg" % (mob, role), V.creature_voice, mob=mob, role=role)
     # ── Пакет 5 «Разнообразие»: варианты — тот же рецепт, другое зерно (имя файла)
-    for _ev, src, new in variant_rows():
+    _add_variants(m, variant_rows(), VARIANT_OVERRIDES)
+    # ── Пакет 6 «Игрок»: новые рецепты (recipes_p6) и варианты шёпота
+    for f in NEW_FILES:
+        add(f["rel"], getattr(P6, f["recipe"]), **f["kw"])
+    _add_variants(m, p6_variant_rows(), {})
+    return m
+
+
+def _add_variants(m, rows, overrides):
+    """Вариант — тот же рецепт и параметры, что у исходного файла; зерно выводится из имени файла."""
+    for _ev, src, new in rows:
         if src not in m:
             raise KeyError("вариант без исходного файла: %s → %s" % (new, src))
         if new in m:
             raise KeyError("вариант совпадает с существующим файлом: %s" % new)
         fn, kw = m[src]
-        if new in VARIANT_OVERRIDES:
-            kw = dict(kw, **VARIANT_OVERRIDES[new])
+        if new in overrides:
+            kw = dict(kw, **overrides[new])
         m[new] = (fn, kw)
-    return m
 
 
 MANIFEST = build_manifest()
-VARIANTS = {new: src for _ev, src, new in variant_rows()}     # новый файл → исходный
+VARIANTS = {new: src for _ev, src, new in variant_rows()}         # новый файл → исходный (Пакет 5)
+P6_VARIANTS = {new: src for _ev, src, new in p6_variant_rows()}   # новый файл → исходный (Пакет 6)
+P6_TARGETS = p6_targets()                                        # новый файл → паспорт (Пакет 6)
+P6_FILES = sorted(list(P6_TARGETS) + list(P6_VARIANTS))

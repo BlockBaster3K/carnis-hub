@@ -1,0 +1,23 @@
+--- a/src/main/java/com/carnis/mod/entity/AcidLobProjectile.java
++++ b/src/main/java/com/carnis/mod/entity/AcidLobProjectile.java
+@@ -2,10 +2,12 @@
+ 
+ import com.carnis.mod.init.ModEntities;
+ import com.carnis.mod.init.ModItems;
++import com.carnis.mod.init.ModSounds;
+ import net.minecraft.core.particles.ParticleTypes;
+ import net.minecraft.network.protocol.Packet;
+ import net.minecraft.network.protocol.game.ClientGamePacketListener;
+ import net.minecraft.server.level.ServerLevel;
++import net.minecraft.sounds.SoundSource;
+ import net.minecraft.world.entity.Entity;
+ import net.minecraft.world.entity.EntityType;
+ import net.minecraft.world.entity.LivingEntity;
+@@ -75,6 +77,7 @@
+         puddle.setRadiusPerTick(0.0F);
+         puddle.setParticle(ParticleTypes.ITEM_SLIME);
+         server.addFreshEntity(puddle);
++        server.playSound(null, getX(), getY(), getZ(), ModSounds.ACID_SPLASH.get(), SoundSource.HOSTILE, 1.0F, 1.0F);
+         server.sendParticles(ParticleTypes.ITEM_SLIME, getX(), getY() + 0.1D, getZ(),
+                 12, 0.25D, 0.15D, 0.25D, 0.02D);
+         discard();

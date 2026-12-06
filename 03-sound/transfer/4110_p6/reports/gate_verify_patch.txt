@@ -1,0 +1,46 @@
+# cmd: python3 /home/user/carnis-hub/03-sound/transfer/4110_p6/scripts/verify_patch.py --ref /tmp/work/p5 --patch /home/user/carnis-hub/03-sound/transfer/4110_p6/package_patch --overlay /home/user/carnis-hub/03-sound/transfer/4110_p6/bank_overlay/overlay.json --new-files /home/user/carnis-hub/03-sound/transfer/4110_p6/diff/new_files.tsv --tree /tmp/work/p6 --manifest /home/user/carnis-hub/03-sound/transfer/4110_p6/project-4.11.0-p6.manifest.txt --prev-manifest /home/user/carnis-hub/03-sound/transfer/4110_p5/project-4.11.0-p5.manifest.txt --report /home/user/carnis-hub/03-sound/transfer/4110_p6/reports/verify_patch.txt
+# cwd: /home/user/carnis-hub
+# date: 2026-12-06T02:45:25Z
+A. Состав патча
+  ok   файлов в патче 20: 11 Java, sounds.json и 8 .ogg в sounds/ (ожидалось 11 + 1 + 8)
+  ok   все 11 файлов Java есть в эталоне и отличаются от него
+  ok   все 8 файлов .ogg — новые (в эталоне их нет)
+  ok   набор новых файлов совпадает с overlay.json и diff/new_files.tsv (8)
+  ok   sounds.json патча отличается от эталона
+B. Правки Java
+  ok   11 файлов Java разбираются без ошибок (tree-sitter)
+  ok   патч побайтово воспроизводится scripts/p6_patch_code.py из Пакета 5: 11 файлов ['AcidLobProjectile.java', 'AcidPuddleEntity.java', 'BoneNeedleProjectile.java', 'CarnisPiercingArrow.java', 'CarnisSporeBombEntity.java', 'FleshSpatProjectileEntity.java', 'HiveSporeCloudEntity.java', 'MiasmaAuraGoal.java', 'ModSounds.java', 'PlayerHallucinationHandler.java', 'SporePelletEntity.java'], других файлов нет
+  ok   ModSounds: констант 218 (было 213, добавлено 5) — ровно по одной на событие sounds.json
+  ok   все 14 констант ModSounds, на которые ссылаются остальные файлы патча, объявлены
+  ok   сердцебиение: тики (0.0, 30.0, 24.0, 19.0, 15.0), высота (1.0, 0.9, 1.0, 1.08, 1.16), громкость (0.0, 0.5, 0.7, 0.85, 1.0) — как в p6_plan.HEARTBEAT
+  ok   шёпот: расстояние (1.6, 2.5) блока, высота (0.5, 0.9), высота тона (0.85, 1.15) — как в p6_plan.WHISPER; в tickWhisper() позиции «всегда позади» больше нет
+  ok   сердцебиение и стингеры стадий — не позиционные (forLocalAmbience ×2); HEARTBEAT_LOOP в обработчике больше нет; PHANTOM_CREEPER подключён
+  ok   каждый из 10 вызовов CALL_SITES ссылается на константу своего события
+  ok   игла и стрела: звук попадания задан через getDefaultHitGroundSoundEvent(), своего playSound нет, super.onHitEntity() сохранён
+  ok   аура: setSilent(true); облако: звук контакта только у не-тихих; лужа: всплеск 0.8F один раз на лужу и игрока
+C. sounds.json
+  ok   формат записи тот же (2 пробела, без завершающего перевода)
+  ok   событий 218: 213 прежних в прежнем порядке с теми же subtitle, новые в конце — player_heartbeat, infection_stage_1, infection_stage_2, infection_stage_3, spore_puff
+  ok   записей 652, файлов 354 (эталон 346 + новых 8)
+  ok   каждый файл, на который ссылается sounds.json, есть в эталоне или в патче
+  ok   у каждой записи ключи идут в порядке name, volume, pitch, stream, weight, attenuation_distance (отсутствующие у записи пропускаются)
+  ok   у каждой записи есть attenuation_distance (8, 10, 12, 16, 20, 24, 28, 32), у события оно одно
+  ok   212 событий эталона не изменились
+  ok   phantom_whisper: прежняя запись плюс 2 её копии с другими именами файлов (phantom_whisper_02.ogg, phantom_whisper_03.ogg)
+  ok   новые события: записи ровно {name, volume, attenuation_distance} по таблице p6_plan.NEW_EVENTS
+D. Звук (8 новых файлов)
+  ok   все 8 файлов декодируются, 44,1 кГц, моно
+  ok   длина потока (granulepos): у 2 вариантов шёпота отличается от исходного файла не больше 1100 отсчётов, у 6 новых файлов равна паспортной длительности (худшая разница 0)
+  ok   пик не выше -1.20 dBFS (худший -2.86)
+  ok   пик каждого нового файла не выше потолка его паспорта
+  ok   LUFS-M отличается от исходного файла / цели паспорта не больше 0.50 дБ (худшая разница 0.03)
+E. Оверлей банка
+  ok   8 файлов оверлея и 8 файлов пакета сходятся с overlay.json; в эталоне их нет
+F. Внешний манифест пакета
+  ok   набор файлов манифеста — манифест Пакета 5 (2186) плюс 8 новых
+  ok   все 2194 строк манифеста сходятся с собранным деревом
+  ok   в манифесте изменены ровно 12 файлов патча и MANIFEST.txt (изменено 13 из 2186 прежних строк)
+
+ИТОГ: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ
+
+# exit: 0

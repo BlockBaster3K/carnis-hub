@@ -180,8 +180,10 @@ def cyst_ambient(rng, dur):
 
 # ───────────────────────────── стингеры и тон Улья ─────────────────────────────
 
-def stinger(rng, dur, kind="deep"):
-    """Звук смены зоны: негармонический кластер с биением + гул тела + глотка + скрежет. Не «синт-пэд»."""
+def _stinger_core(rng, dur, kind="deep"):
+    """Сухой стингер (без реверберации): негармонический кластер с биением + гул тела + глотка +
+    скрежет. Не «синт-пэд». Общая основа зональных стингеров (`stinger`) и стингеров стадий
+    заражения (`recipes_p6.stage_stinger`)."""
     n = n_of(dur)
     if kind == "deep":          # погружение: нисходящий кластер, удар в глубине
         base, ratios, bend = 98.0, [1.0, 1.059, 1.414, 1.88, 2.37, 3.16, 4.2], [(0.0, 1.10), (dur * 0.5, 1.0), (dur, 0.92)]
@@ -212,7 +214,13 @@ def stinger(rng, dur, kind="deep"):
         L.append((norm(tk) * env_pts(n, env), 0.0, 0.45))
     else:
         L.append((breath(rng, dur, (300.0, 700.0, 1500.0), cycles=1.0, irregular=0.3), 0.0, 0.6))
-    return reverb(mix(dur, *L), rng, rt=0.5, wet=0.3, lp_fc=3500.0)
+    return mix(dur, *L)
+
+
+def stinger(rng, dur, kind="deep"):
+    """Звук смены зоны: негармонический кластер с биением + гул тела + глотка + скрежет. Не «синт-пэд».
+    Зона — «зал»: реверберация 0,5 с. Тот же сухой стержень без зала — `recipes_p6.stage_stinger`."""
+    return reverb(_stinger_core(rng, dur, kind), rng, rt=0.5, wet=0.3, lp_fc=3500.0)
 
 
 def tonal_stinger(rng, dur):

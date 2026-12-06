@@ -1,0 +1,10 @@
+--- a/src/main/java/com/carnis/mod/entity/ai/MiasmaAuraGoal.java
++++ b/src/main/java/com/carnis/mod/entity/ai/MiasmaAuraGoal.java
+@@ -39,6 +39,7 @@
+         if (covered) return;
+         HiveSporeCloudEntity cloud = new HiveSporeCloudEntity(ModEntities.HIVE_SPORE_CLOUD.get(), server);
+         cloud.setOwner(holder);
++        cloud.setSilent(true); // аура постоянная: звук контакта не нужен
+         cloud.setPos(holder.getX(), holder.getY(), holder.getZ());
+         cloud.setRadius(4.0F);
+         cloud.setDuration(40);

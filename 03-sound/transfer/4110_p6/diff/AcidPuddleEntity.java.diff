@@ -1,0 +1,42 @@
+--- a/src/main/java/com/carnis/mod/entity/AcidPuddleEntity.java
++++ b/src/main/java/com/carnis/mod/entity/AcidPuddleEntity.java
+@@ -2,12 +2,18 @@
+ 
+ import com.carnis.mod.event.NeuroArmorEventHandler;
+ import com.carnis.mod.init.ModEffects;
++import com.carnis.mod.init.ModSounds;
+ import net.minecraft.server.level.ServerLevel;
++import net.minecraft.server.level.ServerPlayer;
++import net.minecraft.sounds.SoundSource;
+ import net.minecraft.world.entity.AreaEffectCloud;
+ import net.minecraft.world.entity.EntityType;
+ import net.minecraft.world.entity.LivingEntity;
+ import net.minecraft.world.entity.player.Player;
+ import net.minecraft.world.level.Level;
++import java.util.HashSet;
++import java.util.Set;
++import java.util.UUID;
+ 
+ /**
+  * Кислотная лужа: 8 секунд, жжёт только не-ульянцев (яд VENOM при касании +
+@@ -15,6 +21,8 @@
+  * Члены Улья и игроки в полном нейро-комплекте урона не получают.
+  */
+ public final class AcidPuddleEntity extends AreaEffectCloud {
++    /** Игроки, которых лужа уже обожгла: звук контакта — один раз на лужу и игрока. */
++    private final Set<UUID> inside = new HashSet<>();
+     public AcidPuddleEntity(EntityType<? extends AcidPuddleEntity> type, Level level) {
+         super(type, level);
+     }
+@@ -32,6 +40,11 @@
+             double dx = living.getX() - getX();
+             double dz = living.getZ() - getZ();
+             if (dx * dx + dz * dz > radius * radius) continue;
++            // игрок вступил в лужу: всплеск под ногами, один раз на лужу и игрока
++            if (living instanceof ServerPlayer player && inside.add(player.getUUID())) {
++                server.playSound(null, player.getX(), player.getY(), player.getZ(),
++                        ModSounds.ACID_SPLASH.get(), SoundSource.HOSTILE, 0.8F, 1.0F);
++            }
+             living.hurt(server.damageSources().magic(), 1.5F);
+             living.addEffect(new net.minecraft.world.effect.MobEffectInstance(ModEffects.VENOM.get(), 60, 0));
+         }

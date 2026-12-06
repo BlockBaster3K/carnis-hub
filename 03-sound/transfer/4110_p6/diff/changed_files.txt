@@ -1,0 +1,12 @@
+src/main/resources/assets/carnis/sounds.json
+src/main/java/com/carnis/mod/init/ModSounds.java
+src/main/java/com/carnis/mod/client/PlayerHallucinationHandler.java
+src/main/java/com/carnis/mod/entity/FleshSpatProjectileEntity.java
+src/main/java/com/carnis/mod/entity/CarnisSporeBombEntity.java
+src/main/java/com/carnis/mod/entity/SporePelletEntity.java
+src/main/java/com/carnis/mod/entity/AcidLobProjectile.java
+src/main/java/com/carnis/mod/entity/BoneNeedleProjectile.java
+src/main/java/com/carnis/mod/entity/CarnisPiercingArrow.java
+src/main/java/com/carnis/mod/entity/HiveSporeCloudEntity.java
+src/main/java/com/carnis/mod/entity/AcidPuddleEntity.java
+src/main/java/com/carnis/mod/entity/ai/MiasmaAuraGoal.java

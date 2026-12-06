@@ -1,0 +1,27 @@
+--- a/src/main/java/com/carnis/mod/entity/HiveSporeCloudEntity.java
++++ b/src/main/java/com/carnis/mod/entity/HiveSporeCloudEntity.java
+@@ -2,8 +2,10 @@
+ 
+ import com.carnis.mod.capability.infection.PlayerInfectionApi;
+ import com.carnis.mod.init.ModEffects;
++import com.carnis.mod.init.ModSounds;
+ import net.minecraft.server.level.ServerLevel;
+ import net.minecraft.server.level.ServerPlayer;
++import net.minecraft.sounds.SoundSource;
+ import net.minecraft.world.entity.AreaEffectCloud;
+ import net.minecraft.world.entity.LivingEntity;
+ import net.minecraft.world.entity.EntityType;
+@@ -30,7 +32,12 @@
+             current.add(living.getUUID());
+             if (!inside.contains(living.getUUID())) {
+                 living.addEffect(new net.minecraft.world.effect.MobEffectInstance(ModEffects.VENOM.get(), 80, 0));
+-                if (living instanceof ServerPlayer player) PlayerInfectionApi.addInfection(player, 20F);
++                if (living instanceof ServerPlayer player) {
++                    PlayerInfectionApi.addInfection(player, 20F);
++                    // облако накрыло игрока: звук контакта (у тихих облаков-аур его нет)
++                    if (!isSilent()) server.playSound(null, player.getX(), player.getY(), player.getZ(),
++                            ModSounds.SPORE_PUFF.get(), SoundSource.HOSTILE, 1.0F, 1.0F);
++                }
+             }
+         }
+         inside.retainAll(current);

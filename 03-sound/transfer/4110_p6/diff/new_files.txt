@@ -1,0 +1,8 @@
+src/main/resources/assets/carnis/sounds/hallucination/phantom_whisper_02.ogg
+src/main/resources/assets/carnis/sounds/hallucination/phantom_whisper_03.ogg
+src/main/resources/assets/carnis/sounds/hallucination/player_heartbeat.ogg
+src/main/resources/assets/carnis/sounds/hallucination/infection_stage_1.ogg
+src/main/resources/assets/carnis/sounds/hallucination/infection_stage_2.ogg
+src/main/resources/assets/carnis/sounds/hallucination/infection_stage_3.ogg
+src/main/resources/assets/carnis/sounds/entity/spore_puff_01.ogg
+src/main/resources/assets/carnis/sounds/entity/spore_puff_02.ogg

@@ -1,0 +1,24 @@
+--- a/src/main/java/com/carnis/mod/entity/FleshSpatProjectileEntity.java
++++ b/src/main/java/com/carnis/mod/entity/FleshSpatProjectileEntity.java
+@@ -3,11 +3,13 @@
+ import com.carnis.mod.capability.infection.PlayerInfectionApi;
+ import com.carnis.mod.init.ModEntities;
+ import com.carnis.mod.init.ModItems;
++import com.carnis.mod.init.ModSounds;
+ import net.minecraft.core.particles.ParticleTypes;
+ import net.minecraft.network.protocol.Packet;
+ import net.minecraft.network.protocol.game.ClientGamePacketListener;
+ import net.minecraft.server.level.ServerLevel;
+ import net.minecraft.server.level.ServerPlayer;
++import net.minecraft.sounds.SoundSource;
+ import net.minecraft.world.effect.MobEffectInstance;
+ import net.minecraft.world.effect.MobEffects;
+ import net.minecraft.world.entity.EntityType;
+@@ -52,6 +54,7 @@
+         super.onHit(result);
+         if (level() instanceof ServerLevel server) {
+             server.sendParticles(ParticleTypes.ITEM_SLIME, getX(), getY(), getZ(), 14, .2, .2, .2, .03);
++            server.playSound(null, getX(), getY(), getZ(), ModSounds.COMBAT_FLESH_HIT.get(), SoundSource.HOSTILE, 1.0F, 1.0F);
+             discard();
+         }
+     }
