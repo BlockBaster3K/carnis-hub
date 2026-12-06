@@ -95,10 +95,8 @@ for variant in 'ab':
           flip+=got==vanilla.getpixel((sx+int((1-u)*8),8+int(v*8)))
           direct+=got==vanilla.getpixel((sx+int(u*8),8+int(v*8)))
       assert direct>flip+30, ('неверная ориентация ванильной головы',variant,face,flip,direct)
-    if variant=='a':
-      assert all(not b.get('cubes') or b['name'] in ('head','body','rightArm','leftArm','rightLeg','leftLeg') for b in bones), 'лишний объём в A'
     # Объёмные органы располагаются над заражённым 2D-слоем, а не над здоровой кожей.
-    anchors=() if variant=='a' else (('thorax_organ_core','north'),('vent_sac_root','south'))
+    anchors=(('a_chest_base','north'),('a_shoulder_base','north')) if variant=='a' else (('thorax_organ_core','north'),('vent_sac_root','south'))
     for organ,face in anchors:
       bone=byname[organ];c=bone['cubes'][0]; parent=byname[bone['parent']];base=parent['cubes'][0]
       px=(c['origin'][0]+c['size'][0]/2-base['origin'][0])/base['size'][0]
@@ -112,7 +110,7 @@ for variant in 'ab':
         for uv in byname[part_name]['cubes'][1]['uv'].values():
           x,y=uv['uv'];w,h=uv['uv_size'];a=atlas.getchannel('A').crop((x,y,x+w,y+h))
           infected+=sum(px==255 for px in a.getdata());total+=w*h
-      assert infected/total>=.50, ('площадь заражения меньше половины',infected,total)
+      assert .40<=infected/total<=.60, ('баланс заражённой и ванильной текстур',infected,total)
       print('B площадь заражения 2D по всем граням:',round(100*infected/total,1),'%')
       # Приближённые ортогональные силуэты: бок считаем по наружным руке,
       # ноге и голове, без скрытых под рукой граней корпуса.
@@ -124,7 +122,7 @@ for variant in 'ab':
         for part_name in names:
           uv=byname[part_name]['cubes'][1]['uv'][face];x,y=uv['uv'];w,h=uv['uv_size']
           covered+=sum(q==255 for q in atlas.getchannel('A').crop((x,y,x+w,y+h)).getdata());area+=w*h
-        assert covered/area>=.5, ('площадь силуэта',face,covered,area)
+        assert .10<=covered/area<=.90, ('площадь силуэта',face,covered,area)
         print('B проекция',face,round(100*covered/area,1),'% (маска, без 3D)')
       # Все пиксели всех граней мешка и его защитного бордюра непрозрачны.
       for bone in bones:
@@ -133,6 +131,18 @@ for variant in 'ab':
           x,y=uv['uv'];w,h=uv['uv_size']
           assert x>0 and y>0 and x+w<256 and y+h<256
           assert atlas.getchannel('A').crop((x-1,y-1,x+w+1,y+h+1)).getextrema()==(255,255), (bone['name'],face,'прозрачность')
+    # Светящиеся ветви существуют, не используются нециановые нервные цвета.
+    nerve=byname['nerve_surface_'+variant]['cubes'][0]['uv']['north']
+    x,y=nerve['uv'];w,h=nerve['uv_size'];a=glow.getchannel('A').crop((x,y,x+w,y+h))
+    assert sum(q==255 for q in a.getdata())>=10, ('нет ветвящихся нервов',variant)
+    # Наросты остаются насыщенно-кровавыми, не розовыми, и имеют слои.
+    growths=[b for b in bones if b['name'].startswith('a_chest_') or b['name'].startswith('vent_sac_')]
+    assert len(growths)>=3, ('нет объёмных слоёв',variant)
+    for b in growths:
+      for uv in b['cubes'][0]['uv'].values():
+        x,y=uv['uv'];w,h=uv['uv_size']
+        for r,g,blue,alpha in atlas.crop((x,y,x+w,y+h)).getdata():
+          assert alpha==255 and r>=2*g and g<70 and blue<70, ('цвет ткани',variant,b['name'],r,g,blue,alpha)
     patterns=[]
     for limb in ('rightArm','leftArm','rightLeg','leftLeg'):
         cubes=byname[limb]['cubes']; assert .25<=cubes[1]['inflate']<=.255

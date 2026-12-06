@@ -26,11 +26,11 @@ def surface_point(f, u, v):
 
 
 def surface_flesh(point, variant, part=None):
-    """Непрерывная 3D-фактура: рядом с ребром обе грани пробуют одно поле."""
-    x,y,z=point; phase=(.37 if variant=='a' else 2.26) + {'body':0,'head':.5,'rightArm':1.1,'leftArm':2.3,'rightLeg':3.6,'leftLeg':4.8}.get(part,0)
-    t=.49+.085*math.sin(16*x+9*y+5*z+phase)+.055*math.sin(11*x-17*y+8*z)+.035*math.cos(27*z+6*x)
-    t-=.07*max(0,math.sin(21*x+11*y-13*z+phase))**12
-    return tuple(int(max(0,min(255,c))) for c in F.ramp_color('flesh',t))
+    """Пятнистая, а не полосатая ткань: глубокие кровавые тона."""
+    x,y,z=point; phase=(.4 if variant=='a' else 2.4) + {'body':0,'head':.4,'rightArm':1.1,'leftArm':2.0,'rightLeg':3.2,'leftLeg':4.5}.get(part,0)
+    q=F.fbm(7*x+3*z,7*y+2*z,phase,3)
+    q=max(0,min(1,.5+(q-.5)*1.7))
+    return (round(88+62*q),round(13+20*q),round(20+22*q))
 
 def signal_pattern(part, x, y, f, variant):
     # Непрерывная асимметричная жила с ответвлениями; обе стороны конечностей обрабатываются независимо.
@@ -76,37 +76,24 @@ def signal(part, u, v, face, variant):
     original=signal_pattern(part,u,v,face,variant)
     x,y,z=surface_point(face,u,v)
     if part!='head':
-        # Единый очаг в координатах всего тела: границы совпадают там,
-        # где стыкуются корпус и конечности. Разные силуэты вместо пятен.
+        # Связанные органические очаги в мировых координатах; не сплошной чехол.
         bounds={'body':(-4,12,-2,8,12,4),'rightArm':(-8,12,-2,4,12,4),
                 'leftArm':(4,12,-2,4,12,4),'rightLeg':(-4,0,-2,4,12,4),
                 'leftLeg':(0,0,-2,4,12,4)}
-        ox,oy,oz,sx,sy,sz=bounds[part];X=ox+x*sx;Y=oy+y*sy;Z=oz+z*sz
-        if variant=='b':
-            # Единая споровая масса по правой половине, от ноги до плеча;
-            # на корпусе заворачивается вокруг спинного резервуара.
-            boundary=3.3 + .65*math.sin(Y*.42+Z*.30)+.30*math.sin(Y*1.05-Z*.5)
-            signed=boundary-X
-            # Правая рука и нога принадлежат целому очагу, не разрозненным пятнам.
-            if part=='leftArm': signed=max(signed,Y-13.5 + .75*math.sin(Z*.9+X*.4))
-            if part=='leftLeg': signed=max(signed,Y-2.0 + .6*math.sin(Z*.8+X*.5))
-            if part=='rightArm': signed=min(signed,Y-12.6 + 1.4*math.sin((Z+2)*.8))
-            if part=='rightLeg': signed=min(signed,Y-1.8 + .45*math.sin(X*1.1+Z))
-        else:
-            # У крушителя очаг пересекает грудь диагонально к бронированному плечу;
-            # нижняя часть остаётся узнаваемой, без отдельных точечных островов.
-            boundary=-1.3 + .22*(Y-12) + .65*math.sin(Y*.38+Z*.4)
-            signed=X-boundary
-            if part in ('leftLeg','rightLeg'): signed=min(signed,Y-5.0 + .35*X)
-            if part=='rightArm': signed=max(signed,min(Y-22.0+.5*math.sin(Z), X+8.2))
-        original=max(0,min(1,.50+signed*.34))
-    anchors = ({'body':[(.73,.62,0,.30,.32,.28)],
-                'leftArm':[(.48,.77,0,.32,.21,.26)],
-                } if variant=='a'
-               else {'body':[(.69,.58,0,.28,.23,.28),(.48,.50,1,.32,.32,.28)]})
-    for cx,cy,cz,rx,ry,rz in anchors.get(part,[]):
-        d=math.sqrt(((x-cx)/rx)**2+((y-cy)/ry)**2+((z-cz)/rz)**2)
-        original=max(original,max(0,min(1,(1.10-d)/.35)))
+        ox,oy,oz,sx,sy,sz=bounds[part]; X=ox+x*sx; Y=oy+y*sy; Z=oz+z*sz
+        clusters=([(1.4,19.5,-1.3,4.2,4.7,3.9),(4.6,20.0,-.9,2.7,3.8,3.4),
+                   (1.3,12.3,-1.0,2.9,4.0,3.2),(1.2,8.2,-1.0,2.3,4.0,3.0),(-4.8,19.5,-1.0,2.2,2.8,2.8)] if variant=='a'
+                  else [(-1.5,18.5,1.0,5.1,6.0,4.1),(-4.8,18.7,.4,3.6,5.4,3.6),
+                        (-1.4,9.4,.4,3.8,6.3,3.6),(1.6,8.8,.4,3.2,5.1,3.4),
+                        (2.8,20.4,1.0,3.5,4.3,3.4),(6.0,17.5,.3,3.6,5.2,3.8),(3.5,8.1,.2,3.0,5.2,3.6),
+                        (-7.2,17.8,.5,2.5,4.7,3.6),(-3.5,8.7,.5,2.6,5.1,3.4)])
+        strongest=0
+        for cx,cy,cz,rx,ry,rz in clusters:
+          d=math.sqrt(((X-cx)/rx)**2+((Y-cy)/ry)**2+((Z-cz)/rz)**2)
+          # Рваная кромка определена в пространстве, поэтому переходит через рёбра.
+          edge=.12*math.sin(X*1.7+Y*.9+Z*1.5)+.08*math.sin(X*.7-Y*1.6+Z*1.1)
+          strongest=max(strongest,max(0,min(1,(1.12+edge-d)/.32)))
+        original=strongest
     return original
 
 def flesh(u,v,seed):
@@ -222,8 +209,15 @@ def make(var):
     parts.append((decal,'decal',None,b['name']))
  # Органический объём добавляется только на уже заражённых участках.
  if var=='a':
-    # Только ретекстура и скин-слой: никаких отдельно торчащих деталей.
-    pass
+    # Компактные неровные опухолевые доли, врастающие в бок груди и плечо.
+    parts.append(addbone(bones,'a_chest_base','body',[.55,18.0,-2.60],[2.9,3.55,.80],'flesh',[0,0,-8]))
+    parts.append(addbone(bones,'a_chest_lobe_1','body',[.60,19.35,-3.02],[1.7,1.9,1.05],'flesh',[7,-4,-16]))
+    parts.append(addbone(bones,'a_chest_lobe_2','body',[1.85,18.35,-2.98],[1.45,1.75,1.00],'flesh',[-6,5,12]))
+    parts.append(addbone(bones,'a_chest_lobe_3','body',[.75,17.65,-2.83],[1.35,1.35,.90],'flesh',[4,0,-13]))
+    parts.append(addbone(bones,'a_shoulder_base','leftArm',[4.25,19.25,-2.55],[3.05,2.8,.85],'flesh',[0,0,-9]))
+    parts.append(addbone(bones,'a_shoulder_lobe_1','leftArm',[4.45,20.0,-2.97],[1.7,1.7,1.0],'flesh',[5,-4,-14]))
+    parts.append(addbone(bones,'a_shoulder_lobe_2','leftArm',[5.65,19.50,-2.88],[1.4,1.6,.95],'flesh',[-4,4,13]))
+    parts.append(addbone(bones,'nerve_surface_a','body',[.35,18.05,-3.42],[2.95,3.45,.02],'nerves'))
  else:
     # Резервуар на спине сифонит споровую взвесь; широкие доли, не вертикальные палки.
     parts.append(addbone(bones,'vent_sac_root','body',[-2.50,15.4,1.76],[4.3,5.1,1.75],'flesh',[0,0,-9]))
@@ -240,6 +234,7 @@ def make(var):
     parts.append(addbone(bones,'thorax_organ_lobe_b','body',[1.54,18.52,-3.18],[1.05,1.3,.84],'flesh',[0,0,-3]))
     for i,(x,y,z) in enumerate([(1.2,18.1,-3.55),(-1.4,18.0,4.40)]):
       parts.append(addbone(bones,'synapse_'+str(i),'body',[x,y,z],[.48,.48,.42],'cyan'))
+    parts.append(addbone(bones,'nerve_surface_b','body',[.18,17.45,-3.59],[2.55,3.1,.02],'nerves'))
  # Общий корень даёт единое ванильное опрокидывание всех конечностей при смерти.
  bones.append({'name':'death_root','pivot':[0,16,0]})
  for b in bones:
@@ -247,7 +242,9 @@ def make(var):
  # Все UV-грани получают свой остров на 256², 2 текселя/единица.
  rects=[]
  for i,(c,mat,src,part) in enumerate(parts):
-    for f,(w,h) in gr.face_sizes(c['size']).items(): rects.append(((i,f),max(1,math.ceil(w*2)),max(1,math.ceil(h*2))))
+    for f,(w,h) in gr.face_sizes(c['size']).items():
+      density=4 if mat=='nerves' else 2
+      rects.append(((i,f),max(1,math.ceil(w*density)),max(1,math.ceil(h*density))))
  packed,area,overflow=gr.pack_uv(rects,tex_w=S,tex_h=S,pad=2)
  assert not overflow and gr.uv_overlap(packed)==0
  tex=Image.new('RGBA',(S,S)); glow=Image.new('RGBA',(S,S)); vanilla=Image.open(P/'reference/husk.png').convert('RGBA'); garment=vanilla
@@ -258,16 +255,10 @@ def make(var):
  def infected_color(part,face,u,v,point):
     original=source_pixel(part,face,u,v)
     flesh_rgb=surface_flesh(point,var,part)
-    # Форма и контраст исходной ванильной текстуры сохраняются под инфекцией.
+    # Свет исходного пикселя влияет на цвет, но без розового/телесного оттенка.
     luminance=(.3*original[0]+.59*original[1]+.11*original[2])/255
-    factor=.55+.90*luminance
-    color=tuple(min(255,round(flesh_rgb[j]*factor*.78+original[j]*.22)) for j in range(3))
-    if var=='a' and face=='north' and part in ('body','leftArm'):
-      # Сухая широкая корка нарисована на 2D-слое, а не собрана из палок.
-      xx,yy,_=point
-      d=((xx-.68)/.30)**2+((yy-.65)/.28)**2 if part=='body' else ((xx-.50)/.47)**2+((yy-.77)/.22)**2
-      if d < 1+.12*math.sin(xx*15+yy*11):
-        color=tuple(round(color[j]*.38 + (176,126,104)[j]*.62) for j in range(3))
+    factor=.86+.30*luminance
+    color=tuple(min(255,round(c*factor)) for c in flesh_rgb)
     return color
  changed=0;decalpx=0
  for i,(c,mat,src,part) in enumerate(parts):
@@ -298,14 +289,8 @@ def make(var):
           if mask < .48: continue
           rgb=infected_color(part,f,u,v,point); decalpx+=1
         elif mat=='flesh':
-          rgb=flesh(u,v,i%13)
-          if part.startswith(('armour_','left_shoulder_plate','right_forearm_plate')):
-            # Сухая потрескавшаяся броня, не ярко-мокрая ткань.
-            rgb=(min(255,int(rgb[0]*.88+15)),min(255,int(rgb[1]*.86+9)),min(255,int(rgb[2]*.72+4)))
-          elif part.startswith(('vent_sac_','spore_node_')):
-            # Плотная непрозрачная ткань мешка: крупные складки, без чёрной шахматной сетки.
-            t=.70+.055*math.sin(6*u+2*v+i*.21)+.035*math.cos(v*9-u*2)
-            rgb=tuple(int(c) for c in F.ramp_color('flesh',t))
+          # Неровная кровавая поверхность, тонкие тёмные провалы вместо розовых полос.
+          q=max(0,min(1,.5+(F.fbm(7*u,7*v,i,3)-.5)*1.8)); rgb=(round(94+63*q),round(13+21*q),round(19+24*q))
         elif mat=='cyan': rgb=(0,255,255)
         elif mat=='bone':
           tone=.72+.12*math.sin(v*12+u*4)+.06*F.fbm(u*6,v*6,i)
@@ -317,12 +302,32 @@ def make(var):
         elif mat=='sinew': rgb=flesh(u,v,i%13)
         else:
           q=math.sin(v*22+u*5)*6+rng.randrange(-7,8);rgb=(int(69+q),int(99+q),int(102+q))
-        embedded_cyan=(var=='a' and part=='body' and f=='north' and mat in ('base','decal') and mask>=.48 and .27<u<.32 and .30<v<.36)
-        if embedded_cyan: rgb=(0,255,255)
+        def near_segment(a,b,eps):
+          ax,ay=a;bx,by=b;dx=bx-ax;dy=by-ay
+          t=max(0,min(1,((u-ax)*dx+(v-ay)*dy)/(dx*dx+dy*dy)))
+          return math.hypot(u-(ax+t*dx),v-(ay+t*dy)) < eps
+        # Органический узел и отходящие от него веточки — плоская накладка на ткани.
+        nerve_paths=([((.53,.45),(.38,.35)),((.53,.45),(.68,.38)),((.53,.45),(.49,.62)),
+                     ((.49,.62),(.32,.76)),((.49,.62),(.67,.77)),((.38,.35),(.26,.20))]
+                     if var=='a' else
+                    [((.55,.58),(.40,.47)),((.55,.58),(.69,.50)),((.55,.58),(.52,.72)),
+                     ((.40,.47),(.30,.32)),((.69,.50),(.80,.35)),((.52,.72),(.65,.83))])
+        skin_paths=([((.28,.34),(.17,.28)),((.17,.28),(.08,.34)),((.28,.34),(.33,.49)),
+                     ((.33,.49),(.44,.58)),((.44,.58),(.39,.72)),((.44,.58),(.53,.67))]
+                    if var=='a' else
+                    [((.33,.44),(.25,.35)),((.25,.35),(.12,.29)),((.33,.44),(.43,.53)),
+                     ((.43,.53),(.54,.47)),((.43,.53),(.40,.67)),((.40,.67),(.53,.77))])
+        surface_vein=(part=='body' and f=='north' and mat in ('base','decal') and mask>=.48 and
+                      any(near_segment(a,b,.027) for a,b in skin_paths))
+        embedded_cyan=mat=='nerves' and f=='north' and (
+          math.hypot(u-(.53 if var=='a' else .55),v-(.45 if var=='a' else .58))<.13 or
+          any(near_segment(a,b,.045) for a,b in nerve_paths))
+        if mat=='nerves' and not embedded_cyan: continue
+        if embedded_cyan or surface_vein: rgb=(0,255,255)
         if part=='head' and f=='north' and mask>.12 and mat in ('base','cloth','decal'):
           rgb=injured_face(rgb,u,v,var,mat)
         tex.putpixel((x0+ix,y0+iy),(*rgb,255))
-        if mat=='cyan' or embedded_cyan: glow.putpixel((x0+ix,y0+iy),(0,255,255,255))
+        if mat=='cyan' or embedded_cyan or surface_vein: glow.putpixel((x0+ix,y0+iy),(0,255,255,255))
     c['uv']=mapping
  # Сшиваем 12 физических рёбер каждой заражённой части по парным текселям,
  # одновременно продолжая подлежащий базовый слой плоти под 2D-оболочкой.
@@ -399,12 +404,12 @@ manifest=[make('a'),make('b')]
 (P/'viewer/models.json').write_text(json.dumps({'models':manifest},indent=2)+'\n')
 # Превью остаётся автономным; общий вьюер взят из проекта и использует собственный кеш-ключ.
 for n in ('three.module.js','OrbitControls.js','entity.js'): shutil.copy2(R/'04-artist/viewer'/n,P/'viewer'/n)
-h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ КАДАВР — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два кадавра · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=husk-r6"')
+h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ КАДАВР — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два кадавра · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=husk-r7"')
 (P/'viewer/index.html').write_text(h)
 js=P/'viewer/entity.js';s=js.read_text().replace('0xff5c39','0x00ffff').replace("'#ff5c39'","'#00ffff'")
 s=s.replace('new THREE.AmbientLight(0x9a8a90, 0.62)', 'new THREE.AmbientLight(0xc7bdc2, 1.05)').replace('new THREE.DirectionalLight(0x7a8aff, 0.42)', 'new THREE.DirectionalLight(0xd2c8cc, 0.85)')
 s=s.replace('o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length ? \'\' : \' (статика)\'}`;', 'o.textContent = (m.name.endsWith(\'_a\') ? \'A — Иссохший крушитель\' : m.name.endsWith(\'_b\') ? \'B — Трупный сифон\' : \'—\') + ` · ${m.cubes} кубов`;')
 s=s.replace('const u0 = uv.getX(idx), v0 = uv.getY(idx);', 'const u0 = fi < 2 ? 1 - uv.getX(idx) : uv.getX(idx), v0 = uv.getY(idx);')
-s=s.replace('${name}.animation.json`','${name}.animation.json?v=husk-r6`')
-s=s.replace('${name}.geo.json`','${name}.geo.json?v=husk-r6`').replace('${name}.png`','${name}.png?v=husk-r6`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=husk-r6`').replace("fetch('./models.json')","fetch('./models.json?v=husk-r6')")
+s=s.replace('${name}.animation.json`','${name}.animation.json?v=husk-r7`')
+s=s.replace('${name}.geo.json`','${name}.geo.json?v=husk-r7`').replace('${name}.png`','${name}.png?v=husk-r7`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=husk-r7`').replace("fetch('./models.json')","fetch('./models.json?v=husk-r7')")
 js.write_text(s)

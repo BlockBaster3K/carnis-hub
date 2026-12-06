@@ -2,8 +2,8 @@
   "models": [
     {
       "name": "infected_husk_a",
-      "cubes": 12,
-      "bones": 7,
+      "cubes": 20,
+      "bones": 15,
       "atlas": [
         256,
         256
@@ -21,7 +21,7 @@
       "box_uv": false,
       "glow": true,
       "glow_color": "#00FFFF",
-      "glow_px": 4,
+      "glow_px": 63,
       "glow_colors": [
         "#00FFFF"
       ],
@@ -60,8 +60,8 @@
     },
     {
       "name": "infected_husk_b",
-      "cubes": 22,
-      "bones": 17,
+      "cubes": 23,
+      "bones": 18,
       "atlas": [
         256,
         256
@@ -79,7 +79,7 @@
       "box_uv": false,
       "glow": true,
       "glow_color": "#00FFFF",
-      "glow_px": 12,
+      "glow_px": 53,
       "glow_colors": [
         "#00FFFF"
       ],
