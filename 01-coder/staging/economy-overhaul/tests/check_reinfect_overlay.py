@@ -6,9 +6,9 @@ r=(p/'economy/ReinfectBufferEconomy.java').read_text()
 s=(p/'economy/SeedFleshEconomy.java').read_text()
 j=(p/'economy/HiveSpendJournal.java').read_text()
 t=(p/'world/infection/VeinTierEngine.java').read_text()
-assert 'observePaidHost(level, host)' in m
+assert 'observePaidHost(level, host, boosted)' in m
 paid=m.split('private static void observePaidHost',1)[1].split('private static void observeHost',1)[0]
-for token in ['Integer.bitCount(faces) != 1', 'TissueBufferEconomy.owner(level, hostPos)', 'VeinGrowthEconomy.owner(level, candidate)', 'onlyFace(', 'old.bufferId()', 'old.sourceId()', 'MUTATION_TICKS', 'paidCoverage(', 'InfestationMappings.conversionTarget', 'HiveNetwork.heartAlive', 'findAnchor(', 'ReinfectBufferEconomy.convert']:
+for token in ['Integer.bitCount(faces) != 1', 'TissueBufferEconomy.owner(level, hostPos)', 'VeinGrowthEconomy.owner(level, candidate)', 'onlyFace(', 'old.bufferId()', 'old.sourceId()', 'GrowthBoostPolicy.waitTicks(boosted)', 'paidCoverage(', 'InfestationMappings.conversionTarget', 'HiveNetwork.heartAlive', 'findAnchor(', 'ReinfectBufferEconomy.convert']:
     assert token in paid, token
 assert r.index('prepareSpendDurably(plan)') < r.index('level.setBlockAndUpdate') < r.index('flesh.bindEconomicIdentity(hive, tx)') < r.index('settle(data, tx, true)')
 assert 'FAILED_WITHOUT_EFFECT' in r and 'held=true world_save_atomic=false' in r

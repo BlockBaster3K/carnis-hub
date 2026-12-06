@@ -57,6 +57,20 @@ public final class VeinMutationEngine {
     private enum Anchor { FOUND, MISSING, UNKNOWN }
 
     public static void tickVein(ServerLevel level, BlockPos pos, BlockState state, RandomSource random) {
+        tickVein(level, pos, state, random, false);
+    }
+
+    /** Extra heart-driven opportunities; only committed same-hive sources are eligible.
+     * All actual mutations still go through the ordinary durable paid paths. */
+    public static void boostPaidSource(ServerLevel level, BlockPos pos, java.util.UUID hive) {
+        if (hive == null || !loaded(level, pos) || shocked(level, pos)
+                || !hive.equals(com.carnis.mod.economy.VeinGrowthEconomy.owner(level, pos))) return;
+        BlockState state = level.getBlockState(pos);
+        if (state.is(ModBlocks.FLESH_VEINS.get())) tickVein(level, pos, state, level.random, true);
+        else if (state.is(ModBlocks.LIVING_FLESH.get())) tickFlesh(level, pos, level.random);
+    }
+
+    private static void tickVein(ServerLevel level, BlockPos pos, BlockState state, RandomSource random, boolean boosted) {
         VeinTierEngine.drainCuts(level, pos);
         state = level.getBlockState(pos);
         if (!state.is(ModBlocks.FLESH_VEINS.get())) return;
@@ -79,7 +93,7 @@ public final class VeinMutationEngine {
                 if (com.carnis.mod.economy.VeinGrowthEconomy.owner(level, pos) != null) {
                     for (Direction direction : DIRECTIONS) if (MultifaceBlock.hasFace(state, direction)) {
                         BlockPos host = pos.relative(direction);
-                        if (loaded(level, host)) observePaidHost(level, host);
+                        if (loaded(level, host)) observePaidHost(level, host, boosted);
                     }
                     if (com.carnis.mod.economy.VeinGrowthEconomy.owner(level, pos) != null) spread(level, pos, random);
                 }
@@ -123,7 +137,7 @@ public final class VeinMutationEngine {
         return faces;
     }
 
-    private static void observePaidHost(ServerLevel level, BlockPos hostPos) {
+    private static void observePaidHost(ServerLevel level, BlockPos hostPos, boolean boosted) {
         var map = PAID_TRACKED.computeIfAbsent(level.getServer(), ignored -> new LinkedHashMap<>());
         Key key = new Key(level.dimension(), hostPos.immutable());
         BlockState host = level.getBlockState(hostPos);
@@ -154,11 +168,21 @@ public final class VeinMutationEngine {
             map.put(key, new PaidObservation(host, faces, source.immutable(), vein.economicInstanceId(), buffer.economicInstanceId(), hive, now));
             return;
         }
-        if (now - old.since() < MUTATION_TICKS) return;
+        if (now - old.since() < com.carnis.mod.economy.GrowthBoostPolicy.waitTicks(boosted)) return;
         BlockPos checkedSource = source; Direction checkedFace = toHost; int checkedFaces = faces;
-        BlockState replacement = InfestationMappings.conversionTarget(CarnisWorldData.get(level), level.getRandom(), host);
+        // Exposed soil accelerated by a heart becomes useful live substrate even when
+        // combat adaptation would otherwise select ossified flesh. Natural random-tick
+        // mapping, underground soil and other material families remain unchanged.
+        BlockPos above = hostPos.above();
+        boolean surfaceSoil = com.carnis.mod.economy.GrowthBoostPolicy.liveSurface(boosted,
+                host.is(ModBlocks.VEINED_SOIL.get()), loaded(level, above),
+                loaded(level, above) && level.isEmptyBlock(above), above.equals(source));
+        BlockState replacement = surfaceSoil ? ModBlocks.LIVING_FLESH.get().defaultBlockState()
+                : InfestationMappings.conversionTarget(CarnisWorldData.get(level), level.getRandom(), host);
         if (com.carnis.mod.economy.ReinfectBufferEconomy.convert(level, source, toHost, host, replacement,
-                () -> loaded(level, hostPos) && paidCoverage(level, hostPos) == checkedFaces
+                () -> loaded(level, hostPos) && (!surfaceSoil || loaded(level, above)
+                        && (level.isEmptyBlock(above) || above.equals(checkedSource)))
+                        && paidCoverage(level, hostPos) == checkedFaces
                         && !shocked(level, hostPos) && !shocked(level, checkedSource)
                         && HiveNetwork.heartAlive(level) && nearHeart(level, checkedSource)
                         && findAnchor(level, checkedSource) == Anchor.FOUND

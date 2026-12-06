@@ -85,7 +85,9 @@ public final class ReinfectBufferEconomy {
                     || !sourceAfter(level, sourcePos) || data.isWriteFailed() || data.hasPendingPromotion(hive))
                 return uncertain(sourcePos, target, hive, tx, "world_changed");
             if (!flesh.bindEconomicIdentity(hive, tx)) return uncertain(sourcePos, target, hive, tx, "identity");
-            settle(data, tx, true); return true;
+            settle(data, tx, true);
+            CarnisMod.LOGGER.info("[CarnisEconomy] event=reinfect_settle source={} target={} hive={} tx={} world_save_atomic=false", sourcePos, target, hive, tx);
+            return true;
         } catch (IOException | RuntimeException failure) {
             CarnisMod.LOGGER.info("[CarnisEconomy] event=reinfect_error source={} target={} hive={} tx={} reason={} outcome_unknown=true", sourcePos, target, hive, tx, failure.toString());
             return false;

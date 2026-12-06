@@ -46,6 +46,8 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
     // Economic identity is separate from the older proximity-based command owner.
     private com.carnis.mod.economy.HiveNodeIdentity economicIdentity = com.carnis.mod.economy.HiveNodeIdentity.unboundBlock();
     private boolean initialized;
+    private int growthBoostCursor;
+    private long lastGrowthBoostLog;
 
     public PulsingHeartBlockEntity(BlockPos pos, BlockState state) { super(ModBlockEntities.PULSING_HEART.get(), pos, state); }
     public int getInfectedBlocksCount() { return infected.size(); }
@@ -200,6 +202,59 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
                         HiveNetwork.Kind.POOL, HiveNetwork.Kind.MAW) != null
                 && HiveNetwork.nearestLoadedAny(level, worldPosition, 32,
                         HiveNetwork.Kind.PILLAR, HiveNetwork.Kind.DOME) != null) metamorphose(level);
+        boostPaidGrowth(level);
+    }
+
+    /** Bounded rotating index scan. Never activate legacy or another hive's sources. */
+    private void boostPaidGrowth(ServerLevel level) {
+        UUID hive = economicHiveId();
+        if (hive == null) return;
+        var data = com.carnis.mod.economy.HiveHeartExperiment.checked(level, this);
+        if (data == null) return;
+        var candidates = new ArrayList<BlockPos>();
+        for (BlockPos p : HiveNetwork.get(level).positions(HiveNetwork.Kind.INFECTION, worldPosition,
+                com.carnis.mod.economy.GrowthBoostPolicy.RADIUS)) {
+            if (!level.hasChunkAt(p)) continue;
+            BlockState state = level.getBlockState(p);
+            if (state.is(ModBlocks.LIVING_FLESH.get()) || state.is(ModBlocks.FLESH_VEINS.get())) candidates.add(p);
+        }
+        candidates.sort(java.util.Comparator.comparingLong(BlockPos::asLong));
+        int size = candidates.size(), processed = 0, attempted = 0;
+        int budget = com.carnis.mod.economy.GrowthBoostPolicy.count(size);
+        for (int i = 0; i < budget; i++) {
+            if (data.isWriteFailed() || !com.carnis.mod.economy.GrowthBoostPolicy.canAttempt(data.available(hive), data.reserve(hive))) break;
+            BlockPos p = candidates.get(com.carnis.mod.economy.GrowthBoostPolicy.index(growthBoostCursor, i, size));
+            processed++;
+            if (!hive.equals(com.carnis.mod.economy.VeinGrowthEconomy.owner(level, p))) continue;
+            attempted++;
+            com.carnis.mod.world.infection.VeinMutationEngine.boostPaidSource(level, p, hive);
+        }
+        growthBoostCursor = com.carnis.mod.economy.GrowthBoostPolicy.next(growthBoostCursor, processed, size);
+        if (level.getGameTime() - lastGrowthBoostLog >= 400) {
+            lastGrowthBoostLog = level.getGameTime();
+            com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=growth_boost heart={} hive={} indexed={} scanned={} attempted={} available={} reserve={} infected={} world_save_atomic=false",
+                    worldPosition, hive, size, processed, attempted, data.available(hive), data.reserve(hive), infected.size());
+        }
+    }
+
+    /** Nearby confirmed upgradeable organs only; the check is not an assurance of a viable job. */
+    private boolean hasEconomicBroodWork(ServerLevel level) {
+        UUID hive = economicHiveId();
+        if (hive == null) return true;
+        for (HiveNetwork.Kind kind : new HiveNetwork.Kind[]{HiveNetwork.Kind.EYE, HiveNetwork.Kind.ALL_SEEING_EYE,
+                HiveNetwork.Kind.POOL, HiveNetwork.Kind.PILLAR, HiveNetwork.Kind.DOME}) {
+            for (BlockPos p : HiveNetwork.get(level).positions(kind, worldPosition, 32)) {
+                var b = switch (kind) {
+                    case EYE, ALL_SEEING_EYE -> com.carnis.mod.economy.EyeEconomy.binding(level, p);
+                    case POOL -> com.carnis.mod.economy.BasinEconomy.binding(level, p);
+                    case PILLAR -> com.carnis.mod.economy.PillarEconomy.binding(level, p);
+                    case DOME -> com.carnis.mod.economy.DomeEconomy.binding(level, p);
+                    default -> null;
+                };
+                if (b != null && hive.equals(b.hive())) return true;
+            }
+        }
+        return false;
     }
     /**
      * Рождение личинки-отпрыска (3.17.0): сердце отдаёт биомассу (конфиг
@@ -214,6 +269,7 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
         int cap = com.carnis.mod.config.CarnisConfig.SERVER.broodLarvaCap.get();
         if (cap <= 0) return;
         if (economicHiveId() == null && biomass < cost) return;
+        if (economicHiveId() != null && !hasEconomicBroodWork(level)) return;
         long now = level.getGameTime();
         if (now < nextBroodSpawn) return;
         net.minecraft.world.phys.AABB area = new net.minecraft.world.phys.AABB(worldPosition).inflate(48.0D);
