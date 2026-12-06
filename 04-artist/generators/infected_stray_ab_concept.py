@@ -20,25 +20,146 @@ def addbone(bones,name,parent,o,s,material,rot=None):
 
 def signal(part, x, y, f, variant):
     # Непрерывная асимметричная жила с ответвлениями; обе стороны конечностей обрабатываются независимо.
-    if part=='head': return 0.0
+    # Каждая конечность имеет самостоятельные центры, направление, фазу и масштаб.
+    if part=='head':
+        if variant=='a':
+            # Рубец вдоль виска и капюшона, центр лица сохраняется.
+            center=(.16,.28) if f in ('north','south') else (.65,.26)
+            r=math.hypot((x-center[0])*1.4,(y-center[1])*1.15)
+            return max(0,1-r/.40)
+        center=(.82,.24) if f in ('north','south') else (.34,.35)
+        r=math.hypot((x-center[0])*1.3,(y-center[1])*1.0)
+        branch=max(0,1-abs(x-(.75-.18*y+.04*math.sin(14*y)))/.09)*max(0,1-abs(y-.48)/.48)
+        return min(1,max(0,1-r/.36)+branch*.6)
+    if part != 'body':
+        spec={
+          'rightArm':(.20,.26,.16,.27, .8, 1.0),
+          'leftArm': (.73,.51,.34,.63,2.6,-1.0),
+          'rightLeg':(.42,.70,.77,.22,4.2, 1.0),
+          'leftLeg': (.79,.24,.25,.78,5.9,-1.0),
+        }[part]
+        a,b,c,d,phase,sgn=spec
+        if variant=='b':
+            a=(a+.19)%1.; b=(b+.17)%1.; c=(c+.31)%1.; d=(d+.08)%1.;phase+=1.1
+        # Нерегулярные отдельные пятна и ветви, продолжения не идентичны зеркалам.
+        node1=max(0,1-math.hypot((x-a)*1.05,(y-b)*1.8)/.34)
+        node2=max(0,1-math.hypot((x-c)*1.35,(y-d)*1.4)/.27)
+        path=a+sgn*.19*(y-b)+.045*math.sin(y*12+phase)
+        vein=max(0,1-abs(x-path)/.11)*max(0,1-abs(y-b)/.55)
+        return min(1,node1*.95+node2*.75+vein*.5)
     if variant=='a':
-        # Длинные рваные сухожильные полосы связывают грудь и клинки.
         center=.17+.43*y+.065*math.sin(y*13+(0 if f in ('north','south') else 1))
         main=max(0,1-abs(x-center)/.26)
         branch=max(0,1-abs(x-(.83-.56*y+.05*math.sin(y*17)))/.10)
-        return min(1,(main*.93+branch*.45)*(1 if part in ('body','rightArm','leftArm') else .65))
-    # Две камеры и расходящиеся от них прожилки: B не отражение A.
+        return min(1,main*.93+branch*.45)
     p1=math.hypot((x-.68)*1.15,(y-.24)*1.5)
     p2=math.hypot((x-.28)*1.5,(y-.69)*2.0)
     nodes=max(max(0,1-p1/.42), max(0,1-p2/.31))
     seam=max(0,1-abs(x-(.53+.12*math.sin(y*8)))/.10)*.55
-    strength=1 if part in ('body','leftArm') else .62
-    return min(1,(nodes*.92+seam)*strength)
+    return min(1,nodes*.92+seam)
 
 def flesh(u,v,seed):
     t=.41+.14*math.sin(u*11+v*2+seed)+.08*math.sin(v*19+math.sin(u*7))+.07*F.fbm(u*7,v*7,seed)
     if abs(math.sin(u*24+math.sin(v*8)*1.6))>.965: t-=.14
     return tuple(int(max(0,min(255,c))) for c in F.ramp_color('flesh',t))
+
+def build_animations(var, bones):
+    """Читаемые локомоция и действия в геометрии; работа кодера по триггерам отдельно."""
+    names={b['name'] for b in bones}
+    result={}
+    def build(kind,duration,loop,pose):
+        tracks={}
+        steps=round(duration*12)
+        for i in range(steps+1):
+            t=duration*i/steps; ts=f'{t:.4f}'; p=pose(t/duration)
+            for name, values in p.items():
+                assert name in names, name
+                for channel,vec in values.items():
+                    tracks.setdefault(name,{}).setdefault(channel,{})[ts]=[round(v,3) for v in vec]
+        if loop:
+            for channels in tracks.values():
+                for keys in channels.values(): keys[list(keys)[-1]]=keys[list(keys)[0]][:]
+        result[f'animation.infected_stray_{var}.{kind}']={'loop':loop,'animation_length':duration,'bones':tracks}
+    def idle(p):
+        a=math.sin(2*math.pi*p)
+        return {'body':{'rotation':[1.1*a,0,0]},'head':{'rotation':[-1.4*a,2*a,0]},
+                'rightArm':{'rotation':[2*a,0,1*a]},'leftArm':{'rotation':[-2*a,0,-a]}}
+    def walk(p):
+        a=math.sin(2*math.pi*p);bob=(1-math.cos(4*math.pi*p))*.22
+        return {'body':{'position':[0,bob,0],'rotation':[2*a,0,1.3*a]},
+                'head':{'rotation':[-1*a,-1.8*a,0]},
+                'rightArm':{'rotation':[-28*a,0,0]},'leftArm':{'rotation':[28*a,0,0]},
+                'rightLeg':{'rotation':[40*a,0,0]},'leftLeg':{'rotation':[-40*a,0,0]}}
+    def interp(p,stages):
+        for i in range(len(stages)-1):
+            a,va=stages[i];b,vb=stages[i+1]
+            if p<=b:
+                k=max(0,min(1,(p-a)/(b-a)));k=k*k*(3-2*k)
+                return va+(vb-va)*k
+        return stages[-1][1]
+    def attack(p):
+        if var=='a':
+            x=interp(p,[(0,0),(.25,48),(.52,-95),(.78,-32),(1,0)])
+            y=interp(p,[(0,0),(.25,-26),(.52,16),(.78,6),(1,0)])
+            return {'body':{'rotation':[0,y*.25,y*.15]},'rightArm':{'rotation':[x,y,0]},'leftArm':{'rotation':[x*.48,-y*.6,0]},'head':{'rotation':[0,-y*.18,0]}}
+        x=interp(p,[(0,0),(.3,-76),(.64,-76),(.73,-88),(.86,-60),(1,0)])
+        recoil=interp(p,[(0,0),(.64,0),(.73,7),(.87,-2),(1,0)])
+        return {'body':{'rotation':[recoil,0,0]},'leftArm':{'rotation':[x,-12,0]},'rightArm':{'rotation':[x*.75,14,0]},'head':{'rotation':[-recoil*.3,0,0]}}
+    def hurt(p):
+        x=interp(p,[(0,0),(.25,16),(.55,-7),(1,0)])
+        return {'body':{'rotation':[x,0,x*.25]},'head':{'rotation':[-x*.5,0,0]},'rightArm':{'rotation':[x*.9,0,0]},'leftArm':{'rotation':[x*.6,0,0]}}
+    def death(p):
+        x=interp(p,[(0,0),(.25,12),(.7,80),(1,88)])
+        return {'body':{'rotation':[0,0,x]},'head':{'rotation':[8*p,0,0]},'rightArm':{'rotation':[-35*p,0,-12*p]},'leftArm':{'rotation':[-20*p,0,14*p]}}
+    build('idle',2.0,True,idle);build('walk',1.0,True,walk)
+    build('attack' if var=='a' else 'shoot',1.0,False,attack)
+    build('hurt',.5,False,hurt);build('death',1.0,False,death)
+    return result
+
+
+def make_weapon():
+    """Независимая geo-модель предмета для последующей отдельной проводки кодером."""
+    name='frost_spore_ballista'; bones=[{'name':'root','pivot':[0,8,0]}];parts=[]
+    def add(n,o,s,m,rot=None):
+        # Нормализованный предмет центрирован в окне просмотра.
+        o=[round(o[0]-5,3),round(o[1]-9.5,3),round(o[2]+3,3)]
+        parts.append(addbone(bones,n,'root',o,s,m,rot))
+    add('stock',[4.5,16.9,-5.15],[1.,1.,4.1],'bone')
+    add('grip',[4.08,16.55,-3.30],[1.8,1.6,1.65],'flesh')
+    for side in (-1,1):
+      for j in range(5):
+        x=5+side*(.9+j*.92)-(1.05 if side<0 else 0)
+        add(f'bow_rib_{side}_{j}',[x,17+j*.16,-3.42+j*.18-(.9 if side==-1 and j==4 else 0)],[1.08,.62,.72],'bone',[0,0,side*(2+j*3)])
+      for j in range(5):
+        x=5+side*(.45+j*.91)-(.98 if side<0 else 0)
+        add(f'bow_tendon_{side}_{j}',[x,17.45+j*.105,-4.34+j*.18],[1.02,.18,.20],'flesh',[0,0,side*(3+j)])
+    add('arrow_shaft',[4.79,17.25,-7.2],[.42,.42,4.2],'icebone')
+    add('arrow_head',[4.58,17.04,-7.75],[.84,.84,.85],'bone')
+    add('arrow_tip',[4.78,17.24,-8.2],[.44,.44,.5],'icebone')
+    rects=[((i,f),max(1,math.ceil(w*2)),max(1,math.ceil(h*2))) for i,(c,_,_,_) in enumerate(parts) for f,(w,h) in gr.face_sizes(c['size']).items()]
+    packed,_,overflow=gr.pack_uv(rects,tex_w=128,tex_h=128,pad=1)
+    assert not overflow and gr.uv_overlap(packed)==0
+    tex=Image.new('RGBA',(128,128));
+    for i,(c,mat,_,_) in enumerate(parts):
+        c['uv']={}
+        for f in faces:
+          x,y,w,h=packed[i,f]; c['uv'][f]={'uv':[x,y],'uv_size':[w,h]}
+          for yy in range(h):
+           for xx in range(w):
+            u=(xx+.5)/w;v=(yy+.5)/h
+            if mat=='flesh': rgb=flesh(u,v,i)
+            elif mat=='bone': rgb=tuple(int(q) for q in F.ramp_color('bone',.72+.12*math.sin(v*12+u*4)))
+            else:
+                q=F.ramp_color('bone',.70+.14*math.sin(v*10+u*5));rgb=(int(q[0]*.76),int(q[1]*.85),int(q[2]*.90))
+            tex.putpixel((x+xx,y+yy),(*rgb,255))
+    tex.save(P/'textures'/f'{name}.png')
+    data={'format_version':'1.12.0','minecraft:geometry':[{'description':{'identifier':'geometry.'+name,'texture_width':128,'texture_height':128,'visible_bounds_width':2,'visible_bounds_height':2,'visible_bounds_offset':[0,.5,0]},'bones':bones}]}
+    gp=P/'models'/f'{name}.geo.json';gp.write_text(json.dumps(data,indent=2)+'\n')
+    bb,cc,_=gr.load_geo(gp);im=gr.render_model(bb,cc,tex,yaw_deg=180,canvas=560,px_per_unit=22,gecko=True,edges=False);im.convert('RGB').save(P/'previews'/f'{name}_dashboard.png')
+    (P/'animations'/f'{name}.animation.json').write_text('{"format_version":"1.8.0","animations":{}}\n')
+    print(name,'cubes',len(cc),'UV',len(rects),'overlap 0')
+    return {'name':name,'cubes':len(cc),'bones':len(bb),'atlas':[128,128],'size':[1.2,1,1.1],'center':[0,8,0],'box_uv':False,'glow':False,'glow_color':'#00FFFF','glow_px':0,'glow_colors':[],'clips':[]}
+
 
 def make(var):
  name='infected_stray_'+var; rng=random.Random(394 if var=='a' else 588)
@@ -49,10 +170,9 @@ def make(var):
     # 0.25 model units = стандартное расширение наружного скин-слоя, не целый блоковый пиксель.
     shell={'origin':c['origin'][:],'size':c['size'][:],'inflate':0.25};b['cubes'].append(shell)
     parts.append((shell,'cloth',source,b['name']))
-    if b['name']!='head':
-      # Дополнительная двумерная прозрачная оболочка над одеждой на 0.25 ед.
-      decal={'origin':c['origin'][:],'size':c['size'][:],'inflate':round(0.50 + bi*0.001, 3)};b['cubes'].append(decal)
-      parts.append((decal,'decal',None,b['name']))
+    # Дополнительная двумерная прозрачная оболочка, включая голову.
+    decal={'origin':c['origin'][:],'size':c['size'][:],'inflate':round(0.50 + bi*0.001, 3)};b['cubes'].append(decal)
+    parts.append((decal,'decal',None,b['name']))
  # Обе роли используют подлежащую костную анатомию и плоские текстурные оболочки.
  if var=='a':
     # Плоть-фиксаторы на обоих предплечьях и два разновеликих обледенелых лезвия.
@@ -75,31 +195,14 @@ def make(var):
     for i in range(3):
       parts.append(addbone(bones,'synapse_'+str(i),'body',[-1.9+i*.92,16.8+i*2,-2.92-i*.02],[.55,.55,.58],'cyan'))
  else:
-    # Вариант B: утолщённый стрелковый узел и закреплённая на руке костяная баллиста.
+    # Вариант B: стрелковый узел и колчан; баллиста — отдельный предмет.
     for i in range(12):
       y=16.3+(i//4)*1.03+(i%4)*.013; x=-3.0+(i%4)*1.17
       parts.append(addbone(bones,f'ballista_chest_{i:02}','body',[round(x,2),round(y,2),-2.72-(i%4)*.04],[1.23,1.0,.83],'flesh',[0,0,(i%3-1)*4]))
     for i in range(8):
       parts.append(addbone(bones,f'back_rib_{i:02}','body',[-2.4+i*.53,17.1+(i%2)*.4,1.85+i*.02],[.61,3.2,.95],'flesh',[0,0,(i%3-1)*3]))
-    for i in range(4):
-      parts.append(addbone(bones,f'launcher_anchor_{i}','leftArm',[4.10,13.4+i*1.55,-2.07-i*.02],[1.7,.87,1.18],'flesh'))
-    # Ложе, дуга из ступенчатых рёбер и напряжённая тетива. Габарит ясно отличается от клинков A.
-    parts.append(addbone(bones,'ballista_stock','leftArm',[4.5,16.9,-5.15],[1.0,1.0,4.1],'bone'))
-    parts.append(addbone(bones,'ballista_socket','leftArm',[4.08,16.55,-3.30],[1.8,1.6,1.65],'flesh'))
-    for side in (-1,1):
-      for j in range(5):
-        x=5.0 + side*(.9+j*.92)
-        if side<0: x-=1.05
-        parts.append(addbone(bones,f'bow_rib_{side}_{j}','leftArm',[round(x,3),round(17.0+j*.16,3),round(-3.42+j*.18-(.9 if side==-1 and j==4 else 0),3)],[1.08,.62,.72],'bone',[0,0,side*(2+j*3)]))
-      # От концов дуги к ложу: тонкая живая тетива.
-      for j in range(5):
-        x=5.0+side*(.45+j*.91)
-        if side<0: x-=.98
-        parts.append(addbone(bones,f'bow_tendon_{side}_{j}','leftArm',[round(x,3),round(17.45+j*.105,3),round(-4.34+j*.18,3)],[1.02,.18,.20],'sinew',[0,0,side*(3+j)]))
-    # Хрупкая костяная стрела и стабилизаторы, тело связано с ложем.
-    parts.append(addbone(bones,'frost_arrow_shaft','leftArm',[4.79,17.25,-7.2],[.42,.42,4.2],'icebone'))
-    parts.append(addbone(bones,'frost_arrow_head','leftArm',[4.58,17.04,-7.75],[.84,.84,.85],'bone'))
-    parts.append(addbone(bones,'frost_arrow_tip','leftArm',[4.78,17.24,-8.2],[.44,.44,.5],'icebone'))
+    for i in range(3):
+      parts.append(addbone(bones,f'forearm_tendon_{i}','leftArm',[4.10,13.4+i*1.9,-1.68-i*.025],[1.7,.76,.85],'flesh'))
     for i in range(8):
       parts.append(addbone(bones,f'long_back_rag_{i:02}','body',[-3.4+i*.9,9.9-(i%3)*.43,2.13+i*.015],[.75,4.8+(i%3)*.3,.3],'cloth_frost',[0,0,(i%3-1)*3]))
     # Колчан по спине, фрагменты стрел над плечом — не на лице.
@@ -122,7 +225,7 @@ def make(var):
       x0,y0,w,h=packed[(i,f)];mapping[f]={'uv':[x0,y0],'uv_size':[w,h]}
       for iy in range(h):
        for ix in range(w):
-        u=(ix+.5)/w;v=(iy+.5)/h; mask=signal(part,u,v,f,var)
+        u=(ix+.5)/w;v=(iy+.5)/h; mask=signal(part,u,v,f,var) if mat in ('base','cloth','decal') else 0
         if mat in ('base','cloth'):
           su,sv,sw,sh=src[f]; image=vanilla if mat=='base' else garment
           px=image.getpixel((min(63,int(su+u*sw)),min(31,int(sv+v*sh))))
@@ -162,17 +265,33 @@ def make(var):
     im=gr.render_model(bb,cc,tex,glow,yaw_deg=angle,canvas=560,px_per_unit=12,gecko=True,edges=False)
     im.convert('RGB').save(P/'previews'/f'{name}_{label}.png')
  shutil.copy2(P/'previews'/f'{name}_hero.png',P/'previews'/f'{name}_dashboard.png')
- (P/'animations'/f'{name}.animation.json').write_text('{"format_version":"1.8.0","animations":{}}\n')
+ clips=build_animations(var,bones)
+ (P/'animations'/f'{name}.animation.json').write_text(json.dumps({'format_version':'1.8.0','animations':clips},indent=2)+'\n')
+ # Статичные кадры дополняют интерактивные клипы и показывают работу суставов.
+ sheet=Image.new('RGB',(3*340,380),(24,22,26)); draw=ImageDraw.Draw(sheet)
+ font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',15)
+ action='attack' if var=='a' else 'shoot'
+ for col,(key,phase,label) in enumerate([('idle',.25,'IDLE'),('walk',.25,'WALK'),(action,.52 if var=='a' else .73,action.upper())]):
+    clip=clips[f'animation.infected_stray_{var}.{key}']; pose={}
+    for bn,channels in clip['bones'].items():
+      pose[bn]={}
+      for ch,values in channels.items():
+        k=min(values,key=lambda k:abs(float(k)-phase*clip['animation_length']))
+        pose[bn][ch]=values[k]
+    frame=gr.render_model(bb,cc,tex,glow,yaw_deg=180,canvas=340,px_per_unit=10,anim=pose,gecko=True,edges=False).convert('RGB')
+    sheet.paste(frame,(col*340,25));draw.text((col*340+10,4),label,font=font,fill=(200,220,220))
+ sheet.save(P/'previews'/f'{name}_animation_sheet.png')
  print(name,'cubes',len(cc),'bones',len(bb),'UV',len(rects),'overlap 0; repainted pixels',changed,'overlay pixels',decalpx)
- return {'name':name,'cubes':len(cc),'bones':len(bb),'atlas':[S,S],'size':[1.8,2.15,1.5],'center':[0,16,0],'box_uv':False,'glow':True,'glow_color':'#00FFFF','glow_px':sum(1 for p in glow.getdata() if p[3]),'glow_colors':['#00FFFF'],'clips':[]}
+ return {'name':name,'cubes':len(cc),'bones':len(bb),'atlas':[S,S],'size':[1.3,2.15,1.1],'center':[0,16,0],'box_uv':False,'glow':True,'glow_color':'#00FFFF','glow_px':sum(1 for p in glow.getdata() if p[3]),'glow_colors':['#00FFFF'],'clips':[{'key':k,'name':k.split('.')[-1],'length':v['animation_length'],'loop':v.get('loop',False)} for k,v in clips.items()]}
 
-manifest=[make('a'),make('b')]
+manifest=[make('a'),make('b'),make_weapon()]
 (P/'viewer/models.json').write_text(json.dumps({'models':manifest},indent=2)+'\n')
 # Превью остаётся автономным; общий вьюер взят из проекта и использует собственный кеш-ключ.
 for n in ('three.module.js','OrbitControls.js','entity.js'): shutil.copy2(R/'04-artist/viewer'/n,P/'viewer'/n)
-h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ ЗИМОГОР — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Ретекстура + слои заражения · статические модели').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=stray-r3"')
+h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ ЗИМОГОР — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два зимогора и отдельная баллиста · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=stray-r4"')
 (P/'viewer/index.html').write_text(h)
 js=P/'viewer/entity.js';s=js.read_text().replace('0xff5c39','0x00ffff').replace("'#ff5c39'","'#00ffff'")
-s=s.replace('o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length ? \'\' : \' (статика)\'}`;', 'o.textContent = (m.name.endsWith(\'_a\') ? \'A — Ледяной костолом\' : \'B — Хладогенный снайпер\') + ` · ${m.cubes} кубов`;')
-s=s.replace('${name}.geo.json`','${name}.geo.json?v=stray-r3`').replace('${name}.png`','${name}.png?v=stray-r3`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=stray-r3`').replace("fetch('./models.json')","fetch('./models.json?v=stray-r3')")
+s=s.replace('o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length ? \'\' : \' (статика)\'}`;', 'o.textContent = (m.name.endsWith(\'_a\') ? \'A — Ледяной костолом\' : m.name.endsWith(\'_b\') ? \'B — Хладогенный снайпер\' : \'Баллиста — отдельный предмет\') + ` · ${m.cubes} кубов`;')
+s=s.replace('${name}.animation.json`','${name}.animation.json?v=stray-r4`')
+s=s.replace('${name}.geo.json`','${name}.geo.json?v=stray-r4`').replace('${name}.png`','${name}.png?v=stray-r4`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=stray-r4`').replace("fetch('./models.json')","fetch('./models.json?v=stray-r4')")
 js.write_text(s)
