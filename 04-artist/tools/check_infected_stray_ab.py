@@ -5,6 +5,8 @@ from itertools import combinations
 from pathlib import Path
 from PIL import Image
 root=Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(root/'04-artist/tools'))
+import geo_render as gr
 p=root/'04-artist/deliverables/Infected_Stray_AB_WIP'
 for variant in 'ab':
     name='infected_stray_'+variant
@@ -33,6 +35,14 @@ for variant in 'ab':
         patterns.append(mask.tobytes())
     assert len(set(patterns))==4, 'повторяющийся рисунок конечностей'
     face=byname['head']['cubes'][2]['uv']['north'];x,y=face['uv'];w,h=face['uv_size']; assert atlas.getchannel('A').crop((x,y,x+w,y+h)).getbbox(), 'нет инфекции на голове'
+    # Угол заражён не изолированной точкой: ядро покрывает стык передней и верхней граней.
+    head_overlay=byname['head']['cubes'][2]
+    for side in ('north','up'):
+        ref=head_overlay['uv'][side]; x,y=ref['uv']; w,h=ref['uv_size']
+        alpha=atlas.getchannel('A').crop((x,y,x+w,y+h))
+        assert sum(1 for v in alpha.getdata() if v==255)>=15, f'{variant}: {side} corner coverage'
+    # Все конечности под одним корнем; смерть — поворот целой модели, а не корпуса отдельно.
+    assert byname['body']['parent']==byname['rightLeg']['parent']==byname['leftLeg']['parent']=='death_root'
     anim=json.loads((p/'animations'/f'{name}.animation.json').read_text())['animations']
     actions={'idle','walk','attack' if variant=='a' else 'shoot','hurt','death'}
     assert {k.split('.')[-1] for k in anim}==actions
@@ -43,12 +53,25 @@ for variant in 'ab':
             for data in clip['bones'].values():
                 for channel in data.values():
                     assert channel[min(channel,key=float)]==channel[max(channel,key=float)],key
+    death=anim[f'animation.{name}.death']
+    assert set(death['bones'])=={'death_root'}
+    root_anim=death['bones']['death_root']; assert root_anim['rotation'][max(root_anim['rotation'],key=float)] == [0,0,90]
+    world=gr.bone_world_matrices(bones,gecko=True); vertices=[]
+    for b in bones:
+      for c in b.get('cubes',[]):
+        inf=c.get('inflate',0);lo=[c['origin'][i]-inf for i in range(3)];size=[c['size'][i]+2*inf for i in range(3)]
+        for points in gr.cube_corners(lo,size).values():
+          for pt in points: vertices.append((world[b['name']] @ gr.np.array([*pt,1.0]))[:3])
+    for t,rot in root_anim['rotation'].items():
+      offset=root_anim['position'][t];R=gr._gecko_R(rot);pivot=gr.np.array([0.,16.,0.])
+      miny=min((R @ (pt-pivot)+pivot+gr.np.array(offset))[1] for pt in vertices)
+      assert abs(miny)<.01,(variant,t,miny)
     # Отдельная диагностика с исключением прозрачных оболочек.
     for b in bones[:6]: b['cubes']=b['cubes'][:1]
     with tempfile.NamedTemporaryFile(mode='w',suffix='.json') as f:
         json.dump(geo,f);f.flush();r=subprocess.run([sys.executable,str(root/'02-reviewer/tools/geo_pairs_d5.py'),f.name],capture_output=True,text=True)
         assert r.returncode==0,r.stdout[-1000:]
-    print(name, 'UV, цвет, лицо/слои, разные конечности, клипы, D5 без прозрачных оболочек: OK')
+    print(name, 'UV, цвет, лицо/слои, разные конечности, клипы и контакт смерти с полом, D5 без прозрачных оболочек: OK')
 weapon=p/'models/frost_spore_ballista.geo.json'; assert weapon.exists()
 r=subprocess.run([sys.executable,str(root/'02-reviewer/tools/geo_pairs_d5.py'),str(weapon)],capture_output=True,text=True)
 assert r.returncode==0,r.stdout[-1000:]

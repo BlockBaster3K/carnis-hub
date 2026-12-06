@@ -247,7 +247,8 @@
                 }
               }
             }
-          ]
+          ],
+          "parent": "death_root"
         },
         {
           "name": "head",
@@ -1186,7 +1187,8 @@
                 }
               }
             }
-          ]
+          ],
+          "parent": "death_root"
         },
         {
           "name": "leftLeg",
@@ -1420,7 +1422,8 @@
                 }
               }
             }
-          ]
+          ],
+          "parent": "death_root"
         },
         {
           "name": "ballista_chest_00",
@@ -4895,6 +4898,14 @@
                 }
               }
             }
+          ]
+        },
+        {
+          "name": "death_root",
+          "pivot": [
+            0,
+            16,
+            0
           ]
         }
       ]

@@ -3,7 +3,7 @@
     {
       "name": "infected_stray_a",
       "cubes": 64,
-      "bones": 52,
+      "bones": 53,
       "atlas": [
         256,
         256
@@ -53,7 +53,7 @@
         {
           "key": "animation.infected_stray_a.death",
           "name": "death",
-          "length": 1.0,
+          "length": 0.75,
           "loop": false
         }
       ]
@@ -61,7 +61,7 @@
     {
       "name": "infected_stray_b",
       "cubes": 57,
-      "bones": 45,
+      "bones": 46,
       "atlas": [
         256,
         256
@@ -111,7 +111,7 @@
         {
           "key": "animation.infected_stray_b.death",
           "name": "death",
-          "length": 1.0,
+          "length": 0.75,
           "loop": false
         }
       ]
