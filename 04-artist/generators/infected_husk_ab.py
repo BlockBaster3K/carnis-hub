@@ -75,6 +75,17 @@ def signal(part, u, v, face, variant):
     """Базовая ретекстура, включая переход к основаниям выбранных 3D-органов."""
     original=signal_pattern(part,u,v,face,variant)
     x,y,z=surface_point(face,u,v)
+    if variant=='b' and part!='head':
+        # Широкая неровная площадь поражения с разной композицией на каждой кости.
+        phase={'body':.2,'rightArm':1.2,'leftArm':2.7,'rightLeg':4.0,'leftLeg':5.4}[part]
+        field=(math.sin(5*x+3*y+4*z+phase)+.60*math.sin(-3*x+8*y-5*z+phase*1.7)
+               +.30*math.cos(9*x-4*y+7*z-phase))
+        original=max(original,max(0,min(1,.59+field*.30)))
+    if variant=='a' and part!='head':
+        # Разорванные участки струпа вокруг крупных ран; не копируют рисунок сифона.
+        phase={'body':2.1,'rightArm':.3,'leftArm':3.2,'rightLeg':4.6,'leftLeg':1.7}[part]
+        field=math.sin(6*x-5*y+3*z+phase)+.55*math.cos(4*x+7*y+5*z-phase)
+        original=max(original,max(0,min(1,.37+.28*field)))
     anchors = ({'body':[(.40,.55,0,.29,.27,.28)],
                 'leftArm':[(.48,.77,0,.32,.21,.26)],
                 'rightArm':[(.44,.31,0,.30,.22,.26)]} if variant=='a'
@@ -197,25 +208,28 @@ def make(var):
  # Органический объём добавляется только на уже заражённых участках.
  if var=='a':
     # Плотная грудная струп-пластина смягчает удар; сшита с основной плотью.
-    parts.append(addbone(bones,'chest_callus_core','body',[-2.8,17.0,-2.85],[4.0,3.25,1.05],'flesh'))
-    parts.append(addbone(bones,'chest_callus_lobe_a','body',[-2.58,17.25,-3.35],[1.85,2.1,1.0],'flesh',[0,0,3]))
-    parts.append(addbone(bones,'chest_callus_lobe_b','body',[-.98,18.03,-3.23],[1.84,1.8,.92],'flesh',[0,0,-4]))
+    parts.append(addbone(bones,'chest_callus_core','body',[-2.65,17.1,-2.85],[3.7,3.1,1.05],'flesh',[0,0,-6]))
+    parts.append(addbone(bones,'chest_callus_lobe_a','body',[-2.73,17.05,-3.28],[1.6,2.3,.95],'flesh',[5,-4,-13]))
+    parts.append(addbone(bones,'chest_callus_lobe_b','body',[-1.15,18.3,-3.17],[1.85,1.65,.85],'flesh',[-4,3,11]))
     parts.append(addbone(bones,'chest_callus_lobe_c','body',[-2.22,19.5,-3.02],[2.15,1.0,.8],'flesh'))
     # Утолщение одного плеча и противоположного предплечья — приспособление бойца.
     parts.append(addbone(bones,'shoulder_callus_core','leftArm',[4.38,20.08,-2.65],[3.1,2.25,1.02],'flesh'))
-    parts.append(addbone(bones,'shoulder_callus_lobe','leftArm',[4.88,20.52,-3.04],[1.75,1.4,.88],'flesh',[0,0,-3]))
+    parts.append(addbone(bones,'shoulder_callus_lobe','leftArm',[4.7,20.48,-3.04],[1.9,1.4,.88],'flesh',[4,0,-12]))
     parts.append(addbone(bones,'forearm_callus_core','rightArm',[-7.65,14.2,-2.62],[2.85,3.0,.96],'flesh'))
-    parts.append(addbone(bones,'forearm_callus_lobe','rightArm',[-7.28,14.58,-3.02],[1.7,1.9,.86],'flesh',[0,0,3]))
+    parts.append(addbone(bones,'forearm_callus_lobe','rightArm',[-7.4,14.45,-3.02],[1.9,1.9,.86],'flesh',[-4,2,10]))
     # Узлы только циан и только на поражённой ткани.
     for i,(x,y,z) in enumerate([(-2.20,18.0,-3.58),(-.48,18.7,-3.43)]):
       parts.append(addbone(bones,'synapse_'+str(i),'body',[x,y,z],[.5,.5,.45],'cyan'))
  else:
     # Резервуар на спине сифонит споровую взвесь; широкие доли, не вертикальные палки.
-    parts.append(addbone(bones,'vent_sac_root','body',[-2.45,15.0,1.76],[4.65,6.0,2.0],'flesh'))
-    lobes=[(-2.20,15.35,3.45,2.3,2.9,1.05),(-.18,15.62,3.50,2.0,2.75,1.08),
-           (-1.96,18.03,3.56,2.25,2.4,1.10),(.02,18.12,3.60,1.85,2.15,1.12)]
-    for i,(x,y,z,w,h,d) in enumerate(lobes):
-      parts.append(addbone(bones,f'vent_sac_lobe_{i:02}','body',[x,y,z],[w,h,d],'flesh',[0,0,(i%3-1)*3]))
+    parts.append(addbone(bones,'vent_sac_root','body',[-2.50,15.4,1.76],[4.3,5.1,1.75],'flesh',[0,0,-9]))
+    # Доли разной величины, смещены и слегка повёрнуты по трём осям.
+    lobes=[(-2.55,15.25,3.0,2.55,2.75,1.25,[7,-8,-16]),
+           (-.55,15.75,3.05,2.25,2.35,1.32,[-8,6,12]),
+           (-2.05,17.65,3.10,2.45,2.6,1.30,[5,8,14]),
+           (.05,18.1,2.88,1.70,2.05,1.20,[-7,-9,-18])]
+    for i,(x,y,z,w,h,d,rot) in enumerate(lobes):
+      parts.append(addbone(bones,f'vent_sac_lobe_{i:02}','body',[x,y,z],[w,h,d],'flesh',rot))
     # Подпитывающий грудной узел — небольшая масса с двумя округлёнными долями.
     parts.append(addbone(bones,'thorax_organ_core','body',[.12,17.3,-2.82],[2.75,3.2,1.1],'flesh'))
     parts.append(addbone(bones,'thorax_organ_lobe_a','body',[.28,17.58,-3.28],[1.42,1.75,.94],'flesh',[0,0,4]))
@@ -245,7 +259,7 @@ def make(var):
         if mat in ('base','cloth'):
           su,sv,sw,sh=src[f]; image=vanilla if mat=='base' else garment
           mirror_limb=part in ('leftArm','leftLeg')
-          mirror_side=f in ('east','west')
+          mirror_side=f in ('east','west') and part != 'head'
           source_u=(1-u) if mirror_limb != mirror_side else u
           px=image.getpixel((min(63,int(su+source_u*sw)),min(63,int(sv+v*sh))))
           if px[3]==0:
@@ -301,16 +315,17 @@ def make(var):
     return [(x+j,y+h-1) for j in range(w)]
  for part_name in ('body','head','rightArm','leftArm','rightLeg','leftLeg'):
   bodypart=next(b for b in bones if b['name']==part_name);basepart=bodypart['cubes'][0];outer=bodypart['cubes'][1]
-  for (fa,ea),(fb,eb),rev in edges:
-    qa=coords(outer,fa,ea);qb=coords(outer,fb,eb);ba=coords(basepart,fa,ea);bb=coords(basepart,fb,eb)
-    if rev: qb=qb[::-1];bb=bb[::-1]
-    assert len(qa)==len(qb)==len(ba)==len(bb)
-    for pa,pb,ua,ub in zip(qa,qb,ba,bb):
-       a=tex.getpixel(pa);b=tex.getpixel(pb)
-       if not (a[3] or b[3]): continue
-       rgba=a if a[3] else b
-       if a[3] and b[3]: rgba=tuple(round((a[i]+b[i])/2) for i in range(3))+(255,)
-       for dest in (pa,pb,ua,ub): tex.putpixel(dest,rgba)
+  for _ in range(12):
+   for (fa,ea),(fb,eb),rev in edges:
+     qa=coords(outer,fa,ea);qb=coords(outer,fb,eb);ba=coords(basepart,fa,ea);bb=coords(basepart,fb,eb)
+     if rev: qb=qb[::-1];bb=bb[::-1]
+     assert len(qa)==len(qb)==len(ba)==len(bb)
+     for pa,pb,ua,ub in zip(qa,qb,ba,bb):
+        a=tex.getpixel(pa);b=tex.getpixel(pb)
+        if not (a[3] or b[3]): continue
+        rgba=a if a[3] else b
+        if a[3] and b[3]: rgba=tuple(round((a[i]+b[i])/2) for i in range(3))+(255,)
+        for dest in (pa,pb,ua,ub): tex.putpixel(dest,rgba)
  assert changed>200 and decalpx>100
  assert set(a for *_,a in tex.getdata()) <= {0,255}
  assert {p[:3] for p in glow.getdata() if p[3]} == {(0,255,255)}
@@ -345,11 +360,11 @@ manifest=[make('a'),make('b')]
 (P/'viewer/models.json').write_text(json.dumps({'models':manifest},indent=2)+'\n')
 # Превью остаётся автономным; общий вьюер взят из проекта и использует собственный кеш-ключ.
 for n in ('three.module.js','OrbitControls.js','entity.js'): shutil.copy2(R/'04-artist/viewer'/n,P/'viewer'/n)
-h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ КАДАВР — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два кадавра · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=husk-r3"')
+h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ КАДАВР — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два кадавра · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=husk-r4"')
 (P/'viewer/index.html').write_text(h)
 js=P/'viewer/entity.js';s=js.read_text().replace('0xff5c39','0x00ffff').replace("'#ff5c39'","'#00ffff'")
 s=s.replace('o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length ? \'\' : \' (статика)\'}`;', 'o.textContent = (m.name.endsWith(\'_a\') ? \'A — Иссохший крушитель\' : m.name.endsWith(\'_b\') ? \'B — Трупный сифон\' : \'—\') + ` · ${m.cubes} кубов`;')
 s=s.replace('const u0 = uv.getX(idx), v0 = uv.getY(idx);', 'const u0 = fi < 2 ? 1 - uv.getX(idx) : uv.getX(idx), v0 = uv.getY(idx);')
-s=s.replace('${name}.animation.json`','${name}.animation.json?v=husk-r3`')
-s=s.replace('${name}.geo.json`','${name}.geo.json?v=husk-r3`').replace('${name}.png`','${name}.png?v=husk-r3`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=husk-r3`').replace("fetch('./models.json')","fetch('./models.json?v=husk-r3')")
+s=s.replace('${name}.animation.json`','${name}.animation.json?v=husk-r4`')
+s=s.replace('${name}.geo.json`','${name}.geo.json?v=husk-r4`').replace('${name}.png`','${name}.png?v=husk-r4`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=husk-r4`').replace("fetch('./models.json')","fetch('./models.json?v=husk-r4')")
 js.write_text(s)

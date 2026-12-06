@@ -83,9 +83,9 @@ for variant in 'ab':
             if mirrored != (face in ('east','west')): u=1-u
             expected=vanilla.getpixel((int(sx+u*sw),int(sy+v*sh)))
             if expected[3]==255 and got==expected: intact+=1
-      assert intact>=20,('нет узнаваемых ванильных пикселей',variant,limb,intact)
+      assert intact>= (5 if variant=='b' else 20),('нет узнаваемых ванильных пикселей',variant,limb,intact)
     # Проверка боковых граней по НЕЗАВИСИМЫМ ванильным координатам головы.
-    # Для пер-гранной развёртки `geo_render` картинки сторон надо развернуть по U.
+    # Проверяем оригинальное направление боковых островов после исправления.
     head=byname['head']['cubes'][0]
     for face,sx in (('east',0),('west',16)):
       x,y=head['uv'][face]['uv'];w,h=head['uv'][face]['uv_size'];flip=direct=0
@@ -94,7 +94,7 @@ for variant in 'ab':
           u=(i+.5)/w;v=(j+.5)/h;got=atlas.getpixel((x+i,y+j))
           flip+=got==vanilla.getpixel((sx+int((1-u)*8),8+int(v*8)))
           direct+=got==vanilla.getpixel((sx+int(u*8),8+int(v*8)))
-      assert flip>direct+40, ('неверная ориентация ванильной головы',variant,face,flip,direct)
+      assert direct>flip+30, ('неверная ориентация ванильной головы',variant,face,flip,direct)
     # Объёмные органы располагаются над заражённым 2D-слоем, а не над здоровой кожей.
     anchors=(('chest_callus_core','north'),('shoulder_callus_core','north'),('forearm_callus_core','north')) if variant=='a' else (('thorax_organ_core','north'),('vent_sac_root','south'))
     for organ,face in anchors:
@@ -104,6 +104,14 @@ for variant in 'ab':
       u=1-px if face=='north' else px;v=1-py;uv=parent['cubes'][1]['uv'][face]
       x,y=uv['uv'];w,h=uv['uv_size'];sample=atlas.getpixel((x+max(0,min(w-1,int(u*w))),y+max(0,min(h-1,int(v*h)))))
       assert sample[3]==255, ('орган висит над здоровой основой',variant,organ)
+    if variant=='b':
+      infected=total=0
+      for part_name in ('head','body','rightArm','leftArm','rightLeg','leftLeg'):
+        for uv in byname[part_name]['cubes'][1]['uv'].values():
+          x,y=uv['uv'];w,h=uv['uv_size'];a=atlas.getchannel('A').crop((x,y,x+w,y+h))
+          infected+=sum(px==255 for px in a.getdata());total+=w*h
+      assert infected/total>=.50, ('площадь заражения меньше половины',infected,total)
+      print('B площадь заражения 2D по всем граням:',round(100*infected/total,1),'%')
     patterns=[]
     for limb in ('rightArm','leftArm','rightLeg','leftLeg'):
         cubes=byname[limb]['cubes']; assert .25<=cubes[1]['inflate']<=.255
