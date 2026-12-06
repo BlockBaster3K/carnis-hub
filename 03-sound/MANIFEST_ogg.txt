@@ -38,9 +38,11 @@ block/hive_alarm_02.ogg | 21363
 block/hive_block_break_01_tear.ogg | 12774
 block/hive_block_break_02_pop.ogg | 12250
 block/hive_block_break_03_crunch.ogg | 12863
+block/hive_block_break_04_wet.ogg | 13389
 block/hive_block_place_01_soft.ogg | 7454
 block/hive_block_place_02_dense.ogg | 8198
 block/hive_block_place_03_wet.ogg | 7000
+block/hive_block_place_04_crunch.ogg | 8136
 block/hive_eye_screech.ogg | 24462
 block/hive_eye_screech_02.ogg | 24745
 block/hive_heartbeat.ogg | 29142
@@ -282,6 +284,7 @@ entity/spore_puff_02.ogg | 8210
 flesh/flesh_block_step_01.ogg | 7940
 flesh/flesh_block_step_02.ogg | 8396
 flesh/flesh_block_step_03.ogg | 7808
+flesh/flesh_block_step_04.ogg | 7653
 hallucination/infection_stage_1.ogg | 11926
 hallucination/infection_stage_2.ogg | 14129
 hallucination/infection_stage_3.ogg | 18135
@@ -343,6 +346,8 @@ hive/hive_spawn_idle_04.ogg | 83722
 hive/hive_spread_01_creep.ogg | 15220
 hive/hive_spread_02_pulse.ogg | 11798
 hive/hive_spread_03_swell.ogg | 16874
+hive/hunt_pulse_01.ogg | 64737
+hive/hunt_pulse_02.ogg | 64422
 hive/spawn_creeper_crawl_01.ogg | 14464
 hive/spawn_creeper_crawl_02.ogg | 17279
 hive/spawn_creeper_detonate_01.ogg | 11654

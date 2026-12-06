@@ -1,0 +1,80 @@
+--- a/src/main/java/com/carnis/mod/client/sound/HiveAmbientSoundHandler.java
++++ b/src/main/java/com/carnis/mod/client/sound/HiveAmbientSoundHandler.java
+@@ -54,6 +54,12 @@
+     private static final int STINGER_RELEASE = 1;
+     private static final int STINGER_DEEP = 2;
+     private static final long NO_SCHEDULED_TIME = -1L;
++    // Пакет 7 «Дальнее»: слой охоты — включается пульсом сервера (ClientboundHuntPulsePacket)
++    private static final int HUNT_SIGNAL_TICKS = 40;
++    private static final float HUNT_VOLUME = 0.85F;
++    private static final double HUNT_NEAR_DISTANCE = 8.0D;
++    private static final double HUNT_FAR_DISTANCE = 28.0D;
++    private static final float HUNT_FAR_FACTOR = 0.5F;
+ 
+     private static Level lastLevel;
+     private static boolean playerWasPresent = false;
+@@ -79,6 +85,9 @@
+     private static int pendingZone = -1;
+     private static int pendingZoneTicks = 0;
+     private static boolean zoneKnown = false;
++    private static int huntSignalTicks;
++    private static float huntNearest = (float) HUNT_FAR_DISTANCE;
++    private static HiveAmbientSoundInstance huntSound;
+ 
+     private HiveAmbientSoundHandler() { }
+ 
+@@ -100,6 +109,7 @@
+             reset();
+             lastLevel = level;
+         }
++        updateHunt(client, level);
+         if (center == null || cursor >= VOLUME && level.getGameTime() % 40L == 0L) {
+             center = client.player.blockPosition().immutable();
+             cursor = 0;
+@@ -420,6 +430,35 @@
+         heartbeatPlaying = false;
+     }
+ 
++    /** Пакет 7: пульс погони от сервера — рой преследует игрока; nearest — блоков до ближайшего охотника. */
++    public static void onHuntPulse(float nearest) {
++        ClientLevel level = Minecraft.getInstance().level;
++        if (level == null || level != lastLevel) return;
++        huntSignalTicks = HUNT_SIGNAL_TICKS;
++        huntNearest = Mth.clamp(nearest, 0.0F, (float) HUNT_FAR_DISTANCE);
++    }
++
++    /** Пакет 7: слой охоты. Громкость — по расстоянию до ближайшего охотника, гаснет без пульса. */
++    private static void updateHunt(Minecraft client, ClientLevel level) {
++        if (huntSound != null && huntSound.isStopped()) huntSound = null;
++        boolean hunted = huntSignalTicks > 0;
++        if (hunted) huntSignalTicks--;
++        if (hunted && !hasAmbientAssets("hive/hunt_pulse_01", "hive/hunt_pulse_02")) hunted = false;
++        if (!hunted) {
++            if (huntSound != null) huntSound.setTarget(0.0F);
++            return;
++        }
++        float proximity = Mth.clamp(
++                (float) ((HUNT_FAR_DISTANCE - huntNearest) / (HUNT_FAR_DISTANCE - HUNT_NEAR_DISTANCE)), 0.0F, 1.0F);
++        float target = HUNT_VOLUME * Mth.lerp(proximity, HUNT_FAR_FACTOR, 1.0F);
++        if (huntSound == null) {
++            huntSound = new HiveAmbientSoundInstance(level, ModSounds.HUNT_PULSE.get(), target);
++            client.getSoundManager().play(huntSound);
++        } else {
++            huntSound.setTarget(target);
++        }
++    }
++
+     private static void reset() {
+         stopHeartbeat(Minecraft.getInstance());
+         if (sound != null) sound.end();
+@@ -446,6 +485,10 @@
+         pendingZoneTicks = 0;
+         heartbeatPlaying = false;
+         zoneKnown = false;
++        if (huntSound != null) huntSound.end();
++        huntSound = null;
++        huntSignalTicks = 0;
++        huntNearest = (float) HUNT_FAR_DISTANCE;
+     }
+ 
+ }

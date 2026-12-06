@@ -13,8 +13,10 @@ from . import recipes_env as E
 from . import recipes_mat as M
 from . import recipes_voice as V
 from . import recipes_p6 as P6
+from . import recipes_p7 as P7
 from .variants_p5 import VARIANT_OVERRIDES, variant_rows
 from .variants_p6 import NEW_FILES, targets as p6_targets, variant_rows as p6_variant_rows
+from .variants_p7 import NEW_FILES as P7_NEW_FILES, targets as p7_targets
 
 MOBS = sorted(V.MOBS)
 
@@ -159,6 +161,10 @@ def build_manifest():
     for f in NEW_FILES:
         add(f["rel"], getattr(P6, f["recipe"]), **f["kw"])
     _add_variants(m, p6_variant_rows(), {})
+    # ── Пакет 7 «Дальнее»: слой охоты и три материала блоков (recipes_p7)
+    for f in P7_NEW_FILES:
+        fn = getattr(P7, f["recipe"])
+        add(f["rel"], H.wrap(fn, f["wrap"]) if f.get("wrap") else fn, **f["kw"])
     return m
 
 
@@ -180,3 +186,5 @@ VARIANTS = {new: src for _ev, src, new in variant_rows()}         # новый �
 P6_VARIANTS = {new: src for _ev, src, new in p6_variant_rows()}   # новый файл → исходный (Пакет 6)
 P6_TARGETS = p6_targets()                                        # новый файл → паспорт (Пакет 6)
 P6_FILES = sorted(list(P6_TARGETS) + list(P6_VARIANTS))
+P7_TARGETS = p7_targets()                                        # новый файл → паспорт (Пакет 7)
+P7_FILES = sorted(P7_TARGETS)

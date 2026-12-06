@@ -1,0 +1,66 @@
+{
+ "schema": "carnis.bank_overlay/1",
+ "package": "4110_p7",
+ "date": "2026-12-06",
+ "built_from": "банк project-4.11.0-p6.zip (Пакеты 0–6 поверх тега v4.11.0)",
+ "what": "Наложение Пакета 7 на банк релиза: 5 файлов добавляются в sounds/. Файлы банка Пакета 6 не меняются. Мастера и baseline_master.json не меняются.",
+ "fail_closed": "apply_bank_overlay.py требует, чтобы нового файла не было в банке; иначе код 1 и ничего не записано. source_sha256 у новых файлов — null.",
+ "masters": "нет: файлы собраны синтезом из PCM (первое поколение кодека); воспроизводятся скриптами 03-sound/scripts/synth/ — build.py --p7-only даёт те же sha256",
+ "files": [
+  {
+   "rel": "block/hive_block_break_04_wet.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds"
+   ],
+   "source_sha256": null,
+   "source_bytes": null,
+   "new_sha256": "c258db8a32780ff79503c116d66da97a5a8b314fd1694f5f6697efc9b68d791b",
+   "new_bytes": 13389
+  },
+  {
+   "rel": "block/hive_block_place_04_crunch.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds"
+   ],
+   "source_sha256": null,
+   "source_bytes": null,
+   "new_sha256": "2bb17dad7ceae81920757a66b3db16317bc946895c5553f0f3964c93c74253b3",
+   "new_bytes": 8136
+  },
+  {
+   "rel": "flesh/flesh_block_step_04.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds"
+   ],
+   "source_sha256": null,
+   "source_bytes": null,
+   "new_sha256": "7e03c606f6803c08c34e3eac7a7e4c2abe25d812b56a16227efa90a0263a7822",
+   "new_bytes": 7653
+  },
+  {
+   "rel": "hive/hunt_pulse_01.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds"
+   ],
+   "source_sha256": null,
+   "source_bytes": null,
+   "new_sha256": "29578ab097b0e93f3cba1ad8951a0169370309daba57637b05785256f920ab1a",
+   "new_bytes": 64737
+  },
+  {
+   "rel": "hive/hunt_pulse_02.ogg",
+   "root": "sounds",
+   "bank_roots": [
+    "sounds"
+   ],
+   "source_sha256": null,
+   "source_bytes": null,
+   "new_sha256": "027d70c05e88ba73e22eb442e68907c945126051a05ee3f26f0d5ab59b69360c",
+   "new_bytes": 64422
+  }
+ ]
+}

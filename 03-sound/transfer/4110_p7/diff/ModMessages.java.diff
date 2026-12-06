@@ -1,0 +1,51 @@
+--- a/src/main/java/com/carnis/mod/network/ModMessages.java
++++ b/src/main/java/com/carnis/mod/network/ModMessages.java
+@@ -2,6 +2,7 @@
+ 
+ import com.carnis.mod.CarnisMod;
+ import com.carnis.mod.network.packet.ClientboundHallucinationPacket;
++import com.carnis.mod.network.packet.ClientboundHuntPulsePacket;
+ import com.carnis.mod.network.packet.SyncCarnisWorldDataPacket;
+ import com.carnis.mod.network.packet.SyncPlayerBiomassPacket;
+ import com.carnis.mod.world.CarnisWorldData;
+@@ -17,7 +18,7 @@
+ import java.util.Objects;
+ 
+ public final class ModMessages {
+-    private static final String PROTOCOL_VERSION = "3";
++    private static final String PROTOCOL_VERSION = "4";
+ 
+     private static final SimpleChannel CHANNEL =
+             NetworkRegistry.ChannelBuilder
+@@ -78,6 +79,16 @@
+                 .consumerMainThread(SyncPlayerBiomassPacket::handle)
+                 .add();
+ 
++        CHANNEL.messageBuilder(
++                        ClientboundHuntPulsePacket.class,
++                        nextPacketId(),
++                        NetworkDirection.PLAY_TO_CLIENT
++                )
++                .encoder(ClientboundHuntPulsePacket::encode)
++                .decoder(ClientboundHuntPulsePacket::decode)
++                .consumerMainThread(ClientboundHuntPulsePacket::handle)
++                .add();
++
+         registered = true;
+     }
+ 
+@@ -114,6 +125,14 @@
+         sendToPlayer(player, packet);
+     }
+ 
++    /** Пакет 7: пульс погони — рой преследует игрока; nearest — блоков до ближайшего охотника. */
++    public static void sendHuntPulse(ServerPlayer player, float nearest) {
++        Objects.requireNonNull(player, "player");
++        ensureRegistered();
++
++        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new ClientboundHuntPulsePacket(nearest));
++    }
++
+     public static void sendToPlayersInLevel(ServerLevel level) {
+         Objects.requireNonNull(level, "level");
+         ensureRegistered();

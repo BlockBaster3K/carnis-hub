@@ -1,0 +1,242 @@
+--- a/src/main/java/com/carnis/mod/init/ModBlocks.java
++++ b/src/main/java/com/carnis/mod/init/ModBlocks.java
+@@ -35,61 +35,61 @@
+     public static final RegistryObject<com.carnis.mod.fluid.TaintedSludgeBlock> TAINTED_SLUDGE = BLOCKS.register(
+             "tainted_sludge", () -> new com.carnis.mod.fluid.TaintedSludgeBlock(
+                     BlockBehaviour.Properties.copy(Blocks.WATER).noLootTable()
+-                            .sound(CarnisSoundTypes.organic())));
++                            .sound(CarnisSoundTypes.fleshWet())));
+ 
+     public static final RegistryObject<com.carnis.mod.block.FleshVeinsBlock> FLESH_VEINS = BLOCKS.register(
+             "flesh_veins", () -> new com.carnis.mod.block.FleshVeinsBlock(
+                     BlockBehaviour.Properties.copy(Blocks.GLOW_LICHEN).randomTicks()
+-                            .sound(CarnisSoundTypes.organic())));
++                            .sound(CarnisSoundTypes.fleshSoft())));
+ 
+     public static final RegistryObject<Block> BIOMASS_REMAINS = BLOCKS.register("biomass_remains",
+             () -> new com.carnis.mod.block.BiomassRemainsBlock(BlockBehaviour.Properties.of()
+-                    .noCollission().noOcclusion().strength(0.2F).sound(CarnisSoundTypes.organic())));
++                    .noCollission().noOcclusion().strength(0.2F).sound(CarnisSoundTypes.fleshSoft())));
+ 
+     public static final RegistryObject<Block> FLESH_BULB = BLOCKS.register("flesh_bulb",
+             () -> new com.carnis.mod.block.FleshBulbBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_ROOTS)
+-                    .noCollission().noOcclusion().sound(CarnisSoundTypes.organic())));
++                    .noCollission().noOcclusion().sound(CarnisSoundTypes.fleshSoft())));
+     public static final RegistryObject<Block> SINEW_SPIKES = BLOCKS.register("sinew_spikes",
+             () -> new com.carnis.mod.block.SinewSpikesBlock(BlockBehaviour.Properties.copy(Blocks.STONE)
+-                    .noOcclusion().strength(0.5F).sound(CarnisSoundTypes.organic())));
++                    .noOcclusion().strength(0.5F).sound(CarnisSoundTypes.fleshDense())));
+ 
+     public static final RegistryObject<Block> NERVE_PILLAR = BLOCKS.register(
+             "nerve_pillar", () -> new NervePillarBlock(BlockBehaviour.Properties.of()
+-                    .noOcclusion().strength(2.0F).sound(CarnisSoundTypes.organic()).randomTicks()));
++                    .noOcclusion().strength(2.0F).sound(CarnisSoundTypes.fleshDense()).randomTicks()));
+ 
+     public static final RegistryObject<Block> CREEPING_TENDRILS = BLOCKS.register(
+             "creeping_tendrils", () -> new CreepingTendrilsBlock(
+-                    BlockBehaviour.Properties.copy(Blocks.LADDER).sound(CarnisSoundTypes.organic())));
++                    BlockBehaviour.Properties.copy(Blocks.LADDER).sound(CarnisSoundTypes.fleshSoft())));
+     public static final RegistryObject<Block> PUSTULE_CLUSTER = BLOCKS.register(
+             "pustule_cluster", () -> new PustuleClusterBlock(BlockBehaviour.Properties.of()
+-                    .noOcclusion().strength(0.5F).sound(CarnisSoundTypes.organic()).randomTicks()
++                    .noOcclusion().strength(0.5F).sound(CarnisSoundTypes.fleshWet()).randomTicks()
+                     .lightLevel(state -> !state.getValue(PustuleClusterBlock.BURST)
+                             && state.getValue(PustuleClusterBlock.AGE) == 3 ? 5 : 0)));
+     public static final RegistryObject<Block> STOMACH_POOL = BLOCKS.register(
+             "stomach_pool", () -> new StomachPoolBlock(BlockBehaviour.Properties.of()
+-                    .noOcclusion().strength(0.5F).sound(CarnisSoundTypes.organic()).randomTicks()));
++                    .noOcclusion().strength(0.5F).sound(CarnisSoundTypes.fleshWet()).randomTicks()));
+ 
+     public static final RegistryObject<Block> SPORE_SPROUT = BLOCKS.register(
+             "spore_sprout", () -> new SporeSproutBlock(
+                     BlockBehaviour.Properties.copy(Blocks.STONE).noOcclusion().strength(0.2F)
+-                            .sound(CarnisSoundTypes.organic())));
++                            .sound(CarnisSoundTypes.fleshSoft())));
+ 
+     public static final RegistryObject<Block> SPORE_BLOOMER = BLOCKS.register(
+             "spore_bloomer", () -> new SporeBloomerBlock(
+                     BlockBehaviour.Properties.of().noOcclusion().strength(0.8F)
+-                            .sound(CarnisSoundTypes.organic())));
++                            .sound(CarnisSoundTypes.fleshSoft())));
+     public static final RegistryObject<Block> CARNIS_WEB = BLOCKS.register("carnis_web",
+             () -> new com.carnis.mod.block.CarnisWebBlock(BlockBehaviour.Properties.copy(Blocks.COBWEB)
+-                    .noLootTable().sound(CarnisSoundTypes.organic())));
++                    .noLootTable().sound(CarnisSoundTypes.fleshSoft())));
+     public static final RegistryObject<Block> NEURAL_MOSS = BLOCKS.register(
+             "neural_moss", () -> new NeuralMossBlock(
+                     BlockBehaviour.Properties.copy(Blocks.MOSS_CARPET).randomTicks()
+-                            .sound(CarnisSoundTypes.organic())));
++                            .sound(CarnisSoundTypes.fleshSoft())));
+ 
+     public static final RegistryObject<Block> CHARRED_FLESH = BLOCKS.register(
+             "charred_flesh",
+             () -> new com.carnis.mod.block.CharredFleshBlock(BlockBehaviour.Properties.copy(Blocks.BASALT).strength(1.5F)
+-                    .sound(CarnisSoundTypes.organic()))
++                    .sound(CarnisSoundTypes.fleshCrunch()))
+     );
+ 
+     public static final RegistryObject<Block> LIVING_FLESH = BLOCKS.register(
+@@ -97,7 +97,7 @@
+             () -> new FleshBlock(BlockBehaviour.Properties.of()
+                     .mapColor(MapColor.COLOR_RED)
+                     .strength(0.8F, 1.5F)
+-                    .sound(CarnisSoundTypes.organic())
++                    .sound(CarnisSoundTypes.fleshSoft())
+                     .randomTicks())
+     );
+ 
+@@ -106,7 +106,7 @@
+             () -> new FleshBlock(BlockBehaviour.Properties.of()
+                     .mapColor(MapColor.SAND)
+                     .strength(3.0F, 6.0F)
+-                    .sound(CarnisSoundTypes.organic())
++                    .sound(CarnisSoundTypes.fleshCrunch())
+                     .requiresCorrectToolForDrops()
+                     .randomTicks())
+     );
+@@ -116,7 +116,7 @@
+             () -> new FleshBlock(BlockBehaviour.Properties.of()
+                     .mapColor(MapColor.COLOR_BLACK)
+                     .strength(4.0F, 12.0F)
+-                    .sound(CarnisSoundTypes.organic())
++                    .sound(CarnisSoundTypes.fleshDense())
+                     .requiresCorrectToolForDrops()
+                     .randomTicks())
+     );
+@@ -126,7 +126,7 @@
+             () -> new PulsingHeartBlock(BlockBehaviour.Properties.of()
+                     .mapColor(MapColor.COLOR_RED)
+                     .strength(2.5F, 6.0F)
+-                    .sound(CarnisSoundTypes.organic())
++                    .sound(CarnisSoundTypes.fleshDense())
+                     .lightLevel(state -> 3)
+                     .noOcclusion())
+     );
+@@ -136,7 +136,7 @@
+             () -> new HiveEyeBlock(BlockBehaviour.Properties.of()
+                     .mapColor(MapColor.COLOR_RED)
+                     .strength(1.6F, 3.0F)
+-                    .sound(CarnisSoundTypes.organic())
++                    .sound(CarnisSoundTypes.fleshWet())
+                     .noOcclusion())
+     );
+ 
+@@ -146,11 +146,11 @@
+                     .strength(1.2F).sound(CarnisSoundTypes.membrane())));
+     public static final RegistryObject<Block> SYNAPSE_NODE = BLOCKS.register("synapse_node",
+             () -> new SynapseNodeBlock(BlockBehaviour.Properties.copy(Blocks.REDSTONE_LAMP)
+-                    .strength(1.5F).sound(CarnisSoundTypes.organic())
++                    .strength(1.5F).sound(CarnisSoundTypes.fleshDense())
+                     .lightLevel(state -> state.getValue(SynapseNodeBlock.POWER) > 0 ? 15 : 0)));
+     public static final RegistryObject<Block> INCUBATION_CYST = BLOCKS.register("incubation_cyst",
+             () -> new IncubationCystBlock(BlockBehaviour.Properties.copy(Blocks.NETHER_WART_BLOCK)
+-                    .strength(0.6F).noOcclusion().sound(CarnisSoundTypes.organic()).lightLevel(state -> 2)));
++                    .strength(0.6F).noOcclusion().sound(CarnisSoundTypes.fleshWet()).lightLevel(state -> 2)));
+     public static final RegistryObject<Block> PURIFIER_LAMP = BLOCKS.register("purifier_lamp",
+             () -> new PurifierLampBlock(BlockBehaviour.Properties.copy(Blocks.LANTERN)
+                     .strength(1.5F).lightLevel(state -> 15).sound(net.minecraft.world.level.block.SoundType.LANTERN)));
+@@ -158,80 +158,80 @@
+     public static final RegistryObject<com.carnis.mod.fluid.GastricAcidBlock> GASTRIC_ACID = BLOCKS.register(
+             "gastric_acid", () -> new com.carnis.mod.fluid.GastricAcidBlock(
+                     BlockBehaviour.Properties.copy(Blocks.WATER).noLootTable()
+-                            .sound(CarnisSoundTypes.organic())));
++                            .sound(CarnisSoundTypes.fleshWet())));
+ 
+     public static final RegistryObject<Block> ACID_FLESH = BLOCKS.register(
+             "acid_flesh", () -> new com.carnis.mod.block.AcidFleshBlock(
+                     BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN)
+-                            .strength(2.5F, 5.0F).sound(CarnisSoundTypes.organic())));
++                            .strength(2.5F, 5.0F).sound(CarnisSoundTypes.fleshWet())));
+ 
+     public static final RegistryObject<Block> SPIRE_FLESH = BLOCKS.register(
+             "spire_flesh", () -> new com.carnis.mod.block.SpireFleshBlock(
+                     BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ)
+-                            .strength(2.5F, 5.0F).sound(CarnisSoundTypes.organic())));
++                            .strength(2.5F, 5.0F).sound(CarnisSoundTypes.fleshCrunch())));
+ 
+     public static final RegistryObject<Block> NERVE_DOME_SHELL = BLOCKS.register(
+             "nerve_dome_shell", () -> new com.carnis.mod.block.NerveDomeShellBlock(
+                     BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE)
+-                            .strength(2.0F, 4.0F).sound(CarnisSoundTypes.organic())));
++                            .strength(2.0F, 4.0F).sound(CarnisSoundTypes.fleshDense())));
+ 
+     public static final RegistryObject<com.carnis.mod.block.AbyssalMawBlock> ABYSSAL_MAW = BLOCKS.register(
+             "abyssal_maw", () -> new com.carnis.mod.block.AbyssalMawBlock(
+                     BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).noOcclusion()
+-                            .strength(1.5F, 3.5F).sound(CarnisSoundTypes.organic()).randomTicks()));
++                            .strength(1.5F, 3.5F).sound(CarnisSoundTypes.fleshWet()).randomTicks()));
+ 
+     public static final RegistryObject<com.carnis.mod.block.AllSeeingEyeBlock> ALL_SEEING_EYE = BLOCKS.register(
+             "all_seeing_eye", () -> new com.carnis.mod.block.AllSeeingEyeBlock(
+                     BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).noOcclusion()
+-                            .strength(1.6F, 3.0F).sound(CarnisSoundTypes.organic()).randomTicks()));
++                            .strength(1.6F, 3.0F).sound(CarnisSoundTypes.fleshWet()).randomTicks()));
+ 
+     public static final RegistryObject<com.carnis.mod.block.SentinelSpireBlock> SENTINEL_SPIRE = BLOCKS.register(
+             "sentinel_spire", () -> new com.carnis.mod.block.SentinelSpireBlock(
+                     BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).noOcclusion()
+-                            .strength(2.2F, 5.0F).sound(CarnisSoundTypes.organic()).randomTicks()
++                            .strength(2.2F, 5.0F).sound(CarnisSoundTypes.fleshCrunch()).randomTicks()
+                             .lightLevel(state -> 4)));
+ 
+     public static final RegistryObject<com.carnis.mod.block.NerveDomeCoreBlock> NERVE_DOME_CORE = BLOCKS.register(
+             "nerve_dome_core", () -> new com.carnis.mod.block.NerveDomeCoreBlock(
+                     BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).noOcclusion()
+-                            .strength(2.0F, 4.0F).sound(CarnisSoundTypes.organic()).randomTicks()));
++                            .strength(2.0F, 4.0F).sound(CarnisSoundTypes.fleshDense()).randomTicks()));
+ 
+     public static final RegistryObject<com.carnis.mod.block.ThornWhipBlock> THORN_WHIP = BLOCKS.register(
+             "thorn_whip", () -> new com.carnis.mod.block.ThornWhipBlock(
+                     BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).noOcclusion()
+-                            .strength(1.0F, 2.0F).sound(CarnisSoundTypes.organic()).randomTicks()));
++                            .strength(1.0F, 2.0F).sound(CarnisSoundTypes.fleshCrunch()).randomTicks()));
+ 
+     public static final RegistryObject<com.carnis.mod.block.ThornWhipTipBlock> THORN_WHIP_TIP = BLOCKS.register(
+             "thorn_whip_tip", () -> new com.carnis.mod.block.ThornWhipTipBlock(
+                     BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).noOcclusion()
+-                            .strength(1.0F, 2.0F).noLootTable().sound(CarnisSoundTypes.organic())));
++                            .strength(1.0F, 2.0F).noLootTable().sound(CarnisSoundTypes.fleshCrunch())));
+ 
+     public static final RegistryObject<com.carnis.mod.block.EyeRelayBlock> EYE_RELAY = BLOCKS.register(
+             "eye_relay", () -> new com.carnis.mod.block.EyeRelayBlock(BlockBehaviour.Properties.of()
+                     .mapColor(MapColor.COLOR_RED).strength(40.0F, 6.0F).requiresCorrectToolForDrops()
+-                    .noOcclusion().sound(CarnisSoundTypes.organic())));
++                    .noOcclusion().sound(CarnisSoundTypes.fleshDense())));
+ 
+     // --- «ИИ мутации личинок» (ТЗ 2026-11-30): четыре крупных структуры Улья ---
+ 
+     public static final RegistryObject<com.carnis.mod.block.SynapticPylonBlock> SYNAPTIC_PYLON = BLOCKS.register(
+             "synaptic_pylon", () -> new com.carnis.mod.block.SynapticPylonBlock(BlockBehaviour
+                     .Properties.copy(Blocks.CRIMSON_STEM).mapColor(MapColor.COLOR_GREEN)
+-                    .strength(2.0F, 4.0F).noOcclusion().sound(CarnisSoundTypes.organic())));
++                    .strength(2.0F, 4.0F).noOcclusion().sound(CarnisSoundTypes.fleshDense())));
+ 
+     public static final RegistryObject<com.carnis.mod.block.RibBarricadeBlock> RIB_BARRICADE = BLOCKS.register(
+             "rib_barricade", () -> new com.carnis.mod.block.RibBarricadeBlock(BlockBehaviour
+                     .Properties.copy(Blocks.NETHER_BRICK_FENCE).mapColor(MapColor.QUARTZ)
+-                    .strength(2.0F, 4.0F).noOcclusion().sound(CarnisSoundTypes.organic())));
++                    .strength(2.0F, 4.0F).noOcclusion().sound(CarnisSoundTypes.fleshCrunch())));
+ 
+     public static final RegistryObject<com.carnis.mod.block.SporeTendrilsBlock> SPORE_TENDRILS = BLOCKS.register(
+             "spore_tendrils", () -> new com.carnis.mod.block.SporeTendrilsBlock(BlockBehaviour
+                     .Properties.copy(Blocks.WEEPING_VINES).noCollission().noOcclusion()
+-                    .randomTicks().sound(CarnisSoundTypes.organic())));
++                    .randomTicks().sound(CarnisSoundTypes.fleshSoft())));
+ 
+     public static final RegistryObject<com.carnis.mod.block.SporeTendrilsPlantBlock> SPORE_TENDRILS_PLANT = BLOCKS.register(
+             "spore_tendrils_plant", () -> new com.carnis.mod.block.SporeTendrilsPlantBlock(BlockBehaviour
+                     .Properties.copy(Blocks.WEEPING_VINES_PLANT).noCollission().noOcclusion()
+-                    .sound(CarnisSoundTypes.organic())));
++                    .sound(CarnisSoundTypes.fleshSoft())));
+ 
+ 
+     // --- Set-dressing «Буферная зона» / заражённая поверхность (2026-12-01): 5 базовых блоков по списку владельца ---
+@@ -242,7 +242,7 @@
+ 
+     public static final RegistryObject<Block> SPORE_MEMBRANE_LEAVES = BLOCKS.register("spore_membrane_leaves",
+             () -> new com.carnis.mod.block.GlowLeavesBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)
+-                    .mapColor(MapColor.COLOR_PURPLE).sound(CarnisSoundTypes.organic())));
++                    .mapColor(MapColor.COLOR_PURPLE).sound(CarnisSoundTypes.fleshSoft())));
+ 
+     public static final RegistryObject<Block> NECROTIC_LOG = BLOCKS.register("necrotic_log",
+             () -> new com.carnis.mod.block.GlowLogBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_STEM)

@@ -5,6 +5,7 @@
     PYTHONPATH=/tmp/pylibs python3 -m synth.build --p2 .work/p2/sounds --out .work/p3/sounds
     PYTHONPATH=/tmp/pylibs python3 -m synth.build --variants-only --out .work/p5/sounds
     PYTHONPATH=/tmp/pylibs python3 -m synth.build --p6-only --out .work/p6/sounds
+    PYTHONPATH=/tmp/pylibs python3 -m synth.build --p7-only --out .work/p7/sounds
 
 Каждый файл синтезируется заново (synth/manifest.py), подгоняется под паспорт
 прежнего файла (длительность, LUFS-M, пик) и кодируется в OGG Vorbis q5, 44,1 кГц, моно.
@@ -12,6 +13,8 @@
 файла, а рецепт тот же: отличается только зерно генератора (оно выводится из имени файла).
 Файлы Пакета 6 (manifest.P6_FILES): варианты шёпота — такие же дубли, у шести новых файлов
 паспорт (длительность, LUFS-M, потолок пика) задан таблицей `variants_p6.NEW_FILES`.
+Файлы Пакета 7 (manifest.P7_FILES): пять новых файлов — два слоя охоты (бесшовная петля 8 с) и три
+материала блоков; паспорта заданы таблицей `variants_p7.NEW_FILES`.
 """
 import argparse
 import json
@@ -29,7 +32,8 @@ sys.path.insert(0, os.path.dirname(HERE))
 import soundlab  # noqa: E402
 
 from synth import core as C  # noqa: E402
-from synth.manifest import MANIFEST, P6_FILES, P6_TARGETS, P6_VARIANTS, VARIANTS  # noqa: E402
+from synth.manifest import (MANIFEST, P6_FILES, P6_TARGETS, P6_VARIANTS, P7_FILES, P7_TARGETS,  # noqa: E402
+                            VARIANTS)
 
 FF = os.environ.get("FFMPEG", "ffmpeg")
 HARD_PEAK_DBFS = -1.3      # жёсткая норма на пик после кодека (T-3140: −1,20 дБFS с запасом)
@@ -223,6 +227,7 @@ def main(argv=None):
     ap.add_argument("--only", action="append", default=[])
     ap.add_argument("--variants-only", action="store_true", help="собрать только варианты Пакета 5")
     ap.add_argument("--p6-only", action="store_true", help="собрать только файлы Пакета 6 (новые и варианты)")
+    ap.add_argument("--p7-only", action="store_true", help="собрать только файлы Пакета 7 (пять новых)")
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--report", default=None)
     a = ap.parse_args(argv)
@@ -238,6 +243,7 @@ def main(argv=None):
             return 2
         targets[new] = targets[src]
     targets.update(P6_TARGETS)        # у новых файлов Пакета 6 паспорт задан таблицей variants_p6
+    targets.update(P7_TARGETS)        # у новых файлов Пакета 7 паспорт задан таблицей variants_p7
     missing = [r for r in MANIFEST if r not in targets]
     if missing:
         print("нет паспортов:", missing[:5])
@@ -246,6 +252,8 @@ def main(argv=None):
         jobs = [(r, targets[r], a.out) for r in sorted(VARIANTS)]
     elif a.p6_only:
         jobs = [(r, targets[r], a.out) for r in P6_FILES]
+    elif a.p7_only:
+        jobs = [(r, targets[r], a.out) for r in P7_FILES]
     else:
         jobs = [(r, targets[r], a.out) for r in sorted(MANIFEST) if not a.only or any(s in r for s in a.only)]
     os.makedirs(a.out, exist_ok=True)

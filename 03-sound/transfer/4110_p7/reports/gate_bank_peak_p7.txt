@@ -1,0 +1,36 @@
+# cmd: python3 02-reviewer/tools/bank_peak_audit.py /tmp/work/p7_tree --margin 0.20 --norm -1.00
+# cwd: /home/user/carnis-hub
+# date: 2026-12-06T14:27:12Z
+Пики банка: /tmp/work/p7_tree
+Файлов: 283, не декодировано: 0
+Норма пика: ≤ -1.00 dBFS; требуемый запас: 0.20 дБ (то есть пик ≤ -1.20 dBFS)
+
+файл                                                      пик     запас  до нормы
+----------------------------------------------------------------------------------
+src/main/resources/assets/carnis/sounds/combat/combat_deflect_03_metal.ogg    -2.53      2.53      1.53
+src/main/resources/assets/carnis/sounds/entity/infected_silverfish_death_01.ogg    -2.60      2.60      1.60
+src/main/resources/assets/carnis/sounds/hive/hive_spawn_alert_02.ogg    -2.83      2.83      1.83
+src/main/resources/assets/carnis/sounds/hallucination/player_heartbeat.ogg    -2.86      2.86      1.86
+src/main/resources/assets/carnis/sounds/hive/hive_spawn_hurt_02.ogg    -2.88      2.88      1.88
+src/main/resources/assets/carnis/sounds/entity/pustule_grenade_impact_02.ogg    -2.90      2.90      1.90
+src/main/resources/assets/carnis/sounds/block/heartbeat_loop.ogg    -2.91      2.91      1.91
+src/main/resources/assets/carnis/sounds/entity/pustule_grenade_impact_01.ogg    -2.92      2.92      1.92
+src/main/resources/assets/carnis/sounds/block/creeper_rupture_02.ogg    -2.92      2.92      1.92
+src/main/resources/assets/carnis/sounds/block/pustule_burst_02.ogg    -2.93      2.93      1.93
+src/main/resources/assets/carnis/sounds/block/heartbeat_loop_03.ogg    -2.96      2.96      1.96
+src/main/resources/assets/carnis/sounds/block/heartbeat_loop_02.ogg    -3.00      3.00      2.00
+src/main/resources/assets/carnis/sounds/combat/dismember_04.ogg    -3.10      3.10      2.10
+src/main/resources/assets/carnis/sounds/block/synapse_rupture.ogg    -3.11      3.11      2.11
+src/main/resources/assets/carnis/sounds/hive/detail_scuttle_01.ogg    -3.14      3.14      2.14
+src/main/resources/assets/carnis/sounds/block/heart_pulse.ogg    -3.15      3.15      2.15
+src/main/resources/assets/carnis/sounds/entity/acid_splash.ogg    -3.16      3.16      2.16
+src/main/resources/assets/carnis/sounds/block/pustule_burst_03.ogg    -3.18      3.18      2.18
+src/main/resources/assets/carnis/sounds/block/pustule_burst.ogg    -3.19      3.19      2.19
+src/main/resources/assets/carnis/sounds/item/inoculator_fire.ogg    -3.21      3.21      2.21
+----------------------------------------------------------------------------------
+Худший пик: -2.53 dBFS (src/main/resources/assets/carnis/sounds/combat/combat_deflect_03_metal.ogg)
+Файлов громче нормы (-1.00): 0
+Файлов с запасом меньше 0.20 дБ: 0
+----------------------------------------------------------------------------------
+ИТОГ: ВСЁ В НОРМЕ — пики ≤ -1.00, запас ≥ 0.20 дБ
+# exit: 0

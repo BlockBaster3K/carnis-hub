@@ -1,0 +1,6 @@
+src/main/resources/assets/carnis/sounds/hive/hunt_pulse_01.ogg
+src/main/resources/assets/carnis/sounds/hive/hunt_pulse_02.ogg
+src/main/resources/assets/carnis/sounds/block/hive_block_break_04_wet.ogg
+src/main/resources/assets/carnis/sounds/block/hive_block_place_04_crunch.ogg
+src/main/resources/assets/carnis/sounds/flesh/flesh_block_step_04.ogg
+src/main/java/com/carnis/mod/network/packet/ClientboundHuntPulsePacket.java

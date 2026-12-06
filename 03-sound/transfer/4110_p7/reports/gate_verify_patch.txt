@@ -1,0 +1,55 @@
+# cmd: python3 /home/user/carnis-hub/03-sound/transfer/4110_p7/scripts/verify_patch.py --ref /tmp/work/p7_ref --patch /home/user/carnis-hub/03-sound/transfer/4110_p7/package_patch --overlay /home/user/carnis-hub/03-sound/transfer/4110_p7/bank_overlay/overlay.json --new-files /home/user/carnis-hub/03-sound/transfer/4110_p7/diff/new_files.tsv --removed-files /home/user/carnis-hub/03-sound/transfer/4110_p7/diff/removed_files.tsv --tree /tmp/work/p7_tree --manifest /home/user/carnis-hub/03-sound/transfer/4110_p7/project-4.11.0-p7.manifest.txt --prev-manifest /home/user/carnis-hub/03-sound/transfer/4110_p6/project-4.11.0-p6.manifest.txt --report /home/user/carnis-hub/03-sound/transfer/4110_p7/reports/verify_patch.txt
+# cwd: /home/user/carnis-hub
+# date: 2026-12-06T14:27:15Z
+A. Состав патча
+  ok   файлов в патче 15: 7 Java (6 изменённых + 1 новый), sounds.json, 2 lang и 5 .ogg в sounds/
+  ok   все 6 изменённых файлов Java есть в эталоне и отличаются от него
+  ok   новый файл Java и 5 файлов .ogg в эталоне отсутствуют
+  ok   набор новых файлов совпадает с overlay.json и diff/new_files.tsv (5)
+  ok   sounds.json патча отличается от эталона
+B. Правки Java
+  ok   7 файлов Java разбираются без ошибок (tree-sitter)
+  ok   патч побайтово воспроизводится scripts/p7_patch_code.py из Пакета 6: 9 файлов ['CarnisSoundTypes.java', 'ClientboundHuntPulsePacket.java', 'HiveAmbientSoundHandler.java', 'HiveSwarmCoordinator.java', 'ModBlocks.java', 'ModMessages.java', 'ModSounds.java', 'en_us.json', 'ru_ru.json'], других файлов нет
+  ok   ModSounds: констант 154 (было 218, добавлено 13, удалено 77) — ровно по одной на событие sounds.json
+  ok   в дереве Пакета 7 на ModSounds.X ссылаются 154 констант — все объявлены
+  ok   ни одно из 77 удалённых событий не упоминается строкой в исходниках и ресурсах дерева
+  ok   неиспользуемых констант не осталось: все 154 на что-то ссылаются
+  ok   клиент: сигнал 40 тика, громкость 0.85 (дальний множитель 0.50), ближе 8 блоков — полная, дальше 28 — 0.50
+  ok   сервер: радиус 32 блоков, окно 40 тиков, пакет не чаще раза в 10 тиков
+  ok   запас сигнала: клиент ждёт 40 тика при пакете каждые 10 тиков
+  ok   ModMessages: версия протокола 4, пять типов пакетов (новый — PLAY_TO_CLIENT), метод sendHuntPulse
+  ok   цепочка «цель моба — игрок → sendHuntPulse → onHuntPulse → updateHunt → HUNT_PULSE» собрана; сброс в reset()
+  ok   CarnisSoundTypes: четыре фабрики (soft/dense/wet/crunch) ссылаются на свои константы; organic() убран; membrane() на месте
+  ok   ModBlocks: 37 блоков плоти получили тип ткани (soft 12, dense 9, wet 9, crunch 7), вызовов organic() не осталось, всего блоков 43
+C. sounds.json
+  ok   формат записи тот же (2 пробела, без завершающего перевода)
+  ok   событий 154: 141 прежних в прежнем порядке без изменений, 77 удалённых, новые в конце — 13
+  ok   записей 611, файлов 283 (эталон 354 + новых 5 − удалённых 76)
+  ok   каждый файл, на который ссылается sounds.json, есть в эталоне или в патче
+  ok   у каждой записи ключи идут в порядке name, volume, pitch, stream, weight, attenuation_distance (отсутствующие у записи пропускаются)
+  ok   у каждой записи есть attenuation_distance (8, 10, 12, 16, 20, 24, 28, 32), у события оно одно
+  ok   новые события: записи ровно по таблице p7_plan (слой охоты — 2 файла; материалы — 3 записи с высотой 0.94, 1.0, 1.06)
+D. Звук (5 новых файлов)
+  ok   все 5 файлов декодируются, 44,1 кГц, моно
+  ok   длина потока (granulepos) равна паспортной длительности у всех 5 файлов (худшая разница 0 отсчётов)
+  ok   пик не выше -1.20 dBFS (худший -5.80)
+  ok   пик каждого нового файла не выше потолка его паспорта
+  ok   LUFS-M отличается от цели паспорта не больше 0.50 дБ (худшая разница 0.04)
+E. Оверлей банка
+  ok   5 файлов оверлея и 5 файлов пакета сходятся с overlay.json; в эталоне их нет
+F. Внешний манифест пакета
+  ok   набор файлов манифеста — манифест Пакета 6 (2194) минус 76 удалённых плюс 6 новых
+  ok   все 2124 строк манифеста сходятся с собранным деревом
+  ok   в манифесте изменены ровно 9 файлов патча и MANIFEST.txt (изменено 10 из 2194 прежних строк)
+G. Субтитры (en_us, ru_ru)
+  ok   у всех 154 событий sounds.json ключ субтитра есть в обоих файлах lang
+  ok   18 добавленных ключей (5 Пакета 6 + 13 новых) имеют тексты из p7_plan.LANG_ADD
+  ok   77 ключей удалённых событий убраны; наборы ключей en/ru совпадают (669 ключей)
+H. Дерево Пакета 7
+  ok   все 76 удалённых файлов в дереве отсутствуют
+  ok   три файла hive.block_place остались в пакете: их играют события block.flesh_*.place
+  ok   в дереве 283 файлов .ogg — ровно те, на которые ссылается sounds.json (сирот 0)
+
+ИТОГ: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ
+
+# exit: 0

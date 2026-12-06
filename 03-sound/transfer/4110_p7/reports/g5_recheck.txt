@@ -1,0 +1,109 @@
+Гейт Г5: слышимый уровень событий на банке /tmp/work/p7_tree/src/main/resources/assets/carnis
+калибровка: ../4110_p2/reports/calibration_after/heard_events.tsv
+прежний банк: /tmp/work/p7_ref/src/main/resources/assets/carnis
+допуск: ±3.0 дБ от цели роли; событий в калибровке: 213 (в игре 137)
+столбцы: Δметр — средняя метрика файлов события к прежнему банку; Δгромк — громкость sounds.json × множитель кода;
+        Δрасст — дальность attenuation_distance; П2 — отклонение на банке Пакета 2; П5 — на прежнем банке;
+        запас — сколько осталось до допуска. Печатаются изменившиеся события и события ближе 1 дБ к границе.
+
+событие                                сит.    метр   R   ф |   Δметр  Δгромк  Δрасст |      П2      П5   стало |   запас
+flamethrower_fire                      — удалено Пакетом 7 (в гейт не входит)
+phantom_whisper                        BEHIND  lufs  16   3 |   +0.00   +0.00   +0.00 |   -2.87   -2.85   -2.85 |   +0.15
+flesh_block_step                       FEET    imp    8   3 |   +0.00   +0.00   +0.00 |   -0.05   -2.18   -2.18 |   +0.82
+combat.flesh_hit_deep                  MELEE   imp   16   3 |   +0.00   +0.00   +0.00 |   -2.97   -2.75   -2.75 |   +0.25
+combat.armor_deflect                   MELEE   imp   12   5 |   +0.00   +0.00   +0.00 |   -0.48   -2.48   -2.48 |   +0.52
+hive.spawn_creeper_detonate            FRONT4  imp   32   2 |   +0.00   +0.00   +0.00 |   -3.00   -2.73   -2.73 |   +0.27
+hive.block_place                       — удалено Пакетом 7 (в гейт не входит)
+hive.block_break                       BLOCK   imp   16   3 |   +0.00   +0.00   +0.00 |   -2.96   -2.55   -2.55 |   +0.45
+hive.ambient_close                     NONPOS  rms   16   2 |   +0.00   +0.00   +0.00 |   -2.74   -2.75   -2.75 |   +0.25
+block.hive_membrane.step               FEET    imp   12   1 |   +0.00   +0.00   +0.00 |   -1.66   -2.86   -2.86 |   +0.14
+entity.infected_witch.ambient          FRONT4  lufs  16   1 |   +0.00   +0.00   +0.00 |   -2.85   -2.88   -2.88 |   +0.12
+entity.infected_blaze.ambient          — удалено Пакетом 7 (в гейт не входит)
+entity.infected_blaze.attack           — удалено Пакетом 7 (в гейт не входит)
+entity.infected_blaze.hurt             — удалено Пакетом 7 (в гейт не входит)
+entity.infected_blaze.death            — удалено Пакетом 7 (в гейт не входит)
+entity.infected_guardian.ambient       — удалено Пакетом 7 (в гейт не входит)
+entity.infected_guardian.attack        — удалено Пакетом 7 (в гейт не входит)
+entity.infected_guardian.hurt          — удалено Пакетом 7 (в гейт не входит)
+entity.infected_guardian.death         — удалено Пакетом 7 (в гейт не входит)
+entity.infected_phantom.ambient        — удалено Пакетом 7 (в гейт не входит)
+entity.infected_phantom.attack         — удалено Пакетом 7 (в гейт не входит)
+entity.infected_ghast.ambient          — удалено Пакетом 7 (в гейт не входит)
+entity.infected_ghast.attack           — удалено Пакетом 7 (в гейт не входит)
+entity.infected_ghast.hurt             — удалено Пакетом 7 (в гейт не входит)
+entity.infected_ghast.death            — удалено Пакетом 7 (в гейт не входит)
+entity.infected_wither_skeleton.ambient — удалено Пакетом 7 (в гейт не входит)
+entity.infected_wither_skeleton.attack — удалено Пакетом 7 (в гейт не входит)
+entity.infected_wither_skeleton.hurt   — удалено Пакетом 7 (в гейт не входит)
+entity.infected_wither_skeleton.death  — удалено Пакетом 7 (в гейт не входит)
+entity.infected_drowned.ambient        — удалено Пакетом 7 (в гейт не входит)
+entity.infected_drowned.attack         — удалено Пакетом 7 (в гейт не входит)
+entity.infected_drowned.hurt           — удалено Пакетом 7 (в гейт не входит)
+entity.infected_drowned.death          — удалено Пакетом 7 (в гейт не входит)
+entity.infected_evoker.ambient         FRONT4  lufs  16   1 |   +0.00   +0.00   +0.00 |   -2.03   -2.08   -2.08 |   +0.92
+entity.infected_evoker.death           FRONT4  lufs  16   1 |   +0.00   +0.00   +0.00 |   +2.06   +2.05   +2.05 |   +0.95
+entity.infected_piglin_brute.ambient   — удалено Пакетом 7 (в гейт не входит)
+entity.infected_piglin_brute.attack    — удалено Пакетом 7 (в гейт не входит)
+entity.infected_piglin_brute.hurt      — удалено Пакетом 7 (в гейт не входит)
+entity.infected_piglin_brute.death     — удалено Пакетом 7 (в гейт не входит)
+entity.infected_hoglin.ambient         — удалено Пакетом 7 (в гейт не входит)
+entity.infected_hoglin.attack          — удалено Пакетом 7 (в гейт не входит)
+entity.infected_hoglin.hurt            — удалено Пакетом 7 (в гейт не входит)
+entity.infected_hoglin.death           — удалено Пакетом 7 (в гейт не входит)
+entity.infected_shulker.ambient        — удалено Пакетом 7 (в гейт не входит)
+entity.infected_shulker.attack         — удалено Пакетом 7 (в гейт не входит)
+entity.infected_shulker.hurt           — удалено Пакетом 7 (в гейт не входит)
+entity.infected_shulker.death          — удалено Пакетом 7 (в гейт не входит)
+entity.infected_magma_cube.ambient     — удалено Пакетом 7 (в гейт не входит)
+entity.infected_magma_cube.attack      — удалено Пакетом 7 (в гейт не входит)
+entity.infected_stray.attack           — удалено Пакетом 7 (в гейт не входит)
+entity.infected_stray.hurt             FRONT4  lufs  16   3 |   +0.00   +0.00   +0.00 |   +2.33   +2.31   +2.31 |   +0.69
+entity.infected_cave_spider.attack     — удалено Пакетом 7 (в гейт не входит)
+entity.infected_silverfish.ambient     FRONT4  lufs  16   1 |   +0.00   +0.00   +0.00 |   +2.31   +2.34   +2.34 |   +0.66
+entity.infected_silverfish.attack      — удалено Пакетом 7 (в гейт не входит)
+entity.infected_silverfish.death       FRONT4  lufs  16   3 |   +0.00   +0.00   +0.00 |   +2.68   +2.67   +2.67 |   +0.33
+entity.infected_endermite.ambient      FRONT4  lufs  16   1 |   +0.00   +0.00   +0.00 |   +2.22   +2.27   +2.27 |   +0.73
+entity.infected_endermite.attack       — удалено Пакетом 7 (в гейт не входит)
+entity.infected_endermite.death        FRONT4  lufs  16   3 |   +0.00   +0.00   +0.00 |   +2.17   +2.17   +2.17 |   +0.83
+entity.infected_piglin.ambient         — удалено Пакетом 7 (в гейт не входит)
+entity.infected_piglin.attack          — удалено Пакетом 7 (в гейт не входит)
+entity.infected_piglin.hurt            — удалено Пакетом 7 (в гейт не входит)
+entity.infected_piglin.death           — удалено Пакетом 7 (в гейт не входит)
+entity.infected_zoglin.ambient         — удалено Пакетом 7 (в гейт не входит)
+entity.infected_zoglin.attack          — удалено Пакетом 7 (в гейт не входит)
+entity.infected_zoglin.hurt            — удалено Пакетом 7 (в гейт не входит)
+entity.infected_zoglin.death           — удалено Пакетом 7 (в гейт не входит)
+entity.infected_vex.attack             — удалено Пакетом 7 (в гейт не входит)
+entity.infected_illusioner.ambient     — удалено Пакетом 7 (в гейт не входит)
+entity.infected_illusioner.attack      — удалено Пакетом 7 (в гейт не входит)
+entity.infected_illusioner.hurt        — удалено Пакетом 7 (в гейт не входит)
+entity.infected_illusioner.death       — удалено Пакетом 7 (в гейт не входит)
+entity.infected_bogged.ambient         — удалено Пакетом 7 (в гейт не входит)
+entity.infected_bogged.attack          — удалено Пакетом 7 (в гейт не входит)
+entity.infected_bogged.hurt            — удалено Пакетом 7 (в гейт не входит)
+entity.infected_bogged.death           — удалено Пакетом 7 (в гейт не входит)
+entity.infected_breeze.ambient         — удалено Пакетом 7 (в гейт не входит)
+entity.infected_breeze.attack          — удалено Пакетом 7 (в гейт не входит)
+entity.infected_breeze.hurt            — удалено Пакетом 7 (в гейт не входит)
+entity.infected_breeze.death           — удалено Пакетом 7 (в гейт не входит)
+entity.infected_creaking.attack        — удалено Пакетом 7 (в гейт не входит)
+entity.infected_warden.ambient         FRONT4  lufs  16   1 |   +0.00   +0.00   +0.00 |   -2.31   -2.31   -2.31 |   +0.69
+entity.infected_warden.attack          — удалено Пакетом 7 (в гейт не входит)
+entity.infected_wither.ambient         — удалено Пакетом 7 (в гейт не входит)
+entity.infected_wither.attack          — удалено Пакетом 7 (в гейт не входит)
+entity.infected_wither.hurt            — удалено Пакетом 7 (в гейт не входит)
+entity.infected_wither.death           — удалено Пакетом 7 (в гейт не входит)
+entity.infected_zombie_villager.ambient — удалено Пакетом 7 (в гейт не входит)
+entity.infected_zombie_villager.attack — удалено Пакетом 7 (в гейт не входит)
+entity.infected_zombie_villager.hurt   — удалено Пакетом 7 (в гейт не входит)
+entity.infected_zombie_villager.death  — удалено Пакетом 7 (в гейт не входит)
+entity.infected_elder_guardian.ambient — удалено Пакетом 7 (в гейт не входит)
+entity.infected_elder_guardian.attack  — удалено Пакетом 7 (в гейт не входит)
+entity.infected_elder_guardian.hurt    — удалено Пакетом 7 (в гейт не входит)
+entity.infected_elder_guardian.death   — удалено Пакетом 7 (в гейт не входит)
+
+событий в игре: 136 (удалено Пакетом 7: 77); вне допуска ±3.0 дБ: 0; уровень изменился (больше 0,01 дБ) у 0 событий; ближе 1 дБ к границе: 17
+самое большое отклонение: entity.infected_witch.ambient -2.88, block.hive_membrane.step -2.86, phantom_whisper -2.85, combat.flesh_hit_deep -2.75, hive.ambient_close -2.75, hive.spawn_creeper_detonate -2.73
+события без файлов в банке: 77
+
+ИТОГ: Г5 ВЫПОЛНЕН — вне допуска 0

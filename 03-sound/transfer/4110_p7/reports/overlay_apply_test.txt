@@ -1,0 +1,105 @@
+Цепочка оверлеев банка: релиз (/tmp/c4110/03-sound) → Пакет 0 → Пакет 1 → Пакет 3 → Пакет 4 → Пакет 5 → Пакет 6 → Пакет 7
+Дата стенда: 2026-12-06T14:26:36Z
+
+── Пакет 0
+        MANIFEST_ogg.txt         updated
+    OK: 1 file(s) overlaid, manifests updated
+    exit: 0
+── Пакет 1
+          записи baseline_master.json: sounds/combat/combat_flesh_hit_deep_01_axe.ogg (p1), sounds/flesh/flesh_block_step_01.ogg (p1), sounds/hive/hive_spawn_attack_02.ogg (p1), sounds/hive/hive_spread_01_creep.ogg (refresh), sounds_380/entity/infected_pillager_ambient_01.ogg (p1), sounds_380/entity/infected_ravager_ambient_01.ogg (p1), sounds_380/entity/infected_vindicator_ambient_01.ogg (p1)
+    OK: заменено файлов 31, мастеров 31, записей baseline_master.json 7; строк masters/SHA256SUMS.txt проверено 181
+    exit: 0
+── Пакет 3
+          строк обновить 440, добавить 0
+    OK: заменено файлов 276 (sounds — 144, sounds_380 — 132); строк манифестов обновлено 440, добавлено 0; манифесты: SHA256SUMS_all.txt, MANIFEST_canon_144.txt, SHA256SUMS_wave22.txt, SHA256SUMS.txt, MANIFEST_ogg.txt
+    exit: 0
+── Пакет 4
+          строк обновить 440, добавить 0
+    OK: заменено файлов 276 (sounds — 144, sounds_380 — 132); строк манифестов обновлено 440, добавлено 0; манифесты: SHA256SUMS_all.txt, MANIFEST_canon_144.txt, SHA256SUMS_wave22.txt, SHA256SUMS.txt, MANIFEST_ogg.txt
+    exit: 0
+── Пакет 5
+          строк добавить 140, обновить 0 (SHA256SUMS_all.txt — 70, MANIFEST_ogg.txt — 70)
+    OK: добавлено файлов 70 (sounds); строк манифестов добавлено 140, обновлено 0; манифесты: SHA256SUMS_all.txt, MANIFEST_canon_144.txt, SHA256SUMS_wave22.txt, SHA256SUMS.txt, MANIFEST_ogg.txt
+    exit: 0
+── Пакет 6
+          строк добавить 16, обновить 0 (SHA256SUMS_all.txt — 8, MANIFEST_ogg.txt — 8)
+    OK: добавлено файлов 8 (sounds); строк манифестов добавлено 16, обновлено 0; манифесты: SHA256SUMS_all.txt, MANIFEST_canon_144.txt, SHA256SUMS_wave22.txt, SHA256SUMS.txt, MANIFEST_ogg.txt
+    exit: 0
+
+── Сверка с банком Пакета 6 (project-4.11.0-p6.zip, 354 файла)
+   файлов в банке после Пакетов 0, 1, 3, 4, 5 и 6: sounds/ — 222, sounds_380/ — 132, всего 354; набор равен банку Пакета 6: True; расхождений: 0
+
+── Пакет 7 (--dry-run)
+    exit: 0
+    файлов в оверлее: 5
+    план: добавить файлов 5 (sounds); обновить манифесты: SHA256SUMS_all.txt, MANIFEST_canon_144.txt, SHA256SUMS_wave22.txt, SHA256SUMS.txt, MANIFEST_ogg.txt
+          строк добавить 10, обновить 0 (SHA256SUMS_all.txt — 5, MANIFEST_ogg.txt — 5)
+    dry run: ничего не записано
+
+── Пакет 7 (запись)
+    exit: 0
+    предупреждений об устаревших строках манифестов: 0
+    план: добавить файлов 5 (sounds); обновить манифесты: SHA256SUMS_all.txt, MANIFEST_canon_144.txt, SHA256SUMS_wave22.txt, SHA256SUMS.txt, MANIFEST_ogg.txt
+          строк добавить 10, обновить 0 (SHA256SUMS_all.txt — 5, MANIFEST_ogg.txt — 5)
+    OK: добавлено файлов 5 (sounds); строк манифестов добавлено 10, обновлено 0; манифесты: SHA256SUMS_all.txt, MANIFEST_canon_144.txt, SHA256SUMS_wave22.txt, SHA256SUMS.txt, MANIFEST_ogg.txt
+
+── Сверка результата с пакетом Пакета 7 (project-4.11.0-p7.zip, 283 файла) и оверлеем
+   файлы в банке: sounds/ — 227, sounds_380/ — 132, всего 359
+   файлов пакета в банке: 283 из 283, расхождений: 0
+   новых файлов в sounds/: 5 из 5, расхождений с оверлеем: 0
+   файлы Пакета 6 не тронуты: расхождений 0
+   осталось в банке, но убрано из мода (резерв): 76 файлов; это ровно список removed_files.txt: True
+
+── check_baseline_master.py (банк в раскладке тега)
+   до оверлея Пакета 7: exit 2
+     x файл изменён, число baseline(M) устарело: 147
+     ИТОГ: НЕАКТУАЛЬНО — пересчитать baseline(M) и обновить JSON (S48)
+   после оверлея Пакета 7: exit 2
+     x файл изменён, число baseline(M) устарело: 147
+     ИТОГ: НЕАКТУАЛЬНО — пересчитать baseline(M) и обновить JSON (S48)
+   новых устаревших записей у Пакета 7: нет
+
+── tools/sound_check.py на банке после оверлея (раскладка тега)
+   exit: 1
+   MANIFEST_ogg.txt:    записей 242, совпало 227, расхождений 0, отсутствует 15
+   SHA256SUMS_wave22.txt: записей 4, совпало 4, расхождений 0, отсутствует 0
+   
+   все файлы учтены хотя бы в одном манифесте
+   побайтовых дублей нет
+   
+   ИТОГ: ошибок 30
+
+── Раскладка канона шины: 368 файлов в sounds/, манифесты коммита 2dc0fe0
+    exit: 0
+    предупреждений об устаревших строках: 0
+    план: добавить файлов 5 (sounds); обновить манифесты: SHA256SUMS_all.txt, SHA256SUMS_wave22.txt, SHA256SUMS.txt, MANIFEST_ogg.txt
+          строк добавить 10, обновить 0 (SHA256SUMS_all.txt — 5, MANIFEST_ogg.txt — 5)
+    OK: добавлено файлов 5 (sounds); строк манифестов добавлено 10, обновлено 0; манифесты: SHA256SUMS_all.txt, SHA256SUMS_wave22.txt, SHA256SUMS.txt, MANIFEST_ogg.txt
+   файлов: 373 (канон шины — 373); файлы совпадают с каноном: True; манифесты побайтово равны канону: True
+── tools/sound_check.py на банке в раскладке канона шины
+   exit: 0
+   MANIFEST_ogg.txt:    записей 373, совпало 373, расхождений 0, отсутствует 0
+   SHA256SUMS_wave22.txt: записей 4, совпало 4, расхождений 0, отсутствует 0
+   
+   все файлы учтены хотя бы в одном манифесте
+   побайтовых дублей нет
+   
+   ИТОГ: все проверки пройдены
+
+── Негативный тест: в банке уже есть sounds/hive/hunt_pulse_01.ogg (1 байт)
+   --dry-run: exit 1
+   файлов в оверлее: 5
+   ПРОВАЛ — ничего не записано:
+     x sounds/hive/hunt_pulse_01.ogg: файл уже есть в банке (оверлей наложен или банк меняли)
+   запись: exit 1
+   файлов в оверлее: 5
+   ПРОВАЛ — ничего не записано:
+     x sounds/hive/hunt_pulse_01.ogg: файл уже есть в банке (оверлей наложен или банк меняли)
+   файл, число файлов и манифесты не тронуты: да
+
+── Негативный тест: повторный запуск на наложенном банке (не идемпотентен)
+   exit: 1
+     x sounds/flesh/flesh_block_step_04.ogg: файл уже есть в банке (оверлей наложен или банк меняли)
+     x sounds/hive/hunt_pulse_01.ogg: файл уже есть в банке (оверлей наложен или банк меняли)
+     x sounds/hive/hunt_pulse_02.ogg: файл уже есть в банке (оверлей наложен или банк меняли)
+   манифесты и файлы не тронуты: да

@@ -1,0 +1,11 @@
+# Воспроизводимость: сборка 5 файлов Пакета 7 заново (/tmp/work/p7_repro/sounds) и сравнение sha256
+# с .work/p7/sounds (сборка поставки), с package_patch/ поставки, с собранным пакетом и с каноном шины
+# 03-sound/sounds (после оверлея Пакета 7).
+файлов: 5 vs 5; отличаются от сборки поставки: 0; отличаются от патча поставки: 0; отличаются от пакета: 0; отличаются от канона шины: 0
+сумма байт: 158337
+
+c258db8a32780ff79503c116d66da97a5a8b314fd1694f5f6697efc9b68d791b  block/hive_block_break_04_wet.ogg
+2bb17dad7ceae81920757a66b3db16317bc946895c5553f0f3964c93c74253b3  block/hive_block_place_04_crunch.ogg
+7e03c606f6803c08c34e3eac7a7e4c2abe25d812b56a16227efa90a0263a7822  flesh/flesh_block_step_04.ogg
+29578ab097b0e93f3cba1ad8951a0169370309daba57637b05785256f920ab1a  hive/hunt_pulse_01.ogg
+027d70c05e88ba73e22eb442e68907c945126051a05ee3f26f0d5ab59b69360c  hive/hunt_pulse_02.ogg
