@@ -32,22 +32,19 @@ def surface_flesh(point, variant):
     t-=.07*max(0,math.sin(21*x+11*y-13*z+phase))**12
     return tuple(int(max(0,min(255,c))) for c in F.ramp_color('flesh',t))
 
-def signal(part, x, y, f, variant):
+def signal_pattern(part, x, y, f, variant):
     # Непрерывная асимметричная жила с ответвлениями; обе стороны конечностей обрабатываются независимо.
     # Каждая конечность имеет самостоятельные центры, направление, фазу и масштаб.
     if part=='head':
-        # Непрерывная рана оборачивает настоящий угол головы через соседние грани.
-        # x/y/z — нормализованные координаты поверхности, как в geo_render.cube_corners.
         px,py,pz=surface_point(f,x,y)
-        cx=1 if variant=='a' else 0
+        def patch(cx,cy,cz,rx,ry,rz):
+            d=math.sqrt(((px-cx)/rx)**2+((py-cy)/ry)**2+((pz-cz)/rz)**2)
+            return max(0,min(1,(1.13-d+.045*math.sin(px*15+py*19+pz*11))/.30))
         if variant=='a':
-            radius=math.sqrt(((px-cx)/.50)**2+((py-1)/.48)**2+(pz/.52)**2)
-        else:
-            # B: более вертикальная вытянутая рана с отдельным нижним ответвлением.
-            radius=math.sqrt(((px-cx)/.40)**2+((py-.55)/.72)**2+(pz/.48)**2)
-        # Сплошное ядро в углу, затем широкая неровная кайма.
-        rag=.07*math.sin(px*23+py*13+pz*17)
-        return max(0,min(1,(1.30-radius+rag)/.34))
+            # Иссохший панцирь: затылок/макушка и отдельный небольшой рубец на виске.
+            return max(patch(.83,.96,.83,.40,.32,.45),patch(.96,.66,.08,.21,.23,.24))
+        # Сифон: рана на нижней стороне щеки/шеи, а не зеркальная копия панциря.
+        return max(patch(.04,.28,.10,.30,.36,.32),patch(.32,.18,.02,.23,.19,.20))
     px,py,pz=surface_point(f,x,y)
     # Одни и те же 3D-координаты на всех гранях — рана и вены переходят через рёбра.
     u=1-px; v=1-py
@@ -67,15 +64,25 @@ def signal(part, x, y, f, variant):
         vein=max(0,1-abs(u-path)/.13)*max(0,1-abs(v-b)/.55)*max(0,1-pz/.62)
         return min(1,node1*.95+node2*.75+vein*.50)
     if variant=='a':
-        center=.17+.43*v+.065*math.sin(v*13+pz*.3)
-        main=max(0,1-abs(u-center)/.26)
-        branch=max(0,1-abs(u-(.83-.56*v+.05*math.sin(v*17)))/.10)
-        return min(1,main*.93+branch*.45)
-    p1=math.hypot((u-.68)*1.15,(v-.24)*1.5)
-    p2=math.hypot((u-.28)*1.5,(v-.69)*2.0)
-    nodes=max(max(0,1-p1/.42), max(0,1-p2/.31))
-    seam=max(0,1-abs(u-(.53+.12*math.sin(v*8)))/.10)*.55
-    return min(1,nodes*.92+seam)
+        d=math.hypot((u-.34)*1.1,(v-.47)*1.1)
+        center=max(0,1-d/.55)
+        scar=max(0,1-abs(u-(.18+.35*v))/.18)*max(0,1-abs(v-.45)/.55)
+        return min(1,center*.90+scar*.34)
+    d=math.hypot((u-.64)*1.25,(v-.39)*1.25)
+    return min(1,max(0,1-d/.50)*1.1 + max(0,1-abs(u-(.65-.16*v))/.12)*.20)
+
+def signal(part, u, v, face, variant):
+    """Базовая ретекстура, включая переход к основаниям выбранных 3D-органов."""
+    original=signal_pattern(part,u,v,face,variant)
+    x,y,z=surface_point(face,u,v)
+    anchors = ({'body':[(.40,.55,0,.29,.27,.28)],
+                'leftArm':[(.48,.77,0,.32,.21,.26)],
+                'rightArm':[(.44,.31,0,.30,.22,.26)]} if variant=='a'
+               else {'body':[(.69,.58,0,.28,.23,.28),(.48,.50,1,.32,.32,.28)]})
+    for cx,cy,cz,rx,ry,rz in anchors.get(part,[]):
+        d=math.sqrt(((x-cx)/rx)**2+((y-cy)/ry)**2+((z-cz)/rz)**2)
+        original=max(original,max(0,min(1,(1.10-d)/.35)))
+    return original
 
 def flesh(u,v,seed):
     t=.41+.14*math.sin(u*11+v*2+seed)+.08*math.sin(v*19+math.sin(u*7))+.07*F.fbm(u*7,v*7,seed)
@@ -83,22 +90,17 @@ def flesh(u,v,seed):
     return tuple(int(max(0,min(255,c))) for c in F.ramp_color('flesh',t))
 
 def injured_face(rgb,u,v,var,layer):
-    """Кадавр: разные 2D-раны и контуры лица, без объёмных глаз/рта."""
+    """Разные рваные рубцы на родной 2D-текстуре; без объёмных черт лица."""
     if var=='a':
-        # Разорванный рубец с высохшим потемневшим глазом и короткой трещиной.
-        socket=((u-.22)/.145)**2+((v-(.35+.12*(u-.22)))/.095)**2
-        if socket<1: return (37,26,23) if socket<.7 else (102,53,43)
-        jaw=.73+.095*(u-.4)+.016*math.sin(u*23)
-        if .18<u<.65 and abs(v-jaw)<.037:
-            return (166,144,116) if int(u*22)%3==0 else (53,27,23)
-        if .16<u<.38 and .4<v<.69 and abs(u-(.19+.36*(v-.4)))<.023: return (72,29,27)
+        # Сухая диагональная трещина височной кромки; глаза остаются ванильными.
+        if .10<u<.32 and .40<v<.78 and abs(u-(.16+.25*(v-.40)))<.020:
+            return (77,42,32)
     else:
-        # У сифона преимущественно нижняя правая часть: вертикальный надрыв и кривой рот.
-        if .39<v<.84 and abs(u-(.78-.22*(v-.4)+.025*math.sin(v*20)))<.055: return (45,23,22)
-        jaw=.78-.20*(u-.55)+.025*math.sin(u*14)
-        if .43<u<.89 and abs(v-jaw)<.052:
-            return (154,130,107) if int(u*24)%4==0 else (54,24,22)
-        if .51<u<.86 and .48<v<.76 and abs(v-(.52+.28*(u-.52)))<.026: return (104,43,35)
+        # Нижнечелюстная рана сифона: сломанная диагональная кромка, не рот-смайл.
+        if .68<u<.94 and .60<v<.90 and abs(v-(.78-.34*(u-.68)))<.027:
+            return (56,25,23)
+        if .73<u<.92 and .68<v<.82 and abs(u-(.83+.14*(v-.7)))<.020:
+            return (104,49,39)
     return rgb
 
 def build_animations(var, bones):
@@ -124,7 +126,7 @@ def build_animations(var, bones):
                 'rightArm':{'rotation':[2*a,0,1*a]},'leftArm':{'rotation':[-2*a,0,-a]}}
         if var=='b':
           out['vent_sac_root']={'scale':[1+.025*a,1+.025*a,1+.04*a]}
-          for j in range(8): out[f'vent_sac_lobe_{j:02}']={'position':[0,0,.12*a]}
+          for j in range(4): out[f'vent_sac_lobe_{j:02}']={'position':[0,0,.12*a]}
         return out
     def walk(p):
         a=math.sin(2*math.pi*p);bob=(1-math.cos(4*math.pi*p))*.22
@@ -150,7 +152,7 @@ def build_animations(var, bones):
         out={'body':{'rotation':[breath,0,0]},'head':{'rotation':[-breath*.5,0,0]},
              'leftArm':{'rotation':[breath*.55,0,-2]},'rightArm':{'rotation':[breath*.4,0,2]},
              'vent_sac_root':{'scale':[1+pressure*.5,1+pressure*.5,1+pressure]}}
-        for j in range(8): out[f'vent_sac_lobe_{j:02}']={'position':[0,0,pressure*2]}
+        for j in range(4): out[f'vent_sac_lobe_{j:02}']={'position':[0,0,pressure*2]}
         return out
     def hurt(p):
         x=interp(p,[(0,0),(.25,16),(.55,-7),(1,0)])
@@ -192,44 +194,34 @@ def make(var):
     # Ванильная husk.png не содержит второго скин-слоя: используем один слой инфекции на 0.25.
     decal={'origin':c['origin'][:],'size':c['size'][:],'inflate':round(0.25 + bi*0.001, 3)};b['cubes'].append(decal)
     parts.append((decal,'decal',None,b['name']))
- # А: огрубевшая плоть и асимметричный панцирь; B: дыхательный резервуар.
+ # Органический объём добавляется только на уже заражённых участках.
  if var=='a':
-    # Разные по форме полосы панциря на груди и спине, края прирощены к телу.
-    for i in range(11):
-      x=-3.15+i*.55;y=13.4+(i%3)*.06;z=-2.5-i*.018
-      parts.append(addbone(bones,f'armour_chest_{i:02}','body',[round(x,3),round(y,3),round(z,3)],[.7,7.8-(i%4)*.4,.78],'flesh',[0,0,(i%3-1)*3]))
-    for i in range(9):
-      x=-3+i*.67;y=14+(i%3)*.12;z=1.78+i*.02
-      parts.append(addbone(bones,f'armour_back_{i:02}','body',[round(x,3),round(y,3),round(z,3)],[.85,6.8+(i%2)*.5,1.0],'flesh',[0,0,(i%3-1)*3]))
-    for i in range(8):
-      parts.append(addbone(bones,f'left_shoulder_plate_{i:02}','leftArm',[4.05+(i%4)*.85+i*.013,20.1+(i//4)*1.45+i*.017,-2.85-i*.023],[1.0,1.65,1.05],'flesh',[0,0,(i%2-1)*5]))
-    for i in range(5):
-      parts.append(addbone(bones,f'right_forearm_plate_{i:02}','rightArm',[-7.75+i*.66,13.5+(i%2)*.08,-2.58-i*.018],[.77,4.4-(i%3)*.4,.92],'flesh',[0,0,(i%3-1)*3]))
-    for i in range(5):
-      parts.append(addbone(bones,f'leg_scar_knob_{i:02}','rightLeg',[-3.8+i*.68,4.2+i*.6,-2.57-i*.015],[.8,1.25,.8],'flesh',[0,0,3]))
-    for i in range(3):
-      parts.append(addbone(bones,'synapse_'+str(i),'body',[-1.85+i*1.2,16.0+i*2,-2.85-i*.02],[.52,.52,.62],'cyan'))
-    parts.append(addbone(bones,'temple_growth_root','head',[3.68,28.9,-3.3],[1.05,1.7,1.65],'flesh'))
-    parts.append(addbone(bones,'temple_growth_lobe_1','head',[4.10,29.4,-2.98],[.68,1.1,1.1],'flesh',[0,0,6]))
-    parts.append(addbone(bones,'temple_growth_lobe_2','head',[3.98,30.3,-2.6],[.58,.62,.68],'flesh',[0,0,-4]))
+    # Плотная грудная струп-пластина смягчает удар; сшита с основной плотью.
+    parts.append(addbone(bones,'chest_callus_core','body',[-2.8,17.0,-2.85],[4.0,3.25,1.05],'flesh'))
+    parts.append(addbone(bones,'chest_callus_lobe_a','body',[-2.58,17.25,-3.35],[1.85,2.1,1.0],'flesh',[0,0,3]))
+    parts.append(addbone(bones,'chest_callus_lobe_b','body',[-.98,18.03,-3.23],[1.84,1.8,.92],'flesh',[0,0,-4]))
+    parts.append(addbone(bones,'chest_callus_lobe_c','body',[-2.22,19.5,-3.02],[2.15,1.0,.8],'flesh'))
+    # Утолщение одного плеча и противоположного предплечья — приспособление бойца.
+    parts.append(addbone(bones,'shoulder_callus_core','leftArm',[4.38,20.08,-2.65],[3.1,2.25,1.02],'flesh'))
+    parts.append(addbone(bones,'shoulder_callus_lobe','leftArm',[4.88,20.52,-3.04],[1.75,1.4,.88],'flesh',[0,0,-3]))
+    parts.append(addbone(bones,'forearm_callus_core','rightArm',[-7.65,14.2,-2.62],[2.85,3.0,.96],'flesh'))
+    parts.append(addbone(bones,'forearm_callus_lobe','rightArm',[-7.28,14.58,-3.02],[1.7,1.9,.86],'flesh',[0,0,3]))
+    # Узлы только циан и только на поражённой ткани.
+    for i,(x,y,z) in enumerate([(-2.20,18.0,-3.58),(-.48,18.7,-3.43)]):
+      parts.append(addbone(bones,'synapse_'+str(i),'body',[x,y,z],[.5,.5,.45],'cyan'))
  else:
-    # Асимметричный мешок дыхательных тканей на СПИНЕ, соединён с грудью сухожилиями.
-    parts.append(addbone(bones,'vent_sac_root','body',[-2.25,14.1,1.80],[4.3,7.8,2.15],'flesh'))
-    for i in range(8):
-      parts.append(addbone(bones,f'vent_sac_lobe_{i:02}','body',[-2.12+i*.51,14.8+(i%3)*.55,3.65+i*.015],[.67,5.3-(i%3)*.45,.83],'flesh',[0,0,(i%3-1)*3]))
-    for i in range(8):
-      parts.append(addbone(bones,f'thorax_membrane_{i:02}','body',[-2.8+i*.7,16.0+(i%3)*.12,-2.58-i*.02],[.9,4.9-(i%2)*.6,.84],'flesh',[0,0,(i%3-1)*4]))
-    for i in range(7):
-      parts.append(addbone(bones,f'breathing_rib_{i:02}','body',[-2.62+i*.78,19.1+(i%2)*.18,-3.22-i*.013],[.54,1.35,.82],'bone',[0,0,(i%3-1)*4]))
-    for i in range(5):
-      parts.append(addbone(bones,f'left_forearm_tendon_{i:02}','leftArm',[4.2+i*.65,14+i*.33,-2.65-i*.017],[.73,3.4-(i%2)*.35,.85],'flesh',[0,0,3]))
-    for i in range(4):
-      parts.append(addbone(bones,f'spore_node_{i:02}','body',[-1.7+i*1.05,20.2+(i%2)*.15,3.85+i*.02],[.67,.8,.7],'flesh'))
-    for i in range(3):
-      parts.append(addbone(bones,'synapse_'+str(i),'body',[-2.25+i*.95,18.05+(i%2)*1.3,-3.04-i*.03],[.52,.52,.62],'cyan'))
-    parts.append(addbone(bones,'temple_growth_root','head',[-4.64,28.65,-2.75],[1.02,2.15,1.50],'flesh'))
-    parts.append(addbone(bones,'temple_growth_lobe_1','head',[-4.95,28.95,-2.55],[.68,1.18,.84],'flesh',[0,0,-5]))
-    parts.append(addbone(bones,'temple_growth_lobe_2','head',[-4.76,30.05,-2.15],[.56,.82,.62],'flesh',[0,0,7]))
+    # Резервуар на спине сифонит споровую взвесь; широкие доли, не вертикальные палки.
+    parts.append(addbone(bones,'vent_sac_root','body',[-2.45,15.0,1.76],[4.65,6.0,2.0],'flesh'))
+    lobes=[(-2.20,15.35,3.45,2.3,2.9,1.05),(-.18,15.62,3.50,2.0,2.75,1.08),
+           (-1.96,18.03,3.56,2.25,2.4,1.10),(.02,18.12,3.60,1.85,2.15,1.12)]
+    for i,(x,y,z,w,h,d) in enumerate(lobes):
+      parts.append(addbone(bones,f'vent_sac_lobe_{i:02}','body',[x,y,z],[w,h,d],'flesh',[0,0,(i%3-1)*3]))
+    # Подпитывающий грудной узел — небольшая масса с двумя округлёнными долями.
+    parts.append(addbone(bones,'thorax_organ_core','body',[.12,17.3,-2.82],[2.75,3.2,1.1],'flesh'))
+    parts.append(addbone(bones,'thorax_organ_lobe_a','body',[.28,17.58,-3.28],[1.42,1.75,.94],'flesh',[0,0,4]))
+    parts.append(addbone(bones,'thorax_organ_lobe_b','body',[1.54,18.52,-3.18],[1.05,1.3,.84],'flesh',[0,0,-3]))
+    for i,(x,y,z) in enumerate([(1.2,18.1,-3.55),(-1.4,18.0,4.40)]):
+      parts.append(addbone(bones,'synapse_'+str(i),'body',[x,y,z],[.48,.48,.42],'cyan'))
  # Общий корень даёт единое ванильное опрокидывание всех конечностей при смерти.
  bones.append({'name':'death_root','pivot':[0,16,0]})
  for b in bones:
@@ -252,7 +244,9 @@ def make(var):
         point=surface_point(f,u,v)
         if mat in ('base','cloth'):
           su,sv,sw,sh=src[f]; image=vanilla if mat=='base' else garment
-          source_u=(1-u) if part in ('leftArm','leftLeg') else u
+          mirror_limb=part in ('leftArm','leftLeg')
+          mirror_side=f in ('east','west')
+          source_u=(1-u) if mirror_limb != mirror_side else u
           px=image.getpixel((min(63,int(su+source_u*sw)),min(63,int(sv+v*sh))))
           if px[3]==0:
             if mat=='base' and mask>=.44: px=(*surface_flesh(point,var),255)
@@ -285,7 +279,7 @@ def make(var):
         elif mat=='sinew': rgb=flesh(u,v,i%13)
         else:
           q=math.sin(v*22+u*5)*6+rng.randrange(-7,8);rgb=(int(69+q),int(99+q),int(102+q))
-        if part=='head' and f=='north' and mat in ('base','cloth','decal'):
+        if part=='head' and f=='north' and mask>.12 and mat in ('base','cloth','decal'):
           rgb=injured_face(rgb,u,v,var,mat)
         tex.putpixel((x0+ix,y0+iy),(*rgb,255))
         if mat=='cyan' and f=='north': glow.putpixel((x0+ix,y0+iy),(0,255,255,255))
@@ -351,11 +345,11 @@ manifest=[make('a'),make('b')]
 (P/'viewer/models.json').write_text(json.dumps({'models':manifest},indent=2)+'\n')
 # Превью остаётся автономным; общий вьюер взят из проекта и использует собственный кеш-ключ.
 for n in ('three.module.js','OrbitControls.js','entity.js'): shutil.copy2(R/'04-artist/viewer'/n,P/'viewer'/n)
-h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ КАДАВР — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два кадавра · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=husk-r2"')
+h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ КАДАВР — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два кадавра · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=husk-r3"')
 (P/'viewer/index.html').write_text(h)
 js=P/'viewer/entity.js';s=js.read_text().replace('0xff5c39','0x00ffff').replace("'#ff5c39'","'#00ffff'")
 s=s.replace('o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length ? \'\' : \' (статика)\'}`;', 'o.textContent = (m.name.endsWith(\'_a\') ? \'A — Иссохший крушитель\' : m.name.endsWith(\'_b\') ? \'B — Трупный сифон\' : \'—\') + ` · ${m.cubes} кубов`;')
 s=s.replace('const u0 = uv.getX(idx), v0 = uv.getY(idx);', 'const u0 = fi < 2 ? 1 - uv.getX(idx) : uv.getX(idx), v0 = uv.getY(idx);')
-s=s.replace('${name}.animation.json`','${name}.animation.json?v=husk-r2`')
-s=s.replace('${name}.geo.json`','${name}.geo.json?v=husk-r2`').replace('${name}.png`','${name}.png?v=husk-r2`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=husk-r2`').replace("fetch('./models.json')","fetch('./models.json?v=husk-r2')")
+s=s.replace('${name}.animation.json`','${name}.animation.json?v=husk-r3`')
+s=s.replace('${name}.geo.json`','${name}.geo.json?v=husk-r3`').replace('${name}.png`','${name}.png?v=husk-r3`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=husk-r3`').replace("fetch('./models.json')","fetch('./models.json?v=husk-r3')")
 js.write_text(s)

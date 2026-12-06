@@ -63,8 +63,7 @@ for variant in 'ab':
             matched+=1
             assert max(abs(c[i]-d[i]) for i in range(3))<=3, ('разрыв цвета',variant,part_name,a,b,c,d)
       if part_name=='head': assert matched>=15, 'слишком мало покрытых стыков головы'
-    assert all(n in byname for n in ('temple_growth_root','temple_growth_lobe_1','temple_growth_lobe_2'))
-    assert all(byname[n]['parent']=='head' for n in ('temple_growth_root','temple_growth_lobe_1','temple_growth_lobe_2'))
+    assert not any(b.get('parent')=='head' and b.get('cubes') for b in bones), '3D-черты или непредусмотренный нарост на лице'
     # Ваниль использует legacy-текстуру: левые конечности берут зеркальные UV правых.
     # Базовые грани у всех четырёх конечностей должны быть полностью непрозрачными.
     vanilla=Image.open(p/'reference/husk.png').convert('RGBA')
@@ -81,10 +80,30 @@ for variant in 'ab':
           for i in range(w):
             got=atlas.getpixel((x+i,y+j));assert got[3]==255,('прозрачная базовая конечность',variant,limb,face,i,j)
             u=(i+.5)/w;v=(j+.5)/h
-            if mirrored: u=1-u
+            if mirrored != (face in ('east','west')): u=1-u
             expected=vanilla.getpixel((int(sx+u*sw),int(sy+v*sh)))
             if expected[3]==255 and got==expected: intact+=1
       assert intact>=20,('нет узнаваемых ванильных пикселей',variant,limb,intact)
+    # Проверка боковых граней по НЕЗАВИСИМЫМ ванильным координатам головы.
+    # Для пер-гранной развёртки `geo_render` картинки сторон надо развернуть по U.
+    head=byname['head']['cubes'][0]
+    for face,sx in (('east',0),('west',16)):
+      x,y=head['uv'][face]['uv'];w,h=head['uv'][face]['uv_size'];flip=direct=0
+      for j in range(h):
+        for i in range(w):
+          u=(i+.5)/w;v=(j+.5)/h;got=atlas.getpixel((x+i,y+j))
+          flip+=got==vanilla.getpixel((sx+int((1-u)*8),8+int(v*8)))
+          direct+=got==vanilla.getpixel((sx+int(u*8),8+int(v*8)))
+      assert flip>direct+40, ('неверная ориентация ванильной головы',variant,face,flip,direct)
+    # Объёмные органы располагаются над заражённым 2D-слоем, а не над здоровой кожей.
+    anchors=(('chest_callus_core','north'),('shoulder_callus_core','north'),('forearm_callus_core','north')) if variant=='a' else (('thorax_organ_core','north'),('vent_sac_root','south'))
+    for organ,face in anchors:
+      bone=byname[organ];c=bone['cubes'][0]; parent=byname[bone['parent']];base=parent['cubes'][0]
+      px=(c['origin'][0]+c['size'][0]/2-base['origin'][0])/base['size'][0]
+      py=(c['origin'][1]+c['size'][1]/2-base['origin'][1])/base['size'][1]
+      u=1-px if face=='north' else px;v=1-py;uv=parent['cubes'][1]['uv'][face]
+      x,y=uv['uv'];w,h=uv['uv_size'];sample=atlas.getpixel((x+max(0,min(w-1,int(u*w))),y+max(0,min(h-1,int(v*h)))))
+      assert sample[3]==255, ('орган висит над здоровой основой',variant,organ)
     patterns=[]
     for limb in ('rightArm','leftArm','rightLeg','leftLeg'):
         cubes=byname[limb]['cubes']; assert .25<=cubes[1]['inflate']<=.255
@@ -129,4 +148,4 @@ for variant in 'ab':
     with tempfile.NamedTemporaryFile(mode='w',suffix='.json') as f:
         json.dump(geo,f);f.flush();r=subprocess.run([sys.executable,str(root/'02-reviewer/tools/geo_pairs_d5.py'),f.name],capture_output=True,text=True)
         assert r.returncode==0,r.stdout[-1000:]
-    print(name, 'UV, цвет, лицо/слои, стыки всех 6 частей, окрашенная основа, опухоль, непрозрачные ванильные конечности с mirrored UV, разные конечности, клипы и контакт смерти с полом, D5 без прозрачных оболочек: OK')
+    print(name, 'UV, цвет, лицо/слои, стыки всех 6 частей, боковые UV головы, основания органов, окрашенная основа, плоское лицо, непрозрачные ванильные конечности с mirrored UV, разные конечности, клипы и контакт смерти с полом, D5 без прозрачных оболочек: OK')
