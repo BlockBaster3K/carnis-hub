@@ -1,0 +1,109 @@
+Гейт Г5: слышимый уровень событий на банке /tmp/work/p5/src/main/resources/assets/carnis
+калибровка: ../4110_p2/reports/calibration_after/heard_events.tsv
+прежний банк: /tmp/work/p4/src/main/resources/assets/carnis
+допуск: ±3.0 дБ от цели роли; событий в калибровке: 213 (в игре 137)
+столбцы: Δметр — средняя метрика файлов события к банку Пакета 2; Δгромк — громкость sounds.json × множитель кода;
+        Δрасст — дальность attenuation_distance; П4 — отклонение на прежнем банке; запас — сколько осталось до допуска.
+
+событие                                сит.    метр   R   ф |   Δметр  Δгромк  Δрасст |      П2      П4   стало |   запас
+item.inoculator.fire                   FRONT4  imp   12   1 |   -1.37   +2.49   -1.14 |   +0.00   -1.37   -0.01 |   +2.99
+entity.dart.hit                        FRONT4  imp   10   1 |   +2.19   +0.00   -2.18 |   -0.00   +2.19   +0.02 |   +2.98
+item.purifier.ignite                   FEET    imp   10   1 |   -0.22   +0.00   -0.61 |   +0.01   -0.21   -0.82 |   +2.18
+item.purifier.loop                     FEET    rms   10   1 |   +0.69   +0.00   -0.61 |   -0.00   +0.69   +0.08 |   +2.92
+flamethrower_fire                      — цели нет (роль «unused»), уровень не проверяется
+amalgam_smash                          FRONT4  imp   28   2 |   -0.62   +0.00   +1.28 |   +0.00   -0.62   +0.65 |   +2.35
+organic_creak                          FRONT4  rms   12   3 |   +0.44   +0.00   -1.14 |   -0.00   +0.11   -0.70 |   +2.30
+amalgam_roar                           FRONT4  imp   32   2 |   -0.53   +0.00   +1.47 |   -0.00   -0.53   +0.94 |   +2.06
+heartbeat_loop                         NONPOS  imp   16   3 |   -0.52   +0.00   +0.00 |   -0.22   -0.83   -0.74 |   +2.26
+amalgam_step                           FRONT4  imp   20   2 |   +1.40   -2.00   +0.62 |   +0.00   +1.40   +0.02 |   +2.98
+phantom_creeper                        BEHIND  lufs  16   1 |   -0.07   +0.00   +0.00 |   +0.01   -0.06   -0.06 |   +2.94
+phantom_footsteps                      BEHIND  lufs  16   1 |   -0.08   +0.00   +0.00 |   +0.00   -0.08   -0.08 |   +2.92
+pulsing_heart_beat                     FRONT4  imp   12   1 |   +0.15   +0.00   -1.14 |   -0.01   +0.14   -1.00 |   +2.00
+synapse_shock                          FRONT4  imp   12   1 |   -2.03   +3.19   -1.14 |   -0.00   -2.03   +0.01 |   +2.99
+synapse_rupture                        FRONT4  imp   12   1 |   -0.95   +2.09   -1.14 |   -0.00   -0.95   +0.01 |   +2.99
+digestor_churn                         FRONT4  rms   12   2 |   -0.64   +1.80   -1.14 |   +0.01   -0.65   +0.03 |   +2.97
+flesh_block_step                       FEET    imp    8   3 |   -1.09   +0.00   -1.04 |   -0.05   -1.14   -2.18 |   +0.82
+hive.spread                            FRONT4  rms   16   3 |   +0.14   +0.00   +0.00 |   +0.00   +0.14   +0.14 |   +2.86
+combat.flesh_hit                       MELEE   imp   12   3 |   -1.22   +1.01   -0.57 |   -0.50   -1.72   -1.28 |   +1.72
+combat.flesh_hit_deep                  MELEE   imp   16   3 |   -1.93   +2.15   +0.00 |   -2.97   -4.90   -2.75 |   +0.25
+combat.dismember                       MELEE   imp   16   5 |   +0.37   +0.00   +0.00 |   -2.06   -1.69   -1.69 |   +1.31
+combat.armor_deflect                   MELEE   imp   12   5 |   -1.76   +0.32   -0.57 |   -0.48   -2.24   -2.48 |   +0.52
+combat.block_stab                      MELEE   imp   12   3 |   -1.28   +1.86   -0.57 |   +0.00   -1.28   +0.00 |   +3.00
+creeper_rupture                        FRONT4  imp   24   2 |   -1.52   +0.00   +1.01 |   -0.00   -1.20   -0.51 |   +2.49
+amalgamation_fuse                      FRONT4  imp   24   1 |   +0.33   -1.33   +1.01 |   +0.00   +0.33   +0.01 |   +2.99
+bone_deflect                           MELEE   imp   12   3 |   -1.26   +1.83   -0.57 |   +0.01   -1.27   -0.00 |   +3.00
+acid_splash                            FRONT4  imp   12   4 |   -1.78   +2.94   -1.14 |   -0.00   -1.14   +0.01 |   +2.99
+pustule_burst                          FRONT4  imp   16   3 |   -2.58   +2.59   +0.00 |   +0.00   -2.46   +0.01 |   +2.99
+flesh_amalgam_hurt                     FRONT4  imp   24   1 |   -0.37   +0.00   +1.01 |   -0.01   -0.38   +0.62 |   +2.38
+flesh_amalgam_death                    FRONT4  imp   28   1 |   +0.31   -1.60   +1.28 |   +0.01   +0.32   +0.00 |   +3.00
+hive.spawn_creeper_sac                 FRONT4  imp   16   3 |   +0.14   +0.00   +0.00 |   +0.00   +0.14   +0.14 |   +2.86
+hive.spawn_creeper_crawl               FRONT4  imp   16   2 |   -2.72   +2.71   +0.00 |   +0.00   -2.72   -0.01 |   +2.99
+hive.spawn_creeper_detonate            FRONT4  imp   32   2 |   -2.67   +1.47   +1.47 |   -3.00   -5.67   -2.73 |   +0.27
+hive.amalgam_shuffle                   FRONT4  imp   16   3 |   -0.23   +0.00   +0.00 |   +0.00   -0.23   -0.23 |   +2.77
+hive.amalgam_breath                    FRONT4  imp   20   3 |   +1.56   -2.16   +0.62 |   +0.00   +1.56   +0.02 |   +2.98
+hive.amalgam_slam                      FRONT4  imp   32   2 |   -1.34   +0.00   +1.47 |   +0.00   -1.34   +0.13 |   +2.87
+hive.block_place                       BLOCK   imp   10   3 |   -1.69   +2.38   -0.69 |   -2.02   -3.71   -2.02 |   +0.98
+hive.block_break                       BLOCK   imp   16   3 |   +0.43   +0.00   +0.00 |   -2.96   -2.53   -2.53 |   +0.47
+hive.detail_flow                       FEET    rms   16   2 |   +1.54   -1.54   +0.00 |   +0.91   +2.45   +0.91 |   +2.09
+hive.detail_membrane                   FEET    rms   16   3 |   +3.04   -3.06   +0.00 |   -0.00   +2.99   -0.01 |   +2.99
+hive.detail_bubbles                    FEET    rms   16   3 |   +2.12   -2.12   +0.00 |   +0.74   +2.79   +0.74 |   +2.26
+hive.detail_creak                      FEET    rms   16   3 |   +2.92   -2.91   +0.00 |   +0.77   +3.69   +0.78 |   +2.22
+hive.detail_scuttle                    FEET    rms   16   3 |   +1.42   -1.41   +0.00 |   +0.69   +2.40   +0.70 |   +2.30
+hive.spawn_alert                       FRONT4  imp   24   4 |   +0.35   -1.35   +1.01 |   -0.00   +0.35   -0.00 |   +3.00
+hive.spawn_attack                      FRONT4  imp   20   4 |   -3.99   +3.36   +0.62 |   -0.48   -4.47   -0.49 |   +2.51
+hive.spawn_idle                        FRONT4  imp   16   4 |   +0.36   +0.00   +0.00 |   -0.00   +0.36   +0.36 |   +2.64
+hive.spawn_hurt                        FRONT4  imp   16   4 |   +0.11   +0.00   +0.00 |   -0.52   -0.41   -0.41 |   +2.59
+hive.spawn_hurt_critical               FRONT4  rms   24   4 |   -2.68   +1.67   +1.01 |   +0.01   -2.67   +0.01 |   +2.99
+hive.spawn_death                       FRONT4  imp   24   4 |   -0.88   +0.00   +1.01 |   -0.01   -0.89   +0.12 |   +2.88
+hive.spawn_skeleton_whip               FRONT4  imp   16   3 |   -0.20   +0.00   +0.00 |   +0.00   -0.20   -0.20 |   +2.80
+hive.spawn_skeleton_blade              FRONT4  imp   16   3 |   -2.34   +2.33   +0.00 |   +0.00   -2.34   -0.00 |   +3.00
+hive.spawn_skeleton_bonecrack          FRONT4  imp   16   2 |   +0.99   +0.00   +0.00 |   +0.00   +0.99   +0.99 |   +2.01
+hive.alarm                             FRONT4  imp   32   2 |   +2.90   -4.34   +1.47 |   +0.01   +2.84   +0.04 |   +2.96
+hive.ambient                           NONPOS  rms   16   3 |   +4.64   -4.64   +0.00 |   +0.00   +4.64   -0.00 |   +3.00
+hive.ambient_close                     NONPOS  rms   16   2 |   +4.06   -4.07   +0.00 |   -2.74   +1.32   -2.75 |   +0.25
+hive.ambient_tonal_stinger             NONPOS  rms   32   1 |   +0.52   +0.00   +0.00 |   +0.01   +0.53   +0.53 |   +2.47
+hive.eye_screech                       FRONT4  imp   28   2 |   +1.85   -3.16   +1.28 |   +0.01   +1.40   -0.02 |   +2.98
+hive.heartbeat                         NONPOS  imp   16   2 |   +1.81   -1.79   +0.00 |   +0.00   +1.74   +0.02 |   +2.98
+hive.pulse                             NONPOS  rms   24   3 |   +1.64   -1.64   +0.00 |   +0.00   +1.64   +0.01 |   +2.99
+hive.ambient_surface                   NONPOS  rms   16   1 |   +0.23   +0.00   +0.00 |   +0.01   +0.24   +0.24 |   +2.76
+hive.ambient_deep                      NONPOS  rms   16   1 |   +2.22   -2.23   +0.00 |   -0.32   +1.90   -0.34 |   +2.66
+hive.ambient_core                      NONPOS  rms   16   1 |   +0.34   +0.00   +0.00 |   +0.00   +0.34   +0.34 |   +2.66
+hive.ambient_threshold                 NONPOS  rms   16   1 |   +5.35   -5.35   +0.00 |   -0.30   +5.05   -0.30 |   +2.70
+hive.zone_stinger_intensify            NONPOS  rms   32   1 |   +0.15   +0.00   +0.00 |   -0.00   +0.15   +0.15 |   +2.85
+hive.zone_stinger_release              NONPOS  rms   32   1 |   +2.92   -2.91   +0.00 |   +0.04   +2.96   +0.04 |   +2.96
+hive.zone_stinger_deep                 NONPOS  rms   32   1 |   +2.28   -2.28   +0.00 |   +0.00   +2.28   -0.00 |   +3.00
+block.hive_membrane.place              BLOCK   imp   10   1 |   -2.06   +2.75   -0.69 |   -0.01   -2.07   -0.00 |   +3.00
+block.hive_membrane.step               FEET    imp   12   1 |   -0.86   +0.00   -0.33 |   -1.66   -2.52   -2.86 |   +0.14
+block.synapse_node.pulse               FRONT4  rms   12   3 |   +0.44   +0.00   -1.14 |   +0.01   +0.72   -0.69 |   +2.31
+entity.incubation_cyst.rupture         FRONT4  imp   16   1 |   -1.87   +1.86   +0.00 |   +0.01   -1.86   -0.00 |   +3.00
+entity.incubation_cyst.ambient         FRONT4  rms   12   1 |   -0.47   +1.61   -1.14 |   -0.00   -0.47   -0.00 |   +3.00
+entity.sinew_shield.block              MELEE   imp   12   2 |   -2.25   +2.83   -0.57 |   +0.00   -2.36   +0.00 |   +3.00
+item.ossified_scythe.swing             FEET    imp    8   1 |   -0.35   +1.39   -1.04 |   +0.01   -0.34   +0.01 |   +2.99
+item.ossified_scythe.hit               MELEE   imp   10   2 |   +0.37   +0.00   -1.06 |   +0.00   +0.11   -0.69 |   +2.31
+item.bone_scythe.swing                 FEET    imp    8   1 |   -1.15   +2.18   -1.04 |   +0.00   -1.15   -0.00 |   +3.00
+item.bone_scythe.hit                   MELEE   imp   10   2 |   -2.07   +3.13   -1.06 |   -0.00   -2.56   -0.00 |   +3.00
+entity.pustule_grenade.impact          FRONT4  imp   12   2 |   -0.23   +1.37   -1.14 |   +0.00   -0.36   -0.00 |   +3.00
+entity.pustule_grenade.throw           FRONT4  imp   10   1 |   +3.09   +0.00   -2.18 |   -0.26   +2.83   +0.65 |   +2.35
+block.purifier_lamp.ignite             BLOCK   imp   10   1 |   +0.19   +0.00   -0.69 |   +0.00   +0.19   -0.50 |   +2.50
+item.purification_vial.break           FRONT4  imp   16   1 |   -5.40   +3.76   +0.00 |   +0.00   -5.40   -1.64 |   +1.36
+entity.infected_witch.hurt             FRONT4  lufs  16   1 |   +0.05   +0.00   +0.00 |   -0.49   -0.44   -0.44 |   +2.56
+entity.infected_witch.death            FRONT4  lufs  16   1 |   -0.06   +0.00   +0.00 |   -0.27   -0.33   -0.33 |   +2.67
+entity.infected_blaze.attack           FRONT4  lufs  16   1 |   +0.05   +0.00   +0.00 |   +0.61   +0.66   +0.66 |   +2.34
+entity.infected_guardian.hurt          FRONT4  lufs  16   1 |   -0.06   +0.00   +0.00 |   +3.87   +3.81   +3.81 |   -0.81
+entity.infected_guardian.death         FRONT4  lufs  16   1 |   -0.05   +0.00   +0.00 |   +5.00   +4.95   +4.95 |   -1.95
+entity.infected_phantom.ambient        FRONT4  lufs  16   1 |   -0.07   +0.00   +0.00 |   +4.12   +4.05   +4.05 |   -1.05
+entity.infected_wither_skeleton.attack FRONT4  lufs  16   1 |   -0.05   +0.00   +0.00 |   -0.16   -0.21   -0.21 |   +2.79
+entity.infected_evoker.ambient         FRONT4  lufs  16   1 |   -0.05   +0.00   +0.00 |   -2.03   -2.08   -2.08 |   +0.92
+entity.infected_silverfish.hurt        FRONT4  lufs  16   3 |   +0.06   +0.00   +0.00 |   +0.77   +0.85   +0.83 |   +2.17
+entity.infected_endermite.hurt         FRONT4  lufs  16   3 |   +0.05   +0.00   +0.00 |   -0.01   +0.03   +0.04 |   +2.96
+entity.infected_zoglin.attack          FRONT4  lufs  16   1 |   -0.05   +0.00   +0.00 |   -0.35   -0.40   -0.40 |   +2.60
+entity.infected_vex.attack             FRONT4  lufs  16   1 |   +0.06   +0.00   +0.00 |   +0.40   +0.46   +0.46 |   +2.54
+entity.infected_bogged.ambient         FRONT4  lufs  16   1 |   +0.07   +0.00   +0.00 |   +8.58   +8.65   +8.65 |   -5.65
+entity.infected_creaking.attack        FRONT4  lufs  16   1 |   -0.06   +0.00   +0.00 |   -0.57   -0.63   -0.63 |   +2.37
+entity.infected_zombie_villager.hurt   FRONT4  lufs  16   1 |   +0.07   +0.00   +0.00 |   +0.34   +0.41   +0.41 |   +2.59
+
+событий в игре: 137; вне допуска ±3.0 дБ: 0; уровень изменился у 94 событий
+самое большое отклонение: entity.infected_witch.ambient -2.88, phantom_whisper -2.87, block.hive_membrane.step -2.86, combat.flesh_hit_deep -2.75, hive.ambient_close -2.75, hive.spawn_creeper_detonate -2.73
+события без файлов в банке: 0
+
+ИТОГ: Г5 ВЫПОЛНЕН — вне допуска 0

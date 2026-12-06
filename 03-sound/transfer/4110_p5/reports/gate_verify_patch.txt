@@ -1,0 +1,32 @@
+# cmd: python3 /home/user/carnis-hub/03-sound/transfer/4110_p5/scripts/verify_patch.py --ref /tmp/work/p4 --patch /home/user/carnis-hub/03-sound/transfer/4110_p5/package_patch --overlay /home/user/carnis-hub/03-sound/transfer/4110_p5/bank_overlay/overlay.json --new-files /home/user/carnis-hub/03-sound/transfer/4110_p5/diff/new_files.tsv --tree /tmp/work/p5_zip --manifest /home/user/carnis-hub/03-sound/transfer/4110_p5/project-4.11.0-p5.manifest.txt --prev-manifest /home/user/carnis-hub/03-sound/transfer/4110_p4/project-4.11.0-p4.manifest.txt --report /home/user/carnis-hub/03-sound/transfer/4110_p5/reports/verify_patch.txt
+# cwd: /home/user/carnis-hub
+# date: 2026-12-06T01:33:15Z
+A. Состав патча
+  ok   файлов в патче 71: sounds.json и 70 .ogg в sounds/ (ожидалось 1 + 70; Java не трогалась)
+  ok   все 70 файлов .ogg — новые (в эталоне их нет)
+  ok   набор новых файлов совпадает с overlay.json и diff/new_files.tsv (70)
+  ok   sounds.json патча отличается от эталона
+B. sounds.json
+  ok   событий 213, порядок и subtitle те же, что в эталоне
+  ok   записей 644, файлов 346 (эталон 276 + новых 70)
+  ok   каждый файл, на который ссылается sounds.json, есть в эталоне или в патче
+  ok   у каждой записи ключи идут в порядке name, volume, pitch, stream, weight, attenuation_distance (отсутствующие у записи пропускаются)
+  ok   у каждой записи есть attenuation_distance (8, 10, 12, 16, 20, 24, 28, 32), у события оно одно
+  ok   stream и weight каждого файла те же, что у исходной записи
+  ok   высота: у 86 событий по три записи на файл (ниже / как было / выше, 149 файлов), у остальных по одной
+  ok   громкости равны прежним × множитель p5_plan.RECAL (46 событий с множителем)
+C. Звук (70 новых файлов)
+  ok   все 70 файлов декодируются, 44,1 кГц, моно
+  ok   длина потока (granulepos) отличается от исходного файла не больше 1100 отсчётов (худшая разница 0)
+  ok   пик не выше -1.20 dBFS (худший -2.90)
+  ok   LUFS-M отличается от исходного файла не больше 0.50 дБ (худшая разница 0.15)
+D. Оверлей банка
+  ok   70 файлов оверлея и 70 файлов пакета сходятся с overlay.json; в эталоне их нет
+E. Внешний манифест пакета
+  ok   набор файлов манифеста — манифест Пакета 4 (2116) плюс 70 новых
+  ok   все 2186 строк манифеста сходятся с собранным деревом
+  ok   в манифесте изменены ровно sounds.json и MANIFEST.txt (изменено 2 из 2116 прежних строк)
+
+ИТОГ: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ
+
+# exit: 0

@@ -1,0 +1,84 @@
+Варианты Пакета 5: /home/user/carnis-hub/03-sound/sounds → /home/user/carnis-hub/.work/p5/sounds
+допуски: ncc < 0.60; |Δimp| ≤ 3.0 дБ; |Δrms| ≤ 2.5 дБ; |ΔLUFS-M| ≤ 0.30 дБ; |Δдлит| ≤ 0.030 с
+
+вариант                                  исходник                           |  ΔLUFS   Δimp   Δrms   Δпик |  Δдлит центр×   Δsub |   ncc   env  spec
+hive/detail_creak_02.ogg                 hive/detail_creak_01.ogg           |  +0.01  +0.89  -0.11  +0.49 | +0.000   0.99  -4.5 |  0.08  0.34  15.2
+hive/detail_creak_03.ogg                 hive/detail_creak_01.ogg           |  +0.01  -0.83  +0.11  +0.34 | +0.000   1.01  -3.1 |  0.06  0.46  12.7
+hive/detail_bubbles_02.ogg               hive/detail_bubbles_01.ogg         |  -0.00  -2.43  -0.24  +0.37 | +0.000   1.05  +0.4 |  0.09  0.33  10.1
+hive/detail_bubbles_03.ogg               hive/detail_bubbles_01.ogg         |  +0.02  -0.42  +0.46  +0.05 | +0.000   1.08  +1.1 |  0.09  0.34  11.1
+hive/detail_membrane_02.ogg              hive/detail_membrane_01.ogg        |  +0.03  -0.44  +0.40  -0.44 | +0.000   0.93  +3.4 |  0.08  0.65   7.4
+hive/detail_membrane_03.ogg              hive/detail_membrane_01.ogg        |  -0.01  +0.29  -0.22  -1.18 | +0.000   1.16  -4.6 |  0.08  0.63   7.3
+hive/detail_scuttle_02.ogg               hive/detail_scuttle_01.ogg         |  -0.05  +0.03  -0.01  -0.36 | +0.000   0.96  +1.1 |  0.06  0.65   7.5
+hive/detail_scuttle_03.ogg               hive/detail_scuttle_01.ogg         |  -0.03  +0.14  -0.86  -1.00 | +0.026   0.93  -0.2 |  0.04  0.38   8.0
+entity/acid_splash_02.ogg                entity/acid_splash.ogg             |  +0.00  -0.71  +0.16  -0.74 | +0.000   1.01  +7.4 |  0.05  0.81   7.2
+entity/acid_splash_03.ogg                entity/acid_splash.ogg             |  +0.01  -0.84  +0.16  -0.37 | +0.024   0.90  +3.6 |  0.04  0.82   8.4
+entity/acid_splash_04.ogg                entity/acid_splash.ogg             |  -0.00  -0.99  -0.22  -0.34 | +0.000   1.19  -1.9 |  0.04  0.75   7.5
+block/heartbeat_loop_02.ogg              block/heartbeat_loop.ogg           |  +0.04  +0.42  -0.12  -0.09 | +0.000   0.91  +5.9 |  0.29  0.96   6.8
+block/heartbeat_loop_03.ogg              block/heartbeat_loop.ogg           |  +0.00  -0.14  -0.19  -0.05 | +0.000   0.94  -1.3 |  0.20  0.95   6.8
+entity/organic_creak_02.ogg              entity/organic_creak.ogg           |  +0.01  -0.38  +0.55  -0.08 | +0.000   0.99  +1.0 |  0.05  0.30  14.5
+entity/organic_creak_03.ogg              entity/organic_creak.ogg           |  +0.01  +0.33  +0.46  +0.26 | +0.000   0.99  +0.2 |  0.06  0.43  13.3
+block/digestor_churn_02.ogg              block/digestor_churn.ogg           |  +0.01  -0.11  +0.03  -0.65 | +0.000   1.03  -3.9 |  0.06  0.24   9.5
+block/hive_heartbeat_02.ogg              block/hive_heartbeat.ogg           |  -0.02  +0.14  -0.27  +0.75 | +0.000   1.05  -4.2 |  0.33  0.95  11.2
+block/hive_eye_screech_02.ogg            block/hive_eye_screech.ogg         |  +0.01  +0.91  +0.86  -0.24 | +0.000   1.04  -1.0 |  0.04  0.58   7.1
+block/hive_alarm_02.ogg                  block/hive_alarm.ogg               |  -0.01  +0.12  -0.36  +0.08 | +0.000   1.05  -1.1 |  0.07  0.69   6.8
+block/pustule_burst_02.ogg               block/pustule_burst.ogg            |  -0.15  +0.39  -0.02  +0.26 | +0.026   0.88  +0.6 |  0.09  0.80   7.6
+block/pustule_burst_03.ogg               block/pustule_burst.ogg            |  +0.02  -0.74  +0.15  +0.01 | +0.000   0.94  -2.9 |  0.10  0.84   7.4
+block/synapse_node_pulse_02.ogg          block/synapse_node_pulse_01.ogg    |  +0.01  -0.10  +0.18  +0.72 | +0.000   1.08  +2.6 |  0.08  0.55   7.5
+block/synapse_node_pulse_03.ogg          block/synapse_node_pulse_01.ogg    |  +0.01  +1.87  -1.00  +1.90 | +0.000   1.04  -0.6 |  0.08  0.62   8.6
+block/creeper_rupture_02.ogg             block/creeper_rupture.ogg          |  -0.00  -0.64  +0.12  +0.32 | +0.000   0.90  -1.1 |  0.10  0.95   7.1
+block/bone_deflect_02.ogg                block/bone_deflect.ogg             |  +0.05  +0.06  +0.07  +0.54 | +0.000   1.03  -0.1 |  0.10  0.95   6.9
+block/bone_deflect_03.ogg                block/bone_deflect.ogg             |  +0.04  -0.02  +0.04  +0.07 | +0.000   1.16  -0.1 |  0.11  0.93   7.7
+combat/bone_scythe_hit_02.ogg            combat/bone_scythe_hit_01.ogg      |  -0.03  +0.99  -0.24  +1.17 | +0.024   1.02  -1.0 |  0.17  0.96   8.7
+combat/ossified_scythe_hit_02.ogg        combat/ossified_scythe_hit_01.ogg  |  -0.01  +0.54  -0.01  -0.31 | +0.025   0.94  -2.3 |  0.15  0.98   7.2
+entity/pustule_grenade_impact_02.ogg     entity/pustule_grenade_impact_01.ogg |  +0.10  +0.26  +0.72  +0.01 | +0.000   0.90  +3.6 |  0.07  0.71   7.7
+entity/sinew_shield_block_02.ogg         entity/sinew_shield_block_01.ogg   |  -0.01  +0.22  -0.00  +1.83 | +0.000   1.18  +2.0 |  0.08  0.99   7.6
+entity/infected_cave_spider_hurt_02.ogg  entity/infected_cave_spider_hurt_01.ogg |  -0.01  -0.87  -0.15  +1.13 | +0.000   1.19  +0.1 |  0.15  0.46   9.0
+entity/infected_cave_spider_hurt_03.ogg  entity/infected_cave_spider_hurt_01.ogg |  +0.01  +0.29  -0.15  +1.68 | +0.000   1.11  +0.1 |  0.21  0.87   6.7
+entity/infected_cave_spider_death_02.ogg entity/infected_cave_spider_death_01.ogg |  -0.03  -0.50  -0.56  -0.98 | +0.000   0.88  -0.6 |  0.06  0.91   7.0
+entity/infected_cave_spider_death_03.ogg entity/infected_cave_spider_death_01.ogg |  -0.04  -1.08  +0.64  -1.03 | +0.000   0.96  -1.3 |  0.05  0.89   6.6
+entity/infected_silverfish_hurt_02.ogg   entity/infected_silverfish_hurt_01.ogg |  -0.05  -0.40  -0.40  +0.89 | +0.000   1.19  +0.0 |  0.08  0.86   9.9
+entity/infected_silverfish_hurt_03.ogg   entity/infected_silverfish_hurt_01.ogg |  -0.02  +0.85  +0.26  +1.16 | +0.000   1.18  +0.1 |  0.10  0.59   9.0
+entity/infected_silverfish_death_02.ogg  entity/infected_silverfish_death_01.ogg |  +0.01  -2.03  -0.30  -1.16 | +0.000   1.01  -0.3 |  0.12  0.91   6.7
+entity/infected_silverfish_death_03.ogg  entity/infected_silverfish_death_01.ogg |  -0.02  -2.14  -0.28  -0.87 | +0.000   1.07  +0.0 |  0.06  0.84   7.2
+entity/infected_endermite_hurt_02.ogg    entity/infected_endermite_hurt_01.ogg |  +0.02  +2.15  +0.20  +0.19 | +0.000   0.94  +0.1 |  0.08  0.80   8.1
+entity/infected_endermite_hurt_03.ogg    entity/infected_endermite_hurt_01.ogg |  +0.02  -0.46  +0.13  +0.00 | +0.000   0.91  -0.1 |  0.10  0.80   8.0
+entity/infected_endermite_death_02.ogg   entity/infected_endermite_death_01.ogg |  +0.03  -0.99  +0.58  -0.18 | +0.000   1.02  -0.5 |  0.05  0.87   6.8
+entity/infected_endermite_death_03.ogg   entity/infected_endermite_death_01.ogg |  +0.00  -1.25  -0.44  -0.23 | +0.000   0.82  -0.7 |  0.09  0.87   6.7
+entity/infected_magma_cube_hurt_02.ogg   entity/infected_magma_cube_hurt_01.ogg |  -0.02  +1.46  -0.01  +1.16 | +0.000   1.07  -0.5 |  0.13  0.90   7.2
+entity/infected_magma_cube_hurt_03.ogg   entity/infected_magma_cube_hurt_01.ogg |  -0.03  +0.72  +0.04  +0.47 | +0.000   1.01  -1.7 |  0.13  0.95   6.7
+entity/infected_magma_cube_death_02.ogg  entity/infected_magma_cube_death_01.ogg |  -0.01  -0.25  +0.01  -0.22 | +0.000   0.98  +2.7 |  0.09  0.91   6.7
+entity/infected_magma_cube_death_03.ogg  entity/infected_magma_cube_death_01.ogg |  -0.02  -0.10  -0.18  -0.27 | +0.000   1.02  +0.6 |  0.08  0.89   6.6
+entity/infected_vex_hurt_02.ogg          entity/infected_vex_hurt_01.ogg    |  +0.02  -0.09  +0.23  +0.06 | +0.000   0.93  +0.2 |  0.10  0.90   6.8
+entity/infected_vex_hurt_03.ogg          entity/infected_vex_hurt_01.ogg    |  -0.03  -1.74  +0.21  -0.83 | +0.000   0.89  +0.2 |  0.07 -0.07  15.3
+entity/infected_vex_death_02.ogg         entity/infected_vex_death_01.ogg   |  -0.01  +0.05  -0.66  -0.26 | +0.000   1.43  -0.1 |  0.05  0.93   6.7
+entity/infected_vex_death_03.ogg         entity/infected_vex_death_01.ogg   |  -0.01  +0.05  -0.50  -0.11 | +0.000   1.19  -0.1 |  0.05  0.93   6.4
+entity/infected_warden_hurt_02.ogg       entity/infected_warden_hurt_01.ogg |  +0.01  -2.02  -0.07  -0.99 | +0.000   1.23  -2.0 |  0.16  0.91   8.6
+entity/infected_warden_hurt_03.ogg       entity/infected_warden_hurt_01.ogg |  +0.03  -1.42  -0.15  +0.28 | +0.000   1.29  -6.9 |  0.16  0.95   7.6
+entity/infected_warden_death_02.ogg      entity/infected_warden_death_01.ogg |  -0.02  -0.33  -0.51  -0.66 | +0.000   1.08  +2.8 |  0.10  0.88   6.8
+entity/infected_warden_death_03.ogg      entity/infected_warden_death_01.ogg |  -0.04  -1.07  +0.18  -0.50 | +0.000   1.07  +2.1 |  0.08  0.87   6.9
+entity/infected_husk_hurt_02.ogg         entity/infected_husk_hurt_01.ogg   |  +0.02  -0.37  -0.11  +0.25 | +0.000   1.02  +2.0 |  0.13  0.94   7.5
+entity/infected_husk_hurt_03.ogg         entity/infected_husk_hurt_01.ogg   |  +0.00  -0.74  -0.14  -1.41 | +0.000   0.91  +0.2 |  0.14  0.93   7.4
+entity/infected_husk_death_02.ogg        entity/infected_husk_death_01.ogg  |  -0.02  +0.20  +0.13  +0.55 | +0.000   0.99  +2.7 |  0.10  0.86   6.9
+entity/infected_husk_death_03.ogg        entity/infected_husk_death_01.ogg  |  +0.01  +0.30  -0.23  -0.06 | +0.000   0.98  +2.3 |  0.10  0.90   6.5
+entity/infected_creaking_hurt_02.ogg     entity/infected_creaking_hurt_01.ogg |  +0.06  +0.73  +0.15  -0.04 | +0.000   0.92  -0.1 |  0.14  0.82   7.8
+entity/infected_creaking_hurt_03.ogg     entity/infected_creaking_hurt_01.ogg |  +0.02  +0.38  +0.21  -0.18 | +0.000   1.04  +0.1 |  0.11  0.73   8.4
+entity/infected_creaking_death_02.ogg    entity/infected_creaking_death_01.ogg |  -0.01  -0.60  +0.07  -0.44 | +0.000   0.99  -2.2 |  0.07  0.88   6.9
+entity/infected_creaking_death_03.ogg    entity/infected_creaking_death_01.ogg |  -0.01  -0.57  +0.16  -0.66 | +0.000   1.12  -1.1 |  0.05  0.90   6.7
+entity/infected_phantom_hurt_02.ogg      entity/infected_phantom_hurt_01.ogg |  -0.01  -0.11  -0.14  -0.36 | +0.000   1.20  +0.4 |  0.13  0.85   7.6
+entity/infected_phantom_hurt_03.ogg      entity/infected_phantom_hurt_01.ogg |  +0.04  -0.83  -0.05  -0.96 | +0.000   1.04  -0.7 |  0.24  0.85   7.2
+entity/infected_phantom_death_02.ogg     entity/infected_phantom_death_01.ogg |  +0.03  +0.25  +0.15  +0.24 | +0.000   1.18  +2.0 |  0.04  0.90   7.1
+entity/infected_phantom_death_03.ogg     entity/infected_phantom_death_01.ogg |  +0.02  -0.47  +0.19  -0.38 | +0.000   0.97  +2.5 |  0.05  0.88   6.9
+entity/infected_stray_hurt_02.ogg        entity/infected_stray_hurt_01.ogg  |  -0.01  +0.36  -0.08  +0.92 | +0.000   1.24  +0.3 |  0.07  0.82   8.2
+entity/infected_stray_hurt_03.ogg        entity/infected_stray_hurt_01.ogg  |  +0.01  +0.84  +0.10  +1.08 | +0.000   1.07  +0.7 |  0.08  0.73   8.0
+entity/infected_stray_death_02.ogg       entity/infected_stray_death_01.ogg |  +0.00  +0.11  +0.05  +0.95 | +0.000   1.00  +0.6 |  0.05  0.84   6.7
+entity/infected_stray_death_03.ogg       entity/infected_stray_death_01.ogg |  -0.02  +0.95  -0.12  +0.79 | +0.000   0.90  +1.1 |  0.07  0.81   6.8
+
+худшие: ncc 0.33 (block/hive_heartbeat_02.ogg); |Δimp| 2.43 дБ (hive/detail_bubbles_02.ogg); |Δrms| 1.00 дБ (block/synapse_node_pulse_03.ogg); |ΔLUFS| 0.15 дБ (block/pustule_burst_02.ogg); |Δдлит| 0.026 с (hive/detail_scuttle_03.ogg)
+
+Эталон «разные дубли одного звука» — пары файлов внутри событий банка-источника: 107 пар
+  ncc  медиана 0.08, p90 0.17, макс 0.28
+  env  медиана 0.80, p90 0.95, макс 1.00
+  spec медиана 8.51, p90 13.02, макс 26.68
+  самые похожие пары эталона: flesh/flesh_block_step_01.ogg↔flesh/flesh_block_step_02.ogg ncc 0.28; combat/combat_flesh_hit_deep_01_axe.ogg↔combat/combat_flesh_hit_deep_03_blast.ogg ncc 0.22; flesh/flesh_block_step_02.ogg↔flesh/flesh_block_step_03.ogg ncc 0.21; combat/combat_stab_01_bone.ogg↔combat/combat_stab_03_shield.ogg ncc 0.21; entity/flesh_amalgam_smash_01.ogg↔entity/flesh_amalgam_smash_02.ogg ncc 0.21
+
+ИТОГ: ВСЕ ВАРИАНТЫ ПРОШЛИ

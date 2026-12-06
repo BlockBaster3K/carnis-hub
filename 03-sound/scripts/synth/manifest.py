@@ -12,6 +12,7 @@ from . import hive as H
 from . import recipes_env as E
 from . import recipes_mat as M
 from . import recipes_voice as V
+from .variants_p5 import VARIANT_OVERRIDES, variant_rows
 
 MOBS = sorted(V.MOBS)
 
@@ -150,7 +151,18 @@ def build_manifest():
     for mob in MOBS:
         for role in ("ambient", "attack", "hurt", "death"):
             add("entity/infected_%s_%s_01.ogg" % (mob, role), V.creature_voice, mob=mob, role=role)
+    # ── Пакет 5 «Разнообразие»: варианты — тот же рецепт, другое зерно (имя файла)
+    for _ev, src, new in variant_rows():
+        if src not in m:
+            raise KeyError("вариант без исходного файла: %s → %s" % (new, src))
+        if new in m:
+            raise KeyError("вариант совпадает с существующим файлом: %s" % new)
+        fn, kw = m[src]
+        if new in VARIANT_OVERRIDES:
+            kw = dict(kw, **VARIANT_OVERRIDES[new])
+        m[new] = (fn, kw)
     return m
 
 
 MANIFEST = build_manifest()
+VARIANTS = {new: src for _ev, src, new in variant_rows()}     # новый файл → исходный

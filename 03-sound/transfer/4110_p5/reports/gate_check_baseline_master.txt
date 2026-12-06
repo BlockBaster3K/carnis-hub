@@ -1,0 +1,23 @@
+# cmd: python3 03-sound/check_baseline_master.py --bank <банк> --quiet
+# cwd: /tmp/c4110 (репозиторий тега v4.11.0 — скрипт лежит в 03-sound/)
+# date: 2026-12-06T01:33:36Z
+#
+# Банк в состоянии Пакета 4 (релиз + оверлеи Пакетов 0, 1, 3 и 4), до оверлея Пакета 5.
+  x файл изменён, число baseline(M) устарело: 147
+      ! sounds_380/entity/infected_blaze_ambient_01.ogg
+      ! sounds_380/entity/infected_blaze_attack_01.ogg
+      ! sounds_380/entity/infected_blaze_death_01.ogg
+      ! sounds_380/entity/infected_blaze_hurt_01.ogg
+      ! sounds_380/entity/infected_bogged_ambient_01.ogg
+ИТОГ: НЕАКТУАЛЬНО — пересчитать baseline(M) и обновить JSON (S48)
+# exit: 2
+#
+# Тот же банк после оверлея Пакета 5 (70 новых файлов в sounds/).
+  x файл изменён, число baseline(M) устарело: 147
+      ! sounds_380/entity/infected_blaze_ambient_01.ogg
+      ! sounds_380/entity/infected_blaze_attack_01.ogg
+      ! sounds_380/entity/infected_blaze_death_01.ogg
+      ! sounds_380/entity/infected_blaze_hurt_01.ogg
+      ! sounds_380/entity/infected_bogged_ambient_01.ogg
+ИТОГ: НЕАКТУАЛЬНО — пересчитать baseline(M) и обновить JSON (S48)
+# exit: 2

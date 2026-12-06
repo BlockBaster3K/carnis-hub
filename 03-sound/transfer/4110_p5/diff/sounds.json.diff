@@ -1,0 +1,5204 @@
+--- a/src/main/resources/assets/carnis/sounds.json
++++ b/src/main/resources/assets/carnis/sounds.json
+@@ -4,9 +4,24 @@
+     "sounds": [
+       {
+         "name": "carnis:item/inoculator_fire",
+-        "volume": 0.355,
++        "volume": 0.473,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:item/inoculator_fire",
++        "volume": 0.473,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:item/inoculator_fire",
++        "volume": 0.473,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 12
+       }
+     ]
+   },
+@@ -17,7 +32,8 @@
+         "name": "carnis:item/dart_hit",
+         "volume": 0.608,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 10
+       }
+     ]
+   },
+@@ -27,7 +43,20 @@
+       {
+         "name": "carnis:item/purifier_ignite",
+         "volume": 0.449,
+-        "pitch": 1.0
++        "pitch": 0.94,
++        "attenuation_distance": 10
++      },
++      {
++        "name": "carnis:item/purifier_ignite",
++        "volume": 0.449,
++        "pitch": 1.0,
++        "attenuation_distance": 10
++      },
++      {
++        "name": "carnis:item/purifier_ignite",
++        "volume": 0.449,
++        "pitch": 1.06,
++        "attenuation_distance": 10
+       }
+     ]
+   },
+@@ -38,7 +67,8 @@
+         "name": "carnis:item/purifier_loop",
+         "volume": 0.428,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 10
+       }
+     ]
+   },
+@@ -47,7 +77,8 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/flamethrower_fire",
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -58,13 +89,15 @@
+         "name": "carnis:entity/flesh_amalgam_smash_01",
+         "volume": 0.614,
+         "pitch": 0.95,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 28
+       },
+       {
+         "name": "carnis:entity/flesh_amalgam_smash_02",
+         "volume": 0.585,
+         "pitch": 1.05,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 28
+       }
+     ]
+   },
+@@ -73,7 +106,18 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/organic_creak",
+-        "volume": 0.502
++        "volume": 0.502,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:entity/organic_creak_02",
++        "volume": 0.502,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:entity/organic_creak_03",
++        "volume": 0.502,
++        "attenuation_distance": 12
+       }
+     ]
+   },
+@@ -84,13 +128,15 @@
+         "name": "carnis:entity/flesh_amalgam_roar_01",
+         "volume": 0.4,
+         "pitch": 0.75,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 32
+       },
+       {
+         "name": "carnis:entity/flesh_amalgam_roar_02",
+         "volume": 0.438,
+         "pitch": 0.75,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 32
+       }
+     ]
+   },
+@@ -99,7 +145,57 @@
+     "sounds": [
+       {
+         "name": "carnis:block/heartbeat_loop",
+-        "stream": true
++        "pitch": 0.96,
++        "stream": true,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:block/heartbeat_loop",
++        "pitch": 1.0,
++        "stream": true,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:block/heartbeat_loop",
++        "pitch": 1.04,
++        "stream": true,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:block/heartbeat_loop_02",
++        "pitch": 0.96,
++        "stream": true,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:block/heartbeat_loop_02",
++        "pitch": 1.0,
++        "stream": true,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:block/heartbeat_loop_02",
++        "pitch": 1.04,
++        "stream": true,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:block/heartbeat_loop_03",
++        "pitch": 0.96,
++        "stream": true,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:block/heartbeat_loop_03",
++        "pitch": 1.0,
++        "stream": true,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:block/heartbeat_loop_03",
++        "pitch": 1.04,
++        "stream": true,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -108,15 +204,17 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/flesh_amalgam_step_01",
+-        "volume": 0.35,
++        "volume": 0.278,
+         "pitch": 0.95,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 20
+       },
+       {
+         "name": "carnis:entity/flesh_amalgam_step_02",
+-        "volume": 0.35,
++        "volume": 0.278,
+         "pitch": 1.05,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 20
+       }
+     ]
+   },
+@@ -127,7 +225,8 @@
+         "name": "carnis:hallucination/phantom_creeper",
+         "volume": 0.516,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -136,7 +235,21 @@
+     "sounds": [
+       {
+         "name": "carnis:hallucination/phantom_footsteps",
+-        "volume": 0.679
++        "volume": 0.679,
++        "pitch": 0.94,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hallucination/phantom_footsteps",
++        "volume": 0.679,
++        "pitch": 1.0,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hallucination/phantom_footsteps",
++        "volume": 0.679,
++        "pitch": 1.06,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -147,7 +260,8 @@
+         "name": "carnis:hallucination/phantom_whisper",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -156,7 +270,8 @@
+     "sounds": [
+       {
+         "name": "carnis:block/heart_pulse",
+-        "volume": 0.375
++        "volume": 0.375,
++        "attenuation_distance": 12
+       }
+     ]
+   },
+@@ -165,7 +280,21 @@
+     "sounds": [
+       {
+         "name": "carnis:block/synapse_shock",
+-        "volume": 0.316
++        "volume": 0.456,
++        "pitch": 0.92,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:block/synapse_shock",
++        "volume": 0.456,
++        "pitch": 1.0,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:block/synapse_shock",
++        "volume": 0.456,
++        "pitch": 1.08,
++        "attenuation_distance": 12
+       }
+     ]
+   },
+@@ -174,8 +303,21 @@
+     "sounds": [
+       {
+         "name": "carnis:block/synapse_rupture",
+-        "volume": 0.466,
+-        "pitch": 1.0
++        "volume": 0.593,
++        "pitch": 0.92,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:block/synapse_rupture",
++        "volume": 0.593,
++        "pitch": 1.0,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:block/synapse_rupture",
++        "volume": 0.593,
++        "pitch": 1.08,
++        "attenuation_distance": 12
+       }
+     ]
+   },
+@@ -184,9 +326,17 @@
+     "sounds": [
+       {
+         "name": "carnis:block/digestor_churn",
+-        "volume": 0.243,
++        "volume": 0.299,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:block/digestor_churn_02",
++        "volume": 0.299,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 12
+       }
+     ]
+   },
+@@ -195,15 +345,18 @@
+     "sounds": [
+       {
+         "name": "carnis:flesh/flesh_block_step_01",
+-        "pitch": 0.9
++        "pitch": 0.9,
++        "attenuation_distance": 8
+       },
+       {
+         "name": "carnis:flesh/flesh_block_step_02",
+-        "pitch": 1.0
++        "pitch": 1.0,
++        "attenuation_distance": 8
+       },
+       {
+         "name": "carnis:flesh/flesh_block_step_03",
+-        "pitch": 1.1
++        "pitch": 1.1,
++        "attenuation_distance": 8
+       }
+     ]
+   },
+@@ -212,18 +365,21 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/hive_spread_01_creep",
++        "volume": 0.553,
+         "pitch": 0.9,
+-        "volume": 0.553
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:hive/hive_spread_02_pulse",
++        "volume": 0.384,
+         "pitch": 1.0,
+-        "volume": 0.384
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:hive/hive_spread_03_swell",
++        "volume": 0.49,
+         "pitch": 1.1,
+-        "volume": 0.49
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -232,21 +388,24 @@
+     "sounds": [
+       {
+         "name": "carnis:combat/combat_flesh_hit_01",
++        "volume": 0.562,
+         "pitch": 0.9,
+         "weight": 1,
+-        "volume": 0.5
++        "attenuation_distance": 12
+       },
+       {
+         "name": "carnis:combat/combat_flesh_hit_02",
++        "volume": 0.618,
+         "pitch": 1.0,
+         "weight": 1,
+-        "volume": 0.55
++        "attenuation_distance": 12
+       },
+       {
+         "name": "carnis:combat/combat_flesh_hit_03",
++        "volume": 1.0,
+         "pitch": 1.1,
+         "weight": 1,
+-        "volume": 0.89
++        "attenuation_distance": 12
+       }
+     ]
+   },
+@@ -255,21 +414,24 @@
+     "sounds": [
+       {
+         "name": "carnis:combat/combat_flesh_hit_deep_01_axe",
+-        "volume": 0.41,
++        "volume": 0.525,
+         "pitch": 0.9,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:combat/combat_flesh_hit_deep_02_crit",
+-        "volume": 0.472,
++        "volume": 0.605,
+         "pitch": 1.0,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:combat/combat_flesh_hit_deep_03_blast",
+-        "volume": 0.411,
++        "volume": 0.526,
+         "pitch": 1.1,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -280,31 +442,36 @@
+         "name": "carnis:combat/dismember_01",
+         "volume": 0.51,
+         "pitch": 0.85,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:combat/dismember_02",
+         "volume": 0.6,
+         "pitch": 0.92,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:combat/dismember_03",
+         "volume": 0.6,
+         "pitch": 1.0,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:combat/dismember_04",
+         "volume": 0.48,
+         "pitch": 1.08,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:combat/dismember_05",
+         "volume": 0.43,
+         "pitch": 1.15,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -313,33 +480,38 @@
+     "sounds": [
+       {
+         "name": "carnis:combat/combat_deflect_01_chitin",
+-        "volume": 0.54,
++        "volume": 0.561,
+         "pitch": 0.85,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 12
+       },
+       {
+         "name": "carnis:combat/combat_deflect_02_bone",
+-        "volume": 0.53,
++        "volume": 0.55,
+         "pitch": 0.92,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 12
+       },
+       {
+         "name": "carnis:combat/combat_deflect_03_metal",
+-        "volume": 0.6,
++        "volume": 0.623,
+         "pitch": 1.0,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 12
+       },
+       {
+         "name": "carnis:combat/combat_deflect_04_glance",
+-        "volume": 0.53,
++        "volume": 0.55,
+         "pitch": 1.08,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 12
+       },
+       {
+         "name": "carnis:combat/combat_deflect_05_parry",
+-        "volume": 0.53,
++        "volume": 0.55,
+         "pitch": 1.15,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 12
+       }
+     ]
+   },
+@@ -348,21 +520,24 @@
+     "sounds": [
+       {
+         "name": "carnis:combat/combat_stab_01_bone",
+-        "volume": 0.55,
++        "volume": 0.681,
+         "pitch": 0.9,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 12
+       },
+       {
+         "name": "carnis:combat/combat_stab_02_chitin",
+-        "volume": 0.513,
++        "volume": 0.636,
+         "pitch": 1.0,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 12
+       },
+       {
+         "name": "carnis:combat/combat_stab_03_shield",
+-        "volume": 0.519,
++        "volume": 0.643,
+         "pitch": 1.1,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 12
+       }
+     ]
+   },
+@@ -371,8 +546,39 @@
+     "sounds": [
+       {
+         "name": "carnis:block/creeper_rupture",
++        "volume": 0.402,
++        "pitch": 0.85,
++        "attenuation_distance": 24
++      },
++      {
++        "name": "carnis:block/creeper_rupture",
++        "volume": 0.402,
+         "pitch": 0.9,
+-        "volume": 0.402
++        "attenuation_distance": 24
++      },
++      {
++        "name": "carnis:block/creeper_rupture",
++        "volume": 0.402,
++        "pitch": 0.95,
++        "attenuation_distance": 24
++      },
++      {
++        "name": "carnis:block/creeper_rupture_02",
++        "volume": 0.402,
++        "pitch": 0.85,
++        "attenuation_distance": 24
++      },
++      {
++        "name": "carnis:block/creeper_rupture_02",
++        "volume": 0.402,
++        "pitch": 0.9,
++        "attenuation_distance": 24
++      },
++      {
++        "name": "carnis:block/creeper_rupture_02",
++        "volume": 0.402,
++        "pitch": 0.95,
++        "attenuation_distance": 24
+       }
+     ]
+   },
+@@ -381,9 +587,24 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/amalgamation_fuse",
+-        "volume": 0.634,
++        "volume": 0.544,
++        "pitch": 0.95,
++        "stream": false,
++        "attenuation_distance": 24
++      },
++      {
++        "name": "carnis:entity/amalgamation_fuse",
++        "volume": 0.544,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 24
++      },
++      {
++        "name": "carnis:entity/amalgamation_fuse",
++        "volume": 0.544,
++        "pitch": 1.05,
++        "stream": false,
++        "attenuation_distance": 24
+       }
+     ]
+   },
+@@ -392,7 +613,57 @@
+     "sounds": [
+       {
+         "name": "carnis:block/bone_deflect",
+-        "volume": 0.598
++        "volume": 0.738,
++        "pitch": 0.92,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:block/bone_deflect",
++        "volume": 0.738,
++        "pitch": 1.0,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:block/bone_deflect",
++        "volume": 0.738,
++        "pitch": 1.08,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:block/bone_deflect_02",
++        "volume": 0.738,
++        "pitch": 0.92,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:block/bone_deflect_02",
++        "volume": 0.738,
++        "pitch": 1.0,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:block/bone_deflect_02",
++        "volume": 0.738,
++        "pitch": 1.08,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:block/bone_deflect_03",
++        "volume": 0.738,
++        "pitch": 0.92,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:block/bone_deflect_03",
++        "volume": 0.738,
++        "pitch": 1.0,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:block/bone_deflect_03",
++        "volume": 0.738,
++        "pitch": 1.08,
++        "attenuation_distance": 12
+       }
+     ]
+   },
+@@ -401,9 +672,31 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/acid_splash",
+-        "volume": 0.383,
++        "volume": 0.537,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:entity/acid_splash_02",
++        "volume": 0.537,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:entity/acid_splash_03",
++        "volume": 0.537,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:entity/acid_splash_04",
++        "volume": 0.537,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 12
+       }
+     ]
+   },
+@@ -412,7 +705,57 @@
+     "sounds": [
+       {
+         "name": "carnis:block/pustule_burst",
+-        "volume": 0.392
++        "volume": 0.528,
++        "pitch": 0.92,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:block/pustule_burst",
++        "volume": 0.528,
++        "pitch": 1.0,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:block/pustule_burst",
++        "volume": 0.528,
++        "pitch": 1.08,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:block/pustule_burst_02",
++        "volume": 0.528,
++        "pitch": 0.92,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:block/pustule_burst_02",
++        "volume": 0.528,
++        "pitch": 1.0,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:block/pustule_burst_02",
++        "volume": 0.528,
++        "pitch": 1.08,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:block/pustule_burst_03",
++        "volume": 0.528,
++        "pitch": 0.92,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:block/pustule_burst_03",
++        "volume": 0.528,
++        "pitch": 1.0,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:block/pustule_burst_03",
++        "volume": 0.528,
++        "pitch": 1.08,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -423,7 +766,8 @@
+         "name": "carnis:entity/flesh_amalgam_hurt_01",
+         "volume": 0.397,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 24
+       }
+     ]
+   },
+@@ -432,9 +776,10 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/flesh_amalgam_death_01",
+-        "volume": 0.547,
++        "volume": 0.455,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 28
+       }
+     ]
+   },
+@@ -443,15 +788,18 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/spawn_creeper_sac_01",
+-        "volume": 0.32
++        "volume": 0.32,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:hive/spawn_creeper_sac_02",
+-        "volume": 0.32
++        "volume": 0.32,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:hive/spawn_creeper_sac_03",
+-        "volume": 0.32
++        "volume": 0.32,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -460,11 +808,13 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/spawn_creeper_crawl_01",
+-        "volume": 0.3
++        "volume": 0.41,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:hive/spawn_creeper_crawl_02",
+-        "volume": 0.3
++        "volume": 0.41,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -473,11 +823,13 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/spawn_creeper_detonate_01",
+-        "volume": 0.283
++        "volume": 0.335,
++        "attenuation_distance": 32
+       },
+       {
+         "name": "carnis:hive/spawn_creeper_detonate_02",
+-        "volume": 0.283
++        "volume": 0.335,
++        "attenuation_distance": 32
+       }
+     ]
+   },
+@@ -486,15 +838,18 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/amalgam_shuffle_01",
+-        "volume": 0.35
++        "volume": 0.35,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:hive/amalgam_shuffle_02",
+-        "volume": 0.35
++        "volume": 0.35,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:hive/amalgam_shuffle_03",
+-        "volume": 0.35
++        "volume": 0.35,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -503,19 +858,22 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/flesh_amalgam_ambient",
+-        "volume": 0.25,
++        "volume": 0.195,
+         "pitch": 1.0,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 20
+       },
+       {
+         "name": "carnis:hive/amalgam_breath_01",
+-        "volume": 0.25,
+-        "weight": 1
++        "volume": 0.195,
++        "weight": 1,
++        "attenuation_distance": 20
+       },
+       {
+         "name": "carnis:hive/amalgam_breath_02",
+-        "volume": 0.25,
+-        "weight": 1
++        "volume": 0.195,
++        "weight": 1,
++        "attenuation_distance": 20
+       }
+     ]
+   },
+@@ -524,11 +882,13 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/amalgam_slam_01",
+-        "volume": 0.55
++        "volume": 0.55,
++        "attenuation_distance": 32
+       },
+       {
+         "name": "carnis:hive/amalgam_slam_02",
+-        "volume": 0.55
++        "volume": 0.55,
++        "attenuation_distance": 32
+       }
+     ]
+   },
+@@ -537,18 +897,21 @@
+     "sounds": [
+       {
+         "name": "carnis:block/hive_block_place_01_soft",
+-        "volume": 0.54,
+-        "pitch": 0.9
++        "volume": 0.71,
++        "pitch": 0.9,
++        "attenuation_distance": 10
+       },
+       {
+         "name": "carnis:block/hive_block_place_02_dense",
+-        "volume": 0.55,
+-        "pitch": 1.0
++        "volume": 0.724,
++        "pitch": 1.0,
++        "attenuation_distance": 10
+       },
+       {
+         "name": "carnis:block/hive_block_place_03_wet",
+-        "volume": 0.49,
+-        "pitch": 1.1
++        "volume": 0.645,
++        "pitch": 1.1,
++        "attenuation_distance": 10
+       }
+     ]
+   },
+@@ -558,17 +921,20 @@
+       {
+         "name": "carnis:block/hive_block_break_01_tear",
+         "volume": 0.46,
+-        "pitch": 0.9
++        "pitch": 0.9,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:block/hive_block_break_02_pop",
+         "volume": 0.41,
+-        "pitch": 1.0
++        "pitch": 1.0,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:block/hive_block_break_03_crunch",
+         "volume": 0.42,
+-        "pitch": 1.1
++        "pitch": 1.1,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -577,13 +943,15 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/detail_flow_01",
+-        "volume": 2.437,
+-        "pitch": 0.95
++        "volume": 2.041,
++        "pitch": 0.95,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:hive/detail_flow_02",
+-        "volume": 1.0,
+-        "pitch": 1.05
++        "volume": 0.838,
++        "pitch": 1.05,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -592,7 +960,57 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/detail_membrane_01",
+-        "volume": 0.89
++        "volume": 0.626,
++        "pitch": 0.9,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_membrane_01",
++        "volume": 0.626,
++        "pitch": 1.0,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_membrane_01",
++        "volume": 0.626,
++        "pitch": 1.1,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_membrane_02",
++        "volume": 0.626,
++        "pitch": 0.9,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_membrane_02",
++        "volume": 0.626,
++        "pitch": 1.0,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_membrane_02",
++        "volume": 0.626,
++        "pitch": 1.1,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_membrane_03",
++        "volume": 0.626,
++        "pitch": 0.9,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_membrane_03",
++        "volume": 0.626,
++        "pitch": 1.0,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_membrane_03",
++        "volume": 0.626,
++        "pitch": 1.1,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -600,7 +1018,58 @@
+     "subtitle": "carnis.subtitle.hive_detail_bubbles",
+     "sounds": [
+       {
+-        "name": "carnis:hive/detail_bubbles_01"
++        "name": "carnis:hive/detail_bubbles_01",
++        "volume": 0.783,
++        "pitch": 0.9,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_bubbles_01",
++        "volume": 0.783,
++        "pitch": 1.0,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_bubbles_01",
++        "volume": 0.783,
++        "pitch": 1.1,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_bubbles_02",
++        "volume": 0.783,
++        "pitch": 0.9,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_bubbles_02",
++        "volume": 0.783,
++        "pitch": 1.0,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_bubbles_02",
++        "volume": 0.783,
++        "pitch": 1.1,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_bubbles_03",
++        "volume": 0.783,
++        "pitch": 0.9,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_bubbles_03",
++        "volume": 0.783,
++        "pitch": 1.0,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_bubbles_03",
++        "volume": 0.783,
++        "pitch": 1.1,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -608,7 +1077,58 @@
+     "subtitle": "carnis.subtitle.hive_detail_creak",
+     "sounds": [
+       {
+-        "name": "carnis:hive/detail_creak_01"
++        "name": "carnis:hive/detail_creak_01",
++        "volume": 0.715,
++        "pitch": 0.9,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_creak_01",
++        "volume": 0.715,
++        "pitch": 1.0,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_creak_01",
++        "volume": 0.715,
++        "pitch": 1.1,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_creak_02",
++        "volume": 0.715,
++        "pitch": 0.9,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_creak_02",
++        "volume": 0.715,
++        "pitch": 1.0,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_creak_02",
++        "volume": 0.715,
++        "pitch": 1.1,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_creak_03",
++        "volume": 0.715,
++        "pitch": 0.9,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_creak_03",
++        "volume": 0.715,
++        "pitch": 1.0,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_creak_03",
++        "volume": 0.715,
++        "pitch": 1.1,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -616,7 +1136,58 @@
+     "subtitle": "carnis.subtitle.hive_detail_scuttle",
+     "sounds": [
+       {
+-        "name": "carnis:hive/detail_scuttle_01"
++        "name": "carnis:hive/detail_scuttle_01",
++        "volume": 0.85,
++        "pitch": 0.9,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_scuttle_01",
++        "volume": 0.85,
++        "pitch": 1.0,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_scuttle_01",
++        "volume": 0.85,
++        "pitch": 1.1,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_scuttle_02",
++        "volume": 0.85,
++        "pitch": 0.9,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_scuttle_02",
++        "volume": 0.85,
++        "pitch": 1.0,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_scuttle_02",
++        "volume": 0.85,
++        "pitch": 1.1,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_scuttle_03",
++        "volume": 0.85,
++        "pitch": 0.9,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_scuttle_03",
++        "volume": 0.85,
++        "pitch": 1.0,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:hive/detail_scuttle_03",
++        "volume": 0.85,
++        "pitch": 1.1,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -625,19 +1196,23 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/hive_spawn_alert_01",
+-        "volume": 0.352
++        "volume": 0.301,
++        "attenuation_distance": 24
+       },
+       {
+         "name": "carnis:hive/hive_spawn_alert_02",
+-        "volume": 0.274
++        "volume": 0.234,
++        "attenuation_distance": 24
+       },
+       {
+         "name": "carnis:hive/hive_spawn_alert_03",
+-        "volume": 0.342
++        "volume": 0.293,
++        "attenuation_distance": 24
+       },
+       {
+         "name": "carnis:hive/hive_spawn_alert_04",
+-        "volume": 0.314
++        "volume": 0.269,
++        "attenuation_distance": 24
+       }
+     ]
+   },
+@@ -646,27 +1221,31 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/hive_spawn_attack_01",
+-        "volume": 0.36,
++        "volume": 0.53,
+         "pitch": 0.94,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 20
+       },
+       {
+         "name": "carnis:hive/hive_spawn_attack_02",
+-        "volume": 0.36,
++        "volume": 0.53,
+         "pitch": 0.98,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 20
+       },
+       {
+         "name": "carnis:hive/hive_spawn_attack_03",
+-        "volume": 0.33,
++        "volume": 0.486,
+         "pitch": 1.02,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 20
+       },
+       {
+         "name": "carnis:hive/hive_spawn_attack_04",
+-        "volume": 0.35,
++        "volume": 0.516,
+         "pitch": 1.06,
+-        "weight": 1
++        "weight": 1,
++        "attenuation_distance": 20
+       }
+     ]
+   },
+@@ -675,19 +1254,23 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/hive_spawn_idle_01",
+-        "volume": 0.563
++        "volume": 0.563,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:hive/hive_spawn_idle_02",
+-        "volume": 0.25
++        "volume": 0.25,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:hive/hive_spawn_idle_03",
+-        "volume": 0.257
++        "volume": 0.257,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:hive/hive_spawn_idle_04",
+-        "volume": 0.249
++        "volume": 0.249,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -696,19 +1279,23 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/hive_spawn_hurt_01",
+-        "volume": 0.34
++        "volume": 0.34,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:hive/hive_spawn_hurt_02",
+-        "volume": 0.27
++        "volume": 0.27,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:hive/hive_spawn_hurt_03",
+-        "volume": 0.31
++        "volume": 0.31,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:hive/hive_spawn_hurt_04",
+-        "volume": 0.32
++        "volume": 0.32,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -717,19 +1304,23 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/hive_spawn_hurt_critical_01",
+-        "volume": 0.521
++        "volume": 0.631,
++        "attenuation_distance": 24
+       },
+       {
+         "name": "carnis:hive/hive_spawn_hurt_critical_02",
+-        "volume": 0.498
++        "volume": 0.603,
++        "attenuation_distance": 24
+       },
+       {
+         "name": "carnis:hive/hive_spawn_hurt_critical_03",
+-        "volume": 0.523
++        "volume": 0.634,
++        "attenuation_distance": 24
+       },
+       {
+         "name": "carnis:hive/hive_spawn_hurt_critical_04",
+-        "volume": 0.552
++        "volume": 0.669,
++        "attenuation_distance": 24
+       }
+     ]
+   },
+@@ -738,19 +1329,23 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/hive_spawn_death_01",
+-        "volume": 0.261
++        "volume": 0.261,
++        "attenuation_distance": 24
+       },
+       {
+         "name": "carnis:hive/hive_spawn_death_02",
+-        "volume": 0.323
++        "volume": 0.323,
++        "attenuation_distance": 24
+       },
+       {
+         "name": "carnis:hive/hive_spawn_death_03",
+-        "volume": 0.369
++        "volume": 0.369,
++        "attenuation_distance": 24
+       },
+       {
+         "name": "carnis:hive/hive_spawn_death_04",
+-        "volume": 0.247
++        "volume": 0.247,
++        "attenuation_distance": 24
+       }
+     ]
+   },
+@@ -759,15 +1354,18 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/spawn_skeleton_whip_01",
+-        "volume": 0.34
++        "volume": 0.34,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:hive/spawn_skeleton_whip_02",
+-        "volume": 0.34
++        "volume": 0.34,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:hive/spawn_skeleton_whip_03",
+-        "volume": 0.34
++        "volume": 0.34,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -776,15 +1374,18 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/spawn_skeleton_blade_01",
+-        "volume": 0.36
++        "volume": 0.471,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:hive/spawn_skeleton_blade_02",
+-        "volume": 0.36
++        "volume": 0.471,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:hive/spawn_skeleton_blade_03",
+-        "volume": 0.36
++        "volume": 0.471,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -793,11 +1394,13 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/spawn_skeleton_bonecrack_01",
+-        "volume": 0.46
++        "volume": 0.46,
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:hive/spawn_skeleton_bonecrack_02",
+-        "volume": 0.46
++        "volume": 0.46,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -806,9 +1409,17 @@
+     "sounds": [
+       {
+         "name": "carnis:block/hive_alarm",
+-        "volume": 0.328,
++        "volume": 0.199,
++        "pitch": 0.9,
++        "stream": false,
++        "attenuation_distance": 32
++      },
++      {
++        "name": "carnis:block/hive_alarm_02",
++        "volume": 0.199,
+         "pitch": 0.9,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 32
+       }
+     ]
+   },
+@@ -817,18 +1428,21 @@
+     "sounds": [
+       {
+         "name": "carnis:amb/hive_ambient_01",
++        "volume": 0.162,
+         "stream": true,
+-        "volume": 0.277
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:amb/hive_ambient_02",
++        "volume": 0.163,
+         "stream": true,
+-        "volume": 0.278
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:amb/hive_ambient_03",
++        "volume": 0.163,
+         "stream": true,
+-        "volume": 0.278
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -837,13 +1451,15 @@
+     "sounds": [
+       {
+         "name": "carnis:amb/hive_ambient_close_01",
++        "volume": 0.626,
+         "stream": true,
+-        "volume": 1.0
++        "attenuation_distance": 16
+       },
+       {
+         "name": "carnis:amb/hive_ambient_close_02",
++        "volume": 0.626,
+         "stream": true,
+-        "volume": 1.0
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -853,7 +1469,23 @@
+       {
+         "name": "carnis:amb/hive_ambient_tonal_stinger",
+         "volume": 0.146,
+-        "stream": false
++        "pitch": 0.97,
++        "stream": false,
++        "attenuation_distance": 32
++      },
++      {
++        "name": "carnis:amb/hive_ambient_tonal_stinger",
++        "volume": 0.146,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 32
++      },
++      {
++        "name": "carnis:amb/hive_ambient_tonal_stinger",
++        "volume": 0.146,
++        "pitch": 1.03,
++        "stream": false,
++        "attenuation_distance": 32
+       }
+     ]
+   },
+@@ -862,9 +1494,45 @@
+     "sounds": [
+       {
+         "name": "carnis:block/hive_eye_screech",
+-        "volume": 0.325,
++        "volume": 0.226,
++        "pitch": 0.95,
++        "stream": false,
++        "attenuation_distance": 28
++      },
++      {
++        "name": "carnis:block/hive_eye_screech",
++        "volume": 0.226,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 28
++      },
++      {
++        "name": "carnis:block/hive_eye_screech",
++        "volume": 0.226,
++        "pitch": 1.05,
++        "stream": false,
++        "attenuation_distance": 28
++      },
++      {
++        "name": "carnis:block/hive_eye_screech_02",
++        "volume": 0.226,
++        "pitch": 0.95,
++        "stream": false,
++        "attenuation_distance": 28
++      },
++      {
++        "name": "carnis:block/hive_eye_screech_02",
++        "volume": 0.226,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 28
++      },
++      {
++        "name": "carnis:block/hive_eye_screech_02",
++        "volume": 0.226,
++        "pitch": 1.05,
++        "stream": false,
++        "attenuation_distance": 28
+       }
+     ]
+   },
+@@ -873,7 +1541,39 @@
+     "sounds": [
+       {
+         "name": "carnis:block/hive_heartbeat",
+-        "volume": 0.429
++        "volume": 0.349,
++        "pitch": 0.95,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:block/hive_heartbeat",
++        "volume": 0.349,
++        "pitch": 1.0,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:block/hive_heartbeat",
++        "volume": 0.349,
++        "pitch": 1.05,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:block/hive_heartbeat_02",
++        "volume": 0.349,
++        "pitch": 0.95,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:block/hive_heartbeat_02",
++        "volume": 0.349,
++        "pitch": 1.0,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:block/hive_heartbeat_02",
++        "volume": 0.349,
++        "pitch": 1.05,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -882,18 +1582,24 @@
+     "sounds": [
+       {
+         "name": "carnis:amb/hive_pulse_01",
++        "volume": 0.828,
++        "pitch": 1.0,
+         "stream": false,
+-        "pitch": 1.0
++        "attenuation_distance": 24
+       },
+       {
+         "name": "carnis:amb/hive_pulse_02",
++        "volume": 0.828,
++        "pitch": 1.0,
+         "stream": false,
+-        "pitch": 1.0
++        "attenuation_distance": 24
+       },
+       {
+         "name": "carnis:amb/hive_pulse_03",
++        "volume": 0.828,
++        "pitch": 1.0,
+         "stream": false,
+-        "pitch": 1.0
++        "attenuation_distance": 24
+       }
+     ]
+   },
+@@ -902,8 +1608,9 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/amb_surface",
++        "volume": 0.512,
+         "stream": true,
+-        "volume": 0.512
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -912,8 +1619,9 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/amb_deep",
++        "volume": 0.348,
+         "stream": true,
+-        "volume": 0.45
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -922,8 +1630,9 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/amb_core",
++        "volume": 0.509,
+         "stream": true,
+-        "volume": 0.509
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -932,8 +1641,9 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/amb_threshold",
++        "volume": 0.243,
+         "stream": true,
+-        "volume": 0.45
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -943,7 +1653,8 @@
+       {
+         "name": "carnis:hive/zone_stinger_intensify",
+         "volume": 0.953,
+-        "pitch": 1.0
++        "pitch": 1.0,
++        "attenuation_distance": 32
+       }
+     ]
+   },
+@@ -952,8 +1663,9 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/zone_stinger_release",
+-        "volume": 1.0,
+-        "pitch": 1.0
++        "volume": 0.715,
++        "pitch": 1.0,
++        "attenuation_distance": 32
+       }
+     ]
+   },
+@@ -962,8 +1674,9 @@
+     "sounds": [
+       {
+         "name": "carnis:hive/zone_stinger_deep",
+-        "volume": 1.0,
+-        "pitch": 1.0
++        "volume": 0.769,
++        "pitch": 1.0,
++        "attenuation_distance": 32
+       }
+     ]
+   },
+@@ -972,7 +1685,8 @@
+     "sounds": [
+       {
+         "name": "carnis:block/hive_membrane_place_01",
+-        "volume": 0.539
++        "volume": 0.74,
++        "attenuation_distance": 10
+       }
+     ]
+   },
+@@ -980,7 +1694,8 @@
+     "subtitle": "carnis.subtitle.hive_membrane_step",
+     "sounds": [
+       {
+-        "name": "carnis:block/hive_membrane_step_01"
++        "name": "carnis:block/hive_membrane_step_01",
++        "attenuation_distance": 12
+       }
+     ]
+   },
+@@ -990,7 +1705,65 @@
+       {
+         "name": "carnis:block/synapse_node_pulse_01",
+         "volume": 0.542,
+-        "stream": true
++        "pitch": 0.95,
++        "stream": true,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:block/synapse_node_pulse_01",
++        "volume": 0.542,
++        "pitch": 1.0,
++        "stream": true,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:block/synapse_node_pulse_01",
++        "volume": 0.542,
++        "pitch": 1.05,
++        "stream": true,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:block/synapse_node_pulse_02",
++        "volume": 0.542,
++        "pitch": 0.95,
++        "stream": true,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:block/synapse_node_pulse_02",
++        "volume": 0.542,
++        "pitch": 1.0,
++        "stream": true,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:block/synapse_node_pulse_02",
++        "volume": 0.542,
++        "pitch": 1.05,
++        "stream": true,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:block/synapse_node_pulse_03",
++        "volume": 0.542,
++        "pitch": 0.95,
++        "stream": true,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:block/synapse_node_pulse_03",
++        "volume": 0.542,
++        "pitch": 1.0,
++        "stream": true,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:block/synapse_node_pulse_03",
++        "volume": 0.542,
++        "pitch": 1.05,
++        "stream": true,
++        "attenuation_distance": 12
+       }
+     ]
+   },
+@@ -999,7 +1772,21 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/incubation_cyst_rupture_01",
+-        "volume": 0.46
++        "volume": 0.57,
++        "pitch": 0.94,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/incubation_cyst_rupture_01",
++        "volume": 0.57,
++        "pitch": 1.0,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/incubation_cyst_rupture_01",
++        "volume": 0.57,
++        "pitch": 1.06,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1008,8 +1795,24 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/incubation_cyst_ambient_01",
+-        "volume": 0.354,
+-        "stream": true
++        "volume": 0.426,
++        "pitch": 0.95,
++        "stream": true,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:entity/incubation_cyst_ambient_01",
++        "volume": 0.426,
++        "pitch": 1.0,
++        "stream": true,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:entity/incubation_cyst_ambient_01",
++        "volume": 0.426,
++        "pitch": 1.05,
++        "stream": true,
++        "attenuation_distance": 12
+       }
+     ]
+   },
+@@ -1018,7 +1821,39 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/sinew_shield_block_01",
+-        "volume": 0.516
++        "volume": 0.715,
++        "pitch": 0.92,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:entity/sinew_shield_block_01",
++        "volume": 0.715,
++        "pitch": 1.0,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:entity/sinew_shield_block_01",
++        "volume": 0.715,
++        "pitch": 1.08,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:entity/sinew_shield_block_02",
++        "volume": 0.715,
++        "pitch": 0.92,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:entity/sinew_shield_block_02",
++        "volume": 0.715,
++        "pitch": 1.0,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:entity/sinew_shield_block_02",
++        "volume": 0.715,
++        "pitch": 1.08,
++        "attenuation_distance": 12
+       }
+     ]
+   },
+@@ -1027,7 +1862,21 @@
+     "sounds": [
+       {
+         "name": "carnis:combat/ossified_scythe_swing_01",
+-        "volume": 0.477
++        "volume": 0.56,
++        "pitch": 0.92,
++        "attenuation_distance": 8
++      },
++      {
++        "name": "carnis:combat/ossified_scythe_swing_01",
++        "volume": 0.56,
++        "pitch": 1.0,
++        "attenuation_distance": 8
++      },
++      {
++        "name": "carnis:combat/ossified_scythe_swing_01",
++        "volume": 0.56,
++        "pitch": 1.08,
++        "attenuation_distance": 8
+       }
+     ]
+   },
+@@ -1036,7 +1885,39 @@
+     "sounds": [
+       {
+         "name": "carnis:combat/ossified_scythe_hit_01",
+-        "volume": 0.475
++        "volume": 0.475,
++        "pitch": 0.92,
++        "attenuation_distance": 10
++      },
++      {
++        "name": "carnis:combat/ossified_scythe_hit_01",
++        "volume": 0.475,
++        "pitch": 1.0,
++        "attenuation_distance": 10
++      },
++      {
++        "name": "carnis:combat/ossified_scythe_hit_01",
++        "volume": 0.475,
++        "pitch": 1.08,
++        "attenuation_distance": 10
++      },
++      {
++        "name": "carnis:combat/ossified_scythe_hit_02",
++        "volume": 0.475,
++        "pitch": 0.92,
++        "attenuation_distance": 10
++      },
++      {
++        "name": "carnis:combat/ossified_scythe_hit_02",
++        "volume": 0.475,
++        "pitch": 1.0,
++        "attenuation_distance": 10
++      },
++      {
++        "name": "carnis:combat/ossified_scythe_hit_02",
++        "volume": 0.475,
++        "pitch": 1.08,
++        "attenuation_distance": 10
+       }
+     ]
+   },
+@@ -1045,8 +1926,24 @@
+     "sounds": [
+       {
+         "name": "carnis:combat/bone_scythe_swing_01",
+-        "volume": 0.54,
+-        "stream": false
++        "volume": 0.694,
++        "pitch": 0.92,
++        "stream": false,
++        "attenuation_distance": 8
++      },
++      {
++        "name": "carnis:combat/bone_scythe_swing_01",
++        "volume": 0.694,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 8
++      },
++      {
++        "name": "carnis:combat/bone_scythe_swing_01",
++        "volume": 0.694,
++        "pitch": 1.08,
++        "stream": false,
++        "attenuation_distance": 8
+       }
+     ]
+   },
+@@ -1055,8 +1952,45 @@
+     "sounds": [
+       {
+         "name": "carnis:combat/bone_scythe_hit_01",
+-        "volume": 0.631,
+-        "stream": false
++        "volume": 0.905,
++        "pitch": 0.92,
++        "stream": false,
++        "attenuation_distance": 10
++      },
++      {
++        "name": "carnis:combat/bone_scythe_hit_01",
++        "volume": 0.905,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 10
++      },
++      {
++        "name": "carnis:combat/bone_scythe_hit_01",
++        "volume": 0.905,
++        "pitch": 1.08,
++        "stream": false,
++        "attenuation_distance": 10
++      },
++      {
++        "name": "carnis:combat/bone_scythe_hit_02",
++        "volume": 0.905,
++        "pitch": 0.92,
++        "stream": false,
++        "attenuation_distance": 10
++      },
++      {
++        "name": "carnis:combat/bone_scythe_hit_02",
++        "volume": 0.905,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 10
++      },
++      {
++        "name": "carnis:combat/bone_scythe_hit_02",
++        "volume": 0.905,
++        "pitch": 1.08,
++        "stream": false,
++        "attenuation_distance": 10
+       }
+     ]
+   },
+@@ -1065,7 +1999,39 @@
+     "sounds": [
+       {
+         "name": "carnis:entity/pustule_grenade_impact_01",
+-        "volume": 0.398
++        "volume": 0.466,
++        "pitch": 0.92,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:entity/pustule_grenade_impact_01",
++        "volume": 0.466,
++        "pitch": 1.0,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:entity/pustule_grenade_impact_01",
++        "volume": 0.466,
++        "pitch": 1.08,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:entity/pustule_grenade_impact_02",
++        "volume": 0.466,
++        "pitch": 0.92,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:entity/pustule_grenade_impact_02",
++        "volume": 0.466,
++        "pitch": 1.0,
++        "attenuation_distance": 12
++      },
++      {
++        "name": "carnis:entity/pustule_grenade_impact_02",
++        "volume": 0.466,
++        "pitch": 1.08,
++        "attenuation_distance": 12
+       }
+     ]
+   },
+@@ -1073,7 +2039,19 @@
+     "subtitle": "carnis.subtitle.pustule_grenade_throw",
+     "sounds": [
+       {
+-        "name": "carnis:entity/pustule_grenade_throw_01"
++        "name": "carnis:entity/pustule_grenade_throw_01",
++        "pitch": 0.92,
++        "attenuation_distance": 10
++      },
++      {
++        "name": "carnis:entity/pustule_grenade_throw_01",
++        "pitch": 1.0,
++        "attenuation_distance": 10
++      },
++      {
++        "name": "carnis:entity/pustule_grenade_throw_01",
++        "pitch": 1.08,
++        "attenuation_distance": 10
+       }
+     ]
+   },
+@@ -1082,7 +2060,21 @@
+     "sounds": [
+       {
+         "name": "carnis:item/purifier_lamp_ignite_01",
+-        "volume": 0.532
++        "volume": 0.532,
++        "pitch": 0.94,
++        "attenuation_distance": 10
++      },
++      {
++        "name": "carnis:item/purifier_lamp_ignite_01",
++        "volume": 0.532,
++        "pitch": 1.0,
++        "attenuation_distance": 10
++      },
++      {
++        "name": "carnis:item/purifier_lamp_ignite_01",
++        "volume": 0.532,
++        "pitch": 1.06,
++        "attenuation_distance": 10
+       }
+     ]
+   },
+@@ -1091,7 +2083,21 @@
+     "sounds": [
+       {
+         "name": "carnis:item/purification_vial_break_01",
+-        "volume": 0.649
++        "volume": 1.0,
++        "pitch": 0.92,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:item/purification_vial_break_01",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:item/purification_vial_break_01",
++        "volume": 1.0,
++        "pitch": 1.08,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1101,8 +2107,23 @@
+       {
+         "name": "carnis:entity/infected_slime_ambient_01",
+         "volume": 0.8,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_slime_ambient_01",
++        "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_slime_ambient_01",
++        "volume": 0.8,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1112,8 +2133,23 @@
+       {
+         "name": "carnis:entity/infected_slime_attack_01",
+         "volume": 0.366,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_slime_attack_01",
++        "volume": 0.366,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_slime_attack_01",
++        "volume": 0.366,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1123,8 +2159,23 @@
+       {
+         "name": "carnis:entity/infected_slime_hurt_01",
+         "volume": 0.518,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_slime_hurt_01",
++        "volume": 0.518,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_slime_hurt_01",
++        "volume": 0.518,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1134,8 +2185,23 @@
+       {
+         "name": "carnis:entity/infected_slime_death_01",
+         "volume": 0.479,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_slime_death_01",
++        "volume": 0.479,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_slime_death_01",
++        "volume": 0.479,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1145,8 +2211,23 @@
+       {
+         "name": "carnis:entity/infected_witch_ambient_01",
+         "volume": 0.8,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_witch_ambient_01",
++        "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_witch_ambient_01",
++        "volume": 0.8,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1156,8 +2237,23 @@
+       {
+         "name": "carnis:entity/infected_witch_attack_01",
+         "volume": 0.596,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_witch_attack_01",
++        "volume": 0.596,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_witch_attack_01",
++        "volume": 0.596,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1167,8 +2263,23 @@
+       {
+         "name": "carnis:entity/infected_witch_hurt_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_witch_hurt_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_witch_hurt_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1178,8 +2289,23 @@
+       {
+         "name": "carnis:entity/infected_witch_death_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_witch_death_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_witch_death_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1189,8 +2315,23 @@
+       {
+         "name": "carnis:entity/infected_enderman_ambient_01",
+         "volume": 0.8,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_enderman_ambient_01",
++        "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_enderman_ambient_01",
++        "volume": 0.8,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1200,8 +2341,23 @@
+       {
+         "name": "carnis:entity/infected_enderman_attack_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_enderman_attack_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_enderman_attack_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1211,8 +2367,23 @@
+       {
+         "name": "carnis:entity/infected_enderman_hurt_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_enderman_hurt_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_enderman_hurt_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1222,8 +2393,23 @@
+       {
+         "name": "carnis:entity/infected_enderman_death_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_enderman_death_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_enderman_death_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1233,8 +2419,23 @@
+       {
+         "name": "carnis:entity/infected_pillager_ambient_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_pillager_ambient_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_pillager_ambient_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1244,8 +2445,23 @@
+       {
+         "name": "carnis:entity/infected_pillager_attack_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_pillager_attack_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_pillager_attack_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1255,8 +2471,23 @@
+       {
+         "name": "carnis:entity/infected_pillager_hurt_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_pillager_hurt_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_pillager_hurt_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1266,8 +2497,23 @@
+       {
+         "name": "carnis:entity/infected_pillager_death_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_pillager_death_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_pillager_death_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1278,7 +2524,8 @@
+         "name": "carnis:entity/infected_blaze_ambient_01",
+         "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1289,7 +2536,8 @@
+         "name": "carnis:entity/infected_blaze_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1300,7 +2548,8 @@
+         "name": "carnis:entity/infected_blaze_hurt_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1311,7 +2560,8 @@
+         "name": "carnis:entity/infected_blaze_death_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1322,7 +2572,8 @@
+         "name": "carnis:entity/infected_guardian_ambient_01",
+         "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1333,7 +2584,8 @@
+         "name": "carnis:entity/infected_guardian_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1344,7 +2596,8 @@
+         "name": "carnis:entity/infected_guardian_hurt_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1355,7 +2608,8 @@
+         "name": "carnis:entity/infected_guardian_death_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1366,7 +2620,8 @@
+         "name": "carnis:entity/infected_phantom_ambient_01",
+         "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1377,7 +2632,8 @@
+         "name": "carnis:entity/infected_phantom_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1387,8 +2643,65 @@
+       {
+         "name": "carnis:entity/infected_phantom_hurt_01",
+         "volume": 0.678,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_phantom_hurt_01",
++        "volume": 0.678,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_phantom_hurt_01",
++        "volume": 0.678,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_phantom_hurt_02",
++        "volume": 0.678,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_phantom_hurt_02",
++        "volume": 0.678,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_phantom_hurt_02",
++        "volume": 0.678,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_phantom_hurt_03",
++        "volume": 0.678,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_phantom_hurt_03",
++        "volume": 0.678,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_phantom_hurt_03",
++        "volume": 0.678,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1398,8 +2711,65 @@
+       {
+         "name": "carnis:entity/infected_phantom_death_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_phantom_death_01",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_phantom_death_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_phantom_death_02",
++        "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_phantom_death_02",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_phantom_death_02",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_phantom_death_03",
++        "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_phantom_death_03",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_phantom_death_03",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1409,8 +2779,23 @@
+       {
+         "name": "carnis:entity/infected_ravager_ambient_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_ravager_ambient_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_ravager_ambient_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1420,8 +2805,23 @@
+       {
+         "name": "carnis:entity/infected_ravager_attack_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_ravager_attack_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_ravager_attack_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1431,8 +2831,23 @@
+       {
+         "name": "carnis:entity/infected_ravager_hurt_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_ravager_hurt_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_ravager_hurt_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1442,8 +2857,23 @@
+       {
+         "name": "carnis:entity/infected_ravager_death_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_ravager_death_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_ravager_death_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1454,7 +2884,8 @@
+         "name": "carnis:entity/infected_ghast_ambient_01",
+         "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1465,7 +2896,8 @@
+         "name": "carnis:entity/infected_ghast_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1476,7 +2908,8 @@
+         "name": "carnis:entity/infected_ghast_hurt_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1487,7 +2920,8 @@
+         "name": "carnis:entity/infected_ghast_death_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1498,7 +2932,8 @@
+         "name": "carnis:entity/infected_wither_skeleton_ambient_01",
+         "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1509,7 +2944,8 @@
+         "name": "carnis:entity/infected_wither_skeleton_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1520,7 +2956,8 @@
+         "name": "carnis:entity/infected_wither_skeleton_hurt_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1531,7 +2968,8 @@
+         "name": "carnis:entity/infected_wither_skeleton_death_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1542,7 +2980,8 @@
+         "name": "carnis:entity/infected_drowned_ambient_01",
+         "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1553,7 +2992,8 @@
+         "name": "carnis:entity/infected_drowned_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1564,7 +3004,8 @@
+         "name": "carnis:entity/infected_drowned_hurt_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1575,7 +3016,8 @@
+         "name": "carnis:entity/infected_drowned_death_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1585,8 +3027,23 @@
+       {
+         "name": "carnis:entity/infected_vindicator_ambient_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vindicator_ambient_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vindicator_ambient_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1596,8 +3053,23 @@
+       {
+         "name": "carnis:entity/infected_vindicator_attack_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vindicator_attack_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vindicator_attack_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1607,8 +3079,23 @@
+       {
+         "name": "carnis:entity/infected_vindicator_hurt_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vindicator_hurt_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vindicator_hurt_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1618,8 +3105,23 @@
+       {
+         "name": "carnis:entity/infected_vindicator_death_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vindicator_death_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vindicator_death_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1629,8 +3131,23 @@
+       {
+         "name": "carnis:entity/infected_evoker_ambient_01",
+         "volume": 0.8,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_evoker_ambient_01",
++        "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_evoker_ambient_01",
++        "volume": 0.8,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1640,8 +3157,23 @@
+       {
+         "name": "carnis:entity/infected_evoker_attack_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_evoker_attack_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_evoker_attack_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1651,8 +3183,23 @@
+       {
+         "name": "carnis:entity/infected_evoker_hurt_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_evoker_hurt_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_evoker_hurt_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1662,8 +3209,23 @@
+       {
+         "name": "carnis:entity/infected_evoker_death_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_evoker_death_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_evoker_death_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1674,7 +3236,8 @@
+         "name": "carnis:entity/infected_piglin_brute_ambient_01",
+         "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1685,7 +3248,8 @@
+         "name": "carnis:entity/infected_piglin_brute_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1696,7 +3260,8 @@
+         "name": "carnis:entity/infected_piglin_brute_hurt_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1707,7 +3272,8 @@
+         "name": "carnis:entity/infected_piglin_brute_death_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1718,7 +3284,8 @@
+         "name": "carnis:entity/infected_hoglin_ambient_01",
+         "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1729,7 +3296,8 @@
+         "name": "carnis:entity/infected_hoglin_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1740,7 +3308,8 @@
+         "name": "carnis:entity/infected_hoglin_hurt_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1751,7 +3320,8 @@
+         "name": "carnis:entity/infected_hoglin_death_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1762,7 +3332,8 @@
+         "name": "carnis:entity/infected_shulker_ambient_01",
+         "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1773,7 +3344,8 @@
+         "name": "carnis:entity/infected_shulker_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1784,7 +3356,8 @@
+         "name": "carnis:entity/infected_shulker_hurt_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1795,7 +3368,8 @@
+         "name": "carnis:entity/infected_shulker_death_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1806,7 +3380,8 @@
+         "name": "carnis:entity/infected_magma_cube_ambient_01",
+         "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1817,7 +3392,8 @@
+         "name": "carnis:entity/infected_magma_cube_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1827,8 +3403,65 @@
+       {
+         "name": "carnis:entity/infected_magma_cube_hurt_01",
+         "volume": 0.472,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_magma_cube_hurt_01",
++        "volume": 0.472,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_magma_cube_hurt_01",
++        "volume": 0.472,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_magma_cube_hurt_02",
++        "volume": 0.472,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_magma_cube_hurt_02",
++        "volume": 0.472,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_magma_cube_hurt_02",
++        "volume": 0.472,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_magma_cube_hurt_03",
++        "volume": 0.472,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_magma_cube_hurt_03",
++        "volume": 0.472,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_magma_cube_hurt_03",
++        "volume": 0.472,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1838,8 +3471,65 @@
+       {
+         "name": "carnis:entity/infected_magma_cube_death_01",
+         "volume": 0.436,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_magma_cube_death_01",
++        "volume": 0.436,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_magma_cube_death_01",
++        "volume": 0.436,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_magma_cube_death_02",
++        "volume": 0.436,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_magma_cube_death_02",
++        "volume": 0.436,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_magma_cube_death_02",
++        "volume": 0.436,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_magma_cube_death_03",
++        "volume": 0.436,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_magma_cube_death_03",
++        "volume": 0.436,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_magma_cube_death_03",
++        "volume": 0.436,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1849,8 +3539,23 @@
+       {
+         "name": "carnis:entity/infected_husk_ambient_01",
+         "volume": 0.8,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_husk_ambient_01",
++        "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_husk_ambient_01",
++        "volume": 0.8,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1860,8 +3565,23 @@
+       {
+         "name": "carnis:entity/infected_husk_attack_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_husk_attack_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_husk_attack_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1871,8 +3591,65 @@
+       {
+         "name": "carnis:entity/infected_husk_hurt_01",
+         "volume": 0.62,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_husk_hurt_01",
++        "volume": 0.62,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_husk_hurt_01",
++        "volume": 0.62,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_husk_hurt_02",
++        "volume": 0.62,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_husk_hurt_02",
++        "volume": 0.62,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_husk_hurt_02",
++        "volume": 0.62,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_husk_hurt_03",
++        "volume": 0.62,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_husk_hurt_03",
++        "volume": 0.62,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_husk_hurt_03",
++        "volume": 0.62,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1882,8 +3659,65 @@
+       {
+         "name": "carnis:entity/infected_husk_death_01",
+         "volume": 0.512,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_husk_death_01",
++        "volume": 0.512,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_husk_death_01",
++        "volume": 0.512,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_husk_death_02",
++        "volume": 0.512,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_husk_death_02",
++        "volume": 0.512,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_husk_death_02",
++        "volume": 0.512,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_husk_death_03",
++        "volume": 0.512,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_husk_death_03",
++        "volume": 0.512,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_husk_death_03",
++        "volume": 0.512,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1893,8 +3727,23 @@
+       {
+         "name": "carnis:entity/infected_stray_ambient_01",
+         "volume": 0.279,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_stray_ambient_01",
++        "volume": 0.279,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_stray_ambient_01",
++        "volume": 0.279,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1905,7 +3754,8 @@
+         "name": "carnis:entity/infected_stray_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1915,8 +3765,65 @@
+       {
+         "name": "carnis:entity/infected_stray_hurt_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_stray_hurt_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_stray_hurt_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_stray_hurt_02",
++        "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_stray_hurt_02",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_stray_hurt_02",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_stray_hurt_03",
++        "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_stray_hurt_03",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_stray_hurt_03",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1926,8 +3833,65 @@
+       {
+         "name": "carnis:entity/infected_stray_death_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_stray_death_01",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_stray_death_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_stray_death_02",
++        "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_stray_death_02",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_stray_death_02",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_stray_death_03",
++        "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_stray_death_03",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_stray_death_03",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1937,8 +3901,23 @@
+       {
+         "name": "carnis:entity/infected_cave_spider_ambient_01",
+         "volume": 0.8,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_cave_spider_ambient_01",
++        "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_cave_spider_ambient_01",
++        "volume": 0.8,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1949,7 +3928,8 @@
+         "name": "carnis:entity/infected_cave_spider_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1959,8 +3939,65 @@
+       {
+         "name": "carnis:entity/infected_cave_spider_hurt_01",
+         "volume": 0.516,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_cave_spider_hurt_01",
++        "volume": 0.516,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_cave_spider_hurt_01",
++        "volume": 0.516,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_cave_spider_hurt_02",
++        "volume": 0.516,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_cave_spider_hurt_02",
++        "volume": 0.516,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_cave_spider_hurt_02",
++        "volume": 0.516,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_cave_spider_hurt_03",
++        "volume": 0.516,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_cave_spider_hurt_03",
++        "volume": 0.516,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_cave_spider_hurt_03",
++        "volume": 0.516,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1970,8 +4007,65 @@
+       {
+         "name": "carnis:entity/infected_cave_spider_death_01",
+         "volume": 0.385,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_cave_spider_death_01",
++        "volume": 0.385,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_cave_spider_death_01",
++        "volume": 0.385,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_cave_spider_death_02",
++        "volume": 0.385,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_cave_spider_death_02",
++        "volume": 0.385,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_cave_spider_death_02",
++        "volume": 0.385,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_cave_spider_death_03",
++        "volume": 0.385,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_cave_spider_death_03",
++        "volume": 0.385,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_cave_spider_death_03",
++        "volume": 0.385,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1981,8 +4075,23 @@
+       {
+         "name": "carnis:entity/infected_silverfish_ambient_01",
+         "volume": 0.8,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_silverfish_ambient_01",
++        "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_silverfish_ambient_01",
++        "volume": 0.8,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -1993,7 +4102,8 @@
+         "name": "carnis:entity/infected_silverfish_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2003,8 +4113,65 @@
+       {
+         "name": "carnis:entity/infected_silverfish_hurt_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_silverfish_hurt_01",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_silverfish_hurt_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_silverfish_hurt_02",
++        "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_silverfish_hurt_02",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_silverfish_hurt_02",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_silverfish_hurt_03",
++        "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_silverfish_hurt_03",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_silverfish_hurt_03",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2014,8 +4181,65 @@
+       {
+         "name": "carnis:entity/infected_silverfish_death_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_silverfish_death_01",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_silverfish_death_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_silverfish_death_02",
++        "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_silverfish_death_02",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_silverfish_death_02",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_silverfish_death_03",
++        "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_silverfish_death_03",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_silverfish_death_03",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2025,8 +4249,23 @@
+       {
+         "name": "carnis:entity/infected_endermite_ambient_01",
+         "volume": 0.8,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_endermite_ambient_01",
++        "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_endermite_ambient_01",
++        "volume": 0.8,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2037,7 +4276,8 @@
+         "name": "carnis:entity/infected_endermite_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2047,8 +4287,65 @@
+       {
+         "name": "carnis:entity/infected_endermite_hurt_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_endermite_hurt_01",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_endermite_hurt_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_endermite_hurt_02",
++        "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_endermite_hurt_02",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_endermite_hurt_02",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_endermite_hurt_03",
++        "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_endermite_hurt_03",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_endermite_hurt_03",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2058,8 +4355,65 @@
+       {
+         "name": "carnis:entity/infected_endermite_death_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_endermite_death_01",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_endermite_death_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_endermite_death_02",
++        "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_endermite_death_02",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_endermite_death_02",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_endermite_death_03",
++        "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_endermite_death_03",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_endermite_death_03",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2070,7 +4424,8 @@
+         "name": "carnis:entity/infected_piglin_ambient_01",
+         "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2081,7 +4436,8 @@
+         "name": "carnis:entity/infected_piglin_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2092,7 +4448,8 @@
+         "name": "carnis:entity/infected_piglin_hurt_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2103,7 +4460,8 @@
+         "name": "carnis:entity/infected_piglin_death_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2114,7 +4472,8 @@
+         "name": "carnis:entity/infected_zoglin_ambient_01",
+         "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2125,7 +4484,8 @@
+         "name": "carnis:entity/infected_zoglin_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2136,7 +4496,8 @@
+         "name": "carnis:entity/infected_zoglin_hurt_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2147,7 +4508,8 @@
+         "name": "carnis:entity/infected_zoglin_death_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2157,8 +4519,23 @@
+       {
+         "name": "carnis:entity/infected_vex_ambient_01",
+         "volume": 0.294,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vex_ambient_01",
++        "volume": 0.294,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vex_ambient_01",
++        "volume": 0.294,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2169,7 +4546,8 @@
+         "name": "carnis:entity/infected_vex_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2179,8 +4557,65 @@
+       {
+         "name": "carnis:entity/infected_vex_hurt_01",
+         "volume": 0.439,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vex_hurt_01",
++        "volume": 0.439,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vex_hurt_01",
++        "volume": 0.439,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vex_hurt_02",
++        "volume": 0.439,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vex_hurt_02",
++        "volume": 0.439,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vex_hurt_02",
++        "volume": 0.439,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vex_hurt_03",
++        "volume": 0.439,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vex_hurt_03",
++        "volume": 0.439,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vex_hurt_03",
++        "volume": 0.439,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2190,8 +4625,65 @@
+       {
+         "name": "carnis:entity/infected_vex_death_01",
+         "volume": 0.537,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vex_death_01",
++        "volume": 0.537,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vex_death_01",
++        "volume": 0.537,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vex_death_02",
++        "volume": 0.537,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vex_death_02",
++        "volume": 0.537,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vex_death_02",
++        "volume": 0.537,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vex_death_03",
++        "volume": 0.537,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vex_death_03",
++        "volume": 0.537,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_vex_death_03",
++        "volume": 0.537,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2202,7 +4694,8 @@
+         "name": "carnis:entity/infected_illusioner_ambient_01",
+         "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2213,7 +4706,8 @@
+         "name": "carnis:entity/infected_illusioner_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2224,7 +4718,8 @@
+         "name": "carnis:entity/infected_illusioner_hurt_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2235,7 +4730,8 @@
+         "name": "carnis:entity/infected_illusioner_death_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2246,7 +4742,8 @@
+         "name": "carnis:entity/infected_bogged_ambient_01",
+         "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2257,7 +4754,8 @@
+         "name": "carnis:entity/infected_bogged_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2268,7 +4766,8 @@
+         "name": "carnis:entity/infected_bogged_hurt_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2279,7 +4778,8 @@
+         "name": "carnis:entity/infected_bogged_death_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2290,7 +4790,8 @@
+         "name": "carnis:entity/infected_breeze_ambient_01",
+         "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2301,7 +4802,8 @@
+         "name": "carnis:entity/infected_breeze_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2312,7 +4814,8 @@
+         "name": "carnis:entity/infected_breeze_hurt_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2323,7 +4826,8 @@
+         "name": "carnis:entity/infected_breeze_death_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2333,8 +4837,23 @@
+       {
+         "name": "carnis:entity/infected_creaking_ambient_01",
+         "volume": 0.8,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_creaking_ambient_01",
++        "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_creaking_ambient_01",
++        "volume": 0.8,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2345,7 +4864,8 @@
+         "name": "carnis:entity/infected_creaking_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2355,8 +4875,65 @@
+       {
+         "name": "carnis:entity/infected_creaking_hurt_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_creaking_hurt_01",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_creaking_hurt_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_creaking_hurt_02",
++        "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_creaking_hurt_02",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_creaking_hurt_02",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_creaking_hurt_03",
++        "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_creaking_hurt_03",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_creaking_hurt_03",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2366,8 +4943,65 @@
+       {
+         "name": "carnis:entity/infected_creaking_death_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_creaking_death_01",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_creaking_death_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_creaking_death_02",
++        "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_creaking_death_02",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_creaking_death_02",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_creaking_death_03",
++        "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_creaking_death_03",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_creaking_death_03",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2377,8 +5011,23 @@
+       {
+         "name": "carnis:entity/infected_warden_ambient_01",
+         "volume": 0.8,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_warden_ambient_01",
++        "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_warden_ambient_01",
++        "volume": 0.8,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2389,7 +5038,8 @@
+         "name": "carnis:entity/infected_warden_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2399,8 +5049,65 @@
+       {
+         "name": "carnis:entity/infected_warden_hurt_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_warden_hurt_01",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_warden_hurt_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_warden_hurt_02",
++        "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_warden_hurt_02",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_warden_hurt_02",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_warden_hurt_03",
++        "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_warden_hurt_03",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_warden_hurt_03",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2410,8 +5117,65 @@
+       {
+         "name": "carnis:entity/infected_warden_death_01",
+         "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_warden_death_01",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_warden_death_01",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_warden_death_02",
++        "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_warden_death_02",
++        "volume": 1.0,
++        "pitch": 1.0,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_warden_death_02",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_warden_death_03",
++        "volume": 1.0,
++        "pitch": 0.94,
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_warden_death_03",
++        "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
++      },
++      {
++        "name": "carnis:entity/infected_warden_death_03",
++        "volume": 1.0,
++        "pitch": 1.06,
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2422,7 +5186,8 @@
+         "name": "carnis:entity/infected_wither_ambient_01",
+         "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2433,7 +5198,8 @@
+         "name": "carnis:entity/infected_wither_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2444,7 +5210,8 @@
+         "name": "carnis:entity/infected_wither_hurt_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2455,7 +5222,8 @@
+         "name": "carnis:entity/infected_wither_death_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2466,7 +5234,8 @@
+         "name": "carnis:entity/infected_zombie_villager_ambient_01",
+         "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2477,7 +5246,8 @@
+         "name": "carnis:entity/infected_zombie_villager_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2488,7 +5258,8 @@
+         "name": "carnis:entity/infected_zombie_villager_hurt_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2499,7 +5270,8 @@
+         "name": "carnis:entity/infected_zombie_villager_death_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2510,7 +5282,8 @@
+         "name": "carnis:entity/infected_elder_guardian_ambient_01",
+         "volume": 0.8,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2521,7 +5294,8 @@
+         "name": "carnis:entity/infected_elder_guardian_attack_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2532,7 +5306,8 @@
+         "name": "carnis:entity/infected_elder_guardian_hurt_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   },
+@@ -2543,7 +5318,8 @@
+         "name": "carnis:entity/infected_elder_guardian_death_01",
+         "volume": 1.0,
+         "pitch": 1.0,
+-        "stream": false
++        "stream": false,
++        "attenuation_distance": 16
+       }
+     ]
+   }

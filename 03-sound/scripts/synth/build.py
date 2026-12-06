@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Сборка нового банка CARNIS (Пакет 3 «Материалы»).
+"""Сборка банка CARNIS.
 
     PYTHONPATH=/tmp/pylibs python3 -m synth.build --p2 .work/p2/sounds --out .work/p3/sounds
+    PYTHONPATH=/tmp/pylibs python3 -m synth.build --variants-only --out .work/p5/sounds
 
 Каждый файл синтезируется заново (synth/manifest.py), подгоняется под паспорт
 прежнего файла (длительность, LUFS-M, пик) и кодируется в OGG Vorbis q5, 44,1 кГц, моно.
+Варианты Пакета 5 (manifest.VARIANTS) — новые файлы, их паспорт равен паспорту исходного
+файла, а рецепт тот же: отличается только зерно генератора (оно выводится из имени файла).
 """
 import argparse
 import json
@@ -23,7 +26,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 import soundlab  # noqa: E402
 
 from synth import core as C  # noqa: E402
-from synth.manifest import MANIFEST  # noqa: E402
+from synth.manifest import MANIFEST, VARIANTS  # noqa: E402
 
 FF = os.environ.get("FFMPEG", "ffmpeg")
 HARD_PEAK_DBFS = -1.3      # жёсткая норма на пик после кодека (T-3140: −1,20 дБFS с запасом)
@@ -202,7 +205,8 @@ def build_one(job):
         m = best
     os.remove(wav)
     tr = soundlab.translate(dst)
-    return dict(rel=rel, dur=m["duration_s"], lufs_m=m["lufs_m_max"], peak=m["peak_dbfs"], tp=m["true_peak_dbtp"],
+    return dict(rel=rel, variant_of=VARIANTS.get(rel), dur=m["duration_s"], lufs_m=m["lufs_m_max"],
+                peak=m["peak_dbfs"], tp=m["true_peak_dbtp"],
                 crest=m["crest_db"], sub150=tr["energy_below_150_pct"], d_small=tr["delta_small_db"],
                 t_lufs=target["lufs_m_max"], t_peak=target["peak_dbfs"], t_dur=target["duration_s"],
                 lead_ms=m["lead_rel_ms"], end_db=m["end_dbfs"], sec=round(time.time() - t0, 2))
@@ -214,15 +218,24 @@ def main(argv=None):
     ap.add_argument("--meter", default=".work/p2_meter.json")
     ap.add_argument("--out", default=".work/p3/sounds")
     ap.add_argument("--only", action="append", default=[])
+    ap.add_argument("--variants-only", action="store_true", help="собрать только варианты Пакета 5")
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--report", default=None)
     a = ap.parse_args(argv)
     targets = load_targets(a.p2, a.meter)
+    for new, src in VARIANTS.items():
+        if src not in targets:
+            print("нет паспорта исходного файла:", src)
+            return 2
+        targets[new] = targets[src]
     missing = [r for r in MANIFEST if r not in targets]
     if missing:
         print("нет паспортов:", missing[:5])
         return 2
-    jobs = [(r, targets[r], a.out) for r in sorted(MANIFEST) if not a.only or any(s in r for s in a.only)]
+    if a.variants_only:
+        jobs = [(r, targets[r], a.out) for r in sorted(VARIANTS)]
+    else:
+        jobs = [(r, targets[r], a.out) for r in sorted(MANIFEST) if not a.only or any(s in r for s in a.only)]
     os.makedirs(a.out, exist_ok=True)
     t0 = time.time()
     rows = []
