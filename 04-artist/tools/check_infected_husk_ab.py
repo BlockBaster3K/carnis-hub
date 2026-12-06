@@ -65,6 +65,26 @@ for variant in 'ab':
       if part_name=='head': assert matched>=15, 'слишком мало покрытых стыков головы'
     assert all(n in byname for n in ('temple_growth_root','temple_growth_lobe_1','temple_growth_lobe_2'))
     assert all(byname[n]['parent']=='head' for n in ('temple_growth_root','temple_growth_lobe_1','temple_growth_lobe_2'))
+    # Ваниль использует legacy-текстуру: левые конечности берут зеркальные UV правых.
+    # Базовые грани у всех четырёх конечностей должны быть полностью непрозрачными.
+    vanilla=Image.open(p/'reference/husk.png').convert('RGBA')
+    for limb in ('rightArm','leftArm','rightLeg','leftLeg'):
+      cube=byname[limb]['cubes'][0]
+      right_uv=[40,16] if 'Arm' in limb else [0,16]
+      source=gr._cube_uv({'uv':right_uv},cube['size'])
+      mirrored=limb.startswith('left')
+      if mirrored: source['east'],source['west']=source['west'],source['east']
+      intact=0
+      for face in ('north','south','east','west','up','down'):
+        x,y=cube['uv'][face]['uv'];w,h=cube['uv'][face]['uv_size'];sx,sy,sw,sh=source[face]
+        for j in range(h):
+          for i in range(w):
+            got=atlas.getpixel((x+i,y+j));assert got[3]==255,('прозрачная базовая конечность',variant,limb,face,i,j)
+            u=(i+.5)/w;v=(j+.5)/h
+            if mirrored: u=1-u
+            expected=vanilla.getpixel((int(sx+u*sw),int(sy+v*sh)))
+            if expected[3]==255 and got==expected: intact+=1
+      assert intact>=20,('нет узнаваемых ванильных пикселей',variant,limb,intact)
     patterns=[]
     for limb in ('rightArm','leftArm','rightLeg','leftLeg'):
         cubes=byname[limb]['cubes']; assert .25<=cubes[1]['inflate']<=.255
@@ -109,4 +129,4 @@ for variant in 'ab':
     with tempfile.NamedTemporaryFile(mode='w',suffix='.json') as f:
         json.dump(geo,f);f.flush();r=subprocess.run([sys.executable,str(root/'02-reviewer/tools/geo_pairs_d5.py'),f.name],capture_output=True,text=True)
         assert r.returncode==0,r.stdout[-1000:]
-    print(name, 'UV, цвет, лицо/слои, стыки всех 6 частей, окрашенная основа, опухоль, разные конечности, клипы и контакт смерти с полом, D5 без прозрачных оболочек: OK')
+    print(name, 'UV, цвет, лицо/слои, стыки всех 6 частей, окрашенная основа, опухоль, непрозрачные ванильные конечности с mirrored UV, разные конечности, клипы и контакт смерти с полом, D5 без прозрачных оболочек: OK')

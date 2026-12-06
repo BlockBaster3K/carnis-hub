@@ -180,7 +180,14 @@ def make(var):
  name='infected_husk_'+var; rng=random.Random(394 if var=='a' else 588)
  bones=json.loads(json.dumps(basebones)); parts=[]
  for bi,b in enumerate(bones):
-    c=b['cubes'][0]; c.pop('mirror',None); source=gr._cube_uv(c,c['size']); c.pop('uv',None)
+    c=b['cubes'][0]; c.pop('mirror',None)
+    # Ванильный husk использует legacy-атлас: левые рука/нога не заполнены.
+    # Берём соответствующую правую конечность с зеркальным разворотом UV.
+    mirror=b['name'] in ('leftArm','leftLeg')
+    source_uv=([40,16] if b['name']=='leftArm' else [0,16]) if mirror else c['uv']
+    source=gr._cube_uv({'uv':source_uv},c['size'])
+    if mirror: source['east'],source['west']=source['west'],source['east']
+    c.pop('uv',None)
     parts.append((c,'base',source,b['name']))
     # Ванильная husk.png не содержит второго скин-слоя: используем один слой инфекции на 0.25.
     decal={'origin':c['origin'][:],'size':c['size'][:],'inflate':round(0.25 + bi*0.001, 3)};b['cubes'].append(decal)
@@ -245,7 +252,8 @@ def make(var):
         point=surface_point(f,u,v)
         if mat in ('base','cloth'):
           su,sv,sw,sh=src[f]; image=vanilla if mat=='base' else garment
-          px=image.getpixel((min(63,int(su+u*sw)),min(63,int(sv+v*sh))))
+          source_u=(1-u) if part in ('leftArm','leftLeg') else u
+          px=image.getpixel((min(63,int(su+source_u*sw)),min(63,int(sv+v*sh))))
           if px[3]==0:
             if mat=='base' and mask>=.44: px=(*surface_flesh(point,var),255)
             else: continue
@@ -343,11 +351,11 @@ manifest=[make('a'),make('b')]
 (P/'viewer/models.json').write_text(json.dumps({'models':manifest},indent=2)+'\n')
 # Превью остаётся автономным; общий вьюер взят из проекта и использует собственный кеш-ключ.
 for n in ('three.module.js','OrbitControls.js','entity.js'): shutil.copy2(R/'04-artist/viewer'/n,P/'viewer'/n)
-h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ КАДАВР — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два кадавра · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=husk-r1"')
+h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ КАДАВР — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два кадавра · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=husk-r2"')
 (P/'viewer/index.html').write_text(h)
 js=P/'viewer/entity.js';s=js.read_text().replace('0xff5c39','0x00ffff').replace("'#ff5c39'","'#00ffff'")
 s=s.replace('o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length ? \'\' : \' (статика)\'}`;', 'o.textContent = (m.name.endsWith(\'_a\') ? \'A — Иссохший крушитель\' : m.name.endsWith(\'_b\') ? \'B — Трупный сифон\' : \'—\') + ` · ${m.cubes} кубов`;')
 s=s.replace('const u0 = uv.getX(idx), v0 = uv.getY(idx);', 'const u0 = fi < 2 ? 1 - uv.getX(idx) : uv.getX(idx), v0 = uv.getY(idx);')
-s=s.replace('${name}.animation.json`','${name}.animation.json?v=husk-r1`')
-s=s.replace('${name}.geo.json`','${name}.geo.json?v=husk-r1`').replace('${name}.png`','${name}.png?v=husk-r1`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=husk-r1`').replace("fetch('./models.json')","fetch('./models.json?v=husk-r1')")
+s=s.replace('${name}.animation.json`','${name}.animation.json?v=husk-r2`')
+s=s.replace('${name}.geo.json`','${name}.geo.json?v=husk-r2`').replace('${name}.png`','${name}.png?v=husk-r2`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=husk-r2`').replace("fetch('./models.json')","fetch('./models.json?v=husk-r2')")
 js.write_text(s)
