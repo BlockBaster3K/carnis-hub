@@ -27,8 +27,8 @@ import org.joml.Vector3f;
  *       травы, цветы, папоротники, саженцы, грибы, кусты) → в воздух
  *       (подводная — в воду), Улей получает <b>2 биомассы</b>.</li>
  * </ul>
- * Биомасса идёт в общий фонд {@link CarnisWorldData#addBiomassPoints},
- * не пополняя отдельный запас сердца.
+ * Подтверждённая привязанная плоть пополняет казну своего улья; непривязанная
+ * продолжает пополнять общий legacy-фонд. Мир и казна не сохраняются атомарно.
  *
  * <p><b>Цена производительности:</b> никакого полного перебора объёма. На один
  * случайный тик плоти — один бросок 1/4 и до {@value #MAX_PROBES} разных
@@ -54,8 +54,9 @@ public final class FleshFeeding {
         // A stale random-tick state is not evidence that living flesh is still present.
         if (fleshPos == null || !level.isInWorldBounds(fleshPos) || !level.hasChunkAt(fleshPos)
                 || !level.getBlockState(fleshPos).is(com.carnis.mod.init.ModBlocks.LIVING_FLESH.get())) return;
-        var source = com.carnis.mod.economy.WaterInfectionFence.capture(level, fleshPos);
-        if (source == null || !level.getWorldBorder().isWithinBounds(fleshPos)) return;
+        var bound = com.carnis.mod.economy.FleshVegetationEconomy.capture(level, fleshPos);
+        var source = bound == null ? com.carnis.mod.economy.WaterInfectionFence.capture(level, fleshPos) : null;
+        if (bound == null && source == null || !level.getWorldBorder().isWithinBounds(fleshPos)) return;
 
         float consumeChance = strength / 100.0F;
         BlockState dirt = Blocks.DIRT.defaultBlockState();
@@ -70,7 +71,8 @@ public final class FleshFeeding {
         int step;
         do { step = 1 + random.nextInt(74); } while (step % 3 == 0 || step % 5 == 0);
         for (int probe = 0; probe < MAX_PROBES && converted < limit; probe++) {
-            if (!com.carnis.mod.economy.WaterInfectionFence.valid(level, source)
+            if (!(bound != null ? com.carnis.mod.economy.FleshVegetationEconomy.valid(level, bound)
+                    : com.carnis.mod.economy.WaterInfectionFence.valid(level, source))
                     || !level.getWorldBorder().isWithinBounds(fleshPos)) break;
             int cell = (start + probe * step) % 75;
             cursor.set(fleshPos.getX() + cell % 5 - 2,
@@ -97,27 +99,43 @@ public final class FleshFeeding {
             BlockPos target = cursor.immutable();
             if (!HiveNetwork.heartAlive(level)) break;
             // This path has no proof for replacing block entities, indices or adjacent claims.
+            long amount = turf ? 1L : 2L;
             if (state.hasBlockEntity() || level.getBlockEntity(target) != null
-                    || !com.carnis.mod.economy.WaterInfectionFence.target(level, source, target)
+                    || !(bound != null ? com.carnis.mod.economy.FleshVegetationEconomy.target(level, bound, target)
+                         : com.carnis.mod.economy.WaterInfectionFence.target(level, source, target))
+                    || bound != null && !com.carnis.mod.economy.FleshVegetationEconomy.canCredit(level, bound, amount)
                     || !level.getBlockState(target).equals(state)) continue;
+            if (bound != null && !com.carnis.mod.economy.FleshVegetationEconomy.tryEnter(level, target)) continue;
             try {
-                if (!level.setBlockAndUpdate(target, replacement)) {
-                    com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=flesh_feeding_uncertain pos={} reason=set_rejected world_save_atomic=false",target);
+                try {
+                    if (!level.setBlockAndUpdate(target, replacement)) {
+                        com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=flesh_feeding_uncertain pos={} reason=set_rejected world_save_atomic=false",target);
+                        break;
+                    }
+                } catch (RuntimeException failure) {
+                    com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=flesh_feeding_uncertain pos={} reason={} world_save_atomic=false",target,failure.toString());
                     break;
                 }
-            } catch (RuntimeException failure) {
-                com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=flesh_feeding_uncertain pos={} reason={} world_save_atomic=false",target,failure.toString());
-                break;
+                // setBlock may invoke arbitrary callbacks: an uncertain mutation is never credited.
+                if (!HiveNetwork.heartAlive(level) || !level.getWorldBorder().isWithinBounds(fleshPos) || !level.getWorldBorder().isWithinBounds(target)
+                        || !(bound != null ? com.carnis.mod.economy.FleshVegetationEconomy.target(level, bound, target)
+                             : com.carnis.mod.economy.WaterInfectionFence.target(level, source, target))
+                        || !level.getBlockState(target).equals(replacement) || level.getBlockEntity(target) != null) {
+                    com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=flesh_feeding_uncertain pos={} reason=post_set_changed world_save_atomic=false",target);
+                    break;
+                }
+                if (bound != null) {
+                    if (!com.carnis.mod.economy.FleshVegetationEconomy.credit(level, bound, target, amount)) {
+                        com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=vegetation_feeding_uncertain hive={} target={} reason=credit_failed world_save_atomic=false", bound.hive(), target);
+                        break;
+                    }
+                } else {
+                    CarnisWorldData.get(level).addBiomassPoints(turf ? 1L : 2L);
+                    com.carnis.mod.network.ModMessages.sendToPlayersInLevel(level);
+                }
+            } finally {
+                if (bound != null) com.carnis.mod.economy.FleshVegetationEconomy.leave(level, target);
             }
-            // setBlock may invoke arbitrary callbacks: an uncertain mutation is never credited.
-            if (!HiveNetwork.heartAlive(level) || !level.getWorldBorder().isWithinBounds(fleshPos) || !level.getWorldBorder().isWithinBounds(target)
-                    || !com.carnis.mod.economy.WaterInfectionFence.target(level, source, target)
-                    || !level.getBlockState(target).equals(replacement) || level.getBlockEntity(target) != null) {
-                com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=flesh_feeding_uncertain pos={} reason=post_set_changed world_save_atomic=false",target);
-                break;
-            }
-            CarnisWorldData.get(level).addBiomassPoints(turf ? 1L : 2L);
-            com.carnis.mod.network.ModMessages.sendToPlayersInLevel(level);
             converted++;
             level.sendParticles(DUST, target.getX() + 0.5D, target.getY() + 1.0D, target.getZ() + 0.5D,
                     3, 1.0D, 0.3D, 1.0D, 0.0D);

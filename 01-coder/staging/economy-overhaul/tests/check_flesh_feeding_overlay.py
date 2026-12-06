@@ -12,3 +12,8 @@ assert s.index('addBiomassPoints(turf ? 1L : 2L)') < s.index('level.sendParticle
 assert 'flesh_feeding_uncertain' in s
 assert 'FleshFeeding.feedFromFlesh(level, pos, random)' in (root/'block/FleshBlock.java').read_text()
 print('check_flesh_feeding_overlay: PASS (source structure only)')
+
+assert 'FleshVegetationEconomy.capture(level, fleshPos)' in s
+assert s.index('FleshVegetationEconomy.canCredit') < s.index('level.setBlockAndUpdate(target, replacement)')
+assert s.index('level.setBlockAndUpdate(target, replacement)') < s.index('FleshVegetationEconomy.credit')
+assert s.count('FleshVegetationEconomy.target(level, bound, target)') == 2

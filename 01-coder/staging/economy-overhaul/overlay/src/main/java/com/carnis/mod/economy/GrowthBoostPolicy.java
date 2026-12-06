@@ -3,7 +3,7 @@ package com.carnis.mod.economy;
 /** Pure scheduling policy. Actual mutations must independently journal and enforce their costs. */
 public final class GrowthBoostPolicy {
     public static final int MAX_SOURCES_PER_PULSE = 24;
-    public static final int RADIUS = 24;
+    public static final int RADIUS = 32;
     public static final long MIN_GROWTH_FUNDS = 5;
     private GrowthBoostPolicy() { }
     public static boolean canAttempt(long available, long reserve) {

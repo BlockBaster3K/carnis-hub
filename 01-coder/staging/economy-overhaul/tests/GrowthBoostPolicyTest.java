@@ -2,6 +2,7 @@ import com.carnis.mod.economy.GrowthBoostPolicy;
 public final class GrowthBoostPolicyTest {
     private static void check(boolean v, String m) { if (!v) throw new AssertionError(m); }
     public static void main(String[] args) {
+        check(GrowthBoostPolicy.RADIUS == 32, "boost reaches normal heart infection radius");
         check(!GrowthBoostPolicy.canAttempt(100, 100), "reserve protected");
         check(!GrowthBoostPolicy.canAttempt(104, 100), "less than an action");
         check(GrowthBoostPolicy.canAttempt(105, 100), "one paid action available");
