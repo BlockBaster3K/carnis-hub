@@ -2,8 +2,8 @@
   "models": [
     {
       "name": "infected_stray_a",
-      "cubes": 64,
-      "bones": 53,
+      "cubes": 67,
+      "bones": 56,
       "atlas": [
         256,
         256
@@ -60,8 +60,8 @@
     },
     {
       "name": "infected_stray_b",
-      "cubes": 57,
-      "bones": 46,
+      "cubes": 60,
+      "bones": 49,
       "atlas": [
         256,
         256

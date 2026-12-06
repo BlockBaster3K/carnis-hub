@@ -27,6 +27,43 @@ for variant in 'ab':
                 rects.append((x,y,w,h))
     for (x,y,w,h),(X,Y,W,H) in combinations(rects,2):
         assert not (x<X+W and X<x+w and y<Y+H and Y<y+h), 'UV overlap'
+    # Любой непрозрачный тексель инфекционной оболочки лежит над окрашенной плотью,
+    # а не над нетронутой ванильной текстурой или пустотой.
+    for part_name in ('head','body','rightArm','leftArm','rightLeg','leftLeg'):
+      original,_,outer=byname[part_name]['cubes']
+      for face in ('north','south','east','west','up','down'):
+        a=original['uv'][face];d=outer['uv'][face]
+        assert a['uv_size']==d['uv_size']
+        x,y=a['uv'];X,Y=d['uv'];w,h=d['uv_size']
+        for j in range(h):
+          for i in range(w):
+            top=atlas.getpixel((X+i,Y+j))
+            if top[3]: assert atlas.getpixel((x+i,y+j))==top,(part_name,face,i,j)
+    edges=[(('north','left'),('east','left'),False),(('north','right'),('west','right'),False),
+           (('south','right'),('east','right'),False),(('south','left'),('west','left'),False),
+           (('north','top'),('up','top'),True),(('south','top'),('up','bottom'),False),
+           (('north','bottom'),('down','bottom'),True),(('south','bottom'),('down','top'),False),
+           (('east','top'),('up','right'),False),(('west','top'),('up','left'),True),
+           (('east','bottom'),('down','right'),True),(('west','bottom'),('down','left'),False)]
+    def edge(c,face,side):
+      uv=c['uv'][face];x,y=uv['uv'];w,h=uv['uv_size']
+      if side=='left': return [(x,y+j) for j in range(h)]
+      if side=='right': return [(x+w-1,y+j) for j in range(h)]
+      if side=='top': return [(x+j,y) for j in range(w)]
+      return [(x+j,y+h-1) for j in range(w)]
+    outer=byname['head']['cubes'][2]; matched=0
+    for a,b,rev in edges:
+      e1=edge(outer,*a);e2=edge(outer,*b)
+      if rev:e2.reverse()
+      for x,y in zip(e1,e2):
+        c,d=atlas.getpixel(x),atlas.getpixel(y)
+        assert c[3]==d[3], ('разрыв альфа-маски на ребре головы',variant,a,b,x,y)
+        if c[3]:
+          matched+=1
+          assert max(abs(c[i]-d[i]) for i in range(3))<=3, ('разрыв цвета',variant,a,b,c,d)
+    assert matched>=15, 'слишком мало покрытых стыков головы'
+    assert all(n in byname for n in ('temple_growth_root','temple_growth_lobe_1','temple_growth_lobe_2'))
+    assert all(byname[n]['parent']=='head' for n in ('temple_growth_root','temple_growth_lobe_1','temple_growth_lobe_2'))
     patterns=[]
     for limb in ('rightArm','leftArm','rightLeg','leftLeg'):
         cubes=byname[limb]['cubes']; assert cubes[1]['inflate']==.25 and .5<=cubes[2]['inflate']<=.505
@@ -71,7 +108,7 @@ for variant in 'ab':
     with tempfile.NamedTemporaryFile(mode='w',suffix='.json') as f:
         json.dump(geo,f);f.flush();r=subprocess.run([sys.executable,str(root/'02-reviewer/tools/geo_pairs_d5.py'),f.name],capture_output=True,text=True)
         assert r.returncode==0,r.stdout[-1000:]
-    print(name, 'UV, цвет, лицо/слои, разные конечности, клипы и контакт смерти с полом, D5 без прозрачных оболочек: OK')
+    print(name, 'UV, цвет, лицо/слои, стыки головы, окрашенная основа, опухоль, разные конечности, клипы и контакт смерти с полом, D5 без прозрачных оболочек: OK')
 weapon=p/'models/frost_spore_ballista.geo.json'; assert weapon.exists()
 r=subprocess.run([sys.executable,str(root/'02-reviewer/tools/geo_pairs_d5.py'),str(weapon)],capture_output=True,text=True)
 assert r.returncode==0,r.stdout[-1000:]

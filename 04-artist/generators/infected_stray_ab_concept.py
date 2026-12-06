@@ -18,21 +18,39 @@ def addbone(bones,name,parent,o,s,material,rot=None):
     if rot: b['rotation']=rot
     bones.append(b); return (b['cubes'][0], material, None, name)
 
+def surface_point(f, u, v):
+    """Bedrock face UV -> нормализованная трёхмерная поверхность куба."""
+    return {'north':(1-u,1-v,0), 'south':(u,1-v,1),
+            'east':(1,1-v,u), 'west':(0,1-v,1-u),
+            'up':(u,1,v), 'down':(u,0,1-v)}[f]
+
+
+def surface_flesh(point, variant):
+    """Непрерывная 3D-фактура: рядом с ребром обе грани пробуют одно поле."""
+    x,y,z=point; phase=.37 if variant=='a' else 2.26
+    t=.49+.085*math.sin(16*x+9*y+5*z+phase)+.055*math.sin(11*x-17*y+8*z)+.035*math.cos(27*z+6*x)
+    t-=.07*max(0,math.sin(21*x+11*y-13*z+phase))**12
+    return tuple(int(max(0,min(255,c))) for c in F.ramp_color('flesh',t))
+
 def signal(part, x, y, f, variant):
     # Непрерывная асимметричная жила с ответвлениями; обе стороны конечностей обрабатываются независимо.
     # Каждая конечность имеет самостоятельные центры, направление, фазу и масштаб.
     if part=='head':
         # Непрерывная рана оборачивает настоящий угол головы через соседние грани.
         # x/y/z — нормализованные координаты поверхности, как в geo_render.cube_corners.
-        coords={'north':(1-x,1-y,0), 'south':(x,1-y,1),
-                'east':(1,1-y,x), 'west':(0,1-y,1-x),
-                'up':(x,1,y), 'down':(x,0,1-y)}
-        px,py,pz=coords[f]
+        px,py,pz=surface_point(f,x,y)
         cx=1 if variant=='a' else 0
-        radius=math.sqrt(((px-cx)/.59)**2+((py-1)/.67)**2+(pz/.65)**2)
+        if variant=='a':
+            radius=math.sqrt(((px-cx)/.59)**2+((py-1)/.67)**2+(pz/.65)**2)
+        else:
+            # B: более вертикальная вытянутая рана с отдельным нижним ответвлением.
+            radius=math.sqrt(((px-cx)/.43)**2+((py-.91)/.85)**2+(pz/.50)**2)
         # Сплошное ядро в углу, затем широкая неровная кайма.
         rag=.07*math.sin(px*23+py*13+pz*17)
         return max(0,min(1,(1.30-radius+rag)/.34))
+    px,py,pz=surface_point(f,x,y)
+    # Одни и те же 3D-координаты на всех гранях — рана и вены переходят через рёбра.
+    u=1-px; v=1-py
     if part != 'body':
         spec={
           'rightArm':(.20,.26,.16,.27, .8, 1.0),
@@ -43,21 +61,20 @@ def signal(part, x, y, f, variant):
         a,b,c,d,phase,sgn=spec
         if variant=='b':
             a=(a+.19)%1.; b=(b+.17)%1.; c=(c+.31)%1.; d=(d+.08)%1.;phase+=1.1
-        # Нерегулярные отдельные пятна и ветви, продолжения не идентичны зеркалам.
-        node1=max(0,1-math.hypot((x-a)*1.05,(y-b)*1.8)/.34)
-        node2=max(0,1-math.hypot((x-c)*1.35,(y-d)*1.4)/.27)
-        path=a+sgn*.19*(y-b)+.045*math.sin(y*12+phase)
-        vein=max(0,1-abs(x-path)/.11)*max(0,1-abs(y-b)/.55)
-        return min(1,node1*.95+node2*.75+vein*.5)
+        node1=max(0,1-math.sqrt(((u-a)*1.05)**2+((v-b)*1.8)**2+(pz*.8)**2)/.50)
+        node2=max(0,1-math.sqrt(((u-c)*1.35)**2+((v-d)*1.4)**2+((1-pz)*.8)**2)/.40)
+        path=a+sgn*.19*(v-b)+.045*math.sin(v*12+phase)
+        vein=max(0,1-abs(u-path)/.13)*max(0,1-abs(v-b)/.55)*max(0,1-pz/.62)
+        return min(1,node1*.95+node2*.75+vein*.50)
     if variant=='a':
-        center=.17+.43*y+.065*math.sin(y*13+(0 if f in ('north','south') else 1))
-        main=max(0,1-abs(x-center)/.26)
-        branch=max(0,1-abs(x-(.83-.56*y+.05*math.sin(y*17)))/.10)
+        center=.17+.43*v+.065*math.sin(v*13+pz*.3)
+        main=max(0,1-abs(u-center)/.26)
+        branch=max(0,1-abs(u-(.83-.56*v+.05*math.sin(v*17)))/.10)
         return min(1,main*.93+branch*.45)
-    p1=math.hypot((x-.68)*1.15,(y-.24)*1.5)
-    p2=math.hypot((x-.28)*1.5,(y-.69)*2.0)
+    p1=math.hypot((u-.68)*1.15,(v-.24)*1.5)
+    p2=math.hypot((u-.28)*1.5,(v-.69)*2.0)
     nodes=max(max(0,1-p1/.42), max(0,1-p2/.31))
-    seam=max(0,1-abs(x-(.53+.12*math.sin(y*8)))/.10)*.55
+    seam=max(0,1-abs(u-(.53+.12*math.sin(v*8)))/.10)*.55
     return min(1,nodes*.92+seam)
 
 def flesh(u,v,seed):
@@ -66,21 +83,23 @@ def flesh(u,v,seed):
     return tuple(int(max(0,min(255,c))) for c in F.ramp_color('flesh',t))
 
 def injured_face(rgb,u,v,var,layer):
-    """Плоский перекошенный рисунок: рваная глазница, смещённая зубная дуга и трещины."""
-    # Координаты UV: одна сторона лица утрачена, другая остаётся узнаваемой.
-    x=u if var=='a' else 1-u
-    eyey=.36 + .24*(x-.22)
-    eye=((x-.22)/.18)**2+((v-eyey)/.115)**2
-    if eye<1.0:
-        return (31,18,22) if eye<.78 else (90,39,48)
-    # Диагональный разрыв вместо симметричного горизонтального рта.
-    jaw=.72+.19*(x-.43)+.024*math.sin(x*25)
-    if .16<x<.82 and abs(v-jaw)<.052:
-        tooth=(int(x*18)%3)!=0 and v<jaw+.015
-        return (184,184,172) if tooth else (48,21,27)
-    # Ответвления трещины, сохраняющие пиксельную форму, без новых мешей.
-    if .12<x<.62 and .43<v<.76 and abs(x-(.27+.42*(v-.43)))<.022:
-        return (64,24,33)
+    """Плоское поражённое лицо; разные раны, не зеркальное отражение."""
+    if var=='a':
+        eye=((u-.22)/.17)**2+((v-(.35+.20*(u-.22)))/.11)**2
+        if eye<1: return (29,16,20) if eye<.75 else (85,35,44)
+        jaw=.72+.19*(u-.43)+.024*math.sin(u*25)
+        if .16<u<.82 and abs(v-jaw)<.050:
+            return (184,184,172) if int(u*18)%3!=0 and v<jaw+.015 else (48,21,27)
+        if .15<u<.60 and .43<v<.76 and abs(u-(.27+.42*(v-.43)))<.022: return (64,24,33)
+    else:
+        # Не отражение A: разорванная вертикальная глазница и отдельная костная щербина.
+        fissure=abs(u-(.74+.055*math.sin(v*15))) < (.075 if .27<v<.49 else .036)
+        if .24<v<.67 and fissure: return (29,17,24)
+        if .62<u<.91 and .44<v<.65 and abs(v-(.55-.36*(u-.72)))<.028: return (195,194,181)
+        jaw=.75-.12*(u-.48)+.016*math.sin(u*17)
+        if .38<u<.84 and abs(v-jaw)<.044:
+            return (177,178,168) if int(u*21)%4==0 else (46,19,25)
+        if .53<u<.82 and .38<v<.72 and abs(u-(.61+.17*v))<.022: return (90,36,45)
     return rgb
 
 def build_animations(var, bones):
@@ -243,6 +262,15 @@ def make(var):
       parts.append(addbone(bones,f'quiver_arrow_{i}','body',[1.55+i*.47,22.1-i*.13,2.27+i*.035],[.32,3.6,.32],'bone',[0,0,(i-2)*4]))
     for i in range(3):
       parts.append(addbone(bones,'synapse_'+str(i),'body',[-2.0+i*.75,18.0+(i%2)*1.1,-2.97-i*.02],[.52,.52,.58],'cyan'))
+ # Опухоль именно на виске/капюшоне: вырастает из основы, не объёмные глаза или рот.
+ if var=='a':
+    parts.append(addbone(bones,'temple_growth_root','head',[3.68,29.0,-3.32],[1.08,1.8,1.8],'flesh'))
+    parts.append(addbone(bones,'temple_growth_lobe_1','head',[4.10,29.5,-2.98],[.72,1.18,1.14],'flesh',[0,0,6]))
+    parts.append(addbone(bones,'temple_growth_lobe_2','head',[3.96,30.4,-2.68],[.62,.64,.72],'flesh',[0,0,-4]))
+ else:
+    parts.append(addbone(bones,'temple_growth_root','head',[-4.64,28.65,-2.75],[1.02,2.15,1.50],'flesh'))
+    parts.append(addbone(bones,'temple_growth_lobe_1','head',[-4.95,28.95,-2.55],[.68,1.18,.84],'flesh',[0,0,-5]))
+    parts.append(addbone(bones,'temple_growth_lobe_2','head',[-4.76,30.05,-2.15],[.56,.82,.62],'flesh',[0,0,7]))
  # Общий корень даёт единое ванильное опрокидывание всех конечностей при смерти.
  bones.append({'name':'death_root','pivot':[0,16,0]})
  for b in bones:
@@ -262,20 +290,23 @@ def make(var):
       for iy in range(h):
        for ix in range(w):
         u=(ix+.5)/w;v=(iy+.5)/h; mask=signal(part,u,v,f,var) if mat in ('base','cloth','decal') else 0
+        point=surface_point(f,u,v)
         if mat in ('base','cloth'):
           su,sv,sw,sh=src[f]; image=vanilla if mat=='base' else garment
           px=image.getpixel((min(63,int(su+u*sw)),min(31,int(sv+v*sh))))
-          if px[3]==0: continue
+          if px[3]==0:
+            if mat=='base' and mask>=.44: px=(*surface_flesh(point,var),255)
+            else: continue
           # Ретекстура сохраняет первичный узор и добавляет построчный переход к плоти.
-          blend=max(0,min(.78,(mask-.25)*1.3))*(.58 if mat=='base' else .80)
-          org=flesh(u,v,i%13); rgb=tuple(round(px[k]*(1-blend)+org[k]*blend) for k in range(3))
-          if part=='head' and mask>.68: rgb=org
+          # Основа под каждым пикселем инфекционного слоя — та же плоть, у края плавная рана.
+          blend=max(0,min(1,(mask-.12)/.32)); blend=blend*blend*(3-2*blend)
+          org=surface_flesh(point,var); rgb=tuple(round(px[k]*(1-blend)+org[k]*blend) for k in range(3))
           if blend>.05: changed+=1
         elif mat=='decal':
           # Рваные края; оболочка автономна и прозрачна в остальной области.
-          noise=F.fbm(u*11,v*12, i+5)
-          if mask < .39 + .17*(noise-.5): continue
-          rgb=flesh(u,v,i%13); decalpx+=1
+          # Общий 3D-контур без скачка фазы на ребре; внутри база уже окрашена.
+          if mask < .48: continue
+          rgb=surface_flesh(point,var); decalpx+=1
         elif mat=='flesh': rgb=flesh(u,v,i%13)
         elif mat=='cyan': rgb=(0,255,255)
         elif mat=='bone':
@@ -293,6 +324,31 @@ def make(var):
         tex.putpixel((x0+ix,y0+iy),(*rgb,255))
         if mat=='cyan' and f=='north': glow.putpixel((x0+ix,y0+iy),(0,255,255,255))
     c['uv']=mapping
+ # Сшиваем 12 физических рёбер заражённой головы по парным текселям,
+ # одновременно продолжая подлежащий базовый слой плоти под 2D-оболочкой.
+ head=next(b for b in bones if b['name']=='head'); basehead=head['cubes'][0]; outer=head['cubes'][2]
+ edges=[(('north','left'),('east','left'),False), (('north','right'),('west','right'),False),
+        (('south','right'),('east','right'),False), (('south','left'),('west','left'),False),
+        (('north','top'),('up','top'),True), (('south','top'),('up','bottom'),False),
+        (('north','bottom'),('down','bottom'),True), (('south','bottom'),('down','top'),False),
+        (('east','top'),('up','right'),False), (('west','top'),('up','left'),True),
+        (('east','bottom'),('down','right'),True), (('west','bottom'),('down','left'),False)]
+ def coords(cube,face,edge):
+    ref=cube['uv'][face]; x,y=ref['uv'];w,h=ref['uv_size']
+    if edge=='left': return [(x,y+j) for j in range(h)]
+    if edge=='right': return [(x+w-1,y+j) for j in range(h)]
+    if edge=='top': return [(x+j,y) for j in range(w)]
+    return [(x+j,y+h-1) for j in range(w)]
+ for (fa,ea),(fb,eb),rev in edges:
+    qa=coords(outer,fa,ea);qb=coords(outer,fb,eb);ba=coords(basehead,fa,ea);bb=coords(basehead,fb,eb)
+    if rev: qb=qb[::-1];bb=bb[::-1]
+    assert len(qa)==len(qb)==len(ba)==len(bb)
+    for pa,pb,ua,ub in zip(qa,qb,ba,bb):
+       a=tex.getpixel(pa);b=tex.getpixel(pb)
+       if not (a[3] or b[3]): continue
+       rgba=a if a[3] else b
+       if a[3] and b[3]: rgba=tuple(round((a[i]+b[i])/2) for i in range(3))+(255,)
+       for dest in (pa,pb,ua,ub): tex.putpixel(dest,rgba)
  assert changed>200 and decalpx>100
  assert set(a for *_,a in tex.getdata()) <= {0,255}
  assert {p[:3] for p in glow.getdata() if p[3]} == {(0,255,255)}
@@ -327,10 +383,11 @@ manifest=[make('a'),make('b'),make_weapon()]
 (P/'viewer/models.json').write_text(json.dumps({'models':manifest},indent=2)+'\n')
 # Превью остаётся автономным; общий вьюер взят из проекта и использует собственный кеш-ключ.
 for n in ('three.module.js','OrbitControls.js','entity.js'): shutil.copy2(R/'04-artist/viewer'/n,P/'viewer'/n)
-h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ ЗИМОГОР — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два зимогора и отдельная баллиста · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=stray-r5"')
+h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ ЗИМОГОР — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два зимогора и отдельная баллиста · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=stray-r6"')
 (P/'viewer/index.html').write_text(h)
 js=P/'viewer/entity.js';s=js.read_text().replace('0xff5c39','0x00ffff').replace("'#ff5c39'","'#00ffff'")
 s=s.replace('o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length ? \'\' : \' (статика)\'}`;', 'o.textContent = (m.name.endsWith(\'_a\') ? \'A — Ледяной костолом\' : m.name.endsWith(\'_b\') ? \'B — Хладогенный снайпер\' : \'Баллиста — отдельный предмет\') + ` · ${m.cubes} кубов`;')
-s=s.replace('${name}.animation.json`','${name}.animation.json?v=stray-r5`')
-s=s.replace('${name}.geo.json`','${name}.geo.json?v=stray-r5`').replace('${name}.png`','${name}.png?v=stray-r5`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=stray-r5`').replace("fetch('./models.json')","fetch('./models.json?v=stray-r5')")
+s=s.replace('const u0 = uv.getX(idx), v0 = uv.getY(idx);', 'const u0 = fi < 2 ? 1 - uv.getX(idx) : uv.getX(idx), v0 = uv.getY(idx);')
+s=s.replace('${name}.animation.json`','${name}.animation.json?v=stray-r6`')
+s=s.replace('${name}.geo.json`','${name}.geo.json?v=stray-r6`').replace('${name}.png`','${name}.png?v=stray-r6`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=stray-r6`').replace("fetch('./models.json')","fetch('./models.json?v=stray-r6')")
 js.write_text(s)
