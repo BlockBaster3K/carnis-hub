@@ -1,0 +1,58 @@
+{
+  "models": [
+    {
+      "name": "infected_stray_a",
+      "cubes": 74,
+      "bones": 68,
+      "atlas": [
+        64,
+        128
+      ],
+      "size": [
+        1.3,
+        2.15,
+        1.1
+      ],
+      "center": [
+        0,
+        16,
+        0
+      ],
+      "box_uv": false,
+      "glow": true,
+      "glow_color": "#00FFFF",
+      "glow_px": 192,
+      "glow_colors": [
+        "#00FFFF"
+      ],
+      "clips": []
+    },
+    {
+      "name": "infected_stray_b",
+      "cubes": 79,
+      "bones": 73,
+      "atlas": [
+        64,
+        128
+      ],
+      "size": [
+        1.3,
+        2.15,
+        1.1
+      ],
+      "center": [
+        0,
+        16,
+        0
+      ],
+      "box_uv": false,
+      "glow": true,
+      "glow_color": "#00FFFF",
+      "glow_px": 192,
+      "glow_colors": [
+        "#00FFFF"
+      ],
+      "clips": []
+    }
+  ]
+}
