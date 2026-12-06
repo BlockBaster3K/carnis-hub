@@ -95,8 +95,10 @@ for variant in 'ab':
           flip+=got==vanilla.getpixel((sx+int((1-u)*8),8+int(v*8)))
           direct+=got==vanilla.getpixel((sx+int(u*8),8+int(v*8)))
       assert direct>flip+30, ('неверная ориентация ванильной головы',variant,face,flip,direct)
+    if variant=='a':
+      assert all(not b.get('cubes') or b['name'] in ('head','body','rightArm','leftArm','rightLeg','leftLeg') for b in bones), 'лишний объём в A'
     # Объёмные органы располагаются над заражённым 2D-слоем, а не над здоровой кожей.
-    anchors=(('chest_callus_core','north'),('shoulder_callus_core','north')) if variant=='a' else (('thorax_organ_core','north'),('vent_sac_root','south'))
+    anchors=() if variant=='a' else (('thorax_organ_core','north'),('vent_sac_root','south'))
     for organ,face in anchors:
       bone=byname[organ];c=bone['cubes'][0]; parent=byname[bone['parent']];base=parent['cubes'][0]
       px=(c['origin'][0]+c['size'][0]/2-base['origin'][0])/base['size'][0]

@@ -205,7 +205,7 @@ def build_animations(var, bones):
 
 def make(var):
  name='infected_husk_'+var; rng=random.Random(394 if var=='a' else 588)
- bones=json.loads(json.dumps(basebones)); parts=[]
+ bones=json.loads(json.dumps(basebones)); parts=[]; vanilla_sources={}
  for bi,b in enumerate(bones):
     c=b['cubes'][0]; c.pop('mirror',None)
     # Ванильный husk использует legacy-атлас: левые рука/нога не заполнены.
@@ -214,6 +214,7 @@ def make(var):
     source_uv=([40,16] if b['name']=='leftArm' else [0,16]) if mirror else c['uv']
     source=gr._cube_uv({'uv':source_uv},c['size'])
     if mirror: source['east'],source['west']=source['west'],source['east']
+    vanilla_sources[b['name']]=source
     c.pop('uv',None)
     parts.append((c,'base',source,b['name']))
     # Ванильная husk.png не содержит второго скин-слоя: используем один слой инфекции на 0.25.
@@ -221,17 +222,8 @@ def make(var):
     parts.append((decal,'decal',None,b['name']))
  # Органический объём добавляется только на уже заражённых участках.
  if var=='a':
-    # Защитный струп: диагональный наплечник перетекает в грудную пластину.
-    parts.append(addbone(bones,'chest_callus_core','body',[.0,17.0,-2.86],[3.65,5.0,1.05],'flesh',[0,0,-12]))
-    parts.append(addbone(bones,'chest_callus_lobe_a','body',[.18,19.3,-3.35],[2.75,2.25,.95],'flesh',[4,-5,-18]))
-    parts.append(addbone(bones,'chest_callus_lobe_b','body',[.70,17.2,-3.28],[2.60,2.15,.95],'flesh',[-4,4,8]))
-    parts.append(addbone(bones,'chest_callus_lobe_c','body',[2.10,20.5,-3.14],[1.4,1.9,.85],'flesh',[3,2,-22]))
-    parts.append(addbone(bones,'shoulder_callus_core','leftArm',[4.1,19.3,-2.70],[3.65,3.4,1.1],'flesh',[0,0,-10]))
-    parts.append(addbone(bones,'shoulder_callus_lobe','leftArm',[4.38,20.4,-3.20],[2.75,2.2,1.0],'flesh',[4,4,-19]))
-    parts.append(addbone(bones,'shoulder_callus_ridge','leftArm',[5.45,20.0,-2.65],[2.2,2.55,2.1],'flesh',[0,-8,-16]))
-    parts.append(addbone(bones,'chest_callus_lower','body',[.65,16.45,-2.92],[2.0,1.35,1.0],'flesh',[0,2,9]))
-    for i,(x,y,z) in enumerate([(1.2,20.4,-3.60),(2.1,18.1,-3.55)]):
-      parts.append(addbone(bones,'synapse_'+str(i),'body',[x,y,z],[.45,.45,.42],'cyan'))
+    # Только ретекстура и скин-слой: никаких отдельно торчащих деталей.
+    pass
  else:
     # Резервуар на спине сифонит споровую взвесь; широкие доли, не вертикальные палки.
     parts.append(addbone(bones,'vent_sac_root','body',[-2.50,15.4,1.76],[4.3,5.1,1.75],'flesh',[0,0,-9]))
@@ -259,6 +251,24 @@ def make(var):
  packed,area,overflow=gr.pack_uv(rects,tex_w=S,tex_h=S,pad=2)
  assert not overflow and gr.uv_overlap(packed)==0
  tex=Image.new('RGBA',(S,S)); glow=Image.new('RGBA',(S,S)); vanilla=Image.open(P/'reference/husk.png').convert('RGBA'); garment=vanilla
+ def source_pixel(part,face,u,v):
+    su,sv,sw,sh=vanilla_sources[part][face]
+    flip=(part in ('leftArm','leftLeg')) != (face in ('east','west') and part!='head')
+    return vanilla.getpixel((min(63,int(su+(1-u if flip else u)*sw)),min(63,int(sv+v*sh))))
+ def infected_color(part,face,u,v,point):
+    original=source_pixel(part,face,u,v)
+    flesh_rgb=surface_flesh(point,var,part)
+    # Форма и контраст исходной ванильной текстуры сохраняются под инфекцией.
+    luminance=(.3*original[0]+.59*original[1]+.11*original[2])/255
+    factor=.55+.90*luminance
+    color=tuple(min(255,round(flesh_rgb[j]*factor*.78+original[j]*.22)) for j in range(3))
+    if var=='a' and face=='north' and part in ('body','leftArm'):
+      # Сухая широкая корка нарисована на 2D-слое, а не собрана из палок.
+      xx,yy,_=point
+      d=((xx-.68)/.30)**2+((yy-.65)/.28)**2 if part=='body' else ((xx-.50)/.47)**2+((yy-.77)/.22)**2
+      if d < 1+.12*math.sin(xx*15+yy*11):
+        color=tuple(round(color[j]*.38 + (176,126,104)[j]*.62) for j in range(3))
+    return color
  changed=0;decalpx=0
  for i,(c,mat,src,part) in enumerate(parts):
     mapping={}
@@ -280,13 +290,13 @@ def make(var):
           # Ретекстура сохраняет первичный узор и добавляет построчный переход к плоти.
           # Основа под каждым пикселем инфекционного слоя — та же плоть, у края плавная рана.
           blend=max(0,min(1,(mask-.12)/.32)); blend=blend*blend*(3-2*blend)
-          org=surface_flesh(point,var,part); rgb=tuple(round(px[k]*(1-blend)+org[k]*blend) for k in range(3))
+          org=infected_color(part,f,u,v,point); rgb=tuple(round(px[k]*(1-blend)+org[k]*blend) for k in range(3))
           if blend>.05: changed+=1
         elif mat=='decal':
           # Рваные края; оболочка автономна и прозрачна в остальной области.
           # Общий 3D-контур без скачка фазы на ребре; внутри база уже окрашена.
           if mask < .48: continue
-          rgb=surface_flesh(point,var,part); decalpx+=1
+          rgb=infected_color(part,f,u,v,point); decalpx+=1
         elif mat=='flesh':
           rgb=flesh(u,v,i%13)
           if part.startswith(('armour_','left_shoulder_plate','right_forearm_plate')):
@@ -294,7 +304,7 @@ def make(var):
             rgb=(min(255,int(rgb[0]*.88+15)),min(255,int(rgb[1]*.86+9)),min(255,int(rgb[2]*.72+4)))
           elif part.startswith(('vent_sac_','spore_node_')):
             # Плотная непрозрачная ткань мешка: крупные складки, без чёрной шахматной сетки.
-            t=.56+.045*math.sin(6*u+2*v+i*.21)+.025*math.cos(v*9-u*2)
+            t=.70+.055*math.sin(6*u+2*v+i*.21)+.035*math.cos(v*9-u*2)
             rgb=tuple(int(c) for c in F.ramp_color('flesh',t))
         elif mat=='cyan': rgb=(0,255,255)
         elif mat=='bone':
@@ -307,10 +317,12 @@ def make(var):
         elif mat=='sinew': rgb=flesh(u,v,i%13)
         else:
           q=math.sin(v*22+u*5)*6+rng.randrange(-7,8);rgb=(int(69+q),int(99+q),int(102+q))
+        embedded_cyan=(var=='a' and part=='body' and f=='north' and mat in ('base','decal') and mask>=.48 and .27<u<.32 and .30<v<.36)
+        if embedded_cyan: rgb=(0,255,255)
         if part=='head' and f=='north' and mask>.12 and mat in ('base','cloth','decal'):
           rgb=injured_face(rgb,u,v,var,mat)
         tex.putpixel((x0+ix,y0+iy),(*rgb,255))
-        if mat=='cyan' and f=='north': glow.putpixel((x0+ix,y0+iy),(0,255,255,255))
+        if mat=='cyan' or embedded_cyan: glow.putpixel((x0+ix,y0+iy),(0,255,255,255))
     c['uv']=mapping
  # Сшиваем 12 физических рёбер каждой заражённой части по парным текселям,
  # одновременно продолжая подлежащий базовый слой плоти под 2D-оболочкой.
@@ -387,11 +399,12 @@ manifest=[make('a'),make('b')]
 (P/'viewer/models.json').write_text(json.dumps({'models':manifest},indent=2)+'\n')
 # Превью остаётся автономным; общий вьюер взят из проекта и использует собственный кеш-ключ.
 for n in ('three.module.js','OrbitControls.js','entity.js'): shutil.copy2(R/'04-artist/viewer'/n,P/'viewer'/n)
-h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ КАДАВР — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два кадавра · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=husk-r5"')
+h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ КАДАВР — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два кадавра · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=husk-r6"')
 (P/'viewer/index.html').write_text(h)
 js=P/'viewer/entity.js';s=js.read_text().replace('0xff5c39','0x00ffff').replace("'#ff5c39'","'#00ffff'")
+s=s.replace('new THREE.AmbientLight(0x9a8a90, 0.62)', 'new THREE.AmbientLight(0xc7bdc2, 1.05)').replace('new THREE.DirectionalLight(0x7a8aff, 0.42)', 'new THREE.DirectionalLight(0xd2c8cc, 0.85)')
 s=s.replace('o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length ? \'\' : \' (статика)\'}`;', 'o.textContent = (m.name.endsWith(\'_a\') ? \'A — Иссохший крушитель\' : m.name.endsWith(\'_b\') ? \'B — Трупный сифон\' : \'—\') + ` · ${m.cubes} кубов`;')
 s=s.replace('const u0 = uv.getX(idx), v0 = uv.getY(idx);', 'const u0 = fi < 2 ? 1 - uv.getX(idx) : uv.getX(idx), v0 = uv.getY(idx);')
-s=s.replace('${name}.animation.json`','${name}.animation.json?v=husk-r5`')
-s=s.replace('${name}.geo.json`','${name}.geo.json?v=husk-r5`').replace('${name}.png`','${name}.png?v=husk-r5`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=husk-r5`').replace("fetch('./models.json')","fetch('./models.json?v=husk-r5')")
+s=s.replace('${name}.animation.json`','${name}.animation.json?v=husk-r6`')
+s=s.replace('${name}.geo.json`','${name}.geo.json?v=husk-r6`').replace('${name}.png`','${name}.png?v=husk-r6`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=husk-r6`').replace("fetch('./models.json')","fetch('./models.json?v=husk-r6')")
 js.write_text(s)

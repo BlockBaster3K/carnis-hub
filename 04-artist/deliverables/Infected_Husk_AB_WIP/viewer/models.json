@@ -2,8 +2,8 @@
   "models": [
     {
       "name": "infected_husk_a",
-      "cubes": 22,
-      "bones": 17,
+      "cubes": 12,
+      "bones": 7,
       "atlas": [
         256,
         256
@@ -21,7 +21,7 @@
       "box_uv": false,
       "glow": true,
       "glow_color": "#00FFFF",
-      "glow_px": 2,
+      "glow_px": 4,
       "glow_colors": [
         "#00FFFF"
       ],
@@ -79,7 +79,7 @@
       "box_uv": false,
       "glow": true,
       "glow_color": "#00FFFF",
-      "glow_px": 2,
+      "glow_px": 12,
       "glow_colors": [
         "#00FFFF"
       ],

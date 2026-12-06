@@ -33,9 +33,9 @@ controls.autoRotate = true;
 controls.autoRotateSpeed = 1.0;
 controls.maxPolarAngle = Math.PI * 0.55;
 
-scene.add(new THREE.AmbientLight(0x9a8a90, 0.62));
+scene.add(new THREE.AmbientLight(0xc7bdc2, 1.05));
 const key = new THREE.DirectionalLight(0xffe8e0, 1.15); key.position.set(24, 44, -28); scene.add(key);
-const rim = new THREE.DirectionalLight(0x7a8aff, 0.42); rim.position.set(-28, 22, 32); scene.add(rim);
+const rim = new THREE.DirectionalLight(0xd2c8cc, 0.85); rim.position.set(-28, 22, 32); scene.add(rim);
 const glowLight = new THREE.PointLight(0x00ffff, 2.0, 90, 1.8); scene.add(glowLight);
 
 const ground = new THREE.Mesh(new THREE.CircleGeometry(1, 64),
@@ -109,12 +109,12 @@ async function loadModel(name) {
   $('loading').textContent = 'ЗАГРУЗКА: ' + name.toUpperCase() + '…';
   disposeModel();
   meta = manifest.find((m) => m.name === name);
-  const geo = await (await fetch(`../models/${name}.geo.json?v=husk-r5`)).json();
+  const geo = await (await fetch(`../models/${name}.geo.json?v=husk-r6`)).json();
   const g = geo['minecraft:geometry'][0];
   const W = g.description.texture_width, H = g.description.texture_height;
 
-  const tex = pixelTex(`../textures/${name}.png?v=husk-r5`);
-  const glowTex = meta.glow ? pixelTex(`../textures/${name}_glowmask.png?v=husk-r5`) : null;
+  const tex = pixelTex(`../textures/${name}.png?v=husk-r6`);
+  const glowTex = meta.glow ? pixelTex(`../textures/${name}_glowmask.png?v=husk-r6`) : null;
   mat = new THREE.MeshStandardMaterial({
     map: tex, emissiveMap: glowTex, emissive: new THREE.Color(glowTex ? 0xffffff : 0x000000),
     emissiveIntensity: glowInt, roughness: 0.82, metalness: 0.0, alphaTest: 0.5,
@@ -122,7 +122,7 @@ async function loadModel(name) {
 
   clips = {};
   try {
-    const anim = await (await fetch(`../animations/${name}.animation.json?v=husk-r5`)).json();
+    const anim = await (await fetch(`../animations/${name}.animation.json?v=husk-r6`)).json();
     clips = anim.animations || {};
   } catch (e) { clips = {}; }
   clipKeys = Object.keys(clips);
@@ -371,7 +371,7 @@ function tick() {
 
 (async () => {
   try {
-    manifest = (await (await fetch('./models.json?v=husk-r5')).json()).models;
+    manifest = (await (await fetch('./models.json?v=husk-r6')).json()).models;
     const sel = $('model-select');
     for (const m of manifest) {
       const o = document.createElement('option');
