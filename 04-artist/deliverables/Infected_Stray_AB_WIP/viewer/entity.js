@@ -109,12 +109,12 @@ async function loadModel(name) {
   $('loading').textContent = 'ЗАГРУЗКА: ' + name.toUpperCase() + '…';
   disposeModel();
   meta = manifest.find((m) => m.name === name);
-  const geo = await (await fetch(`../models/${name}.geo.json?v=stray-r2`)).json();
+  const geo = await (await fetch(`../models/${name}.geo.json?v=stray-r3`)).json();
   const g = geo['minecraft:geometry'][0];
   const W = g.description.texture_width, H = g.description.texture_height;
 
-  const tex = pixelTex(`../textures/${name}.png?v=stray-r2`);
-  const glowTex = meta.glow ? pixelTex(`../textures/${name}_glowmask.png?v=stray-r2`) : null;
+  const tex = pixelTex(`../textures/${name}.png?v=stray-r3`);
+  const glowTex = meta.glow ? pixelTex(`../textures/${name}_glowmask.png?v=stray-r3`) : null;
   mat = new THREE.MeshStandardMaterial({
     map: tex, emissiveMap: glowTex, emissive: new THREE.Color(glowTex ? 0xffffff : 0x000000),
     emissiveIntensity: glowInt, roughness: 0.82, metalness: 0.0, alphaTest: 0.5,
@@ -371,12 +371,12 @@ function tick() {
 
 (async () => {
   try {
-    manifest = (await (await fetch('./models.json?v=stray-r2')).json()).models;
+    manifest = (await (await fetch('./models.json?v=stray-r3')).json()).models;
     const sel = $('model-select');
     for (const m of manifest) {
       const o = document.createElement('option');
       o.value = m.name;
-      o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length ? '' : ' (статика)'}`;
+      o.textContent = (m.name.endsWith('_a') ? 'A — Ледяной костолом' : 'B — Хладогенный снайпер') + ` · ${m.cubes} кубов`;
       sel.appendChild(o);
     }
     // ?model= надёжнее хэша: прокси превью может терять фрагмент URL
