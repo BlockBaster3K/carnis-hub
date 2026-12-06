@@ -16,10 +16,10 @@ public final class HiveSpendJournal {
         SENTINEL(120, true), AMALGAM(200, false), HEART_EYE(50, false), HEART_POOL(50, false), HEART_LARVA(80, false), HEART_PILLAR(100, false), UPGRADE_DOME(120, false),
         BASIN_FLESHBORN(40, false), BASIN_SKYSTALKER(80, false), MAW_LARVA(80, false), BULB_BIRTH(25, false), BUILD_SPIRE(100, false), BUILD_WHIP(50, false), BUILD_BASIN_SMALL(50, false), BUILD_BASIN_LARGE(100, false), BUILD_BLOOMER(100, false), BUILD_SYNAPTIC_PYLON(100, false), BUILD_RIB_X(100, false), BUILD_RIB_Z(100, false), SEED_FLESH(5, false), GROW_VEIN_DOWN(5, false), GROW_VEIN_UP(5, false),
         GROW_VEIN_NORTH(5, false), GROW_VEIN_SOUTH(5, false), GROW_VEIN_WEST(5, false), GROW_VEIN_EAST(5, false),
-        ABSORB_NORTH(5, false), ABSORB_SOUTH(5, false), ABSORB_WEST(5, false), ABSORB_EAST(5, false), ABSORB_UP(5, false), ABSORB_DOWN(5, false),
+        ABSORB_NORTH(0, false), ABSORB_SOUTH(0, false), ABSORB_WEST(0, false), ABSORB_EAST(0, false), ABSORB_UP(0, false), ABSORB_DOWN(0, false),
         REINFECT_NORTH(5, false), REINFECT_SOUTH(5, false), REINFECT_WEST(5, false), REINFECT_EAST(5, false), REINFECT_UP(5, false), REINFECT_DOWN(5, false),
-        GROW_VEIN_SOURCE_DOWN(5, false), GROW_VEIN_SOURCE_UP(5, false), GROW_VEIN_SOURCE_NORTH(5, false),
-        GROW_VEIN_SOURCE_SOUTH(5, false), GROW_VEIN_SOURCE_WEST(5, false), GROW_VEIN_SOURCE_EAST(5, false), BUILD_BULB(5, false), GROW_BULB(5, false),
+        GROW_VEIN_SOURCE_DOWN(0, false), GROW_VEIN_SOURCE_UP(0, false), GROW_VEIN_SOURCE_NORTH(0, false),
+        GROW_VEIN_SOURCE_SOUTH(0, false), GROW_VEIN_SOURCE_WEST(0, false), GROW_VEIN_SOURCE_EAST(0, false), BUILD_BULB(5, false), GROW_BULB(5, false),
         HEART_EYE_SUPPORTED(50, false), HEART_POOL_SUPPORTED(50, false), HEART_PILLAR_SUPPORTED(100, false);
         private final long price;
         private final boolean emergency;
@@ -35,7 +35,7 @@ public final class HiveSpendJournal {
                        Long sourcePosition, UUID sourceInstance) {
         public Plan {
             Objects.requireNonNull(transaction); Objects.requireNonNull(hive); Objects.requireNonNull(action);
-            if (cost <= 0 || (targetPosition == null) != (targetInstance == null)
+            if (cost < 0 || cost == 0 && !freeGrowth(action) || (targetPosition == null) != (targetInstance == null)
                     || (action == Action.SEED_FLESH || veinFace(action) != null || absorbFace(action) != null || reinfectFace(action) != null || action == Action.UPGRADE_DOME || action == Action.BULB_BIRTH || action == Action.BUILD_BULB || action == Action.GROW_BULB || action == Action.BUILD_SPIRE || action == Action.BUILD_WHIP || action == Action.BUILD_BASIN_SMALL || action == Action.BUILD_BASIN_LARGE || action == Action.BUILD_BLOOMER || action == Action.BUILD_SYNAPTIC_PYLON || action == Action.BUILD_RIB_X || action == Action.BUILD_RIB_Z || heartSupported(action)) && targetPosition == null)
                 throw new IllegalArgumentException("invalid price or incomplete target");
             if ((sourcePosition == null) != (sourceInstance == null) || (sourceAwareVein(action) || action == Action.BUILD_BULB || action == Action.GROW_BULB) != (sourcePosition != null))
@@ -64,6 +64,13 @@ public final class HiveSpendJournal {
             var action = veinSourceAction(face);
             return new Plan(tx, hive, action, action.price(), target, tx, source, Objects.requireNonNull(sourceInstance));
         }
+    }
+    /** Only these new operations may omit a monetary hold; historical paid receipts remain valid. */
+    public static boolean freeGrowth(Action action) {
+        return sourceAwareVein(action) || absorbFace(action) != null;
+    }
+    public static boolean validGrowthReceipt(Action action, long cost) {
+        return cost == 5 || cost == 0 && freeGrowth(action);
     }
     public static boolean heartSupported(Action action) {
         return action == Action.HEART_EYE_SUPPORTED || action == Action.HEART_POOL_SUPPORTED || action == Action.HEART_PILLAR_SUPPORTED;
@@ -173,6 +180,10 @@ public final class HiveSpendJournal {
     private final java.util.Set<Long> heldSeedPositions = new java.util.HashSet<>();
     public boolean claimsSeedPosition(long position) { return heldSeedPositions.contains(position); }
     private final java.util.Set<Long> heldVeinPositions = new java.util.HashSet<>();
+    private record HeldAction(UUID hive, Action action) { }
+    private final Map<HeldAction, Integer> heldActionCounts = new HashMap<>();
+    private final Map<UUID, Integer> heldCounts = new HashMap<>();
+    public boolean hasAnyHeld(UUID hive) { return heldCounts.containsKey(Objects.requireNonNull(hive)); }
     private final Map<UUID, Integer> heldVeinCounts = new HashMap<>();
     private final Map<UUID, Integer> heldAbsorptionCounts = new HashMap<>();
     private final Map<UUID, Integer> heldReinfectionCounts = new HashMap<>();
@@ -248,8 +259,7 @@ public final class HiveSpendJournal {
     }
     public boolean hasHeldFor(UUID hive, Action action) {
         Objects.requireNonNull(hive); Objects.requireNonNull(action);
-        return entries.values().stream().anyMatch(e -> e.state() == State.HELD
-                && hive.equals(e.plan().hive()) && action == e.plan().action());
+        return heldActionCounts.containsKey(new HeldAction(hive, action));
     }
     public boolean hasHeldVeinGrowth(UUID hive) {
         Objects.requireNonNull(hive);
@@ -284,8 +294,10 @@ public final class HiveSpendJournal {
                 || plan.action() == Action.BUILD_BULB && hasConsumedBulbBuilder(plan.sourceInstance())) return Result.CONFLICT;
         if (!ledger.contains(plan.hive())) return Result.UNKNOWN_HIVE;
         if (ledger.hold(plan.transaction()) != null) return Result.CONFLICT;
-        if (!ledger.tryReserve(plan.hive(), plan.transaction(), plan.cost(), plan.action().priority())) return Result.NO_FUNDS;
+        if (plan.cost() != 0 && !ledger.tryReserve(plan.hive(), plan.transaction(), plan.cost(), plan.action().priority())) return Result.NO_FUNDS;
         entries.put(plan.transaction(), new Entry(plan, State.HELD));
+        heldCounts.merge(plan.hive(), 1, Integer::sum);
+        heldActionCounts.merge(new HeldAction(plan.hive(), plan.action()), 1, Integer::sum);
         indexRib(plan);
         if (plan.action() == Action.BUILD_BULB) consumedBulbBuilders.add(plan.sourceInstance());
         for (long position : positions(plan)) heldPositions.put(position, plan.transaction());
@@ -304,9 +316,14 @@ public final class HiveSpendJournal {
         State target = evidence == Evidence.SUCCEEDED ? State.COMMITTED : State.REFUNDED;
         if (current.state() == target) return Result.ALREADY_APPLIED;
         if (current.state() != State.HELD || !matchingHold(ledger, current.plan())) return Result.CONFLICT;
-        boolean done = target == State.COMMITTED ? ledger.commit(tx) : ledger.refund(tx);
-        if (!done) throw new IllegalStateException("lost action hold");
+        if (current.plan().cost() != 0) {
+            boolean done = target == State.COMMITTED ? ledger.commit(tx) : ledger.refund(tx);
+            if (!done) throw new IllegalStateException("lost action hold");
+        }
         entries.put(tx, new Entry(current.plan(), target));
+        heldCounts.compute(current.plan().hive(), (hive, count) -> count == 1 ? null : count - 1);
+        heldActionCounts.compute(new HeldAction(current.plan().hive(), current.plan().action()),
+                (key, count) -> count == 1 ? null : count - 1);
         if (target == State.REFUNDED && current.plan().action() == Action.BUILD_BULB)
             consumedBulbBuilders.remove(current.plan().sourceInstance());
         for (long position : positions(current.plan())) heldPositions.remove(position);
@@ -323,7 +340,8 @@ public final class HiveSpendJournal {
     }
     private static boolean matchingHold(TreasuryLedger ledger, Plan p) {
         var h = ledger.hold(p.transaction());
-        return h != null && h.hive().equals(p.hive()) && h.amount() == p.cost();
+        return p.cost() == 0 ? freeGrowth(p.action()) && h == null
+                : h != null && h.hive().equals(p.hive()) && h.amount() == p.cost();
     }
     public static HiveSpendJournal restore(List<Entry> entries, TreasuryLedger ledger) {
         Objects.requireNonNull(entries); Objects.requireNonNull(ledger);
@@ -331,6 +349,7 @@ public final class HiveSpendJournal {
         for (Entry e : entries) {
             Objects.requireNonNull(e); var p = e.plan();
             if (!ledger.contains(p.hive()) || result.contains(p.transaction())
+                    || (sourceAwareVein(p.action()) || absorbFace(p.action()) != null) && !validGrowthReceipt(p.action(), p.cost())
                     || p.action() == Action.BULB_BIRTH && (p.cost() != 25 && p.cost() != 50
                         || e.state() != State.REFUNDED && result.hasConsumedBulb(p.targetInstance()))
                     || p.action() == Action.BUILD_BULB && e.state() != State.REFUNDED && result.hasConsumedBulbBuilder(p.sourceInstance())
@@ -342,7 +361,11 @@ public final class HiveSpendJournal {
             result.indexRib(p);
             if (p.action() == Action.BUILD_BULB && e.state() != State.REFUNDED)
                 result.consumedBulbBuilders.add(p.sourceInstance());
-            if (e.state() == State.HELD) for (long position : positions(p)) result.heldPositions.put(position, p.transaction());
+            if (e.state() == State.HELD) {
+                result.heldCounts.merge(p.hive(), 1, Integer::sum);
+                result.heldActionCounts.merge(new HeldAction(p.hive(), p.action()), 1, Integer::sum);
+                for (long position : positions(p)) result.heldPositions.put(position, p.transaction());
+            }
             if (e.state() == State.HELD && p.action() == Action.SEED_FLESH) result.heldSeedPositions.add(p.targetPosition());
             if (e.state() == State.HELD && veinFace(p.action()) != null) {
                 result.heldVeinPositions.add(p.targetPosition()); result.heldVeinCounts.merge(p.hive(), 1, Integer::sum);

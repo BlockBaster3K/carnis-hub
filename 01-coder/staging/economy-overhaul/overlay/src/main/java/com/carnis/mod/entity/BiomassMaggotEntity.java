@@ -65,6 +65,8 @@ public final class BiomassMaggotEntity extends Monster implements GeoEntity, Hiv
     private BlockPos pendingTarget;
     private WorkType pendingType;
     private int meatSearchCooldown;
+    private BlockPos rejectedBurrowSite;
+    private int rejectedBurrowUntil;
 
     private enum WorkType { EAT, BURROW }
 
@@ -178,7 +180,18 @@ public final class BiomassMaggotEntity extends Monster implements GeoEntity, Hiv
             setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
         }
 
-        private boolean isValidTarget(BlockPos pos) { return validTarget(type, pos); }
+        private boolean isValidTarget(BlockPos pos) {
+            if (!validTarget(type, pos)) return false;
+            if (type != WorkType.BURROW || !(level() instanceof ServerLevel server)) return true;
+            if (pos.equals(rejectedBurrowSite) && tickCount < rejectedBurrowUntil) return false;
+            var id = com.carnis.mod.economy.HiveNodeIdentity.readEntity(getPersistentData(), getUUID());
+            if (!id.isValid()) return false;
+            if (!id.isBound()) return com.carnis.mod.economy.LegacyMemberFence.allowed(server, BiomassMaggotEntity.this)
+                    && com.carnis.mod.economy.DestructionFence.allowed(server, pos)
+                    && com.carnis.mod.economy.DestructionFence.allowed(server, pos.below());
+            BlockState bulb = ModBlocks.FLESH_BULB.get().defaultBlockState().setValue(FleshBulbBlock.HANGING, false);
+            return com.carnis.mod.economy.BulbConstructionEconomy.mayBuild(server, pos, BiomassMaggotEntity.this, bulb);
+        }
         private boolean allowed() { return type == WorkType.BURROW ? readyToBurrow() : !readyToBurrow(); }
 
         private BlockPos findTarget(ServerLevel server) {
@@ -445,18 +458,28 @@ public final class BiomassMaggotEntity extends Monster implements GeoEntity, Hiv
                 if (workTicks >= 50) {
                     BlockState bulb = ModBlocks.FLESH_BULB.get().defaultBlockState().setValue(FleshBulbBlock.HANGING, false);
                     var id = com.carnis.mod.economy.HiveNodeIdentity.readEntity(getPersistentData(), getUUID());
-                    if (!id.isValid()) return;
+                    if (!id.isValid()) {
+                        CarnisMod.LOGGER.info("[CarnisEconomy] event=bulb_burrow_rejected member={} site={} reason=invalid_identity", getUUID(), target);
+                        stop(); return;
+                    }
                     BlockPos site = target.immutable();
+                    boolean built;
                     if (id.isBound()) {
-                        if (com.carnis.mod.economy.BulbConstructionEconomy.build(server, site, BiomassMaggotEntity.this, bulb,
-                                () -> site.equals(target) && validTarget(WorkType.BURROW, site) && closeTo(site))) discard();
-                    } else if (com.carnis.mod.economy.LegacyMemberFence.allowed(server, BiomassMaggotEntity.this)
+                        built = com.carnis.mod.economy.BulbConstructionEconomy.build(server, site, BiomassMaggotEntity.this, bulb,
+                                () -> site.equals(target) && validTarget(WorkType.BURROW, site) && closeTo(site));
+                    } else {
+                        built = com.carnis.mod.economy.LegacyMemberFence.allowed(server, BiomassMaggotEntity.this)
                             && com.carnis.mod.economy.DestructionFence.allowed(server, target)
                             && com.carnis.mod.economy.DestructionFence.allowed(server, target.below())
                             && validTarget(WorkType.BURROW, target) && closeTo(target)
                             && server.isEmptyBlock(target) && server.getBlockEntity(target) == null
-                            && server.setBlockAndUpdate(target, bulb)) {
-                        discard();
+                            && server.setBlockAndUpdate(target, bulb);
+                    }
+                    if (built) discard();
+                    else {
+                        rejectedBurrowSite = site;
+                        rejectedBurrowUntil = tickCount + 200;
+                        CarnisMod.LOGGER.info("[CarnisEconomy] event=bulb_burrow_rejected member={} site={} reason=build_failed retry_after_ticks=200", getUUID(), site);
                     }
                     stop();
                 }

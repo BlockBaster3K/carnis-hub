@@ -39,11 +39,11 @@ public final class ReinfectBufferEconomyTest {
     var f=fixture(root,"success-"+i,types[i],dirs[i]);var l=f.level;var d=f.data;var out=outputs[i].get().defaultBlockState();
     var times=new AtomicInteger();int calls=l.testSetCalls;
     check(!ReinfectBufferEconomy.convert(l,f.source,dirs[i],f.buffer,out,()->times.incrementAndGet()==1)
-      && d.available(f.hive)==135 && d.held(f.hive)==0 && calls==l.testSetCalls,"pre-mutation failure refunded");
+      && d.available(f.hive)==145 && d.held(f.hive)==0 && calls==l.testSetCalls,"pre-mutation failure refunded");
     l.testSetHook=()->{check(d.claimsSpendPosition(f.source.asLong())&&d.claimsSpendPosition(f.target.asLong()),"both positions held");
       check(!TissueBufferEconomy.legacyMutationAllowed(l,f.target),"legacy fenced");removeSource(f);};
     check(ReinfectBufferEconomy.convert(l,f.source,dirs[i],f.buffer,out,()->true),"conversion succeeds");l.testSetHook=null;
-    check(d.available(f.hive)==130 && d.held(f.hive)==0 && f.hive.equals(SeedFleshEconomy.owner(l,f.target)),"flesh receipt");
+    check(d.available(f.hive)==140 && d.held(f.hive)==0 && f.hive.equals(SeedFleshEconomy.owner(l,f.target)),"flesh receipt");
     var be=(FleshTransitionBlockEntity)l.getBlockEntity(f.target);UUID tx=be.economicInstanceId();var nbt=be.saveForTest();
     var cloned=new FleshTransitionBlockEntity();cloned.loadForTest(nbt);l.testBlockEntities.put(f.target,cloned);
     check(f.hive.equals(SeedFleshEconomy.owner(l,f.target)),"flesh NBT round trip");
@@ -56,13 +56,13 @@ public final class ReinfectBufferEconomyTest {
    }
    var mismatch=fixture(root,"mismatch",ModBlocks.POROUS_BONE_BLOCK,Direction.NORTH);
    check(!ReinfectBufferEconomy.convert(mismatch.level,mismatch.source,Direction.NORTH,mismatch.buffer,ModBlocks.LIVING_FLESH.get().defaultBlockState(),()->true)
-     && mismatch.data.available(mismatch.hive)==135,"bone mapping refused");
+     && mismatch.data.available(mismatch.hive)==145,"bone mapping refused");
    var be=(HiveStructureBlockEntity)mismatch.level.getBlockEntity(mismatch.target);
    var unbound=new HiveStructureBlockEntity();mismatch.level.testBlockEntities.put(mismatch.target,unbound);
    check(!ReinfectBufferEconomy.convert(mismatch.level,mismatch.source,Direction.NORTH,mismatch.buffer,ModBlocks.OSSIFIED_FLESH.get().defaultBlockState(),()->true)
      && mismatch.data.held(mismatch.hive)==0,"unproved buffer refused");
    mismatch.level.testBlockEntities.put(mismatch.target,be);
-   UUID all=UUID.randomUUID();check(mismatch.data.tryReserve(mismatch.hive,all,135,TreasuryLedger.Priority.GROWTH),"reserve all");
+   UUID all=UUID.randomUUID();check(mismatch.data.tryReserve(mismatch.hive,all,145,TreasuryLedger.Priority.GROWTH),"reserve all");
    check(!ReinfectBufferEconomy.convert(mismatch.level,mismatch.source,Direction.NORTH,mismatch.buffer,ModBlocks.OSSIFIED_FLESH.get().defaultBlockState(),()->true)
       && !mismatch.data.hasPendingReinfection(mismatch.hive),"no money no operation");
    var foreign=fixture(root,"foreign",ModBlocks.VEINED_SOIL,Direction.NORTH);

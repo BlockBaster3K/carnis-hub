@@ -80,6 +80,21 @@ public final class BulbConstructionEconomyTest {
    check(!support.build() && support.data.held(support.hive)==5,"support changed during callback retains hold");
    unbound=(FleshBulbBlockEntity)support.l.getBlockEntity(support.pos);
    check(!BulbConstructionEconomy.legacyHatchAllowed(support.l,support.pos,unbound),"changed support output cannot hatch free");
+   var fleshSite=new F(server,"flesh-site");var floor=fleshSite.pos.below();
+   var oldFloor=fleshSite.l.getBlockState(floor);
+   check(SeedFleshEconomy.seed(fleshSite.l,fleshSite.m,floor,oldFloor),"seed own flesh support");
+   check(BulbConstructionEconomy.mayBuild(fleshSite.l,fleshSite.pos,fleshSite.m,fleshSite.bulb),"own flesh selectable");
+   check(fleshSite.build() && fleshSite.data.available(fleshSite.hive)==140,"bulb built on own confirmed flesh for 5");
+   var fleshChanged=new F(server,"flesh-changed");floor=fleshChanged.pos.below();oldFloor=fleshChanged.l.getBlockState(floor);
+   check(SeedFleshEconomy.seed(fleshChanged.l,fleshChanged.m,floor,oldFloor),"seed for callback");
+   fleshChanged.l.testSetHook=()->fleshChanged.l.testBlockEntities.put(fleshChanged.pos.below(),new com.carnis.mod.block.entity.FleshTransitionBlockEntity());
+   check(!fleshChanged.build() && fleshChanged.data.held(fleshChanged.hive)==5,"changed flesh support retains hold");
+   var stranger=new F(server,"foreign-flesh");var outsider=new Mob();var outsideSeed=UUID.randomUUID();
+   check(HiveFocusGame.infect(stranger.l,outsideSeed,outsider,new BlockPos(100,64,0)),"foreign hive");
+   floor=stranger.pos.below();oldFloor=stranger.l.getBlockState(floor);
+   check(SeedFleshEconomy.seed(stranger.l,outsider,floor,oldFloor),"foreign flesh seed");
+   check(!BulbConstructionEconomy.mayBuild(stranger.l,stranger.pos,stranger.m,stranger.bulb) && !stranger.build(),"foreign flesh blocked before animation and placement");
+   check(!BulbConstructionEconomy.mayBuild(poor.l,poor.pos,poor.m,poor.bulb),"poor hive does not select site");
    var legacy=new F(server,"legacy");var legacyNode=new FleshBulbBlockEntity();legacy.l.testStates.put(legacy.pos,legacy.bulb);legacy.l.testBlockEntities.put(legacy.pos,legacyNode);
    check(BulbConstructionEconomy.legacyHatchAllowed(legacy.l,legacy.pos,legacyNode),"genuine unbound bulb remains legacy");
    check(legacy.data.bindBlock(legacy.pos.asLong(),UUID.randomUUID(),legacy.hive,HiveOwnership.BlockKind.ORGAN)

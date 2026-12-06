@@ -8,24 +8,19 @@ import com.carnis.mod.init.ModBlockTags;
 import com.carnis.mod.world.HiveNetwork;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.MultifaceBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.WeakHashMap;
 
 /**
- * Bounded, random-tick-driven vein growth and observed-coverage mutation.
+ * Bounded, random-tick-driven vein growth and immediately attempted buffer mutation.
  *
  * <p>Тиры жил ведёт {@link VeinTierEngine}: здесь только точки роста и
  * отсечения. Разделение важно — этот класс про «где появится жила», а тир
@@ -33,9 +28,7 @@ import java.util.WeakHashMap;
  */
 public final class VeinMutationEngine {
     private static final int ANCHOR_RADIUS = 4;
-    private static final long MUTATION_TICKS = 200L;
     private static final long BIOMASS_COST = 5L;
-    private static final int MAX_TRACKED = 10000;
     /**
      * Дальность действия Улья: в этой сфере вокруг Сердца/Нексуса плоть растит
      * жилы и поглощает блоки. Дальше — «дальние уголки» заражения бездействуют
@@ -45,15 +38,9 @@ public final class VeinMutationEngine {
     /** Сколько очагов плоти получают толчок при появлении сердца. */
     private static final int HEART_BEAT_BURST = 8;
     private static final Direction[] DIRECTIONS = Direction.values();
-    private static final Map<net.minecraft.server.MinecraftServer, LinkedHashMap<Key, Observation>> TRACKED = new WeakHashMap<>();
 
     private VeinMutationEngine() { }
 
-    private record Key(ResourceKey<Level> dimension, BlockPos pos) { }
-    private record Observation(BlockState host, int faces, long since) { }
-    private record PaidObservation(BlockState host, int faces, BlockPos source, java.util.UUID sourceId,
-                                   java.util.UUID bufferId, java.util.UUID hive, long since) { }
-    private static final Map<net.minecraft.server.MinecraftServer, LinkedHashMap<Key, PaidObservation>> PAID_TRACKED = new WeakHashMap<>();
     private enum Anchor { FOUND, MISSING, UNKNOWN }
 
     public static void tickVein(ServerLevel level, BlockPos pos, BlockState state, RandomSource random) {
@@ -137,38 +124,32 @@ public final class VeinMutationEngine {
         return faces;
     }
 
+    /** Called after an absorption receipt is committed, and also retried on later vein ticks. */
+    public static void observeCreatedBuffer(ServerLevel level, BlockPos hostPos, BlockPos source, boolean paid) {
+        if (!loaded(level, hostPos) || !loaded(level, source) || shocked(level, hostPos) || shocked(level, source)
+                || !HiveNetwork.heartAlive(level) || !nearHeart(level, source) || findAnchor(level, source) != Anchor.FOUND) return;
+        if (paid) observePaidHost(level, hostPos, true); else observeHost(level, hostPos);
+    }
+
     private static void observePaidHost(ServerLevel level, BlockPos hostPos, boolean boosted) {
-        var map = PAID_TRACKED.computeIfAbsent(level.getServer(), ignored -> new LinkedHashMap<>());
-        Key key = new Key(level.dimension(), hostPos.immutable());
         BlockState host = level.getBlockState(hostPos);
         var hive = com.carnis.mod.economy.TissueBufferEconomy.owner(level, hostPos);
         int faces = paidCoverage(level, hostPos);
         if (hive == null || faces <= 0 || Integer.bitCount(faces) != 1 || !InfestationMappings.isReinfectableBuffer(host) || shocked(level, hostPos)
-                || !(level.getBlockEntity(hostPos) instanceof com.carnis.mod.block.entity.HiveStructureBlockEntity buffer)) {
-            map.remove(key); return;
+                || !(level.getBlockEntity(hostPos) instanceof com.carnis.mod.block.entity.HiveStructureBlockEntity)) {
+            return;
         }
         BlockPos source = null; Direction toHost = null;
-        com.carnis.mod.block.entity.FleshVeinsBlockEntity vein = null;
         for (Direction direction : DIRECTIONS) {
             if ((faces & (1 << direction.ordinal())) == 0) continue;
             BlockPos candidate = hostPos.relative(direction);
             if (!com.carnis.mod.economy.ReinfectBufferEconomy.onlyFace(level.getBlockState(candidate), direction.getOpposite())
                     || !hive.equals(com.carnis.mod.economy.VeinGrowthEconomy.owner(level, candidate))
-                    || !(level.getBlockEntity(candidate) instanceof com.carnis.mod.block.entity.FleshVeinsBlockEntity found)
+                    || !(level.getBlockEntity(candidate) instanceof com.carnis.mod.block.entity.FleshVeinsBlockEntity)
                     || shocked(level, candidate) || !nearHeart(level, candidate) || findAnchor(level, candidate) != Anchor.FOUND) continue;
-            source = candidate; toHost = direction.getOpposite(); vein = found; break;
+            source = candidate; toHost = direction.getOpposite(); break;
         }
-        if (source == null) { map.remove(key); return; }
-        long now = level.getGameTime();
-        PaidObservation old = map.get(key);
-        if (old == null || !old.host().equals(host) || old.faces() != faces || !old.source().equals(source)
-                || !old.sourceId().equals(vein.economicInstanceId()) || !old.bufferId().equals(buffer.economicInstanceId())
-                || !old.hive().equals(hive) || now < old.since()) {
-            if (old == null && map.size() >= MAX_TRACKED) map.remove(map.keySet().iterator().next());
-            map.put(key, new PaidObservation(host, faces, source.immutable(), vein.economicInstanceId(), buffer.economicInstanceId(), hive, now));
-            return;
-        }
-        if (now - old.since() < com.carnis.mod.economy.GrowthBoostPolicy.waitTicks(boosted)) return;
+        if (source == null) return;
         BlockPos checkedSource = source; Direction checkedFace = toHost; int checkedFaces = faces;
         // Exposed soil accelerated by a heart becomes useful live substrate even when
         // combat adaptation would otherwise select ossified flesh. Natural random-tick
@@ -187,14 +168,12 @@ public final class VeinMutationEngine {
                         && HiveNetwork.heartAlive(level) && nearHeart(level, checkedSource)
                         && findAnchor(level, checkedSource) == Anchor.FOUND
                         && MultifaceBlock.hasFace(level.getBlockState(checkedSource), checkedFace))) {
-            map.remove(key); ModMessages.sendToPlayersInLevel(level);
+            ModMessages.sendToPlayersInLevel(level);
         }
     }
 
     private static void observeHost(ServerLevel level, BlockPos hostPos) {
-        var map = TRACKED.computeIfAbsent(level.getServer(), ignored -> new LinkedHashMap<>());
-        Key key = new Key(level.dimension(), hostPos.immutable());
-        if (!com.carnis.mod.economy.TissueBufferEconomy.legacyMutationAllowed(level, hostPos)) { map.remove(key); return; }
+        if (!com.carnis.mod.economy.TissueBufferEconomy.legacyBufferAllowed(level, hostPos)) return;
         BlockState host = level.getBlockState(hostPos);
         int faces = 0;
         boolean complete = true;
@@ -206,26 +185,18 @@ public final class VeinMutationEngine {
                     && com.carnis.mod.economy.VeinGrowthEconomy.legacyVeinAllowed(level, outside))
                 faces |= 1 << direction.ordinal();
         }
-        // Только повторное заражение буферных блоков остаётся таймерным.
+        // Reinfect suitable buffers on the current opportunity, without a separate timer.
         // Обычные открытые блоки превращаются исключительно при переполнении t4.
         if (!complete || faces == 0 || !InfestationMappings.isReinfectableBuffer(host)
-                || !eligibleHost(level, hostPos, host) || shocked(level, hostPos)) {
-            map.remove(key);
+                || forbidden(host) || !host.isSolidRender(level, hostPos)
+                || host.getDestroySpeed(level, hostPos) < 0.0F || host.getDestroySpeed(level, hostPos) > 5.0F
+                || shocked(level, hostPos)) {
             return;
         }
-        long now = level.getGameTime();
-        Observation old = map.get(key);
-        if (old == null || !old.host().equals(host) || old.faces() != faces || now < old.since()) {
-            if (old == null && map.size() >= MAX_TRACKED) map.remove(map.keySet().iterator().next());
-            map.put(key, new Observation(host, faces, now));
-            return;
-        }
-        if (now - old.since() < MUTATION_TICKS) return;
         CarnisWorldData data = CarnisWorldData.get(level);
         if (!data.tryConsumeBiomassPoints(BIOMASS_COST)) return;
         BlockState replacement = InfestationMappings.conversionTarget(data, level.getRandom(), host);
         if (level.setBlockAndUpdate(hostPos, replacement)) {
-            map.remove(key);
             ModMessages.sendToPlayersInLevel(level);
         } else {
             data.addBiomassPoints(BIOMASS_COST);
@@ -399,14 +370,15 @@ public final class VeinMutationEngine {
                 || !com.carnis.mod.economy.TissueBufferEconomy.legacyMutationAllowed(level, hostPos)) return false;
         if (!eligibleHost(level, hostPos, host)) return false;
         CarnisWorldData data = CarnisWorldData.get(level);
-        if (!data.tryConsumeBiomassPoints(BIOMASS_COST)) return false;
         BlockState replacement = InfestationMappings.conversionTarget(data, level.getRandom(), host);
+        boolean freeBuffer = InfestationMappings.isBufferZone(replacement);
+        if (!freeBuffer && !data.tryConsumeBiomassPoints(BIOMASS_COST)) return false;
         if (level.setBlockAndUpdate(hostPos, replacement)) {
             HiveNetwork.observe(level, hostPos, replacement, true);
             com.carnis.mod.network.ModMessages.sendToPlayersInLevel(level);
             return true;
         }
-        data.addBiomassPoints(BIOMASS_COST);
+        if (!freeBuffer) data.addBiomassPoints(BIOMASS_COST);
         return false;
     }
 
@@ -425,8 +397,9 @@ public final class VeinMutationEngine {
         if (!isFullyEnclosed(level, hostPos)
                 || !com.carnis.mod.economy.TissueBufferEconomy.legacyMutationAllowed(level, hostPos)) return false;
         CarnisWorldData data = CarnisWorldData.get(level);
-        if (!data.tryConsumeBiomassPoints(BIOMASS_COST)) return false;
         BlockState replacement = InfestationMappings.conversionTarget(data, level.getRandom(), host);
+        boolean freeBuffer = InfestationMappings.isBufferZone(replacement);
+        if (!freeBuffer && !data.tryConsumeBiomassPoints(BIOMASS_COST)) return false;
         if (level.setBlockAndUpdate(hostPos, replacement)) {
             // Тихо заражаем; модель дометок — transition block entity — рисует
             // переход сама, отдельной анимации не нужно.
@@ -434,7 +407,7 @@ public final class VeinMutationEngine {
             ModMessages.sendToPlayersInLevel(level);
             return true;
         }
-        data.addBiomassPoints(BIOMASS_COST);
+        if (!freeBuffer) data.addBiomassPoints(BIOMASS_COST);
         return false;
     }
 

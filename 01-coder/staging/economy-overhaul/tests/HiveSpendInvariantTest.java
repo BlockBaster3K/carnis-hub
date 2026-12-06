@@ -43,7 +43,7 @@ public final class HiveSpendInvariantTest {
                             ? HiveSpendJournal.Plan.initialPriceAt(UUID.randomUUID(), h[account], action,
                                     new net.minecraft.core.BlockPos(step * 10, 64, 0).asLong(), UUID.randomUUID())
                             : HiveSpendJournal.Plan.initialPrice(UUID.randomUUID(), h[account], action);
-                    boolean sufficient = available[account] >= p.cost() && (action.priority() == TreasuryLedger.Priority.EMERGENCY
+                    boolean sufficient = available[account] >= p.cost() && (p.cost() == 0 || action.priority() == TreasuryLedger.Priority.EMERGENCY
                             || available[account] - p.cost() >= 100);
                     Result r = data.beginSpend(p);
                     check(r == (sufficient ? Result.APPLIED : Result.NO_FUNDS), "begin step " + step);

@@ -49,6 +49,10 @@ maggot = (p / 'entity/BiomassMaggotEntity.java').read_text()
 bulb_build = (p / 'economy/BulbConstructionEconomy.java').read_text()
 assert 'BulbConstructionEconomy.build(server, site, BiomassMaggotEntity.this, bulb' in maggot
 assert 'validTarget(WorkType.BURROW, site)' in maggot and 'DestructionFence.allowed(server, target)' in maggot
+assert 'BulbConstructionEconomy.mayBuild(server, pos, BiomassMaggotEntity.this, bulb)' in maggot
+assert 'if (!id.isValid()) {' in maggot and 'event=bulb_burrow_rejected' in maggot
+assert 'pos.equals(rejectedBurrowSite) && tickCount < rejectedBurrowUntil' in maggot
+assert 'FleshSupportEconomy.captureAnyFlesh' in bulb_build and 'FleshSupportEconomy.sameAnyFlesh' in bulb_build
 assert 'BulbConstructionEconomy.legacyHatchAllowed(level, pos, bulb)' in bulb
 assert bulb_build.index('data.prepareSpendDurably(plan)') < bulb_build.index('level.setBlockAndUpdate(pos, placed)') < bulb_build.index('bulb.bindEconomicIdentity(hive, tx)') < bulb_build.index('settle(data, tx, true)')
 assert 'data.hasConsumedBulbBuilder(member)' in bulb_build and 'claimsSpendPositionExcept' in bulb_build

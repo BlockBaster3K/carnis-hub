@@ -296,7 +296,7 @@ public final class HiveEconomyData extends SavedData {
             return HivePromotionJournal.Result.CONFLICT;
         // Do not start while any earlier action has an unresolved hold for this hive.
         // Idempotent retries of the same prepared operation remain possible.
-        if (promotions.get(plan.tx()) == null && treasury.held(plan.hive()) != 0)
+        if (promotions.get(plan.tx()) == null && (treasury.held(plan.hive()) != 0 || spends.hasAnyHeld(plan.hive())))
             return HivePromotionJournal.Result.CONFLICT;
         var r = promotions.begin(plan, ownership.registryForAggregate(), treasury.ledgerForAggregate());
         if (r == HivePromotionJournal.Result.APPLIED) setDirty(); return r;
@@ -346,7 +346,7 @@ public final class HiveEconomyData extends SavedData {
         if (hive == null || action == null || instance == null || isWriteFailed() || !hasHive(hive)
                 || hasPendingPromotion(hive)) return false;
         long amount = action.price(), funds = available(hive);
-        if (funds < amount || action.priority() == TreasuryLedger.Priority.GROWTH && funds - amount < reserve(hive)) return false;
+        if (funds < amount || amount > 0 && action.priority() == TreasuryLedger.Priority.GROWTH && funds - amount < reserve(hive)) return false;
         var plan = HiveSpendJournal.Plan.initialPriceAt(UUID.randomUUID(), hive, action, position, instance);
         return mayPrepareSpend(plan);
     }
@@ -354,7 +354,7 @@ public final class HiveEconomyData extends SavedData {
     public boolean mayPrepareSpend(HiveSpendJournal.Plan plan) {
         if (plan == null || isWriteFailed() || !hasHive(plan.hive()) || hasPendingPromotion(plan.hive())) return false;
         long funds = available(plan.hive());
-        if (funds < plan.cost() || plan.action().priority() == TreasuryLedger.Priority.GROWTH && funds - plan.cost() < reserve(plan.hive())) return false;
+        if (funds < plan.cost() || plan.cost() > 0 && plan.action().priority() == TreasuryLedger.Priority.GROWTH && funds - plan.cost() < reserve(plan.hive())) return false;
         for (long cell : HiveSpendJournal.positions(plan))
             if (spends.claimsTarget(cell) || promotions.claimsBlock(cell, plan.targetInstance())) return false;
         return plan.sourceInstance() == null || !promotions.claimsBlock(plan.sourcePosition(), plan.sourceInstance());

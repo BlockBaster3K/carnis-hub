@@ -45,7 +45,7 @@ public final class AbsorbBufferEconomy {
                     || !validSite.getAsBoolean() || !data.mayPrepareSpend(hive, action, target.asLong(), expectedInstance)) return false;
             var plan = HiveSpendJournal.Plan.initialPriceAt(tx, hive, action, target.asLong(), expectedInstance);
             var prepared = data.prepareSpendDurably(plan);
-            CarnisMod.LOGGER.info("[CarnisEconomy] event=absorb_prepare source={} target={} hive={} tx={} kind={} result={}", sourcePos, target, hive, tx, kind, prepared);
+            CarnisMod.LOGGER.info("[CarnisEconomy] event=absorb_prepare source={} target={} hive={} tx={} kind={} cost={} result={}", sourcePos, target, hive, tx, kind, plan.cost(), prepared);
             if (prepared != HiveSpendJournal.Result.APPLIED) return false;
             if (data.isWriteFailed() || data.hasPendingPromotion(hive) || !sameSource(level, sourcePos, toHost, source, hive, tx)
                     || !targetOriginal(level, target, original, data) || !validSite.getAsBoolean()) {

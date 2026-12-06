@@ -34,6 +34,18 @@ public final class TissueBufferEconomy {
                     && !data.claimsPromotionPosition(pos.asLong());
         } catch (IOException | IllegalStateException failure) { return false; }
     }
+    /** Only a genuinely unbound buffer may be converted by the legacy fund. */
+    public static boolean legacyBufferAllowed(ServerLevel level, BlockPos pos) {
+        if (pos == null || !level.isInWorldBounds(pos) || !level.hasChunkAt(pos)
+                || kind(level.getBlockState(pos)) == null
+                || !(level.getBlockEntity(pos) instanceof HiveStructureBlockEntity buffer) || buffer.isRemoved()
+                || !buffer.economicIdentityValid() || buffer.economicHiveId() != null || buffer.economicInstanceId() != null) return false;
+        try {
+            var data = HiveEconomyStore.attachIfInitialized(level);
+            return data == null || !data.isWriteFailed() && data.block(pos.asLong()) == null
+                    && !data.claimsSpendPosition(pos.asLong()) && !data.claimsPromotionPosition(pos.asLong());
+        } catch (IOException | IllegalStateException failure) { return false; }
+    }
     public static boolean legacySoilAllowed(ServerLevel level, BlockPos pos) {
         if (pos == null || !level.isInWorldBounds(pos) || !level.hasChunkAt(pos)
                 || !level.getBlockState(pos).is(ModBlocks.VEINED_SOIL.get())
@@ -59,7 +71,7 @@ public final class TissueBufferEconomy {
             var e = data.spend(buffer.economicInstanceId());
             if (e == null || e.state() != HiveSpendJournal.State.COMMITTED) return null;
             var p = e.plan();
-            return HiveSpendJournal.absorbFace(p.action()) != null && p.cost() == 5 && p.targetPosition() != null
+            return HiveSpendJournal.absorbFace(p.action()) != null && HiveSpendJournal.validGrowthReceipt(p.action(), p.cost()) && p.targetPosition() != null
                     && p.targetPosition().longValue() == pos.asLong() && buffer.economicInstanceId().equals(p.transaction())
                     && expectedInstance(p.transaction(), kind).equals(p.targetInstance())
                     && buffer.economicHiveId().equals(p.hive()) ? p.hive() : null;

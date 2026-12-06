@@ -16,7 +16,7 @@ import java.io.IOException;
 import java.util.UUID;
 import java.util.function.BooleanSupplier;
 
-/** Paid new vein cells only, sourced from a verified loaded tissue or vein. */
+/** Journaled new vein cells only, sourced from a verified loaded tissue or vein. */
 public final class VeinGrowthEconomy {
     private VeinGrowthEconomy() { }
     private static boolean loaded(ServerLevel level, BlockPos pos) { return pos != null && level.isInWorldBounds(pos) && level.hasChunkAt(pos); }
@@ -48,7 +48,7 @@ public final class VeinGrowthEconomy {
             var p = e.plan();
             return HiveSpendJournal.veinFace(p.action()) != null && supported(level, pos, HiveSpendJournal.veinFace(p.action()))
                     && MultifaceBlock.hasFace(level.getBlockState(pos), HiveSpendJournal.veinFace(p.action()))
-                    && p.cost() == 5 && p.targetPosition() != null
+                    && HiveSpendJournal.validGrowthReceipt(p.action(), p.cost()) && p.targetPosition() != null
                     && p.targetPosition().longValue() == pos.asLong() && vein.economicInstanceId().equals(p.transaction())
                     && vein.economicInstanceId().equals(p.targetInstance()) && vein.economicHiveId().equals(p.hive()) ? p.hive() : null;
         } catch (IOException | IllegalStateException failure) { return null; }
@@ -99,7 +99,7 @@ public final class VeinGrowthEconomy {
                     || !sameSource(level, source, origin, null) || !validSite.getAsBoolean()
                     || !data.mayPrepareSpend(plan)) return false;
             var prepared = data.prepareSpendDurably(plan);
-            CarnisMod.LOGGER.info("[CarnisEconomy] event=vein_prepare source={} target={} hive={} tx={} result={}", source, target, hive, tx, prepared);
+            CarnisMod.LOGGER.info("[CarnisEconomy] event=vein_prepare source={} target={} hive={} tx={} cost={} result={}", source, target, hive, tx, plan.cost(), prepared);
             if (prepared != HiveSpendJournal.Result.APPLIED) return false;
             if (data.isWriteFailed() || data.hasPendingPromotion(hive) || !sameSource(level, source, origin, tx)
                     || !empty(level, target, data) || !sameSupport(level, target, face, support) || !validSite.getAsBoolean()) {

@@ -25,16 +25,13 @@ public final class AbsorbBufferEconomyTest {
    var entity=(FleshVeinsBlockEntity)l.getBlockEntity(v); state.testTier=4; entity.setAbsorptionPending(true);
    var soil=ModBlocks.VEINED_SOIL.get().defaultBlockState(); var attempts=new AtomicInteger();
    state.testTier=3;
-   check(!AbsorbBufferEconomy.convert(l,v,Direction.NORTH,hostBefore,soil,()->true) && data.available(hive)==140,"non-t4 refused");
+   check(!AbsorbBufferEconomy.convert(l,v,Direction.NORTH,hostBefore,soil,()->true) && data.available(hive)==145,"non-t4 refused");
    state.testTier=4; entity.setAbsorptionPending(false);
-   check(!AbsorbBufferEconomy.convert(l,v,Direction.NORTH,hostBefore,soil,()->true) && data.available(hive)==140,"no pending trigger refused");
+   check(!AbsorbBufferEconomy.convert(l,v,Direction.NORTH,hostBefore,soil,()->true) && data.available(hive)==145,"no pending trigger refused");
    entity.setAbsorptionPending(true);
-   UUID budgetHold=UUID.randomUUID();check(data.tryReserve(hive,budgetHold,140,TreasuryLedger.Priority.GROWTH),"reserve all remaining funds");
-   int beforeNoFunds=l.testSetCalls;
-   check(!AbsorbBufferEconomy.convert(l,v,Direction.NORTH,hostBefore,soil,()->true) && l.testSetCalls==beforeNoFunds && !data.hasPendingAbsorption(hive),"no funds creates no mutation or journal hold");
-   check(data.refund(budgetHold),"restore funds");
+   UUID budgetHold=UUID.randomUUID();check(data.tryReserve(hive,budgetHold,145,TreasuryLedger.Priority.GROWTH),"reserve all remaining funds");
    check(!AbsorbBufferEconomy.convert(l,v,Direction.NORTH,hostBefore,soil,()->attempts.incrementAndGet()==1)
-           && data.available(hive)==140 && data.held(hive)==0 && l.testSetCalls==2,"failed pre-mutation validation refunded");
+           && data.available(hive)==0 && data.held(hive)==145 && l.testSetCalls==2 && !data.hasPendingAbsorption(hive),"free operation reaches revalidation even without funds");
    l.testSetHook=()->{
     check(data.claimsSpendPosition(v.asLong())&&data.claimsSpendPosition(host.asLong()),"source and host held during callback");
     check(!TissueBufferEconomy.legacyMutationAllowed(l,v) && !TissueBufferEconomy.legacyMutationAllowed(l,host),"legacy paths fenced by claims");
@@ -42,11 +39,16 @@ public final class AbsorbBufferEconomyTest {
     var rival=HiveSpendJournal.Plan.initialPriceAt(UUID.randomUUID(),hive,HiveSpendJournal.Action.INFECT_BLOCK,v.asLong(),UUID.randomUUID());
     check(data.beginSpend(rival)==HiveSpendJournal.Result.CONFLICT,"source claim excludes rival");
    };
-   check(AbsorbBufferEconomy.convert(l,v,Direction.NORTH,hostBefore,soil,()->true),"soil absorbed"); l.testSetHook=null;
-   check(data.available(hive)==135 && data.held(hive)==0 && hive.equals(TissueBufferEconomy.owner(l,host)),"paid buffer identity");
+   check(AbsorbBufferEconomy.convert(l,v,Direction.NORTH,hostBefore,soil,()->true) && data.available(hive)==0,"soil absorbed at zero funds"); l.testSetHook=null;
+   check(data.refund(budgetHold),"restore funds"); data.flushDurably();
+   check(data.available(hive)==145 && data.held(hive)==0 && hive.equals(TissueBufferEconomy.owner(l,host)),"free buffer identity");
    check(TissueBufferEconomy.legacyMutationAllowed(l,host),"released claim no longer blocks unrelated legacy checks");
-   check(!TissueBufferEconomy.legacySoilAllowed(l,host),"owned soil cannot use global fund");
-   check(!AbsorbBufferEconomy.convert(l,v,Direction.NORTH,soil,soil,()->true) && data.available(hive)==135,"existing buffer not charged or absorbed twice");
+   check(!TissueBufferEconomy.legacySoilAllowed(l,host) && !TissueBufferEconomy.legacyBufferAllowed(l,host),"owned soil cannot use global fund");
+   var plainPos=host.offset(0,0,8); l.testStates.put(plainPos,soil); l.testBlockEntities.put(plainPos,new HiveStructureBlockEntity());
+   check(TissueBufferEconomy.legacyBufferAllowed(l,plainPos),"genuine unbound buffer uses legacy fund");
+   check(data.bindBlock(plainPos.asLong(),UUID.randomUUID(),hive,HiveOwnership.BlockKind.ORGAN)
+       && !TissueBufferEconomy.legacyBufferAllowed(l,plainPos),"indexed unbound impostor rejected");
+   check(!AbsorbBufferEconomy.convert(l,v,Direction.NORTH,soil,soil,()->true) && data.available(hive)==145,"existing buffer not charged or absorbed twice");
    var be=(HiveStructureBlockEntity)l.getBlockEntity(host);var tx=be.economicInstanceId();var saved=be.saveForTest();
    var clone=new HiveStructureBlockEntity();clone.loadForTest(saved);l.testBlockEntities.put(host,clone);
    check(hive.equals(TissueBufferEconomy.owner(l,host)),"buffer NBT roundtrip");
@@ -56,13 +58,13 @@ public final class AbsorbBufferEconomyTest {
    var copy=host.offset(3,0,0);l.testStates.put(copy,soil);var copied=new HiveStructureBlockEntity();copied.loadForTest(saved);l.testBlockEntities.put(copy,copied);
    check(TissueBufferEconomy.owner(l,copy)==null&&!TissueBufferEconomy.legacySoilAllowed(l,copy),"copied identity fenced");
    var disk=HiveEconomyData.openExisting(root.resolve("data/carnis_hive_economy_v6.dat"));
-   check(disk.spend(tx).state()==HiveSpendJournal.State.COMMITTED && disk.available(hive)==135,"committed receipt durable");
+   check(disk.spend(tx).state()==HiveSpendJournal.State.COMMITTED && disk.available(hive)==145,"committed receipt durable");
    var child=new BlockPos(4,64,-1);ground(l,child.relative(Direction.NORTH));
    check(VeinGrowthEconomy.grow(l,host,child,Direction.NORTH,vein(),()->true) && hive.equals(VeinGrowthEconomy.owner(l,child)),"owned soil grows owned vein");
    var childState=l.getBlockState(child);childState.testTier=4;var childBe=(FleshVeinsBlockEntity)l.getBlockEntity(child);childBe.setAbsorptionPending(true);
    var childHost=child.relative(Direction.NORTH);var old=l.getBlockState(childHost);l.testSetThrowsAfter=true;
    check(!AbsorbBufferEconomy.convert(l,child,Direction.NORTH,old,ModBlocks.CALCIFIED_STONE.get().defaultBlockState(),()->true),"post-world exception");l.testSetThrowsAfter=false;
-   check(data.held(hive)==5 && data.hasPendingAbsorption(hive) && TissueBufferEconomy.owner(l,childHost)==null
+   check(data.held(hive)==0 && data.hasPendingAbsorption(hive) && TissueBufferEconomy.owner(l,childHost)==null
            && data.claimsSpendPosition(child.asLong()) && data.claimsSpendPosition(childHost.asLong()),"uncertain held and both cells fenced");
    var reloaded=HiveEconomyData.openExisting(root.resolve("data/carnis_hive_economy_v6.dat"));
    check(reloaded.hasPendingAbsorption(hive) && reloaded.claimsSpendPosition(child.asLong())&&reloaded.claimsSpendPosition(childHost.asLong()),"pending survives restart");
@@ -78,7 +80,7 @@ public final class AbsorbBufferEconomyTest {
     check(VeinGrowthEconomy.grow(world,first,node,face,veinState,()->true),"family vein");
     veinState.testTier=4;((FleshVeinsBlockEntity)world.getBlockEntity(node)).setAbsorptionPending(true);
     check(AbsorbBufferEconomy.convert(world,node,face,oldHost,blocks[i].get().defaultBlockState(),()->true)
-        && familyHive.equals(TissueBufferEconomy.owner(world,hostPos)) && familyData.available(familyHive)==135,"each buffer family");
+        && familyHive.equals(TissueBufferEconomy.owner(world,hostPos)) && familyData.available(familyHive)==145,"each buffer family");
    }
    var changed=new ServerLevel(new MinecraftServer(root),"changed-source"); var changedMob=new Mob(); var changedSeed=UUID.randomUUID();
    check(HiveFocusGame.infect(changed,changedSeed,changedMob,new BlockPos(0,64,0)),"callback focus");
@@ -90,7 +92,7 @@ public final class AbsorbBufferEconomyTest {
    var impostor=new FleshVeinsBlockEntity();impostor.loadForTest(nodeBe.saveForTest());impostor.setAbsorptionPending(true);
    changed.testSetHook=()->changed.testBlockEntities.put(node,impostor);
    check(!AbsorbBufferEconomy.convert(changed,node,Direction.NORTH,original,ModBlocks.VEINED_SOIL.get().defaultBlockState(),()->true)
-       && changedData.held(changedHive)==5 && changedData.hasPendingAbsorption(changedHive),"source BE replacement during callback is uncertain even with copied NBT");
+       && changedData.held(changedHive)==0 && changedData.hasPendingAbsorption(changedHive),"source BE replacement during callback is uncertain even with copied NBT");
    changed.testSetHook=null;
    System.out.println("AbsorbBufferEconomyTest: PASS (stubbed world, fake NBT and disk)");
   } finally { try(var paths=Files.walk(root)){paths.sorted(java.util.Comparator.reverseOrder()).forEach(p->{try{Files.deleteIfExists(p);}catch(Exception e){throw new RuntimeException(e);}});} }

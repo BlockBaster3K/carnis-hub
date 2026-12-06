@@ -27,6 +27,8 @@ public final class VeinGrowthEconomyTest {
             var reads=new AtomicInteger();
             check(!VeinGrowthEconomy.grow(l,tissue,target,Direction.NORTH,state,()->reads.incrementAndGet()==1)
                     && data.available(hive)==145 && data.held(hive)==0 && l.testSetCalls==1,"revalidation before start refunds without mutation");
+            UUID noFunds = UUID.randomUUID();
+            check(data.tryReserve(hive, noFunds, 145, TreasuryLedger.Priority.EMERGENCY), "reserve all funds");
             l.testSetHook=()->{
                 check(!VeinGrowthEconomy.legacyVeinAllowed(l,target),"claim guards callback before NBT binding");
                 check(data.claimsSpendPosition(target.asLong()) && data.claimsSpendPosition(target.relative(Direction.NORTH).asLong())
@@ -43,9 +45,10 @@ public final class VeinGrowthEconomyTest {
                 var rival=HiveSpendJournal.Plan.initialPriceAt(UUID.randomUUID(),hive,HiveSpendJournal.Action.INFECT_BLOCK,target.relative(Direction.NORTH).asLong(),UUID.randomUUID());
                 check(data.beginSpend(rival)==HiveSpendJournal.Result.CONFLICT,"support cannot be claimed concurrently");
             };
-            check(VeinGrowthEconomy.grow(l,tissue,target,Direction.NORTH,state,()->true),"root grown"); l.testSetHook=null;
+            check(VeinGrowthEconomy.grow(l,tissue,target,Direction.NORTH,state,()->true) && data.available(hive)==0,"root grown at zero funds"); l.testSetHook=null;
+            check(data.refund(noFunds), "restore funds");
             var be=(FleshVeinsBlockEntity)l.getBlockEntity(target); UUID tx=be.economicInstanceId();
-            check(hive.equals(VeinGrowthEconomy.owner(l,target)) && data.available(hive)==140 && VeinTierEngine.calls==1,"owner and price");
+            check(hive.equals(VeinGrowthEconomy.owner(l,target)) && data.available(hive)==145 && VeinTierEngine.calls==1,"owner and price");
             check(!VeinGrowthEconomy.legacyVeinAllowed(l,target),"no legacy fallback");
             var domeSnapshot=DomeShellFence.capture(l,target,hive,null);
             check(domeSnapshot!=null && !DomeShellFence.legacyAllowed(l,target), "confirmed own vein allowed for paid dome, not unjournaled ring");
@@ -67,16 +70,16 @@ public final class VeinGrowthEconomyTest {
             var child=new BlockPos(3,64,1); soil(l,child.relative(Direction.UP));
             var childState=vein(); childState.testFace=Direction.UP;
             VeinTierEngine.hook=()->check(data.claimsSpendPosition(target.asLong()) && !DestructionFence.allowed(l,target),"parent source stays held during tier pulse");
-            check(VeinGrowthEconomy.grow(l,target,child,Direction.UP,childState,()->true) && data.available(hive)==135 && hive.equals(VeinGrowthEconomy.owner(l,child)) && VeinTierEngine.calls==2,"owner propagated through verified parent"); VeinTierEngine.hook=null;
+            check(VeinGrowthEconomy.grow(l,target,child,Direction.UP,childState,()->true) && data.available(hive)==145 && hive.equals(VeinGrowthEconomy.owner(l,child)) && VeinTierEngine.calls==2,"owner propagated through verified parent"); VeinTierEngine.hook=null;
             var disk=HiveEconomyData.openExisting(root.resolve("data/carnis_hive_economy_v6.dat"));
-            check(disk.spend(tx).state()==HiveSpendJournal.State.COMMITTED && disk.available(hive)==135,"journal durable");
+            check(disk.spend(tx).state()==HiveSpendJournal.State.COMMITTED && disk.available(hive)==145,"journal durable");
             var blocked=new BlockPos(8,64,0); l.testStates.put(blocked,soil(l,blocked));
             int calls=l.testSetCalls; check(!VeinGrowthEconomy.grow(l,target,blocked,Direction.NORTH,vein(),()->true) && l.testSetCalls==calls,"only empty target allowed");
             var future=new BlockPos(5,64,0); soil(l,future.relative(Direction.NORTH));
             l.testSetHook=()->check(data.claimsSpendPosition(target.asLong()) && !DestructionFence.allowed(l,target),"source two blocks away protected by its own claim"); l.testSetThrowsAfter=true;
             check(!VeinGrowthEconomy.grow(l,target,future,Direction.NORTH,vein(),()->true),"exception reported"); l.testSetThrowsAfter=false;l.testSetHook=null;
             check(!DestructionFence.allowed(l,target),"uncertain operation continues fencing source");
-            check(data.held(hive)==5 && data.claimsVeinPosition(future.asLong()) && !VeinGrowthEconomy.legacyVeinAllowed(l,future) && VeinGrowthEconomy.owner(l,future)==null,"unknown result held and cannot act as legacy");
+            check(data.held(hive)==0 && data.claimsVeinPosition(future.asLong()) && !VeinGrowthEconomy.legacyVeinAllowed(l,future) && VeinGrowthEconomy.owner(l,future)==null,"unknown result held and cannot act as legacy");
             var held=data.spendEntries().stream().filter(e->HiveSpendJournal.veinFace(e.plan().action())!=null && e.state()==HiveSpendJournal.State.HELD).findFirst().orElseThrow();
             var reloaded=HiveEconomyData.openExisting(root.resolve("data/carnis_hive_economy_v6.dat"));
             check(reloaded.claimsVeinPosition(future.asLong()) && reloaded.claimsSpendPosition(future.relative(Direction.NORTH).asLong())
@@ -91,7 +94,7 @@ public final class VeinGrowthEconomyTest {
             var prior=(FleshTransitionBlockEntity)other.getBlockEntity(origin); var replacement=new FleshTransitionBlockEntity(); replacement.loadForTest(prior.saveForTest());
             var dest=new BlockPos(3,64,0); soil(other,dest.relative(Direction.NORTH));
             other.testSetHook=()->other.testBlockEntities.put(origin,replacement);
-            check(!VeinGrowthEconomy.grow(other,origin,dest,Direction.NORTH,vein(),()->true) && otherData.held(otherHive)==5,
+            check(!VeinGrowthEconomy.grow(other,origin,dest,Direction.NORTH,vein(),()->true) && otherData.held(otherHive)==0,
                     "source entity replaced inside callback leaves hold even with copied NBT");
             other.testSetHook=null;
             System.out.println("VeinGrowthEconomyTest: PASS (stubbed world, fake NBT and disk)");

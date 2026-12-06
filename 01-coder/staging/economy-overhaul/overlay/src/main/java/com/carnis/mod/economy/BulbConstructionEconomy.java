@@ -22,16 +22,49 @@ public final class BulbConstructionEconomy {
                 && member.equals(maggot.getUUID()) && level.getEntity(member) == maggot
                 && origin.equals(maggot.blockPosition()) && hive.equals(HiveFocusGame.memberHive(level, maggot));
     }
-    private static boolean original(ServerLevel level, BlockPos pos, BlockState ground, BlockState placed,
+    /** Normal supports cannot have a block entity; flesh uses the shared ownership and claim checks. */
+    private record Support(BlockState ground, FleshSupportEconomy.Snapshot flesh) { }
+    private static Support support(ServerLevel level, BlockPos pos, UUID hive) {
+        BlockPos below = pos.below();
+        if (!loaded(level, below)) return null;
+        BlockState ground = level.getBlockState(below);
+        if (ReinfectBufferEconomy.kind(ground) != null) {
+            var flesh = FleshSupportEconomy.captureAnyFlesh(level, below, hive, null);
+            return flesh == null ? null : new Support(ground, flesh);
+        }
+        return ground.hasBlockEntity() || level.getBlockEntity(below) != null ? null : new Support(ground, null);
+    }
+    private static boolean sameSupport(ServerLevel level, BlockPos pos, UUID hive, Support support, UUID allowedTx) {
+        if (support == null || !loaded(level, pos.below()) || !support.ground().equals(level.getBlockState(pos.below()))) return false;
+        return support.flesh() == null ? !support.ground().hasBlockEntity() && level.getBlockEntity(pos.below()) == null
+                : FleshSupportEconomy.sameAnyFlesh(level, support.flesh(), hive, allowedTx);
+    }
+    private static boolean original(ServerLevel level, BlockPos pos, Support support, UUID hive, BlockState placed,
                                     HiveEconomyData data, UUID allowedTx) {
-        BlockPos support = pos.below();
-        if (!loaded(level, pos) || !loaded(level, support) || !level.getBlockState(pos).isAir()
-                || level.getBlockEntity(pos) != null || !ground.equals(level.getBlockState(support))
-                || ground.hasBlockEntity() || level.getBlockEntity(support) != null
-                || !placed.canSurvive(level, pos) || data.block(pos.asLong()) != null || data.block(support.asLong()) != null
-                || data.claimsPromotionPosition(pos.asLong()) || data.claimsPromotionPosition(support.asLong())) return false;
-        return allowedTx == null ? !data.claimsSpendPosition(pos.asLong()) && !data.claimsSpendPosition(support.asLong())
-                : !data.claimsSpendPositionExcept(pos.asLong(), allowedTx) && !data.claimsSpendPositionExcept(support.asLong(), allowedTx);
+        BlockPos below = pos.below();
+        if (!loaded(level, pos) || !sameSupport(level, pos, hive, support, allowedTx) || !level.getBlockState(pos).isAir()
+                || level.getBlockEntity(pos) != null || !placed.canSurvive(level, pos)
+                || data.block(pos.asLong()) != null || data.block(below.asLong()) != null
+                || data.claimsPromotionPosition(pos.asLong()) || data.claimsPromotionPosition(below.asLong())) return false;
+        return allowedTx == null ? !data.claimsSpendPosition(pos.asLong()) && !data.claimsSpendPosition(below.asLong())
+                : !data.claimsSpendPositionExcept(pos.asLong(), allowedTx) && !data.claimsSpendPositionExcept(below.asLong(), allowedTx);
+    }
+    /** Side-effect-free selection hint; never replaces the checks and durable hold in build. */
+    public static boolean mayBuild(ServerLevel level, BlockPos pos, LivingEntity maggot, BlockState placed) {
+        if (level == null || pos == null || maggot == null || placed == null || !placed.is(ModBlocks.FLESH_BULB.get())
+                || !loaded(level, pos) || !loaded(level, pos.below())) return false;
+        UUID hive = HiveFocusGame.memberHive(level, maggot), member = maggot.getUUID();
+        if (hive == null || !member(level, maggot, member, hive, maggot.blockPosition())) return false;
+        try {
+            var data = HiveEconomyStore.attachExisting(level); var snapshot = support(level, pos, hive);
+            var tx = UUID.randomUUID();
+            var plan = new HiveSpendJournal.Plan(tx, hive, HiveSpendJournal.Action.BUILD_BULB, 5,
+                    pos.asLong(), tx, maggot.blockPosition().asLong(), member);
+            return !data.isWriteFailed() && !data.hasPendingPromotion(hive)
+                    && !data.hasPendingSpend(hive, HiveSpendJournal.Action.BUILD_BULB)
+                    && !data.hasConsumedBulbBuilder(member) && original(level, pos, snapshot, hive, placed, data, null)
+                    && data.mayPrepareSpend(plan);
+        } catch (IOException | IllegalStateException failure) { return false; }
     }
     public static boolean build(ServerLevel level, BlockPos pos, LivingEntity maggot, BlockState placed, BooleanSupplier validSite) {
         if (!level.getServer().isSameThread()) throw new IllegalStateException("server thread required");
@@ -41,7 +74,7 @@ public final class BulbConstructionEconomy {
         if (hive == null) return false;
         BlockPos origin = maggot.blockPosition().immutable();
         if (!member(level, maggot, member, hive, origin)) return false;
-        BlockState ground = level.getBlockState(pos.below());
+        Support support = support(level, pos, hive);
         UUID tx = UUID.randomUUID();
         var plan = new HiveSpendJournal.Plan(tx, hive, HiveSpendJournal.Action.BUILD_BULB, 5,
                 pos.asLong(), tx, origin.asLong(), member);
@@ -49,23 +82,23 @@ public final class BulbConstructionEconomy {
             var data = HiveEconomyStore.attachExisting(level);
             if (data.isWriteFailed() || data.hasPendingPromotion(hive)
                     || data.hasPendingSpend(hive, HiveSpendJournal.Action.BUILD_BULB)
-                    || data.hasConsumedBulbBuilder(member) || !original(level, pos, ground, placed, data, null)
+                    || data.hasConsumedBulbBuilder(member) || !original(level, pos, support, hive, placed, data, null)
                     || !validSite.getAsBoolean() || !data.mayPrepareSpend(plan)) return false;
             var prepared = data.prepareSpendDurably(plan);
             CarnisMod.LOGGER.info("[CarnisEconomy] event=bulb_build_prepare member={} pos={} hive={} tx={} result={}", member, pos, hive, tx, prepared);
             if (prepared != HiveSpendJournal.Result.APPLIED) return false;
             if (data.isWriteFailed() || data.hasPendingPromotion(hive) || !member(level, maggot, member, hive, origin)
-                    || !original(level, pos, ground, placed, data, tx) || !validSite.getAsBoolean()) {
+                    || !original(level, pos, support, hive, placed, data, tx) || !validSite.getAsBoolean()) {
                 settle(data, tx, false); return false; // No world action has started.
             }
             // A callback may have effects even if the setter rejects or throws: retain the hold.
             if (!level.setBlockAndUpdate(pos, placed)) return uncertain(pos, hive, tx, "set_failed");
-            if (!loaded(level, pos) || !loaded(level, pos.below()) || !ground.equals(level.getBlockState(pos.below()))
+            if (!loaded(level, pos) || !sameSupport(level, pos, hive, support, tx)
                     || !level.getBlockState(pos).is(ModBlocks.FLESH_BULB.get())
                     || !(level.getBlockEntity(pos) instanceof FleshBulbBlockEntity bulb)
                     || bulb.isRemoved() || !bulb.economicIdentityValid() || bulb.economicHiveId() != null
                     || data.block(pos.asLong()) != null || data.block(pos.below().asLong()) != null
-                    || level.getBlockEntity(pos.below()) != null || !placed.canSurvive(level, pos)
+                    || !placed.canSurvive(level, pos)
                     || data.claimsSpendPositionExcept(pos.asLong(), tx) || data.claimsSpendPositionExcept(pos.below().asLong(), tx)
                     || data.claimsPromotionPosition(pos.asLong()) || data.claimsPromotionPosition(pos.below().asLong())
                     || data.isWriteFailed() || data.hasPendingPromotion(hive) || !member(level, maggot, member, hive, origin)) return uncertain(pos, hive, tx, "world_changed");
@@ -73,8 +106,7 @@ public final class BulbConstructionEconomy {
                     || !bulb.bindEconomicIdentity(hive, tx)) return uncertain(pos, hive, tx, "identity");
             if (!loaded(level, pos) || level.getBlockEntity(pos) != bulb || bulb.isRemoved()
                     || !level.getBlockState(pos).is(ModBlocks.FLESH_BULB.get())
-                    || !loaded(level, pos.below()) || !ground.equals(level.getBlockState(pos.below()))
-                    || level.getBlockEntity(pos.below()) != null || data.block(pos.below().asLong()) != null
+                    || !sameSupport(level, pos, hive, support, tx) || data.block(pos.below().asLong()) != null
                     || data.claimsSpendPositionExcept(pos.asLong(), tx) || data.claimsSpendPositionExcept(pos.below().asLong(), tx)
                     || data.claimsPromotionPosition(pos.asLong()) || data.claimsPromotionPosition(pos.below().asLong())
                     || data.isWriteFailed() || data.hasPendingPromotion(hive) || !member(level, maggot, member, hive, origin)

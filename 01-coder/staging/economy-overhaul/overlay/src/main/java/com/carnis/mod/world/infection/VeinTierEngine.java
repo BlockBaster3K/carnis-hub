@@ -209,9 +209,9 @@ public final class VeinTierEngine {
         }
         if (hosts.isEmpty()) { vein.setAbsorptionPending(false); return; }
         CarnisWorldData data = CarnisWorldData.get(level);
-        long cost = BIOMASS_PER_HOST * hosts.size();
-        if (!data.tryConsumeBiomassPoints(cost)) return;
-        int converted = 0; Node node = new Node(level, pos.immutable());
+        int converted = 0;
+        List<BlockPos> madeBuffers = new ArrayList<>();
+        Node node = new Node(level, pos.immutable());
         ABSORBING.add(node);
         try {
             for (BlockPos hostPos : hosts) {
@@ -222,19 +222,27 @@ public final class VeinTierEngine {
                     continue;
                 }
                 BlockState replacement = InfestationMappings.conversionTarget(data, level.random, host);
-                if (level.setBlockAndUpdate(hostPos, replacement)) {
-                    converted++;
-                    HiveNetwork.observe(level, hostPos, replacement, true);
-                    level.levelEvent(2001, hostPos, Block.getId(host));
+                boolean buffer = InfestationMappings.isBufferZone(replacement);
+                if (!buffer && !data.tryConsumeBiomassPoints(BIOMASS_PER_HOST)) continue;
+                boolean changed = false;
+                try {
+                    if (level.setBlockAndUpdate(hostPos, replacement)) {
+                        changed = true;
+                        converted++;
+                        if (buffer) madeBuffers.add(hostPos);
+                        HiveNetwork.observe(level, hostPos, replacement, true);
+                        level.levelEvent(2001, hostPos, Block.getId(host));
+                    }
+                } finally {
+                    if (!buffer && !changed) data.addBiomassPoints(BIOMASS_PER_HOST);
                 }
             }
         } finally {
             ABSORBING.remove(node);
-            long unused = cost - BIOMASS_PER_HOST * converted;
-            if (unused > 0) data.addBiomassPoints(unused);
         }
         FleshVeinsBlockEntity remainingVein = entity(level, pos);
         if (remainingVein == vein) vein.setAbsorptionPending(converted < hosts.size());
+        for (BlockPos host : madeBuffers) VeinMutationEngine.observeCreatedBuffer(level, host, pos, false);
         if (converted > 0) {
             level.playSound(null, pos, ModSounds.HIVE_SPREAD.get(), SoundSource.BLOCKS, 0.8F, 0.7F);
             ModMessages.sendToPlayersInLevel(level);
@@ -274,6 +282,7 @@ public final class VeinTierEngine {
             } finally { ABSORBING.remove(node); }
             if (converted) {
                 HiveNetwork.observe(level, hostPos, replacement, true);
+                VeinMutationEngine.observeCreatedBuffer(level, hostPos, pos, true);
                 level.levelEvent(2001, hostPos, Block.getId(host));
                 level.playSound(null, pos, ModSounds.HIVE_SPREAD.get(), SoundSource.BLOCKS, 0.8F, 0.7F);
                 ModMessages.sendToPlayersInLevel(level);
