@@ -1,0 +1,120 @@
+{
+  "models": [
+    {
+      "name": "infected_guardian_a",
+      "cubes": 43,
+      "bones": 36,
+      "atlas": [
+        512,
+        512
+      ],
+      "size": [
+        2.8,
+        2.8,
+        3.5
+      ],
+      "center": [
+        0,
+        16,
+        2
+      ],
+      "box_uv": false,
+      "glow": true,
+      "glow_color": "#00FFFF",
+      "glow_px": 19,
+      "glow_colors": [
+        "#00FFFF"
+      ],
+      "clips": [
+        {
+          "key": "animation.infected_guardian_a.idle",
+          "name": "idle",
+          "length": 2,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_guardian_a.swim",
+          "name": "swim",
+          "length": 1.5,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_guardian_a.ram",
+          "name": "ram",
+          "length": 1,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_guardian_a.hurt",
+          "name": "hurt",
+          "length": 0.5,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_guardian_a.death",
+          "name": "death",
+          "length": 0.75,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "name": "infected_guardian_b",
+      "cubes": 43,
+      "bones": 36,
+      "atlas": [
+        512,
+        512
+      ],
+      "size": [
+        2.8,
+        2.8,
+        3.5
+      ],
+      "center": [
+        0,
+        16,
+        2
+      ],
+      "box_uv": false,
+      "glow": true,
+      "glow_color": "#00FFFF",
+      "glow_px": 19,
+      "glow_colors": [
+        "#00FFFF"
+      ],
+      "clips": [
+        {
+          "key": "animation.infected_guardian_b.idle",
+          "name": "idle",
+          "length": 2,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_guardian_b.swim",
+          "name": "swim",
+          "length": 1.5,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_guardian_b.beam",
+          "name": "beam",
+          "length": 1,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_guardian_b.hurt",
+          "name": "hurt",
+          "length": 0.5,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_guardian_b.death",
+          "name": "death",
+          "length": 0.75,
+          "loop": false
+        }
+      ]
+    }
+  ]
+}
