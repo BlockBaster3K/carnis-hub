@@ -31,6 +31,26 @@ def infection(part,f,u,v,var):
  d=math.sqrt(((x-cx)/rx)**2+((y-cy)/ry)**2+((z-cz)/rz)**2)
  return max(0,min(1,(1.12+.07*math.sin(15*x+17*y+13*z+len(part))-d)/.32))
 
+def body_flesh_a(c,f,u,v):
+ """Одно поле заражения для всех пяти кубов единого панциря."""
+ q=surface(f,u,v);o=c['origin'];sz=c['size'];X,Y,Z=(o[k]+q[k]*sz[k] for k in range(3))
+ # Открытый глаз — область на лицевой грани основного куба.
+ if f=='north' and c['size']==[12,12,16] and -4.1<X<4.1 and 12.16<Y<19.84:
+  return 0,(X,Y,Z)
+ clusters=[(4.0,22.2,-2.5,5.0,4.6,6.0),(7.0,17.7,-.4,3.8,6.4,6.5),(3.1,23.0,3.6,4.6,3.8,5.4)]
+ strength=0
+ for cx,cy,cz,rx,ry,rz in clusters:
+  d=math.sqrt(((X-cx)/rx)**2+((Y-cy)/ry)**2+((Z-cz)/rz)**2)
+  rag=.055*math.sin(.8*X+1.1*Y+.9*Z)+.035*math.sin(1.4*X-.6*Y+1.2*Z)
+  strength=max(strength,max(0,min(1,(1.12+rag-d)/.32)))
+ return strength,(X,Y,Z)
+
+def tissue_world(point):
+ X,Y,Z=point
+ q=F.fbm(.7*X+.31*Z,.7*Y+.29*Z,2.3,3)
+ q=max(0,min(1,.5+(q-.5)*1.8))
+ return (round(92+60*q),round(13+19*q),round(20+22*q))
+
 def tissue(u,v,seed):
  q=max(0,min(1,.5+(F.fbm(8*u,8*v,seed,3)-.5)*1.8))
  return (round(92+60*q),round(13+19*q),round(20+22*q))
@@ -198,13 +218,16 @@ def make(var):
       if base[3]:tex.putpixel((x+ix,y+iy),base)
       continue
      if mat in ('base','decal'):
-      sig=infection(n,f,u,v,var);sx,sy,sw,sh=srcs[n][f];flip=(n=='body_right') != (f in ('east','west') and n!='eye')
+      unified=var=='a' and n.startswith('body_')
+      sig,point=body_flesh_a(c,f,u,v) if unified else (infection(n,f,u,v,var),None)
+      sx,sy,sw,sh=srcs[n][f];flip=(n=='body_right') != (f in ('east','west') and n!='eye')
       if n=='fin' and f=='west':flip=not flip
       fu=1-u if flip else u
       base=vanilla.getpixel((min(63,int(sx+fu*sw)),min(63,int(sy+v*sh))))
       if not base[3] or (mat=='decal' and sig<.48):continue
       seed=sum((j+1)*ord(ch) for j,ch in enumerate(n))*.013
-      rgb=tissue(u,v,seed) if sig>=.48 else tuple(round(base[k]*(1-min(1,sig/.48))+tissue(u,v,seed)[k]*min(1,sig/.48)) for k in range(3))
+      meat=tissue_world(point) if unified else tissue(u,v,seed)
+      rgb=meat if sig>=.48 else tuple(round(base[k]*(1-min(1,sig/.48))+meat[k]*min(1,sig/.48)) for k in range(3))
       if mat=='decal':debug.putpixel((x+ix,y+iy),(255,255,255,255))
      else:
       rgb=tissue(u,v,i) if mat!='bone' else (int(176+22*u),int(168+18*u),int(145+16*u))
@@ -259,7 +282,7 @@ def make(var):
 
 manifest=[make('a'),make('b')];(P/'viewer/models.json').write_text(json.dumps({'models':manifest},indent=2)+'\n')
 for n in ('three.module.js','OrbitControls.js','entity.js'):shutil.copy2(R/'04-artist/viewer'/n,P/'viewer'/n)
-h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ СТРАЖ — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Две вариации · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=guardian-r4"')
+h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ СТРАЖ — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Две вариации · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=guardian-r5"')
 h=h.replace('В самих ассетах\n    угасание геометрическое (scale светящихся костей), поэтому по умолчанию выключено.','Только опция песочницы; в ассетах угасание не задано.').replace('    · <a href="./index.html">Нексус (старая витрина)</a>','')
 (P/'viewer/index.html').write_text(h)
 js=P/'viewer/entity.js';s=js.read_text().replace('0xff5c39','0x00ffff').replace("'#ff5c39'","'#00ffff'")
@@ -268,5 +291,5 @@ s=s.replace('o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length
 s=s.replace('controls.maxPolarAngle = Math.PI * 0.55;', 'controls.maxPolarAngle = Math.PI * 0.98;')
 s=s.replace('const span = Math.max(modelH, 16);', 'const span = Math.max(modelH, 56);')
 s=s.replace('const u0 = uv.getX(idx), v0 = uv.getY(idx);','const u0 = fi < 2 ? 1 - uv.getX(idx) : uv.getX(idx), v0 = uv.getY(idx);').replace('сетка 20 fps','ключи 24/с')
-s=s.replace('${name}.animation.json`','${name}.animation.json?v=guardian-r4`').replace('${name}.geo.json`','${name}.geo.json?v=guardian-r4`').replace('${name}.png`','${name}.png?v=guardian-r4`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=guardian-r4`').replace("fetch('./models.json')","fetch('./models.json?v=guardian-r4')")
+s=s.replace('${name}.animation.json`','${name}.animation.json?v=guardian-r5`').replace('${name}.geo.json`','${name}.geo.json?v=guardian-r5`').replace('${name}.png`','${name}.png?v=guardian-r5`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=guardian-r5`').replace("fetch('./models.json')","fetch('./models.json?v=guardian-r5')")
 js.write_text(s)

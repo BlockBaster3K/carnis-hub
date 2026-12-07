@@ -50,6 +50,21 @@ for v in 'ab':
   for f in faces:
    uv=skin['uv'][f];x,y=uv['uv'];w,h=uv['uv_size'];assert np.array_equal(np.asarray(tex.getchannel('A').crop((x,y,x+w,y+h)))>0,eroded[f]),(v,n,f)
  assert inset>100
+ if v=='a':
+  # Переходы между РАЗНЫМИ кубами ванильного корпуса, а не только внутри каждого.
+  def face_patch(n,layer,f,img):
+   uv=bn[n]['cubes'][layer]['uv'][f];x,y=uv['uv'];w,h=uv['uv_size']
+   return np.asarray(img.crop((x,y,x+w,y+h)))
+  top=face_patch('body_top',1,'east',debug)[-1,:]>0
+  side=face_patch('body_right',1,'up',debug)[:,0]>0
+  assert top.sum()>12 and np.array_equal(top,side),'разрыв между верхней и боковой пластинами'
+  c1=face_patch('body_top',0,'east',tex)[-1,:,:3].astype(int)
+  c2=face_patch('body_right',0,'up',tex)[:,0,:3].astype(int)
+  assert np.abs(c1[top]-c2[top]).mean()<6,'скачок цвета плоти на шве'
+  main=face_patch('body_main',1,'up',debug)>0
+  front=face_patch('body_top',1,'north',debug)[-1,::-1]>0
+  back=face_patch('body_top',1,'south',debug)[-1,:]>0
+  assert np.count_nonzero(main[3,:]!=front)<=2 and np.count_nonzero(main[-4,:]!=back)<=2,'разрыв на уступе панциря'
  mask=glow.getchannel('A');assert {p[:3] for p in glow.getdata() if p[3]}=={(0,255,255)}
  uv=bn['ram_lobe' if v=='a' else 'projector_lobe']['cubes'][0]['uv']['up'];x,y=uv['uv'];w,h=uv['uv_size'];assert mask.crop((x,y,x+w,y+h)).getbbox()
  assert all(x<=X<x+w and y<=Y<y+h for Y in range(S) for X in range(S) if mask.getpixel((X,Y)))
