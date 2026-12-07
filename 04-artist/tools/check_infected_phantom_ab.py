@@ -40,10 +40,10 @@ for v in 'ab':
     for i in range(w):
      top=tex.getpixel((x+i,y+j));under=tex.getpixel((bx+i,by+j))
      u=(i+.5)/w;vv=(j+.5)/h;fu=1-u if flip else u
-     # У кончика крыла снизу используется силуэт верхней грани,
-     # развёрнутый в мировом Z; в остальных местах — исходная альфа.
+     # У кончика крыла снизу используется силуэт верхней грани;
+     # UV верхней грани развёрнута относительно мирового Z.
      ax,ay,aw,ah=src['up'] if f=='down' and n.endswith('wing_tip') else (sx,sy,sw,sh)
-     av=1-vv if f=='down' and n.endswith('wing_tip') else vv
+     av=1-vv if f=='up' and n.endswith('wing_tip') else vv
      source=srcim.getpixel((min(63,int(ax+fu*aw)),min(63,int(ay+av*ah))))
      assert bool(under[3])==bool(source[3]),(v,n,f,i,j,'incorrect silhouette')
      if not source[3]:
@@ -59,6 +59,8 @@ for v in 'ab':
   for f in ('up','down'):
    uv=c['uv'][f];x,y=uv['uv'];w,h=uv['uv_size'];m.append(np.asarray(tex.getchannel('A').crop((x,y,x+w,y+h)))>0)
   assert np.array_equal(m[0],m[1][::-1,:]),(v,side,'wing silhouette mismatch')
+  # Передняя кромка Z− цельная; вырезы на задней Z+, как в Java UV.
+  assert np.all(m[0][0]) and np.any(~m[0][-1]),(v,side,'wing silhouette reversed')
  assert inset>100 and holes>50,(v,inset,holes)
  mask=glow.getchannel('A');assert {q[:3] for q in glow.getdata() if q[3]}=={(0,255,255)}
  organ=bn['grip_nerve' if v=='a' else 'wing_bulb_lobe']['cubes'][0]['uv']['up'];x,y=organ['uv'];w,h=organ['uv_size'];assert mask.crop((x,y,x+w,y+h)).getbbox()
