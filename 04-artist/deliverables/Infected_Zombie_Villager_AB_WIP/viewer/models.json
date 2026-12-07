@@ -2,8 +2,8 @@
   "models": [
     {
       "name": "infected_zombie_villager_a",
-      "cubes": 23,
-      "bones": 18,
+      "cubes": 27,
+      "bones": 20,
       "atlas": [
         256,
         256
@@ -66,7 +66,7 @@
     },
     {
       "name": "infected_zombie_villager_b",
-      "cubes": 20,
+      "cubes": 22,
       "bones": 15,
       "atlas": [
         256,
@@ -85,7 +85,7 @@
       "box_uv": false,
       "glow": true,
       "glow_color": "#00FFFF",
-      "glow_px": 26,
+      "glow_px": 13,
       "glow_colors": [
         "#00FFFF"
       ],

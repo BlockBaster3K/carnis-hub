@@ -23,7 +23,7 @@ for var in 'ab':
  for (x,y,w,h),(X,Y,W,H) in combinations(rects,2): assert not (x<X+W and X<x+w and y<Y+H and Y<y+h)
  insets=0;patterns=[]
  for part in ('head','body','rightArm','leftArm','rightLeg','leftLeg'):
-  base,skin=bn[part]['cubes'];assert .25<=skin['inflate']<=.255
+  base,skin,*_=bn[part]['cubes'];assert .25<=skin['inflate']<=.255
   orig={}
   for face in faces:
    x,y=skin['uv'][face]['uv'];w,h=skin['uv'][face]['uv_size'];bx,by=base['uv'][face]['uv']
@@ -44,6 +44,19 @@ for var in 'ab':
  assert len(set(patterns))==4 and insets>100
  assert bn['body']['parent']==bn['rightLeg']['parent']==bn['leftLeg']['parent']=='death_root'
  assert len(bn['head']['cubes'])==2
+ nose=bn['villager_nose'];assert nose['parent']=='head' and nose['cubes'][0]['origin']==[-1,23,-6] and nose['cubes'][0]['size']==[2,4,2]
+ for uv in nose['cubes'][0]['uv'].values():
+  x,y=uv['uv'];w,h=uv['uv_size'];assert tex.getchannel('A').crop((x,y,x+w,y+h)).getextrema()==(255,255)
+ assert bn['villager_robe']['parent']=='body' and bn['villager_robe']['cubes'][0]['size']==[8,20,6]
+ robe=bn['villager_robe']['cubes'][0]
+ for f in ('north','south','east','west'):
+  x,y=robe['uv'][f]['uv'];w,h=robe['uv'][f]['uv_size'];assert tex.getchannel('A').crop((x,y,x+w,y+h)).getbbox(),(var,f,'missing clothing')
+ if var=='b':
+  assert 'collector_node' not in bn and 'collector_nerve' not in bn
+  lobe=bn['collector_lobe_1']['cubes'][0];uv=lobe['uv']['north'];x,y=uv['uv'];w,h=uv['uv_size']
+  mask=glow.getchannel('A');assert mask.crop((x,y,x+w,y+h)).getbbox(), 'cyan absent from surface'
+  all_lit={(x,y) for y in range(256) for x in range(256) if mask.getpixel((x,y))}
+  assert all(x<=px<x+w and y<=py<y+h for px,py in all_lit),'cyan outside lobe surface'
  anim=json.loads((P/'animations'/f'{name}.animation.json').read_text())['animations']
  assert {x.split('.')[-1] for x in anim}==({'idle','walk','claw','call','hurt','death'} if var=='a' else {'idle','walk','consume','hurt','death'})
  def sample(track,t):
@@ -86,4 +99,4 @@ for var in 'ab':
   R=gr._gecko_R(rotation);pos=np.array(root['position'][t]);pivot=np.array([0,16,0]);low=min((R@(pt-pivot)+pivot+pos)[1] for pt in points)
   assert abs(low)<.01,(var,t,low)
  print(name,'UV overlaps 0; inset',insets,'max hip gap',worst,'clips',len(anim))
-print('Vanilla head, both arms and both restored legs OK')
+print('Vanilla nose, robe, limb geometry and B surface-bound cyan OK')

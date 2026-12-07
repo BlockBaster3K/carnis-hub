@@ -168,6 +168,18 @@ def make(var):
     # Используем отдельный прозрачный слой инфекции на 0.25.
     decal={'origin':c['origin'][:],'size':c['size'][:],'inflate':round(0.25 + bi*0.001, 3)};b['cubes'].append(decal)
     parts.append((decal,'decal',None,b['name']))
+    if b['name'] in ('rightArm','leftArm'):
+      sleeve={'origin':c['origin'][:],'size':c['size'][:],'inflate':.16};b['cubes'].append(sleeve)
+      parts.append((sleeve,'clothing',source,b['name']))
+ # Узнаваемый ванильный нос — единственное разрешённое объёмное лицо,
+ # без дополнительных 3D-черт; геометрия и UV как у ZombieVillagerModel.
+ nose={'name':'villager_nose','parent':'head','pivot':[0,24,0],
+       'cubes':[{'origin':[-1,23,-6],'size':[2,4,2]}]}
+ bones.append(nose); parts.append((nose['cubes'][0],'nose',gr._cube_uv({'uv':[24,0]},[2,4,2]),'villager_nose'))
+ # Ванильный длинный халат 8×20×6, отдельно от движущихся ног.
+ robe={'name':'villager_robe','parent':'body','pivot':[0,24,0],
+       'cubes':[{'origin':[-4,4,-3],'size':[8,20,6],'inflate':.05}]}
+ bones.append(robe);parts.append((robe['cubes'][0],'robe',gr._cube_uv({'uv':[0,38]},[8,20,6]),'body'))
  # Органический объём добавляется только на уже заражённых участках.
  if var=='a':
     # Глоточный резонатор расположен на воротнике, а не на лице.
@@ -191,8 +203,8 @@ def make(var):
     parts.append(addbone(bones,'collector_lobe_3','collector_core',[.38,14.72,-4.0],[1.55,1.5,.85],'flesh',[5,-4,-9]))
     parts.append(addbone(bones,'collector_back','body',[.8,18.0,2.75],[2.6,2.8,.95],'flesh',[0,0,13]))
     parts.append(addbone(bones,'collector_back_lobe','body',[1.25,18.45,3.38],[1.5,1.6,.83],'flesh',[5,0,-12]))
-    parts.append(addbone(bones,'collector_nerve','collector_core',[.40,15.2,-4.85],[2.8,3.4,.02],'nerves'))
-    parts.append(addbone(bones,'collector_node','collector_core',[1.35,16.5,-4.90],[.42,.42,.35],'cyan'))
+    # Нервы B нарисованы прямо на поверхности доли collector_lobe_1.
+
  # Общий корень даёт единое ванильное опрокидывание всех конечностей при смерти.
  bones.append({'name':'death_root','pivot':[0,16,0]})
  for b in bones:
@@ -201,11 +213,13 @@ def make(var):
  rects=[]
  for i,(c,mat,src,part) in enumerate(parts):
     for f,(w,h) in gr.face_sizes(c['size']).items():
-      density=4 if mat in ('nerves','nerve_back') else 2
+      density=4 if mat in ('nerves','nerve_back') or part=='collector_lobe_1' else 2
       rects.append(((i,f),max(1,math.ceil(w*density)),max(1,math.ceil(h*density))))
  packed,area,overflow=gr.pack_uv(rects,tex_w=S,tex_h=S,pad=2)
  assert not overflow and gr.uv_overlap(packed)==0
- tex=Image.new('RGBA',(S,S)); glow=Image.new('RGBA',(S,S)); vanilla=Image.open(P/'reference/zombie_villager.png').convert('RGBA'); garment=vanilla
+ tex=Image.new('RGBA',(S,S)); glow=Image.new('RGBA',(S,S)); vanilla=Image.open(P/'reference/zombie_villager.png').convert('RGBA')
+ garment=Image.open(P/'reference/plains.png').convert('RGBA')
+ if var=='b': garment.alpha_composite(Image.open(P/'reference/librarian.png').convert('RGBA'))
  def source_pixel(part,face,u,v):
     su,sv,sw,sh=vanilla_sources[part][face]
     flip=(part in ('leftArm','leftLeg')) != (face in ('east','west') and part!='head')
@@ -225,9 +239,17 @@ def make(var):
       x0,y0,w,h=packed[(i,f)];mapping[f]={'uv':[x0,y0],'uv_size':[w,h]}
       for iy in range(h):
        for ix in range(w):
-        u=(ix+.5)/w;v=(iy+.5)/h; mask=signal(part,u,v,f,var) if mat in ('base','cloth','decal') else 0
+        u=(ix+.5)/w;v=(iy+.5)/h; mask=(signal(part,u,v*20/12 if mat=='robe' and f in ('north','south','east','west') else v,f,var) if mat in ('base','clothing','robe','decal') else 0)
         point=surface_point(f,u,v)
-        if mat in ('base','cloth'):
+        if mat in ('clothing','robe','nose'):
+          su,sv,sw,sh=src[f]; mirror=part in ('leftArm','leftLeg')
+          flip=mirror != (f in ('east','west') and part not in ('head','villager_nose'))
+          image=vanilla if mat=='nose' else garment
+          px=image.getpixel((min(63,int(su+(1-u if flip else u)*sw)),min(63,int(sv+v*sh))))
+          if not px[3] or (mat!='nose' and mask>=.12): continue
+          tex.putpixel((x0+ix,y0+iy),px)
+          continue
+        if mat=='base':
           su,sv,sw,sh=src[f]; image=vanilla if mat=='base' else garment
           mirror_limb=part in ('leftArm','leftLeg')
           mirror_side=f in ('east','west') and part != 'head'
@@ -240,9 +262,6 @@ def make(var):
           # Основа под каждым пикселем инфекционного слоя — та же плоть, у края плавная рана.
           blend=max(0,min(1,(mask-.12)/.32)); blend=blend*blend*(3-2*blend)
           org=infected_color(part,f,u,v,point); rgb=tuple(round(px[k]*(1-blend)+org[k]*blend) for k in range(3))
-          if part=='head' and f=='north' and mask<.12 and .42<u<.58 and .67<v<.87:
-            # Плоская тень узнаваемого носа, без 3D-черты на лице.
-            rgb=(int(rgb[0]*.70),int(rgb[1]*.72),int(rgb[2]*.72))
           if blend>.05: changed+=1
         elif mat=='decal':
           # Рваные края; оболочка автономна и прозрачна в остальной области.
@@ -283,6 +302,10 @@ def make(var):
         embedded_cyan=((mat=='nerves' and f=='north') or (mat=='nerve_back' and f=='south')) and (
           math.hypot(u-(.53 if var=='a' else .55),v-(.45 if var=='a' else .58))<.13 or
           any(near_segment(a,b,.045) for a,b in nerve_paths))
+        # На B циан встроен в UV передней грани ткани: физически не висит в воздухе.
+        on_lobe=(part=='collector_lobe_1' and mat=='flesh' and f=='north' and
+          (math.hypot(u-.52,v-.50)<.16 or any(near_segment(a,b,.07) for a,b in nerve_paths)))
+        embedded_cyan=embedded_cyan or on_lobe
         if mat in ('nerves','nerve_back') and not embedded_cyan: continue
         if embedded_cyan or surface_vein: rgb=(0,255,255)
         if part=='head' and f=='north' and mask>.12 and mat in ('base','cloth','decal'):
@@ -330,7 +353,14 @@ def make(var):
    masks[f]=gr.np.asarray(tex.getchannel('A').crop((x,y,x+w,y+h)))>0
    for j in range(h):
     for i in range(w):
-     if masks[f][j,i]: debug_mask.putpixel((x+i,y+j),(255,255,255,255))
+     if masks[f][j,i]:
+      debug_mask.putpixel((x+i,y+j),(255,255,255,255))
+      b=next(b for b in bones if b['name']==part_name)
+      if part_name in ('rightArm','leftArm'):
+       cx,cy=b['cubes'][2]['uv'][f]['uv'];tex.putpixel((cx+i,cy+j),(0,0,0,0))
+      if part_name=='body' and f in ('north','south','east','west'):
+       uv=next(b for b in bones if b['name']=='villager_robe')['cubes'][0]['uv'][f]
+       cx,cy=uv['uv'];tex.putpixel((cx+i,cy+j),(0,0,0,0))
   eroded=erode_faces(masks)
   for f in faces:
    uv=outer['uv'][f];x,y=uv['uv'];w,h=uv['uv_size']
@@ -387,7 +417,7 @@ manifest=[make('a'),make('b')]
 (P/'viewer/models.json').write_text(json.dumps({'models':manifest},indent=2)+'\n')
 # Превью остаётся автономным; общий вьюер взят из проекта и использует собственный кеш-ключ.
 for n in ('three.module.js','OrbitControls.js','entity.js'): shutil.copy2(R/'04-artist/viewer'/n,P/'viewer'/n)
-h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ ЗОМБИ-ЖИТЕЛЬ — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два зомби-жителя · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=villager-r2"')
+h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ ЗОМБИ-ЖИТЕЛЬ — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два зомби-жителя · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=villager-r3"')
 h=h.replace('В самих ассетах\n    угасание геометрическое (scale светящихся костей), поэтому по умолчанию выключено.', 'Это опция песочницы; автоматическое угасание в ассетах не задано.')
 h=h.replace('    · <a href="./index.html">Нексус (старая витрина)</a>', '')
 (P/'viewer/index.html').write_text(h)
@@ -395,7 +425,7 @@ js=P/'viewer/entity.js';s=js.read_text().replace('0xff5c39','0x00ffff').replace(
 s=s.replace('new THREE.AmbientLight(0x9a8a90, 0.62)', 'new THREE.AmbientLight(0xc7bdc2, 1.05)').replace('new THREE.DirectionalLight(0x7a8aff, 0.42)', 'new THREE.DirectionalLight(0xd2c8cc, 0.85)')
 s=s.replace('o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length ? \'\' : \' (статика)\'}`;', 'o.textContent = (m.name.endsWith(\'_a\') ? \'A — Искажённая сирена\' : m.name.endsWith(\'_b\') ? \'B — Трофический коллектор\' : \'—\') + ` · ${m.cubes} кубов`;')
 s=s.replace('const u0 = uv.getX(idx), v0 = uv.getY(idx);', 'const u0 = fi < 2 ? 1 - uv.getX(idx) : uv.getX(idx), v0 = uv.getY(idx);')
-s=s.replace('${name}.animation.json`','${name}.animation.json?v=villager-r2`')
-s=s.replace('${name}.geo.json`','${name}.geo.json?v=villager-r2`').replace('${name}.png`','${name}.png?v=villager-r2`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=villager-r2`').replace("fetch('./models.json')","fetch('./models.json?v=villager-r2')")
+s=s.replace('${name}.animation.json`','${name}.animation.json?v=villager-r3`')
+s=s.replace('${name}.geo.json`','${name}.geo.json?v=villager-r3`').replace('${name}.png`','${name}.png?v=villager-r3`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=villager-r3`').replace("fetch('./models.json')","fetch('./models.json?v=villager-r3')")
 s=s.replace('сетка 20 fps','ключи 24/с')
 js.write_text(s)
