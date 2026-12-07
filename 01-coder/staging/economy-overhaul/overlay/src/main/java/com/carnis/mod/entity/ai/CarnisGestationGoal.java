@@ -103,7 +103,8 @@ public final class CarnisGestationGoal extends Goal {
     }
     private boolean safeGround(ServerLevel level) {
         BlockPos pos = mob.blockPosition().below();
-        if (!level.hasChunkAt(pos) || level.isOutsideBuildHeight(pos)) return false;
+        if (!level.hasChunkAt(pos) || level.isOutsideBuildHeight(pos)
+                || !com.carnis.mod.economy.DestructionFence.allowed(level, pos)) return false;
         var state = level.getBlockState(pos);
         return !state.isAir() && state.getFluidState().isEmpty() && !state.hasBlockEntity()
                 && state.isSolidRender(level, pos) && state.getDestroySpeed(level, pos) >= 0;

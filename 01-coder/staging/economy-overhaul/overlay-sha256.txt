@@ -38,8 +38,9 @@ d53916701753083e2299f90ab934f61d6dd3e198fc2df59ca0107eed246d8edb  ./src/main/jav
 da100017665dba5bcac45e2c44cc69803a1729ce76e73217292eb0ac4915987f  ./src/main/java/com/carnis/mod/client/hud/BiomassHudOverlay.java
 97033084b950dd5437924d1bb6bb9681402993714aa07f1e46fb19133904a8a2  ./src/main/java/com/carnis/mod/command/CarnisCommands.java
 cef99429ab776d4599e0eadf6e0a217cd7a411b96a69b1437e64a18c72f766ad  ./src/main/java/com/carnis/mod/config/CarnisConfig.java
+5ea28f71242703f2240abd41b1691aeced3dc833d5255afb5598f0d5f09fa5ec  ./src/main/java/com/carnis/mod/ecology/FeedingEvents.java
 f586926d6d7811ce3bc96f0564faf3b83ec09b673a8c9875d37cb81e36a41330  ./src/main/java/com/carnis/mod/ecology/MaggotForaging.java
-a43dc697fdcaf7d8d93ba53e3441ef4e1eb0e603747f60ea8d79031451803bbe  ./src/main/java/com/carnis/mod/ecology/RemainsEvents.java
+1c1c8c6f9054d73f6ceee9d7d42eebf6731245e434c2cf6f5f14e136276aff1c  ./src/main/java/com/carnis/mod/ecology/RemainsEvents.java
 7b60998e0a64de088c10d6f3fd0a18e17414b79f0cab281d3c1678c5c81fa941  ./src/main/java/com/carnis/mod/economy/AbsorbBufferEconomy.java
 c81fbd37dcd28913c5728687f612b349a391a4cb389359dc2ca7948bacc415ef  ./src/main/java/com/carnis/mod/economy/BasinAnchorIdentity.java
 3fdeb084b533d05bc5cc0a099e223ada20327f319942b8e5b3d1c56abd998237  ./src/main/java/com/carnis/mod/economy/BasinAssemblyProgress.java
@@ -114,10 +115,14 @@ f8baacbb60bf3d38a7219c340bb3450a44d6b94a4763299e09008581438467e5  ./src/main/jav
 ca843c2738f2dc39f89ff73a69ecc7cad485c8458f93d255de2748b502eb354f  ./src/main/java/com/carnis/mod/entity/BiomassMaggotEntity.java
 09297f3d89af9d75e61745eea9bda7ff5640dfc3b06d72579fe4c5854a6ef305  ./src/main/java/com/carnis/mod/entity/BroodLarvaEntity.java
 e988d3596d900f7b279dd7f92f02eceb004941d1f3be14aa9b79c2e5f0941a96  ./src/main/java/com/carnis/mod/entity/CerebralNexusEntity.java
+89cff105047c2419e021f314893b53ca4af538ba317cfe14f85aae48ffd0aed8  ./src/main/java/com/carnis/mod/entity/InfectedCreeperEntity.java
+0d23a5b97c4fb875169af4013099321b888619e2729b8687c3d7737b06fc3e84  ./src/main/java/com/carnis/mod/entity/InfectedSkeletonEntity.java
+15f329f170cce9d492e20ba5e8f0b8c35452866f82cc7b46774df226a507b307  ./src/main/java/com/carnis/mod/entity/InfectedSpiderEntity.java
 a4ed983feaacc9863b71a3b7cd35cf244ae2717f35d7edc88377ece6e0f17326  ./src/main/java/com/carnis/mod/entity/ParasiticTendrilEntity.java
+c7095af2482e7f0eb4386e1c29f72f3675b8db305f5f135b3833a9df3ec44bbc  ./src/main/java/com/carnis/mod/entity/SecondWaveInfectedEntity.java
 1cd1a79c2584be3cae6355fa32ad0d53b1781c9f501f1c8f8a3529f6442c049a  ./src/main/java/com/carnis/mod/entity/ai/AmalgamBiomassFeast.java
-0bfa2d9400167b571b4664988ebac110636ca1350943b52418ef0fb7f751ea59  ./src/main/java/com/carnis/mod/entity/ai/CarnisFeedingGoal.java
-e2b598b73f494dd04477855daac4d05cdd0b4f1a315c93c711f8dabb53a2bf14  ./src/main/java/com/carnis/mod/entity/ai/CarnisGestationGoal.java
+87576796d0113a98f044fd42beb31bc7fcae64c3165bffccb60f0de436373e9d  ./src/main/java/com/carnis/mod/entity/ai/CarnisFeedingGoal.java
+7d6472adf8b464c9197dddd3a9bec1dc5888726b40e831891f110452f62ade10  ./src/main/java/com/carnis/mod/entity/ai/CarnisGestationGoal.java
 8d58b1cb6c75c06dcd53c9cdf2e00006a45e3946b8ae443531394c90b8869749  ./src/main/java/com/carnis/mod/event/AcceptedLegacyKillQueue.java
 bcea4e3dfa507c50bad45d4eae3518ce321a44c4cb0e50ca9104204bb91355fd  ./src/main/java/com/carnis/mod/event/AmalgamationHandler.java
 b39cb1304c700719cf9cb1ff524b3a8e9a752f096e23e82dd71f884088b8b7f0  ./src/main/java/com/carnis/mod/event/CarnisEvents.java

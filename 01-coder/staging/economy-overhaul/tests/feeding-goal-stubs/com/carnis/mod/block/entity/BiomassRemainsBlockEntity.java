@@ -1,0 +1,1 @@
+package com.carnis.mod.block.entity; import java.util.UUID; import net.minecraft.core.BlockPos; public class BiomassRemainsBlockEntity {public UUID id; public BlockPos pos; public boolean eligible=true; public BiomassRemainsBlockEntity(UUID i,BlockPos p){id=i;pos=p;} public UUID prey(){return id;} public BlockPos getBlockPos(){return pos;} }

@@ -1,0 +1,1 @@
+package net.minecraft.world.entity.ai.goal; import java.util.EnumSet; public class Goal { public enum Flag{MOVE,LOOK} public void setFlags(EnumSet<Flag> f){} public boolean canUse(){return false;} public boolean canContinueToUse(){return false;} public boolean requiresUpdateEveryTick(){return false;} public void start(){} public void stop(){} public void tick(){} }

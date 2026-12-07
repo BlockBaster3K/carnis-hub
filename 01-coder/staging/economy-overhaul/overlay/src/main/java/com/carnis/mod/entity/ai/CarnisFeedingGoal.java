@@ -17,13 +17,15 @@ public final class CarnisFeedingGoal extends Goal {
     public static final String X = "carnis:feeding_x";
     public static final String Y = "carnis:feeding_y";
     public static final String Z = "carnis:feeding_z";
-    /** Сколько трупов моб усвоил (3.18.3). Накопитель для рождения сердца. */
+    /** Number of confirmed receipts consumed by this member. */
     public static final String ASSIMILATED = "carnis:assimilated";
+    public static final String PREY = "carnis:feeding_prey";
     private static final String TRAVEL = "carnis:feeding_travel";
     private final Mob mob;
     private boolean facingLocked;
     private float feedingYaw;
     private float feedingPitch;
+    private long nextSearch;
 
     public CarnisFeedingGoal(Mob mob) {
         this.mob = mob;
@@ -32,18 +34,39 @@ public final class CarnisFeedingGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (!mob.isAlive() || !(mob.level() instanceof ServerLevel level)
-                || !mob.getPersistentData().contains(DEADLINE)) return false;
+        if (!mob.isAlive() || !(mob.level() instanceof ServerLevel level)) return false;
         var tag = mob.getPersistentData();
-        if (!tag.contains(X) || !tag.contains(Y) || !tag.contains(Z)
+        if (mob.getTarget() != null && mob.getTarget().isAlive()) return false;
+        if (!tag.contains(DEADLINE)) {
+            if (level.getGameTime() < nextSearch) return false;
+            nextSearch = level.getGameTime() + 100L;
+            BlockPos found = findNearby(level, mob.blockPosition(), 8, null);
+            if (found == null) return false;
+            var remains = (com.carnis.mod.block.entity.BiomassRemainsBlockEntity) level.getBlockEntity(found);
+            tag.putUUID(PREY, remains.prey());
+            tag.putDouble(X, found.getX() + .5D); tag.putDouble(Y, found.getY() + .5D); tag.putDouble(Z, found.getZ() + .5D);
+            tag.putInt(DEADLINE, 0); tag.putInt(TRAVEL, 0);
+            com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=feeding_found member={} prey={} pos={}", mob.getUUID(), remains.prey(), found);
+        }
+        if (!tag.hasUUID(PREY) || !tag.contains(X) || !tag.contains(Y) || !tag.contains(Z)
                 || !Double.isFinite(tag.getDouble(X)) || !Double.isFinite(tag.getDouble(Y))
                 || !Double.isFinite(tag.getDouble(Z))) {
-            tag.remove(DEADLINE);
-            tag.remove(TRAVEL);
+            cancel("invalid_or_legacy_target");
             return false;
         }
         BlockPos pos = BlockPos.containing(tag.getDouble(X), tag.getDouble(Y), tag.getDouble(Z));
-        return !level.isOutsideBuildHeight(pos) && level.hasChunkAt(pos);
+        if (level.isOutsideBuildHeight(pos) || !level.hasChunkAt(pos)) {
+            cancel("target_unloaded_or_outside_world");
+            return false;
+        }
+        return true;
+    }
+
+    private void cancel(String reason) {
+        var tag = mob.getPersistentData();
+        com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=feeding_cancelled member={} prey={} reason={}",
+                mob.getUUID(), tag.hasUUID(PREY) ? tag.getUUID(PREY) : null, reason);
+        tag.remove(DEADLINE); tag.remove(TRAVEL); tag.remove(PREY);
     }
 
     @Override
@@ -68,6 +91,7 @@ public final class CarnisFeedingGoal extends Goal {
         facingLocked = false;
         setAssimilating(false);
         mob.getNavigation().stop();
+        if (mob.getPersistentData().contains(DEADLINE)) mob.getPersistentData().putInt(DEADLINE, 0);
     }
 
     @Override
@@ -78,26 +102,28 @@ public final class CarnisFeedingGoal extends Goal {
         }
         var tag = mob.getPersistentData();
         Vec3 corpse = new Vec3(tag.getDouble(X), tag.getDouble(Y), tag.getDouble(Z));
+        BlockPos remainsPos = findNearby(level, BlockPos.containing(corpse), 2, tag.getUUID(PREY));
+        if (remainsPos == null) {
+            int travel = tag.getInt(TRAVEL) + 1;
+            tag.putInt(TRAVEL, travel); tag.putInt(DEADLINE, 0);
+            setAssimilating(false); facingLocked = false; mob.getNavigation().stop();
+            if (travel > 40) cancel("matching_eligible_remains_not_found");
+            return;
+        }
+        corpse = Vec3.atCenterOf(remainsPos);
+        tag.putDouble(X, corpse.x); tag.putDouble(Y, corpse.y); tag.putDouble(Z, corpse.z);
         mob.setTarget(null);
         if (mob.distanceToSqr(corpse) > 4.0D) {
-            facingLocked = false;
-            setAssimilating(false);
+            facingLocked = false; setAssimilating(false);
             int travel = tag.getInt(TRAVEL) + 1;
-            tag.putInt(TRAVEL, travel);
-            tag.putInt(DEADLINE, 0);
-            if (travel > 200) {
-                tag.remove(DEADLINE);
-                tag.remove(TRAVEL);
-            } else if (travel % 10 == 1) {
-                mob.getNavigation().moveTo(corpse.x, corpse.y, corpse.z, 1.0D);
-            }
+            tag.putInt(TRAVEL, travel); tag.putInt(DEADLINE, 0);
+            if (travel > 200) cancel("travel_timeout");
+            else if (travel % 10 == 1) mob.getNavigation().moveTo(corpse.x, corpse.y, corpse.z, 1.0D);
             return;
         }
 
         mob.getNavigation().stop();
         if (!facingLocked) {
-            net.minecraft.core.BlockPos remains = findRemains(level, corpse);
-            if (remains != null) corpse = Vec3.atCenterOf(remains);
             double dx = corpse.x - mob.getX(), dz = corpse.z - mob.getZ();
             double horizontal = Math.sqrt(dx * dx + dz * dz);
             float desiredYaw = horizontal < 1.0E-4D ? mob.getYRot()
@@ -131,8 +157,8 @@ public final class CarnisFeedingGoal extends Goal {
         if (tag.getInt(DEADLINE) + 1 >= 100) {
             tag.remove(DEADLINE);
             tag.remove(TRAVEL);
-            net.minecraft.core.BlockPos remains = findRemains(level, corpse);
-            boolean consumed = com.carnis.mod.world.HiveRemainsSettlement.consume(level, mob, remains);
+            boolean consumed = com.carnis.mod.world.HiveRemainsSettlement.consume(level, mob, remainsPos);
+            tag.remove(PREY);
             setAssimilating(false);
             facingLocked = false;
             // Progress only follows a provenanced, successfully consumed receipt.
@@ -150,13 +176,27 @@ public final class CarnisFeedingGoal extends Goal {
         }
     }
 
-    private net.minecraft.core.BlockPos findRemains(ServerLevel level, Vec3 corpse) {
-        net.minecraft.core.BlockPos base = net.minecraft.core.BlockPos.containing(corpse);
-        for (int dy : new int[]{0, -1, 1}) {
-            net.minecraft.core.BlockPos pos = base.offset(0, dy, 0);
-            if (com.carnis.mod.world.HiveRemainsSettlement.mayConsume(level, mob, pos)) return pos;
-        }
-        return null;
+    /** Scan only already-loaded block entities. A kill order must match its exact prey UUID. */
+    private BlockPos findNearby(ServerLevel level, BlockPos origin, int radius, java.util.UUID prey) {
+        BlockPos best = null;
+        double bestDistance = Double.MAX_VALUE;
+        for (int cx = (origin.getX() - radius) >> 4; cx <= (origin.getX() + radius) >> 4; cx++)
+            for (int cz = (origin.getZ() - radius) >> 4; cz <= (origin.getZ() + radius) >> 4; cz++) {
+                var chunk = level.getChunkSource().getChunkNow(cx, cz);
+                if (chunk == null) continue;
+                for (var blockEntity : chunk.getBlockEntities().values()) {
+                    if (!(blockEntity instanceof com.carnis.mod.block.entity.BiomassRemainsBlockEntity remains)) continue;
+                    BlockPos pos = remains.getBlockPos();
+                    int dx = pos.getX() - origin.getX(), dy = pos.getY() - origin.getY(), dz = pos.getZ() - origin.getZ();
+                    if (Math.abs(dx) > radius || Math.abs(dz) > radius || Math.abs(dy) > 4
+                            || prey != null && !prey.equals(remains.prey())) continue;
+                    double distance = mob.distanceToSqr(pos.getX() + .5D, pos.getY() + .5D, pos.getZ() + .5D);
+                    if (distance < bestDistance && com.carnis.mod.world.HiveRemainsSettlement.mayConsume(level, mob, pos)) {
+                        best = pos.immutable(); bestDistance = distance;
+                    }
+                }
+            }
+        return best;
     }
 
     private void setAssimilating(boolean value) {

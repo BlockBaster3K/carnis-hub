@@ -218,3 +218,15 @@ fi
 python3 "$HERE/tests/check_flesh_support_overlay.py"
 
 python3 "$HERE/tests/check_growth_boost.py"
+# Exercise the real feeding goal with a deterministic mocked world and settlement.
+FEEDING_OUT=$(mktemp -d)
+trap 'rm -rf "$OUT" "$WORLD_OUT" "$FEAST_OUT" "$SEED_BE_OUT" "$FORAGE_OUT" "$RELAY_OUT" "$ALARM_OUT" "$FEEDING_OUT"' EXIT
+mapfile -t FEEDING_SOURCES < <(find "$HERE/tests/feeding-goal-stubs" -name '*.java' -print | sort)
+FEEDING_SOURCES+=("$HERE/overlay/src/main/java/com/carnis/mod/entity/ai/CarnisFeedingGoal.java" "$HERE/tests/FeedingGoalBehaviorTest.java")
+if [[ -n "${ECJ_JAR:-}" ]]; then
+  "${JAVA:-java}" -jar "$ECJ_JAR" -17 -d "$FEEDING_OUT" "${FEEDING_SOURCES[@]}"
+else
+  "${JAVAC:-javac}" --release 17 -d "$FEEDING_OUT" "${FEEDING_SOURCES[@]}"
+fi
+"${JAVA:-java}" -cp "$FEEDING_OUT" FeedingGoalBehaviorTest
+python3 "$HERE/tests/check_infected_feeding.py" ${CARNIS_BASE_DIR:+"$CARNIS_BASE_DIR"}

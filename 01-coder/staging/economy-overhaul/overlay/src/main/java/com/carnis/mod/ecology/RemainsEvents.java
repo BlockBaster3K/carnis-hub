@@ -71,7 +71,10 @@ public final class RemainsEvents {
         boolean environmentRupture = victim.getPersistentData().getBoolean(InfectionHandler.ENVIRONMENT_INFECTED);
         boolean rupture = decomposition || environmentRupture;
         if ((!hiveKill && !rupture) || !ForgeEventFactory.getMobGriefingEvent(level, victim)
-                || !confirmedDying(level, victim, prey)) return;
+                || !confirmedDying(level, victim, prey)) {
+            CarnisMod.LOGGER.info("[CarnisEconomy] event=remains_rejected prey={} reason=griefing_or_death_validation", prey);
+            return;
+        }
         if (decomposition && !hiveKill && IncubationEvents.isNewAnimalHost(victim)
                 && level.random.nextFloat() >= 0.4F) return;
         if (victim.getPersistentData().getBoolean("carnis:remains_created")) return;
@@ -101,7 +104,10 @@ public final class RemainsEvents {
                 break;
             }
         }
-        if (placed == null) return;
+        if (placed == null) {
+            CarnisMod.LOGGER.info("[CarnisEconomy] event=remains_rejected prey={} pos={} reason=no_safe_loaded_empty_site", prey, base);
+            return;
+        }
         // Callbacks during placement may replace the block or victim, revive/move the victim,
         // or create a claim. Never attach payable provenance to such an uncertain result.
         if (!confirmedDying(level, victim, prey) || !victim.blockPosition().equals(base)
