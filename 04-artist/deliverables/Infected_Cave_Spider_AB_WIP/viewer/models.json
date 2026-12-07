@@ -1,0 +1,120 @@
+{
+  "models": [
+    {
+      "name": "infected_cave_spider_a",
+      "cubes": 26,
+      "bones": 16,
+      "atlas": [
+        256,
+        256
+      ],
+      "size": [
+        2.25,
+        1.1,
+        2.1
+      ],
+      "center": [
+        0,
+        6,
+        0
+      ],
+      "box_uv": false,
+      "glow": true,
+      "glow_color": "#00FFFF",
+      "glow_px": 13,
+      "glow_colors": [
+        "#00FFFF"
+      ],
+      "clips": [
+        {
+          "key": "animation.infected_cave_spider_a.idle",
+          "name": "idle",
+          "length": 2,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_cave_spider_a.walk",
+          "name": "walk",
+          "length": 1.4,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_cave_spider_a.paralyze",
+          "name": "paralyze",
+          "length": 1,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_cave_spider_a.hurt",
+          "name": "hurt",
+          "length": 0.5,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_cave_spider_a.death",
+          "name": "death",
+          "length": 0.75,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "name": "infected_cave_spider_b",
+      "cubes": 26,
+      "bones": 16,
+      "atlas": [
+        256,
+        256
+      ],
+      "size": [
+        2.25,
+        1.1,
+        2.1
+      ],
+      "center": [
+        0,
+        6,
+        0
+      ],
+      "box_uv": false,
+      "glow": true,
+      "glow_color": "#00FFFF",
+      "glow_px": 15,
+      "glow_colors": [
+        "#00FFFF"
+      ],
+      "clips": [
+        {
+          "key": "animation.infected_cave_spider_b.idle",
+          "name": "idle",
+          "length": 2,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_cave_spider_b.walk",
+          "name": "walk",
+          "length": 1.4,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_cave_spider_b.spit",
+          "name": "spit",
+          "length": 1,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_cave_spider_b.hurt",
+          "name": "hurt",
+          "length": 0.5,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_cave_spider_b.death",
+          "name": "death",
+          "length": 0.75,
+          "loop": false
+        }
+      ]
+    }
+  ]
+}
