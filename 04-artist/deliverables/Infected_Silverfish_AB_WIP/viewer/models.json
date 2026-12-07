@@ -1,0 +1,120 @@
+{
+  "models": [
+    {
+      "name": "infected_silverfish_a",
+      "cubes": 31,
+      "bones": 25,
+      "atlas": [
+        256,
+        256
+      ],
+      "size": [
+        1.2,
+        0.7,
+        1.5
+      ],
+      "center": [
+        0,
+        3,
+        1
+      ],
+      "box_uv": false,
+      "glow": true,
+      "glow_color": "#00FFFF",
+      "glow_px": 8,
+      "glow_colors": [
+        "#00FFFF"
+      ],
+      "clips": [
+        {
+          "key": "animation.infected_silverfish_a.idle",
+          "name": "idle",
+          "length": 2,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_silverfish_a.walk",
+          "name": "walk",
+          "length": 1.4,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_silverfish_a.drill",
+          "name": "drill",
+          "length": 1,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_silverfish_a.hurt",
+          "name": "hurt",
+          "length": 0.5,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_silverfish_a.death",
+          "name": "death",
+          "length": 0.75,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "name": "infected_silverfish_b",
+      "cubes": 30,
+      "bones": 24,
+      "atlas": [
+        256,
+        256
+      ],
+      "size": [
+        1.2,
+        0.7,
+        1.5
+      ],
+      "center": [
+        0,
+        3,
+        1
+      ],
+      "box_uv": false,
+      "glow": true,
+      "glow_color": "#00FFFF",
+      "glow_px": 11,
+      "glow_colors": [
+        "#00FFFF"
+      ],
+      "clips": [
+        {
+          "key": "animation.infected_silverfish_b.idle",
+          "name": "idle",
+          "length": 2,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_silverfish_b.walk",
+          "name": "walk",
+          "length": 1.4,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_silverfish_b.burst",
+          "name": "burst",
+          "length": 1,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_silverfish_b.hurt",
+          "name": "hurt",
+          "length": 0.5,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_silverfish_b.death",
+          "name": "death",
+          "length": 0.75,
+          "loop": false
+        }
+      ]
+    }
+  ]
+}
