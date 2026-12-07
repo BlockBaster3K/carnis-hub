@@ -6,8 +6,18 @@ from pathlib import Path
 from PIL import Image
 root=Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(root/'04-artist/tools'))
+sys.path.insert(0, str(root/'04-artist/generators'))
+from skin_erosion import erode_faces
+import numpy as np
 import geo_render as gr
 p=root/'04-artist/deliverables/Infected_Husk_AB_WIP'
+# В точности пример пользователя: крест из пяти пикселей → один центральный.
+cross={f:np.zeros((5,5),dtype=bool) for f in ('north','south','east','west','up','down')}
+for y,x in ((2,2),(1,2),(3,2),(2,1),(2,3)): cross['north'][y,x]=True
+assert erode_faces(cross)['north'].sum()==1 and erode_faces(cross)['north'][2,2]
+# На полностью заражённом кубе ни одно ребро искусственно не прорезается.
+solid={f:np.ones((5,5),dtype=bool) for f in cross}
+assert all(mask.all() for mask in erode_faces(solid).values())
 for variant in 'ab':
     name='infected_husk_'+variant
     geo=json.loads((p/'models'/f'{name}.geo.json').read_text())
@@ -50,8 +60,36 @@ for variant in 'ab':
       if side=='right': return [(x+w-1,y+j) for j in range(h)]
       if side=='top': return [(x+j,y) for j in range(w)]
       return [(x+j,y+h-1) for j in range(w)]
+    debug=Image.open(p/'previews'/f'{name}_base_infection_mask.png').convert('RGBA').getchannel('A')
+    inset_count=0
     for part_name in ('head','body','rightArm','leftArm','rightLeg','leftLeg'):
       outer=byname[part_name]['cubes'][1]; matched=0
+      # Каждый видимый тексель верхнего слоя окружён полнокровным базовым
+      # заражением; разницу считаем на всех шести гранях, включая их рёбра.
+      for face,uv in outer['uv'].items():
+        x,y=uv['uv'];w,h=uv['uv_size'];bx,by=byname[part_name]['cubes'][0]['uv'][face]['uv']
+        for j in range(h):
+          for i in range(w):
+            original=debug.getpixel((x+i,y+j))>0;top=atlas.getpixel((x+i,y+j))[3]>0
+            assert not top or original, ('слой вне поражения',variant,part_name,face,i,j)
+            inset_count+=original and not top
+            if original and not top:
+              r,g,b,a=atlas.getpixel((bx+i,by+j))
+              assert a==255 and ((r>1.4*g and r>1.4*b) or (r,g,b)==(0,255,255)), ('отступ не на заражённой основе',variant,part_name,face,i,j,r,g,b)
+            if top:
+              for di,dj in ((1,0),(-1,0),(0,1),(0,-1)):
+                if 0<=i+di<w and 0<=j+dj<h:
+                  assert debug.getpixel((x+i+di,y+j+dj))>0, ('нет отступа 1px',variant,part_name,face,i,j)
+      def inward(point,side):
+        dx,dy={'left':(1,0),'right':(-1,0),'top':(0,1),'bottom':(0,-1)}[side]
+        return (point[0]+dx,point[1]+dy)
+      for (fa,sa),(fb,sb),rev in edges:
+        aa=edge(outer,fa,sa);bb=edge(outer,fb,sb)
+        if rev:bb.reverse()
+        for a,b in zip(aa,bb):
+          if atlas.getpixel(a)[3]: assert debug.getpixel(inward(b,sb))>0, ('нет отступа через ребро',variant,part_name,fa,fb)
+          if atlas.getpixel(b)[3]: assert debug.getpixel(inward(a,sa))>0, ('нет отступа через ребро',variant,part_name,fb,fa)
+
       for a,b,rev in edges:
         e1=edge(outer,*a);e2=edge(outer,*b)
         if rev:e2.reverse()
@@ -63,6 +101,8 @@ for variant in 'ab':
             matched+=1
             assert max(abs(c[i]-d[i]) for i in range(3))<=3, ('разрыв цвета',variant,part_name,a,b,c,d)
       if part_name=='head': assert matched>=15, 'слишком мало покрытых стыков головы'
+    assert inset_count>=200, ('слишком мало открытой ретекстуры',variant,inset_count)
+    print(variant, 'пикселей открытой ретекстуры по краю:',inset_count)
     assert not any(b.get('parent')=='head' and b.get('cubes') for b in bones), '3D-черты или непредусмотренный нарост на лице'
     # Ваниль использует legacy-текстуру: левые конечности берут зеркальные UV правых.
     # Базовые грани у всех четырёх конечностей должны быть полностью непрозрачными.
@@ -102,16 +142,16 @@ for variant in 'ab':
       px=(c['origin'][0]+c['size'][0]/2-base['origin'][0])/base['size'][0]
       py=(c['origin'][1]+c['size'][1]/2-base['origin'][1])/base['size'][1]
       u=1-px if face=='north' else px;v=1-py;uv=parent['cubes'][1]['uv'][face]
-      x,y=uv['uv'];w,h=uv['uv_size'];sample=atlas.getpixel((x+max(0,min(w-1,int(u*w))),y+max(0,min(h-1,int(v*h)))))
-      assert sample[3]==255, ('орган висит над здоровой основой',variant,organ)
+      x,y=uv['uv'];w,h=uv['uv_size'];sample=debug.getpixel((x+max(0,min(w-1,int(u*w))),y+max(0,min(h-1,int(v*h)))))
+      assert sample==255, ('орган висит над здоровой основой',variant,organ)
     if variant=='b':
       infected=total=0
       for part_name in ('head','body','rightArm','leftArm','rightLeg','leftLeg'):
         for uv in byname[part_name]['cubes'][1]['uv'].values():
           x,y=uv['uv'];w,h=uv['uv_size'];a=atlas.getchannel('A').crop((x,y,x+w,y+h))
-          infected+=sum(px==255 for px in a.getdata());total+=w*h
+          infected+=sum(px==255 for px in debug.crop((x,y,x+w,y+h)).getdata());total+=w*h
       assert .40<=infected/total<=.60, ('баланс заражённой и ванильной текстур',infected,total)
-      print('B площадь заражения 2D по всем граням:',round(100*infected/total,1),'%')
+      print('B площадь плотного заражения основы по всем граням:',round(100*infected/total,1),'%')
       # Приближённые ортогональные силуэты: бок считаем по наружным руке,
       # ноге и голове, без скрытых под рукой граней корпуса.
       for face,names in (('north',('head','body','leftArm','rightArm','leftLeg','rightLeg')),
@@ -122,7 +162,7 @@ for variant in 'ab':
         for part_name in names:
           uv=byname[part_name]['cubes'][1]['uv'][face];x,y=uv['uv'];w,h=uv['uv_size']
           covered+=sum(q==255 for q in atlas.getchannel('A').crop((x,y,x+w,y+h)).getdata());area+=w*h
-        assert .10<=covered/area<=.90, ('площадь силуэта',face,covered,area)
+        assert .05<=covered/area<=.90, ('площадь силуэта',face,covered,area)
         print('B проекция',face,round(100*covered/area,1),'% (маска, без 3D)')
       # Все пиксели всех граней мешка и его защитного бордюра непрозрачны.
       for bone in bones:
@@ -161,7 +201,7 @@ for variant in 'ab':
     for side in ('north','east' if variant=='a' else 'west'):
         ref=head_overlay['uv'][side]; x,y=ref['uv']; w,h=ref['uv_size']
         alpha=atlas.getchannel('A').crop((x,y,x+w,y+h))
-        assert sum(1 for v in alpha.getdata() if v==255)>=15, f'{variant}: {side} corner coverage'
+        assert sum(1 for v in alpha.getdata() if v==255)>=10, f'{variant}: {side} corner coverage'
     # Все конечности под одним корнем; смерть — поворот целой модели, а не корпуса отдельно.
     assert byname['body']['parent']==byname['rightLeg']['parent']==byname['leftLeg']['parent']=='death_root'
     anim=json.loads((p/'animations'/f'{name}.animation.json').read_text())['animations']

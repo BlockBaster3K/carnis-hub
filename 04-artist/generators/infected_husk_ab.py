@@ -7,6 +7,7 @@ R=Path(__file__).resolve().parents[2]; P=R/'04-artist/deliverables/Infected_Husk
 sys.path[:0]=[str(R/'04-artist/tools'),str(R/'04-artist/generators')]
 import geo_render as gr
 import flesh_palette as F
+from skin_erosion import erode_faces
 for d in ('models','textures','previews','viewer','animations'): (P/d).mkdir(parents=True,exist_ok=True)
 base=json.loads((P/'reference/legacy_infected_husk.geo.json').read_text())['minecraft:geometry'][0]
 basebones=[b for b in base['bones'] if b['name'] in ('body','head','rightArm','leftArm','rightLeg','leftLeg')]
@@ -357,6 +358,28 @@ def make(var):
         rgba=a if a[3] else b
         if a[3] and b[3]: rgba=tuple(round((a[i]+b[i])/2) for i in range(3))+(255,)
         for dest in (pa,pb,ua,ub): tex.putpixel(dest,rgba)
+ # Скин-слой уже базовой ретекстуры на один пиксель, включая рёбра:
+ # виден инфицированный подслой, а не сплошная "одежда".
+ removed=0
+ debug_mask=Image.new('RGBA',(S,S))
+ for part_name in ('body','head','rightArm','leftArm','rightLeg','leftLeg'):
+  outer=next(b for b in bones if b['name']==part_name)['cubes'][1]
+  masks={}
+  for f in faces:
+   uv=outer['uv'][f];x,y=uv['uv'];w,h=uv['uv_size']
+   masks[f]=gr.np.asarray(tex.getchannel('A').crop((x,y,x+w,y+h)))>0
+   for j in range(h):
+    for i in range(w):
+     if masks[f][j,i]: debug_mask.putpixel((x+i,y+j),(255,255,255,255))
+  eroded=erode_faces(masks)
+  for f in faces:
+   uv=outer['uv'][f];x,y=uv['uv'];w,h=uv['uv_size']
+   for j in range(h):
+    for i in range(w):
+     if masks[f][j,i] and not eroded[f][j,i]:
+      tex.putpixel((x+i,y+j),(0,0,0,0));glow.putpixel((x+i,y+j),(0,0,0,0));removed+=1
+ assert removed>0
+ debug_mask.save(P/'previews'/f'{name}_base_infection_mask.png')
  assert changed>200 and decalpx>100
  assert set(a for *_,a in tex.getdata()) <= {0,255}
  assert {p[:3] for p in glow.getdata() if p[3]} == {(0,255,255)}
@@ -397,19 +420,19 @@ def make(var):
     frame=gr.render_model(bb,cc,tex,glow,yaw_deg=180,canvas=340,px_per_unit=10,anim=pose,gecko=True,edges=False).convert('RGB')
     sheet.paste(frame,(col*340,25));draw.text((col*340+10,4),label,font=font,fill=(200,220,220))
  sheet.save(P/'previews'/f'{name}_animation_sheet.png')
- print(name,'cubes',len(cc),'bones',len(bb),'UV',len(rects),'overlap 0; repainted pixels',changed,'overlay pixels',decalpx)
+ print(name,'cubes',len(cc),'bones',len(bb),'UV',len(rects),'overlap 0; repainted pixels',changed,'overlay pixels before inset',decalpx,'inset pixels',removed)
  return {'name':name,'cubes':len(cc),'bones':len(bb),'atlas':[S,S],'size':[1.3,2.15,1.1],'center':[0,16,0],'box_uv':False,'glow':True,'glow_color':'#00FFFF','glow_px':sum(1 for p in glow.getdata() if p[3]),'glow_colors':['#00FFFF'],'clips':[{'key':k,'name':k.split('.')[-1],'length':v['animation_length'],'loop':v.get('loop',False)} for k,v in clips.items()]}
 
 manifest=[make('a'),make('b')]
 (P/'viewer/models.json').write_text(json.dumps({'models':manifest},indent=2)+'\n')
 # Превью остаётся автономным; общий вьюер взят из проекта и использует собственный кеш-ключ.
 for n in ('three.module.js','OrbitControls.js','entity.js'): shutil.copy2(R/'04-artist/viewer'/n,P/'viewer'/n)
-h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ КАДАВР — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два кадавра · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=husk-r7"')
+h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ КАДАВР — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два кадавра · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=husk-r8"')
 (P/'viewer/index.html').write_text(h)
 js=P/'viewer/entity.js';s=js.read_text().replace('0xff5c39','0x00ffff').replace("'#ff5c39'","'#00ffff'")
 s=s.replace('new THREE.AmbientLight(0x9a8a90, 0.62)', 'new THREE.AmbientLight(0xc7bdc2, 1.05)').replace('new THREE.DirectionalLight(0x7a8aff, 0.42)', 'new THREE.DirectionalLight(0xd2c8cc, 0.85)')
 s=s.replace('o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length ? \'\' : \' (статика)\'}`;', 'o.textContent = (m.name.endsWith(\'_a\') ? \'A — Иссохший крушитель\' : m.name.endsWith(\'_b\') ? \'B — Трупный сифон\' : \'—\') + ` · ${m.cubes} кубов`;')
 s=s.replace('const u0 = uv.getX(idx), v0 = uv.getY(idx);', 'const u0 = fi < 2 ? 1 - uv.getX(idx) : uv.getX(idx), v0 = uv.getY(idx);')
-s=s.replace('${name}.animation.json`','${name}.animation.json?v=husk-r7`')
-s=s.replace('${name}.geo.json`','${name}.geo.json?v=husk-r7`').replace('${name}.png`','${name}.png?v=husk-r7`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=husk-r7`').replace("fetch('./models.json')","fetch('./models.json?v=husk-r7')")
+s=s.replace('${name}.animation.json`','${name}.animation.json?v=husk-r8`')
+s=s.replace('${name}.geo.json`','${name}.geo.json?v=husk-r8`').replace('${name}.png`','${name}.png?v=husk-r8`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=husk-r8`').replace("fetch('./models.json')","fetch('./models.json?v=husk-r8')")
 js.write_text(s)

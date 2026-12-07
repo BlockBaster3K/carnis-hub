@@ -21,7 +21,7 @@
       "box_uv": false,
       "glow": true,
       "glow_color": "#00FFFF",
-      "glow_px": 63,
+      "glow_px": 59,
       "glow_colors": [
         "#00FFFF"
       ],
@@ -79,7 +79,7 @@
       "box_uv": false,
       "glow": true,
       "glow_color": "#00FFFF",
-      "glow_px": 53,
+      "glow_px": 49,
       "glow_colors": [
         "#00FFFF"
       ],
