@@ -48,27 +48,8 @@ public final class TaintedSludgeFluid {
                     level.setBlockAndUpdate(other, ModBlocks.TAINTED_SLUDGE.get().defaultBlockState());
                 }
             }
-            // Слизь просачивается в смежные твёрдые блоки и обращает их в плоть
-            // (2026-11-29): заражение по тем же правилам, что и у жил, только
-            // без требования «все грани закрыты» — иначе под себя
-            // просачиваться некуда. Биомасса списывается той же ценой; не
-            // больше двух блоков за волну на блок слизи. Без живого якоря
-            // Улья плоть не растёт.
-            if (com.carnis.mod.world.HiveNetwork.heartAlive(server)) {
-                int infected = 0;
-                for (Direction dir : Direction.values()) {
-                    if (infected >= 2) break;
-                    BlockPos other = pos.relative(dir);
-                    if (level.isOutsideBuildHeight(other) || !level.hasChunkAt(other)) continue;
-                    if (!level.getBlockState(pos).is(ModBlocks.TAINTED_SLUDGE.get())
-                            || !com.carnis.mod.economy.DestructionFence.allowed(server, pos)) break;
-                    if (!com.carnis.mod.economy.DestructionFence.allowed(server, other)) continue;
-                    BlockState host = level.getBlockState(other);
-                    if (com.carnis.mod.world.infection.VeinMutationEngine.infectHost(server, other, host)) {
-                        infected++;
-                    }
-                }
-            }
+            // Solid terrain is infected only by T4 veins (or a host rupture seed).
+            // Sludge still spreads through water and reacts with lava above.
             return false;
         }
         return false;

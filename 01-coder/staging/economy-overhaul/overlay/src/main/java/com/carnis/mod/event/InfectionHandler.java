@@ -176,11 +176,17 @@ public final class InfectionHandler {
             BlockState old = level.getBlockState(ground);
             if (!old.hasBlockEntity() && old.getFluidState().isEmpty() && old.getDestroySpeed(level, ground) >= 0
                     && old.isFaceSturdy(level, ground, Direction.UP)) {
-                if (paid) com.carnis.mod.economy.SeedFleshEconomy.seed(level, host, ground, old);
+                var mapped = com.carnis.mod.world.infection.InfestationMappings.blockOf(
+                        com.carnis.mod.world.infection.InfestationMappings.familyOf(old));
+                if (mapped == null || com.carnis.mod.world.infection.InfestationMappings.isBufferZone(old)) continue;
+                BlockState replacement = mapped.defaultBlockState();
+                if (paid) com.carnis.mod.economy.SeedBufferEconomy.seed(level, host, ground, old, replacement,
+                        () -> old.equals(level.getBlockState(ground)) && mapped == com.carnis.mod.world.infection.InfestationMappings.blockOf(
+                                com.carnis.mod.world.infection.InfestationMappings.familyOf(old)));
                 else if (com.carnis.mod.economy.LegacyMemberFence.allowed(level, host)
                         && com.carnis.mod.economy.DestructionFence.allowed(level, ground)
                         && old.equals(level.getBlockState(ground)))
-                    level.setBlockAndUpdate(ground, ModBlocks.LIVING_FLESH.get().defaultBlockState());
+                    level.setBlockAndUpdate(ground, replacement);
             }
         }
         // Paid propagation of veins needs a separate, owner-aware multi-face protocol.

@@ -15,7 +15,30 @@ public final class FleshVegetationEconomy {
                          UUID instance, HiveEconomyData data) { }
     private record TargetKey(Object dimension, long pos) { }
     private static final java.util.Map<net.minecraft.server.MinecraftServer, java.util.Set<TargetKey>> ACTIVE = new java.util.WeakHashMap<>();
+    /** Independent per-hive rolling windows bound mature-hive work without starving an initial focus. */
+    private record BudgetKey(Object dimension, UUID hive) { }
+    private static final class Budget { long window, nextLog; int used; Budget(long window) { this.window=window; } }
+    private static final java.util.Map<net.minecraft.server.MinecraftServer, java.util.Map<BudgetKey, Budget>> BUDGETS = new java.util.WeakHashMap<>();
+    public static final int MAX_BLOCKS_PER_SECOND = 20;
     private FleshVegetationEconomy() { }
+    /** Called just before a world mutation, on the server thread. Budget is not a receipt. */
+    public static boolean takeBudget(ServerLevel level, UUID hive) {
+        if (level == null || hive == null) return false;
+        if (!level.getServer().isSameThread()) throw new IllegalStateException("server thread required");
+        long window = Math.floorDiv(level.getGameTime(), 20L);
+        var budgets = BUDGETS.computeIfAbsent(level.getServer(), ignored -> new java.util.HashMap<>());
+        var budget = budgets.computeIfAbsent(new BudgetKey(level.dimension(), hive), ignored -> new Budget(window));
+        if (budget.window != window) { budget.window = window; budget.used = 0; }
+        if (budget.used >= MAX_BLOCKS_PER_SECOND) {
+            if (level.getGameTime() >= budget.nextLog) {
+                budget.nextLog = level.getGameTime() + 400L;
+                CarnisMod.LOGGER.info("[CarnisEconomy] event=vegetation_throttled hive={} limit={} window_ticks=20", hive, MAX_BLOCKS_PER_SECOND);
+            }
+            return false;
+        }
+        budget.used++;
+        return true;
+    }
     /** Guard against same-thread callback re-entry; not a persistent plant identity. */
     public static boolean tryEnter(ServerLevel level, BlockPos target) {
         if (!level.getServer().isSameThread()) throw new IllegalStateException("server thread required");

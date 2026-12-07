@@ -221,7 +221,9 @@ public final class VeinTierEngine {
                         || !VeinMutationEngine.eligibleHost(level, hostPos, host)) {
                     continue;
                 }
-                BlockState replacement = InfestationMappings.conversionTarget(data, level.random, host);
+                Block mapped = InfestationMappings.blockOf(InfestationMappings.familyOf(host));
+                if (mapped == null) continue;
+                BlockState replacement = mapped.defaultBlockState();
                 boolean buffer = InfestationMappings.isBufferZone(replacement);
                 if (!buffer && !data.tryConsumeBiomassPoints(BIOMASS_PER_HOST)) continue;
                 boolean changed = false;

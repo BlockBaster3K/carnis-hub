@@ -27,7 +27,11 @@ public final class HeartBirthEconomy {
         var identity = HiveNodeIdentity.readEntity(child.getPersistentData(), child.getUUID());
         if (data == null || !identity.isValid() || identity.isBound() || data.entity(child.getUUID()) != null
                 || data.block(target.asLong()) != null) return Outcome.REJECTED;
-        UUID hive = heart.economicHiveId(), tx = UUID.randomUUID();
+        UUID hive = heart.economicHiveId();
+        long available = data.available(hive);
+        if (cost > available || action.priority() == TreasuryLedger.Priority.GROWTH
+                && available - cost < data.reserve(hive)) return Outcome.REJECTED;
+        UUID tx = UUID.randomUUID();
         // A previous birth could have inserted its child before an exception or crash.
         // Do not retry the same kind elsewhere in the hive until it is inspected.
         if (data.hasPendingSpend(hive, action)) {

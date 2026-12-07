@@ -54,7 +54,7 @@ public final class VeinMutationEngine {
                 || !hive.equals(com.carnis.mod.economy.VeinGrowthEconomy.owner(level, pos))) return;
         BlockState state = level.getBlockState(pos);
         if (state.is(ModBlocks.FLESH_VEINS.get())) tickVein(level, pos, state, level.random, true);
-        else if (state.is(ModBlocks.LIVING_FLESH.get())) tickFlesh(level, pos, level.random);
+        else if (state.is(ModBlocks.LIVING_FLESH.get()) || state.is(ModBlocks.VEINED_SOIL.get())) tickFlesh(level, pos, level.random);
     }
 
     private static void tickVein(ServerLevel level, BlockPos pos, BlockState state, RandomSource random, boolean boosted) {
@@ -143,7 +143,8 @@ public final class VeinMutationEngine {
         for (Direction direction : DIRECTIONS) {
             if ((faces & (1 << direction.ordinal())) == 0) continue;
             BlockPos candidate = hostPos.relative(direction);
-            if (!com.carnis.mod.economy.ReinfectBufferEconomy.onlyFace(level.getBlockState(candidate), direction.getOpposite())
+            if (com.carnis.mod.block.FleshVeinsBlock.tierOf(level.getBlockState(candidate)) != com.carnis.mod.block.FleshVeinsBlock.MAX_TIER
+                    || !com.carnis.mod.economy.ReinfectBufferEconomy.onlyFace(level.getBlockState(candidate), direction.getOpposite())
                     || !hive.equals(com.carnis.mod.economy.VeinGrowthEconomy.owner(level, candidate))
                     || !(level.getBlockEntity(candidate) instanceof com.carnis.mod.block.entity.FleshVeinsBlockEntity)
                     || shocked(level, candidate) || !nearHeart(level, candidate) || findAnchor(level, candidate) != Anchor.FOUND) continue;
@@ -181,7 +182,8 @@ public final class VeinMutationEngine {
             BlockPos outside = hostPos.relative(direction);
             if (!loaded(level, outside)) { complete = false; continue; }
             BlockState vein = level.getBlockState(outside);
-            if (vein.is(ModBlocks.FLESH_VEINS.get()) && MultifaceBlock.hasFace(vein, direction.getOpposite())
+            if (vein.is(ModBlocks.FLESH_VEINS.get()) && com.carnis.mod.block.FleshVeinsBlock.tierOf(vein) == com.carnis.mod.block.FleshVeinsBlock.MAX_TIER
+                    && MultifaceBlock.hasFace(vein, direction.getOpposite())
                     && com.carnis.mod.economy.VeinGrowthEconomy.legacyVeinAllowed(level, outside))
                 faces |= 1 << direction.ordinal();
         }
@@ -271,9 +273,7 @@ public final class VeinMutationEngine {
         // 3.18.3: если ни одна грань не годится для жилы (блок наглухо закрыт
         // соседями — под землёй, под листвой, в объёме каменного тела), он всё
         // равно заражается — напрямую, без жил, за ту же биомассу.
-        int distance = Math.abs(hostPos.getX() - source.getX()) + Math.abs(hostPos.getY() - source.getY())
-                + Math.abs(hostPos.getZ() - source.getZ());
-        if (distance == 1 && isFullyEnclosed(level, hostPos)) return convertBuriedHost(level, hostPos, host);
+        // Buried blocks cannot bypass veins and T4 absorption.
         return false;
     }
 
@@ -349,65 +349,6 @@ public final class VeinMutationEngine {
                 return true;
             }
         }
-        return false;
-    }
-
-    /**
-     * Прямое заражение хозяина плотью извне (2026-11-29, заражённая слизь).
-     *
-     * <p>Те же правила, что у обычной конверсии: блок без блок-сущности,
-     * твёрдость 0..5, кроме защищённых блоков Улья (три буфера допускаются),
-     * вне огня/порталов/жидкостей; списывает
-     * {@value #BIOMASS_COST} биомассы. В отличие от {@link #convertBuriedHost}
-     * грани открытыми быть могут — это и есть «просачивание» слизи в грунт,
-     * а не застрявшая жила.
-     *
-     * @return true — блок обращён в плоть (или окаменелую плоть при высоком
-     *         уровне огненной адаптации)
-     */
-    public static boolean infectHost(ServerLevel level, BlockPos hostPos, BlockState host) {
-        if (!loaded(level, hostPos) || shocked(level, hostPos)
-                || !com.carnis.mod.economy.TissueBufferEconomy.legacyMutationAllowed(level, hostPos)) return false;
-        if (!eligibleHost(level, hostPos, host)) return false;
-        CarnisWorldData data = CarnisWorldData.get(level);
-        BlockState replacement = InfestationMappings.conversionTarget(data, level.getRandom(), host);
-        boolean freeBuffer = InfestationMappings.isBufferZone(replacement);
-        if (!freeBuffer && !data.tryConsumeBiomassPoints(BIOMASS_COST)) return false;
-        if (level.setBlockAndUpdate(hostPos, replacement)) {
-            HiveNetwork.observe(level, hostPos, replacement, true);
-            com.carnis.mod.network.ModMessages.sendToPlayersInLevel(level);
-            return true;
-        }
-        if (!freeBuffer) data.addBiomassPoints(BIOMASS_COST);
-        return false;
-    }
-
-    /**
-     * Прямая конверсия замурованного блока в плоть (3.18.3).
-     *
-     * <p>Применима только если НИ ОДНА грань хозяина не пригодна для жилы:
-     * клетки на всех шести сторонах заняты невоздушными, незаменяемыми,
-     * нежильными блоками (или чанки не загружены / чанки подогнуты / рядом
-     * огонь и лава) — тогда отказ. Если хоть одна грань открыта, решает
-     * движок жил, и прямая конверсия не применяется. Биомасса списывается
-     * так же, как за мутацию хозяина, — иначе закрытые блоки были бы
-     * бесплатным каналом заражения.
-     */
-    private static boolean convertBuriedHost(ServerLevel level, BlockPos hostPos, BlockState host) {
-        if (!isFullyEnclosed(level, hostPos)
-                || !com.carnis.mod.economy.TissueBufferEconomy.legacyMutationAllowed(level, hostPos)) return false;
-        CarnisWorldData data = CarnisWorldData.get(level);
-        BlockState replacement = InfestationMappings.conversionTarget(data, level.getRandom(), host);
-        boolean freeBuffer = InfestationMappings.isBufferZone(replacement);
-        if (!freeBuffer && !data.tryConsumeBiomassPoints(BIOMASS_COST)) return false;
-        if (level.setBlockAndUpdate(hostPos, replacement)) {
-            // Тихо заражаем; модель дометок — transition block entity — рисует
-            // переход сама, отдельной анимации не нужно.
-            HiveNetwork.observe(level, hostPos, replacement, true);
-            ModMessages.sendToPlayersInLevel(level);
-            return true;
-        }
-        if (!freeBuffer) data.addBiomassPoints(BIOMASS_COST);
         return false;
     }
 

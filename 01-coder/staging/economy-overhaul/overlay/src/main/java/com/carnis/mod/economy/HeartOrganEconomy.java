@@ -49,7 +49,10 @@ public final class HeartOrganEconomy {
                 || !level.getBlockState(target).isAir() || level.getBlockEntity(target) != null) return null;
         var data = checkedHeart(level, heart);
         if (data == null || data.block(target.asLong()) != null) return null;
-        UUID hive = heart.economicHiveId(), tx = UUID.randomUUID(), instance = UUID.randomUUID();
+        UUID hive = heart.economicHiveId();
+        long available = data.available(hive), cost = action(kind).price();
+        if (cost > available || available - cost < data.reserve(hive)) return null;
+        UUID tx = UUID.randomUUID(), instance = UUID.randomUUID();
         if (data.hasPendingSpend(hive, action(kind)) || data.hasPendingSpend(hive, legacyAction(kind))) {
             CarnisMod.LOGGER.info("[CarnisEconomy] event=heart_organ_blocked hive={} kind={} reason=pending_organ", hive, kind);
             return null;

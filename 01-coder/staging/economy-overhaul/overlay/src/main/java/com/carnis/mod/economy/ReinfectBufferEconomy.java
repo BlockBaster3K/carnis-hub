@@ -37,6 +37,7 @@ public final class ReinfectBufferEconomy {
     private static boolean sourceBefore(ServerLevel level, BlockPos pos, Direction face, FleshVeinsBlockEntity source, UUID hive, UUID tx) {
         return loaded(level, pos) && level.getBlockEntity(pos) == source && !source.isRemoved()
                 && onlyFace(level.getBlockState(pos), face)
+                && com.carnis.mod.block.FleshVeinsBlock.tierOf(level.getBlockState(pos)) == com.carnis.mod.block.FleshVeinsBlock.MAX_TIER
                 && hive.equals(VeinGrowthEconomy.ownerForSpend(level, pos, tx));
     }
     private static boolean targetBefore(ServerLevel level, BlockPos pos, BlockState old, HiveStructureBlockEntity buffer, UUID hive, UUID tx) {

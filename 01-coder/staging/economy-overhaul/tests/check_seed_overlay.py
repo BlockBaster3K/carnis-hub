@@ -9,7 +9,8 @@ feeding=(p/'world/infection/FleshFeeding.java').read_text()
 area=handler.split('private static void seedGround',1)[1].split('private static void finish',1)[0]
 assert area.index('if (!identity.isValid()) return') < area.index('boolean paid = identity.isBound()')
 assert 'if (paid && com.carnis.mod.economy.HiveFocusGame.memberHive(level, host) == null) return' in area
-assert 'if (paid) com.carnis.mod.economy.SeedFleshEconomy.seed(level, host, ground, old)' in area
+assert 'if (paid) com.carnis.mod.economy.SeedBufferEconomy.seed(level, host, ground, old, replacement' in area
+assert 'InfestationMappings.familyOf(old)' in area and 'ModBlocks.LIVING_FLESH.get().defaultBlockState()' not in area
 assert '!paid && !com.carnis.mod.economy.LegacyMemberFence.allowed(level, host)' in area
 assert 'DestructionFence.allowed(level, ground)' in area and 'DestructionFence.allowed(level, pos)' in area
 assert area.index('if (paid) return;') < area.index('ModBlocks.FLESH_VEINS.get().getStateForPlacement')

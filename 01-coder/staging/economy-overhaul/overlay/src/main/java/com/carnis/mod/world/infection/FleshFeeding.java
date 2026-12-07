@@ -107,6 +107,7 @@ public final class FleshFeeding {
                     || !level.getBlockState(target).equals(state)) continue;
             if (bound != null && !com.carnis.mod.economy.FleshVegetationEconomy.tryEnter(level, target)) continue;
             try {
+                if (bound != null && !com.carnis.mod.economy.FleshVegetationEconomy.takeBudget(level, bound.hive())) break;
                 try {
                     if (!level.setBlockAndUpdate(target, replacement)) {
                         com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=flesh_feeding_uncertain pos={} reason=set_rejected world_save_atomic=false",target);

@@ -48,6 +48,7 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
     private boolean initialized;
     private int growthBoostCursor;
     private long lastGrowthBoostLog;
+    private long nextPromotionBlockedLog;
 
     public PulsingHeartBlockEntity(BlockPos pos, BlockState state) { super(ModBlockEntities.PULSING_HEART.get(), pos, state); }
     public int getInfectedBlocksCount() { return infected.size(); }
@@ -212,11 +213,15 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
         var data = com.carnis.mod.economy.HiveHeartExperiment.checked(level, this);
         if (data == null) return;
         var candidates = new ArrayList<BlockPos>();
-        for (BlockPos p : HiveNetwork.get(level).positions(HiveNetwork.Kind.INFECTION, worldPosition,
-                com.carnis.mod.economy.GrowthBoostPolicy.RADIUS)) {
+        var indexedSources = new java.util.HashSet<BlockPos>(HiveNetwork.get(level).positions(HiveNetwork.Kind.INFECTION, worldPosition,
+                com.carnis.mod.economy.GrowthBoostPolicy.RADIUS));
+        indexedSources.addAll(HiveNetwork.get(level).positions(HiveNetwork.Kind.VEIN_SOIL_ANCHOR, worldPosition,
+                com.carnis.mod.economy.GrowthBoostPolicy.RADIUS));
+        for (BlockPos p : indexedSources) {
             if (!level.hasChunkAt(p)) continue;
             BlockState state = level.getBlockState(p);
-            if (state.is(ModBlocks.LIVING_FLESH.get()) || state.is(ModBlocks.FLESH_VEINS.get())) candidates.add(p);
+            if (state.is(ModBlocks.LIVING_FLESH.get()) || state.is(ModBlocks.FLESH_VEINS.get())
+                    || state.is(ModBlocks.VEINED_SOIL.get())) candidates.add(p);
         }
         candidates.sort(java.util.Comparator.comparingLong(BlockPos::asLong));
         int size = candidates.size(), processed = 0, attempted = 0, feeding = 0;
@@ -503,6 +508,14 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
         return false;
     }
 
+    private boolean nexusSupported(ServerLevel level, double x, double y, double z, BlockPos oldHeart) {
+        return com.carnis.mod.economy.NexusGroundPolicy.supported(x, y, z, NEXUS_WIDTH, (cx, cy, cz) -> {
+            BlockPos support = new BlockPos(cx, cy, cz);
+            return !support.equals(oldHeart) && !level.isOutsideBuildHeight(support) && level.hasChunkAt(support)
+                    && level.getBlockState(support).isFaceSturdy(level, support, Direction.UP);
+        });
+    }
+
     private SpawnSite findNexusSpawn(ServerLevel level, BlockPos heart, List<BlockPos> reserved) {
         // Все клетки должны быть в загруженных чанках — никаких скрытых подгрузок.
         List<SpawnSite> sites = new ArrayList<>();
@@ -528,6 +541,7 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
                     int y0 = net.minecraft.util.Mth.floor(y), y1 = net.minecraft.util.Mth.floor(maxY);
                     List<BlockPos> clears = new ArrayList<>();
                     boolean valid = true;
+                    if (!nexusSupported(level, x, y, z, heart)) continue;
                     for (int cx = x0; cx <= x1 && valid; cx++) {
                         for (int cz = z0; cz <= z1 && valid; cz++) {
                             for (int cy = y0; cy <= y1; cy++) {
@@ -538,7 +552,8 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
                                 if (state.getCollisionShape(level, p).isEmpty()) continue; // воздух, жидкости, ковры
                                 if (p.equals(heart)) continue; // сердце снимается этой же транзакцией
                                 if (reserved.contains(p)) { valid = false; break; } // спутник попадёт в AABB — положение небезопасно
-                                if (isProtectedCell(state, level, p)) { valid = false; break; }
+                                if (isProtectedCell(state, level, p)
+                                        || !com.carnis.mod.economy.DestructionFence.allowed(level, p)) { valid = false; break; }
                                 clears.add(p);
                             }
                         }
@@ -561,8 +576,21 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
         return sites.get(0);
     }
 
+    private void promotionBlocked(ServerLevel level, String reason) {
+        if (level.getGameTime() < nextPromotionBlockedLog) return;
+        nextPromotionBlockedLog = level.getGameTime() + 400;
+        com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=promotion_blocked heart={} hive={} reason={}", worldPosition, economicHiveId(), reason);
+    }
+
     private void metamorphose(ServerLevel level) {
         if (!economicIdentity.isValid()) return;
+        if (economicIdentity.isBound()) {
+            var data = com.carnis.mod.economy.HiveHeartExperiment.checked(level, this);
+            if (data == null) return;
+            long available = data.available(economicHiveId());
+            long cost = com.carnis.mod.economy.HivePromotionJournal.INITIAL_NEXUS_COST;
+            if (available < cost || available - cost < data.reserve(economicHiveId())) { promotionBlocked(level, "insufficient_funds"); return; }
+        }
         Entity guardEntity = level.getEntity(sentinel);
         if (!(guardEntity instanceof HiveSentinelEntity guard) || !guard.isAlive()) return;
         List<BlockPos> satellites = new ArrayList<>();
@@ -573,17 +601,20 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
             // сверху (над плотью нет воздуха), не годятся: сердце выходило
             // «закопанным» внутри массива. Правила те же, что у выбора клеток
             // под органы (pickFlesh): воздух над клеткой и твердое дно под ней.
+            if (economicIdentity.isBound()) {
+                if (!economicHiveId().equals(com.carnis.mod.economy.SeedFleshEconomy.owner(level, p))) continue;
+            } else if (!com.carnis.mod.economy.LegacyHeartSiteFence.allowed(level, p)) continue;
             if (!level.isEmptyBlock(p.above())) continue;
             if (!level.getBlockState(p.below()).isFaceSturdy(level, p.below(), Direction.UP)) continue;
             if (!satellites.isEmpty() && p.distSqr(satellites.get(0)) < 32D * 32D) continue;
             satellites.add(p);
             if (satellites.size() == 2) break;
         }
-        if (satellites.size() < 2) return; // No forced chunk loading or partial budding.
+        if (satellites.size() < 2) { promotionBlocked(level, "insufficient_owned_satellites"); return; }
 
         // 1. План до мутаций: иначе плата может быть отменена половиной действий.
         SpawnSite site = findNexusSpawn(level, worldPosition, satellites);
-        if (site == null) return; // безопасного положения нет — повторим на следующем пульсе
+        if (site == null) { promotionBlocked(level, "no_supported_safe_site"); return; }
 
         BlockPos first = satellites.get(0), second = satellites.get(1);
         if (economicIdentity.isBound()) {
@@ -621,33 +652,10 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
         }
         // 4. Блок сердца снимается ДО спавна (именно он давал замуровку).
         level.removeBlock(worldPosition, false);
-        // 4.5 Нексус обязан стоять на плоти (2026-11-29). Площадки dy>0
-        // выбирались для нулевой расчистки в воздухе над сердцем — Нексус рождался
-        // в пустоте над своим бывшим блоком и левитировал. Теперь: от клетки под
-        // ногами вниз растим колонну плоти (только воздух/заменяемые клетки),
-        // пока не упрёмся в твёрдый блок или лимит 12; клетка бывшего сердца
-        // (если это она) уходит в откат под heartState, остальные — в cleared.
-        {
-            int siteX = net.minecraft.util.Mth.floor(site.x());
-            int siteZ = net.minecraft.util.Mth.floor(site.z());
-            int bottom = net.minecraft.util.Mth.floor(site.y()) - 1;
-            int limit = bottom - 12;
-            for (int y = bottom; y >= limit; y--) {
-                BlockPos p = new BlockPos(siteX, y, siteZ);
-                if (level.isOutsideBuildHeight(p) || !level.hasChunkAt(p)) break;
-                BlockState old = level.getBlockState(p);
-                boolean heartCell = p.equals(worldPosition);
-                if (!old.isAir() && !old.canBeReplaced() && !heartCell) break; // добрались до твёрдого — опора есть
-                if (level.setBlockAndUpdate(p, ModBlocks.LIVING_FLESH.get().defaultBlockState())
-                        && !heartCell) {
-                    cleared.add(new net.minecraft.util.Tuple<>(p, old));
-                }
-            }
-        }
         // 5. Спавн нексуса; при любой неудаче — полный откат мира.
         CerebralNexusEntity nexus = ModEntities.CEREBRAL_NEXUS.get().create(level);
         boolean spawned = false;
-        if (nexus != null) {
+        if (nexus != null && nexusSupported(level, site.x(), site.y(), site.z(), worldPosition)) {
             nexus.moveTo(site.x(), site.y(), site.z(), 0.0F, 0.0F);
             nexus.setPersistenceRequired();
             nexus.setBiomass(biomass - 200);
@@ -683,6 +691,10 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
         CerebralNexusEntity nexus = ModEntities.CEREBRAL_NEXUS.get().create(level);
         if (nexus == null) return;
         UUID hive = economicHiveId();
+        if (!hive.equals(com.carnis.mod.economy.SeedFleshEconomy.owner(level, first))
+                || !hive.equals(com.carnis.mod.economy.SeedFleshEconomy.owner(level, second))) return;
+        var changes = new com.carnis.mod.world.PromotionWorldChanges(level);
+        if (!changes.capture(first) || !changes.capture(second)) return;
         var plan = new com.carnis.mod.economy.HivePromotionJournal.Plan(UUID.randomUUID(), hive,
                 worldPosition.asLong(), economicInstanceId(), first.asLong(), UUID.randomUUID(),
                 second.asLong(), UUID.randomUUID(), nexus.getUUID(),
@@ -697,12 +709,24 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
         com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=promotion_prepare hive={} tx={} parent={} first={} second={} nexus={} cost={} result={} available={} reserve={}",
                 hive, plan.tx(), worldPosition, first, second, plan.nexus(), plan.cost(), result, data.available(hive), data.reserve(hive));
         if (result != com.carnis.mod.economy.HivePromotionJournal.Result.APPLIED) return;
-        var changes = new com.carnis.mod.world.PromotionWorldChanges(level);
         boolean inserted = false, attemptedInsertion = false, rollbackOk = false;
         com.carnis.mod.world.HivePromotionRuntime.enter();
         try {
-            boolean ok = changes.set(first, ModBlocks.PULSING_HEART.get().defaultBlockState())
-                    && changes.set(second, ModBlocks.PULSING_HEART.get().defaultBlockState());
+            if (!changes.unchanged(first) || !changes.unchanged(second)) {
+                // No mutation attempted; do not restore over somebody else's change.
+                var abort = data.abortPromotion(plan.tx(), com.carnis.mod.economy.HivePromotionJournal.Evidence.ORIGINAL_ONLY);
+                if (abort != com.carnis.mod.economy.HivePromotionJournal.Result.APPLIED)
+                    throw new IllegalStateException("promotion preflight abort: " + abort);
+                data.flushDurably();
+                return;
+            }
+            boolean ok = changes.set(first, ModBlocks.PULSING_HEART.get().defaultBlockState());
+            if (ok && !changes.unchanged(second)) {
+                // Callback mutated another owner's state after the first write. Do not overwrite it.
+                com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=promotion_uncertain hive={} tx={} reason=second_changed pending=true", hive, plan.tx());
+                return;
+            }
+            ok = ok && changes.set(second, ModBlocks.PULSING_HEART.get().defaultBlockState());
             PulsingHeartBlockEntity a = level.getBlockEntity(first) instanceof PulsingHeartBlockEntity h ? h : null;
             PulsingHeartBlockEntity b = level.getBlockEntity(second) instanceof PulsingHeartBlockEntity h ? h : null;
             ok = ok && a != null && b != null && a.bindEconomicIdentity(hive, plan.firstInstance())
@@ -713,17 +737,7 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
                         && !changes.set(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState())) { ok = false; break; }
             }
             if (ok) ok = changes.set(worldPosition, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
-            if (ok) {
-                int x = net.minecraft.util.Mth.floor(site.x()), z = net.minecraft.util.Mth.floor(site.z());
-                int bottom = net.minecraft.util.Mth.floor(site.y()) - 1;
-                for (int y = bottom; y >= bottom - 12; y--) {
-                    BlockPos p = new BlockPos(x, y, z);
-                    if (level.isOutsideBuildHeight(p) || !level.hasChunkAt(p)) break;
-                    BlockState old = level.getBlockState(p);
-                    if (!old.isAir() && !old.canBeReplaced()) break;
-                    if (!changes.set(p, ModBlocks.LIVING_FLESH.get().defaultBlockState())) { ok = false; break; }
-                }
-            }
+            if (ok) ok = nexusSupported(level, site.x(), site.y(), site.z(), worldPosition);
             if (ok) {
                 nexus.moveTo(site.x(), site.y(), site.z(), 0.0F, 0.0F);
                 nexus.setPersistenceRequired();

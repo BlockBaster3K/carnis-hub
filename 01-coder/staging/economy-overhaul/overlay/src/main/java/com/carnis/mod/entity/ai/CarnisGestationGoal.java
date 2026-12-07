@@ -3,7 +3,6 @@ package com.carnis.mod.entity.ai;
 import com.carnis.mod.block.entity.PulsingHeartBlockEntity;
 import com.carnis.mod.init.ModBlocks;
 import com.carnis.mod.init.ModSounds;
-import com.carnis.mod.world.SubstratePlacer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -91,7 +90,6 @@ public final class CarnisGestationGoal extends Goal {
                         return;
                     }
                 }
-                SubstratePlacer.placePatch(level, ground);
                 mob.discard();
             }
         }
