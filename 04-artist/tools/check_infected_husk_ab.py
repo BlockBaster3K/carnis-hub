@@ -214,6 +214,27 @@ for variant in 'ab':
             for data in clip['bones'].values():
                 for channel in data.values():
                     assert channel[min(channel,key=float)]==channel[max(channel,key=float)],key
+    if variant=='b':
+      # Шарниры таза должны оставаться на ножных пивотах как в ключах,
+      # так и между ними при линейной интерполяции клипа.
+      spit=anim[f'animation.{name}.spit'];body=spit['bones']['body']
+      assert not ({'leftLeg','rightLeg'} & set(spit['bones'])), 'плевок должен сохранять стойку ног'
+      rotations=body['rotation'];positions=body['position'];keys=sorted(rotations,key=float)
+      assert keys==sorted(positions,key=float) and len(keys)>=2
+      assert max(abs(v[0]) for v in rotations.values())>10, 'наклон при плевке потерян'
+      pivot=gr.np.array(byname['body']['pivot'],dtype=float);worst=0
+      for k1,k2 in zip(keys,keys[1:]):
+        for step in range(11):
+          t=step/10
+          rot=gr.np.array(rotations[k1])*(1-t)+gr.np.array(rotations[k2])*t
+          pos=gr.np.array(positions[k1])*(1-t)+gr.np.array(positions[k2])*t
+          R=gr._gecko_R(rot)
+          for leg in ('leftLeg','rightLeg'):
+            hip=gr.np.array(byname[leg]['pivot'],dtype=float)
+            moved=pivot+R@(hip-pivot)+pos
+            worst=max(worst,float(gr.np.linalg.norm(moved-hip)))
+      assert worst<.01, ('зазор таза во время плевка',worst)
+      print('B spit: максимальное смещение тазовых суставов, включая интерполяцию:',round(worst,5),'ед. модели')
     death=anim[f'animation.{name}.death']
     assert set(death['bones'])=={'death_root'}
     root_anim=death['bones']['death_root']; assert root_anim['rotation'][max(root_anim['rotation'],key=float)] == [0,0,90]

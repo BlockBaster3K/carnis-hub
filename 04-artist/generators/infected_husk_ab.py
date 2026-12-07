@@ -122,7 +122,9 @@ def build_animations(var, bones):
     result={}
     def build(kind,duration,loop,pose):
         tracks={}
-        steps=round(duration*12)
+        # При наклоне с компенсацией таза добавляем ключи: интерполяция
+        # между редкими положениями иначе даёт заметный зазор.
+        steps=round(duration*(96 if kind=='spit' else 12))
         for i in range(steps+1):
             t=duration*i/steps; ts=f'{t:.4f}'; p=pose(t/duration)
             for name, values in p.items():
@@ -162,7 +164,14 @@ def build_animations(var, bones):
         # Вдох, наклон вперёд и выброс облака: сифон не изображает стрельбу из оружия.
         breath=interp(p,[(0,0),(.28,-9),(.52,-14),(.67,23),(.8,9),(1,0)])
         pressure=interp(p,[(0,0),(.3,.10),(.53,.16),(.69,-.10),(.84,-.02),(1,0)])
-        out={'body':{'rotation':[breath,0,0]},'head':{'rotation':[-breath*.5,0,0]},
+        # Пивот body находится у шеи (y=24), а ноги крепятся на уровне таза (y=12).
+        # Компенсируем смещение повёрнутого тела, чтобы точка таза оставалась
+        # на месте; таким образом сохраняем наклон, не разрывая стык с ногами.
+        pivot=gr.np.array(next(b['pivot'] for b in bones if b['name']=='body'),dtype=float)
+        hips=(gr.np.array(next(b['pivot'] for b in bones if b['name']=='leftLeg'),dtype=float)+
+              gr.np.array(next(b['pivot'] for b in bones if b['name']=='rightLeg'),dtype=float))/2
+        compensation=hips-(pivot+gr._gecko_R([breath,0,0]) @ (hips-pivot))
+        out={'body':{'rotation':[breath,0,0],'position':compensation.tolist()},'head':{'rotation':[-breath*.5,0,0]},
              'leftArm':{'rotation':[breath*.55,0,-2]},'rightArm':{'rotation':[breath*.4,0,2]},
              'vent_sac_root':{'scale':[1+pressure*.5,1+pressure*.5,1+pressure]}}
         for j in range(4): out[f'vent_sac_lobe_{j:02}']={'position':[0,0,pressure*2]}
@@ -427,12 +436,12 @@ manifest=[make('a'),make('b')]
 (P/'viewer/models.json').write_text(json.dumps({'models':manifest},indent=2)+'\n')
 # Превью остаётся автономным; общий вьюер взят из проекта и использует собственный кеш-ключ.
 for n in ('three.module.js','OrbitControls.js','entity.js'): shutil.copy2(R/'04-artist/viewer'/n,P/'viewer'/n)
-h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ КАДАВР — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два кадавра · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=husk-r8"')
+h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ КАДАВР — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два кадавра · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=husk-r9"')
 (P/'viewer/index.html').write_text(h)
 js=P/'viewer/entity.js';s=js.read_text().replace('0xff5c39','0x00ffff').replace("'#ff5c39'","'#00ffff'")
 s=s.replace('new THREE.AmbientLight(0x9a8a90, 0.62)', 'new THREE.AmbientLight(0xc7bdc2, 1.05)').replace('new THREE.DirectionalLight(0x7a8aff, 0.42)', 'new THREE.DirectionalLight(0xd2c8cc, 0.85)')
 s=s.replace('o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length ? \'\' : \' (статика)\'}`;', 'o.textContent = (m.name.endsWith(\'_a\') ? \'A — Иссохший крушитель\' : m.name.endsWith(\'_b\') ? \'B — Трупный сифон\' : \'—\') + ` · ${m.cubes} кубов`;')
 s=s.replace('const u0 = uv.getX(idx), v0 = uv.getY(idx);', 'const u0 = fi < 2 ? 1 - uv.getX(idx) : uv.getX(idx), v0 = uv.getY(idx);')
-s=s.replace('${name}.animation.json`','${name}.animation.json?v=husk-r8`')
-s=s.replace('${name}.geo.json`','${name}.geo.json?v=husk-r8`').replace('${name}.png`','${name}.png?v=husk-r8`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=husk-r8`').replace("fetch('./models.json')","fetch('./models.json?v=husk-r8')")
+s=s.replace('${name}.animation.json`','${name}.animation.json?v=husk-r9`')
+s=s.replace('${name}.geo.json`','${name}.geo.json?v=husk-r9`').replace('${name}.png`','${name}.png?v=husk-r9`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=husk-r9`').replace("fetch('./models.json')","fetch('./models.json?v=husk-r9')")
 js.write_text(s)
