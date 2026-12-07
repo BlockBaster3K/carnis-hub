@@ -234,3 +234,6 @@ fi
 "${JAVA:-java}" -cp "$FEEDING_OUT" FeedingGoalBehaviorTest
 python3 "$HERE/tests/check_infected_feeding.py" ${CARNIS_BASE_DIR:+"$CARNIS_BASE_DIR"}
 python3 "$HERE/tests/check_test9_integration.py"
+if [[ -n "${CARNIS_BASE_DIR:-}" ]]; then
+  bash "$HERE/tests/run-engine-test.sh"
+fi

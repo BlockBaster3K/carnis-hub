@@ -8,7 +8,7 @@ j=(p/'economy/HiveSpendJournal.java').read_text()
 t=(p/'world/infection/VeinTierEngine.java').read_text()
 assert 'observePaidHost(level, host, boosted)' in m
 paid=m.split('private static void observePaidHost',1)[1].split('private static void observeHost',1)[0]
-for token in ['Integer.bitCount(faces) != 1', 'TissueBufferEconomy.owner(level, hostPos)', 'VeinGrowthEconomy.owner(level, candidate)', 'onlyFace(', 'paidCoverage(', 'InfestationMappings.conversionTarget', 'HiveNetwork.heartAlive', 'findAnchor(', 'ReinfectBufferEconomy.convert']:
+for token in ['Integer.bitCount(faces) != 1', 'TissueBufferEconomy.owner(level, hostPos)', 'VeinGrowthEconomy.owner(level, candidate)', 'onlyFace(', 'paidCoverage(', 'InfestationMappings.conversionTarget', 'activeHive(', 'findAnchor(', 'ReinfectBufferEconomy.convert']:
     assert token in paid, token
 assert 'TissueBufferEconomy.legacyBufferAllowed(level, hostPos)' in m
 assert 'PaidObservation' not in m and 'waitTicks' not in paid

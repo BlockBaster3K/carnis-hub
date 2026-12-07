@@ -1,0 +1,1 @@
+package net.minecraft.world.level.block; public class Block { public static final int UPDATE_ALL=3; public net.minecraft.world.level.block.state.BlockState defaultBlockState(){var s=new net.minecraft.world.level.block.state.BlockState();s.type=this;return s;} public static int getId(net.minecraft.world.level.block.state.BlockState s){return 0;} }

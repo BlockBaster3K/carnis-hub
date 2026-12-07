@@ -1,0 +1,1 @@
+package com.carnis.mod.world.infection; public class InfectionTickQueue { public static boolean isInfectionSource(net.minecraft.world.level.block.state.BlockState s){return s.is(com.carnis.mod.init.ModBlocks.FLESH_VEINS.get()) || s.is(com.carnis.mod.init.ModBlocks.LIVING_FLESH.get());} }

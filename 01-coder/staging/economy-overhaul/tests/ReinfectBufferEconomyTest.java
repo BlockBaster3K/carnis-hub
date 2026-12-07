@@ -70,7 +70,7 @@ public final class ReinfectBufferEconomyTest {
    check(HiveFocusGame.infect(foreign.level,visitorSeed,visitor,new BlockPos(80,64,0)),"second hive");
    var visitorTissue=new BlockPos(21,64,0);check(SeedFleshEconomy.seed(foreign.level,visitor,visitorTissue,ground(foreign.level,visitorTissue)),"foreign tissue");
    removeSource(foreign);var foreignVein=ModBlocks.FLESH_VEINS.get().defaultBlockState();foreignVein.testFace=Direction.NORTH;
-   check(VeinGrowthEconomy.grow(foreign.level,visitorTissue,foreign.source,Direction.NORTH,foreignVein,()->true),"foreign vein on buffer");
+   check(!VeinGrowthEconomy.grow(foreign.level,visitorTissue,foreign.source,Direction.NORTH,foreignVein,()->true),"foreign vein cannot grow on another hive's buffer");
    check(!ReinfectBufferEconomy.convert(foreign.level,foreign.source,Direction.NORTH,foreign.buffer,ModBlocks.LIVING_FLESH.get().defaultBlockState(),()->true)
        && foreign.data.held(foreign.hive)==0,"different hives cannot convert");
    var fault=fixture(root,"fault",ModBlocks.VEINED_SOIL,Direction.SOUTH);

@@ -60,9 +60,22 @@ public final class VeinGrowthEconomy {
         return !support.isAir() && !HiveBody.isFlesh(support)
                 && (support.isFaceSturdy(level, supportPos, face.getOpposite()) || support.isSolidRender(level, supportPos));
     }
-    private static boolean sameSupport(ServerLevel level, BlockPos target, Direction face, BlockState expected) {
+    private record Support(BlockState state, Object entity, boolean buffer) { }
+    private static Support captureSupport(ServerLevel level, BlockPos target, Direction face, UUID hive) {
+        if (!supported(level, target, face)) return null;
+        BlockPos pos = target.relative(face);
+        BlockState state = level.getBlockState(pos);
+        Object entity = level.getBlockEntity(pos);
+        boolean buffer = TissueBufferEconomy.kind(state) != null;
+        if (buffer && !hive.equals(TissueBufferEconomy.owner(level, pos))) return null;
+        if (!buffer && entity != null) return null;
+        return new Support(state, entity, buffer);
+    }
+    private static boolean sameSupport(ServerLevel level, BlockPos target, Direction face, Support expected, UUID hive, UUID tx) {
         BlockPos support = target.relative(face);
-        return loaded(level, support) && expected.equals(level.getBlockState(support)) && supported(level, target, face);
+        return loaded(level, support) && expected.state().equals(level.getBlockState(support))
+                && level.getBlockEntity(support) == expected.entity() && supported(level, target, face)
+                && (!expected.buffer() || hive.equals(TissueBufferEconomy.ownerForSpend(level, support, tx)));
     }
     private static boolean empty(ServerLevel level, BlockPos pos, HiveEconomyData data) {
         return loaded(level, pos) && level.getBlockState(pos).isAir() && level.getBlockEntity(pos) == null && data.block(pos.asLong()) == null;
@@ -87,37 +100,40 @@ public final class VeinGrowthEconomy {
         if (source == null || target == null || face == null || placed == null || validSite == null
                 || !placed.is(ModBlocks.FLESH_VEINS.get()) || !MultifaceBlock.hasFace(placed, face)) return false;
         Source origin = captureSource(level, source, null); if (origin == null || !supported(level, target, face)) return false;
-        BlockState support = level.getBlockState(target.relative(face));
         UUID hive = origin.hive();
+        Support support = captureSupport(level, target, face, hive);
+        if (support == null) return false;
         UUID tx = UUID.randomUUID();
         if (source.equals(target) || source.equals(target.relative(face))) return false;
         var plan = HiveSpendJournal.Plan.veinWithSource(tx, hive, face, target.asLong(), source.asLong(), origin.instance());
         try {
             var data = HiveEconomyStore.attachExisting(level);
             if (data.isWriteFailed() || data.hasPendingPromotion(hive) || data.hasPendingVeinGrowth(hive)
-                    || !empty(level, target, data) || !sameSupport(level, target, face, support)
+                    || !empty(level, target, data) || !sameSupport(level, target, face, support, hive, null)
                     || !sameSource(level, source, origin, null) || !validSite.getAsBoolean()
                     || !data.mayPrepareSpend(plan)) return false;
             var prepared = data.prepareSpendDurably(plan);
             CarnisMod.LOGGER.info("[CarnisEconomy] event=vein_prepare source={} target={} hive={} tx={} cost={} result={}", source, target, hive, tx, plan.cost(), prepared);
             if (prepared != HiveSpendJournal.Result.APPLIED) return false;
             if (data.isWriteFailed() || data.hasPendingPromotion(hive) || !sameSource(level, source, origin, tx)
-                    || !empty(level, target, data) || !sameSupport(level, target, face, support) || !validSite.getAsBoolean()) {
+                    || !empty(level, target, data) || !sameSupport(level, target, face, support, hive, tx) || !validSite.getAsBoolean()) {
                 settle(data, tx, false); return false;
             }
             // Neighbor callbacks and lineage pulses may run synchronously; no refund beyond here.
             if (!level.setBlockAndUpdate(target, placed)) return uncertain(source, target, hive, tx, "set_failed");
-            if (!intact(level, target, face, null, null) || !sameSupport(level, target, face, support) || !sameSource(level, source, origin, tx)
+            if (!intact(level, target, face, null, null) || !sameSupport(level, target, face, support, hive, tx) || !sameSource(level, source, origin, tx)
                     || data.isWriteFailed() || data.hasPendingPromotion(hive) || data.block(target.asLong()) != null)
                 return uncertain(source, target, hive, tx, "world_changed");
             var vein = (FleshVeinsBlockEntity)level.getBlockEntity(target);
             if (!vein.economicIdentityValid() || vein.economicHiveId() != null || !vein.bindEconomicIdentity(hive, tx))
                 return uncertain(source, target, hive, tx, "identity");
             VeinTierEngine.onChildGrown(level, source, target);
-            if (!intact(level, target, face, hive, tx) || !sameSupport(level, target, face, support) || !sameSource(level, source, origin, tx)
+            if (!intact(level, target, face, hive, tx) || !sameSupport(level, target, face, support, hive, tx) || !sameSource(level, source, origin, tx)
                     || data.isWriteFailed() || data.hasPendingPromotion(hive) || data.block(target.asLong()) != null)
                 return uncertain(source, target, hive, tx, "pulse_changed_world");
-            settle(data, tx, true); return true;
+            settle(data, tx, true);
+            CarnisMod.LOGGER.info("[CarnisEconomy] event=vein_settle source={} target={} support={} hive={} tx={} buffer_support={} world_save_atomic=false", source, target, target.relative(face), hive, tx, support.buffer());
+            return true;
         } catch (IOException | RuntimeException failure) {
             CarnisMod.LOGGER.info("[CarnisEconomy] event=vein_error source={} target={} hive={} tx={} reason={} outcome_unknown=true", source, target, hive, tx, failure.toString());
             return false;

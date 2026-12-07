@@ -8,7 +8,8 @@ vein=(p/'block/entity/FleshVeinsBlockEntity.java').read_text()
 assert econ.index('prepareSpendDurably(plan)') < econ.index('level.setBlockAndUpdate(target, placed)') < econ.index('vein.bindEconomicIdentity(hive, tx)') < econ.index('VeinTierEngine.onChildGrown') < econ.index('settle(data, tx, true)')
 assert 'Plan.veinWithSource(tx, hive, face, target.asLong(), source.asLong(), origin.instance())' in econ
 assert 'sameSource(level, source, origin, tx)' in econ and 'sameSource(level, source, origin, null)' in econ
-assert 'sameSupport(level, target, face, support)' in econ and 'source.entity() == now.entity()' in econ
+assert 'sameSupport(level, target, face, support, hive, tx)' in econ and 'source.entity() == now.entity()' in econ
+assert 'TissueBufferEconomy.ownerForSpend(level, support, tx)' in econ
 assert 'HiveSpendJournal.State.COMMITTED' in econ and 'p.targetPosition().longValue() == pos.asLong()' in econ
 assert 'held=true world_save_atomic=false' in econ and 'setBlockAndUpdate(target, ' in econ and 'removeBlock(target' not in econ
 assert 'economicIdentity.write(tag)' in vein and 'HiveNodeIdentity.readBlock(tag)' in vein

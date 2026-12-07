@@ -31,7 +31,13 @@ public final class SeedBufferEconomyTest {
     check(TissueBufferEconomy.owner(level,copy)==null,"copied receipt rejected");
    }
    check(data.available(hive)==125,"five paid seed buffers");
-   var soil=new BlockPos(3,64,0);var veinPos=new BlockPos(5,65,0);var support=veinPos.below();ground(level,support);
+   var soil=new BlockPos(3,64,0);
+   var ownSupport=new BlockPos(6,64,0); var attached=ownSupport.above();
+   var attachedState=ModBlocks.FLESH_VEINS.get().defaultBlockState();attachedState.testFace=Direction.DOWN;
+   level.testSetHook=()->check(data.claimsSpendPosition(soil.asLong()) && data.claimsSpendPosition(ownSupport.asLong()),"source and support claimed during placement");
+   check(VeinGrowthEconomy.grow(level,soil,attached,Direction.DOWN,attachedState,()->true),"real ledger allows vein attached to same-hive buffer");
+   level.testSetHook=null;check(hive.equals(VeinGrowthEconomy.owner(level,attached)),"buffer-supported vein receipt");
+   var veinPos=new BlockPos(5,65,0);var support=veinPos.below();ground(level,support);
    var veinState=ModBlocks.FLESH_VEINS.get().defaultBlockState();veinState.testFace=Direction.DOWN;
    check(VeinGrowthEconomy.grow(level,soil,veinPos,Direction.DOWN,veinState,()->true),"seed soil can bootstrap a verified vein");
    var vein=(FleshVeinsBlockEntity)level.getBlockEntity(veinPos);veinState.testTier=4;vein.setAbsorptionPending(true);
@@ -43,6 +49,13 @@ public final class SeedBufferEconomyTest {
    level.testSetHook=()->{level.testStates.put(veinPos,new BlockState());level.testBlockEntities.remove(veinPos);};
    check(ReinfectBufferEconomy.convert(level,veinPos,Direction.DOWN,buffer,ModBlocks.LIVING_FLESH.get().defaultBlockState(),()->true),"t4 pays for buffer to flesh");level.testSetHook=null;
    check(hive.equals(SeedFleshEconomy.owner(level,support)),"final flesh owner confirmed");
+   var fragile=new BlockPos(9,65,0);var fragileSupport=fragile.below();
+   check(TissueBufferEconomy.owner(level,fragileSupport).equals(hive),"owned support for replacement test");
+   var fragileState=ModBlocks.FLESH_VEINS.get().defaultBlockState();fragileState.testFace=Direction.DOWN;
+   var oldSupport=(HiveStructureBlockEntity)level.getBlockEntity(fragileSupport);var clonedSupport=new HiveStructureBlockEntity();clonedSupport.loadForTest(oldSupport.saveForTest());
+   level.testSetHook=()->level.testBlockEntities.put(fragileSupport,clonedSupport);
+   check(!VeinGrowthEconomy.grow(level,soil,fragile,Direction.DOWN,fragileState,()->true),"support entity substitution cannot settle even with copied identity");
+   level.testSetHook=null;check(data.hasPendingVeinGrowth(hive) && data.claimsSpendPosition(fragileSupport.asLong()),"uncertain support remains fenced");
    var fail=new BlockPos(25,64,0);var old=ground(level,fail);level.testSetBlockSucceeds=false;
    check(!SeedBufferEconomy.seed(level,mob,fail,old,buffer,()->true),"failed set");level.testSetBlockSucceeds=true;
    check(data.hasPendingSpend(hive,HiveSpendJournal.Action.SEED_BUFFER) && data.claimsSeedPosition(fail.asLong()),"ambiguous set stays fenced");

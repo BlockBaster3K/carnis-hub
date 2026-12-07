@@ -67,11 +67,8 @@ public final class VeinMutationEngine {
             return;
         }
         if (anchor != Anchor.FOUND || shocked(level, pos)) return;
-        // 3.18.3: без живого сердца плоть спит — биомасса копится.
-        if (!HiveNetwork.heartAlive(level)) return;
-        // 2026-11-29: без близкого якоря Улья плоть спит — дальние заражённые
-        // уголки не разносятся дальше, Улей развивает только ближнее кольцо.
-        if (!nearHeart(level, pos)) return;
+        // Confirmed natural foci can bootstrap before maturation; legacy paths still need a heart.
+        if (!activeSource(level, pos)) return;
         // A paid or uncertain vein never spends the old dimension fund.
         if (!com.carnis.mod.economy.VeinGrowthEconomy.legacyVeinAllowed(level, pos)) {
             if (com.carnis.mod.economy.VeinGrowthEconomy.owner(level, pos) != null) {
@@ -99,6 +96,22 @@ public final class VeinMutationEngine {
         spread(level, pos, random);
     }
 
+    /** A proven natural focus can grow before its heart; mature and legacy hives retain heart gates. */
+    private static boolean activeHive(ServerLevel level, BlockPos pos, java.util.UUID hive) {
+        if (hive != null) {
+            try {
+                var data = com.carnis.mod.economy.HiveEconomyStore.attachExisting(level);
+                var focus = data.starterForHive(hive);
+                if (data.isWriteFailed() || data.hasPendingPromotion(hive)) return false;
+                if (focus != null && focus.stage() == com.carnis.mod.economy.HiveStarterJournal.Stage.FOCUS) return true;
+            } catch (java.io.IOException | IllegalStateException failure) { return false; }
+        }
+        return HiveNetwork.heartAlive(level) && nearHeart(level, pos);
+    }
+    private static boolean activeSource(ServerLevel level, BlockPos pos) {
+        return activeHive(level, pos, com.carnis.mod.economy.VeinGrowthEconomy.owner(level, pos));
+    }
+
     /** Есть ли в сфере SPREAD_HEART_RADIUS вокруг точки живой якорь Улья (сердце или засеянное). */
     private static boolean nearHeart(ServerLevel level, BlockPos pos) {
         return HiveNetwork.get(level).anyWithin(HiveNetwork.Kind.HEART, pos, SPREAD_HEART_RADIUS);
@@ -106,9 +119,8 @@ public final class VeinMutationEngine {
 
     /** Seeds veins from living flesh or veined soil under the same hive gates. */
     public static void tickFlesh(ServerLevel level, BlockPos pos, RandomSource random) {
-        // 3.18.3: распространение — только при живом сердце; без него биомасса
-        // накапливается, а не тратится (решение владельца).
-        if (!shocked(level, pos) && HiveNetwork.heartAlive(level) && nearHeart(level, pos)) spread(level, pos, random);
+        // Only a confirmed natural focus may bootstrap before a heart.
+        if (!shocked(level, pos) && activeSource(level, pos)) spread(level, pos, random);
     }
 
     /** All adjacent cells must be loaded; record every visible face, regardless of owner. */
@@ -127,7 +139,7 @@ public final class VeinMutationEngine {
     /** Called after an absorption receipt is committed, and also retried on later vein ticks. */
     public static void observeCreatedBuffer(ServerLevel level, BlockPos hostPos, BlockPos source, boolean paid) {
         if (!loaded(level, hostPos) || !loaded(level, source) || shocked(level, hostPos) || shocked(level, source)
-                || !HiveNetwork.heartAlive(level) || !nearHeart(level, source) || findAnchor(level, source) != Anchor.FOUND) return;
+                || !activeSource(level, source) || findAnchor(level, source) != Anchor.FOUND) return;
         if (paid) observePaidHost(level, hostPos, true); else observeHost(level, hostPos);
     }
 
@@ -147,7 +159,7 @@ public final class VeinMutationEngine {
                     || !com.carnis.mod.economy.ReinfectBufferEconomy.onlyFace(level.getBlockState(candidate), direction.getOpposite())
                     || !hive.equals(com.carnis.mod.economy.VeinGrowthEconomy.owner(level, candidate))
                     || !(level.getBlockEntity(candidate) instanceof com.carnis.mod.block.entity.FleshVeinsBlockEntity)
-                    || shocked(level, candidate) || !nearHeart(level, candidate) || findAnchor(level, candidate) != Anchor.FOUND) continue;
+                    || shocked(level, candidate) || !activeHive(level, candidate, hive) || findAnchor(level, candidate) != Anchor.FOUND) continue;
             source = candidate; toHost = direction.getOpposite(); break;
         }
         if (source == null) return;
@@ -166,7 +178,7 @@ public final class VeinMutationEngine {
                         && (level.isEmptyBlock(above) || above.equals(checkedSource)))
                         && paidCoverage(level, hostPos) == checkedFaces
                         && !shocked(level, hostPos) && !shocked(level, checkedSource)
-                        && HiveNetwork.heartAlive(level) && nearHeart(level, checkedSource)
+                        && activeHive(level, checkedSource, hive)
                         && findAnchor(level, checkedSource) == Anchor.FOUND
                         && MultifaceBlock.hasFace(level.getBlockState(checkedSource), checkedFace))) {
             ModMessages.sendToPlayersInLevel(level);
@@ -214,6 +226,14 @@ public final class VeinMutationEngine {
      */
     private static final float SURFACE_CHANCE = 0.70F;
 
+    private static boolean eligibleVeinSupport(ServerLevel level, BlockPos pos, BlockState state, java.util.UUID hive) {
+        if (eligibleHost(level, pos, state)) return true;
+        if (hive == null || !InfestationMappings.isReinfectableBuffer(state) || shocked(level, pos)) return false;
+        // Reinfection requires exactly one attached vein; avoid creating a permanent
+        // multi-face blockade on already registered buffers, and don't force chunks.
+        return paidCoverage(level, pos) == 0 && hive.equals(com.carnis.mod.economy.TissueBufferEconomy.owner(level, pos));
+    }
+
     private static void spread(ServerLevel level, BlockPos source, RandomSource random) {
         // Ownership comes from a committed physical source, never from nearby hearts.
         BlockState sourceState = level.getBlockState(source);
@@ -222,7 +242,8 @@ public final class VeinMutationEngine {
                 : sourceState.is(ModBlocks.VEINED_SOIL.get()) ? com.carnis.mod.economy.TissueBufferEconomy.legacySoilAllowed(level, source)
                 : com.carnis.mod.economy.SeedFleshEconomy.legacyFleshAllowed(level, source);
         boolean paid = !legacy;
-        if (paid && com.carnis.mod.economy.VeinGrowthEconomy.owner(level, source) == null) return;
+        java.util.UUID sourceHive = paid ? com.carnis.mod.economy.VeinGrowthEconomy.owner(level, source) : null;
+        if (paid && sourceHive == null) return;
         int start = random.nextInt(6);
         java.util.List<BlockPos> surface = new java.util.ArrayList<>(6);
         java.util.List<BlockPos> buried = new java.util.ArrayList<>(6);
@@ -230,7 +251,7 @@ public final class VeinMutationEngine {
             BlockPos hostPos = source.relative(DIRECTIONS[(start + i) % 6]);
             if (!loaded(level, hostPos) || shocked(level, hostPos)) continue;
             BlockState host = level.getBlockState(hostPos);
-            if (!eligibleHost(level, hostPos, host)) continue;
+            if (!eligibleVeinSupport(level, hostPos, host, sourceHive)) continue;
             if (isFullyEnclosed(level, hostPos)) buried.add(hostPos); else surface.add(hostPos);
         }
         // A vein occupies the air cell next to its host. On a flat floor the
@@ -248,7 +269,7 @@ public final class VeinMutationEngine {
                     BlockPos hostPos = support.relative(DIRECTIONS[(start + i) % 6]);
                     if (!seen.add(hostPos) || !loaded(level, hostPos) || shocked(level, hostPos)) continue;
                     BlockState host = level.getBlockState(hostPos);
-                    if (eligibleHost(level, hostPos, host) && !isFullyEnclosed(level, hostPos)) surface.add(hostPos);
+                    if (eligibleVeinSupport(level, hostPos, host, sourceHive) && !isFullyEnclosed(level, hostPos)) surface.add(hostPos);
                 }
             }
         }
@@ -257,17 +278,17 @@ public final class VeinMutationEngine {
         java.util.List<BlockPos> fallback = preferSurface ? buried : surface;
         boolean sourceAnchored = findAnchor(level, source) == Anchor.FOUND;
         boolean growthAllowed = !sourceIsVein || VeinTierEngine.canGrow(level, source);
-        for (BlockPos hostPos : preferred) if (tryHost(level, source, hostPos, random, sourceAnchored, sourceIsVein, growthAllowed, paid)) return;
-        for (BlockPos hostPos : fallback) if (tryHost(level, source, hostPos, random, sourceAnchored, sourceIsVein, growthAllowed, paid)) return;
+        for (BlockPos hostPos : preferred) if (tryHost(level, source, hostPos, random, sourceAnchored, sourceIsVein, growthAllowed, paid, sourceHive)) return;
+        for (BlockPos hostPos : fallback) if (tryHost(level, source, hostPos, random, sourceAnchored, sourceIsVein, growthAllowed, paid, sourceHive)) return;
     }
 
     /** Попытка заразить одного кандидата: сначала жила, затем (для закрытого) прямой захват. */
     private static boolean tryHost(ServerLevel level, BlockPos source, BlockPos hostPos, RandomSource random,
-                                   boolean sourceAnchored, boolean sourceIsVein, boolean growthAllowed, boolean paid) {
+                                   boolean sourceAnchored, boolean sourceIsVein, boolean growthAllowed, boolean paid, java.util.UUID sourceHive) {
         BlockState host = level.getBlockState(hostPos);
-        if (!eligibleHost(level, hostPos, host)) return false;
+        if (!eligibleVeinSupport(level, hostPos, host, sourceHive)) return false;
         if (!paid && !com.carnis.mod.economy.TissueBufferEconomy.legacyMutationAllowed(level, hostPos)) return false;
-        if (tryPlaceVein(level, source, hostPos, host, random, sourceAnchored, sourceIsVein, growthAllowed, paid)) return true;
+        if (tryPlaceVein(level, source, hostPos, host, random, sourceAnchored, sourceIsVein, growthAllowed, paid, sourceHive)) return true;
         // Paid buried-block conversion requires a distinct identity protocol for buffer blocks.
         if (paid) return false;
         // 3.18.3: если ни одна грань не годится для жилы (блок наглухо закрыт
@@ -297,7 +318,9 @@ public final class VeinMutationEngine {
 
     /** Постановка жилы на грань хозяина; true — жила поставлена или утолщена. */
     private static boolean tryPlaceVein(ServerLevel level, BlockPos source, BlockPos hostPos, BlockState host,
-                                        RandomSource random, boolean sourceAnchored, boolean sourceIsVein, boolean growthAllowed, boolean paid) {
+                                        RandomSource random, boolean sourceAnchored, boolean sourceIsVein, boolean growthAllowed, boolean paid, java.util.UUID sourceHive) {
+        boolean bufferSupport = InfestationMappings.isReinfectableBuffer(host);
+        Object supportEntity = level.getBlockEntity(hostPos);
         int first = random.nextInt(6);
         for (int j = 0; j < 6; j++) {
             Direction face = DIRECTIONS[(first + j) % 6];
@@ -326,7 +349,8 @@ public final class VeinMutationEngine {
                 if (com.carnis.mod.economy.VeinGrowthEconomy.grow(level, source, outside, attachedFace, result,
                         () -> loaded(level, hostPos) && loaded(level, outside) && !shocked(level, source)
                                 && !shocked(level, hostPos) && !shocked(level, outside)
-                                && host.equals(level.getBlockState(hostPos)) && eligibleHost(level, hostPos, host)
+                                && host.equals(level.getBlockState(hostPos)) && level.getBlockEntity(hostPos) == supportEntity
+                                && (bufferSupport ? paidCoverage(level, hostPos) == 0 : eligibleHost(level, hostPos, host))
                                 && (findAnchor(level, source) == Anchor.FOUND || findAnchor(level, outside) == Anchor.FOUND)
                                 && (!sourceIsVein || VeinTierEngine.canGrow(level, source)) && result.canSurvive(level, outside))) {
                     level.playSound(null, outside, ModSounds.HIVE_SPREAD.get(), SoundSource.BLOCKS, 0.65F, 1.0F);

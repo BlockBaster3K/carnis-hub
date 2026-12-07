@@ -111,9 +111,10 @@ public final class VeinTierEngine {
             BlockState state = level.getBlockState(current.pos());
             if (!FleshVeinsBlock.isVein(state)) break;
             int tier = FleshVeinsBlock.tierOf(state);
-            if (tier < FleshVeinsBlock.MAX_TIER)
+            if (tier < FleshVeinsBlock.MAX_TIER) {
                 level.setBlock(current.pos(), state.setValue(FleshVeinsBlock.TIER, tier + 1), Block.UPDATE_ALL);
-            else full.add(current);
+                if (tier + 1 == FleshVeinsBlock.MAX_TIER) full.add(current);
+            } else full.add(current);
             current = next;
         }
         for (Link link : full) {
