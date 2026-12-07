@@ -39,14 +39,26 @@ for v in 'ab':
    for j in range(h):
     for i in range(w):
      top=tex.getpixel((x+i,y+j));under=tex.getpixel((bx+i,by+j))
-     source=srcim.getpixel((min(63,int(sx+(1-(i+.5)/w if flip else (i+.5)/w)*sw)),min(63,int(sy+(j+.5)/h*sh))))
+     u=(i+.5)/w;vv=(j+.5)/h;fu=1-u if flip else u
+     # У кончика крыла снизу используется силуэт верхней грани,
+     # развёрнутый в мировом Z; в остальных местах — исходная альфа.
+     ax,ay,aw,ah=src['up'] if f=='down' and n.endswith('wing_tip') else (sx,sy,sw,sh)
+     av=1-vv if f=='down' and n.endswith('wing_tip') else vv
+     source=srcim.getpixel((min(63,int(ax+fu*aw)),min(63,int(ay+av*ah))))
+     assert bool(under[3])==bool(source[3]),(v,n,f,i,j,'incorrect silhouette')
      if not source[3]:
-      assert not under[3] and not top[3],(v,n,f,i,j,'lost transparency');holes+=1
+      assert not top[3],(v,n,f,i,j,'lost transparency');holes+=1
      if top[3]:assert masks[f][j,i] and top==under,(v,n,f,'overlay mismatch')
      if masks[f][j,i] and not top[3]:inset+=1
   eroded=erode_faces(masks)
   for f in faces:
    x,y=skin['uv'][f]['uv'];w,h=skin['uv'][f]['uv_size'];assert np.array_equal(np.asarray(tex.getchannel('A').crop((x,y,x+w,y+h)))>0,eroded[f]),(v,n,f)
+ # Одна и та же физическая мембрана видна сверху и снизу.
+ for side in ('left','right'):
+  c=bn[side+'_wing_tip']['cubes'][0];m=[]
+  for f in ('up','down'):
+   uv=c['uv'][f];x,y=uv['uv'];w,h=uv['uv_size'];m.append(np.asarray(tex.getchannel('A').crop((x,y,x+w,y+h)))>0)
+  assert np.array_equal(m[0],m[1][::-1,:]),(v,side,'wing silhouette mismatch')
  assert inset>100 and holes>50,(v,inset,holes)
  mask=glow.getchannel('A');assert {q[:3] for q in glow.getdata() if q[3]}=={(0,255,255)}
  organ=bn['grip_nerve' if v=='a' else 'wing_bulb_lobe']['cubes'][0]['uv']['up'];x,y=organ['uv'];w,h=organ['uv_size'];assert mask.crop((x,y,x+w,y+h)).getbbox()

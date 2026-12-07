@@ -183,7 +183,17 @@ def make(var):
      u=(ix+.5)/w;v=(iy+.5)/h
      if mat in ('base','decal'):
       sig=infection(n,f,u,v,var);sx,sy,sw,sh=srcs[n][f];flip=(n.startswith('right_wing')) != (f in ('east','west') and n!='head')
-      base=vanilla.getpixel((min(63,int(sx+(1-u if flip else u)*sw)),min(63,int(sy+v*sh))))
+      # На нижней грани геометрическое направление Z противоположно верхней.
+      # Для перепонок сохраняем рваный ванильный силуэт, но согласуем обе
+      # стороны: иначе видимый лоскут сверху исчезает при взгляде снизу.
+      fu=1-u if flip else u
+      vv=1-v if f=='down' and n.endswith('wing_tip') else v
+      base=vanilla.getpixel((min(63,int(sx+fu*sw)),min(63,int(sy+vv*sh))))
+      if f=='down' and n.endswith('wing_tip'):
+       ux,uy,uw,uh=srcs[n]['up']
+       upper=vanilla.getpixel((min(63,int(ux+fu*uw)),min(63,int(uy+(1-v)*uh))))
+       if not upper[3]:continue
+       if not base[3]:base=upper
       if not base[3] or (mat=='decal' and sig<.48):continue
       seed=sum((j+1)*ord(ch) for j,ch in enumerate(n))*.013
       rgb=tissue(u,v,seed) if sig>=.48 else tuple(round(base[k]*(1-min(1,sig/.48))+tissue(u,v,seed)[k]*min(1,sig/.48)) for k in range(3))
@@ -241,13 +251,14 @@ def make(var):
 
 manifest=[make('a'),make('b')];(P/'viewer/models.json').write_text(json.dumps({'models':manifest},indent=2)+'\n')
 for n in ('three.module.js','OrbitControls.js','entity.js'):shutil.copy2(R/'04-artist/viewer'/n,P/'viewer'/n)
-h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ ФАНТОМ — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Две вариации · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=phantom-r1"')
+h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ ФАНТОМ — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Две вариации · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=phantom-r3"')
 h=h.replace('В самих ассетах\n    угасание геометрическое (scale светящихся костей), поэтому по умолчанию выключено.','Только опция песочницы; в ассетах угасание не задано.').replace('    · <a href="./index.html">Нексус (старая витрина)</a>','')
 (P/'viewer/index.html').write_text(h)
 js=P/'viewer/entity.js';s=js.read_text().replace('0xff5c39','0x00ffff').replace("'#ff5c39'","'#00ffff'")
 s=s.replace('new THREE.AmbientLight(0x9a8a90, 0.62)', 'new THREE.AmbientLight(0xc7bdc2, 1.05)').replace('new THREE.DirectionalLight(0x7a8aff, 0.42)', 'new THREE.DirectionalLight(0xd2c8cc, 0.85)')
 s=s.replace('o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length ? \'\' : \' (статика)\'}`;', 'o.textContent = (m.name.endsWith(\'_a\') ? \'A — Пикирующий потрошитель\' : \'B — Споровый бомбардировщик\') + ` · ${m.cubes} кубов`;')
+s=s.replace('controls.maxPolarAngle = Math.PI * 0.55;', 'controls.maxPolarAngle = Math.PI * 0.98;')
 s=s.replace('const span = Math.max(modelH, 16);', 'const span = Math.max(modelH, 52);')
 s=s.replace('const u0 = uv.getX(idx), v0 = uv.getY(idx);','const u0 = fi < 2 ? 1 - uv.getX(idx) : uv.getX(idx), v0 = uv.getY(idx);').replace('сетка 20 fps','ключи 24/с')
-s=s.replace('${name}.animation.json`','${name}.animation.json?v=phantom-r1`').replace('${name}.geo.json`','${name}.geo.json?v=phantom-r1`').replace('${name}.png`','${name}.png?v=phantom-r1`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=phantom-r1`').replace("fetch('./models.json')","fetch('./models.json?v=phantom-r1')")
+s=s.replace('${name}.animation.json`','${name}.animation.json?v=phantom-r3`').replace('${name}.geo.json`','${name}.geo.json?v=phantom-r3`').replace('${name}.png`','${name}.png?v=phantom-r3`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=phantom-r3`').replace("fetch('./models.json')","fetch('./models.json?v=phantom-r3')")
 js.write_text(s)
