@@ -47,10 +47,16 @@ for var in 'ab':
  nose=bn['villager_nose'];assert nose['parent']=='head' and nose['cubes'][0]['origin']==[-1,23,-6] and nose['cubes'][0]['size']==[2,4,2]
  for uv in nose['cubes'][0]['uv'].values():
   x,y=uv['uv'];w,h=uv['uv_size'];assert tex.getchannel('A').crop((x,y,x+w,y+h)).getextrema()==(255,255)
- assert bn['villager_robe']['parent']=='body' and bn['villager_robe']['cubes'][0]['size']==[8,20,6]
- robe=bn['villager_robe']['cubes'][0]
+ assert 'villager_robe' not in bn
+ robe=bn['villager_robe_top'];assert robe['parent']=='body' and robe['cubes'][0]['size']==[8,12,6]
  for f in ('north','south','east','west'):
-  x,y=robe['uv'][f]['uv'];w,h=robe['uv'][f]['uv_size'];assert tex.getchannel('A').crop((x,y,x+w,y+h)).getbbox(),(var,f,'missing clothing')
+  x,y=robe['cubes'][0]['uv'][f]['uv'];w,h=robe['cubes'][0]['uv'][f]['uv_size'];assert tex.getchannel('A').crop((x,y,x+w,y+h)).getbbox(),(var,f,'missing torso clothing')
+ for side,ox in [('right',-4),('left',0)]:
+  leg=bn[side+'Leg'];part=bn['villager_robe_'+side];c=part['cubes'][0]
+  assert part['parent']==leg['name'] and part['pivot']==leg['pivot']
+  assert c['origin']==[ox,4,-2] and c['size']==[4,8,4] and c['inflate']==.16
+  for f in ('north','south'):
+   x,y=c['uv'][f]['uv'];w,h=c['uv'][f]['uv_size'];assert tex.getchannel('A').crop((x,y,x+w,y+h)).getbbox(),(var,side,f,'missing leg cloth')
  if var=='b':
   assert 'collector_node' not in bn and 'collector_nerve' not in bn
   lobe=bn['collector_lobe_1']['cubes'][0];uv=lobe['uv']['north'];x,y=uv['uv'];w,h=uv['uv_size']
@@ -86,6 +92,8 @@ for var in 'ab':
    for leg in ('rightLeg','leftLeg'):
     pivot=np.array([*bn[leg]['pivot'],1.0]);a=world['body']@pivot;b=world[leg]@pivot
     worst=max(worst,float(np.linalg.norm(a[:3]-b[:3])))
+    cloth='villager_robe_'+('right' if leg=='rightLeg' else 'left')
+    assert np.allclose(world[cloth],world[leg],atol=1e-10),(var,key,t,cloth,'cloth does not follow leg')
  assert worst<1e-5,(var,worst)
  death=anim[f'animation.{name}.death'];root=death['bones']['death_root'];assert set(death['bones'])=={'death_root'}
  assert list(root['rotation'].values())[-1]==[0,0,90]
@@ -99,4 +107,4 @@ for var in 'ab':
   R=gr._gecko_R(rotation);pos=np.array(root['position'][t]);pivot=np.array([0,16,0]);low=min((R@(pt-pivot)+pivot+pos)[1] for pt in points)
   assert abs(low)<.01,(var,t,low)
  print(name,'UV overlaps 0; inset',insets,'max hip gap',worst,'clips',len(anim))
-print('Vanilla nose, robe, limb geometry and B surface-bound cyan OK')
+print('Nose, individually leg-bound robe segments, UV and B surface-bound cyan OK')

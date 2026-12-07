@@ -2,8 +2,8 @@
   "models": [
     {
       "name": "infected_zombie_villager_a",
-      "cubes": 27,
-      "bones": 20,
+      "cubes": 29,
+      "bones": 22,
       "atlas": [
         256,
         256
@@ -66,8 +66,8 @@
     },
     {
       "name": "infected_zombie_villager_b",
-      "cubes": 22,
-      "bones": 15,
+      "cubes": 24,
+      "bones": 17,
       "atlas": [
         256,
         256

@@ -176,10 +176,25 @@ def make(var):
  nose={'name':'villager_nose','parent':'head','pivot':[0,24,0],
        'cubes':[{'origin':[-1,23,-6],'size':[2,4,2]}]}
  bones.append(nose); parts.append((nose['cubes'][0],'nose',gr._cube_uv({'uv':[24,0]},[2,4,2]),'villager_nose'))
- # Ванильный длинный халат 8×20×6, отдельно от движущихся ног.
- robe={'name':'villager_robe','parent':'body','pivot':[0,24,0],
-       'cubes':[{'origin':[-4,4,-3],'size':[8,20,6],'inflate':.05}]}
- bones.append(robe);parts.append((robe['cubes'][0],'robe',gr._cube_uv({'uv':[0,38]},[8,20,6]),'body'))
+ # Халат разделён по уровню таза: верх к корпусу, две нижние полы
+ # к соответствующим ногам; острова UV — фрагменты единого ванильного халата.
+ full=gr._cube_uv({'uv':[0,38]},[8,20,6])
+ top={f:(x,y,w,12 if f in ('north','south','east','west') else h) for f,(x,y,w,h) in full.items()}
+ robe={'name':'villager_robe_top','parent':'body','pivot':[0,24,0],
+       'cubes':[{'origin':[-4,12,-3],'size':[8,12,6],'inflate':.05}]}
+ bones.append(robe);parts.append((robe['cubes'][0],'robe_top',top,'robe_top'))
+ for side,ox,pivot in [('right',-4,[-2,12,0]),('left',0,[2,12,0])]:
+    uv={}
+    for f,(x,y,w,h) in full.items():
+      if f in ('north','south'):
+        # north и south имеют противоположное направление горизонтального UV.
+        offset=(4 if (side=='right') == (f=='north') else 0)
+        uv[f]=(x+offset,y+12,4,8)
+      elif f in ('east','west'): uv[f]=(x,y+12,w,8)
+      else: uv[f]=(x,y,4,h)
+    robe={'name':'villager_robe_'+side,'parent':side+'Leg','pivot':pivot,
+          'cubes':[{'origin':[ox,4,-2],'size':[4,8,4],'inflate':.16}]}
+    bones.append(robe);parts.append((robe['cubes'][0],'robe_'+side,uv,'robe_'+side))
  # Органический объём добавляется только на уже заражённых участках.
  if var=='a':
     # Глоточный резонатор расположен на воротнике, а не на лице.
@@ -239,9 +254,18 @@ def make(var):
       x0,y0,w,h=packed[(i,f)];mapping[f]={'uv':[x0,y0],'uv_size':[w,h]}
       for iy in range(h):
        for ix in range(w):
-        u=(ix+.5)/w;v=(iy+.5)/h; mask=(signal(part,u,v*20/12 if mat=='robe' and f in ('north','south','east','west') else v,f,var) if mat in ('base','clothing','robe','decal') else 0)
+        u=(ix+.5)/w;v=(iy+.5)/h
+        if mat in ('robe_top','robe_right','robe_left'):
+          U=u;V=v
+          if mat!='robe_top' and f in ('north','south'):
+            U=.5*u+(.5 if (mat=='robe_right') == (f=='north') else 0)
+          if mat!='robe_top' and f in ('north','south','east','west'): V=1+v*8/12
+          mask=signal('body',U,V,f,var)
+        else: mask=signal(part,u,v,f,var) if mat in ('base','clothing','decal') else 0
         point=surface_point(f,u,v)
-        if mat in ('clothing','robe','nose'):
+        if mat in ('clothing','robe_top','robe_right','robe_left','nose'):
+          if mat in ('robe_right','robe_left') and (f in ('up','down') or (mat=='robe_right' and f=='east') or (mat=='robe_left' and f=='west')): continue
+          if mat=='robe_top' and f=='down': continue
           su,sv,sw,sh=src[f]; mirror=part in ('leftArm','leftLeg')
           flip=mirror != (f in ('east','west') and part not in ('head','villager_nose'))
           image=vanilla if mat=='nose' else garment
@@ -359,7 +383,7 @@ def make(var):
       if part_name in ('rightArm','leftArm'):
        cx,cy=b['cubes'][2]['uv'][f]['uv'];tex.putpixel((cx+i,cy+j),(0,0,0,0))
       if part_name=='body' and f in ('north','south','east','west'):
-       uv=next(b for b in bones if b['name']=='villager_robe')['cubes'][0]['uv'][f]
+       uv=next(b for b in bones if b['name']=='villager_robe_top')['cubes'][0]['uv'][f]
        cx,cy=uv['uv'];tex.putpixel((cx+i,cy+j),(0,0,0,0))
   eroded=erode_faces(masks)
   for f in faces:
@@ -417,7 +441,7 @@ manifest=[make('a'),make('b')]
 (P/'viewer/models.json').write_text(json.dumps({'models':manifest},indent=2)+'\n')
 # Превью остаётся автономным; общий вьюер взят из проекта и использует собственный кеш-ключ.
 for n in ('three.module.js','OrbitControls.js','entity.js'): shutil.copy2(R/'04-artist/viewer'/n,P/'viewer'/n)
-h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ ЗОМБИ-ЖИТЕЛЬ — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два зомби-жителя · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=villager-r3"')
+h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ ЗОМБИ-ЖИТЕЛЬ — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два зомби-жителя · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=villager-r4"')
 h=h.replace('В самих ассетах\n    угасание геометрическое (scale светящихся костей), поэтому по умолчанию выключено.', 'Это опция песочницы; автоматическое угасание в ассетах не задано.')
 h=h.replace('    · <a href="./index.html">Нексус (старая витрина)</a>', '')
 (P/'viewer/index.html').write_text(h)
@@ -425,7 +449,7 @@ js=P/'viewer/entity.js';s=js.read_text().replace('0xff5c39','0x00ffff').replace(
 s=s.replace('new THREE.AmbientLight(0x9a8a90, 0.62)', 'new THREE.AmbientLight(0xc7bdc2, 1.05)').replace('new THREE.DirectionalLight(0x7a8aff, 0.42)', 'new THREE.DirectionalLight(0xd2c8cc, 0.85)')
 s=s.replace('o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length ? \'\' : \' (статика)\'}`;', 'o.textContent = (m.name.endsWith(\'_a\') ? \'A — Искажённая сирена\' : m.name.endsWith(\'_b\') ? \'B — Трофический коллектор\' : \'—\') + ` · ${m.cubes} кубов`;')
 s=s.replace('const u0 = uv.getX(idx), v0 = uv.getY(idx);', 'const u0 = fi < 2 ? 1 - uv.getX(idx) : uv.getX(idx), v0 = uv.getY(idx);')
-s=s.replace('${name}.animation.json`','${name}.animation.json?v=villager-r3`')
-s=s.replace('${name}.geo.json`','${name}.geo.json?v=villager-r3`').replace('${name}.png`','${name}.png?v=villager-r3`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=villager-r3`').replace("fetch('./models.json')","fetch('./models.json?v=villager-r3')")
+s=s.replace('${name}.animation.json`','${name}.animation.json?v=villager-r4`')
+s=s.replace('${name}.geo.json`','${name}.geo.json?v=villager-r4`').replace('${name}.png`','${name}.png?v=villager-r4`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=villager-r4`').replace("fetch('./models.json')","fetch('./models.json?v=villager-r4')")
 s=s.replace('сетка 20 fps','ключи 24/с')
 js.write_text(s)
