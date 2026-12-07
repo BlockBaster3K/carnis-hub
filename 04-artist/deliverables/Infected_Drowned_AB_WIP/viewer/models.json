@@ -1,0 +1,157 @@
+{
+  "models": [
+    {
+      "name": "infected_drowned_a",
+      "cubes": 28,
+      "bones": 17,
+      "atlas": [
+        256,
+        256
+      ],
+      "size": [
+        1.3,
+        2.15,
+        1.1
+      ],
+      "center": [
+        0,
+        16,
+        0
+      ],
+      "box_uv": false,
+      "glow": true,
+      "glow_color": "#00FFFF",
+      "glow_px": 42,
+      "glow_colors": [
+        "#00FFFF"
+      ],
+      "clips": [
+        {
+          "key": "animation.infected_drowned_a.idle",
+          "name": "idle",
+          "length": 2.0,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_drowned_a.walk",
+          "name": "walk",
+          "length": 1.0,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_drowned_a.swim",
+          "name": "swim",
+          "length": 1.2,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_drowned_a.harpoon",
+          "name": "harpoon",
+          "length": 1.0,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_drowned_a.hurt",
+          "name": "hurt",
+          "length": 0.5,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_drowned_a.death",
+          "name": "death",
+          "length": 0.75,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "name": "infected_drowned_b",
+      "cubes": 26,
+      "bones": 15,
+      "atlas": [
+        256,
+        256
+      ],
+      "size": [
+        1.3,
+        2.15,
+        1.1
+      ],
+      "center": [
+        0,
+        16,
+        0
+      ],
+      "box_uv": false,
+      "glow": true,
+      "glow_color": "#00FFFF",
+      "glow_px": 23,
+      "glow_colors": [
+        "#00FFFF"
+      ],
+      "clips": [
+        {
+          "key": "animation.infected_drowned_b.idle",
+          "name": "idle",
+          "length": 2.0,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_drowned_b.walk",
+          "name": "walk",
+          "length": 1.0,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_drowned_b.swim",
+          "name": "swim",
+          "length": 1.2,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_drowned_b.detonate",
+          "name": "detonate",
+          "length": 1.0,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_drowned_b.hurt",
+          "name": "hurt",
+          "length": 0.5,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_drowned_b.death",
+          "name": "death",
+          "length": 0.75,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "name": "drowned_sinew_harpoon",
+      "cubes": 8,
+      "bones": 9,
+      "atlas": [
+        128,
+        128
+      ],
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "center": [
+        0,
+        8,
+        0
+      ],
+      "box_uv": false,
+      "glow": false,
+      "glow_color": "#00FFFF",
+      "glow_px": 0,
+      "glow_colors": [],
+      "clips": []
+    }
+  ]
+}
