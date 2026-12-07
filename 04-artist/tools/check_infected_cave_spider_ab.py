@@ -53,6 +53,15 @@ for v in 'ab':
   if n in legs:
    f=skin['uv']['north'];x,y=f['uv'];w,h=f['uv_size'];patterns.append(tex.crop((x,y,x+w,y+h)).tobytes())
  assert inset>100 and len(set(patterns))==8,(v,inset,len(set(patterns)))
+ if v=='b':
+  # Брюшко B: задняя грань должна иметь плоть и эродированное 2D-наслоение,
+  # а не только выступающий объём. Проверка цвета с основой выполняется выше.
+  skin=bn['body1']['cubes'][1];uv=skin['uv']['south'];x,y=uv['uv'];w,h=uv['uv_size']
+  underlying=np.asarray(debug.crop((x,y,x+w,y+h)))>0
+  raised=np.asarray(tex.getchannel('A').crop((x,y,x+w,y+h)))>0
+  assert underlying.sum()>w*h*.30 and raised.sum()>w*h*.20
+  assert np.any(underlying & ~raised), 'задняя грань без отступа слоя'
+
  organ=bn['nerve_lobe_a' if v=='a' else 'acid_lobe_a']['cubes'][0]['uv']['up'];x,y=organ['uv'];w,h=organ['uv_size'];mask=glow.getchannel('A');assert mask.crop((x,y,x+w,y+h)).getbbox()
  for Y in range(256):
   for X in range(256):

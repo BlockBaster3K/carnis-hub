@@ -22,7 +22,7 @@ def infection(part,f,u,v,var):
  elif part=='body0':
   cx,cy,cz,rx,ry,rz=((.1,.86,.66,.42,.37,.48) if var=='a' else (.87,.75,.68,.40,.40,.48))
  elif part=='body1':
-  cx,cy,cz,rx,ry,rz=((.25,1,.48,.42,.33,.43) if var=='a' else (.76,.85,.60,.46,.43,.48))
+  cx,cy,cz,rx,ry,rz=((.25,1,.48,.42,.33,.43) if var=='a' else (.70,.72,.83,.55,.65,.62))
  else:
   # Восемь разных рисунков — продольные раны, а не повтор на всех ногах.
   side,index=part.split('_');index=int(index);flip=side=='left'
@@ -272,7 +272,7 @@ def make(var):
 
 manifest=[make('a'),make('b')];(P/'viewer/models.json').write_text(json.dumps({'models':manifest},indent=2)+'\n')
 for n in ('three.module.js','OrbitControls.js','entity.js'):shutil.copy2(R/'04-artist/viewer'/n,P/'viewer'/n)
-h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ ПЕЩЕРНЫЙ ПАУК — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Две вариации · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=cave-r3"')
+h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ ПЕЩЕРНЫЙ ПАУК — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Две вариации · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=cave-r4"')
 h=h.replace('В самих ассетах\n    угасание геометрическое (scale светящихся костей), поэтому по умолчанию выключено.','Только опция песочницы; в ассетах угасание не задано.').replace('    · <a href="./index.html">Нексус (старая витрина)</a>','')
 (P/'viewer/index.html').write_text(h)
 js=P/'viewer/entity.js';s=js.read_text().replace('0xff5c39','0x00ffff').replace("'#ff5c39'","'#00ffff'")
@@ -280,5 +280,5 @@ s=s.replace('new THREE.AmbientLight(0x9a8a90, 0.62)', 'new THREE.AmbientLight(0x
 s=s.replace('o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length ? \'\' : \' (статика)\'}`;', 'o.textContent = (m.name.endsWith(\'_a\') ? \'A — Нейро-парализатор\' : \'B — Кислотный ловчий\') + ` · ${m.cubes} кубов`;')
 s=s.replace('const span = Math.max(modelH, 16);', 'const span = Math.max(modelH, 36);')
 s=s.replace('const u0 = uv.getX(idx), v0 = uv.getY(idx);','const u0 = fi < 2 ? 1 - uv.getX(idx) : uv.getX(idx), v0 = uv.getY(idx);').replace('сетка 20 fps','ключи 24/с')
-s=s.replace('${name}.animation.json`','${name}.animation.json?v=cave-r3`').replace('${name}.geo.json`','${name}.geo.json?v=cave-r3`').replace('${name}.png`','${name}.png?v=cave-r3`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=cave-r3`').replace("fetch('./models.json')","fetch('./models.json?v=cave-r3')")
+s=s.replace('${name}.animation.json`','${name}.animation.json?v=cave-r4`').replace('${name}.geo.json`','${name}.geo.json?v=cave-r4`').replace('${name}.png`','${name}.png?v=cave-r4`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=cave-r4`').replace("fetch('./models.json')","fetch('./models.json?v=cave-r4')")
 js.write_text(s)
