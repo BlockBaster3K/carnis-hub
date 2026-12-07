@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CARNIS 3D Viewer — витрина существ</title>
+<style>
+  :root { --accent:#00ffff; --bg:#14121a; --panel:#1e1a24; --txt:#e8dcd8; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--txt);
+    font-family:"DejaVu Sans",ui-monospace,Consolas,monospace; overflow:hidden; }
+  #app { position:fixed; inset:0; }
+  canvas { display:block; }
+  #hud { position:fixed; top:14px; left:14px; z-index:10; width:326px; max-height:calc(100vh - 28px);
+    overflow-y:auto; background:rgba(30,26,36,.88); border:1px solid #3a2f3a; border-radius:10px;
+    padding:13px 15px; backdrop-filter:blur(6px); }
+  #hud::-webkit-scrollbar { width:7px; } #hud::-webkit-scrollbar-thumb { background:#4a3f4a; border-radius:4px; }
+  #hud h1 { margin:0 0 2px; font-size:15px; letter-spacing:.5px; color:var(--accent); }
+  #hud .sub { font-size:11px; color:#a89aa0; margin-bottom:8px; line-height:1.55; }
+  select { width:100%; background:#2a2430; color:var(--txt); border:1px solid #4a3f4a;
+    border-radius:6px; padding:7px 8px; font-size:12px; font-family:inherit; cursor:pointer; }
+  select:focus { outline:none; border-color:var(--accent); }
+  .row { display:flex; flex-wrap:wrap; gap:5px; margin-top:7px; }
+  button { background:#2a2430; color:var(--txt); border:1px solid #4a3f4a; border-radius:6px;
+    padding:6px 9px; font-size:11.5px; cursor:pointer; font-family:inherit; transition:.15s; }
+  button:hover { border-color:var(--accent); color:#fff; }
+  button.active { background:var(--accent); color:#1a0f0c; border-color:var(--accent); font-weight:bold; }
+  button.wide { flex:1; }
+  .lbl { font-size:9.5px; text-transform:uppercase; letter-spacing:1px; color:#8a7a80; margin-top:11px; }
+  .meta { font-size:10.5px; color:#9a8a90; line-height:1.65; margin-top:7px;
+    border-top:1px solid #332b33; padding-top:7px; }
+  .meta b { color:#c8b8b8; font-weight:normal; }
+  .meta .ok { color:#7ce0a0; } .meta .warn { color:#ffc46b; }
+  input[type=range] { width:100%; margin:6px 0 0; accent-color:var(--accent); cursor:pointer; }
+  .chk { display:flex; align-items:center; gap:7px; font-size:11px; color:#b8a8a8; margin-top:8px; cursor:pointer; }
+  .chk input { accent-color:var(--accent); cursor:pointer; }
+  .note { font-size:9.5px; color:#7a6a70; line-height:1.5; margin-top:4px; }
+  #status { position:fixed; bottom:13px; left:14px; z-index:10; font-size:11px; color:#a89aa0;
+    background:rgba(30,26,36,.8); padding:7px 11px; border-radius:6px; }
+  #status b { color:var(--accent); }
+  #hint { position:fixed; bottom:13px; right:14px; z-index:10; font-size:10.5px; color:#7a6a70; text-align:right; line-height:1.6; }
+  #loading { position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+    background:var(--bg); z-index:50; color:var(--accent); font-size:13px; letter-spacing:2px; text-align:center; padding:20px; }
+  a { color:var(--accent); }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./three.module.js" } }
+</script>
+</head>
+<body>
+<div id="loading">ЗАГРУЗКА ВИТРИНЫ…</div>
+<div id="app"></div>
+<div id="hud">
+  <h1>ЗАРАЖЁННЫЙ ФАНТОМ — A / B</h1>
+  <div class="sub">Две вариации · анимированный просмотр<br>повороты по конвенции GeckoLib 4.4.4</div>
+  <select id="model-select"></select>
+  <div class="meta" id="meta"></div>
+
+  <div class="lbl">Анимация</div>
+  <div class="row" id="clips"></div>
+  <div class="row">
+    <button id="btn-play" class="wide active">пауза</button>
+    <button id="btn-restart" class="wide">сначала</button>
+  </div>
+  <input type="range" id="timeline" min="0" max="1000" value="0">
+  <div class="lbl">Скорость: <span id="speed-val">1.0×</span></div>
+  <input type="range" id="speed" min="10" max="200" value="100">
+
+  <div class="lbl">Отображение</div>
+  <div class="row">
+    <button id="btn-glow" class="active">свечение</button>
+    <button id="btn-rotate" class="active">автовращение</button>
+    <button id="btn-wire">каркас</button>
+    <button id="btn-grid" class="active">пол</button>
+  </div>
+  <div class="lbl">Яркость свечения: <span id="glow-val">1.6</span></div>
+  <input type="range" id="glow-int" min="0" max="40" value="16">
+  <label class="chk"><input type="checkbox" id="chk-fade"> затухание эмиссива в death</label>
+  <div class="note">Симуляция uniform-а OptionalGlowLayer Интегратора. Только опция песочницы; в ассетах угасание не задано.</div>
+
+  <div class="lbl">Ракурс</div>
+  <div class="row">
+    <button data-view="front">спереди</button>
+    <button data-view="back">сзади</button>
+    <button data-view="left">сбоку</button>
+    <button data-view="hero" class="active">¾</button>
+    <button id="btn-reset">сброс</button>
+  </div>
+  <div class="note" style="margin-top:11px">Дашборд-рендер: <a id="dash-link" href="#" target="_blank">PNG</a>
+</div>
+</div>
+<div id="status">клип: <b id="clip-name">—</b> · <span id="clip-time">0.00s</span> · <span id="clip-len"></span> <span id="clip-loop"></span></div>
+<div id="hint">ЛКМ — вращение · колесо — зум · ПКМ — панорама<br>пробел — пауза · ←/→ — покадрово (0.05 s)</div>
+<script type="module" src="./entity.js?v=phantom-r1"></script>
+</body>
+</html>

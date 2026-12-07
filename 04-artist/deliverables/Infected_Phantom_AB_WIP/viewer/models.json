@@ -1,0 +1,120 @@
+{
+  "models": [
+    {
+      "name": "infected_phantom_a",
+      "cubes": 30,
+      "bones": 23,
+      "atlas": [
+        512,
+        512
+      ],
+      "size": [
+        3.4,
+        1.6,
+        1.9
+      ],
+      "center": [
+        0,
+        12,
+        0
+      ],
+      "box_uv": false,
+      "glow": true,
+      "glow_color": "#00FFFF",
+      "glow_px": 19,
+      "glow_colors": [
+        "#00FFFF"
+      ],
+      "clips": [
+        {
+          "key": "animation.infected_phantom_a.idle",
+          "name": "idle",
+          "length": 2.42,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_phantom_a.fly",
+          "name": "fly",
+          "length": 2.42,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_phantom_a.dive",
+          "name": "dive",
+          "length": 1,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_phantom_a.hurt",
+          "name": "hurt",
+          "length": 0.5,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_phantom_a.death",
+          "name": "death",
+          "length": 0.75,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "name": "infected_phantom_b",
+      "cubes": 29,
+      "bones": 22,
+      "atlas": [
+        512,
+        512
+      ],
+      "size": [
+        3.4,
+        1.6,
+        1.9
+      ],
+      "center": [
+        0,
+        12,
+        0
+      ],
+      "box_uv": false,
+      "glow": true,
+      "glow_color": "#00FFFF",
+      "glow_px": 11,
+      "glow_colors": [
+        "#00FFFF"
+      ],
+      "clips": [
+        {
+          "key": "animation.infected_phantom_b.idle",
+          "name": "idle",
+          "length": 2.42,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_phantom_b.fly",
+          "name": "fly",
+          "length": 2.42,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_phantom_b.release",
+          "name": "release",
+          "length": 1,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_phantom_b.hurt",
+          "name": "hurt",
+          "length": 0.5,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_phantom_b.death",
+          "name": "death",
+          "length": 0.75,
+          "loop": false
+        }
+      ]
+    }
+  ]
+}
