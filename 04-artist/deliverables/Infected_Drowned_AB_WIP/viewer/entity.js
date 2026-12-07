@@ -56,6 +56,7 @@ function pixelTex(url) {
 let manifest = [], meta = null, boneMap = {}, clips = {}, clipKeys = [];
 let root = new THREE.Group(); scene.add(root);
 let mat = null, disposables = [];
+let previewHarpoon = null;
 let current = null, animTime = 0, playing = true, glowOn = true, speed = 1, glowInt = 1.6;
 let viewMode = 'hero', modelH = 32, modelCenter = new THREE.Vector3(0, 16, 0);
 
@@ -96,7 +97,7 @@ function makeCube(c, pivot, W, H) {
 }
 
 function disposeModel() {
-  root.clear();
+  root.clear(); previewHarpoon = null;
   for (const d of disposables) d.dispose();
   disposables = [];
   if (mat) { if (mat.map) mat.map.dispose(); if (mat.emissiveMap) mat.emissiveMap.dispose(); mat.dispose(); }
@@ -109,12 +110,12 @@ async function loadModel(name) {
   $('loading').textContent = 'ЗАГРУЗКА: ' + name.toUpperCase() + '…';
   disposeModel();
   meta = manifest.find((m) => m.name === name);
-  const geo = await (await fetch(`../models/${name}.geo.json?v=drowned-r1`)).json();
+  const geo = await (await fetch(`../models/${name}.geo.json?v=drowned-r2`)).json();
   const g = geo['minecraft:geometry'][0];
   const W = g.description.texture_width, H = g.description.texture_height;
 
-  const tex = pixelTex(`../textures/${name}.png?v=drowned-r1`);
-  const glowTex = meta.glow ? pixelTex(`../textures/${name}_glowmask.png?v=drowned-r1`) : null;
+  const tex = pixelTex(`../textures/${name}.png?v=drowned-r2`);
+  const glowTex = meta.glow ? pixelTex(`../textures/${name}_glowmask.png?v=drowned-r2`) : null;
   mat = new THREE.MeshStandardMaterial({
     map: tex, emissiveMap: glowTex, emissive: new THREE.Color(glowTex ? 0xffffff : 0x000000),
     emissiveIntensity: glowInt, roughness: 0.82, metalness: 0.0, alphaTest: 0.5,
@@ -122,7 +123,7 @@ async function loadModel(name) {
 
   clips = {};
   try {
-    const anim = await (await fetch(`../animations/${name}.animation.json?v=drowned-r1`)).json();
+    const anim = await (await fetch(`../animations/${name}.animation.json?v=drowned-r2`)).json();
     clips = anim.animations || {};
   } catch (e) { clips = {}; }
   clipKeys = Object.keys(clips);
@@ -143,6 +144,8 @@ async function loadModel(name) {
     const info = boneMap[b.name];
     for (const c of (b.cubes || [])) info.group.add(makeCube(c, info.pivot, W, H));
   }
+
+  if (name === 'infected_drowned_a') await attachHarpoonPreview();
 
   // ── сцена под габарит модели
   modelH = Math.max(8, meta.size[1] * 16);
@@ -358,6 +361,7 @@ function tick() {
       else { const idle = clipKeys.find((k) => k.endsWith('.idle')); if (idle) setClip(idle); }
     }
   }
+  if (previewHarpoon) previewHarpoon.visible = $('chk-harpoon').checked && !!st && !!current && current.endsWith('.harpoon') && st.tt < 1.14;
   let gi = glowOn ? glowInt : 0;
   if ($('chk-fade').checked && current && current.endsWith('.death') && st) {
     gi *= Math.max(0, 1 - st.tt / st.L);   // симуляция uniform-а OptionalGlowLayer
@@ -371,7 +375,7 @@ function tick() {
 
 (async () => {
   try {
-    manifest = (await (await fetch('./models.json?v=drowned-r1')).json()).models;
+    manifest = (await (await fetch('./models.json?v=drowned-r2')).json()).models;
     const sel = $('model-select');
     for (const m of manifest) {
       const o = document.createElement('option');
@@ -388,3 +392,33 @@ function tick() {
     tick();
   } catch (err) { showErr(err); }
 })();
+
+// Предпросмотр отдельной геометрии в правой руке; не часть игровой модели.
+async function attachHarpoonPreview() {
+  const response = await fetch('../models/drowned_sinew_harpoon.geo.json?v=drowned-r2');
+  if (!response.ok) throw new Error('Не удалось загрузить модель гарпуна');
+  const data = await response.json();
+  const geometry = data['minecraft:geometry'][0];
+  const texture = pixelTex('../textures/drowned_sinew_harpoon.png?v=drowned-r2');
+  const material = new THREE.MeshStandardMaterial({map:texture, roughness:.82, metalness:0, alphaTest:.5});
+  disposables.push(texture, material);
+  const local = {};
+  for (const b of geometry.bones) local[b.name] = {group:new THREE.Group(), pivot:b.pivot || [0,0,0], rot:b.rotation || [0,0,0]};
+  for (const b of geometry.bones) {
+    const info = local[b.name], parent = b.parent ? local[b.parent] : null;
+    const pp = parent ? parent.pivot : [0,0,0];
+    info.group.position.set(...info.pivot.map((v,i)=>v-pp[i]));
+    setRot(info,info.rot);
+    if (parent) parent.group.add(info.group);
+    for (const c of b.cubes || []) {
+      const mesh = makeCube(c,info.pivot,128,128); mesh.material=material; info.group.add(mesh);
+    }
+  }
+  previewHarpoon = new THREE.Group();
+  // Рукоять модели в локальной точке y≈6.35, кисть в y≈-9.5 от плеча.
+  previewHarpoon.rotation.x = 100 * Math.PI / 180;
+  previewHarpoon.position.set(0, -9.5 - 6.35 * Math.cos(previewHarpoon.rotation.x), -6.35 * Math.sin(previewHarpoon.rotation.x));
+  previewHarpoon.add(local.root.group);
+  previewHarpoon.visible=false;
+  boneMap.rightArm.group.add(previewHarpoon);
+}

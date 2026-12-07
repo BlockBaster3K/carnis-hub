@@ -41,13 +41,13 @@
         {
           "key": "animation.infected_drowned_a.swim",
           "name": "swim",
-          "length": 1.2,
+          "length": 3.15,
           "loop": true
         },
         {
           "key": "animation.infected_drowned_a.harpoon",
           "name": "harpoon",
-          "length": 1.0,
+          "length": 1.5,
           "loop": false
         },
         {
@@ -105,7 +105,7 @@
         {
           "key": "animation.infected_drowned_b.swim",
           "name": "swim",
-          "length": 1.2,
+          "length": 3.15,
           "loop": true
         },
         {

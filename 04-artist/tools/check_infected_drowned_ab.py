@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Проверки атласов, суставов и анимаций утопленника; не заменяют испытание в игре."""
-import json, sys
+import json, sys, math
 from itertools import combinations
 from pathlib import Path
 import numpy as np
@@ -47,6 +47,22 @@ for var in 'ab':
  assert len(bn['head']['cubes'])==3
  anim=json.loads((P/'animations'/f'{name}.animation.json').read_text())['animations']
  assert {x.split('.')[-1] for x in anim}=={'idle','walk','swim','harpoon' if var=='a' else 'detonate','hurt','death'}
+ # Плавание ориентировано на DrownedModel 1.20.1, а не на наклон игрока.
+ swim=anim[f'animation.infected_drowned_{var}.swim'];assert abs(swim['animation_length']-3.15)<1e-8
+ for bone,ch in swim['bones'].items():
+  if bone=='death_root':assert all(v==[-10,0,0] for v in ch['rotation'].values())
+ for t,vec in swim['bones']['rightArm']['rotation'].items():
+  phase=float(t)/3.15; expected=-144+math.degrees(.35)*math.sin(2*math.pi*phase)
+  assert abs(vec[0]-expected)<.02 and abs(vec[2]+math.degrees(.15))<.002
+ for t,vec in swim['bones']['leftLeg']['rotation'].items():
+  expected=-math.degrees(.55)*math.sin(2*math.pi*float(t)/3.15)
+  assert abs(vec[0]-expected)<.02
+ if var=='a':
+  throw=anim[f'animation.infected_drowned_{var}.harpoon'];assert throw['animation_length']==1.5
+  ar=throw['bones']['rightArm']['rotation'];vals=[x[0] for x in ar.values()]
+  assert min(vals)<-165 and abs(vals[0])<.01 and abs(vals[-1])<.01
+  # Достаточная выдержка поднятой руки и последующий быстрый выпуск.
+  assert sum(v<-165 for v in vals)>=12
  def sample(track,t):
   keys=sorted((float(k),v) for k,v in track.items())
   if t<=keys[0][0]:return keys[0][1]

@@ -107,15 +107,22 @@ def build_animations(var, bones):
         return {'head':{'rotation':[-1*a,-1.8*a,0]},'rightArm':{'rotation':[-28*a,0,0]},
                 'leftArm':{'rotation':[28*a,0,0]},'rightLeg':{'rotation':[40*a,0,0]},'leftLeg':{'rotation':[-40*a,0,0]}}
     def swim(p):
-        a=math.sin(2*math.pi*p)
-        return {'death_root':{'rotation':[-65,0,0],'position':[0,0.3*math.sin(4*math.pi*p),0]},
-                'rightArm':{'rotation':[-55+18*a,0,8]},'leftArm':{'rotation':[-55-18*a,0,-8]},
-                'rightLeg':{'rotation':[28*a,0,0]},'leftLeg':{'rotation':[-28*a,0,0]},'head':{'rotation':[12,0,0]}}
+        # Java 1.20.1 DrownedModel: руки -144° ±0.35 рад, ноги ±0.55 рад,
+        # лёгкое разведение рук; DrownedRenderer наклоняет модель примерно на -10°.
+        # Цикл здесь зафиксирован по времени, а в игре зависит от состояния/скорости.
+        a=math.sin(2*math.pi*p);r=180/math.pi
+        return {'death_root':{'rotation':[-10,0,0]},
+                'rightArm':{'rotation':[-144+(.35*r)*a,0,-.15*r]},
+                'leftArm':{'rotation':[-144-(.35*r)*a,0,.15*r]},
+                'rightLeg':{'rotation':[(.55*r)*a,0,0]},
+                'leftLeg':{'rotation':[-(.55*r)*a,0,0]},'head':{'rotation':[0,0,0]}}
     def action(p):
         if var=='a':
-            throw=smooth(p,[(0,0),(.26,58),(.53,-84),(.75,-26),(1,0)])
-            return {'rightArm':{'rotation':[throw,-12*math.sin(math.pi*p),0]},
-                    'leftArm':{'rotation':[throw*.25,0,0]},'head':{'rotation':[0,8*math.sin(math.pi*p),0]}}
+            # Java держит поднятую руку в THROW_SPEAR; отдельной фазы выпуска
+            # нет. Плавные замах/выпуск/возврат ниже — авторское дополнение.
+            throw=smooth(p,[(0,0),(.26,-168),(.68,-168),(.78,-88),(.92,-18),(1,0)])
+            return {'rightArm':{'rotation':[throw,0,0]},
+                    'leftArm':{'rotation':[-12*math.sin(math.pi*p),0,0]}}
         # Напряжение мембраны перед детонацией; игрового взрыва здесь нет.
         pulse=smooth(p,[(0,0),(.25,.04),(.60,.18),(.76,.26),(.88,-.08),(1,0)])
         recoil=smooth(p,[(0,0),(.6,-9),(.78,18),(.9,5),(1,0)])
@@ -140,8 +147,8 @@ def build_animations(var, bones):
         # GeckoLib rotation Z имеет обратный знак; двигаем корень ровно до пола.
         lowest=min(16-math.sin(a)*q[0]+math.cos(a)*(q[1]-16) for q in vertices)
         return {'death_root':{'rotation':[0,0,angle], 'position':[0,-lowest,0]}}
-    build('idle',2.0,True,idle);build('walk',1.0,True,walk);build('swim',1.2,True,swim)
-    build('harpoon' if var=='a' else 'detonate',1.0,False,action)
+    build('idle',2.0,True,idle);build('walk',1.0,True,walk);build('swim',3.15,True,swim)
+    build('harpoon' if var=='a' else 'detonate',1.5 if var=='a' else 1.0,False,action)
     build('hurt',.5,False,hurt);build('death',.75,False,death)
     return result
 
@@ -417,15 +424,22 @@ manifest=[make('a'),make('b'),make_harpoon()]
 (P/'viewer/models.json').write_text(json.dumps({'models':manifest},indent=2)+'\n')
 # Превью остаётся автономным; общий вьюер взят из проекта и использует собственный кеш-ключ.
 for n in ('three.module.js','OrbitControls.js','entity.js'): shutil.copy2(R/'04-artist/viewer'/n,P/'viewer'/n)
-h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ УТОПЛЕННИК — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два утопленника · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=drowned-r1"')
+h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ УТОПЛЕННИК — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Два утопленника · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=drowned-r2"')
 h=h.replace('В самих ассетах\n    угасание геометрическое (scale светящихся костей), поэтому по умолчанию выключено.', 'Это только опция песочницы; в ассетах автоматического угасания нет.')
 h=h.replace('    · <a href="./index.html">Нексус (старая витрина)</a>', '')
+h=h.replace('<div class="lbl">Яркость свечения:', '<label class="chk"><input type="checkbox" id="chk-harpoon" checked> гарпун в руке при замахе A</label>\n  <div class="note">Только предпросмотр: предмет исчезает при выпуске; игровая привязка отдельно.</div>\n  <div class="lbl">Яркость свечения:')
 (P/'viewer/index.html').write_text(h)
 js=P/'viewer/entity.js';s=js.read_text().replace('0xff5c39','0x00ffff').replace("'#ff5c39'","'#00ffff'")
 s=s.replace('new THREE.AmbientLight(0x9a8a90, 0.62)', 'new THREE.AmbientLight(0xc7bdc2, 1.05)').replace('new THREE.DirectionalLight(0x7a8aff, 0.42)', 'new THREE.DirectionalLight(0xd2c8cc, 0.85)')
 s=s.replace('o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length ? \'\' : \' (статика)\'}`;', 'o.textContent = (m.name.endsWith(\'_a\') ? \'A — Глубинный гарпунщик\' : m.name.endsWith(\'_b\') ? \'B — Глубинная мина\' : \'Гарпун — отдельный предмет\') + ` · ${m.cubes} кубов`;')
 s=s.replace('const u0 = uv.getX(idx), v0 = uv.getY(idx);', 'const u0 = fi < 2 ? 1 - uv.getX(idx) : uv.getX(idx), v0 = uv.getY(idx);')
-s=s.replace('${name}.animation.json`','${name}.animation.json?v=drowned-r1`')
-s=s.replace('${name}.geo.json`','${name}.geo.json?v=drowned-r1`').replace('${name}.png`','${name}.png?v=drowned-r1`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=drowned-r1`').replace("fetch('./models.json')","fetch('./models.json?v=drowned-r1')")
+s=s.replace('${name}.animation.json`','${name}.animation.json?v=drowned-r2`')
+s=s.replace('${name}.geo.json`','${name}.geo.json?v=drowned-r2`').replace('${name}.png`','${name}.png?v=drowned-r2`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=drowned-r2`').replace("fetch('./models.json')","fetch('./models.json?v=drowned-r2')")
 s=s.replace('сетка 20 fps','ключи 24/с')
+# Только UI песочницы: отдельная модель предмета временно следует за кистью.
+s=s.replace('let current = null, animTime', 'let previewHarpoon = null;\nlet current = null, animTime')
+s=s.replace('root.clear();', 'root.clear(); previewHarpoon = null;')
+s=s.replace('  // ── сцена под габарит модели', '  if (name === \'infected_drowned_a\') await attachHarpoonPreview();\n\n  // ── сцена под габарит модели')
+s=s.replace('  let gi = glowOn ? glowInt : 0;', '  if (previewHarpoon) previewHarpoon.visible = $(\'chk-harpoon\').checked && !!st && !!current && current.endsWith(\'.harpoon\') && st.tt < 1.14;\n  let gi = glowOn ? glowInt : 0;')
+s += '\n' + (R/'04-artist/generators/drowned_viewer_weapon.js').read_text()
 js.write_text(s)
