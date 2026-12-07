@@ -53,7 +53,7 @@ def form_bones():
    isleft=side=='left';name=f'{side}_{i}'; p=[4 if isleft else -4,9,z]
    o=[3 if isleft else -19,8,z-1];sz=[16,2,2]
    c={'origin':[v*scale for v in o],'size':[v*scale for v in sz]}
-   b={'name':name,'parent':'death_root','pivot':[v*scale for v in p], 'rotation':[0, yaw[i]*(1 if isleft else -1), -roll[i] if isleft else roll[i]],'cubes':[c]}
+   b={'name':name,'parent':'death_root','pivot':[v*scale for v in p], 'rotation':[0, yaw[i]*(-1 if isleft else 1), -roll[i] if isleft else roll[i]],'cubes':[c]}
    bones.append(b);src=gr._cube_uv({'uv':[18,0]},sz)
    if isleft:src['east'],src['west']=src['west'],src['east']
    srcs[name]=src
@@ -149,12 +149,54 @@ def make(var):
   organ('nerve_lobe_a','body1',[-3.35,13.1,5.0],[2.15,1.35,2.0],[5,7,-12],mat='lobe_cyan')
   organ('nerve_lobe_b','body1',[-1.75,13.0,6.7],[1.8,1.1,1.8],[-5,-6,14])
   organ('nerve_lobe_c','body1',[-3.35,12.8,8.0],[1.6,1.0,1.4],[5,5,8])
+  # Расползание нейросети: мясистые корни, костяные иглы и изменённая передняя нога.
+  organ('nerve_root','body0',[-2.7,11.5,-1.5],[2.5,1.9,3.8],[0,0,-8])
+  organ('nerve_bridge','body1',[-2.2,12,2.6],[1.4,1.5,3.1],[0,0,8])
+  organ('neural_spine_1','body1',[-3.3,13.0,4.6],[.85,3.6,.85],[0,0,-14],mat='bone')
+  organ('neural_spine_2','body1',[-1.4,13.2,7.2],[.8,2.7,.8],[8,0,17],mat='bone')
+  organ('neural_spine_3','body0',[-2,12.4,-.6],[.65,2.3,.65],[0,0,-18],mat='bone')
+  organ('head_rupture','head',[-4.4,9,-10.5],[2.6,3.0,2.0],[0,8,-8])
+  organ('head_fang','head',[-3.8,6,-12.2],[1.0,2.0,2.2],[0,-12,10],mat='bone')
+  organ('neural_cyst','left_3',[10,8,-2.3],[3.7,2.4,2.8],[0,0,4])
+  organ('claw_socket','left_3',[14,8,-2.4],[2.6,2.8,3.0],[0,0,8])
+  organ('claw_blade','left_3',[16,8.5,-2.2],[4.2,1.3,1.1],[0,-10,5],mat='bone')
+  organ('claw_hook','left_3',[18.8,8.5,-1.5],[1.5,1.0,2.5],[0,25,0],mat='bone')
+  organ('claw_prong','left_3',[16,7.9,-.2],[2.9,1,1],[0,12,0],mat='bone')
+  organ('rear_wound','right_0',[-13,8,1],[3.0,2.4,2.4])
+  organ('rear_needle','right_0',[-15,9,1.5],[2.8,.75,.8],[0,0,-8],mat='bone')
  else:
   # Неровная сбоку камера кислотной паутины, а не симметричный рюкзак.
   organ('acid_core','body1',[.6,11.8,7.6],[3.9,1.65,5.0],[0,-7,9])
-  organ('acid_lobe_a','acid_core',[.9,12.9,8.1],[2.1,1.5,2.2],[5,5,-13],mat='lobe_cyan')
+  organ('acid_lobe_a','acid_core',[1.7,14.2,9.1],[2.1,1.5,2.2],[5,5,-13],mat='lobe_cyan')
   organ('acid_lobe_b','acid_core',[2.3,12.5,9.7],[1.9,1.35,1.8],[-5,-8,16])
   organ('acid_lobe_c','acid_core',[.85,12.6,11.2],[1.8,1.1,1.55],[5,5,-8])
+  # Кислотная камера разрывает панцирь; задние фильеры и ловчая лапа.
+  organ('acid_bulge','acid_core',[1.2,11.4,9],[4.2,3.4,4.7],[0,-5,8])
+  organ('sac_lobe_outer','acid_core',[3.8,11.1,9.3],[2.3,2.6,3.1],[0,-8,12])
+  organ('sac_lobe_rear','acid_core',[1.6,11.8,12.5],[2.4,2.3,2.5],[8,0,-9])
+  organ('sac_rib_1','acid_core',[.4,13.7,8.4],[.85,2.4,1.0],[0,0,-15],mat='bone')
+  organ('sac_rib_2','acid_core',[3.9,13.5,10.7],[.85,2.5,1.0],[0,0,18],mat='bone')
+  organ('sac_rib_3','acid_core',[1.7,13.4,12.6],[.8,2,1],[12,0,4],mat='bone')
+  organ('silk_gland','body1',[.3,7.0,14.4],[3.7,3.1,2.7],[0,0,8])
+  organ('spinneret_base','body1',[1,7.5,16.5],[2.3,1.8,2.8],[0,0,0])
+  organ('spinneret_tip','body1',[1.5,7.9,18.7],[1.2,1.0,2.0],[0,0,0],mat='bone')
+  organ('face_plate','head',[1.8,8,-11.3],[2.7,2.6,1.3],[0,-4,-6])
+  organ('fang_right','head',[2.2,5.6,-12.8],[.9,2.3,2.2],[0,-12,0],mat='bone')
+  organ('fang_left','head',[-3.0,5.6,-12.2],[.8,1.8,1.5],[0,12,0],mat='bone')
+  organ('trap_joint','right_3',[-13.8,8,-2.3],[3.0,2.5,3.0])
+  organ('trap_outer','right_3',[-17.2,8,-2.7],[3.8,1.4,1.1],[0,-8,-5],mat='bone')
+  organ('trap_inner','right_3',[-16.3,8,.1],[3.0,1.1,1.0],[0,10,0],mat='bone')
+  organ('trap_hook','right_3',[-18.1,8,-1.8],[1.4,1,2.4],[0,-20,0],mat='bone')
+ # После добавления когтей и прозрачных слоёв пересчитываем опору в покое.
+ world=gr.bone_world_matrices(bones,gecko=True);lowest=0
+ for b in bones:
+  for c in b.get('cubes',[]):
+   inf=c.get('inflate',0);lo=[x-inf for x in c['origin']];sz=[x+2*inf for x in c['size']]
+   for face in gr.cube_corners(lo,sz).values():
+    for pt in face:lowest=min(lowest,float((world[b['name']]@gr.np.array([*pt,1]))[1]))
+ for b in bones:
+  b['pivot'][1]-=lowest
+  for c in b.get('cubes',[]):c['origin'][1]-=lowest
  rects=[]
  for i,(c,mat,src,n) in enumerate(parts):
   for f,(w,h) in gr.face_sizes(c['size']).items():
@@ -178,7 +220,7 @@ def make(var):
       rgb=tissue(u,v,seed) if sig>=.48 else tuple(round(base[k]*(1-min(1,sig/.48))+tissue(u,v,seed)[k]*min(1,sig/.48)) for k in range(3))
       if mat=='decal':debug.putpixel((x+ix,y+iy),(255,255,255,255))
      else:
-      rgb=tissue(u,v,i)
+      rgb=tissue(u,v,i) if mat!='bone' else (int(176+22*u),int(168+18*u),int(145+16*u))
       # Нервы запечены в UV грани доли, не висят в воздухе.
       if mat=='lobe_cyan' and f=='up':
        dot=math.hypot(u-.54,v-.53)<.16
@@ -230,7 +272,7 @@ def make(var):
 
 manifest=[make('a'),make('b')];(P/'viewer/models.json').write_text(json.dumps({'models':manifest},indent=2)+'\n')
 for n in ('three.module.js','OrbitControls.js','entity.js'):shutil.copy2(R/'04-artist/viewer'/n,P/'viewer'/n)
-h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ ПЕЩЕРНЫЙ ПАУК — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Две вариации · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=cave-r2"')
+h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ ПЕЩЕРНЫЙ ПАУК — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Две вариации · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=cave-r3"')
 h=h.replace('В самих ассетах\n    угасание геометрическое (scale светящихся костей), поэтому по умолчанию выключено.','Только опция песочницы; в ассетах угасание не задано.').replace('    · <a href="./index.html">Нексус (старая витрина)</a>','')
 (P/'viewer/index.html').write_text(h)
 js=P/'viewer/entity.js';s=js.read_text().replace('0xff5c39','0x00ffff').replace("'#ff5c39'","'#00ffff'")
@@ -238,5 +280,5 @@ s=s.replace('new THREE.AmbientLight(0x9a8a90, 0.62)', 'new THREE.AmbientLight(0x
 s=s.replace('o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length ? \'\' : \' (статика)\'}`;', 'o.textContent = (m.name.endsWith(\'_a\') ? \'A — Нейро-парализатор\' : \'B — Кислотный ловчий\') + ` · ${m.cubes} кубов`;')
 s=s.replace('const span = Math.max(modelH, 16);', 'const span = Math.max(modelH, 36);')
 s=s.replace('const u0 = uv.getX(idx), v0 = uv.getY(idx);','const u0 = fi < 2 ? 1 - uv.getX(idx) : uv.getX(idx), v0 = uv.getY(idx);').replace('сетка 20 fps','ключи 24/с')
-s=s.replace('${name}.animation.json`','${name}.animation.json?v=cave-r2`').replace('${name}.geo.json`','${name}.geo.json?v=cave-r2`').replace('${name}.png`','${name}.png?v=cave-r2`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=cave-r2`').replace("fetch('./models.json')","fetch('./models.json?v=cave-r2')")
+s=s.replace('${name}.animation.json`','${name}.animation.json?v=cave-r3`').replace('${name}.geo.json`','${name}.geo.json?v=cave-r3`').replace('${name}.png`','${name}.png?v=cave-r3`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=cave-r3`').replace("fetch('./models.json')","fetch('./models.json?v=cave-r3')")
 js.write_text(s)

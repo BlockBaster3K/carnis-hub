@@ -14,6 +14,17 @@ for v in 'ab':
  legs=[f'{side}_{i}' for side in ('right','left') for i in range(4)];assert all(n in bn for n in legs)
  assert all(len(bn[n]['cubes'])==2 and bn[n]['parent']=='death_root' for n in legs)
  assert all(np.allclose(bn[n]['cubes'][0]['size'],[11.2,1.4,1.4]) for n in legs)
+ # Проверяем именно направления в мировом пространстве: задние — к брюшку (+Z),
+ # передние — к голове (−Z), а не только наличие восьми костей.
+ world=gr.bone_world_matrices(bones,gecko=True)
+ for side in ('right','left'):
+  for i in range(4):
+   b=bn[f'{side}_{i}'];o=b['cubes'][0]['origin'];sz=b['cubes'][0]['size'];p=np.array(b['pivot'])
+   tip=np.array([o[0]+(sz[0] if side=='left' else 0),o[1]+sz[1]/2,o[2]+sz[2]/2,1]);delta=(world[b['name']]@tip)[:3]-p
+   assert (delta[2]>0 if i<2 else delta[2]<0),(v,b['name'],delta)
+   assert (delta[0]>0 if side=='left' else delta[0]<0),(v,b['name'],delta)
+ assert bn['claw_socket' if v=='a' else 'trap_joint']['parent']==('left_3' if v=='a' else 'right_3')
+
  assert len(bn['head']['cubes'])==2
  assert {q[:3] for q in glow.getdata() if q[3]}=={(0,255,255)}
  assert (P/'textures'/f'{name}_glowmask.png').read_bytes()==(P/'textures'/f'{name}_e.png').read_bytes()
@@ -68,6 +79,7 @@ for v in 'ab':
    inf=c.get('inflate',0);lo=[c['origin'][i]-inf for i in range(3)];size=[c['size'][i]+2*inf for i in range(3)]
    for face in gr.cube_corners(lo,size).values():
     for pt in face:pts.append((world[b['name']]@np.array([*pt,1]))[:3])
+ assert abs(min(p[1] for p in pts))<.001,(v,'rest floor')
  pivot=np.array(bn['death_root']['pivot'])
  for t,rot in root['rotation'].items():
   m=gr._gecko_R(rot);position=np.array(root['position'][t]);low=min((m@(pt-pivot)+pivot+position)[1] for pt in pts);assert abs(low)<.01,(v,t,low)
