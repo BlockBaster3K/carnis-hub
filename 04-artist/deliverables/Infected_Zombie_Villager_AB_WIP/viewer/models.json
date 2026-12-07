@@ -1,0 +1,126 @@
+{
+  "models": [
+    {
+      "name": "infected_zombie_villager_a",
+      "cubes": 23,
+      "bones": 18,
+      "atlas": [
+        256,
+        256
+      ],
+      "size": [
+        1.3,
+        2.15,
+        1.1
+      ],
+      "center": [
+        0,
+        16,
+        0
+      ],
+      "box_uv": false,
+      "glow": true,
+      "glow_color": "#00FFFF",
+      "glow_px": 24,
+      "glow_colors": [
+        "#00FFFF"
+      ],
+      "clips": [
+        {
+          "key": "animation.infected_zombie_villager_a.idle",
+          "name": "idle",
+          "length": 2.0,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_zombie_villager_a.walk",
+          "name": "walk",
+          "length": 1.0,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_zombie_villager_a.claw",
+          "name": "claw",
+          "length": 1.0,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_zombie_villager_a.call",
+          "name": "call",
+          "length": 1.4,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_zombie_villager_a.hurt",
+          "name": "hurt",
+          "length": 0.5,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_zombie_villager_a.death",
+          "name": "death",
+          "length": 0.75,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "name": "infected_zombie_villager_b",
+      "cubes": 20,
+      "bones": 15,
+      "atlas": [
+        256,
+        256
+      ],
+      "size": [
+        1.3,
+        2.15,
+        1.1
+      ],
+      "center": [
+        0,
+        16,
+        0
+      ],
+      "box_uv": false,
+      "glow": true,
+      "glow_color": "#00FFFF",
+      "glow_px": 26,
+      "glow_colors": [
+        "#00FFFF"
+      ],
+      "clips": [
+        {
+          "key": "animation.infected_zombie_villager_b.idle",
+          "name": "idle",
+          "length": 2.0,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_zombie_villager_b.walk",
+          "name": "walk",
+          "length": 1.0,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_zombie_villager_b.consume",
+          "name": "consume",
+          "length": 1.0,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_zombie_villager_b.hurt",
+          "name": "hurt",
+          "length": 0.5,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_zombie_villager_b.death",
+          "name": "death",
+          "length": 0.75,
+          "loop": false
+        }
+      ]
+    }
+  ]
+}
