@@ -87,6 +87,7 @@ public final class HiveOwnershipData extends SavedData {
     }
     public boolean createHive(UUID hive) { requireHealthy(); boolean v = registry.createHive(hive); if (v) setDirty(); return v; }
     public boolean hasHive(UUID hive) { requireHealthy(); return registry.hasHive(hive); }
+    public List<Long> heartPositions(UUID hive) { requireHealthy(); return registry.heartPositions(hive); }
     public HiveOwnership.BlockBinding block(long pos) { requireHealthy(); return registry.block(pos); }
     public HiveOwnership.EntityBinding entity(UUID id) { requireHealthy(); return registry.entity(id); }
     public boolean bindBlock(long pos, UUID instance, UUID hive, HiveOwnership.BlockKind kind) {

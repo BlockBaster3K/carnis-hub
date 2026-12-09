@@ -31,7 +31,8 @@ public final class SeedFleshEconomy {
             var data = HiveEconomyStore.attachExisting(level);
             if (data.isWriteFailed() || data.hasPendingPromotion(hive)
                     || data.hasPendingSpend(hive, HiveSpendJournal.Action.SEED_FLESH)
-                    || !original(level, pos, expected, data)) return false;
+                    || !original(level, pos, expected, data)
+                    || !OrganGrowthBudget.allows(level,data,hive,HiveSpendJournal.Action.SEED_FLESH.price())) return false;
             var plan = HiveSpendJournal.Plan.initialPriceAt(tx, hive, HiveSpendJournal.Action.SEED_FLESH, pos.asLong(), tx);
             var prepared = data.prepareSpendDurably(plan);
             CarnisMod.LOGGER.info("[CarnisEconomy] event=seed_prepare host={} pos={} hive={} tx={} result={}", host.getUUID(), pos, hive, tx, prepared);

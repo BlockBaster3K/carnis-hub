@@ -58,6 +58,10 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
     private long lastGrowthBoostLog;
     private long nextPromotionBlockedLog;
     private long nextOrganWaitingLog;
+    private long savingsEvaluatedTick = Long.MIN_VALUE;
+    private int savingsOrgan = -1;
+    private BlockPos savingsSite;
+    private HiveSentinelEntity savingsCollisionProbe;
 
     public PulsingHeartBlockEntity(BlockPos pos, BlockState state) { super(ModBlockEntities.PULSING_HEART.get(), pos, state); }
     public int getInfectedBlocksCount() { return infected.size(); }
@@ -222,21 +226,64 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
         if (level == null || isRemoved() || this.level != level || !level.hasChunkAt(worldPosition)
                 || level.getBlockEntity(worldPosition) != this || manualPlacementPending() || !economicIdentityValid()
                 || !level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING)) return;
-        if (infected.size() >= 25 && !hasOrgan(level, HiveNetwork.Kind.EYE, HiveNetwork.Kind.ALL_SEEING_EYE)
-                && organReady(level, com.carnis.mod.world.OrganRecoveryCooldown.Kind.EYE)) morphBlock(level, 0);
-        else if (infected.size() >= 50 && sentinel == null
-                && organReady(level, com.carnis.mod.world.OrganRecoveryCooldown.Kind.SENTINEL)) morphBlock(level, 1);
-        else if (infected.size() >= 75 && !hasOrgan(level, HiveNetwork.Kind.POOL, HiveNetwork.Kind.MAW)
-                && organReady(level, com.carnis.mod.world.OrganRecoveryCooldown.Kind.POOL)) morphBlock(level, 2);
-        else if (infected.size() >= 100 && !hasOrgan(level, HiveNetwork.Kind.PILLAR, HiveNetwork.Kind.DOME)
-                && organReady(level, com.carnis.mod.world.OrganRecoveryCooldown.Kind.PILLAR)) morphBlock(level, 3);
-        else if (infected.size() >= 100 && sentinel != null && getBiomass() >= 200
+        int next = nextNeededOrgan(level);
+        if (next >= 0) { morphBlock(level, next); return; }
+        if (infected.size() >= 100 && sentinel != null && getBiomass() >= 200
                 && HiveNetwork.nearestLoadedAny(level, worldPosition, 32,
                         HiveNetwork.Kind.EYE, HiveNetwork.Kind.ALL_SEEING_EYE) != null
                 && HiveNetwork.nearestLoadedAny(level, worldPosition, 32,
                         HiveNetwork.Kind.POOL, HiveNetwork.Kind.MAW) != null
                 && HiveNetwork.nearestLoadedAny(level, worldPosition, 32,
                         HiveNetwork.Kind.PILLAR, HiveNetwork.Kind.DOME) != null) metamorphose(level);
+    }
+
+    /** One highest-priority currently eligible organ; the same order is used by spending and spawning. */
+    private int nextNeededOrgan(ServerLevel level) {
+        if (infected.size() >= 25 && !hasOrgan(level, HiveNetwork.Kind.EYE, HiveNetwork.Kind.ALL_SEEING_EYE)
+                && organReady(level, com.carnis.mod.world.OrganRecoveryCooldown.Kind.EYE)) return 0;
+        if (infected.size() >= 50 && sentinel == null && organReady(level, com.carnis.mod.world.OrganRecoveryCooldown.Kind.SENTINEL)) return 1;
+        if (infected.size() >= 75 && !hasOrgan(level, HiveNetwork.Kind.POOL, HiveNetwork.Kind.MAW)
+                && organReady(level, com.carnis.mod.world.OrganRecoveryCooldown.Kind.POOL)) return 2;
+        if (infected.size() >= 100 && !hasOrgan(level, HiveNetwork.Kind.PILLAR, HiveNetwork.Kind.DOME)
+                && organReady(level, com.carnis.mod.world.OrganRecoveryCooldown.Kind.PILLAR)) return 3;
+        return -1;
+    }
+    /** Conditional growth floor. A cached site is rechecked; missing sites are rescanned at most 20 ticks later. */
+    public long organGrowthSavings(ServerLevel level, com.carnis.mod.economy.HiveEconomyData data) {
+        if (level == null || level != this.level || manualPlacementPending() || economicHiveId() == null
+                || data == null || data.isWriteFailed() || data.hasPendingPromotion(economicHiveId())
+                || !level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING)) return 0;
+        int organ = nextNeededOrgan(level);
+        if (organ < 0 || pendingOrgan(data, organ)) return 0;
+        long now = level.getGameTime();
+        if (savingsEvaluatedTick == Long.MIN_VALUE || now < savingsEvaluatedTick || now - savingsEvaluatedTick >= 20
+                || savingsOrgan != organ
+                || savingsSite != null && !eligibleOrganSite(level, savingsSite, organ, organPositions(level))) {
+            savingsSite = pickFlesh(level, organ); savingsOrgan = organ; savingsEvaluatedTick = level.getGameTime();
+        }
+        if (savingsSite == null) return 0;
+        return switch (organ) {
+            case 0 -> com.carnis.mod.economy.HiveSpendJournal.Action.HEART_EYE_SUPPORTED.price();
+            // Sentinel is an emergency spend and may use the ordinary reserve.
+            case 1 -> Math.max(0L, com.carnis.mod.economy.HiveSpendJournal.Action.SENTINEL.price() - data.reserve(economicHiveId()));
+            case 2 -> com.carnis.mod.economy.HiveSpendJournal.Action.HEART_POOL_SUPPORTED.price();
+            default -> com.carnis.mod.economy.HiveSpendJournal.Action.HEART_PILLAR_SUPPORTED.price();
+        };
+    }
+    private boolean pendingOrgan(com.carnis.mod.economy.HiveEconomyData data, int organ) {
+        var current = switch (organ) {
+            case 0 -> com.carnis.mod.economy.HiveSpendJournal.Action.HEART_EYE_SUPPORTED;
+            case 1 -> com.carnis.mod.economy.HiveSpendJournal.Action.SENTINEL;
+            case 2 -> com.carnis.mod.economy.HiveSpendJournal.Action.HEART_POOL_SUPPORTED;
+            default -> com.carnis.mod.economy.HiveSpendJournal.Action.HEART_PILLAR_SUPPORTED;
+        };
+        var legacy = switch (organ) {
+            case 0 -> com.carnis.mod.economy.HiveSpendJournal.Action.HEART_EYE;
+            case 2 -> com.carnis.mod.economy.HiveSpendJournal.Action.HEART_POOL;
+            case 3 -> com.carnis.mod.economy.HiveSpendJournal.Action.HEART_PILLAR;
+            default -> current;
+        };
+        return data.hasPendingSpend(economicHiveId(), current) || data.hasPendingSpend(economicHiveId(), legacy);
     }
 
     /** Bounded rotating index scan. Never activate legacy or another hive's sources. */
@@ -407,22 +454,29 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
         return false;
     }
 
-    private BlockPos pickFlesh(ServerLevel level) {
-        BlockPos selected = null; int seen = 0;
-        java.util.List<BlockPos> organs = organPositions(level);
-        // 2026-11-29: кандидаты — только живые клетки в радиусе выбора из индекса,
-        // а не полный перебор накопленных сердцем наблюдений.
+    private boolean eligibleOrganSite(ServerLevel level, BlockPos p, int organ, java.util.List<BlockPos> organs) {
+        double d=p.distSqr(worldPosition); BlockPos above=p.above();
+        if (d < 64 || d > 576 || !level.hasChunkAt(p) || !level.hasChunkAt(p.below()) || !level.hasChunkAt(above)
+                || level.isOutsideBuildHeight(above) || !level.getBlockState(p).is(ModBlocks.LIVING_FLESH.get())
+                || !level.isEmptyBlock(above) || level.getBlockEntity(above)!=null
+                || !level.getBlockState(p.below()).isFaceSturdy(level,p.below(),Direction.UP) || organsWithin(p,organs)) return false;
+        if (economicHiveId() != null) {
+            if (com.carnis.mod.economy.FleshSupportEconomy.capture(level,p,economicHiveId(),null)==null
+                    || !com.carnis.mod.economy.DestructionFence.allowed(level,above)) return false;
+        } else if (!com.carnis.mod.economy.LegacyHeartSiteFence.allowed(level,p)) return false;
+        if (organ == 1) {
+            if (savingsCollisionProbe == null) savingsCollisionProbe = ModEntities.HIVE_SENTINEL.get().create(level);
+            if (savingsCollisionProbe == null) return false;
+            savingsCollisionProbe.moveTo(above.getX()+.5,above.getY(),above.getZ()+.5,0,0);
+            if (!level.noCollision(savingsCollisionProbe)) return false;
+        }
+        return true;
+    }
+    private BlockPos pickFlesh(ServerLevel level, int organ) {
+        BlockPos selected=null; int seen=0;
+        java.util.List<BlockPos> organs=organPositions(level);
         for (BlockPos p : HiveNetwork.get(level).positions(HiveNetwork.Kind.INFECTION, worldPosition, 24)) {
-            double d = p.distSqr(worldPosition);
-            if (d < 64 || d > 576 || !level.hasChunkAt(p) || !level.hasChunkAt(p.below()) || !level.hasChunkAt(p.above())) continue;
-            if (!level.getBlockState(p).is(ModBlocks.LIVING_FLESH.get()) || !level.isEmptyBlock(p.above())
-                    || !level.getBlockState(p.below()).isFaceSturdy(level, p.below(), Direction.UP)) continue;
-            if (organsWithin(p, organs)) continue; // не в упор к соседнему органу
-            // Only confirmed same-hive or unbound legacy tissue can host this heart's organs.
-            if (economicHiveId() != null
-                    ? com.carnis.mod.economy.FleshSupportEconomy.capture(level, p, economicHiveId(), null) == null
-                    : !com.carnis.mod.economy.LegacyHeartSiteFence.allowed(level, p)) continue;
-            if (level.random.nextInt(++seen) == 0) selected = p;
+            if (eligibleOrganSite(level,p,organ,organs) && level.random.nextInt(++seen)==0) selected=p;
         }
         return selected;
     }
@@ -444,7 +498,7 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
             default -> throw new IllegalArgumentException("Unknown organ " + organ);
         };
         if (!organReady(level, kind)) return;
-        BlockPos pos = pickFlesh(level);
+        BlockPos pos = pickFlesh(level, organ);
         if (pos == null) { organWaiting(level, kind, "no_eligible_flesh_site"); return; }
         if (economicHiveId() != null && (organ == 0 || organ == 2 || organ == 3)) {
             BlockPos target = pos.above();

@@ -37,7 +37,8 @@ public final class SeedBufferEconomy {
             if (data.isWriteFailed() || data.hasPendingPromotion(hive)
                     || data.hasPendingSpend(hive, HiveSpendJournal.Action.SEED_BUFFER)
                     || !original(level, pos, expected, data) || !validMapping.getAsBoolean()
-                    || !data.mayPrepareSpend(hive, HiveSpendJournal.Action.SEED_BUFFER, pos.asLong(), instance)) return false;
+                    || !data.mayPrepareSpend(hive, HiveSpendJournal.Action.SEED_BUFFER, pos.asLong(), instance)
+                    || !OrganGrowthBudget.allows(level,data,hive,HiveSpendJournal.Action.SEED_BUFFER.price())) return false;
             var plan = HiveSpendJournal.Plan.initialPriceAt(tx, hive, HiveSpendJournal.Action.SEED_BUFFER, pos.asLong(), instance);
             var result = data.prepareSpendDurably(plan);
             CarnisMod.LOGGER.info("[CarnisEconomy] event=seed_buffer_prepare host={} pos={} hive={} tx={} kind={} cost={} result={}", host.getUUID(), pos, hive, tx, kind, plan.cost(), result);

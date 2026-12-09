@@ -397,6 +397,7 @@ public final class HiveEconomyData extends SavedData {
     }
     public boolean commit(UUID tx) { requireWritable(); if (promotions.contains(tx) || spends.contains(tx)) return false; boolean ok = treasury.commit(tx); if (ok) setDirty(); return ok; }
     public boolean refund(UUID tx) { requireWritable(); if (promotions.contains(tx) || spends.contains(tx)) return false; boolean ok = treasury.refund(tx); if (ok) setDirty(); return ok; }
+    public java.util.List<Long> heartPositions(UUID hive) { return ownership.heartPositions(hive); }
     public java.util.List<HiveOwnership.BlockBinding> knownBlocks() { return ownership.snapshot().blocks(); }
     public HiveOwnership.BlockBinding block(long pos) { return ownership.block(pos); }
     public HiveOwnership.EntityBinding entity(UUID id) { return ownership.entity(id); }

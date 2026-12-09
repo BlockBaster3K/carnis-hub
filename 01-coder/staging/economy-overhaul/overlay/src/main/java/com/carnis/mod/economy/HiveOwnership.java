@@ -34,12 +34,18 @@ public final class HiveOwnership {
     private final Set<UUID> hives = new HashSet<>();
     private final Map<Long, BlockBinding> blocks = new HashMap<>();
     private final Map<UUID, Long> blockInstances = new HashMap<>();
+    // Rebuilt from authoritative bindings on restore; never persisted separately.
+    private final Map<UUID, Set<Long>> hearts = new HashMap<>();
     private final Map<UUID, EntityBinding> entities = new HashMap<>();
 
     /** Hives persist even when all known centers are unloaded or destroyed. */
     public boolean createHive(UUID hive) { return hives.add(Objects.requireNonNull(hive)); }
     public boolean hasHive(UUID hive) { return hives.contains(Objects.requireNonNull(hive)); }
     public BlockBinding block(long position) { return blocks.get(position); }
+    public List<Long> heartPositions(UUID hive) {
+        Set<Long> positions = hearts.get(Objects.requireNonNull(hive));
+        return positions == null ? List.of() : List.copyOf(positions);
+    }
     public EntityBinding entity(UUID id) { return entities.get(Objects.requireNonNull(id)); }
     boolean instanceUsed(UUID id) { Objects.requireNonNull(id); return blockInstances.containsKey(id) || entities.containsKey(id); }
 
@@ -50,14 +56,21 @@ public final class HiveOwnership {
         BlockBinding current = blocks.get(position);
         if (current != null) return current.equals(next);
         if (blockInstances.containsKey(instance) || entities.containsKey(instance)) return false;
-        blocks.put(position, next); blockInstances.put(instance, position); return true;
+        blocks.put(position, next); blockInstances.put(instance, position);
+        if (kind == BlockKind.HEART) hearts.computeIfAbsent(hive, ignored -> new HashSet<>()).add(position);
+        return true;
     }
     /** Guard against a delayed removal event for a previous block at the same coordinate. */
     public boolean removeBlock(long position, UUID expectedInstance) {
         Objects.requireNonNull(expectedInstance);
         BlockBinding current = blocks.get(position);
         if (current == null || !current.instance().equals(expectedInstance)) return false;
-        blocks.remove(position); blockInstances.remove(expectedInstance); return true;
+        blocks.remove(position); blockInstances.remove(expectedInstance);
+        if (current.kind() == BlockKind.HEART) {
+            Set<Long> positions = hearts.get(current.hive());
+            if (positions != null) { positions.remove(position); if (positions.isEmpty()) hearts.remove(current.hive()); }
+        }
+        return true;
     }
     public boolean bindEntity(UUID entity, UUID hive, EntityKind kind) {
         Objects.requireNonNull(entity); requireHive(hive); Objects.requireNonNull(kind);

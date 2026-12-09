@@ -69,7 +69,8 @@ public final class ReinfectBufferEconomy {
             UUID instance = expectedInstance(tx, newKind);
             if (data.isWriteFailed() || data.hasPendingPromotion(hive) || data.hasPendingReinfection(hive)
                     || !sourceBefore(level, sourcePos, toHost, source, hive, null) || !targetBefore(level, target, expected, buffer, hive, null)
-                    || !validSite.getAsBoolean() || !data.mayPrepareSpend(hive, action, target.asLong(), instance)) return false;
+                    || !validSite.getAsBoolean() || !data.mayPrepareSpend(hive, action, target.asLong(), instance)
+                    || !OrganGrowthBudget.allows(level,data,hive,action.price())) return false;
             var plan = HiveSpendJournal.Plan.initialPriceAt(tx, hive, action, target.asLong(), instance);
             var prepared = data.prepareSpendDurably(plan);
             CarnisMod.LOGGER.info("[CarnisEconomy] event=reinfect_prepare source={} target={} hive={} tx={} kind={} cost={} result={}", sourcePos, target, hive, tx, newKind, plan.cost(), prepared);

@@ -3,6 +3,8 @@ import net.minecraft.core.BlockPos;
 public class PulsingHeartBlockEntity {
     public java.util.UUID hive, instance;
     public boolean identityValid = true;
+    public long testOrganSavings;
+    public long organGrowthSavings(net.minecraft.server.level.ServerLevel level, com.carnis.mod.economy.HiveEconomyData data) { return testOrganSavings; }
     public boolean testManualPending;
     public boolean manualPlacementPending() { return testManualPending; }
     public java.util.UUID economicHiveId() { return hive; }

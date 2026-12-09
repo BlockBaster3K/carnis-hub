@@ -83,7 +83,8 @@ public final class BulbConstructionEconomy {
             if (data.isWriteFailed() || data.hasPendingPromotion(hive)
                     || data.hasPendingSpend(hive, HiveSpendJournal.Action.BUILD_BULB)
                     || data.hasConsumedBulbBuilder(member) || !original(level, pos, support, hive, placed, data, null)
-                    || !validSite.getAsBoolean() || !data.mayPrepareSpend(plan)) return false;
+                    || !validSite.getAsBoolean() || !data.mayPrepareSpend(plan)
+                    || !OrganGrowthBudget.allows(level, data, hive, plan.cost())) return false;
             var prepared = data.prepareSpendDurably(plan);
             CarnisMod.LOGGER.info("[CarnisEconomy] event=bulb_build_prepare member={} pos={} hive={} tx={} result={}", member, pos, hive, tx, prepared);
             if (prepared != HiveSpendJournal.Result.APPLIED) return false;

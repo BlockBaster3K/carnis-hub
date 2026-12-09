@@ -33,9 +33,11 @@ public final class HiveOwnershipTest {
         fails(() -> r.resolve(List.of(missing), true));
         HiveOwnership copy = HiveOwnership.restore(r.snapshot());
         check(copy.block(42L).hive().equals(a) && copy.entity(nexus).hive().equals(a), "restore ownership");
+        check(copy.heartPositions(a).equals(List.of(42L)) && copy.heartPositions(b).isEmpty(), "heart index restored and hive-isolated");
         check(!copy.removeBlock(42L, replacement), "stale removal fails");
         check(copy.removeBlock(42L, block) && copy.bindBlock(42L, replacement, b, BlockKind.ORGAN), "replacement after confirmed destruction");
         check(!copy.removeBlock(42L, block) && copy.block(42L).hive().equals(b), "old event cannot remove replacement");
+        check(copy.heartPositions(a).isEmpty() && copy.heartPositions(b).isEmpty(), "heart index removes only verified heart");
         check(!copy.removeEntity(nexus, b) && copy.removeEntity(nexus, a), "entity removal guarded");
         check(copy.hasHive(a) && copy.hasHive(b), "hive survives lost centers");
         var binding = new HiveOwnership.BlockBinding(1L, block, a, BlockKind.HEART);
