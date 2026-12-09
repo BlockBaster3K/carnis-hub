@@ -1,0 +1,120 @@
+{
+  "models": [
+    {
+      "name": "infected_blaze_a",
+      "cubes": 49,
+      "bones": 38,
+      "atlas": [
+        256,
+        256
+      ],
+      "size": [
+        2.3,
+        2.4,
+        2.3
+      ],
+      "center": [
+        0,
+        15,
+        0
+      ],
+      "box_uv": false,
+      "glow": true,
+      "glow_color": "#00FFFF",
+      "glow_px": 2,
+      "glow_colors": [
+        "#00FFFF"
+      ],
+      "clips": [
+        {
+          "key": "animation.infected_blaze_a.idle",
+          "name": "idle",
+          "length": 10,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_blaze_a.orbit",
+          "name": "orbit",
+          "length": 10,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_blaze_a.vortex",
+          "name": "vortex",
+          "length": 1,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_blaze_a.hurt",
+          "name": "hurt",
+          "length": 0.5,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_blaze_a.death",
+          "name": "death",
+          "length": 0.75,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "name": "infected_blaze_b",
+      "cubes": 44,
+      "bones": 33,
+      "atlas": [
+        256,
+        256
+      ],
+      "size": [
+        2.3,
+        2.4,
+        2.3
+      ],
+      "center": [
+        0,
+        15,
+        0
+      ],
+      "box_uv": false,
+      "glow": true,
+      "glow_color": "#00FFFF",
+      "glow_px": 2,
+      "glow_colors": [
+        "#00FFFF"
+      ],
+      "clips": [
+        {
+          "key": "animation.infected_blaze_b.idle",
+          "name": "idle",
+          "length": 10,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_blaze_b.orbit",
+          "name": "orbit",
+          "length": 10,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_blaze_b.mortar",
+          "name": "mortar",
+          "length": 1,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_blaze_b.hurt",
+          "name": "hurt",
+          "length": 0.5,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_blaze_b.death",
+          "name": "death",
+          "length": 0.75,
+          "loop": false
+        }
+      ]
+    }
+  ]
+}
