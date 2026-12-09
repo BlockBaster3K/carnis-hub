@@ -49,13 +49,13 @@ public final class ManualHiveBootstrap {
         if(count>1) return new Selection("multiple_hearts",null);
         return new Selection(count==1 ? "one" : "none",selected);
     }
-    private static BlockPos anchor(HiveEconomyData data, BlockPos center, BlockPos excluded) {
+    private static BlockPos anchor(ServerLevel level, HiveEconomyData data, BlockPos center, BlockPos excluded) {
         BlockPos above=center.offset(0,1,0);
-        if(!above.equals(excluded) && data.block(above.asLong())==null && !data.claimsSpendPosition(above.asLong())
+        if(!above.equals(excluded) && level.isInWorldBounds(above) && level.hasChunkAt(above) && data.block(above.asLong())==null && !data.claimsSpendPosition(above.asLong())
                 && !data.claimsPromotionPosition(above.asLong())) return above;
         for(int dy=0;dy<=2;dy++) for(int x=-1;x<=1;x++) for(int z=-1;z<=1;z++) {
             BlockPos p=center.offset(x,dy,z);
-            if(p.equals(excluded) || data.block(p.asLong())!=null || data.claimsSpendPosition(p.asLong())
+            if(p.equals(excluded) || !level.isInWorldBounds(p) || !level.hasChunkAt(p) || data.block(p.asLong())!=null || data.claimsSpendPosition(p.asLong())
                     || data.claimsPromotionPosition(p.asLong())) continue;
             return p;
         }
@@ -70,7 +70,7 @@ public final class ManualHiveBootstrap {
             CarnisMod.LOGGER.info("[CarnisEconomy] event=manual_wait source={} pos={} reason={}",source,center,s.status());
             return null;
         }
-        BlockPos pos=anchor(data,center,exclude);
+        BlockPos pos=anchor(level,data,center,exclude);
         if(pos==null) return null;
         UUID hive=id("hive",source);
         var result=data.startFocusDurably(new HiveStarterJournal.Plan(source,hive,pos.asLong(),id("anchor",source)));
@@ -113,7 +113,7 @@ public final class ManualHiveBootstrap {
         if(!level.getServer().isSameThread()) throw new IllegalStateException("server thread required");
         BlockPos pos=heart.getBlockPos();
         if(source==null || heart.isRemoved() || !heart.economicIdentityValid() || !level.hasChunkAt(pos)
-                || level.getBlockEntity(pos)!=heart) return false;
+                || level.getBlockEntity(pos)!=heart || !level.getBlockState(pos).is(com.carnis.mod.init.ModBlocks.PULSING_HEART.get())) return false;
         try {
             var data=HiveEconomyStore.openOrInitializeNewWorld(level);
             UUID instance=id("heart",source), hive; var prior=data.block(pos.asLong());
@@ -121,7 +121,8 @@ public final class ManualHiveBootstrap {
                 if(prior.kind()!=HiveOwnership.BlockKind.HEART || !instance.equals(prior.instance())) return false;
                 hive=prior.hive();
             } else {
-                if(heart.economicHiveId()!=null) return false;
+                if(heart.economicHiveId()!=null || data.claimsSpendPosition(pos.asLong())
+                        || data.claimsPromotionPosition(pos.asLong())) return false;
                 hive=existingOrNew(level,data,source,pos,pos);
                 if(hive==null || !data.bindBlock(pos.asLong(),instance,hive,HiveOwnership.BlockKind.HEART)) return false;
             }

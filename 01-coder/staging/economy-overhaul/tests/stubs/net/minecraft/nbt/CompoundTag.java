@@ -9,7 +9,7 @@ public class CompoundTag extends Tag {
     public boolean contains(String k) { return values.containsKey(k); }
     public boolean contains(String k, int type) {
         Object o = values.get(k);
-        return switch (type) { case TAG_INT -> o instanceof Integer; case TAG_LONG -> o instanceof Long;
+        return switch (type) { case TAG_BYTE -> o instanceof Boolean; case TAG_INT -> o instanceof Integer; case TAG_LONG -> o instanceof Long;
             case TAG_STRING -> o instanceof String; case TAG_LIST -> o instanceof ListTag; case TAG_COMPOUND -> o instanceof CompoundTag; default -> false; };
     }
     public int getInt(String k) { return (Integer) values.getOrDefault(k, 0); }

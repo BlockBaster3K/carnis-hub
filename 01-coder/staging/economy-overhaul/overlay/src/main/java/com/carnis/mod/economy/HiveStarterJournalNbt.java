@@ -40,7 +40,11 @@ final class HiveStarterJournalNbt {
                     if (!item.contains("Pos", Tag.TAG_LONG) || !item.hasUUID("Id")) throw new IllegalArgumentException("invalid heart origin");
                     var origin = new HiveStarterJournal.HeartOrigin(item.getLong("Pos"), item.getUUID("Id"));
                     hearts.add(origin);
-                    if (item.getBoolean("ManualStarClaimed")) claims.add(java.util.Map.entry(p.hive(), origin));
+                    if (item.contains("ManualStarClaimed")) {
+                        if (!item.contains("ManualStarClaimed", Tag.TAG_BYTE) || !item.getBoolean("ManualStarClaimed"))
+                            throw new IllegalArgumentException("invalid manual star claim");
+                        claims.add(java.util.Map.entry(p.hive(), origin));
+                    }
                 }
             }
             entries.add(new HiveStarterJournal.Entry(p, HiveStarterJournal.Stage.valueOf(t.getString("Stage")), hearts));

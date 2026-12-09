@@ -83,13 +83,13 @@ dfa046e3e34f48312cb9d6544c6d7cb23e413fad3a25316efb22a615b3e488fe  ./src/main/jav
 47e7210184c29cd044143567946a2aa7d194cbed705f05fdbfd0132a8a28917b  ./src/main/java/com/carnis/mod/economy/HiveSpendJournal.java
 3bb8b8f6e8a599efd90605552de12b91fb123fdd188ad73e47c7a40adb08b67f  ./src/main/java/com/carnis/mod/economy/HiveSpendJournalNbt.java
 86f10785bb96ae8acc6cd2da8da4999e3ace066ed18bda8cf95f9bdc37305f8e  ./src/main/java/com/carnis/mod/economy/HiveStarterJournal.java
-769e0e5610c64164b5d88e3ccd3a39cf4e947a2fb053fea8deb1dce20806ab54  ./src/main/java/com/carnis/mod/economy/HiveStarterJournalNbt.java
+9114e2261c1930b6828ee39f59cb299ad093ccf8e768726d0e8bb76bf704e504  ./src/main/java/com/carnis/mod/economy/HiveStarterJournalNbt.java
 64264258bef54031d37015a22d1c3cdb6a7502510e48e3338bd46644968da004  ./src/main/java/com/carnis/mod/economy/HiveTreasuryData.java
 1dbde64120a825c9969d947ba4af74d502f7fd9aa26d7ce81af963c3e83a5854  ./src/main/java/com/carnis/mod/economy/LegacyFundEscrow.java
 e2fc42f311950326c354c9c102c99a9674872cdad0f0a590a628d66205fccecb  ./src/main/java/com/carnis/mod/economy/LegacyFundEscrowNbt.java
 538cc88802e9d17f14b7e0ab5ca962d346b789d7eb04d11afa58c076800ed820  ./src/main/java/com/carnis/mod/economy/LegacyHeartSiteFence.java
 4b5f684d4c68c32844ea916c36411a77269c16d9224180ee8adfed8ecf39e7d3  ./src/main/java/com/carnis/mod/economy/LegacyMemberFence.java
-18f9e20ec0e3446caf8707895b091d09a56ab8d8b8be8a05f8cf97c62bdab436  ./src/main/java/com/carnis/mod/economy/ManualHiveBootstrap.java
+28848a7e344922dbcf168df7936750796d63d9886cb742ea14579e6bb2f792dc  ./src/main/java/com/carnis/mod/economy/ManualHiveBootstrap.java
 3f11f54abd52441431a4e5e17cce2db17a8cafe7ac087f5923762b1f344c2129  ./src/main/java/com/carnis/mod/economy/NaturalHeartLocator.java
 6f5efc2b5cf660e56bb9a147fdff04820b9738c1c306501bced645612c3cf20e  ./src/main/java/com/carnis/mod/economy/NaturalSeedArea.java
 673743dcd690bdab3254eea71df0952ea6d29cc3e06fb86da202ebb82ea24192  ./src/main/java/com/carnis/mod/economy/NaturalSpawnSource.java

@@ -45,6 +45,14 @@ public final class ManualHiveBootstrapTest {
    check(ManualHiveBootstrap.tendril(level,distant) && !heartHive.equals(HiveFocusGame.memberHive(level,distant)),"distant independent hive");
    place(level,new BlockPos(150,65,0));var nearby=spawn(level,new BlockPos(151,65,0));
    check(!ManualHiveBootstrap.tendril(level,nearby) && data.starter(nearby.getUUID())==null,"unconfirmed legacy heart defers");
+   var badBlockWorld=new ServerLevel(server,"badblock");var badPos=new BlockPos(0,65,0);var badHeart=place(badBlockWorld,badPos);
+   badBlockWorld.testStates.put(badPos,new net.minecraft.world.level.block.state.BlockState());var badSource=UUID.randomUUID();
+   check(!ManualHiveBootstrap.heart(badBlockWorld,badHeart,badSource) && HiveEconomyStore.attachIfInitialized(badBlockWorld)==null,"stale block entity cannot create grant");
+   var heldWorld=new ServerLevel(server,"held-heart");var heldData=HiveEconomyStore.openOrInitializeNewWorld(heldWorld);
+   var heldTendril=spawn(heldWorld,new BlockPos(70,65,0));check(ManualHiveBootstrap.tendril(heldWorld,heldTendril),"held test account");
+   var heldHive=HiveFocusGame.memberHive(heldWorld,heldTendril);var heldPos=new BlockPos(0,65,0);var heldHeart=place(heldWorld,heldPos);
+   var tx=UUID.randomUUID();check(heldData.prepareSpendDurably(new HiveSpendJournal.Plan(tx,heldHive,HiveSpendJournal.Action.SEED_BUFFER,5,heldPos.asLong(),UUID.randomUUID()))==HiveSpendJournal.Result.APPLIED,"held target");
+   var heldSource=UUID.randomUUID();check(!ManualHiveBootstrap.heart(heldWorld,heldHeart,heldSource) && heldData.starter(heldSource)==null,"manual heart cannot cross pending spend");
    var cross=new ServerLevel(server,"cross"); var ca=place(cross,new BlockPos(0,65,0)); var cb=place(cross,new BlockPos(50,65,0));
    check(ManualHiveBootstrap.heart(cross,ca,UUID.randomUUID()) && ManualHiveBootstrap.heart(cross,cb,UUID.randomUUID()) && !ca.economicHiveId().equals(cb.economicHiveId()),"separate distant hives");
    var middle=spawn(cross,new BlockPos(25,65,0));check(!ManualHiveBootstrap.tendril(cross,middle),"two distinct hives are ambiguous");
