@@ -57,8 +57,8 @@ public final class PulsingHeartBlock extends BaseEntityBlock {
         super.onPlace(state, level, pos, old, moving);
         if (!old.is(state.getBlock()) && level instanceof net.minecraft.server.level.ServerLevel server) {
             com.carnis.mod.world.HiveNetwork.observe(server, pos, state, true);
-            if (!com.carnis.mod.world.HivePromotionRuntime.active())
-                com.carnis.mod.world.infection.VeinMutationEngine.heartBeatBurst(server, pos);
+            // A placed heart is not yet bound. The infected-member birth path applies
+            // its initial star only after ownership and maturation are confirmed.
         }
     }
 

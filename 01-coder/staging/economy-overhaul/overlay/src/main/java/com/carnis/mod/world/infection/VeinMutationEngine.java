@@ -35,8 +35,6 @@ public final class VeinMutationEngine {
      * (2026-11-29): Улей развивает прежде всего область вокруг якоря.
      */
     private static final int SPREAD_HEART_RADIUS = 64;
-    /** Сколько очагов плоти получают толчок при появлении сердца. */
-    private static final int HEART_BEAT_BURST = 8;
     private static final Direction[] DIRECTIONS = Direction.values();
 
     private VeinMutationEngine() { }
@@ -380,28 +378,6 @@ public final class VeinMutationEngine {
             }
         }
         return false;
-    }
-
-    /**
-     * Импульс при появлении сердца (3.18.3): до {@value #HEART_BEAT_BURST}
-     * ближайших очагов живой плоти получают попытку роста немедленно —
-     * «сердце бьётся, плоть распространяется». Оплата биомассой — как при
-     * обычном тике роста.
-     */
-    public static void heartBeatBurst(ServerLevel level, BlockPos heartPos) {
-        java.util.List<BlockPos> flesh = HiveNetwork.get(level).positions(HiveNetwork.Kind.INFECTION, heartPos, 24);
-        flesh.addAll(HiveNetwork.get(level).positions(HiveNetwork.Kind.VEIN_SOIL_ANCHOR, heartPos, 24));
-        if (flesh.isEmpty()) return;
-        // 2026-11-29: в первую очередь — ближайшие к сердцу очаги, а не случайные.
-        flesh.sort(java.util.Comparator.comparingDouble(p -> p.distSqr(heartPos)));
-        int limit = Math.min(HEART_BEAT_BURST, flesh.size());
-        for (int burst = 0; burst < limit; burst++) {
-            BlockPos source = flesh.get(burst);
-            if (!loaded(level, source)) continue;
-            BlockState state = level.getBlockState(source);
-            if (!InfectionTickQueue.isInfectionSource(state) && !state.is(ModBlocks.VEINED_SOIL.get())) continue;
-            spread(level, source, level.random);
-        }
     }
 
     static boolean eligibleHost(ServerLevel level, BlockPos pos, BlockState state) {

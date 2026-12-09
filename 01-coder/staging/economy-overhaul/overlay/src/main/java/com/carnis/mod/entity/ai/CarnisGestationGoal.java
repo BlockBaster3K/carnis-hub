@@ -91,6 +91,8 @@ public final class CarnisGestationGoal extends Goal {
                                 mob.getUUID(), heartPos, restored);
                         return;
                     }
+                    // Only the newly matured infected member's proven heart can seed the birth star.
+                    com.carnis.mod.world.infection.HeartBirthInfection.apply(level, heart);
                 }
                 mob.discard();
             }

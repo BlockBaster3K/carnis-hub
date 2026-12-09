@@ -1004,8 +1004,8 @@ jobs:
           python3 -m zipfile -e "$BASE" "$RUNNER_TEMP/carnis-base"
           cp -a "$RUNNER_TEMP/carnis-base/." "$RUNNER_TEMP/carnis-staging/"
           cp -a 01-coder/staging/economy-overhaul/overlay/. "$RUNNER_TEMP/carnis-staging/"
-          sed -i 's/^mod_version=4\.11\.0$/mod_version=4.11.0-economy-test.11/' "$RUNNER_TEMP/carnis-staging/gradle.properties"
-          grep -qx 'mod_version=4.11.0-economy-test.11' "$RUNNER_TEMP/carnis-staging/gradle.properties"
+          sed -i 's/^mod_version=4\.11\.0$/mod_version=4.11.0-economy-test.11.1/' "$RUNNER_TEMP/carnis-staging/gradle.properties"
+          grep -qx 'mod_version=4.11.0-economy-test.11.1' "$RUNNER_TEMP/carnis-staging/gradle.properties"
       - name: Run isolated tests
         shell: bash
         env:
@@ -1035,9 +1035,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          JAR="$RUNNER_TEMP/carnis-staging/build/libs/carnis-4.11.0-economy-test.11.jar"
+          JAR="$RUNNER_TEMP/carnis-staging/build/libs/carnis-4.11.0-economy-test.11.1.jar"
           test -s "$JAR"
-          unzip -p "$JAR" META-INF/mods.toml | grep -F '4.11.0-economy-test.11'
+          unzip -p "$JAR" META-INF/mods.toml | grep -F '4.11.0-economy-test.11.1'
           unzip -Z1 "$JAR" | grep -Fx 'com/carnis/mod/economy/EyeEconomy.class'
           python3 01-coder/staging/economy-overhaul/tests/check_eye_reobf.py "$JAR"
           unzip -Z1 "$JAR" | grep -Fx 'com/carnis/mod/event/AmalgamationHandler.class'
@@ -1051,22 +1051,22 @@ jobs:
           path: ${{ runner.temp }}/economy-artifact/
           if-no-files-found: error
       - name: Publish requested experimental prerelease
-        if: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'release-economy-test.11:') }}
+        if: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'release-economy-test.11.1:') }}
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          TAG=v4.11.0-economy-test.11
+          TAG=v4.11.0-economy-test.11.1
           if gh release view "$TAG" >/dev/null 2>&1 || git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
             echo "::error::Test release or tag already exists; refusing to overwrite it"
             exit 1
           fi
           cd "$RUNNER_TEMP/economy-artifact"
           sha256sum -c SHA256SUMS.txt
-          gh release create "$TAG" carnis-4.11.0-economy-test.11.jar SHA256SUMS.txt \
+          gh release create "$TAG" carnis-4.11.0-economy-test.11.1.jar SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false \
-            --title "Carnis 4.11.0 — экономика, тест 11" \
+            --title "Carnis 4.11.0 — экономика, тест 11.1" \
             --notes-file "$GITHUB_WORKSPACE/01-coder/staging/economy-overhaul/TEST-RELEASE.md"
 
   publish-verified-economy-test3:

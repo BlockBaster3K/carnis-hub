@@ -72,7 +72,8 @@ public final class TissueBufferEconomy {
             if (e == null || e.state() != HiveSpendJournal.State.COMMITTED) return null;
             var p = e.plan();
             return (HiveSpendJournal.absorbFace(p.action()) != null && HiveSpendJournal.validGrowthReceipt(p.action(), p.cost())
-                    || p.action() == HiveSpendJournal.Action.SEED_BUFFER && p.cost() == 5) && p.targetPosition() != null
+                    || p.action() == HiveSpendJournal.Action.SEED_BUFFER && p.cost() == 5
+                    || p.action() == HiveSpendJournal.Action.HEART_SEED_BUFFER && p.cost() == 0) && p.targetPosition() != null
                     && p.targetPosition().longValue() == pos.asLong() && buffer.economicInstanceId().equals(p.transaction())
                     && expectedInstance(p.transaction(), kind).equals(p.targetInstance())
                     && buffer.economicHiveId().equals(p.hive()) ? p.hive() : null;

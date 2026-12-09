@@ -12,7 +12,7 @@ d26bde8cecd95ef253766ab71a25fd61e9cf8a0a43fb2d5b6ddd784e85563d83  ./src/main/jav
 4aeb813a7ece2821b188b40da90f3a6346062530a034ff549e620134caaf4d78  ./src/main/java/com/carnis/mod/block/HiveMultipart.java
 2aa0ad7ce3e47504020f6ae9dd7a3b645d2f9d45d71a4bac7e6f6c26c9b17b2d  ./src/main/java/com/carnis/mod/block/NerveDomeCoreBlock.java
 b7f8b46e346547d71a64fec48847e9f8f7a823d1d84b8945be7d61b810a5723c  ./src/main/java/com/carnis/mod/block/NervePillarBlock.java
-7c823ff3e855387efbd92232f75f8d3c5f1f9fdd8c430d8053e193f2894ef8ad  ./src/main/java/com/carnis/mod/block/PulsingHeartBlock.java
+34adf0f0692f8195d1d953149c448a6e44e37cbdd42654f96bd83fc58f304c89  ./src/main/java/com/carnis/mod/block/PulsingHeartBlock.java
 6b800f03f325cfc6155d5f0cb16864020df21f2650084a2815c4f5c879b8dca3  ./src/main/java/com/carnis/mod/block/RibBarricadeBlock.java
 3eba9e2291d445881be2c5e696d2abc2485141d813e893bb9a336d3cacdf23d0  ./src/main/java/com/carnis/mod/block/SentinelSpireBlock.java
 285a18af03569cc80e04ef0088753d1c7c12019fef5e8d98c0169dda7bcafb27  ./src/main/java/com/carnis/mod/block/SporeBloomerBlock.java
@@ -64,6 +64,7 @@ e9338434454b8d4973b1e6c46ed61fe480fa9d049d3bd68bcead43d31914e32b  ./src/main/jav
 2630f7ad96a4234dc9def6f0d9856ceffb83feb606c4f7890ed0d3329f527880  ./src/main/java/com/carnis/mod/economy/GrowthBoostPolicy.java
 89ec3af6a411a9e3529ce04d9a87bdc7d8dc17b3174ef68c27f9a5df49befb99  ./src/main/java/com/carnis/mod/economy/HeartBirthEconomy.java
 1a14d1a1488ccacde86500b4384256a7f7bdc46c3469f3800d58f789f69764d0  ./src/main/java/com/carnis/mod/economy/HeartOrganEconomy.java
+3c85853a534c50acd618b20f5a6912a9a73c36246b492e3ae2ff9e4e2552945c  ./src/main/java/com/carnis/mod/economy/HeartSeedBufferEconomy.java
 3ac2bf95bf5bc44cd8713b082a3432bb0ddfe432dbac719554afc459ae1515c1  ./src/main/java/com/carnis/mod/economy/HeartSentinelBirth.java
 4383ebd211ac39a3486c0dd626233b0b62b45bfbfd7d081d8b1f1aef3e73ab40  ./src/main/java/com/carnis/mod/economy/HiveAlarmEconomy.java
 c31e227513a2ba33e62e4d7b059bf7fe7b4995916bbcf5cfa413691a3e1eef42  ./src/main/java/com/carnis/mod/economy/HiveEconomyData.java
@@ -79,7 +80,7 @@ f9b01a4ee4702d4f69c66837285a961f997606bc42b85078e87960346de9ade2  ./src/main/jav
 8a34464f1119f2f0feb09c52f9d7950f0113d0c1a177031fa87cf1e7b40a3b4d  ./src/main/java/com/carnis/mod/economy/HivePromotionJournal.java
 e136623edd885269d1c77692a57227671fad675a85e4ea9f3b983b09ca0b49b2  ./src/main/java/com/carnis/mod/economy/HivePromotionJournalNbt.java
 dfa046e3e34f48312cb9d6544c6d7cb23e413fad3a25316efb22a615b3e488fe  ./src/main/java/com/carnis/mod/economy/HivePromotionObserver.java
-e4405d80b99b172c4f61ed7c77d020cea4fc036880823ccce445faa0c30d0c53  ./src/main/java/com/carnis/mod/economy/HiveSpendJournal.java
+47e7210184c29cd044143567946a2aa7d194cbed705f05fdbfd0132a8a28917b  ./src/main/java/com/carnis/mod/economy/HiveSpendJournal.java
 3bb8b8f6e8a599efd90605552de12b91fb123fdd188ad73e47c7a40adb08b67f  ./src/main/java/com/carnis/mod/economy/HiveSpendJournalNbt.java
 1f69c678c953edf7303d5e99a03886755df75dbfaa67cb098e43da1ee007f35b  ./src/main/java/com/carnis/mod/economy/HiveStarterJournal.java
 8941151030e318c5631d637d6d1ea70f4f5a96a1b2fbab32cb069f4cee2430af  ./src/main/java/com/carnis/mod/economy/HiveStarterJournalNbt.java
@@ -110,7 +111,7 @@ f7436da48a295ffe1f8ab6ee4379767e0cc1978d33f782175cec400509cb6e49  ./src/main/jav
 f84d23b263de5b2dd9eb134a70c327b49856f13ed1fe48863fd470e0bc2f6573  ./src/main/java/com/carnis/mod/economy/SpireEconomy.java
 054cb5fbb5e57535556db9a4861aa82af4a59692b82feb81d4836d58c525077a  ./src/main/java/com/carnis/mod/economy/SynapticPylonEconomy.java
 9ed0cc4a3d742bef8efc43eb43ae7eb282ef427589db99c5d83eb1d2bdf50206  ./src/main/java/com/carnis/mod/economy/TendrilInoculation.java
-5e5af583507c34bacedc3b3d14c274a617498a97c7b3d7569d923d717a2e63de  ./src/main/java/com/carnis/mod/economy/TissueBufferEconomy.java
+72a481556e45856f1a335552224e995249760cb979f4ba2c7eaee1b951994b34  ./src/main/java/com/carnis/mod/economy/TissueBufferEconomy.java
 964ca94253f4e98136b7741df5e9cf26b51e6d8db5d883b2cf12313d24efa4eb  ./src/main/java/com/carnis/mod/economy/TreasuryLedger.java
 c3b32881035ef569993a9d70197af0e97540b9e95f23a305818b373635519cf8  ./src/main/java/com/carnis/mod/economy/VeinGrowthEconomy.java
 3a78240254fa46f6ef599a32b1a1ecf8866643bdc4787e777246a7db024d57ea  ./src/main/java/com/carnis/mod/economy/VerticalBuildFence.java
@@ -126,7 +127,7 @@ a4ed983feaacc9863b71a3b7cd35cf244ae2717f35d7edc88377ece6e0f17326  ./src/main/jav
 c7095af2482e7f0eb4386e1c29f72f3675b8db305f5f135b3833a9df3ec44bbc  ./src/main/java/com/carnis/mod/entity/SecondWaveInfectedEntity.java
 1cd1a79c2584be3cae6355fa32ad0d53b1781c9f501f1c8f8a3529f6442c049a  ./src/main/java/com/carnis/mod/entity/ai/AmalgamBiomassFeast.java
 87576796d0113a98f044fd42beb31bc7fcae64c3165bffccb60f0de436373e9d  ./src/main/java/com/carnis/mod/entity/ai/CarnisFeedingGoal.java
-8de3c02991b47d271784ec5e1c43f35f9a1b4704b64388ceca0da9af14c70a0c  ./src/main/java/com/carnis/mod/entity/ai/CarnisGestationGoal.java
+36f239f9aea5d9d840aff7a1b890c6b4319d480d8fbf97e573a6fb8a6a286193  ./src/main/java/com/carnis/mod/entity/ai/CarnisGestationGoal.java
 8d58b1cb6c75c06dcd53c9cdf2e00006a45e3946b8ae443531394c90b8869749  ./src/main/java/com/carnis/mod/event/AcceptedLegacyKillQueue.java
 bcea4e3dfa507c50bad45d4eae3518ce321a44c4cb0e50ca9104204bb91355fd  ./src/main/java/com/carnis/mod/event/AmalgamationHandler.java
 b39cb1304c700719cf9cb1ff524b3a8e9a752f096e23e82dd71f884088b8b7f0  ./src/main/java/com/carnis/mod/event/CarnisEvents.java
@@ -153,10 +154,11 @@ d940bd8d43ab16ff296e645e0278cdc95cb43bd2f06c8b57ce183216c92ad340  ./src/main/jav
 00994c43e7b9ca0f9cc3dc3a0686688aecfd9e1273a4e581ed3b1a3858a831c6  ./src/main/java/com/carnis/mod/world/PromotionWorldChanges.java
 ecdd1bfed57d96e196cfb0ccc48f1e24f7cec0def765f2ae9a619dd091d4393a  ./src/main/java/com/carnis/mod/world/SkystalkerBirths.java
 07a464171a41bdafe4023de97db1c9aacdad7d829bc03e706bb85c8c73065d30  ./src/main/java/com/carnis/mod/world/infection/FleshFeeding.java
+751aa25831e422f33ea2011a81ea0f62655aa450759e5414fe2bcd2042881005  ./src/main/java/com/carnis/mod/world/infection/HeartBirthInfection.java
 5074beeeee019cdf600defd378dc8f6cd2708aaa251afbb0b645de4aa0472752  ./src/main/java/com/carnis/mod/world/infection/InfestationMappings.java
 486fff668cff07be8dadc580489c84289cd50b2d3caeff0d1a7dd8fb596f9109  ./src/main/java/com/carnis/mod/world/infection/VeinGeometryPolicy.java
 fe33d449dda5848a9797c923cdf536f254cbbd192a20d898a0ed2d76d21d31ac  ./src/main/java/com/carnis/mod/world/infection/VeinGeometryWorld.java
-678a352fa29e6179bcbe5220ef40037459873d18c0375d99180e68da24ac7109  ./src/main/java/com/carnis/mod/world/infection/VeinMutationEngine.java
+b89bc941cdb61cd132b0c1e5f6d2af2883323f28056dfd47d632b9af63cf3f7b  ./src/main/java/com/carnis/mod/world/infection/VeinMutationEngine.java
 1d6ac4012e6ec4b2efce6dec0ec0c6e4ccc07f02f0dbfa4879aa4d6e6983be2e  ./src/main/java/com/carnis/mod/world/infection/VeinPendingPulses.java
 0284fc2ce6a9c9e71522dacd09c9808041b5fb41d67ee997bd0d2515435cd6b3  ./src/main/java/com/carnis/mod/world/infection/VeinTierEngine.java
 425980cd052fd5019f1ad3ecd2143905d35f2828238497a5bed23fd956a32730  ./src/main/resources/assets/carnis/blockstates/gastric_basin_anchor.json
