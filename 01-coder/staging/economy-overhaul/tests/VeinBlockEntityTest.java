@@ -7,7 +7,10 @@ public class VeinBlockEntityTest {
   var b=new FleshVeinsBlockEntity(new BlockPos(),new BlockState());var hive=UUID.randomUUID();var tx=UUID.randomUUID();var parentId=UUID.randomUUID();var parentPos=new BlockPos(7,8,9);
   UUID lineage=b.identity(); b.setParent(parentPos,parentId);b.setAbsorptionPending(true);
   check(b.bindEconomicIdentity(hive,tx) && !b.bindEconomicIdentity(UUID.randomUUID(),tx),"bind once");
+  check(b.observeJam(true,123,100)==0 && b.observeJam(true,123,400)==300,"jam accumulates only observed time");
   var c=new FleshVeinsBlockEntity(new BlockPos(),new BlockState()); c.load(save(b));
+  check(c.observeJam(true,123,10000)==300 && c.observeJam(true,123,10300)==600,"unloaded time not counted across NBT reload");
+  c.clearJam();check(c.observeJam(true,123,10500)==0,"neighbour update resets maturation");
   check(hive.equals(c.economicHiveId())&&tx.equals(c.economicInstanceId())&&lineage.equals(c.identity()),"economic and lineage IDs saved");
   check(parentId.equals(c.parentIdentity())&&parentPos.equals(c.parentPos())&&c.absorptionPending(),"existing parent and pending absorption preserved");
   var corrupt=new CompoundTag();corrupt.putUUID("carnis:economy_hive",hive);c.load(corrupt);

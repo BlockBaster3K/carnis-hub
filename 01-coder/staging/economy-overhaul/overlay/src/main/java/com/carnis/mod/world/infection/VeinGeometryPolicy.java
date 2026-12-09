@@ -27,21 +27,30 @@ public final class VeinGeometryPolicy {
      */
     public static Map<Pos,Integer> calculate(Collection<Pos> veins, Collection<Pos> flesh,
                                               Set<Pos> jammed, Map<Pos,Long> stableTicks) {
-        Set<Pos> nodes = Set.copyOf(veins), anchors = Set.copyOf(flesh);
+        return calculate(veins, flesh, flesh, jammed, stableTicks);
+    }
+    /** Anchors may contain temporary seeded soil; only actual flesh counts as enclosing contact. */
+    public static Map<Pos,Integer> calculate(Collection<Pos> veins, Collection<Pos> anchorPoints,
+                                              Collection<Pos> actualFlesh, Set<Pos> jammed, Map<Pos,Long> stableTicks) {
+        Set<Pos> nodes = Set.copyOf(veins), anchors = Set.copyOf(anchorPoints), flesh = Set.copyOf(actualFlesh);
         if (anchors.isEmpty()) return Map.of();
         Map<Pos, Long> distances = new HashMap<>();
         Map<Pos, Integer> tiers = new HashMap<>();
         for (Pos node : nodes) {
             long distance = Long.MAX_VALUE; int faces = 0;
-            for (Pos anchor : anchors) { long d = node.distance(anchor); distance = Math.min(distance, d); if (d == 1) faces++; }
+            for (Pos anchor : anchors) distance = Math.min(distance, node.distance(anchor));
+            for (Pos anchor : flesh) if (node.distance(anchor) == 1) faces++;
             distances.put(node, distance);
             tiers.put(node, Math.max(1, Math.min(4, faces)));
         }
         // Strictly increasing distance makes edges acyclic; three rounds suffice for T4.
         for (int pass=0; pass<3; pass++) {
             Map<Pos,Integer> next = new HashMap<>(tiers);
-            for (Pos node : nodes) for (Pos other : nodes) {
-                if (node.neighbour(other) && distances.get(other) > distances.get(node))
+            for (Pos node : nodes) for (int x=-1; x<=1; x++) for (int y=-1; y<=1; y++) for (int z=-1; z<=1; z++) {
+                if (x==0 && y==0 && z==0) continue;
+                Pos other = new Pos(node.x()+x, node.y()+y, node.z()+z);
+                Long otherDistance = distances.get(other);
+                if (otherDistance != null && otherDistance > distances.get(node))
                     next.put(node, Math.min(4, Math.max(next.get(node), 1 + tiers.get(other))));
             }
             tiers = next;

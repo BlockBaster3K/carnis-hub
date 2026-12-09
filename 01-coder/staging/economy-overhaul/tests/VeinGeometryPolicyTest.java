@@ -12,6 +12,8 @@ public class VeinGeometryPolicyTest {
   check(same.values().stream().allMatch(t->t==1),"chain parallel to nearest flesh remains T1");
   var away=p(1,2,0); var ext=tiers(List.of(a,b,c,d,away),floor);
   check(ext.get(b)==2 && ext.get(away)==1,"one outward vein raises adjacent near-flesh predecessor");
+  var temp=VeinGeometryPolicy.calculate(List.of(a),floor,List.of(),Set.of(),Map.of());
+  check(temp.get(a)==1,"soil anchors do not add enclosing flesh tiers");
   var ring=List.of(p(-1,1,0),p(1,1,0),p(0,1,-1),p(0,1,1));
   check(tiers(List.of(a),ring).get(a)==4,"four flesh neighbours yield T4");
   var jam=VeinGeometryPolicy.calculate(List.of(a,b),ring.subList(0,3),Set.of(a,b),Map.of(a,599L,b,600L));

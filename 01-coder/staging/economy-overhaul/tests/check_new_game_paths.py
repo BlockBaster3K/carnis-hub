@@ -104,3 +104,7 @@ assert 'pending.entrySet()' in basin and 'server.getEntity(entry.getKey()) != vi
 assert '!entry.getKey().equals(victim.getUUID())' in basin
 assert 'literal("organ")' in commands and 'literal("member")' in commands
 print('check_new_game_paths: PASS (source structure only)')
+assert 'BlockPos heartPos = mob.blockPosition()' in gestation
+assert 'target.isAir()' in gestation and 'level.getBlockEntity(heartPos) == null' in gestation
+assert 'DestructionFence.unclaimed(level, support)' in gestation and 'DestructionFence.allowed(level, heartPos)' in gestation
+assert 'setBlockAndUpdate(ground, ModBlocks.PULSING_HEART' not in gestation

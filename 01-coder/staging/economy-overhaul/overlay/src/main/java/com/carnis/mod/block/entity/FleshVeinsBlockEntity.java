@@ -23,6 +23,18 @@ public final class FleshVeinsBlockEntity extends BlockEntity {
     private BlockPos parentPos;
     private UUID parentIdentity;
     private boolean absorptionPending;
+    private long jamSignature, jamProgress, jamLast = -1L;
+    /** Runtime last-tick is deliberately not persisted: unloaded time never matures a vein. */
+    public void clearJam() { if (jamProgress != 0 || jamLast != -1L) { jamProgress=0; jamLast=-1L; setChanged(); } }
+    public long observeJam(boolean jammed, long signature, long now) {
+        if (!jammed) { if (jamProgress != 0 || jamLast != -1) { jamProgress=0; jamLast=-1; setChanged(); } return 0; }
+        if (jamLast < 0 || signature != jamSignature || now < jamLast) {
+            if (signature != jamSignature || now < jamLast) jamProgress=0;
+            jamSignature=signature; jamLast=now; setChanged(); return jamProgress;
+        }
+        jamProgress = Math.min(600L, jamProgress + Math.min(600L, now - jamLast)); jamLast=now; setChanged();
+        return jamProgress;
+    }
 
     public FleshVeinsBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.FLESH_VEINS.get(), pos, state);
@@ -43,6 +55,7 @@ public final class FleshVeinsBlockEntity extends BlockEntity {
     @Override protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         economicIdentity.write(tag);
+        if (jamProgress > 0) { tag.putLong("VeinJamProgress", jamProgress); tag.putLong("VeinJamSignature", jamSignature); }
         if (identity != null) tag.putUUID("VeinIdentity", identity);
         if (parentPos != null && parentIdentity != null) {
             tag.putLong("VeinParentPos", parentPos.asLong()); tag.putUUID("VeinParentId", parentIdentity);
@@ -52,6 +65,8 @@ public final class FleshVeinsBlockEntity extends BlockEntity {
     @Override public void load(CompoundTag tag) {
         super.load(tag);
         economicIdentity = com.carnis.mod.economy.HiveNodeIdentity.readBlock(tag);
+        jamProgress = tag.contains("VeinJamProgress") ? Math.max(0L, Math.min(600L, tag.getLong("VeinJamProgress"))) : 0L;
+        jamSignature = tag.contains("VeinJamSignature") ? tag.getLong("VeinJamSignature") : 0L; jamLast = -1L;
         identity = tag.hasUUID("VeinIdentity") ? tag.getUUID("VeinIdentity") : null;
         parentPos = tag.contains("VeinParentPos") && tag.hasUUID("VeinParentId")
                 ? BlockPos.of(tag.getLong("VeinParentPos")) : null;

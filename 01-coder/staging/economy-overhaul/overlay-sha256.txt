@@ -6,6 +6,7 @@ e82b34e66f0dce6de11c42802c49261754efd0a03152c3fb6da19bb2f73f7103  ./src/main/jav
 c238af3d92441790b50d47b2c6f16e2d39a77811d0b66c13d03abbdc960970f4  ./src/main/java/com/carnis/mod/block/FleshBlock.java
 abb50d77c1e23122964895d96fa7ab8650757c12f644ab5f688b57808a1478f9  ./src/main/java/com/carnis/mod/block/FleshBulbBlock.java
 73ec56e3518ab84aff1292e0b6bb138979e70a8ea4a04c5f6e9e44321a117da8  ./src/main/java/com/carnis/mod/block/FleshIncineration.java
+10a9328af4ea0c43228afa93b73211c08d77e97061a5f7e1be96ae647f4e6a30  ./src/main/java/com/carnis/mod/block/FleshVeinsBlock.java
 1c35cc6fe803728f53de4fa2ab7e1aed8bd011f54e7f671276284255854f9993  ./src/main/java/com/carnis/mod/block/GastricBasinAnchorBlock.java
 d26bde8cecd95ef253766ab71a25fd61e9cf8a0a43fb2d5b6ddd784e85563d83  ./src/main/java/com/carnis/mod/block/HiveEyeBlock.java
 4aeb813a7ece2821b188b40da90f3a6346062530a034ff549e620134caaf4d78  ./src/main/java/com/carnis/mod/block/HiveMultipart.java
@@ -24,7 +25,7 @@ a56041be4b606b12b9c2e342e790e3b1ebe38f7549254174ce63afc13c3ae98a  ./src/main/jav
 3c8ee6cd9d38bffd9dcb3586170350e142cfcdc671ad864762e46d602a040082  ./src/main/java/com/carnis/mod/block/entity/EyeRelayBlockEntity.java
 60a58fbfb516a0ba6f715321e0f354e30c6bcaea50d6ecbb05dfa1c7de4a1392  ./src/main/java/com/carnis/mod/block/entity/FleshBulbBlockEntity.java
 df7c2de6275518eed54449721f96f28a79128ebceba8abfab1c6b2e71c7484e2  ./src/main/java/com/carnis/mod/block/entity/FleshTransitionBlockEntity.java
-32402226fcf5460676abf60d36927d0b510dc47534c4ce4297ff725e504031dc  ./src/main/java/com/carnis/mod/block/entity/FleshVeinsBlockEntity.java
+c28e527582a54a21cfc1c30199ebf200b6f3841a3ccd3322120ee6052e287405  ./src/main/java/com/carnis/mod/block/entity/FleshVeinsBlockEntity.java
 462854f07e79ed96964ee6ad98c3c2153c328b50aa24ac22befd56b3ca2e04f5  ./src/main/java/com/carnis/mod/block/entity/GastricBasinAnchorBlockEntity.java
 f8d7456ec45b80e9b039e5f8b12a0710d4ef28f8018a017f99f2f0a55a56f81f  ./src/main/java/com/carnis/mod/block/entity/HiveEyeBlockEntity.java
 b2321a47d0bf6d206f7cffc32a13e4185d346f86e2531401ef1ef93e1959a530  ./src/main/java/com/carnis/mod/block/entity/HiveStructureBlockEntity.java
@@ -153,9 +154,11 @@ d940bd8d43ab16ff296e645e0278cdc95cb43bd2f06c8b57ce183216c92ad340  ./src/main/jav
 ecdd1bfed57d96e196cfb0ccc48f1e24f7cec0def765f2ae9a619dd091d4393a  ./src/main/java/com/carnis/mod/world/SkystalkerBirths.java
 07a464171a41bdafe4023de97db1c9aacdad7d829bc03e706bb85c8c73065d30  ./src/main/java/com/carnis/mod/world/infection/FleshFeeding.java
 5074beeeee019cdf600defd378dc8f6cd2708aaa251afbb0b645de4aa0472752  ./src/main/java/com/carnis/mod/world/infection/InfestationMappings.java
-71fe99c55680635173fc5e584d617a7e6212f6a11d3926b62157eb1cbe517a51  ./src/main/java/com/carnis/mod/world/infection/VeinGeometryPolicy.java
-668e977f072e26a1527f3047d8b99fb02843ea1e6c57f24f8a89fc3c5d4bc6df  ./src/main/java/com/carnis/mod/world/infection/VeinMutationEngine.java
-14669faa2b3fc3027e00211daf4d42e1cc1cd6903a35e97eed770f3ab0c60546  ./src/main/java/com/carnis/mod/world/infection/VeinTierEngine.java
+486fff668cff07be8dadc580489c84289cd50b2d3caeff0d1a7dd8fb596f9109  ./src/main/java/com/carnis/mod/world/infection/VeinGeometryPolicy.java
+fe33d449dda5848a9797c923cdf536f254cbbd192a20d898a0ed2d76d21d31ac  ./src/main/java/com/carnis/mod/world/infection/VeinGeometryWorld.java
+678a352fa29e6179bcbe5220ef40037459873d18c0375d99180e68da24ac7109  ./src/main/java/com/carnis/mod/world/infection/VeinMutationEngine.java
+1d6ac4012e6ec4b2efce6dec0ec0c6e4ccc07f02f0dbfa4879aa4d6e6983be2e  ./src/main/java/com/carnis/mod/world/infection/VeinPendingPulses.java
+0284fc2ce6a9c9e71522dacd09c9808041b5fb41d67ee997bd0d2515435cd6b3  ./src/main/java/com/carnis/mod/world/infection/VeinTierEngine.java
 425980cd052fd5019f1ad3ecd2143905d35f2828238497a5bed23fd956a32730  ./src/main/resources/assets/carnis/blockstates/gastric_basin_anchor.json
 84c2b598fae4abf1e284881e10a43d737740d916a99049efe87ac0e983f2e55c  ./src/main/resources/data/carnis/tags/blocks/carnis_blocks.json
 c0f06c39c1b64ff43c2f4bb042670efb371e13bd9dd58d0a78bed2a9da3595c8  ./src/main/resources/data/carnis/tags/blocks/hive_blocks.json

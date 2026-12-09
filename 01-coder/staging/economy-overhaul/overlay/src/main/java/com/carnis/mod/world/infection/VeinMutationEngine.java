@@ -72,6 +72,7 @@ public final class VeinMutationEngine {
         // A paid or uncertain vein never spends the old dimension fund.
         if (!com.carnis.mod.economy.VeinGrowthEconomy.legacyVeinAllowed(level, pos)) {
             if (com.carnis.mod.economy.VeinGrowthEconomy.owner(level, pos) != null) {
+                if (!VeinGeometryWorld.update(level, pos)) return;
                 VeinTierEngine.retryAbsorption(level, pos);
                 state = level.getBlockState(pos);
                 if (com.carnis.mod.economy.VeinGrowthEconomy.owner(level, pos) != null) {

@@ -25,7 +25,8 @@ import java.util.UUID;
 /** Bounded pulses along recorded parent links; legacy veins keep their existing tiers. */
 public final class VeinTierEngine {
     private static final int MAX_CASCADE = 24; // Existing-world cut/lineage traversal.
-    private static final int MAX_CHAIN = 5;    // One root vein plus four descendants.
+    private static final int MAX_CHAIN = 8;    // Bounded lineage remains below MAX_CASCADE.
+    private static final int MAX_CHILDREN = 2;
     private static final long BIOMASS_PER_HOST = 5L;
     private record Link(BlockPos pos, UUID identity) { }
     private record Node(ServerLevel level, BlockPos pos) { }
@@ -57,8 +58,8 @@ public final class VeinTierEngine {
         if (first == null) return true; // living flesh / soil starts a new root
         VeinPendingPulses index = VeinPendingPulses.get(level);
         index.remember(first);
-        // Every branch is a chain: a vein cannot create a second child.
-        if (index.hasChildren(source, first.identity())) return false;
+        // Permit one bounded branch so a vein beside flesh can extend away from it.
+        if (index.childCount(source, first.identity()) >= MAX_CHILDREN) return false;
         Link current = new Link(source.immutable(), first.identity());
         Set<Link> seen = new HashSet<>();
         // Leave one step for the new child when validating its eventual anchor.
@@ -101,6 +102,8 @@ public final class VeinTierEngine {
         child.setParent(parentPos, parent.identity());
         VeinPendingPulses.get(level).remember(parent);
         VeinPendingPulses.get(level).remember(child);
+        // Paid tiers derive from current flesh geometry on a later tick, not ancestry pulses.
+        if (child.economicHiveId() != null) return;
         Link current = new Link(parentPos.immutable(), parent.identity());
         List<Link> full = new ArrayList<>(); Set<Link> seen = new HashSet<>();
         // Apply all tier increases before converting any hosts: neighbour updates may remove veins.
@@ -141,7 +144,7 @@ public final class VeinTierEngine {
             if (MultifaceBlock.hasFace(oldState, face) && VeinMutationEngine.loaded(level, host)
                     && HiveBody.isFlesh(level.getBlockState(host))) { hostBecameFlesh = true; break; }
         }
-        if (!ABSORBING.contains(new Node(level, pos)) && !hostBecameFlesh) cut(level, upstream);
+        if (removed.economicHiveId() == null && !ABSORBING.contains(new Node(level, pos)) && !hostBecameFlesh) cut(level, upstream);
     }
 
     /** Each ancestor was already queued independently; no forwarding is needed. */
