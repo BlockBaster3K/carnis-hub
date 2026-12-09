@@ -25,6 +25,14 @@ for v in 'ab':
  for (x,y,w,h),(X,Y,W,H) in combinations(rect,2):assert not (x<X+W and X<x+w and y<Y+H and Y<y+h)
  tex=Image.open(P/'textures'/f'{name}.png').convert('RGBA');mask=Image.open(P/'previews'/f'{name}_base_infection_mask.png').getchannel('A');glow=Image.open(P/'textures'/f'{name}_glowmask.png').convert('RGBA')
  assert {p[:3] for p in glow.getdata() if p[3]}=={(0,255,255)} and glow.getchannel('A').getbbox()
+ # Все внутренние стороны непрозрачны и привязаны к своей створке.
+ for part in ('base','lid'):
+  for suffix,face in [('west','east'),('east','west'),('front','south'),('back','north')]:
+   b=bn[part+'_inner_'+suffix];assert b['parent']==part
+   uv=b['cubes'][0]['uv'][face];x,y=uv['uv'];w,h=uv['uv_size']
+   assert tex.getchannel('A').crop((x,y,x+w,y+h)).getextrema()==(255,255),(v,part,suffix)
+ ceiling=bn['lid_inner_ceiling'];assert ceiling['parent']=='lid'
+ uv=ceiling['cubes'][0]['uv']['down'];x,y=uv['uv'];w,h=uv['uv_size'];assert tex.getchannel('A').crop((x,y,x+w,y+h)).getextrema()==(255,255)
  inset=0
  for part in ('base','lid'):
   base,layer=bn[part]['cubes'];masks={}

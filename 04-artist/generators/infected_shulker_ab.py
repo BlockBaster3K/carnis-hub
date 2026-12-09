@@ -44,6 +44,16 @@ def make(var):
  # Внутри пустой ванильной скорлупы видна живая подложка и опора головы.
  cube('inner_bed','base',[-7,.3,-7],[14,1,14],'flesh')
  cube('head_stalk','base',[-2,1,-2],[4,6,4],'flesh')
+ # Внутренняя облицовка — реальные кубы с нормалями внутрь, а не
+ # настройка DoubleSide песочницы; каждая часть следует своей створке.
+ for part in ('base','lid'):
+  lidpart=part=='lid';y=4.45 if lidpart else .35;h=11 if lidpart else 7
+  offset=.20 if lidpart else 0
+  cube(part+'_inner_west',part,[-7.9+offset,y,-7.16+offset],[1,h,14],'inner')
+  cube(part+'_inner_east',part,[6.9-offset,y+.08,-7.08+offset],[1,h,14],'inner')
+  cube(part+'_inner_front',part,[-7.15+offset,y+.16,-7.9+offset],[14,h,1],'inner')
+  cube(part+'_inner_back',part,[-6.85+offset,y+.24,6.9-offset],[14,h,1],'inner')
+ cube('lid_inner_ceiling','lid',[-6.73,14.9,-6.82],[14,1,14],'inner')
  if var=='a':
   # Силуэт замаскированной раковины, а при раскрытии — захват.
   cube('jaw_rim','lid',[-6,5,-10.1],[12,2,2],'flesh')
@@ -98,6 +108,11 @@ def make(var):
       if mat=='decal' and sig<.5:continue
       meat=flesh(pt);rgb=tuple(round(col[k]*(1-min(1,sig/.5))+meat[k]*min(1,sig/.5)) for k in range(3))
       if mat=='decal':mask.putpixel((x+ix,y+iy),(255,255,255,255))
+     elif mat=='inner':
+      q=F.fbm(pt[0]*.6+pt[2]*.21,pt[1]*.65+pt[2]*.27,4.1,3)
+      purple=(round(81+25*q),round(55+20*q),round(80+26*q));raw=flesh(pt)
+      sig=wound(pt,var,'lid' if n.startswith('lid_') else 'base')
+      rgb=tuple(round(purple[k]*(1-sig)+raw[k]*sig) for k in range(3))
      elif mat=='bone':
       t=F.fbm(pt[0]*.7+pt[2]*.31,pt[1]*.7+pt[2]*.29,1.3,3);rgb=(round(184+25*t),round(184+24*t),round(178+23*t))
      else:
@@ -155,13 +170,13 @@ def make(var):
 manifest=[make('a'),make('b')];(P/'viewer/models.json').write_text(json.dumps({'models':manifest},indent=2)+'\n')
 for f in ('three.module.js','OrbitControls.js','entity.js'):shutil.copy2(R/'04-artist/viewer'/f,P/'viewer'/f)
 three=P/'viewer/three.module.js';three.write_text(three.read_text().replace('\t\t\t \tmaterial = getMaterial( data.material );','\t\t\t\tmaterial = getMaterial( data.material );'))
-h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ ШАЛКЕР — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Две вариации · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=shulker-r5"').replace('В самих ассетах\n    угасание геометрическое (scale светящихся костей), поэтому по умолчанию выключено.','Только опция песочницы; в ассетах угасание не задано.').replace('    · <a href="./index.html">Нексус (старая витрина)</a>','')
+h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ ШАЛКЕР — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Две вариации · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=shulker-r6"').replace('В самих ассетах\n    угасание геометрическое (scale светящихся костей), поэтому по умолчанию выключено.','Только опция песочницы; в ассетах угасание не задано.').replace('    · <a href="./index.html">Нексус (старая витрина)</a>','')
 (P/'viewer/index.html').write_text(h)
 js=P/'viewer/entity.js';s=js.read_text().replace('0xff5c39','0x00ffff').replace("'#ff5c39'","'#00ffff'")
 s=s.replace('new THREE.AmbientLight(0x9a8a90, 0.62)', 'new THREE.AmbientLight(0xc7bdc2, 1.05)').replace('new THREE.DirectionalLight(0x7a8aff, 0.42)', 'new THREE.DirectionalLight(0xd2c8cc, 0.85)')
 s=s.replace('o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length ? \'\' : \' (статика)\'}`;', 'o.textContent = (m.name.endsWith(\'_a\') ? \'A — Живой капкан\' : \'B — Гравитационный пульсар\') + ` · ${m.cubes} кубов`;')
 s=s.replace('controls.maxPolarAngle = Math.PI * 0.55;', 'controls.maxPolarAngle = Math.PI * 0.98;').replace('сетка 20 fps','ключи 24/с').replace('габарит В×Ш×Г','примерный габарит В×Ш×Г')
 s=s.replace('const u0 = uv.getX(idx), v0 = uv.getY(idx);','const u0 = fi < 2 ? 1 - uv.getX(idx) : uv.getX(idx), v0 = uv.getY(idx);')
-s=s.replace('${name}.animation.json`','${name}.animation.json?v=shulker-r5`').replace('${name}.geo.json`','${name}.geo.json?v=shulker-r5`').replace('${name}.png`','${name}.png?v=shulker-r5`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=shulker-r5`').replace("fetch('./models.json')","fetch('./models.json?v=shulker-r5')")
+s=s.replace('${name}.animation.json`','${name}.animation.json?v=shulker-r6`').replace('${name}.geo.json`','${name}.geo.json?v=shulker-r6`').replace('${name}.png`','${name}.png?v=shulker-r6`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=shulker-r6`').replace("fetch('./models.json')","fetch('./models.json?v=shulker-r6')")
 js.write_text(s)
 (P/'index.html').write_text('<!doctype html><html lang="ru"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=viewer/"><title>Заражённый шалкер</title><a href="viewer/">Открыть песочницу</a></html>\n')

@@ -2,8 +2,8 @@
   "models": [
     {
       "name": "infected_shulker_a",
-      "cubes": 23,
-      "bones": 22,
+      "cubes": 32,
+      "bones": 31,
       "atlas": [
         256,
         256
@@ -60,8 +60,8 @@
     },
     {
       "name": "infected_shulker_b",
-      "cubes": 20,
-      "bones": 19,
+      "cubes": 29,
+      "bones": 28,
       "atlas": [
         256,
         256
