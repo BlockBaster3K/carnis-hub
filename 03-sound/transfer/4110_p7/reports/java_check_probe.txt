@@ -1,0 +1,4 @@
+[probe:tree] файлов 458 (1.9 МБ), дублей имён 0, ok=false, ошибок 3, предупреждений 0, примечаний 0, классов 0, jar null, добавление 745 мс, компиляция 7478 мс, heap 334 МБ
+  ERR ZzzProbe.java:7: incompatible types: java.lang.String cannot be converted to int
+  ERR ZzzProbe.java:8: cannot find symbol |   symbol:   class UndefinedType |   location: class com.carnis.zzz.ZzzProbe
+  ERR ZzzProbe.java:9: cannot find symbol |   symbol:   method noSuchMethod() |   location: variable l of type java.util.List<java.lang.String>

@@ -1,0 +1,119 @@
+{
+ "rounds": [
+  {
+   "round": 1,
+   "fixes": [
+    {
+     "kind": "throws",
+     "file": "hdr/carnisjdk/java/nio/channels/FileChannel.java",
+     "line": 31,
+     "removed": "java.io.IOException"
+    },
+    {
+     "kind": "add_method",
+     "class": "com.google.common.collect.Maps.SortedAsMapView",
+     "method": "reversed",
+     "owner": "java.util.SequencedMap",
+     "sig": "reversed()",
+     "file": "hdr/com/google/common/collect/Maps.java",
+     "text": "public java.util.SequencedMap reversed() { throw new UnsupportedOperationException(); }"
+    },
+    {
+     "kind": "add_method",
+     "class": "com.google.common.collect.Maps.TransformedEntriesSortedMap",
+     "method": "reversed",
+     "owner": "java.util.SequencedMap",
+     "sig": "reversed()",
+     "file": "hdr/com/google/common/collect/Maps.java",
+     "text": "public java.util.SequencedMap reversed() { throw new UnsupportedOperationException(); }"
+    },
+    {
+     "kind": "add_method",
+     "class": "com.google.common.collect.Maps.FilteredEntrySortedMap",
+     "method": "reversed",
+     "owner": "java.util.SequencedMap",
+     "sig": "reversed()",
+     "file": "hdr/com/google/common/collect/Maps.java",
+     "text": "public java.util.SequencedMap reversed() { throw new UnsupportedOperationException(); }"
+    },
+    {
+     "kind": "add_method",
+     "class": "com.google.common.collect.AbstractMapBasedMultimap.SortedAsMap",
+     "method": "reversed",
+     "owner": "java.util.SequencedMap",
+     "sig": "reversed()",
+     "file": "hdr/com/google/common/collect/AbstractMapBasedMultimap.java",
+     "text": "public java.util.SequencedMap reversed() { throw new UnsupportedOperationException(); }"
+    },
+    {
+     "kind": "throws",
+     "file": "hdr/cpw/mods/cl/JarModuleFinder.java",
+     "line": 31,
+     "removed": "java.io.IOException"
+    },
+    {
+     "kind": "add_method",
+     "class": "cpw.mods.niofs.union.UnionPath",
+     "method": "iterator",
+     "owner": "java.lang.Iterable",
+     "sig": "iterator()",
+     "file": "hdr/cpw/mods/niofs/union/UnionPath.java",
+     "text": "public java.util.Iterator iterator() { throw new UnsupportedOperationException(); }"
+    },
+    {
+     "kind": "add_method",
+     "class": "net.minecraft.server.packs.linkfs.LinkFSPath",
+     "method": "iterator",
+     "owner": "java.lang.Iterable",
+     "sig": "iterator()",
+     "file": "hdr/net/minecraft/server/packs/linkfs/LinkFSPath.java",
+     "text": "public java.util.Iterator iterator() { throw new UnsupportedOperationException(); }"
+    },
+    {
+     "kind": "add_method",
+     "class": "net.minecraft.server.packs.linkfs.LinkFSProvider",
+     "method": "newFileSystem",
+     "owner": "java.nio.file.spi.FileSystemProvider",
+     "sig": "newFileSystem(java.nio.file.Path,java.util.Map<java.lang.String,?>)",
+     "file": "hdr/net/minecraft/server/packs/linkfs/LinkFSProvider.java",
+     "text": "public java.nio.file.FileSystem newFileSystem(java.nio.file.Path a0, java.util.Map a1) { throw new UnsupportedOperationException(); }"
+    }
+   ],
+   "skipped": []
+  },
+  {
+   "round": 2,
+   "fixes": [
+    {
+     "kind": "return",
+     "file": "hdr/com/google/common/collect/Maps.java",
+     "line": 253,
+     "method": "reversed",
+     "from": "java.util.SequencedMap",
+     "to": "java.util.NavigableMap<K,V2>"
+    },
+    {
+     "kind": "return",
+     "file": "hdr/com/google/common/collect/AbstractMapBasedMultimap.java",
+     "line": 247,
+     "method": "reversed",
+     "from": "java.util.SequencedMap",
+     "to": "java.util.NavigableMap<K,java.util.Collection<V>>"
+    }
+   ],
+   "skipped": []
+  },
+  {
+   "round": 3,
+   "fixes": [
+    {
+     "kind": "add_throws",
+     "file": "stubs/carnisjdk/java/net/NetMulticastSocket.java",
+     "line": 10,
+     "to": "java.io.IOException"
+    }
+   ],
+   "skipped": []
+  }
+ ]
+}

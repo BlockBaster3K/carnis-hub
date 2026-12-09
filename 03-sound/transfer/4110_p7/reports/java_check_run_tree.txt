@@ -1,0 +1,21 @@
+шапочных заглушек: 8753, ошибок разбора: 0, пропущено: 14
+{"headers": 8753, "mod_files": 457, "closure_files": 6128, "stubs": 785, "stub_tops": 702, "renames": 782, "stub_kinds": {"class": 556, "interface": 199, "enum": 29, "@interface": 1}}
+файлов для компиляции: 7286 (мод 457, заглушки 785, шапочки 6128)
+автоправки, раунд 1:
+правок: 9, пропущено: 0
+   + throws hdr/carnisjdk/java/nio/channels/FileChannel.java  java.io.IOException
+   + add_method com.google.common.collect.Maps.SortedAsMapView reversed 
+   + add_method com.google.common.collect.Maps.TransformedEntriesSortedMap reversed 
+   + add_method com.google.common.collect.Maps.FilteredEntrySortedMap reversed 
+   + add_method com.google.common.collect.AbstractMapBasedMultimap.SortedAsMap reversed 
+   + throws hdr/cpw/mods/cl/JarModuleFinder.java  java.io.IOException
+   + add_method cpw.mods.niofs.union.UnionPath iterator 
+автоправки, раунд 2:
+правок: 2, пропущено: 0
+   + return hdr/com/google/common/collect/Maps.java reversed java.util.NavigableMap<K,V2>
+   + return hdr/com/google/common/collect/AbstractMapBasedMultimap.java reversed java.util.NavigableMap<K,java.util.Collection<V>>
+автоправки, раунд 3:
+правок: 1, пропущено: 0
+   + add_throws stubs/carnisjdk/java/net/NetMulticastSocket.java  java.io.IOException
+[cp:tree] файлов 6829 (15.1 МБ), дублей имён 0, ok=true, ошибок 0, предупреждений 0, примечаний 0, классов 10528, jar 9107281, добавление 224 мс, компиляция 34758 мс, heap 982 МБ
+[mod:tree] файлов 457 (1.9 МБ), дублей имён 0, ok=true, ошибок 0, предупреждений 0, примечаний 0, классов 566, jar null, добавление 844 мс, компиляция 10408 мс, heap 370 МБ
