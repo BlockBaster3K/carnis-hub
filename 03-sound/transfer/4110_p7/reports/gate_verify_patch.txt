@@ -1,6 +1,6 @@
-# cmd: python3 /home/user/carnis-hub/03-sound/transfer/4110_p7/scripts/verify_patch.py --ref /tmp/work/p7_ref --patch /home/user/carnis-hub/03-sound/transfer/4110_p7/package_patch --overlay /home/user/carnis-hub/03-sound/transfer/4110_p7/bank_overlay/overlay.json --new-files /home/user/carnis-hub/03-sound/transfer/4110_p7/diff/new_files.tsv --removed-files /home/user/carnis-hub/03-sound/transfer/4110_p7/diff/removed_files.tsv --tree /tmp/work/p7_tree --manifest /home/user/carnis-hub/03-sound/transfer/4110_p7/project-4.11.0-p7.manifest.txt --prev-manifest /home/user/carnis-hub/03-sound/transfer/4110_p6/project-4.11.0-p6.manifest.txt --report /home/user/carnis-hub/03-sound/transfer/4110_p7/reports/verify_patch.txt
+# cmd: python3 /home/user/carnis-hub/03-sound/transfer/4110_p7/scripts/verify_patch.py --ref /tmp/work/p7_ref --patch 03-sound/transfer/4110_p7/package_patch --overlay 03-sound/transfer/4110_p7/bank_overlay/overlay.json --new-files 03-sound/transfer/4110_p7/diff/new_files.tsv --removed-files 03-sound/transfer/4110_p7/diff/removed_files.tsv --tree /tmp/work/p7_tree --manifest 03-sound/transfer/4110_p7/project-4.11.0-p7.manifest.txt --prev-manifest 03-sound/transfer/4110_p6/project-4.11.0-p6.manifest.txt --report 03-sound/transfer/4110_p7/reports/verify_patch.txt
 # cwd: /home/user/carnis-hub
-# date: 2026-12-06T14:27:15Z
+# date: 2026-12-09T02:29:39Z
 A. Состав патча
   ok   файлов в патче 15: 7 Java (6 изменённых + 1 новый), sounds.json, 2 lang и 5 .ogg в sounds/
   ok   все 6 изменённых файлов Java есть в эталоне и отличаются от него

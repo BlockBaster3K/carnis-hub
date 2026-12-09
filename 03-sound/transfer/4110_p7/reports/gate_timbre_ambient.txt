@@ -1,9 +1,9 @@
-# cmd: python3 tools/timbre_check.py /home/user/carnis-hub/03-sound/sounds --ref /home/user/carnis-hub/03-sound/sounds
+# cmd: python3 tools/timbre_check.py 03-sound/sounds --ref 03-sound/sounds
 # cwd: /home/user/carnis-hub
-# date: 2026-12-06T14:27:36Z
+# date: 2026-12-09T02:30:03Z
 Тембр ambient — приёмка T-3106 (ТЗ T-3104)
-Источник: /home/user/carnis-hub/03-sound/sounds
-Эталон длин: /home/user/carnis-hub/03-sound/sounds
+Источник: 03-sound/sounds
+Эталон длин: 03-sound/sounds
 Порог: доля < 80 Гц ≤ 25 %, центр ≥ 400 Гц, шов ≤ 1.0 дБ
 
 файл                              длит.,с   доля<80 центр,Гц шов100,дБ  шов10,дБ   RMS,дБ

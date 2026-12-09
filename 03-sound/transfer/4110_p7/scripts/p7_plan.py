@@ -116,7 +116,7 @@ BLOCK_TYPES = {
     "TAINTED_SLUDGE": "wet", "PUSTULE_CLUSTER": "wet", "STOMACH_POOL": "wet", "HIVE_EYE": "wet",
     "INCUBATION_CYST": "wet", "GASTRIC_ACID": "wet", "ACID_FLESH": "wet", "ABYSSAL_MAW": "wet",
     "ALL_SEEING_EYE": "wet",
-    # окостеневшая ткань (хруст)
+    # твёрдая ткань (хруст)
     "CHARRED_FLESH": "crunch", "OSSIFIED_FLESH": "crunch", "SPIRE_FLESH": "crunch", "SENTINEL_SPIRE": "crunch",
     "THORN_WHIP": "crunch", "THORN_WHIP_TIP": "crunch", "RIB_BARRICADE": "crunch",
 }
@@ -225,9 +225,11 @@ LANG_ADD = {
     "carnis.subtitle.block_flesh_wet_break": ("Wet flesh tears", "Мокрая плоть разрывается"),
     "carnis.subtitle.block_flesh_wet_step": ("Footsteps splash through wet flesh", "Шаги чавкают по мокрой плоти"),
     "carnis.subtitle.block_flesh_wet_place": ("Wet flesh is placed", "Установлена мокрая плоть"),
-    "carnis.subtitle.block_flesh_crunch_break": ("Crusty flesh cracks", "Окостеневшая плоть трескается"),
-    "carnis.subtitle.block_flesh_crunch_step": ("Footsteps crunch on crusty flesh", "Шаги хрустят по окостеневшей плоти"),
-    "carnis.subtitle.block_flesh_crunch_place": ("Crusty flesh is placed", "Установлена окостеневшая плоть"),
+    # «хруст»: обугленная, окостенелая, плоть иглы, шипастая плета, рёберный бастион — общее
+    # свойство не «окостенение», а твёрдость и хрупкость: в субтитрах «твёрдая плоть» / hard flesh
+    "carnis.subtitle.block_flesh_crunch_break": ("Hard flesh cracks", "Твёрдая плоть трескается"),
+    "carnis.subtitle.block_flesh_crunch_step": ("Footsteps crunch on hard flesh", "Шаги хрустят по твёрдой плоти"),
+    "carnis.subtitle.block_flesh_crunch_place": ("Hard flesh is placed", "Установлена твёрдая плоть"),
 }
 LANG_FILES = (
     "src/generated/resources/assets/carnis/lang/en_us.json",

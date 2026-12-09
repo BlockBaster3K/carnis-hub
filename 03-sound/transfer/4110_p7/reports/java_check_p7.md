@@ -1,7 +1,9 @@
 # Проверка дерева Java Пакета 7 настоящим javac
 
-Дата: 2026-12-03. Среда: Node 22.22.3, teavm-javac (`@live-codes/java-wasm` 0.1.0), JRE 17.0.9,
-исходники JDK `jdk-17+35`. Скрипты конвейера — `03-sound/scripts/java_check/`.
+Дата: 2026-12-03 (повтор 2026-12-09). Среда: Node 22.22.3, teavm-javac (`@live-codes/java-wasm`
+0.1.0), JRE 17.0.9, исходники JDK `jdk-17+35`. Скрипты конвейера — `03-sound/scripts/java_check/`.
+2026-12-09 дерево P7 пересобрано (тексты трёх субтитров и комментарий в `CarnisSoundTypes.java`),
+прогоны P7 `full` и пробы повторены — результат тот же.
 
 ## Итог
 
@@ -14,7 +16,7 @@
 | P6, этап 2 | дерево мода P6 | 456 | **0** | 565 |
 
 Дерево P7 — 457 файлов `src/main/java` (P6 — 456, плюс `ClientboundHuntPulsePacket.java`).
-Время: P7 `full` 3 мин 42 с, P6 `full` 3 мин 25 с, проба 35 с.
+Время: P7 `full` 3 мин 30 с (повтор 2026-12-09), P6 `full` 3 мин 25 с, проба 35 с.
 
 Сырые выводы: `java_check_stage1_tree.json`, `java_check_stage2_tree.json`,
 `java_check_stage2_probe.json`, `java_check_stage1_ref.json`, `java_check_stage2_ref.json`,

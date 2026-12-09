@@ -1,6 +1,6 @@
 # cmd: python3 02-reviewer/tools/bank_peak_audit.py /tmp/work/p7_tree --margin 0.20 --norm -1.00
 # cwd: /home/user/carnis-hub
-# date: 2026-12-06T14:27:12Z
+# date: 2026-12-09T02:29:27Z
 Пики банка: /tmp/work/p7_tree
 Файлов: 283, не декодировано: 0
 Норма пика: ≤ -1.00 dBFS; требуемый запас: 0.20 дБ (то есть пик ≤ -1.20 dBFS)

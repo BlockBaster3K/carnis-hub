@@ -319,7 +319,7 @@ SOUND_TYPES_ORGANIC_NEW = (
     '        return flesh(ModSounds.FLESH_WET_BREAK.get(), ModSounds.FLESH_WET_STEP.get(), ModSounds.FLESH_WET_PLACE.get());\n'
     '    }\n'
     '\n'
-    '    /** Окостеневшая ткань: хруст разрыва, сухой шаг, костяной стук постановки. */\n'
+    '    /** Твёрдая ткань: хруст разрыва, сухой шаг, костяной стук постановки. */\n'
     '    public static SoundType fleshCrunch() {\n'
     '        return flesh(ModSounds.FLESH_CRUNCH_BREAK.get(), ModSounds.FLESH_CRUNCH_STEP.get(), ModSounds.FLESH_CRUNCH_PLACE.get());\n'
     '    }\n'

@@ -38,7 +38,7 @@ public final class CarnisSoundTypes {
         return flesh(ModSounds.FLESH_WET_BREAK.get(), ModSounds.FLESH_WET_STEP.get(), ModSounds.FLESH_WET_PLACE.get());
     }
 
-    /** Окостеневшая ткань: хруст разрыва, сухой шаг, костяной стук постановки. */
+    /** Твёрдая ткань: хруст разрыва, сухой шаг, костяной стук постановки. */
     public static SoundType fleshCrunch() {
         return flesh(ModSounds.FLESH_CRUNCH_BREAK.get(), ModSounds.FLESH_CRUNCH_STEP.get(), ModSounds.FLESH_CRUNCH_PLACE.get());
     }
