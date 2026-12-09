@@ -20,7 +20,7 @@ public final class HiveSpendJournal {
         REINFECT_NORTH(5, false), REINFECT_SOUTH(5, false), REINFECT_WEST(5, false), REINFECT_EAST(5, false), REINFECT_UP(5, false), REINFECT_DOWN(5, false),
         GROW_VEIN_SOURCE_DOWN(0, false), GROW_VEIN_SOURCE_UP(0, false), GROW_VEIN_SOURCE_NORTH(0, false),
         GROW_VEIN_SOURCE_SOUTH(0, false), GROW_VEIN_SOURCE_WEST(0, false), GROW_VEIN_SOURCE_EAST(0, false), BUILD_BULB(5, false), GROW_BULB(5, false),
-        HEART_EYE_SUPPORTED(50, false), HEART_POOL_SUPPORTED(50, false), HEART_PILLAR_SUPPORTED(100, false), SEED_BUFFER(5, false), HEART_SEED_BUFFER(0, false);
+        HEART_EYE_SUPPORTED(50, false), HEART_POOL_SUPPORTED(50, false), HEART_PILLAR_SUPPORTED(100, false), SEED_BUFFER(5, false), HEART_SEED_BUFFER(0, false), HEART_SEED_FLESH(0, false);
         private final long price;
         private final boolean emergency;
         Action(long price, boolean emergency) { this.price = price; this.emergency = emergency; }
@@ -36,15 +36,15 @@ public final class HiveSpendJournal {
         public Plan {
             Objects.requireNonNull(transaction); Objects.requireNonNull(hive); Objects.requireNonNull(action);
             if (cost < 0 || cost == 0 && !freeGrowth(action) || (targetPosition == null) != (targetInstance == null)
-                    || (action == Action.SEED_FLESH || action == Action.SEED_BUFFER || action == Action.HEART_SEED_BUFFER || veinFace(action) != null || absorbFace(action) != null || reinfectFace(action) != null || action == Action.UPGRADE_DOME || action == Action.BULB_BIRTH || action == Action.BUILD_BULB || action == Action.GROW_BULB || action == Action.BUILD_SPIRE || action == Action.BUILD_WHIP || action == Action.BUILD_BASIN_SMALL || action == Action.BUILD_BASIN_LARGE || action == Action.BUILD_BLOOMER || action == Action.BUILD_SYNAPTIC_PYLON || action == Action.BUILD_RIB_X || action == Action.BUILD_RIB_Z || heartSupported(action)) && targetPosition == null)
+                    || (action == Action.SEED_FLESH || action == Action.SEED_BUFFER || (action == Action.HEART_SEED_BUFFER || action == Action.HEART_SEED_FLESH) || veinFace(action) != null || absorbFace(action) != null || reinfectFace(action) != null || action == Action.UPGRADE_DOME || action == Action.BULB_BIRTH || action == Action.BUILD_BULB || action == Action.GROW_BULB || action == Action.BUILD_SPIRE || action == Action.BUILD_WHIP || action == Action.BUILD_BASIN_SMALL || action == Action.BUILD_BASIN_LARGE || action == Action.BUILD_BLOOMER || action == Action.BUILD_SYNAPTIC_PYLON || action == Action.BUILD_RIB_X || action == Action.BUILD_RIB_Z || heartSupported(action)) && targetPosition == null)
                 throw new IllegalArgumentException("invalid price or incomplete target");
-            if ((sourcePosition == null) != (sourceInstance == null) || (sourceAwareVein(action) || action == Action.BUILD_BULB || action == Action.GROW_BULB || action == Action.HEART_SEED_BUFFER) != (sourcePosition != null))
+            if ((sourcePosition == null) != (sourceInstance == null) || (sourceAwareVein(action) || action == Action.BUILD_BULB || action == Action.GROW_BULB || (action == Action.HEART_SEED_BUFFER || action == Action.HEART_SEED_FLESH)) != (sourcePosition != null))
                 throw new IllegalArgumentException("invalid action source");
-            if (action == Action.HEART_SEED_BUFFER) {
+            if (action == Action.HEART_SEED_BUFFER || action == Action.HEART_SEED_FLESH) {
                 var target = net.minecraft.core.BlockPos.of(targetPosition);
                 var source = net.minecraft.core.BlockPos.of(sourcePosition);
                 int dx = target.getX()-source.getX(), dz = target.getZ()-source.getZ();
-                if (cost != 0 || target.getY() != source.getY()-1 || Math.max(Math.abs(dx),Math.abs(dz)) > 3
+                if (cost != 0 || action == Action.HEART_SEED_FLESH && !transaction.equals(targetInstance) || target.getY() != source.getY()-1 || Math.max(Math.abs(dx),Math.abs(dz)) > 3
                         || dx == 0 && dz == 0 || !(dx == 0 || dz == 0 || Math.abs(dx)==Math.abs(dz)))
                     throw new IllegalArgumentException("heart buffer outside birth star");
             }
@@ -75,7 +75,7 @@ public final class HiveSpendJournal {
     }
     /** Only these new operations may omit a monetary hold; historical paid receipts remain valid. */
     public static boolean freeGrowth(Action action) {
-        return sourceAwareVein(action) || absorbFace(action) != null || action == Action.HEART_SEED_BUFFER;
+        return sourceAwareVein(action) || absorbFace(action) != null || action == Action.HEART_SEED_BUFFER || action == Action.HEART_SEED_FLESH;
     }
     public static boolean validGrowthReceipt(Action action, long cost) {
         return cost == 5 || cost == 0 && freeGrowth(action);
@@ -208,7 +208,7 @@ public final class HiveSpendJournal {
             return plan.sourcePosition() == null ? new long[] { core, support }
                     : new long[] { core, support, plan.sourcePosition() };
         }
-        if (plan.action() == Action.HEART_SEED_BUFFER) return new long[] { core, plan.sourcePosition() };
+        if (plan.action() == Action.HEART_SEED_BUFFER || plan.action() == Action.HEART_SEED_FLESH) return new long[] { core, plan.sourcePosition() };
         var sourceFace = absorbFace(plan.action());
         if (sourceFace == null) sourceFace = reinfectFace(plan.action());
         if (sourceFace != null) return new long[] { core, net.minecraft.core.BlockPos.of(core).relative(sourceFace).asLong() };
@@ -310,7 +310,7 @@ public final class HiveSpendJournal {
         indexRib(plan);
         if (plan.action() == Action.BUILD_BULB) consumedBulbBuilders.add(plan.sourceInstance());
         for (long position : positions(plan)) heldPositions.put(position, plan.transaction());
-        if (plan.action() == Action.SEED_FLESH || plan.action() == Action.SEED_BUFFER || plan.action() == Action.HEART_SEED_BUFFER) heldSeedPositions.add(plan.targetPosition());
+        if (plan.action() == Action.SEED_FLESH || plan.action() == Action.SEED_BUFFER || (plan.action() == Action.HEART_SEED_BUFFER || plan.action() == Action.HEART_SEED_FLESH)) heldSeedPositions.add(plan.targetPosition());
         if (veinFace(plan.action()) != null) {
             heldVeinPositions.add(plan.targetPosition()); heldVeinCounts.merge(plan.hive(), 1, Integer::sum);
         }
@@ -336,7 +336,7 @@ public final class HiveSpendJournal {
         if (target == State.REFUNDED && current.plan().action() == Action.BUILD_BULB)
             consumedBulbBuilders.remove(current.plan().sourceInstance());
         for (long position : positions(current.plan())) heldPositions.remove(position);
-        if (current.plan().action() == Action.SEED_FLESH || current.plan().action() == Action.SEED_BUFFER || current.plan().action() == Action.HEART_SEED_BUFFER) heldSeedPositions.remove(current.plan().targetPosition());
+        if (current.plan().action() == Action.SEED_FLESH || current.plan().action() == Action.SEED_BUFFER || (current.plan().action() == Action.HEART_SEED_BUFFER || current.plan().action() == Action.HEART_SEED_FLESH)) heldSeedPositions.remove(current.plan().targetPosition());
         if (veinFace(current.plan().action()) != null) {
             heldVeinPositions.remove(current.plan().targetPosition());
             heldVeinCounts.compute(current.plan().hive(), (hive, count) -> count == 1 ? null : count - 1);
@@ -375,7 +375,7 @@ public final class HiveSpendJournal {
                 result.heldActionCounts.merge(new HeldAction(p.hive(), p.action()), 1, Integer::sum);
                 for (long position : positions(p)) result.heldPositions.put(position, p.transaction());
             }
-            if (e.state() == State.HELD && (p.action() == Action.SEED_FLESH || p.action() == Action.SEED_BUFFER || p.action() == Action.HEART_SEED_BUFFER)) result.heldSeedPositions.add(p.targetPosition());
+            if (e.state() == State.HELD && (p.action() == Action.SEED_FLESH || p.action() == Action.SEED_BUFFER || (p.action() == Action.HEART_SEED_BUFFER || p.action() == Action.HEART_SEED_FLESH))) result.heldSeedPositions.add(p.targetPosition());
             if (e.state() == State.HELD && veinFace(p.action()) != null) {
                 result.heldVeinPositions.add(p.targetPosition()); result.heldVeinCounts.merge(p.hive(), 1, Integer::sum);
             }

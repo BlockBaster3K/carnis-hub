@@ -2,7 +2,8 @@ package com.carnis.mod.world.infection;
 
 import com.carnis.mod.CarnisMod;
 import com.carnis.mod.block.entity.PulsingHeartBlockEntity;
-import com.carnis.mod.economy.HeartSeedBufferEconomy;
+import com.carnis.mod.economy.HeartSeedFleshEconomy;
+import com.carnis.mod.init.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 
@@ -22,7 +23,7 @@ public final class HeartBirthInfection {
             var mapped=InfestationMappings.blockOf(InfestationMappings.familyOf(old));
             if (mapped==null) continue;
             eligible++;
-            if (HeartSeedBufferEconomy.seed(level,heart,target,old,mapped.defaultBlockState(),
+            if (HeartSeedFleshEconomy.seed(level,heart,target,old,ModBlocks.LIVING_FLESH.get().defaultBlockState(),
                     () -> VeinMutationEngine.loaded(level,target) && !VeinMutationEngine.shocked(level,target)
                             && level.getWorldBorder().isWithinBounds(target) && old.equals(level.getBlockState(target))
                             && VeinMutationEngine.eligibleHost(level,target,old)

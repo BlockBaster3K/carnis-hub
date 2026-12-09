@@ -94,11 +94,13 @@ public final class SeedFleshEconomy {
             if (entry == null || entry.state() != HiveSpendJournal.State.COMMITTED) return null;
             var plan = entry.plan();
             var kind = ReinfectBufferEconomy.kind(level.getBlockState(pos));
-            boolean seed = plan.action() == HiveSpendJournal.Action.SEED_FLESH
+            boolean seed = (plan.action() == HiveSpendJournal.Action.SEED_FLESH
+                    || plan.action() == HiveSpendJournal.Action.HEART_SEED_FLESH)
                     && kind == ReinfectBufferEconomy.FleshKind.LIVING && flesh.economicInstanceId().equals(plan.targetInstance());
             boolean reinfection = HiveSpendJournal.reinfectFace(plan.action()) != null
                     && ReinfectBufferEconomy.expectedInstance(plan.transaction(), kind).equals(plan.targetInstance());
-            return (seed || reinfection) && plan.cost() == 5 && plan.targetPosition() != null
+            boolean validPrice = plan.action() == HiveSpendJournal.Action.HEART_SEED_FLESH ? plan.cost() == 0 : plan.cost() == 5;
+            return (seed || reinfection) && validPrice && plan.targetPosition() != null
                     && plan.targetPosition().longValue() == pos.asLong() && flesh.economicInstanceId().equals(plan.transaction())
                     && flesh.economicHiveId().equals(plan.hive()) ? plan.hive() : null;
         } catch (IOException | IllegalStateException failure) { return null; }

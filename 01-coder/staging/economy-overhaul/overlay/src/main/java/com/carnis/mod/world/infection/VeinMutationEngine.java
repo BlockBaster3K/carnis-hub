@@ -282,8 +282,19 @@ public final class VeinMutationEngine {
         java.util.List<BlockPos> fallback = preferSurface ? buried : surface;
         boolean sourceAnchored = findAnchor(level, source) == Anchor.FOUND;
         boolean growthAllowed = !sourceIsVein || VeinTierEngine.canGrow(level, source);
-        for (BlockPos hostPos : preferred) if (tryHost(level, source, hostPos, random, sourceAnchored, sourceIsVein, growthAllowed, paid, sourceHive)) return;
-        for (BlockPos hostPos : fallback) if (tryHost(level, source, hostPos, random, sourceAnchored, sourceIsVein, growthAllowed, paid, sourceHive)) return;
+        // Repair already-owned convertible gaps before spending a limited branch on
+        // a new frontier. Still requires a real same-hive source, a new vein and T4;
+        // no direct rewrite, foreign takeover or extra branch allowance is implied.
+        if (paid) {
+            for (BlockPos hostPos : preferred) if (InfestationMappings.isReinfectableBuffer(level.getBlockState(hostPos))
+                    && tryHost(level, source, hostPos, random, sourceAnchored, sourceIsVein, growthAllowed, true, sourceHive)) return;
+            for (BlockPos hostPos : fallback) if (InfestationMappings.isReinfectableBuffer(level.getBlockState(hostPos))
+                    && tryHost(level, source, hostPos, random, sourceAnchored, sourceIsVein, growthAllowed, true, sourceHive)) return;
+        }
+        for (BlockPos hostPos : preferred) if ((!paid || !InfestationMappings.isReinfectableBuffer(level.getBlockState(hostPos)))
+                && tryHost(level, source, hostPos, random, sourceAnchored, sourceIsVein, growthAllowed, paid, sourceHive)) return;
+        for (BlockPos hostPos : fallback) if ((!paid || !InfestationMappings.isReinfectableBuffer(level.getBlockState(hostPos)))
+                && tryHost(level, source, hostPos, random, sourceAnchored, sourceIsVein, growthAllowed, paid, sourceHive)) return;
     }
 
     /** Попытка заразить одного кандидата: сначала жила, затем (для закрытого) прямой захват. */

@@ -40,11 +40,11 @@ public class EngineIntegrationTest {
     for(var p:new ArrayList<>(l.testStates.keySet())) {var st=l.getBlockState(p); if(st.is(ModBlocks.FLESH_VEINS.get()) && st.testFace!=null && com.carnis.mod.block.HiveBody.isFlesh(l.getBlockState(p.relative(st.testFace)))) {l.testStates.put(p,new net.minecraft.world.level.block.state.BlockState());l.testBlockEntities.remove(p);} }
    };
    BlockPos rootVein=null;
-   for(int t=0;t<30 && rootVein==null;t++) {
+   for(int t=0;t<1 && rootVein==null;t++) {
     VeinMutationEngine.tickFlesh(l,seed,l.random);
     for(var p:new ArrayList<>(l.testStates.keySet())) {var st=l.getBlockState(p);if(st.is(ModBlocks.FLESH_VEINS.get()) && st.testFace!=null && p.relative(st.testFace).equals(seed2)) {rootVein=p;break;}}
    }
-   check(rootVein!=null,"root attached to same hive buffer");
+   check(rootVein!=null,"owned buffer gap is chosen before eligible untouched ground");
    var index=VeinPendingPulses.get(l);index.remember((com.carnis.mod.block.entity.FleshVeinsBlockEntity)l.getBlockEntity(rootVein));var restored=VeinPendingPulses.load(index.save(new net.minecraft.nbt.CompoundTag()));
    check(restored.contains(new VeinPendingPulses.Link(rootVein,((com.carnis.mod.block.entity.FleshVeinsBlockEntity)l.getBlockEntity(rootVein)).identity())),"lineage index NBT round trip");
    for(int t=0;t<250 && SeedFleshEconomy.owner(l,seed2)==null;t++){

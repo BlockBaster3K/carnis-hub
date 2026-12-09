@@ -24,15 +24,18 @@ public class HeartBirthInfectionTest {
    HeartBirthInfection.apply(l,heart);int count=0;
    for(int x=-4;x<=4;x++)for(int z=-4;z<=4;z++) {
     var p=heartPos.offset(x,-1,z); boolean star=Math.max(Math.abs(x),Math.abs(z))<=3 && (x!=0||z!=0) && (x==0||z==0||Math.abs(x)==Math.abs(z));
-    check(star == hive.equals(TissueBufferEconomy.owner(l,p)),"star and ownership at " + p);
+    check(star == hive.equals(SeedFleshEconomy.owner(l,p)),"star and ownership at " + p);
     if(star)count++;
    }
-   check(count==24 && data.available(hive)==balance,"24 free buffers");int calls=l.testSetCalls;
+   check(count==24 && data.available(hive)==balance,"24 free living flesh blocks");int calls=l.testSetCalls;
    HeartBirthInfection.apply(l,heart);check(l.testSetCalls==calls,"repeat is idempotent on existing buffers");
    var disk=HiveEconomyData.openExisting(root.resolve("world/data/carnis_hive_economy_v6.dat"));
-   check(disk.spendEntries().stream().filter(e->e.plan().action()==HiveSpendJournal.Action.HEART_SEED_BUFFER && e.state()==HiveSpendJournal.State.COMMITTED).count()==24,"durable receipts");
+   check(disk.spendEntries().stream().filter(e->e.plan().action()==HiveSpendJournal.Action.HEART_SEED_FLESH && e.state()==HiveSpendJournal.State.COMMITTED).count()==24,"durable receipts");
    var invalid=heartPos.offset(4,-1,0);
-   try {new HiveSpendJournal.Plan(UUID.randomUUID(),hive,HiveSpendJournal.Action.HEART_SEED_BUFFER,0,invalid.asLong(),UUID.randomUUID(),heartPos.asLong(),heart.economicInstanceId());throw new AssertionError("radius unchecked");}catch(IllegalArgumentException expected){}
+   try {new HiveSpendJournal.Plan(UUID.randomUUID(),hive,HiveSpendJournal.Action.HEART_SEED_FLESH,0,invalid.asLong(),UUID.randomUUID(),heartPos.asLong(),heart.economicInstanceId());throw new AssertionError("radius unchecked");}catch(IllegalArgumentException expected){}
+   var good=heartPos.offset(1,-1,0);var forged=UUID.randomUUID();
+   try {new HiveSpendJournal.Plan(forged,hive,HiveSpendJournal.Action.HEART_SEED_FLESH,0,good.asLong(),UUID.randomUUID(),heartPos.asLong(),heart.economicInstanceId());throw new AssertionError("forged instance unchecked");}catch(IllegalArgumentException expected){}
+   check(data.spendEntries().stream().filter(e->e.plan().action()==HiveSpendJournal.Action.HEART_SEED_FLESH).allMatch(e->e.plan().cost()==0 && e.plan().transaction().equals(e.plan().targetInstance())),"free star identity and cost");
    var l2=new ServerLevel(new MinecraftServer(root),"safety");var m2=new Mob();var id2=UUID.randomUUID();
    check(HiveFocusGame.infect(l2,id2,m2,new BlockPos(0,64,0)),"second focus");
    var h2pos=new BlockPos(8,65,8);var h2=new PulsingHeartBlockEntity(h2pos);
@@ -45,7 +48,7 @@ public class HeartBirthInfectionTest {
    l2.testUnloaded.add(unloaded);l2.testSetBlockSucceeds=false;
    HeartBirthInfection.apply(l2,h2);
    check(l2.getBlockState(blocked).is(Blocks.DIRT) && l2.getBlockState(unloaded).is(Blocks.DIRT),"held and unloaded protected");
-   check(d2.claimsSeedPosition(failed.asLong()) && d2.hasPendingSpend(h2hive,HiveSpendJournal.Action.HEART_SEED_BUFFER),"uncertain mutation remains fenced");
+   check(d2.claimsSeedPosition(failed.asLong()) && d2.hasPendingSpend(h2hive,HiveSpendJournal.Action.HEART_SEED_FLESH),"uncertain mutation remains fenced");
    var d2disk=HiveEconomyData.openExisting(root.resolve("safety/data/carnis_hive_economy_v6.dat"));
    check(d2disk.claimsSeedPosition(failed.asLong()),"uncertain hold survives reload");
    var manual=new ServerLevel(new MinecraftServer(root),"manual"); var mp=new BlockPos(8,65,8);var mh=new PulsingHeartBlockEntity(mp);
@@ -56,8 +59,8 @@ public class HeartBirthInfectionTest {
    check(md.available(mhive)==150 && md.reserve(mhive)==100 && ManualHiveBootstrap.claimStar(manual,mh),"manual star durable claim");
    HeartBirthInfection.apply(manual,mh);int manualCount=0;
    for(int r=1;r<=3;r++)for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++)if(x!=0||z!=0)
-    if(mhive.equals(TissueBufferEconomy.owner(manual,mp.offset(x*r,-1,z*r)))) manualCount++;
-   check(manualCount==24 && md.available(mhive)==150,"manual star makes 24 owned free buffers");
+    if(mhive.equals(SeedFleshEconomy.owner(manual,mp.offset(x*r,-1,z*r)))) manualCount++;
+   check(manualCount==24 && md.available(mhive)==150,"manual star makes 24 owned free flesh blocks");
    check(!ManualHiveBootstrap.claimStar(manual,mh),"manual star never reclaims");
    System.out.println("HeartBirthInfectionTest: PASS (actual star and journal, stub world; not Forge gameplay)");
   } finally {try(var s=Files.walk(root)){s.sorted(Comparator.reverseOrder()).forEach(p->{try{Files.deleteIfExists(p);}catch(Exception e){throw new RuntimeException(e);}});}}

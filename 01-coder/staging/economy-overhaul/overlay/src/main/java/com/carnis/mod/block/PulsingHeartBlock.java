@@ -163,6 +163,15 @@ public final class PulsingHeartBlock extends BaseEntityBlock {
             }
             return InteractionResult.CONSUME;
         }
+        // Give eligible organs first opportunity after the durable credit, before
+        // accelerated random ticks can immediately consume the entire offering.
+        if (level instanceof ServerLevel server && level.getBlockEntity(pos) instanceof PulsingHeartBlockEntity heart) {
+            try { heart.prioritizeOrganDevelopment(server); }
+            catch (RuntimeException failure) {
+                // The offering is already committed; never repeat or refund it because an organ attempt failed.
+                com.carnis.mod.CarnisMod.LOGGER.error("[CarnisEconomy] event=heart_organ_after_bloodflow_error pos={} reason={} world_save_atomic=false", pos, failure.toString());
+            }
+        }
         PlayerBiomassEvents.syncToPlayer(serverPlayer);
         serverPlayer.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 1800, 1, false, true));
         serverPlayer.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 1800, 0, false, true));

@@ -27,7 +27,7 @@ public final class HiveSpendInvariantTest {
                 if (operations.isEmpty() || random.nextBoolean()) {
                     int account = random.nextInt(h.length); Action action = actions[random.nextInt(actions.length)];
                     UUID operation = UUID.randomUUID();
-                    var p = action == Action.HEART_SEED_BUFFER
+                    var p = action == Action.HEART_SEED_BUFFER || action == Action.HEART_SEED_FLESH
                             ? new HiveSpendJournal.Plan(operation, h[account], action, 0L,
                                     new net.minecraft.core.BlockPos(step * 10 + 1, 64, 0).asLong(), operation,
                                     new net.minecraft.core.BlockPos(step * 10, 65, 0).asLong(), UUID.randomUUID())

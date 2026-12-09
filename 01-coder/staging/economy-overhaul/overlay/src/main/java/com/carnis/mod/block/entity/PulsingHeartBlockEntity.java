@@ -57,6 +57,7 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
     private int growthBoostCursor;
     private long lastGrowthBoostLog;
     private long nextPromotionBlockedLog;
+    private long nextOrganWaitingLog;
 
     public PulsingHeartBlockEntity(BlockPos pos, BlockState state) { super(ModBlockEntities.PULSING_HEART.get(), pos, state); }
     public int getInfectedBlocksCount() { return infected.size(); }
@@ -212,6 +213,15 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
             if (++queued >= 6) break;
         }
         if (!level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING)) return;
+        prioritizeOrganDevelopment(level);
+        boostPaidGrowth(level);
+    }
+
+    /** Also called immediately after a confirmed offering, before random growth spends it. */
+    public void prioritizeOrganDevelopment(ServerLevel level) {
+        if (level == null || isRemoved() || this.level != level || !level.hasChunkAt(worldPosition)
+                || level.getBlockEntity(worldPosition) != this || manualPlacementPending() || !economicIdentityValid()
+                || !level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING)) return;
         if (infected.size() >= 25 && !hasOrgan(level, HiveNetwork.Kind.EYE, HiveNetwork.Kind.ALL_SEEING_EYE)
                 && organReady(level, com.carnis.mod.world.OrganRecoveryCooldown.Kind.EYE)) morphBlock(level, 0);
         else if (infected.size() >= 50 && sentinel == null
@@ -227,7 +237,6 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
                         HiveNetwork.Kind.POOL, HiveNetwork.Kind.MAW) != null
                 && HiveNetwork.nearestLoadedAny(level, worldPosition, 32,
                         HiveNetwork.Kind.PILLAR, HiveNetwork.Kind.DOME) != null) metamorphose(level);
-        boostPaidGrowth(level);
     }
 
     /** Bounded rotating index scan. Never activate legacy or another hive's sources. */
@@ -420,6 +429,12 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
     private boolean organReady(ServerLevel level, com.carnis.mod.world.OrganRecoveryCooldown.Kind kind) {
         return com.carnis.mod.world.OrganRecoveryCooldown.ready(level, worldPosition, kind);
     }
+    private void organWaiting(ServerLevel level, Object kind, String reason) {
+        if (level.getGameTime() < nextOrganWaitingLog) return;
+        nextOrganWaitingLog = level.getGameTime() + 400;
+        com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=heart_organ_wait heart={} hive={} kind={} reason={} infected={} balance={}",
+                worldPosition, economicHiveId(), kind, reason, infected.size(), getBiomass());
+    }
     private void morphBlock(ServerLevel level, int organ) {
         var kind = switch (organ) {
             case 0 -> com.carnis.mod.world.OrganRecoveryCooldown.Kind.EYE;
@@ -430,14 +445,14 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
         };
         if (!organReady(level, kind)) return;
         BlockPos pos = pickFlesh(level);
-        if (pos == null) return;
+        if (pos == null) { organWaiting(level, kind, "no_eligible_flesh_site"); return; }
         if (economicHiveId() != null && (organ == 0 || organ == 2 || organ == 3)) {
             BlockPos target = pos.above();
             var organKind = organ == 0 ? com.carnis.mod.economy.HeartOrganEconomy.Kind.EYE
                     : organ == 2 ? com.carnis.mod.economy.HeartOrganEconomy.Kind.POOL
                     : com.carnis.mod.economy.HeartOrganEconomy.Kind.PILLAR;
             var ticket = com.carnis.mod.economy.HeartOrganEconomy.begin(level, this, target, organKind);
-            if (ticket == null) return;
+            if (ticket == null) { organWaiting(level, kind, "economic_preflight"); return; }
             var changes = new com.carnis.mod.world.PromotionWorldChanges(level);
             boolean placed, rollback = false, placementAttempted = false;
             try {
@@ -468,12 +483,12 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
             guard.moveTo(above.getX() + .5, above.getY(), above.getZ() + .5, 0, 0);
             guard.setHeartPos(worldPosition); guard.setPersistenceRequired();
             // Do not delete the support to make room: block rollback cannot undo callbacks.
-            if (!level.noCollision(guard)) return;
+            if (!level.noCollision(guard)) { organWaiting(level, kind, "sentinel_collision"); return; }
             var outcome = com.carnis.mod.economy.HeartBirthEconomy.spawn(level, this, above, guard,
                     com.carnis.mod.economy.HiveSpendJournal.Action.SENTINEL,
                     com.carnis.mod.economy.HiveSpendJournal.Action.SENTINEL.price(),
                     () -> com.carnis.mod.economy.HeartSentinelBirth.attempt(level, above, guard));
-            if (outcome != com.carnis.mod.economy.HeartBirthEconomy.Outcome.SPAWNED) return;
+            if (outcome != com.carnis.mod.economy.HeartBirthEconomy.Outcome.SPAWNED) { organWaiting(level, kind, "sentinel_spawn_or_economy"); return; }
             sentinel = guard.getUUID(); setChanged();
             level.playSound(null, pos, ModSounds.PULSING_HEART_BEAT.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             return;
