@@ -1,0 +1,120 @@
+{
+  "models": [
+    {
+      "name": "infected_shulker_a",
+      "cubes": 23,
+      "bones": 22,
+      "atlas": [
+        256,
+        256
+      ],
+      "size": [
+        2.0,
+        3.1,
+        2.0
+      ],
+      "center": [
+        0,
+        10,
+        0
+      ],
+      "box_uv": false,
+      "glow": true,
+      "glow_color": "#00FFFF",
+      "glow_px": 1,
+      "glow_colors": [
+        "#00FFFF"
+      ],
+      "clips": [
+        {
+          "key": "animation.infected_shulker_a.idle",
+          "name": "idle",
+          "length": 2,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_shulker_a.peek",
+          "name": "peek",
+          "length": 2,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_shulker_a.snap",
+          "name": "snap",
+          "length": 1,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_shulker_a.hurt",
+          "name": "hurt",
+          "length": 0.5,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_shulker_a.death",
+          "name": "death",
+          "length": 0.75,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "name": "infected_shulker_b",
+      "cubes": 20,
+      "bones": 19,
+      "atlas": [
+        256,
+        256
+      ],
+      "size": [
+        2.0,
+        3.1,
+        2.0
+      ],
+      "center": [
+        0,
+        10,
+        0
+      ],
+      "box_uv": false,
+      "glow": true,
+      "glow_color": "#00FFFF",
+      "glow_px": 3,
+      "glow_colors": [
+        "#00FFFF"
+      ],
+      "clips": [
+        {
+          "key": "animation.infected_shulker_b.idle",
+          "name": "idle",
+          "length": 2,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_shulker_b.peek",
+          "name": "peek",
+          "length": 2,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_shulker_b.pulse",
+          "name": "pulse",
+          "length": 1,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_shulker_b.hurt",
+          "name": "hurt",
+          "length": 0.5,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_shulker_b.death",
+          "name": "death",
+          "length": 0.75,
+          "loop": false
+        }
+      ]
+    }
+  ]
+}
