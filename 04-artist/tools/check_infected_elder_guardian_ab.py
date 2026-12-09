@@ -39,7 +39,7 @@ for v in 'ab':
  for (x,y,w,h),(X,Y,W,H) in combinations(rect,2):assert not(x<X+W and X<x+w and y<Y+H and Y<y+h)
  inset=0
  for n in segments:
-  base,skin=bn[n]['cubes'];assert .25<=skin['inflate']<=.36;masks={}
+  base,skin=bn[n]['cubes'];assert .25<=skin['inflate']<=.41;masks={}
   for f in faces:
    uv=skin['uv'][f];x,y=uv['uv'];w,h=uv['uv_size'];bx,by=base['uv'][f]['uv'];masks[f]=np.asarray(debug.crop((x,y,x+w,y+h)))>0
    for j in range(h):
