@@ -67,7 +67,7 @@ public final class VeinMutationEngine {
             return;
         }
         if (anchor != Anchor.FOUND || shocked(level, pos)) return;
-        // Confirmed natural foci can bootstrap before maturation; legacy paths still need a heart.
+        // Growth is gated on a nearby confirmed same-hive heart.
         if (!activeSource(level, pos)) return;
         // A paid or uncertain vein never spends the old dimension fund.
         if (!com.carnis.mod.economy.VeinGrowthEconomy.legacyVeinAllowed(level, pos)) {
@@ -96,17 +96,22 @@ public final class VeinMutationEngine {
         spread(level, pos, random);
     }
 
-    /** A proven natural focus can grow before its heart; mature and legacy hives retain heart gates. */
+    /** Paid growth requires a physically confirmed heart of the same hive nearby. */
     private static boolean activeHive(ServerLevel level, BlockPos pos, java.util.UUID hive) {
-        if (hive != null) {
-            try {
-                var data = com.carnis.mod.economy.HiveEconomyStore.attachExisting(level);
-                var focus = data.starterForHive(hive);
-                if (data.isWriteFailed() || data.hasPendingPromotion(hive)) return false;
-                if (focus != null && focus.stage() == com.carnis.mod.economy.HiveStarterJournal.Stage.FOCUS) return true;
-            } catch (java.io.IOException | IllegalStateException failure) { return false; }
-        }
-        return HiveNetwork.heartAlive(level) && nearHeart(level, pos);
+        if (hive == null) return HiveNetwork.heartAlive(level) && nearHeart(level, pos);
+        try {
+            var data = com.carnis.mod.economy.HiveEconomyStore.attachExisting(level);
+            var focus = data.starterForHive(hive);
+            if (data.isWriteFailed() || data.hasPendingPromotion(hive)
+                    || focus != null && focus.stage() != com.carnis.mod.economy.HiveStarterJournal.Stage.MATURE) return false;
+            for (BlockPos heart : HiveNetwork.get(level).positions(HiveNetwork.Kind.HEART, pos, SPREAD_HEART_RADIUS)) {
+                var binding = data.block(heart.asLong());
+                if (binding != null && hive.equals(binding.hive())
+                        && com.carnis.mod.economy.HiveGameDiagnostics.heart(level, heart, data).status()
+                        == com.carnis.mod.economy.HiveGameDiagnostics.Status.MATCH) return true;
+            }
+            return false;
+        } catch (java.io.IOException | IllegalStateException failure) { return false; }
     }
     private static boolean activeSource(ServerLevel level, BlockPos pos) {
         return activeHive(level, pos, com.carnis.mod.economy.VeinGrowthEconomy.owner(level, pos));
@@ -119,7 +124,7 @@ public final class VeinMutationEngine {
 
     /** Seeds veins from living flesh or veined soil under the same hive gates. */
     public static void tickFlesh(ServerLevel level, BlockPos pos, RandomSource random) {
-        // Only a confirmed natural focus may bootstrap before a heart.
+        // Natural foci remain dormant until their own heart matures.
         if (!shocked(level, pos) && activeSource(level, pos)) spread(level, pos, random);
     }
 

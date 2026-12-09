@@ -77,16 +77,18 @@ public final class CarnisGestationGoal extends Goal {
         if (ticks >= 60 && level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)
                 && safeGround(level) && noHeartInLoadedArea(level)) {
             BlockPos ground = mob.blockPosition().below();
+            BlockPos heartPos = mob.blockPosition();
             var identity = com.carnis.mod.economy.HiveNodeIdentity.readEntity(mob.getPersistentData(), mob.getUUID());
             if (!identity.isValid()) return;
-            var old = level.getBlockState(ground);
-            if (level.setBlockAndUpdate(ground, ModBlocks.PULSING_HEART.get().defaultBlockState())) {
+            var old = level.getBlockState(heartPos);
+            if (level.setBlockAndUpdate(heartPos, ModBlocks.PULSING_HEART.get().defaultBlockState())) {
                 if (identity.isBound()) {
-                    if (!(level.getBlockEntity(ground) instanceof PulsingHeartBlockEntity heart)
+                    if (!(level.getBlockEntity(heartPos) instanceof PulsingHeartBlockEntity heart)
                             || !com.carnis.mod.economy.HiveFocusGame.mature(level, mob, heart)) {
-                        boolean restored = level.setBlockAndUpdate(ground, old);
+                        boolean restored = level.getBlockState(heartPos).is(ModBlocks.PULSING_HEART.get())
+                                && level.setBlockAndUpdate(heartPos, old);
                         com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=heart_placement_failed parent={} pos={} rollback={}",
-                                mob.getUUID(), ground, restored);
+                                mob.getUUID(), heartPos, restored);
                         return;
                     }
                 }
@@ -100,12 +102,15 @@ public final class CarnisGestationGoal extends Goal {
         }
     }
     private boolean safeGround(ServerLevel level) {
-        BlockPos pos = mob.blockPosition().below();
-        if (!level.hasChunkAt(pos) || level.isOutsideBuildHeight(pos)
-                || !com.carnis.mod.economy.DestructionFence.allowed(level, pos)) return false;
-        var state = level.getBlockState(pos);
-        return !state.isAir() && state.getFluidState().isEmpty() && !state.hasBlockEntity()
-                && state.isSolidRender(level, pos) && state.getDestroySpeed(level, pos) >= 0;
+        BlockPos heartPos = mob.blockPosition(), support = heartPos.below();
+        if (!level.hasChunkAt(support) || !level.hasChunkAt(heartPos)
+                || level.isOutsideBuildHeight(support) || level.isOutsideBuildHeight(heartPos)
+                || !com.carnis.mod.economy.DestructionFence.unclaimed(level, support)
+                || !com.carnis.mod.economy.DestructionFence.allowed(level, heartPos)) return false;
+        var floor = level.getBlockState(support);
+        var target = level.getBlockState(heartPos);
+        return !floor.isAir() && floor.getFluidState().isEmpty() && floor.isSolidRender(level, support)
+                && target.isAir() && level.getBlockEntity(heartPos) == null;
     }
     private boolean noHeartInLoadedArea(ServerLevel level) { return "ok".equals(areaReason(level)); }
     private String areaReason(ServerLevel level) {

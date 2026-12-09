@@ -91,6 +91,8 @@ public final class CarnisCommands {
                                 Commands.literal("info")
                                         .executes(CarnisCommands::showInfo)
                         )
+                        .then(Commands.literal("locate")
+                                .then(Commands.literal("heart").executes(CarnisCommands::locateNaturalHeart)))
                         .then(Commands.literal("economy")
                                 .then(Commands.literal("heart")
                                         .then(Commands.argument("pos", BlockPosArgument.blockPos())
@@ -196,6 +198,22 @@ public final class CarnisCommands {
             source.sendFailure(Component.literal("[Carnis] Снимок экономики недоступен или повреждён; данные не создавались."));
             return null;
         }
+    }
+
+    private static int locateNaturalHeart(CommandContext<CommandSourceStack> context) {
+        var source = context.getSource();
+        var data = diagnosticEconomy(source);
+        if (data == null) return 0;
+        var found = com.carnis.mod.economy.NaturalHeartLocator.nearest(source.getLevel(),
+                BlockPos.containing(source.getPosition()), data);
+        if (found == null) {
+            source.sendFailure(Component.literal("[Carnis] Зарегистрированное сердце заражённого не найдено. Старые сердца без отметки происхождения не учитываются."));
+            return 0;
+        }
+        var p = found.position();
+        String state = found.loaded() ? "подтверждено в загруженном чанке" : "последняя известная позиция, чанк не загружен";
+        source.sendSuccess(() -> Component.literal("[Carnis] Сердце заражённого: " + p.getX() + " " + p.getY() + " " + p.getZ() + " (" + state + ")"), false);
+        return 1;
     }
 
     private static int inspectEconomyOrgan(CommandContext<CommandSourceStack> context) {

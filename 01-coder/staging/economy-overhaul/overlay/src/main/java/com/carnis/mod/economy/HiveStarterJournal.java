@@ -24,8 +24,17 @@ public final class HiveStarterJournal {
                 throw new IllegalArgumentException("starter identities must differ");
         }
     }
-    public record Entry(Plan plan, Stage stage) {
-        public Entry { Objects.requireNonNull(plan); Objects.requireNonNull(stage); }
+    public record HeartOrigin(long position, UUID instance) {
+        public HeartOrigin { Objects.requireNonNull(instance); }
+    }
+    public record Entry(Plan plan, Stage stage, List<HeartOrigin> hearts) {
+        public Entry(Plan plan, Stage stage) { this(plan, stage, List.of()); }
+        public Entry {
+            Objects.requireNonNull(plan); Objects.requireNonNull(stage);
+            hearts = List.copyOf(hearts);
+            if (stage == Stage.FOCUS && !hearts.isEmpty() || new HashSet<>(hearts).size() != hearts.size())
+                throw new IllegalArgumentException("invalid original heart provenance");
+        }
     }
     private final Map<UUID, Entry> bySource = new HashMap<>();
     private final Map<UUID, UUID> byHive = new HashMap<>();
@@ -57,12 +66,14 @@ public final class HiveStarterJournal {
         Objects.requireNonNull(hive); Objects.requireNonNull(heartInstance);
         Entry entry = hive(hive);
         if (entry == null) return Result.CONFLICT;
-        if (entry.stage() == Stage.MATURE) return Result.ALREADY_APPLIED;
         var heart = owners.block(heartPos);
         if (heart == null || heart.kind() != HiveOwnership.BlockKind.HEART || !heart.hive().equals(hive)
                 || !heart.instance().equals(heartInstance)) return Result.NO_HEART;
-        ledger.setReserve(hive, MATURE_RESERVE);
-        bySource.put(entry.plan().source(), new Entry(entry.plan(), Stage.MATURE));
+        var origin = new HeartOrigin(heartPos, heartInstance);
+        if (entry.hearts().contains(origin)) return Result.ALREADY_APPLIED;
+        var hearts = new java.util.ArrayList<>(entry.hearts()); hearts.add(origin);
+        if (entry.stage() == Stage.FOCUS) ledger.setReserve(hive, MATURE_RESERVE);
+        bySource.put(entry.plan().source(), new Entry(entry.plan(), Stage.MATURE, hearts));
         return Result.APPLIED;
     }
     public static HiveStarterJournal restore(List<Entry> entries, HiveOwnership owners, TreasuryLedger ledger) {

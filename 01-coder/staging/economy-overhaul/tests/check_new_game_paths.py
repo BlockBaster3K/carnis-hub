@@ -41,7 +41,7 @@ assert 'LegacyMemberFence.allowed(server, BiomassMaggotEntity.this)' in (p / 'en
 assert 'LegacyMemberFence.allowed(level, livingKiller)' in (p / 'event/LegacyKillSettlement.java').read_text()
 assert 'TendrilInoculation.unresolved(victim)' in remains
 assert conversion.index('HiveFocusGame.inherit(level, host, converted)') < conversion.index('level.addFreshEntity(converted)')
-assert 'HiveFocusGame.mature(level, mob, heart)' in gestation and 'setBlockAndUpdate(ground, old)' in gestation
+assert 'HiveFocusGame.mature(level, mob, heart)' in gestation and 'setBlockAndUpdate(heartPos, old)' in gestation and 'setBlockAndUpdate(heartPos, ModBlocks.PULSING_HEART' in gestation and 'target.isAir()' in gestation
 assert 'bindEconomicIdentity' in bulb and 'BulbBirthEconomy.hatch(level, pos, bulb, children)' in bulb
 assert 'bindFromMember' not in bulb
 assert 'data.tryReserve(hive, tx, 25' not in bulb

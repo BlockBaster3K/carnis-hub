@@ -230,6 +230,7 @@ public final class HiveEconomyData extends SavedData {
     }
     public HiveStarterJournal.Entry starter(UUID source) { return starters.source(source); }
     public HiveStarterJournal.Entry starterForHive(UUID hive) { return starters.hive(hive); }
+    public java.util.List<HiveStarterJournal.Entry> starterEntries() { return starters.snapshot(); }
     /** Caller must verify that the registered heart really exists before maturing. */
     public HiveStarterJournal.Result matureFocus(UUID hive, long heartPos, UUID instance) {
         requireWritable();

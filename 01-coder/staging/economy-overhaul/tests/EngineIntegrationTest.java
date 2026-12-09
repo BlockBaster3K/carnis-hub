@@ -26,6 +26,15 @@ public class EngineIntegrationTest {
    int before=l.testStates.size();
    l.testChunkLoaded=false;VeinMutationEngine.tickFlesh(l,seed,l.random);l.testChunkLoaded=true;
    check(l.testStates.size()==before,"no growth while source chunk unloaded");
+   int calls=l.testSetCalls;for(int t=0;t<10;t++) VeinMutationEngine.tickFlesh(l,seed,l.random);
+   check(l.testSetCalls==calls,"natural focus sleeps without a heart");
+   var heartPos=new BlockPos(0,65,0); var heart=new com.carnis.mod.block.entity.PulsingHeartBlockEntity(heartPos);
+   l.testStates.put(heartPos,ModBlocks.PULSING_HEART.get().defaultBlockState()); l.testBlockEntities.put(heartPos,heart);
+   check(HiveFocusGame.mature(l,mob,heart),"focus heart matures");l.testHeart=heart;l.testInfectionPositions.add(heartPos);
+   var located=NaturalHeartLocator.nearest(l,seed,data);check(located!=null && located.loaded() && located.position().equals(heartPos),"locate confirms infected-member heart");
+   l.testUnloaded.add(heartPos);check(!NaturalHeartLocator.nearest(l,seed,data).loaded(),"unloaded indexed location is explicitly unverified");l.testUnloaded.remove(heartPos);
+   l.testInfectionPositions.clear();calls=l.testSetCalls;VeinMutationEngine.tickFlesh(l,seed,l.random);
+   check(l.testSetCalls==calls,"no growth without indexed own heart");l.testInfectionPositions.add(heartPos);
    var seed2=seed.relative(net.minecraft.core.Direction.EAST);check(SeedBufferEconomy.seed(l,mob,seed2,l.getBlockState(seed2),ModBlocks.VEINED_SOIL.get().defaultBlockState(),()->true),"second seed");
    l.testSetHook=()->{
     for(var p:new ArrayList<>(l.testStates.keySet())) {var st=l.getBlockState(p); if(st.is(ModBlocks.FLESH_VEINS.get()) && st.testFace!=null && com.carnis.mod.block.HiveBody.isFlesh(l.getBlockState(p.relative(st.testFace)))) {l.testStates.put(p,new net.minecraft.world.level.block.state.BlockState());l.testBlockEntities.remove(p);} }
@@ -53,7 +62,7 @@ public class EngineIntegrationTest {
    }
    check(data.spendEntries().stream().anyMatch(e->HiveSpendJournal.absorbFace(e.plan().action())!=null && e.state()==HiveSpendJournal.State.COMMITTED),"natural T4 converts natural ground into owned buffer");
    System.out.println("EngineIntegrationTest: PASS (actual mutation/tier engines and journal, simulated world and neighbor callbacks)");
-   check(l.testHeart==null,"growth before heart");
+   check(l.testHeart!=null,"growth after heart");
   } finally {try(var s=Files.walk(root)){s.sorted(Comparator.reverseOrder()).forEach(p->{try{Files.deleteIfExists(p);}catch(Exception ex){throw new RuntimeException(ex);}});}}
  }
 }

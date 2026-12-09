@@ -11,7 +11,10 @@ final class HiveStarterJournalNbt {
         for (var e : journal.snapshot()) {
             var p = e.plan(); CompoundTag t = new CompoundTag();
             t.putUUID("Source", p.source()); t.putUUID("Hive", p.hive()); t.putLong("Position", p.position());
-            t.putUUID("Anchor", p.anchor()); t.putString("Stage", e.stage().name()); list.add(t);
+            t.putUUID("Anchor", p.anchor()); t.putString("Stage", e.stage().name());
+            ListTag hearts = new ListTag();
+            for (var heart : e.hearts()) { CompoundTag item = new CompoundTag(); item.putLong("Pos", heart.position()); item.putUUID("Id", heart.instance()); hearts.add(item); }
+            t.put("NaturalHearts", hearts); list.add(t);
         }
         return list;
     }
@@ -26,7 +29,18 @@ final class HiveStarterJournalNbt {
                     || !t.contains("Position", Tag.TAG_LONG) || !t.contains("Stage", Tag.TAG_STRING))
                 throw new IllegalArgumentException("invalid starter entry");
             var p = new HiveStarterJournal.Plan(t.getUUID("Source"), t.getUUID("Hive"), t.getLong("Position"), t.getUUID("Anchor"));
-            entries.add(new HiveStarterJournal.Entry(p, HiveStarterJournal.Stage.valueOf(t.getString("Stage"))));
+            List<HiveStarterJournal.HeartOrigin> hearts = new ArrayList<>();
+            if (t.contains("NaturalHearts")) {
+                if (!t.contains("NaturalHearts", Tag.TAG_LIST)) throw new IllegalArgumentException("invalid heart origins");
+                ListTag found = t.getList("NaturalHearts", Tag.TAG_COMPOUND);
+                if (!found.equals(t.get("NaturalHearts"))) throw new IllegalArgumentException("invalid heart origins list");
+                for (int j=0; j<found.size(); j++) {
+                    CompoundTag item = found.getCompound(j);
+                    if (!item.contains("Pos", Tag.TAG_LONG) || !item.hasUUID("Id")) throw new IllegalArgumentException("invalid heart origin");
+                    hearts.add(new HiveStarterJournal.HeartOrigin(item.getLong("Pos"), item.getUUID("Id")));
+                }
+            }
+            entries.add(new HiveStarterJournal.Entry(p, HiveStarterJournal.Stage.valueOf(t.getString("Stage")), hearts));
         }
         return HiveStarterJournal.restore(entries, owners, ledger);
     }
