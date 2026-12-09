@@ -9,7 +9,8 @@ public final class LegacyMemberFence {
     private LegacyMemberFence() { }
     public static boolean allowed(ServerLevel level, LivingEntity entity) {
         if (level == null || entity == null || entity.isRemoved() || entity.level() != level
-                || level.getEntity(entity.getUUID()) != entity || TendrilInoculation.unresolved(entity)) return false;
+                || level.getEntity(entity.getUUID()) != entity || TendrilInoculation.unresolved(entity)
+                || entity.getPersistentData().getBoolean(ManualHiveBootstrap.PENDING)) return false;
         var id = HiveNodeIdentity.readEntity(entity.getPersistentData(), entity.getUUID());
         if (!id.isValid() || id.isBound()) return false;
         try {

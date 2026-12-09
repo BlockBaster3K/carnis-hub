@@ -237,6 +237,12 @@ public final class HiveEconomyData extends SavedData {
         var r = starters.mature(hive, heartPos, instance, ownership.registryForAggregate(), treasury.ledgerForAggregate());
         if (r == HiveStarterJournal.Result.APPLIED) setDirty(); return r;
     }
+    /** Claim before effects: a crash can lose the star but never replays it automatically. */
+    public boolean claimManualStarDurably(UUID hive, long pos, UUID instance) {
+        requireWritable();
+        if (!starters.claimManualStar(hive, pos, instance)) return false;
+        setDirty(); flushDurably(); return true;
+    }
     public boolean hasHive(UUID hive) { return ownership.hasHive(hive); }
     public long available(UUID hive) { return treasury.available(hive); }
     public long held(UUID hive) { return treasury.held(hive); }

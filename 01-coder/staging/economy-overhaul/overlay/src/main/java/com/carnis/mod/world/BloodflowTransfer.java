@@ -33,7 +33,7 @@ public final class BloodflowTransfer {
                 || !server.getBlockState(pos).is(com.carnis.mod.init.ModBlocks.PULSING_HEART.get())
                 || !(server.getBlockEntity(pos) instanceof PulsingHeartBlockEntity heart)
                 || heart.isRemoved() || !pos.equals(heart.getBlockPos())) return Result.HEART_UNAVAILABLE;
-        if (!heart.economicIdentityValid()) return Result.WRONG_ECONOMY;
+        if (!heart.economicIdentityValid() || heart.manualPlacementPending()) return Result.WRONG_ECONOMY;
         if (heart.economicHiveId() != null)
             return com.carnis.mod.economy.HiveHeartExperiment.offer(server, heart, player, amount);
         if (!legacyHeart(server,pos,heart)) return Result.WRONG_ECONOMY;
@@ -55,7 +55,7 @@ public final class BloodflowTransfer {
         return level.isInWorldBounds(pos) && level.hasChunkAt(pos)
                 && level.getBlockState(pos).is(com.carnis.mod.init.ModBlocks.PULSING_HEART.get())
                 && level.getBlockEntity(pos)==heart && !heart.isRemoved() && pos.equals(heart.getBlockPos())
-                && heart.economicIdentityValid() && heart.economicHiveId()==null
+                && heart.economicIdentityValid() && !heart.manualPlacementPending() && heart.economicHiveId()==null
                 && com.carnis.mod.economy.DestructionFence.allowed(level,pos);
     }
 }

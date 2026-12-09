@@ -13,7 +13,7 @@ final class HiveStarterJournalNbt {
             t.putUUID("Source", p.source()); t.putUUID("Hive", p.hive()); t.putLong("Position", p.position());
             t.putUUID("Anchor", p.anchor()); t.putString("Stage", e.stage().name());
             ListTag hearts = new ListTag();
-            for (var heart : e.hearts()) { CompoundTag item = new CompoundTag(); item.putLong("Pos", heart.position()); item.putUUID("Id", heart.instance()); hearts.add(item); }
+            for (var heart : e.hearts()) { CompoundTag item = new CompoundTag(); item.putLong("Pos", heart.position()); item.putUUID("Id", heart.instance()); if (journal.hasManualStarClaim(heart.position(), heart.instance())) item.putBoolean("ManualStarClaimed", true); hearts.add(item); }
             t.put("NaturalHearts", hearts); list.add(t);
         }
         return list;
@@ -23,6 +23,7 @@ final class HiveStarterJournalNbt {
         ListTag list = root.getList("Starters", Tag.TAG_COMPOUND);
         if (!list.equals(root.get("Starters"))) throw new IllegalArgumentException("invalid starter list");
         List<HiveStarterJournal.Entry> entries = new ArrayList<>();
+        List<java.util.Map.Entry<java.util.UUID, HiveStarterJournal.HeartOrigin>> claims = new ArrayList<>();
         for (int i=0; i<list.size(); i++) {
             CompoundTag t = list.getCompound(i);
             if (!t.hasUUID("Source") || !t.hasUUID("Hive") || !t.hasUUID("Anchor")
@@ -37,11 +38,16 @@ final class HiveStarterJournalNbt {
                 for (int j=0; j<found.size(); j++) {
                     CompoundTag item = found.getCompound(j);
                     if (!item.contains("Pos", Tag.TAG_LONG) || !item.hasUUID("Id")) throw new IllegalArgumentException("invalid heart origin");
-                    hearts.add(new HiveStarterJournal.HeartOrigin(item.getLong("Pos"), item.getUUID("Id")));
+                    var origin = new HiveStarterJournal.HeartOrigin(item.getLong("Pos"), item.getUUID("Id"));
+                    hearts.add(origin);
+                    if (item.getBoolean("ManualStarClaimed")) claims.add(java.util.Map.entry(p.hive(), origin));
                 }
             }
             entries.add(new HiveStarterJournal.Entry(p, HiveStarterJournal.Stage.valueOf(t.getString("Stage")), hearts));
         }
-        return HiveStarterJournal.restore(entries, owners, ledger);
+        var journal = HiveStarterJournal.restore(entries, owners, ledger);
+        for (var claim : claims) if (!journal.claimManualStar(claim.getKey(), claim.getValue().position(), claim.getValue().instance()))
+            throw new IllegalArgumentException("invalid duplicate manual star claim");
+        return journal;
     }
 }

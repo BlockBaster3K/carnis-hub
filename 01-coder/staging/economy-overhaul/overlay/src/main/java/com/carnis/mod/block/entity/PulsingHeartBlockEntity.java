@@ -45,6 +45,14 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
     private UUID commandingNexus;
     // Economic identity is separate from the older proximity-based command owner.
     private com.carnis.mod.economy.HiveNodeIdentity economicIdentity = com.carnis.mod.economy.HiveNodeIdentity.unboundBlock();
+    // Pending manual registration survives a normal chunk reload; it is not a legacy heart.
+    private UUID manualPlacementSource;
+    private boolean invalidManualPlacement;
+    public boolean manualPlacementPending() { return manualPlacementSource != null || invalidManualPlacement; }
+    public void beginManualPlacement() {
+        if (manualPlacementPending() || !economicIdentityValid() || economicHiveId() != null) return;
+        manualPlacementSource = UUID.randomUUID(); setChanged();
+    }
     private boolean initialized;
     private int growthBoostCursor;
     private long lastGrowthBoostLog;
@@ -87,12 +95,13 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
     }
     public long getBiomass() {
         if (!economicIdentityValid()) return 0; // corrupt identity must not become a legacy account
+        if (manualPlacementPending()) return 0;
         if (economicHiveId() != null && level instanceof ServerLevel server)
             return com.carnis.mod.economy.HiveHeartExperiment.balance(server, this);
         return biomass;
     }
     public void addBiomass(long value) {
-        if (value <= 0 || !economicIdentityValid()) return;
+        if (value <= 0 || !economicIdentityValid() || manualPlacementPending()) return;
         if (economicHiveId() != null) {
             if (level instanceof ServerLevel server)
                 com.carnis.mod.economy.HiveHeartExperiment.credit(server, this, value, "heart_other");
@@ -121,6 +130,8 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
         if (sentinel != null) tag.putUUID("Sentinel", sentinel);
         if (commandingNexus != null) tag.putUUID("CommandingNexus", commandingNexus);
         economicIdentity.write(tag);
+        if (manualPlacementSource != null) tag.putUUID("CarnisManualPlacement", manualPlacementSource);
+        else if (invalidManualPlacement) tag.putString("CarnisManualPlacement", "invalid");
     }
     @Override public void load(CompoundTag tag) {
         super.load(tag); infected.clear();
@@ -132,10 +143,23 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
         sentinel = tag.hasUUID("Sentinel") ? tag.getUUID("Sentinel") : null;
         commandingNexus = tag.hasUUID("CommandingNexus") ? tag.getUUID("CommandingNexus") : null;
         economicIdentity = com.carnis.mod.economy.HiveNodeIdentity.readBlock(tag);
+        manualPlacementSource = tag.hasUUID("CarnisManualPlacement") ? tag.getUUID("CarnisManualPlacement") : null;
+        invalidManualPlacement = tag.contains("CarnisManualPlacement") && manualPlacementSource == null;
         initialized = false;
     }
     public static void serverTick(Level world, BlockPos pos, BlockState state, PulsingHeartBlockEntity heart) {
         if (!(world instanceof ServerLevel level)) return;
+        if (heart.manualPlacementPending()) {
+            if (heart.manualPlacementSource != null && level.getGameTime() % 100 == Math.floorMod(pos.asLong(), 100)) {
+                if (com.carnis.mod.economy.ManualHiveBootstrap.heart(level, heart, heart.manualPlacementSource)) {
+                    if (com.carnis.mod.economy.ManualHiveBootstrap.claimStar(level, heart))
+                        com.carnis.mod.world.infection.HeartBirthInfection.apply(level, heart);
+                    heart.manualPlacementSource = null; heart.setChanged();
+                }
+            }
+            // Never run free legacy pulse actions while ownership is unresolved.
+            return;
+        }
         if (!heart.initialized) {
             // Rebuild from the event-maintained index, never from a cube of world blocks.
             heart.infected.clear();

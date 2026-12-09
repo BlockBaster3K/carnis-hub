@@ -74,6 +74,8 @@ public final class FleshBulbBlockEntity extends BlockEntity {
     private static ParasiticTendrilEntity newTendril(ServerLevel level, BlockPos pos, int index) {
         ParasiticTendrilEntity tendril = ModEntities.PARASITIC_TENDRIL.get().create(level);
         if (tendril == null) return null;
+        // Legacy and paid bulb births are not manual free starter hives.
+        tendril.excludeManualBootstrap();
         tendril.moveTo(pos.getX() + .5D + (index == 0 ? -0.18D : 0.18D), pos.getY(), pos.getZ() + .5D,
                 level.random.nextFloat() * 360.0F, 0.0F);
         tendril.setPersistenceRequired();

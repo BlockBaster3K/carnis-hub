@@ -3,6 +3,8 @@ import net.minecraft.core.BlockPos;
 public class PulsingHeartBlockEntity {
     public java.util.UUID hive, instance;
     public boolean identityValid = true;
+    public boolean testManualPending;
+    public boolean manualPlacementPending() { return testManualPending; }
     public java.util.UUID economicHiveId() { return hive; }
     public java.util.UUID economicInstanceId() { return instance; }
     public boolean bindEconomicIdentity(java.util.UUID h, java.util.UUID i) { if (hive != null) return false; hive = h; instance = i; return true; }

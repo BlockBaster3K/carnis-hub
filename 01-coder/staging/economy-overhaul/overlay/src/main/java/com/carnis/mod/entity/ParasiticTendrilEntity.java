@@ -69,8 +69,15 @@ public final class ParasiticTendrilEntity extends Monster implements GeoEntity {
         super.setTarget(target);
         if (getTarget() == target) tryStealth(target);
     }
+    // Transient origin marker: do not mistake natural or legacy bulb births for manual spawns.
+    private boolean manualBootstrapExcluded;
+    public void excludeManualBootstrap() { manualBootstrapExcluded = true; }
+    public boolean manualBootstrapExcluded() { return manualBootstrapExcluded; }
     @Override public void tick() {
         if (level() instanceof ServerLevel server) {
+            if (getPersistentData().getBoolean(com.carnis.mod.economy.ManualHiveBootstrap.PENDING)
+                    && tickCount % 100 == 1)
+                com.carnis.mod.economy.ManualHiveBootstrap.tendril(server, this);
             if (entityData.get(STEALTH) && server.getGameTime() >= stealthUntil) entityData.set(STEALTH, false);
             if (getTarget() != null) tryStealth(getTarget());
         }
@@ -91,6 +98,7 @@ public final class ParasiticTendrilEntity extends Monster implements GeoEntity {
      * eggs and spawners are deliberately not upgraded to natural starters. */
     @Override @Nullable public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
             MobSpawnType reason, @Nullable SpawnGroupData group, @Nullable CompoundTag tag) {
+        if (reason == MobSpawnType.NATURAL) excludeManualBootstrap();
         SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, group, tag);
         SpawnGroupData selected = com.carnis.mod.economy.NaturalSpawnSource.group(reason, result, getUUID());
         UUID source = com.carnis.mod.economy.NaturalSpawnSource.source(reason, selected);

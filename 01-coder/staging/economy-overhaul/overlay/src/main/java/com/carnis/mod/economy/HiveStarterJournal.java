@@ -41,6 +41,7 @@ public final class HiveStarterJournal {
     private final Map<Long, UUID> byPosition = new HashMap<>();
     private final Map<UUID, UUID> byAnchor = new HashMap<>();
     private final Set<UUID> identities = new HashSet<>();
+    private final Set<HeartOrigin> manualStarClaims = new HashSet<>();
 
     public Entry source(UUID source) { return bySource.get(Objects.requireNonNull(source)); }
     public Entry hive(UUID hive) { UUID source = byHive.get(Objects.requireNonNull(hive)); return source == null ? null : bySource.get(source); }
@@ -75,6 +76,14 @@ public final class HiveStarterJournal {
         if (entry.stage() == Stage.FOCUS) ledger.setReserve(hive, MATURE_RESERVE);
         bySource.put(entry.plan().source(), new Entry(entry.plan(), Stage.MATURE, hearts));
         return Result.APPLIED;
+    }
+    /** At-most-once manual star attempt; claim must be flushed before world effects. */
+    public boolean claimManualStar(UUID hive, long pos, UUID instance) {
+        var entry = hive(hive); var origin = new HeartOrigin(pos, instance);
+        return entry != null && entry.hearts().contains(origin) && manualStarClaims.add(origin);
+    }
+    public boolean hasManualStarClaim(long pos, UUID instance) {
+        return manualStarClaims.contains(new HeartOrigin(pos, instance));
     }
     public static HiveStarterJournal restore(List<Entry> entries, HiveOwnership owners, TreasuryLedger ledger) {
         Objects.requireNonNull(entries); Objects.requireNonNull(owners); Objects.requireNonNull(ledger);
