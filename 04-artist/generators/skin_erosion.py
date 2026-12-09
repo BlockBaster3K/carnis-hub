@@ -13,6 +13,8 @@ EDGES = [
 
 def edge_indices(mask, side, inward=0):
     h,w=mask.shape
+    # Узкая грань может иметь ширину или высоту в один тексель.
+    inward=min(inward, (w if side in ('left','right') else h)-1)
     if side=='left': return [(j,inward) for j in range(h)]
     if side=='right': return [(j,w-1-inward) for j in range(h)]
     if side=='top': return [(inward,i) for i in range(w)]

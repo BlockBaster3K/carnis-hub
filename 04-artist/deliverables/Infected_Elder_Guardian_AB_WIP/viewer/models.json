@@ -10,18 +10,18 @@
       ],
       "size": [
         3.49,
-        4.05,
-        6.48
+        4.13,
+        6.5
       ],
       "center": [
         0.0,
-        42.03,
-        23.92
+        42.73,
+        24.03
       ],
       "box_uv": false,
       "glow": true,
       "glow_color": "#00FFFF",
-      "glow_px": 58,
+      "glow_px": 2,
       "glow_colors": [
         "#00FFFF"
       ],
@@ -68,18 +68,18 @@
       ],
       "size": [
         3.49,
-        3.84,
-        6.48
+        3.75,
+        6.5
       ],
       "center": [
         0.0,
-        34.84,
-        23.92
+        35.54,
+        24.03
       ],
       "box_uv": false,
       "glow": true,
       "glow_color": "#00FFFF",
-      "glow_px": 99,
+      "glow_px": 7,
       "glow_colors": [
         "#00FFFF"
       ],

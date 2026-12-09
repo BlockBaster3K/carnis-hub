@@ -74,9 +74,9 @@ def form_bones():
  cube('body_bottom','body',[0,16,0],[-6,8,-6],[12,2,12],[16,40])
  cube('eye','body',[0,16,-8.32],[-1,15,-8.32],[2,2,1],[8,0])
  cube('tail0','body',[0,16,7],[-2,14,7],[4,4,8],[40,0])
- cube('tail1','tail0',[0,16,14],[-1.5,14,14],[3,3,7],[0,54])
- cube('tail2','tail1',[0,16,20],[-1,14,20],[2,2,6],[41,32])
- cube('fin','tail2',[0,16,20],[0,12.5,23],[1,9,9],[25,19])
+ cube('tail1','tail0',[0,16,14],[-1.5,14.08,14],[3,3,7],[0,54])
+ cube('tail2','tail1',[0,16,20],[-1,14.16,20],[2,2,6],[41,32])
+ cube('fin','tail2',[0,16,20],[-.04,12.5,23],[1,9,9],[25,19])
  X=[0,0,8,-8,-8,8,8,-8,0,0,8,-8]
  Y=[-8,-8,-8,-8,0,0,0,0,8,8,8,8]
  Z=[8,-8,0,0,-8,-8,8,8,8,-8,0,0]
@@ -87,8 +87,12 @@ def form_bones():
  return bones,srcs,0
 
 def add(bones,name,parent,origin,size,material,rotation=None):
- # Наросты заданы в исходной системе Minecraft, затем масштабированы под cave spider.
- o=[x*scale for x in origin];sz=[x*scale for x in size]
+ # Наросты заданы в модельных единицах Minecraft.
+ # Целые размеры гарантируют ровно один тексель на единицу каждой грани.
+ # Незаметный сдвиг разносит совпадающие поверхности отдельных наростов.
+ i=sum(1 for b in bones if b['name'] not in ('death_root','body'))
+ o=[x*scale + (i*.011 if j==0 else i*.013 if j==1 else i*.017) for j,x in enumerate(origin)]
+ sz=[max(1,round(x*scale)) for x in size]
  pivot=[round(o[j]+sz[j]/2,4) for j in range(3)]
  bone={'name':name,'parent':parent,'pivot':pivot,'cubes':[{'origin':o,'size':sz}]}
  if rotation:bone['rotation']=rotation
@@ -152,7 +156,7 @@ def make(var):
   if n=='eye' or n.startswith('spike'):
    parts.append((c,'vanilla',src,n));continue
   parts.append((c,'base',src,n))
-  shell={'origin':c['origin'][:],'size':c['size'][:],'inflate':.25};b['cubes'].append(shell);parts.append((shell,'decal',None,n))
+  shell={'origin':c['origin'][:],'size':c['size'][:],'inflate':round(.25+.01*list(srcs).index(n),3)};b['cubes'].append(shell);parts.append((shell,'decal',None,n))
  def organ(n,parent,o,sz,rot=None,mat='flesh'):
   item=add(bones,n,parent,o,sz,mat,rot);item[0]['origin'][1]+=shift;bones[-1]['pivot'][1]+=shift;parts.append(item)
  if var=='a':
@@ -171,7 +175,7 @@ def make(var):
   organ('brain_root_rear','body',[1.6,20.5,3.7],[2.8,2.5,3.4])
   organ('tail_neural','tail1',[-1.3,16.2,15.6],[2.7,2.0,3.4])
   organ('tail_hook','tail2',[-.9,16.0,23],[1.2,2.3,4.2],[0,0,6],mat='bone')
-  organ('ventral_nerve','body',[3.0,7.3,1.2],[2.2,1.7,2.4])
+  organ('ventral_nerve','body',[3.0,6.0,1.2],[2.2,1.7,2.4])
   # Большой раскрытый нервный гребень: объёмные доли и антенны
   # вырастают из короны, не подменяя двенадцать ванильных шипов.
   organ('leviathan_brain','mental_crown',[-2.8,24.0,-3.8],[8.4,4.4,7.1])
@@ -237,8 +241,8 @@ def make(var):
  rects=[]
  for i,(c,mat,src,n) in enumerate(parts):
   for f,(w,h) in gr.face_sizes(c['size']).items():
-   # 2 пикселя на исходную единицу ванили, формы других органов в том же масштабе.
-   density=2/scale if mat in ('base','decal') else 4/scale
+   # Один пиксель UV на одну единицу номинальной геометрии каждой грани.
+   density=1
    rects.append(((i,f),max(1,math.ceil(w*density)),max(1,math.ceil(h*density))))
  packed,_,overflow=gr.pack_uv(rects,tex_w=S,tex_h=S,pad=2);assert not overflow and not gr.uv_overlap(packed)
  tex=Image.new('RGBA',(S,S));glow=Image.new('RGBA',(S,S));debug=Image.new('RGBA',(S,S));rng=random.Random(834 if var=='a' else 735)
@@ -267,10 +271,16 @@ def make(var):
       rgb=meat if sig>=.48 else tuple(round(base[k]*(1-min(1,sig/.48))+meat[k]*min(1,sig/.48)) for k in range(3))
       if mat=='decal':debug.putpixel((x+ix,y+iy),(255,255,255,255))
      else:
-      rgb=tissue(u,v,i) if mat!='bone' else (int(176+22*u),int(168+18*u),int(145+16*u))
+      # Деталь отмеряется в модельных единицах, а не растягивается
+      # на всю грань органа; 1 единица грани = 1 пиксель атласа.
+      q=surface(f,u,v);point=tuple(c['origin'][k]+q[k]*c['size'][k] for k in range(3))
+      if mat!='bone':rgb=tissue_world(point)
+      else:
+       grain=F.fbm(point[0]*.7+point[2]*.31,point[1]*.7+point[2]*.29,1.3,3)
+       rgb=(round(184+25*grain),round(184+24*grain),round(178+23*grain))
       # Нервы запечены в UV грани доли, не висят в воздухе.
       if mat=='lobe_cyan' and f=='up':
-       dot=math.hypot(u-.54,v-.53)<.16
+       dot=(ix==w//2 and iy==h//2) or math.hypot(u-.54,v-.53)<.16
        branch=(abs(u-(.54+.35*(v-.53)))<.07 and .15<v<.9) or (abs(v-(.53+.4*(u-.54)))<.07 and .2<u<.85)
        if dot or branch:rgb=(0,255,255);glow.putpixel((x+ix,y+iy),(0,255,255,255))
      tex.putpixel((x+ix,y+iy),(*rgb,255))
@@ -339,7 +349,7 @@ def make(var):
 
 manifest=[make('a'),make('b')];(P/'viewer/models.json').write_text(json.dumps({'models':manifest},indent=2)+'\n')
 for n in ('three.module.js','OrbitControls.js','entity.js'):shutil.copy2(R/'04-artist/viewer'/n,P/'viewer'/n)
-h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ ДРЕВНИЙ СТРАЖ — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Две вариации · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=elder-r3"')
+h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ ДРЕВНИЙ СТРАЖ — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Две вариации · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=elder-r4"')
 h=h.replace('В самих ассетах\n    угасание геометрическое (scale светящихся костей), поэтому по умолчанию выключено.','Только опция песочницы; в ассетах угасание не задано.').replace('    · <a href="./index.html">Нексус (старая витрина)</a>','')
 (P/'viewer/index.html').write_text(h)
 js=P/'viewer/entity.js';s=js.read_text().replace('0xff5c39','0x00ffff').replace("'#ff5c39'","'#00ffff'")
@@ -351,5 +361,5 @@ s=s.replace('controls.maxPolarAngle = Math.PI * 0.55;', 'controls.maxPolarAngle 
 s=s.replace('габарит В×Ш×Г', 'примерный габарит В×Ш×Г')
 s=s.replace('const span = Math.max(modelH, 16);', 'const span = Math.max(modelH, 132);')
 s=s.replace('const u0 = uv.getX(idx), v0 = uv.getY(idx);','const u0 = fi < 2 ? 1 - uv.getX(idx) : uv.getX(idx), v0 = uv.getY(idx);').replace('сетка 20 fps','ключи 24/с')
-s=s.replace('${name}.animation.json`','${name}.animation.json?v=elder-r3`').replace('${name}.geo.json`','${name}.geo.json?v=elder-r3`').replace('${name}.png`','${name}.png?v=elder-r3`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=elder-r3`').replace("fetch('./models.json')","fetch('./models.json?v=elder-r3')")
+s=s.replace('${name}.animation.json`','${name}.animation.json?v=elder-r4`').replace('${name}.geo.json`','${name}.geo.json?v=elder-r4`').replace('${name}.png`','${name}.png?v=elder-r4`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=elder-r4`').replace("fetch('./models.json')","fetch('./models.json?v=elder-r4')")
 js.write_text(s)
