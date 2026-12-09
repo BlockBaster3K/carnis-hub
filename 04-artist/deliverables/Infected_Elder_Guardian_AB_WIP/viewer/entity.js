@@ -109,12 +109,12 @@ async function loadModel(name) {
   $('loading').textContent = 'ЗАГРУЗКА: ' + name.toUpperCase() + '…';
   disposeModel();
   meta = manifest.find((m) => m.name === name);
-  const geo = await (await fetch(`../models/${name}.geo.json?v=elder-r2`)).json();
+  const geo = await (await fetch(`../models/${name}.geo.json?v=elder-r3`)).json();
   const g = geo['minecraft:geometry'][0];
   const W = g.description.texture_width, H = g.description.texture_height;
 
-  const tex = pixelTex(`../textures/${name}.png?v=elder-r2`);
-  const glowTex = meta.glow ? pixelTex(`../textures/${name}_glowmask.png?v=elder-r2`) : null;
+  const tex = pixelTex(`../textures/${name}.png?v=elder-r3`);
+  const glowTex = meta.glow ? pixelTex(`../textures/${name}_glowmask.png?v=elder-r3`) : null;
   mat = new THREE.MeshStandardMaterial({
     map: tex, emissiveMap: glowTex, emissive: new THREE.Color(glowTex ? 0xffffff : 0x000000),
     emissiveIntensity: glowInt, roughness: 0.82, metalness: 0.0, alphaTest: 0.5,
@@ -122,7 +122,7 @@ async function loadModel(name) {
 
   clips = {};
   try {
-    const anim = await (await fetch(`../animations/${name}.animation.json?v=elder-r2`)).json();
+    const anim = await (await fetch(`../animations/${name}.animation.json?v=elder-r3`)).json();
     clips = anim.animations || {};
   } catch (e) { clips = {}; }
   clipKeys = Object.keys(clips);
@@ -166,7 +166,7 @@ async function loadModel(name) {
   const cl = meta.clips;
   $('meta').innerHTML =
     `<b>${meta.cubes}</b> кубов · <b>${meta.bones}</b> костей · атлас <b>${meta.atlas[0]}×${meta.atlas[1]}</b><br>` +
-    `габарит В×Ш×Г <b>${meta.size[1]}×${meta.size[0]}×${meta.size[2]}</b> блока · ${meta.box_uv ? 'box-UV' : 'per-face UV'}<br>` +
+    `примерный габарит В×Ш×Г <b>${meta.size[1]}×${meta.size[0]}×${meta.size[2]}</b> блока · ${meta.box_uv ? 'box-UV' : 'per-face UV'}<br>` +
     (meta.glow
       ? `эмиссив <b>${meta.glow_px} px</b> · ${meta.glow_colors.map((c) => `<span style="color:${c}">${c}</span>`).join(' ')}`
       : `<span class="warn">без glowmask</span>`) +
@@ -371,7 +371,7 @@ function tick() {
 
 (async () => {
   try {
-    manifest = (await (await fetch('./models.json?v=elder-r2')).json()).models;
+    manifest = (await (await fetch('./models.json?v=elder-r3')).json()).models;
     const sel = $('model-select');
     for (const m of manifest) {
       const o = document.createElement('option');

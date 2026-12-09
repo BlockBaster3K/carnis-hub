@@ -2,26 +2,26 @@
   "models": [
     {
       "name": "infected_elder_guardian_a",
-      "cubes": 45,
-      "bones": 38,
+      "cubes": 56,
+      "bones": 49,
       "atlas": [
         512,
         512
       ],
       "size": [
-        6.58,
-        6.58,
-        8.225
+        3.49,
+        4.05,
+        6.48
       ],
       "center": [
-        0,
-        37.6,
-        4.7
+        0.0,
+        42.03,
+        23.92
       ],
       "box_uv": false,
       "glow": true,
       "glow_color": "#00FFFF",
-      "glow_px": 26,
+      "glow_px": 58,
       "glow_colors": [
         "#00FFFF"
       ],
@@ -60,26 +60,26 @@
     },
     {
       "name": "infected_elder_guardian_b",
-      "cubes": 47,
-      "bones": 40,
+      "cubes": 65,
+      "bones": 58,
       "atlas": [
         512,
         512
       ],
       "size": [
-        6.58,
-        6.58,
-        8.225
+        3.49,
+        3.84,
+        6.48
       ],
       "center": [
-        0,
-        37.6,
-        4.7
+        0.0,
+        34.84,
+        23.92
       ],
       "box_uv": false,
       "glow": true,
       "glow_color": "#00FFFF",
-      "glow_px": 15,
+      "glow_px": 99,
       "glow_colors": [
         "#00FFFF"
       ],

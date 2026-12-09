@@ -159,12 +159,12 @@ def make(var):
   # Ментальный орган пророс через верхний панцирь: асимметричная
   # корона, разломы, костяные рёбра и нервные отростки.
   organ('mental_crown','body',[.1,22.3,-3.4],[5.3,2.4,5.3],[0,0,-8])
-  organ('mental_lobe','mental_crown',[1.0,24.2,-2.7],[2.6,1.7,2.7],mat='lobe_cyan')
+  organ('mental_lobe','mental_crown',[1.0,28.2,-2.7],[2.6,1.7,2.7],mat='lobe_cyan')
   organ('mental_lobe_2','mental_crown',[3.5,23.6,-.4],[2.2,2.0,2.4],[0,0,8])
   organ('mental_lobe_3','mental_crown',[.4,23.5,.9],[2.2,1.6,2.6],[0,0,-7])
   organ('crown_horn_front','mental_crown',[.5,24.0,-3.3],[1.0,4.6,1.3],[0,0,18],mat='bone')
   organ('crown_horn_side','mental_crown',[4.5,23.5,-1.8],[1.1,4.5,1.2],[0,0,-23],mat='bone')
-  organ('crown_horn_rear','mental_crown',[2.3,24.2,1.2],[1.0,3.6,1.1],[13,0,0],mat='bone')
+  organ('crown_horn_rear','mental_crown',[3.9,27.5,2.3],[1.0,3.6,1.1],[13,0,0],mat='bone')
   organ('brain_root_side','body',[6.8,17.3,-3.6],[2.6,3.6,4.5],[0,0,-9])
   organ('sensory_ridge','body',[7.9,19.7,-2.0],[1.2,2.8,1.2],[0,0,-25],mat='bone')
   organ('broken_shield','body',[7.5,13.8,.1],[1.5,2.3,3.0],[0,0,-10],mat='bone')
@@ -172,6 +172,19 @@ def make(var):
   organ('tail_neural','tail1',[-1.3,16.2,15.6],[2.7,2.0,3.4])
   organ('tail_hook','tail2',[-.9,16.0,23],[1.2,2.3,4.2],[0,0,6],mat='bone')
   organ('ventral_nerve','body',[3.0,7.3,1.2],[2.2,1.7,2.4])
+  # Большой раскрытый нервный гребень: объёмные доли и антенны
+  # вырастают из короны, не подменяя двенадцать ванильных шипов.
+  organ('leviathan_brain','mental_crown',[-2.8,24.0,-3.8],[8.4,4.4,7.1])
+  organ('brain_front_fold','mental_crown',[-2.4,27.3,-3.7],[3.2,2.6,3.1],[0,0,8],mat='lobe_cyan')
+  organ('brain_rear_fold','mental_crown',[1.1,27.3,.1],[3.7,2.4,3.0],[0,0,-9])
+  organ('antenna_left_root','mental_crown',[-5.6,24.2,-2.4],[3.4,1.5,1.6],[0,0,14],mat='bone')
+  organ('antenna_left_tip','antenna_left_root',[-8.8,25.0,-2.4],[3.8,1.0,1.1],[0,0,18],mat='bone')
+  organ('antenna_right_root','mental_crown',[5.0,24.1,-1.5],[3.5,1.5,1.6],[0,0,-14],mat='bone')
+  organ('antenna_right_tip','antenna_right_root',[8.0,24.9,-1.5],[3.7,1.0,1.1],[0,0,-18],mat='bone')
+  organ('crest_front','mental_crown',[-1.5,27.2,-4.3],[1.1,5.0,1.1],[0,0,13],mat='bone')
+  organ('crest_back','mental_crown',[2.6,27.0,2.4],[1.0,4.1,1.0],[0,0,-14],mat='bone')
+  organ('neural_drape','body',[6.8,14.8,-5.7],[3.0,4.9,2.8],[0,0,-8])
+  organ('nerve_barb','body',[9.0,15.0,-5.5],[1.3,3.0,1.0],[0,0,-28],mat='bone')
  else:
   # Колыбель: нижняя камера с множеством долей, рёбрами и выходом,
   # а боковые кисты и хвостовой рукав показывают распространение.
@@ -191,6 +204,26 @@ def make(var):
   organ('brood_back_spine','body',[-4.4,22.2,3.4],[.9,2.7,1],[0,0,12],mat='bone')
   organ('brood_tail','tail1',[-1.9,15.4,15.3],[2.8,2.3,3.7])
   organ('brood_tail_tip','tail2',[-.9,16,22],[1.1,1.8,3.1],mat='bone')
+  # Крупная утроба выступает за контур корпуса; отдельные капсулы
+  # видны спереди и сбоку, а наружные дуги удерживают их как клетку.
+  organ('nursery_saddle','brood_core',[-7.0,6.7,-5.8],[13.4,3.2,11.6])
+  organ('capsule_front_left','brood_core',[-6.6,3.0,-5.2],[3.5,4.2,3.8],[0,0,8])
+  organ('capsule_front_right','brood_core',[2.1,3.1,-5.0],[3.6,4.1,3.8],[0,0,-8])
+  organ('capsule_middle','brood_core',[-1.8,2.7,-3.6],[3.6,4.4,4.2])
+  organ('capsule_rear_left','brood_core',[-6.0,3.2,.4],[3.8,4.0,4.0],[0,0,7])
+  organ('capsule_rear_right','brood_core',[2.0,3.2,.6],[3.6,4.0,4.0],[0,0,-7])
+  organ('nursery_rim_front','brood_core',[-6.9,6.1,-6.1],[13.2,1.1,1.1],mat='bone')
+  organ('nursery_rim_left','brood_core',[-7.2,6.0,-5.8],[1.1,1.1,10.6],mat='bone')
+  organ('nursery_rim_right','brood_core',[5.4,6.0,-5.8],[1.1,1.1,10.6],mat='bone')
+  organ('nursery_rim_back','brood_core',[-6.9,6.0,4.5],[13.2,1.1,1.1],mat='bone')
+  organ('capsule_claw_left','brood_core',[-7.2,3.0,-4.6],[1.0,3.8,1.0],[0,0,12],mat='bone')
+  organ('capsule_claw_right','brood_core',[5.7,3.0,-4.6],[1.0,3.8,1.0],[0,0,-12],mat='bone')
+  organ('rear_brood_tube','body',[-3.8,9.0,6.6],[6.3,3.4,3.3])
+  organ('rear_tube_rim','rear_brood_tube',[-3.4,9.3,9.1],[5.4,2.8,1.4],mat='bone')
+  organ('outer_pod_left','brood_core',[-10.2,5.6,-4.5],[3.4,4.3,3.8],[0,0,9],mat='lobe_cyan')
+  organ('outer_pod_right','brood_core',[6.8,5.6,-3.5],[3.4,4.5,3.8],[0,0,-9],mat='lobe_cyan')
+  organ('outer_pod_left_strap','brood_core',[-10.2,5.2,-4.5],[1.0,4.0,1.0],[0,0,12],mat='bone')
+  organ('outer_pod_right_strap','brood_core',[9.1,5.2,-3.5],[1.0,4.0,1.0],[0,0,-12],mat='bone')
  # После добавления когтей и прозрачных слоёв пересчитываем опору в покое.
  world=gr.bone_world_matrices(bones,gecko=True);lowest=0
  for b in bones:
@@ -294,11 +327,19 @@ def make(var):
  shutil.copy2(P/'previews'/f'{name}_hero.png',P/'previews'/f'{name}_dashboard.png')
  clips=animations(var,bones);(P/'animations'/f'{name}.animation.json').write_text(json.dumps({'format_version':'1.8.0','animations':clips},indent=2)+'\n')
  print(name,'bones',len(bones),'cubes',len(cc),'UV',len(rects),'overlap 0')
- return {'name':name,'cubes':len(cc),'bones':len(bones),'atlas':[S,S],'size':[6.58,6.58,8.225],'center':[0,37.6,4.7],'box_uv':False,'glow':True,'glow_color':'#00FFFF','glow_px':sum(1 for p in glow.getdata() if p[3]),'glow_colors':['#00FFFF'],'clips':[{'key':k,'name':k.split('.')[-1],'length':v['animation_length'],'loop':v['loop']} for k,v in clips.items()]}
+ world=gr.bone_world_matrices(bones,gecko=True); points=[]
+ for b in bones:
+  for c in b.get('cubes',[]):
+   inf=c.get('inflate',0);lo=[x-inf for x in c['origin']];sz=[x+2*inf for x in c['size']]
+   for face in gr.cube_corners(lo,sz).values():
+    for pt in face:points.append((world[b['name']]@gr.np.array([*pt,1]))[:3])
+ points=gr.np.array(points);mins=points.min(axis=0)*2.35;maxs=points.max(axis=0)*2.35
+ size=[round(float(x/16),2) for x in maxs-mins];center=[round(float(x),2) for x in (mins+maxs)/2]
+ return {'name':name,'cubes':len(cc),'bones':len(bones),'atlas':[S,S],'size':size,'center':center,'box_uv':False,'glow':True,'glow_color':'#00FFFF','glow_px':sum(1 for p in glow.getdata() if p[3]),'glow_colors':['#00FFFF'],'clips':[{'key':k,'name':k.split('.')[-1],'length':v['animation_length'],'loop':v['loop']} for k,v in clips.items()]}
 
 manifest=[make('a'),make('b')];(P/'viewer/models.json').write_text(json.dumps({'models':manifest},indent=2)+'\n')
 for n in ('three.module.js','OrbitControls.js','entity.js'):shutil.copy2(R/'04-artist/viewer'/n,P/'viewer'/n)
-h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ ДРЕВНИЙ СТРАЖ — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Две вариации · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=elder-r2"')
+h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ ДРЕВНИЙ СТРАЖ — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Две вариации · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=elder-r3"')
 h=h.replace('В самих ассетах\n    угасание геометрическое (scale светящихся костей), поэтому по умолчанию выключено.','Только опция песочницы; в ассетах угасание не задано.').replace('    · <a href="./index.html">Нексус (старая витрина)</a>','')
 (P/'viewer/index.html').write_text(h)
 js=P/'viewer/entity.js';s=js.read_text().replace('0xff5c39','0x00ffff').replace("'#ff5c39'","'#00ffff'")
@@ -307,7 +348,8 @@ s=s.replace('o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length
 s=s.replace('let root = new THREE.Group(); scene.add(root);', 'let root = new THREE.Group(); root.scale.setScalar(2.35); scene.add(root);')
 s=s.replace('modelCenter.set(meta.center[0], meta.size[1] * 8, meta.center[2]);', 'modelCenter.set(meta.center[0], meta.center[1], meta.center[2]);')
 s=s.replace('controls.maxPolarAngle = Math.PI * 0.55;', 'controls.maxPolarAngle = Math.PI * 0.98;')
+s=s.replace('габарит В×Ш×Г', 'примерный габарит В×Ш×Г')
 s=s.replace('const span = Math.max(modelH, 16);', 'const span = Math.max(modelH, 132);')
 s=s.replace('const u0 = uv.getX(idx), v0 = uv.getY(idx);','const u0 = fi < 2 ? 1 - uv.getX(idx) : uv.getX(idx), v0 = uv.getY(idx);').replace('сетка 20 fps','ключи 24/с')
-s=s.replace('${name}.animation.json`','${name}.animation.json?v=elder-r2`').replace('${name}.geo.json`','${name}.geo.json?v=elder-r2`').replace('${name}.png`','${name}.png?v=elder-r2`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=elder-r2`').replace("fetch('./models.json')","fetch('./models.json?v=elder-r2')")
+s=s.replace('${name}.animation.json`','${name}.animation.json?v=elder-r3`').replace('${name}.geo.json`','${name}.geo.json?v=elder-r3`').replace('${name}.png`','${name}.png?v=elder-r3`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=elder-r3`').replace("fetch('./models.json')","fetch('./models.json?v=elder-r3')")
 js.write_text(s)

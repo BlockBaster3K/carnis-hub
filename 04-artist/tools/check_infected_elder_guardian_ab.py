@@ -70,7 +70,14 @@ for v in 'ab':
   assert np.count_nonzero(main[3,:]!=front)<=2 and np.count_nonzero(main[-4,:]!=back)<=2,'разрыв на уступе панциря'
  mask=glow.getchannel('A');assert {p[:3] for p in glow.getdata() if p[3]}=={(0,255,255)}
  uv=bn['mental_lobe' if v=='a' else 'brood_side_lobe']['cubes'][0]['uv']['up'];x,y=uv['uv'];w,h=uv['uv_size'];assert mask.crop((x,y,x+w,y+h)).getbbox()
- assert all(x<=X<x+w and y<=Y<y+h for Y in range(S) for X in range(S) if mask.getpixel((X,Y)))
+ glow_bones=['mental_lobe','brain_front_fold'] if v=='a' else ['brood_side_lobe','outer_pod_left','outer_pod_right']
+ allowed=set()
+ for n in glow_bones:
+  uv=bn[n]['cubes'][0]['uv']['up'];x,y=uv['uv'];w,h=uv['uv_size'];assert mask.crop((x,y,x+w,y+h)).getbbox()
+  allowed.update((X,Y) for Y in range(y,y+h) for X in range(x,x+w))
+ assert all((X,Y) in allowed for Y in range(S) for X in range(S) if mask.getpixel((X,Y)))
+ if v=='a':assert all(n in bn for n in ['leviathan_brain','antenna_left_tip','antenna_right_tip','crest_front'])
+ else:assert all(bn[n]['parent']=='brood_core' for n in ['outer_pod_left','outer_pod_right','capsule_middle','nursery_rim_front'])
  anim=json.loads((P/'animations'/f'{name}.animation.json').read_text())['animations'];assert {k.split('.')[-1] for k in anim}=={'idle','swim','mental' if v=='a' else 'spawn','hurt','death'}
  for c in anim.values():
   assert set(c['bones']).issubset(bn)
