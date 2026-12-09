@@ -41,7 +41,7 @@ bced3587696ee186ae33a6da8c068dea434ee27424de512b2ea7eb8579e03c9b  ./src/main/jav
 cef99429ab776d4599e0eadf6e0a217cd7a411b96a69b1437e64a18c72f766ad  ./src/main/java/com/carnis/mod/config/CarnisConfig.java
 5ea28f71242703f2240abd41b1691aeced3dc833d5255afb5598f0d5f09fa5ec  ./src/main/java/com/carnis/mod/ecology/FeedingEvents.java
 f586926d6d7811ce3bc96f0564faf3b83ec09b673a8c9875d37cb81e36a41330  ./src/main/java/com/carnis/mod/ecology/MaggotForaging.java
-1c1c8c6f9054d73f6ceee9d7d42eebf6731245e434c2cf6f5f14e136276aff1c  ./src/main/java/com/carnis/mod/ecology/RemainsEvents.java
+6d3a3c45f8a29868d0f145552af9f7f28da554722e68c62a8dc3a64207df9e9c  ./src/main/java/com/carnis/mod/ecology/RemainsEvents.java
 7b60998e0a64de088c10d6f3fd0a18e17414b79f0cab281d3c1678c5c81fa941  ./src/main/java/com/carnis/mod/economy/AbsorbBufferEconomy.java
 c81fbd37dcd28913c5728687f612b349a391a4cb389359dc2ca7948bacc415ef  ./src/main/java/com/carnis/mod/economy/BasinAnchorIdentity.java
 3fdeb084b533d05bc5cc0a099e223ada20327f319942b8e5b3d1c56abd998237  ./src/main/java/com/carnis/mod/economy/BasinAssemblyProgress.java

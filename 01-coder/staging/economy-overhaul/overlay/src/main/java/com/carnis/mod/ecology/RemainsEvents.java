@@ -81,8 +81,13 @@ public final class RemainsEvents {
         BlockPos base = victim.blockPosition();
         BlockPos placed = null;
         BlockState remains = ModBlocks.BIOMASS_REMAINS.get().defaultBlockState();
-        for (int dy : new int[]{0, -1, 1}) {
-            BlockPos pos = base.offset(0, dy, 0);
+        // Prefer the victim's column, then try immediate horizontal neighbours.
+        // Keep the search bounded and use the same loaded/empty/survival/claim
+        // checks on every candidate; never replace vegetation or other blocks.
+        int[][] offsets = {{0,0}, {1,0}, {-1,0}, {0,1}, {0,-1},
+                {1,1}, {1,-1}, {-1,1}, {-1,-1}};
+        siteSearch: for (int[] offset : offsets) for (int dy : new int[]{0, -1, 1}) {
+            BlockPos pos = base.offset(offset[0], dy, offset[1]);
             if (level.isOutsideBuildHeight(pos) || !level.hasChunkAt(pos) || !level.hasChunkAt(pos.below())) continue;
             if (level.isEmptyBlock(pos) && level.getBlockEntity(pos) == null && remains.canSurvive(level, pos)
                     && com.carnis.mod.economy.DestructionFence.allowed(level, pos)
@@ -101,7 +106,7 @@ public final class RemainsEvents {
                     return;
                 }
                 placed = pos;
-                break;
+                break siteSearch;
             }
         }
         if (placed == null) {

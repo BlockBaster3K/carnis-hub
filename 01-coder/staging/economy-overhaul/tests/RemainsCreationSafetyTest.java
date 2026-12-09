@@ -31,6 +31,27 @@ public final class RemainsCreationSafetyTest {
    check(remains!=null && v.getUUID().equals(remains.prey()),"normal accepted death marks provenance");
    RemainsEvents.onDeath(event(v,k)); end(a); check(a.testSetCalls==1,"replayed event cannot place twice");
 
+   // A blocked death column can fall back to an empty neighbouring cell, but
+   // a blocked column must not be replaced and provenance must still match.
+   var near=world(server,"near"); k=new Killer(); v=new Cow(); register(near,k); register(near,v);
+   for (int dy : new int[]{0,-1,1}) { var solid=new net.minecraft.world.level.block.state.BlockState(); solid.solid=true; solid.type=new Object(); near.testStates.put(pos.offset(0,dy,0),solid); }
+   RemainsEvents.onDeath(event(v,k)); dead(v); end(near);
+   var adjacent=pos.offset(1,0,0); var nearbyRemains=(BiomassRemainsBlockEntity)near.getBlockEntity(adjacent);
+   check(nearbyRemains!=null && v.getUUID().equals(nearbyRemains.prey()),"safe neighbouring remains preserve provenance");
+   check(near.getBlockEntity(pos)==null && near.testStates.get(pos).solid,"occupied victim cell remains untouched");
+
+   var sealed=world(server,"sealed"); k=new Killer(); v=new Cow(); register(sealed,k); register(sealed,v);
+   for(int x=-1;x<=1;x++) for(int z=-1;z<=1;z++) for(int dy : new int[]{0,-1,1}) {
+    var solid=new net.minecraft.world.level.block.state.BlockState(); solid.type=new Object(); sealed.testStates.put(pos.offset(x,dy,z),solid);
+   }
+   RemainsEvents.onDeath(event(v,k)); dead(v); end(sealed);
+   check(sealed.testSetCalls==0,"sealed neighbourhood is not overwritten");
+
+   var unloaded=world(server,"unloaded-candidates"); k=new Killer(); v=new Cow(); register(unloaded,k); register(unloaded,v);
+   for(int x=-1;x<=1;x++) for(int z=-1;z<=1;z++) for(int dy : new int[]{0,-1,1}) unloaded.testUnloaded.add(pos.offset(x,dy,z));
+   RemainsEvents.onDeath(event(v,k)); dead(v); end(unloaded);
+   check(unloaded.testSetCalls==0,"unloaded candidates are not written");
+
    var b=world(server,"b"); k=new Killer(); v=new Cow(); register(b,k); register(b,v);
    RemainsEvents.onDeath(event(v,k)); dead(v); var replacement=new Cow(); replacement.uuid=v.uuid; register(b,replacement); end(b);
    check(b.testSetCalls==0,"replaced victim rejected at tick end");
