@@ -16,7 +16,6 @@ def meat(p):
 def infection(n,f,u,v,var):
  x,y,z=surface(f,u,v)
  if n=='body':
-  if f=='north' and .17<x<.83 and .26<y<.72:return 0
   cx,cy,cz,rx,ry,rz=(.75,.32,.58,.67,.68,.9) if var=='a' else (.22,.65,.65,.65,.70,.9)
  else:
   i=int(n[8:]);cx=.5;cy=.25 if (i%2==0)==(var=='a') else .62;cz=.5;rx=1.;ry=.48;rz=1.
@@ -88,6 +87,10 @@ def make(var):
       sig=infection(n,f,u,v,var)
       if m=='decal' and sig<.5:continue
       raw=meat(p);rgb=tuple(round(col[q]*(1-min(1,sig/.5))+raw[q]*min(1,sig/.5)) for q in range(3))
+      # Глаза и рот сохраняются как тёмные пиксели внутри заражённой ткани,
+      # а не как прямоугольная область незаражённой кожи.
+      if n=='body' and f=='north' and sum(col[:3])/3<170:
+       strength=min(1,sig/.5);rgb=tuple(round(q*(1-.68*strength)) for q in rgb)
       if m=='decal':mask.putpixel((x+k,y+j),(255,255,255,255))
      elif m=='bone':
       q=F.fbm(p[0]*.7+p[2]*.3,p[1]*.7+p[2]*.2,1.3,3);rgb=(round(184+25*q),round(184+24*q),round(178+23*q))
