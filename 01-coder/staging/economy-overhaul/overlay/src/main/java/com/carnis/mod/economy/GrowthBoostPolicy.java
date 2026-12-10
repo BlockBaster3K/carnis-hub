@@ -12,6 +12,22 @@ public final class GrowthBoostPolicy {
                                       boolean aboveAir, boolean aboveIsSource) {
         return boosted && soil && aboveLoaded && (aboveAir || aboveIsSource);
     }
+    // The caller sorts sources by distance, then a deterministic position tie-breaker.
+    // Reserve half the pulse for a rotating suffix, so blocked near sources do
+    // not permanently exclude distant sources. Fairness assumes a stable list.
+    public static int priorityCount(int size) {
+        return size <= MAX_SOURCES_PER_PULSE ? Math.max(0, size) : MAX_SOURCES_PER_PULSE / 2;
+    }
+    public static int scheduledIndex(int cursor, int offset, int size) {
+        if (size <= 0 || offset < 0 || offset >= count(size)) throw new IllegalArgumentException("invalid window");
+        int priority = priorityCount(size);
+        return offset < priority ? offset : priority + index(cursor, offset - priority, size - priority);
+    }
+    public static int nextScheduledCursor(int cursor, int processed, int size) {
+        if (size <= MAX_SOURCES_PER_PULSE) return 0;
+        int priority = priorityCount(size);
+        return index(cursor, Math.max(0, processed - priority), size - priority);
+    }
     public static int count(int size) { return Math.max(0, Math.min(size, MAX_SOURCES_PER_PULSE)); }
     public static int index(int cursor, int offset, int size) {
         if (size <= 0 || offset < 0) throw new IllegalArgumentException("invalid window");

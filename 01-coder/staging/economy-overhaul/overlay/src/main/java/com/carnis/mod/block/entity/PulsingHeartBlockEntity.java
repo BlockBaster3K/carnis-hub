@@ -62,6 +62,8 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
     private int savingsOrgan = -1;
     private BlockPos savingsSite;
     private HiveSentinelEntity savingsCollisionProbe;
+    // Failed entity insertions may be caused by another mod even when geometry is clear.
+    private final com.carnis.mod.economy.OrganSiteBackoff sentinelSiteBackoff = new com.carnis.mod.economy.OrganSiteBackoff();
 
     public PulsingHeartBlockEntity(BlockPos pos, BlockState state) { super(ModBlockEntities.PULSING_HEART.get(), pos, state); }
     public int getInfectedBlocksCount() { return infected.size(); }
@@ -286,7 +288,7 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
         return data.hasPendingSpend(economicHiveId(), current) || data.hasPendingSpend(economicHiveId(), legacy);
     }
 
-    /** Bounded rotating index scan. Never activate legacy or another hive's sources. */
+    /** Nearest-source preference plus a bounded rotating suffix. Mutations revalidate ownership. */
     private void boostPaidGrowth(ServerLevel level) {
         UUID hive = economicHiveId();
         if (hive == null) return;
@@ -303,12 +305,13 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
             if (state.is(ModBlocks.LIVING_FLESH.get()) || state.is(ModBlocks.FLESH_VEINS.get())
                     || state.is(ModBlocks.VEINED_SOIL.get())) candidates.add(p);
         }
-        candidates.sort(java.util.Comparator.comparingLong(BlockPos::asLong));
+        candidates.sort(java.util.Comparator.comparingDouble((BlockPos p) -> p.distSqr(worldPosition))
+                .thenComparingLong(BlockPos::asLong));
         int size = candidates.size(), processed = 0, attempted = 0, feeding = 0;
         int budget = com.carnis.mod.economy.GrowthBoostPolicy.count(size);
         for (int i = 0; i < budget; i++) {
             if (data.isWriteFailed() || com.carnis.mod.economy.HiveHeartExperiment.checked(level, this) != data) break;
-            BlockPos p = candidates.get(com.carnis.mod.economy.GrowthBoostPolicy.index(growthBoostCursor, i, size));
+            BlockPos p = candidates.get(com.carnis.mod.economy.GrowthBoostPolicy.scheduledIndex(growthBoostCursor, i, size));
             processed++;
             if (!hive.equals(com.carnis.mod.economy.VeinGrowthEconomy.owner(level, p))) continue;
             if (level.getBlockState(p).is(ModBlocks.LIVING_FLESH.get())) {
@@ -320,7 +323,7 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
             attempted++;
             com.carnis.mod.world.infection.VeinMutationEngine.boostPaidSource(level, p, hive);
         }
-        growthBoostCursor = com.carnis.mod.economy.GrowthBoostPolicy.next(growthBoostCursor, processed, size);
+        growthBoostCursor = com.carnis.mod.economy.GrowthBoostPolicy.nextScheduledCursor(growthBoostCursor, processed, size);
         if (level.getGameTime() - lastGrowthBoostLog >= 400) {
             lastGrowthBoostLog = level.getGameTime();
             com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=growth_boost heart={} hive={} indexed={} scanned={} attempted={} feeding_attempted={} available={} reserve={} infected={} world_save_atomic=false",
@@ -465,6 +468,7 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
                     || !com.carnis.mod.economy.DestructionFence.allowed(level,above)) return false;
         } else if (!com.carnis.mod.economy.LegacyHeartSiteFence.allowed(level,p)) return false;
         if (organ == 1) {
+            if (sentinelSiteBackoff.blocked(above.asLong(), level.getGameTime())) return false;
             if (savingsCollisionProbe == null) savingsCollisionProbe = ModEntities.HIVE_SENTINEL.get().create(level);
             if (savingsCollisionProbe == null) return false;
             savingsCollisionProbe.moveTo(above.getX()+.5,above.getY(),above.getZ()+.5,0,0);
@@ -538,11 +542,26 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
             guard.setHeartPos(worldPosition); guard.setPersistenceRequired();
             // Do not delete the support to make room: block rollback cannot undo callbacks.
             if (!level.noCollision(guard)) { organWaiting(level, kind, "sentinel_collision"); return; }
+            final boolean[] insertionRejected = { false };
             var outcome = com.carnis.mod.economy.HeartBirthEconomy.spawn(level, this, above, guard,
                     com.carnis.mod.economy.HiveSpendJournal.Action.SENTINEL,
                     com.carnis.mod.economy.HiveSpendJournal.Action.SENTINEL.price(),
-                    () -> com.carnis.mod.economy.HeartSentinelBirth.attempt(level, above, guard));
-            if (outcome != com.carnis.mod.economy.HeartBirthEconomy.Outcome.SPAWNED) { organWaiting(level, kind, "sentinel_spawn_or_economy"); return; }
+                    () -> {
+                        var result = com.carnis.mod.economy.HeartSentinelBirth.attempt(level, above, guard);
+                        insertionRejected[0] = result == com.carnis.mod.economy.HeartBirthEconomy.Outcome.REJECTED;
+                        return result;
+                    });
+            if (outcome != com.carnis.mod.economy.HeartBirthEconomy.Outcome.SPAWNED) {
+                // Only a definitely rejected insertion is a site failure. Insufficient
+                // funds or uncertain transactions must not suppress a valid site.
+                if (outcome == com.carnis.mod.economy.HeartBirthEconomy.Outcome.REJECTED && insertionRejected[0]) {
+                    sentinelSiteBackoff.rejected(above.asLong(), level.getGameTime());
+                    savingsSite = null; savingsEvaluatedTick = Long.MIN_VALUE;
+                    organWaiting(level, kind, "sentinel_site_rejected_retry_later");
+                } else organWaiting(level, kind, "sentinel_spawn_or_economy");
+                return;
+            }
+            sentinelSiteBackoff.clear();
             sentinel = guard.getUUID(); setChanged();
             level.playSound(null, pos, ModSounds.PULSING_HEART_BEAT.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             return;

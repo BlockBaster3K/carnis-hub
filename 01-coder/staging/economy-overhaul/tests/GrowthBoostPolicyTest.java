@@ -8,12 +8,23 @@ public final class GrowthBoostPolicyTest {
         check(GrowthBoostPolicy.canAttempt(105, 100), "one paid action available");
         check(!GrowthBoostPolicy.canAttempt(-1, 0) && !GrowthBoostPolicy.canAttempt(Long.MAX_VALUE, -1), "invalid balances refused");
         check(GrowthBoostPolicy.count(1000) == 24 && GrowthBoostPolicy.count(3) == 3 && GrowthBoostPolicy.count(0) == 0, "bounded scan");
-        int start = 0; boolean[] seen = new boolean[55];
-        for (int pulse=0; pulse<3; pulse++) {
-            for (int i=0; i<GrowthBoostPolicy.count(seen.length); i++) seen[GrowthBoostPolicy.index(start,i,seen.length)] = true;
-            start = GrowthBoostPolicy.next(start, GrowthBoostPolicy.count(seen.length), seen.length);
+        for (int size = 0; size <= 130; size++) {
+            int cursor = 0; boolean[] seen = new boolean[size];
+            for (int pulse = 0; pulse < 12; pulse++) {
+                boolean[] once = new boolean[size];
+                for (int i = 0; i < GrowthBoostPolicy.count(size); i++) {
+                    int index = GrowthBoostPolicy.scheduledIndex(cursor, i, size);
+                    check(index >= 0 && index < size && !once[index], "valid unique scheduled source");
+                    once[index] = true; seen[index] = true;
+                }
+                for (int i = 0; i < GrowthBoostPolicy.priorityCount(size); i++) check(once[i], "nearest prefix scheduled");
+                cursor = GrowthBoostPolicy.nextScheduledCursor(cursor, GrowthBoostPolicy.count(size), size);
+            }
+            for (boolean visited : seen) check(visited, "stable sources eventually scheduled");
         }
-        for (boolean visited : seen) check(visited,"rotation reaches every stable source");
+        check(GrowthBoostPolicy.nextScheduledCursor(5, 8, 80) == 5, "abort in priority keeps suffix cursor");
+        check(GrowthBoostPolicy.nextScheduledCursor(5, 15, 80) == 8, "abort advances only processed suffix");
+        check(GrowthBoostPolicy.scheduledIndex(Integer.MAX_VALUE, 12, 80) >= 12, "large cursor wraps safely");
         check(GrowthBoostPolicy.liveSurface(true,true,true,true,false), "open soil is live");
         check(GrowthBoostPolicy.liveSurface(true,true,true,false,true), "source above is removed by conversion");
         check(!GrowthBoostPolicy.liveSurface(false,true,true,true,false), "random tick keeps adaptation mapping");
