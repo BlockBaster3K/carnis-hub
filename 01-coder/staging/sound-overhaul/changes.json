@@ -1,0 +1,1967 @@
+{
+  "source_commit": "e9fd1f810865d77135665655bb026fba42a88c6f",
+  "clean_zip_sha256": "fe03485d83e5ad01803437dfab45286753509acea5ca46f2b364dd78615c8314",
+  "p7_zip_sha256": "26289ad30d8be8459356350ceb2c02f6eedaed7ad69138380eb39f5efaf25e91",
+  "changes": [
+    {
+      "path": "src/generated/resources/assets/carnis/lang/en_us.json",
+      "base_sha256": "9b3c28d0d31fa51182b0d0aef05479cfb7786a2d42283ef7af5484239e696187",
+      "sound_sha256": "bf6f21622e3164f65b8d495e2b8f0f2140bc93b5ac53ad92e9ffceeca4bdd68e"
+    },
+    {
+      "path": "src/generated/resources/assets/carnis/lang/ru_ru.json",
+      "base_sha256": "5369d237aed4867969300c2513ff44fc63dbc98afccedaf5534e89dd5b22431c",
+      "sound_sha256": "9bb606975169030f037e390d53185b4642e0519329c6d91bbd7e2723b842ff43"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/client/PlayerHallucinationHandler.java",
+      "base_sha256": "522d6b83eeb52c621e3e6c3fa5fa7f6043d729cb1cb86ad50ffeaf8a91a2d6fc",
+      "sound_sha256": "c536470949aff5910f0d2f9b9387a1a0406e06059f445d4fe9a2ed950a49eab1"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/client/sound/HiveAmbientSoundHandler.java",
+      "base_sha256": "82c7a019d6d12c1782fafba39aa373bf2be3b1fca3c26b88769f3301160fa446",
+      "sound_sha256": "ea94f6e956fbb6fc00264e1d5147f260e0b1a0941912513aa5271d42f62956b7"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/entity/AcidLobProjectile.java",
+      "base_sha256": "817936a50c445166d75792e3139186d98fd170d8c0f22d9b3763b6d4b80371c6",
+      "sound_sha256": "7fd1c6ec55b6cb77581b5f87b4ed225d5adf3b117cff2cc5155af2631b46ff08"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/entity/AcidPuddleEntity.java",
+      "base_sha256": "17aec0bfc0250c37a8739fdb1707cfbecfab8917e79ca85f938fbe280f2f3b1c",
+      "sound_sha256": "4a424ef18dd0f2cfe79533664d5a8ebf550f844416de4099ca268dfa3f689131"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/entity/BiomassMaggotEntity.java",
+      "base_sha256": "16eedd64385f4cd2f2ceb6d23fc280c4d8b96f44f74dffc7f9e3feb756bbdfb0",
+      "sound_sha256": "e53ab06e04f910055958bba6019145314bdd0dafde7cafa9f50f11dccaba359d"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/entity/BoneNeedleProjectile.java",
+      "base_sha256": "8378c8bf35454dc1e6d091ad4a0dcc0ee76b95c6a446f46a8cb7190c5a38b8af",
+      "sound_sha256": "dfff78ec2915a1e87910361d1e814e4ec46289f3a9b858924bbd4e6b4b88aadf"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/entity/BroodLarvaEntity.java",
+      "base_sha256": "22efeb30b503d75aaf1004f87650d88eb56066a4477393e209fd61dfd3bdc583",
+      "sound_sha256": "f95ade13e42dd440d26e8b1ceb1d3dc18a2fbbaa4dcf799c734101f0369e4677"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/entity/CarnisPiercingArrow.java",
+      "base_sha256": "617527aa4653bfee579e3ea92789e15385784c10c6da3f882a67fa5966cbb62f",
+      "sound_sha256": "86a02dcf1b61214b1382d409a12674582b790d04a8b0e564e4b793fa98dbe004"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/entity/CarnisSkystalkerEntity.java",
+      "base_sha256": "c01b83e39ea96ba28faaa5323bbddd63c20068e33047f055d46bfb7e58ef03b9",
+      "sound_sha256": "0a5e38f5e37b0479410930b163ee2ccffbd6a38bfba05071bd52cf7b770b3e23"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/entity/CarnisSporeBombEntity.java",
+      "base_sha256": "c79c5d8e255a3393ca6d7ea6ec079d4090a7fb0c69270c75c33055658d606d7a",
+      "sound_sha256": "f4b589a3ae8584a88ca20590c897a72de27291aa42a703270f6a8d960595957d"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/entity/CerebralNexusEntity.java",
+      "base_sha256": "dab76610b6284d48c97472556586c03ef56037c8f7d6e11dfd10b27cf498f692",
+      "sound_sha256": "7615410a56dd5b2dc6d42e807b18878b6f5e82b9e7b824b49ee9f3c763e1095e"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/entity/FleshSpatProjectileEntity.java",
+      "base_sha256": "3c26388ed79183d0a3b2ec5ead5bc5b6a4b968a5a6e90c3d47b31cae0fb684a7",
+      "sound_sha256": "c097d63dd78f48a53ec22b021d8843534bc05944393a56a75ed86b087e7269ba"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/entity/HiveEntity.java",
+      "base_sha256": "b09bcf2f66216728a5c9674d257c3d2b4cb3ae9a89929803d596a0c5ea0cb289",
+      "sound_sha256": "f0830dddccc6729332bb3abea6c453e5e0f7b698abda12882b968497d1d27539"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/entity/HiveSentinelEntity.java",
+      "base_sha256": "a888112e33be7f41e7ce2a61303ee3dab664babdb81708f622349f91b1cc85f7",
+      "sound_sha256": "53293e0789aa8342bc32785d784c36d6e0fa32b712e5c4c09997f2de3d99c727"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/entity/HiveSporeCloudEntity.java",
+      "base_sha256": "7e881916a1ac21502cffb7263d47214d32fa85391e5cb1aebc9a5b79fb88d6b8",
+      "sound_sha256": "fed3ee6db1c7d7ef47e2cabaca67b2fbe418aa87e378bb18dbf84e1ba812134d"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/entity/HiveVoices.java",
+      "base_sha256": null,
+      "sound_sha256": "2523cc38a20c2ca2982945bd04b4d5da4c3b88babab0d68c3eb0b4a424d9f856"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/entity/InfectedCreeperEntity.java",
+      "base_sha256": "414bb052182e32c434eb63a7448e7a930505d8b43a3aab686bbb2a7e7fc64c67",
+      "sound_sha256": "bb28f28d8545474274c67d31a07725acf548302824de28670ddcffe93e0863b9"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/entity/InfectedSkeletonEntity.java",
+      "base_sha256": "c54ad866661cc9272ab186fa7e9d783e7e91b70915b6fc9b45d601527d30b20b",
+      "sound_sha256": "2526ad237da9fd9320e7e39bb18d10724d768fc5e4077c492e5415d4716073a8"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/entity/InfectedSpiderEntity.java",
+      "base_sha256": "6db7b354f7d047765df25c8cb6e22053cda2dd98fab79eab3db75595e2ebae1f",
+      "sound_sha256": "2f2c1ed22fd75abb18801f95eb9dc71f5398e4131baac2fb5bc935c04b33d8c2"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/entity/InfectedZombieEntity.java",
+      "base_sha256": "682026f196274495d8e4a48570f5e8fc8563af35ada46963d0f0fadb28f0b8e9",
+      "sound_sha256": "cad7f2db63139a55349a4f1dd2d4fb0f51d8d9f0ef6dd43d40a9524f8c2c3178"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/entity/ParasiticTendrilEntity.java",
+      "base_sha256": "42ca8f9434913ed143a3f35cf46a02b42a9108a008f9716fcdc99438cae115ca",
+      "sound_sha256": "5a6888b7a29d36efe4fd9a807018b5090dfa8a8181cafe145e224acc8cfd4a6b"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/entity/SporePelletEntity.java",
+      "base_sha256": "e0331f45c7a9d03286f54e5c3fd3433a9253f963301f379a0931afbc63ef4418",
+      "sound_sha256": "5c507751e80093fff1cb9f06200f21c005680c2d85bc12fc3a3b6e0ed78f5f29"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/entity/ai/HiveSwarmCoordinator.java",
+      "base_sha256": "402a38922ba4eabe94cd22bd6beaa962b6990c5c5eb42aea2e4f03cd2d52afdf",
+      "sound_sha256": "f29fea6b3463847c3fc122c5a2c9255cf5408094a59cbb45afd38af9b049f7f9"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/entity/ai/MiasmaAuraGoal.java",
+      "base_sha256": "05abfc932696f425877624a0f98de7b1b20954b4ce4cdc2b7eecb5469956dd23",
+      "sound_sha256": "6153bb367a1389334173b8285bf2a6200ae175b8bc3320922def949626ea49d9"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/init/ModBlocks.java",
+      "base_sha256": "ff014b0e1e3acfdd6306bbd0301f744ebd6a8d4c4915516c7786bbe0fa475c41",
+      "sound_sha256": "e2356c971dfef239b6ccf3a748bced75fa275cb278dad5d523308d19c4e12022"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/init/ModSounds.java",
+      "base_sha256": "a42d7f27905a741693f3faaae8c85b712af538269296d1990a999fbf3dc048db",
+      "sound_sha256": "5f11fc3aa353f0ed096eebaf1b6753f679a90efc7d560e7871321f591095d042"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/item/BioPurifierItem.java",
+      "base_sha256": "fcfe48b564d452198e818a3797e1937640dbceb2a1f9b6a59c4c456426fe54ab",
+      "sound_sha256": "4904910db555a2addda3dff54cdf8baad00fc8cd6bdfa2e3d92acecd6c39e61c"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/network/ModMessages.java",
+      "base_sha256": "1e5f0567954404afc839dbaaa76e4110d483945e55010059c485df2db381f092",
+      "sound_sha256": "237ea7fae6aade487374382bab51c05b269856074bcd738f639dd30961faf8e4"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/network/packet/ClientboundHuntPulsePacket.java",
+      "base_sha256": null,
+      "sound_sha256": "4a5729eedd0270ba65789941609fa699cb01a0b3044ddfe554402ad3815d2e33"
+    },
+    {
+      "path": "src/main/java/com/carnis/mod/sound/CarnisSoundTypes.java",
+      "base_sha256": "e2b87f07e4e0d679b4824f0a1004f6bc9621732f125a3cbc18b5c8c80db694db",
+      "sound_sha256": "1843ab296beb5cc5d8cc35c24a4d34faf458ff80abc4c7f983186726ab962be7"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds.json",
+      "base_sha256": "6feda2517b3d2301bb0415c1eaf10f04b9e4116baaee496ee7a4263ebb10a712",
+      "sound_sha256": "b759f3e4479a34d7555daea08cb49776611bb388ac1719b238f7f0007dc4e7cb"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/amb/hive_ambient_01.ogg",
+      "base_sha256": "c4e1d70612046beca0af5b78e4471a6dfd77e5b066b2487081289a09306f9b5f",
+      "sound_sha256": "7f0878e880b7d215b7a57a9d2bb8285ddfede9ac053fac15c62550cf557c8e20"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/amb/hive_ambient_02.ogg",
+      "base_sha256": "660d49ab2cc1e0fc3a58ffc0349b0bc88f5768680d817cded2771b8990bc8436",
+      "sound_sha256": "e7cb151622b139fbb38640569fc73e4a27eb4c6d8ce602724c023cc5057e75a9"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/amb/hive_ambient_03.ogg",
+      "base_sha256": "97981e9b0051edf6d5a7bf46cdd9feda17bf2317bd54aa5c1cb541b70e76fc20",
+      "sound_sha256": "d06aed93d5df84d8b446bfb15ad6c9a30caed62870a9787b27aba85c9ce146d4"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/amb/hive_ambient_close_01.ogg",
+      "base_sha256": "9cb3e12e976c43534a35388f36e12747a0a6f97cb8f24a57d4da4e886acea199",
+      "sound_sha256": "9dbe44118fcff2444186d99344c4679fbe7eb7be42bf71946afc9814e6a7da03"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/amb/hive_ambient_close_02.ogg",
+      "base_sha256": "070203056551c13d53bf50e3c4e1d9b1ca880ab86335a023dac4f8aa83434ea6",
+      "sound_sha256": "10b070117b42146867df7521e41d944c8204b07cb8fe0ce03f36a22e59420f8d"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/amb/hive_ambient_tonal_stinger.ogg",
+      "base_sha256": "e4de9cf6fffd2b8c0240e2a7e7e5b10385f32af1f4469555ee6dc9b1682c293e",
+      "sound_sha256": "746e70f01ebb54e16b57b4e9a048839b1cc870963b29d8a8e7e2eb7df9653671"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/amb/hive_pulse_01.ogg",
+      "base_sha256": "e80beb73317ae7afb69460893d5607c16e905c632a4dc7e04e8f5f7919e5749e",
+      "sound_sha256": "b516dc68258ab48b77372095c577de7fd0b7e68d3b7631181c3579673107faa7"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/amb/hive_pulse_02.ogg",
+      "base_sha256": "6c3461d073fbfc76765928e72427047095b8b7e4ded4c3d83a79ed3ce6f5e927",
+      "sound_sha256": "c1fa4d9642b2755157d866e07d9fd5286c75d221194291e1ba85f9af0dbd6a3a"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/amb/hive_pulse_03.ogg",
+      "base_sha256": "15e95b647bff35cad1f14a3f7b791f9543208e4155b098bbdff64bb9f45e75d4",
+      "sound_sha256": "a8871ccc856b608879e8afe66a02f3b92fd6f4862d6f6bcb361f6a9300e107f8"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/bone_deflect.ogg",
+      "base_sha256": "3a2c855d6736e7535278ee83bd7c1244c3c92a720e45a923795791ac82dcdd7c",
+      "sound_sha256": "8267d1913b95c66d273f262bc58a560da1425bf5252cb5ae59477251868f9574"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/bone_deflect_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "394e91169a64849c867ca9744cc54dce473813aaccb462a892040aec6ec12021"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/bone_deflect_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "b0f31581f48bfe3ed68a2ae8cf2289cb74b9cf1dd4b14254dca441504c8c2514"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/creeper_rupture.ogg",
+      "base_sha256": "16af1ff0477a9907756ab27e30f01b8e08bfa772f16fbe6286619ab1829589c1",
+      "sound_sha256": "ca1500edac2ad08a31f2953bde529a719c1205ffbeecd48a7a23cf25d08a1c3b"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/creeper_rupture_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "fdd9906b56eff6a8072591d96cca957a62073b09447fe94483ed29e32ec1e000"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/digestor_churn.ogg",
+      "base_sha256": "358cdc3ef3bc97f530a628016a249447121887ccfa1b050d669ea36340c5ef5b",
+      "sound_sha256": "e0c66f782b2e0abb78502b6073e59f9bf3d082426bebb1140f3722317f8b7afb"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/digestor_churn_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "4044d14cd04ed239fa7041968312af2b68a3c15f7ad36e31348b11c62ef2ebdd"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/heart_pulse.ogg",
+      "base_sha256": "17f42e3076ee1d0bc8212ea4d817d43ac3e78ebbee8d6c7544e87b4832f7e905",
+      "sound_sha256": "90e916b8f50b0501dfc65df7d1da2a0e4c253f8d5f4a0815162594c3a21f670e"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/heartbeat_loop.ogg",
+      "base_sha256": "39de4db0d9938af9dba8b1f6b637988003410dd7daf85b17df8284c49a513079",
+      "sound_sha256": "ff07fd041148f089fc4d0b06c45e6d14b31c4a9b2d3700e76938c6793336f79a"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/heartbeat_loop_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "c1438e2dc5efa23bfb872ac01ac245b91af67b925ca5b4b4fb07c75ff1608aed"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/heartbeat_loop_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "b8a9b255d9ba02002afbf17f26dec378e0578e09ee5a5314ba85aa7b17c05ee3"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/hive_alarm.ogg",
+      "base_sha256": "7e0f10297b72278cd35aadeaa9b4e211d2e0b46783360897b46a8af13943e5ac",
+      "sound_sha256": "ebf880a0a1c8e6d68b4dcbd7050b25361e326c6aa9f9dd539ce49fc8b89bd8f7"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/hive_alarm_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "c7af986005adb1ac11207965bd6d13e1b635e7858da2398fe11dd7a153170f85"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/hive_block_break_01_tear.ogg",
+      "base_sha256": "51a6f4ca99249babf11f71d2e7d0ce43925b7af5551838b5ee731791a64f361b",
+      "sound_sha256": "02b8052ebd9f311e723af05f5ce1b952109e2c6dec8b531b2a6f267040a1fd4a"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/hive_block_break_02_pop.ogg",
+      "base_sha256": "da762cf13969818f721b850d073110f6ca4243d40df516d409c10547034870b2",
+      "sound_sha256": "04df39eb0da72b9415c319e7ac88b9364f0e553556f8cc2c888d6a3f6b5e29b6"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/hive_block_break_03_crunch.ogg",
+      "base_sha256": "f9263825841c8a9ee30880772046dc459f79144b9d77e30569c1bdec0d347e11",
+      "sound_sha256": "1da0e99b890a25baff4e84cee94a59e4bf4ff9a2b9c43252382052440d41c7c0"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/hive_block_break_04_wet.ogg",
+      "base_sha256": null,
+      "sound_sha256": "c258db8a32780ff79503c116d66da97a5a8b314fd1694f5f6697efc9b68d791b"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/hive_block_place_01_soft.ogg",
+      "base_sha256": "a37addb4841b758c92939b862d8903a9a4b32acb562bb08c3f895f5d6bd8e891",
+      "sound_sha256": "3cf9298014cd42d9477879e3521bb29565c67ee75a4c9148b613f8ea54ff350f"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/hive_block_place_02_dense.ogg",
+      "base_sha256": "48f9cd109a5d48c04fffc9f5d9b61b1584aef46e46bd8838b385cf94f9d8e8eb",
+      "sound_sha256": "72b09d9a1bc17270b032e78d4c56a5b3fa6729098edc673e66574fdf419869fb"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/hive_block_place_03_wet.ogg",
+      "base_sha256": "ce9cb1d24c9875c8291041c4d6edd59ac31c951022305bb7e832bb9dd83dee98",
+      "sound_sha256": "bde6be4f7e4d9266d58c7b9ac0162f96e50d97a36c4be17f2302b67cb6b46063"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/hive_block_place_04_crunch.ogg",
+      "base_sha256": null,
+      "sound_sha256": "2bb17dad7ceae81920757a66b3db16317bc946895c5553f0f3964c93c74253b3"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/hive_eye_screech.ogg",
+      "base_sha256": "366ff41eaa649f19a9a7f3f0d44327371722128b55fb755532cb3785c680d163",
+      "sound_sha256": "fa893140be0a56b4eff59a0b2cf0c97626cc00e5e89a176ebc839f3235c1278f"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/hive_eye_screech_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "3e697bee4d75755230301472ee14903f7d29c3d546baed9dcebb93d5055021eb"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/hive_heartbeat.ogg",
+      "base_sha256": "11646515884fd63c9727c985d6d7df33c06e6c2e11d709fb01bfda063f3d7d8c",
+      "sound_sha256": "49f1c5dc69e663fce397dde51d3de56b936371357fe4410601e57526e11c66c3"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/hive_heartbeat_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "8a5f1901befbfb6b5a52299bf15c38a221f8f8c2595e70c8df1f84d604c1de65"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/hive_membrane_place_01.ogg",
+      "base_sha256": "3e90c5dbc2194df6c524d2b2cd3b9416ddb74ada5c25db2a5fc93a986048da4d",
+      "sound_sha256": "bb215de4ddcafa6250569f0990bfc5f37248af79113da0c79e7d9c89ce277a82"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/hive_membrane_step_01.ogg",
+      "base_sha256": "527c3ef946cc5d1b64069ad8de03293d6e866e9c82d805ea486d2715875d6e93",
+      "sound_sha256": "7275ca8729eb3c238710a08b2bdf19fab0c39a872b1942dbd3927485b73d2686"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/pustule_burst.ogg",
+      "base_sha256": "5755dadccf10d1485d4443a335e6addcdb1cca797963b7c66ebbd0cd44e5a006",
+      "sound_sha256": "ddfed73c5c3707c26b96eb70156f515ff9477543f8226358075d123ce6e5d342"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/pustule_burst_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "6de3568093048c3ce11e68b39d17d17107f44276764ced6421e138fb83ea2c21"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/pustule_burst_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "86eb25a9f41143b4f3305d8a232c83a4180e63df44d0eebed5b6ac82db8f31a5"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/synapse_node_pulse_01.ogg",
+      "base_sha256": "4c8750c70d53b47fd1c574b757c1928db20dfa11338e063262ba850bb9de5386",
+      "sound_sha256": "432e53580d12088837a31f49f426765ac49a76a00f91ac0b098e74358d98030b"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/synapse_node_pulse_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "6439e4ff71065a4940949939d1f26511864aa8ffc66b09c67bc078bb413b4a4d"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/synapse_node_pulse_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "b263fab5fa6dd4d5cccdfbcc2e286163157c0a654c644fd49089d9a80590c5c3"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/synapse_rupture.ogg",
+      "base_sha256": "6e0ca3b333f5bf1e373f906a9c49ed00796d254a0e9d71eb14b7152d45905a43",
+      "sound_sha256": "27f23e9a030ad85c726b7b3eaa1bdff7c86ac146418b5907b97d3afe01ae2127"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/block/synapse_shock.ogg",
+      "base_sha256": "e9d8d862c8ac69b8989bcdbf036662890e128913d924f6e92a7dd6384346627c",
+      "sound_sha256": "05663e77c87a8cb137a72d8bc2890b92153d61525b7e4b2f9d44d09239261527"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/bone_scythe_hit_01.ogg",
+      "base_sha256": "b0f6504a97bf8739cd972c16d245665795a24ab4ab71ed3253de49694c411722",
+      "sound_sha256": "83fcf4879ea80799c26c2e4ad0ab966a4294b59b93a428c03bed5d8411602f6c"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/bone_scythe_hit_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "a68d4d3e4e0da2f07113923e16ffa7ae07d121ee1f757ef666344a7429862165"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/bone_scythe_swing_01.ogg",
+      "base_sha256": "11cbb014d7dfb63b723c50183924f0251e2f8a1b355805f38589b180630f28fa",
+      "sound_sha256": "3d705e1b36ed4af998c98c7055d6832bd49ff54cfe35fb3487aa37943dec7ed8"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/combat_deflect_01_chitin.ogg",
+      "base_sha256": "75c770dcc9670ea135a1182deebb45a3322ea0eea8e23ad01042b31ff586dad4",
+      "sound_sha256": "0b4aec9e6998835edaf24a97464567de90a933b246db4077c6857a2b25e8be3e"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/combat_deflect_02_bone.ogg",
+      "base_sha256": "2849483f39eff12602b9a104268b75f98bd714415de56e5c10eae45de01206ad",
+      "sound_sha256": "7c57e4cdeaea194400571f84de4abc717782f641660bc893786474ad3d262142"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/combat_deflect_03_metal.ogg",
+      "base_sha256": "7cec24040f4207895c93c25b341207c1e500cb71ad23670a81dfab3a089d8bb2",
+      "sound_sha256": "ff023636d16107a3cccef244e90c715b02c05df539303661f47eb225194036e1"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/combat_deflect_04_glance.ogg",
+      "base_sha256": "1b5e5ce5b286e3d003c6e85704be192e2e6c10f15a52e1ba140cdf02c6da69ba",
+      "sound_sha256": "8b7d293a13ae5fdabe850b49f6b8f6644a63b05b64f1a6581595e424369b6df2"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/combat_deflect_05_parry.ogg",
+      "base_sha256": "1411a91edae30ff2961aa4a4b749b30d68e7cf3fcb167ad6ddc09d6614e34238",
+      "sound_sha256": "7fe65f831a3b027df53291ee434ff3ce372493a33d47729a639258a857710d62"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/combat_flesh_hit_01.ogg",
+      "base_sha256": "f66b4db4b85f6b0aaa674ab1f8445b2ba00dca1e461e079c2b19522f3b6e45b1",
+      "sound_sha256": "0f27d667b5338ba74d28fe4986f194061e54e3f03e367386ed1383a9cdec5f74"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/combat_flesh_hit_02.ogg",
+      "base_sha256": "b76ff6ed517ec8d5feab484f8a5c5bbae22127fbd504007dd0742446bff02ebe",
+      "sound_sha256": "542a3f40651e04ef837dec76dc0ba6f93012602bb48aba07d40bdac4eddb13d9"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/combat_flesh_hit_03.ogg",
+      "base_sha256": "1c5a3c4020f56203ca1c3aa1ea6cc0835b02a03f65538595894a44c93c13193e",
+      "sound_sha256": "99438b98d9692b9f0c8bd55fe64b1e35f5e8dae32fbfb9d95e8d77370426a661"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/combat_flesh_hit_deep_01_axe.ogg",
+      "base_sha256": "c4b06c682db6cecf982a125a36977a86445fca85a4392557e3111e74ebdf5fa4",
+      "sound_sha256": "c2ad935c9b68ad1fc31c347fc13b578f328c125be7c8f60ada776378bf59c078"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/combat_flesh_hit_deep_02_crit.ogg",
+      "base_sha256": "13e239e80d1fa0323d5e4f8018dac2dd2d392c2720951dbcf43b55eb644ead72",
+      "sound_sha256": "71ececba4caead4a7ad7eb065e703574bea950fdae76b38fe3cae4065c419c9b"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/combat_flesh_hit_deep_03_blast.ogg",
+      "base_sha256": "daa12edff0900c07147c7db5846b77d215cdfcd64c9dd28f995e13572e80b5f9",
+      "sound_sha256": "04f1e50b2a184b7c28a2b655334af61fa5ac12e667d82f8e57761a47324bd97d"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/combat_stab_01_bone.ogg",
+      "base_sha256": "d12092c20f12936e1ff262b20724b4f9188697d98d6a2138eaba11bec7380438",
+      "sound_sha256": "94db15d8dd79e64f47f9f23b1f360a36451b7b54a74edc2cb92235736ac821bd"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/combat_stab_02_chitin.ogg",
+      "base_sha256": "9ceb0c0e8af8f8451ded2f20f11c97bd39ca90cde6d43c23aaff71b3cf8eb7fd",
+      "sound_sha256": "e4195e4734fc9034572937605d7871033e305555ce5b9e2820b13955953904ea"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/combat_stab_03_shield.ogg",
+      "base_sha256": "a6af60ab3fa217c6be8b0b9078ebf2904d858e57f00552c52dc1e74df23aaa6a",
+      "sound_sha256": "c41dc9c18af6e1e068ae30a4af20a6ce42b53a97d3d6fb0f556181558b98db1b"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/dismember_01.ogg",
+      "base_sha256": "3941104e74d20860ba9cb5b40ca5d49c330472486d9aba74a6ff15e8118bba46",
+      "sound_sha256": "f1d637a4179bbcac3c4b37245091e6a954899092663b267cded2ca7fc326f292"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/dismember_02.ogg",
+      "base_sha256": "daf892e18cad559adb5d3edd506b25ba7195727936bdc930574c3e775a61a2f5",
+      "sound_sha256": "1de14fbc5a97d7607e9bd224b4d4712f7205456b78ed802135d82bcb15841fd6"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/dismember_03.ogg",
+      "base_sha256": "12aa3811c8d48bdb159b86b2ad8daf332d70d84d2d256b71f7548136b40292dd",
+      "sound_sha256": "b540f831f142b8f1a5c6cbb150679e9646b3a29feb86a44029d58a33aa4eaf8b"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/dismember_04.ogg",
+      "base_sha256": "d31c746dd5bfc63aab569efa112a18a8044eecdc6a4747a081eeb39bb2a0ad73",
+      "sound_sha256": "9521135cb31143dd9b9685f5b4706c02ba9b5a39e180757ab04bbe9728bc3849"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/dismember_05.ogg",
+      "base_sha256": "6a25ee4c6e448d7458032f4aa8ec791fcbd8c884c86f8bc02ac4347125563114",
+      "sound_sha256": "8b817d24f29bc3a126d24e24c4fab5d54db4eb85da6c8fbd8d7bd18875fa099d"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/ossified_scythe_hit_01.ogg",
+      "base_sha256": "19ca388a9e46a3478ec71ee2b5f19968177ffdcd6784a46279e45a728b01de05",
+      "sound_sha256": "b9be3b8e0789699f553e1267aba8aae797734ed995d792a9364cd760862edeb8"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/ossified_scythe_hit_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "bbe8eebb983b13ee38891ddd2affb5025ea0f47705bb8d120165c8ca60549ed4"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/combat/ossified_scythe_swing_01.ogg",
+      "base_sha256": "8c21c1730568dd2aefba6e5608e70bb0862146bb051c9130e6ab94e231003c6d",
+      "sound_sha256": "5eeb3e615d4d905480d52185f105f0abdffdd761fd1016b1934d96d5f0f22948"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/acid_splash.ogg",
+      "base_sha256": "419d5d8a26159d45a1ff3cbb3739e2c656ebfaee7a40ad60e21d99d63876fe73",
+      "sound_sha256": "f29297fb601053273e4c3c6a7483a0db343e7f0cc189e409b0eac73412937ed4"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/acid_splash_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "81283aa808925f56fcf1646d99afb9e02edf9158cdb485af5bda4832a28f4d7f"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/acid_splash_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "a2a8a049a31a41fa340c0ae2e2feff4f0f7bed81f7003549a6e646f845d14fb1"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/acid_splash_04.ogg",
+      "base_sha256": null,
+      "sound_sha256": "a8887204ff3cb3d1da351816fa6486503721cb2b11c628b41e757699d823b5b6"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/amalgamation_fuse.ogg",
+      "base_sha256": "726bf7d58d99c32557e8fe68a13118c36aadac86dbe16bd14c487caafd892c15",
+      "sound_sha256": "2c5bca75852e227ab2c824bc56e47b7a098c08a612687bd36ade22e165d3edbb"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/flamethrower_fire.ogg",
+      "base_sha256": "4c30d5e9433b3fb232e962803fa3bdfc43a7d4196e3e9f5d7c26cd84f62fb52d",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/flesh_amalgam_ambient.ogg",
+      "base_sha256": "ad970c15bf49799b82a83508f965f187584d098cb6a0339087a75941799c4dfe",
+      "sound_sha256": "9faddfeb9c3b2c74afa4f504bc76fd1943de6b91eabd46e86c14def81535e7ff"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/flesh_amalgam_death_01.ogg",
+      "base_sha256": "6914c55412f94186ffe3f4db607dd56040c8fa685b20d2ef9127ccc07783d95c",
+      "sound_sha256": "7a73e50875524a7a2657124b281866342ebfde1943089592e599a2be50af80b1"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/flesh_amalgam_hurt_01.ogg",
+      "base_sha256": "1db99a63e9756a9d946ecd83932c0bb8105ffadb7a88766daf65522d18fcdb3f",
+      "sound_sha256": "12b12b81ddf0a3e3e479460b30f3a446fd7b1d013eb90302ceded3abb076c8cf"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/flesh_amalgam_roar_01.ogg",
+      "base_sha256": "de813795fa70e51216c5c2d598d3788942f4f5cd449d22587944d36e5eff9931",
+      "sound_sha256": "945e3549cb58ef82414664ecf2e44be65d6cd97e28689fe26efa3c54b1fa61d0"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/flesh_amalgam_roar_02.ogg",
+      "base_sha256": "ec6a005deca646cdf2c91edde1859dc360cadb41fed9838e1a9137559f2d14e7",
+      "sound_sha256": "2bc63cf937240237a42ae159c43eb4e86a190735a61408b29756ed99bf8b1595"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/flesh_amalgam_smash_01.ogg",
+      "base_sha256": "80c36d999c0537e426eafd14769035afe80695f8f46aa79d088c7c0c0442fa51",
+      "sound_sha256": "4eb313799cbcfd533ec949783950e251376136c71eb42059f08e485827f19acb"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/flesh_amalgam_smash_02.ogg",
+      "base_sha256": "6337a2b9d65dc65bd291c09c81a818bb092a9451af47bbc66e83475bbb433d7d",
+      "sound_sha256": "81ca29ac26cef9bdb0c67959825613adc3b75a3b30d2b505b4972f55935445ae"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/flesh_amalgam_step_01.ogg",
+      "base_sha256": "8b6d49ffd4976efb05a81d7f3ae84ffb76595cde07895c82ea19fe8bcb890936",
+      "sound_sha256": "6c3b6f82220374b903b4d5687c327b6bf8d0e3c8c6e67a1f31ba1de7f0579c42"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/flesh_amalgam_step_02.ogg",
+      "base_sha256": "7903baed3e9ddaf8baf9b206122028c261e549e02a74b3f8734c379bcac95cd7",
+      "sound_sha256": "20f742b377a4c62a8a30a54a67d1ddfe816fe87691159065acc5de874e30f2d8"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/incubation_cyst_ambient_01.ogg",
+      "base_sha256": "cb2d55b584ea35a0ce8d342c04d0222a3d4f55be3e7119cecc11ee585e0d74b2",
+      "sound_sha256": "3d2592eed20aad1973f7b3dd4d5b21f0412db7c466ffd5e176c7e64bf6c69fbe"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/incubation_cyst_rupture_01.ogg",
+      "base_sha256": "9b05ab6a65695902094714f7cf568894019ca5bf5765a2237050cf0a792f3fff",
+      "sound_sha256": "b79afc54c7edf96a52336b8dddd69e3f9e5703d8fc4534ad0dc1e118a238d213"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_blaze_ambient_01.ogg",
+      "base_sha256": "91eabc7b21aeb8a7ff5d10d8250e985ae485e294339342e34b30edff5ae3d085",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_blaze_attack_01.ogg",
+      "base_sha256": "943d479f1e47cca4be24bef7b3f99f7a670cc0887849df76cf4b71206ef16b8e",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_blaze_death_01.ogg",
+      "base_sha256": "e1d0fc63a9e4721ec9425b23ff86ac881a10bfb0aaf953a0a96ebc32ce93c2c8",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_blaze_hurt_01.ogg",
+      "base_sha256": "609f7893d125d2bd2a17ab798222dee6f0f679e491a9fbb7fa7594c4c63a05ac",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_bogged_ambient_01.ogg",
+      "base_sha256": "22efe2478ebadc758a38440bc68702be3cd33b73475456c0261a62935c6584c7",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_bogged_attack_01.ogg",
+      "base_sha256": "610d9ce2c1beafb381658e6bdee63b5d7ef32d69c79c02a9cfac7072802e956e",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_bogged_death_01.ogg",
+      "base_sha256": "5dc6c4d2c7855d640cde9588882ab48f9fdb17036e50b8be153dd7268f919434",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_bogged_hurt_01.ogg",
+      "base_sha256": "cb0f4b35f34d355bb1f97afc9b03d1f0794d8a4a060520d57b7c78eaa926dd4f",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_breeze_ambient_01.ogg",
+      "base_sha256": "9a499b31a3f8b4c3fd8bcf5375feb4342356a8dd613ce07120939d28061c07ee",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_breeze_attack_01.ogg",
+      "base_sha256": "e7ad5b2647c62532395543e146201460e0e9e084c399a40ce38a0bc728436d96",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_breeze_death_01.ogg",
+      "base_sha256": "d1bec4dc10e471b54096ab357a4a96f044005304bb59d75ec5b793951ed1f3c5",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_breeze_hurt_01.ogg",
+      "base_sha256": "a9ddee90ba485e32b872818fed1450a2b9dd4ea63f5907df6cc794eeb74a5a3b",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_cave_spider_ambient_01.ogg",
+      "base_sha256": "961da3ba645c509e560e7df1f0a94a3cf5c4ecb6bd87198f9c33495b331b4d6e",
+      "sound_sha256": "5d3d03d653ee14580c5035ca9ff166ab3d2c020cc6fae0756667e8bb458cb044"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_cave_spider_attack_01.ogg",
+      "base_sha256": "d7fecbd27b3fdb292bc142faf76b3e2d7b182190e39056e8ab698f1da2dc6541",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_cave_spider_death_01.ogg",
+      "base_sha256": "bb4bff009beb1087b4ebd8503e2567779774292679f5a3fdc89afd6d81baecca",
+      "sound_sha256": "248dd85b62f3bda81901bffc7c890bbf433b7f999a059ff9b02d076e2c1e4c56"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_cave_spider_death_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "87c59251330d857337f166a0602a66a63261b3b0ff2a6e03f4f2ad1dae219bd8"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_cave_spider_death_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "471f78820088d381c4cc92e732871289233c22dfcb30c01bd84153441545e82d"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_cave_spider_hurt_01.ogg",
+      "base_sha256": "93b338cf3d19dfa63f40ffbe997b078f4befab98cf24b8d8395c469dce3a0cce",
+      "sound_sha256": "9421a186f8dc8697eede8b27f21ec42b01fdcf2c16f87552297c7dda1b858353"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_cave_spider_hurt_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "1e4cc7b7fa88cfc5b467a066690daa9986639aa19b75580381af588580d83fb3"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_cave_spider_hurt_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "f3b4b979d6c09271043732f7670d73f86484e17518fa369608332a4262386e0e"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_creaking_ambient_01.ogg",
+      "base_sha256": "5177fca09caa07a72557c84669b243687d98b631afd4c8304294e75f5d371d23",
+      "sound_sha256": "ffaccd06e80c768f68c1316758b167850007c41102b41664d4a34139f06861df"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_creaking_attack_01.ogg",
+      "base_sha256": "440d311cbbc1a45dbddb27d72fc40926dea80ca2dd0d09b89458f27be71eed7f",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_creaking_death_01.ogg",
+      "base_sha256": "70c0d912d8beacaee85ba4eaaef447272d3a8a600007afbce167fb7e4d3fd5c0",
+      "sound_sha256": "0be287448ae158bddf13d03ead4546cee591da7003d574903174949b9ce95e38"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_creaking_death_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "90bd6783d14b835e311d08176763c8f73401a5936867aac1d0bf47326529da76"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_creaking_death_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "89fa6f0e0da223f86ada98ea3d26f7790ebe7d73faa2d5b0369f1552f10e36b1"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_creaking_hurt_01.ogg",
+      "base_sha256": "275344ac294fc1af216c808794abff7972a427e221302059eb3c2c23237d28f8",
+      "sound_sha256": "ead45fe2a42c57cf80077502deaa298ae5e32ba9ea117a5a4e67e372ebf49107"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_creaking_hurt_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "f8f30fcdbd25ee927bbd9a7363e022fb8d4e4248a88f8c2343393ee7ba0fd8a0"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_creaking_hurt_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "d9185e77336567de7b62543480b3e296f2530b3d4a111638314e789aae9df601"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_drowned_ambient_01.ogg",
+      "base_sha256": "bc7ce17269ffdda65dcbec07145c1f0560c2a2d5bddac202388eeaa59759a8a0",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_drowned_attack_01.ogg",
+      "base_sha256": "732f80b7ca87b3142e968e6163bc627553e04d67e2e58d6960f49eba1b0471c8",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_drowned_death_01.ogg",
+      "base_sha256": "f4306d76d077745d6e6591d7d06a12a49d22c80118d4b10c9e37b30c305b1ed8",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_drowned_hurt_01.ogg",
+      "base_sha256": "ee08b2630e7930835837bb0a66507729849d3247f0fff0435c12d0882b265d2e",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_elder_guardian_ambient_01.ogg",
+      "base_sha256": "267a5844e7dc25c5ff90553614df0cc2554ee9b035a9f3bcc63eb23fc94748ed",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_elder_guardian_attack_01.ogg",
+      "base_sha256": "d2cf8d2f8e34c41dbecd8f41137f3720dc98e720e2ff242ea5017994502a4288",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_elder_guardian_death_01.ogg",
+      "base_sha256": "3b18ed9f191beabd68284ff333522063919f2e45b1c0cc9d8827ced7e349fa08",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_elder_guardian_hurt_01.ogg",
+      "base_sha256": "35458c3f04bf313a74035180b813194c4c43449f3bb5d32ce9971817fa620e2b",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_enderman_ambient_01.ogg",
+      "base_sha256": "1c57da2dcd98634df6569efa90c223bda1e65dd5a0bf89253b283e58fce86491",
+      "sound_sha256": "58493f6995ed31b0ff1327225f1a2eb07815fd902708e4ee407efd42ff739e08"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_enderman_attack_01.ogg",
+      "base_sha256": "a4e09e4597d7eef0b373acc691f1df51204dc735e30ba55fe55f9d4aa3b12a00",
+      "sound_sha256": "787a02db14c73cc18e57a28c4ca88925647fdae2172a54f47999ad1365839acb"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_enderman_death_01.ogg",
+      "base_sha256": "8b3dc5d2aa0cbf261241b56bb926377db74ce26bacc2e4f01b19a41f65c8cfb2",
+      "sound_sha256": "0918b4852fefb55e6cd7ebc394dc628f379abf4b848e10ccdb83c0d0c5d0761e"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_enderman_hurt_01.ogg",
+      "base_sha256": "5cf865c710b81de8c6c9009d3def8daae7fff1a6a50081ce2f57eb3b38cc0096",
+      "sound_sha256": "c8475ba4b13a93b8a31c94aa3463d9006cce2302bfd9eda6268a90e6896bfbce"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_endermite_ambient_01.ogg",
+      "base_sha256": "353ebe71f89bd01a536612c2dd75dd6704e537e6705e3f7bc39b4321fab80701",
+      "sound_sha256": "7b510db0cd4ae50752a180e82d0c7bc58111807658530c4657ef0a2180059028"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_endermite_attack_01.ogg",
+      "base_sha256": "97df0daff10f3e11a6d1b0275c3458d0a174a8361969b1b0aa9e1794f4ab138e",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_endermite_death_01.ogg",
+      "base_sha256": "f3e3a2785f4f104202c17bb47c333f57313703a696b72bd1c60b153e3efa700f",
+      "sound_sha256": "6dedee5a8550197e03305f2540e4cdb90e2d78e9cc376683eab63c16aa894062"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_endermite_death_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "2b8e5784964b5f87265ca9f9e3e54a726c2d6d9d1b460cccebd6ec2ef771abef"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_endermite_death_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "65b62345adfe8840b2d8a2254993ea9e381527c9c09cfcc4aa2f646dd9fdec0a"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_endermite_hurt_01.ogg",
+      "base_sha256": "c86a983512422d4a642548576409b38445fff2fcfd9c1c0d5f66652cba7c7d39",
+      "sound_sha256": "d5ac67c3a52a3b4e61d7c0f5716a38102e13fe7be7092cd818c001a0d7c2b316"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_endermite_hurt_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "95fdba2118713e1a60dc8da525e2451c04eaac20402e6746b81ea927fb4305fb"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_endermite_hurt_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "9655a6c2b85eae6cc8db304a2c5cf0c5b900b407e14eeda9ee0bbf7a5cdddf99"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_evoker_ambient_01.ogg",
+      "base_sha256": "0ee775cc5985ec7c62bfc44a9614872cfde2aa02a3464a4e116de664719a2fa2",
+      "sound_sha256": "7bdf030da3aadc54dc1c7bcb1a67bd3ec0e767c6d651e083a0331ee0b6609e08"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_evoker_attack_01.ogg",
+      "base_sha256": "f4afe4f2b29c8fb74a92854a9f821a22aa1e2884c5d40f64afacc3d166c7f4c1",
+      "sound_sha256": "bd6a8e53eea0f710554abf83572c0e07f5dd1c3d86f36d336b11ec41b6b4ee14"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_evoker_death_01.ogg",
+      "base_sha256": "72769d00b4a5e91d8b60d719bcfea5f633911c550c8ecfdf9e342109466fdde9",
+      "sound_sha256": "0af0f71558f30f81905658e2fdde429d91bba9a376a7fae29677d2cceb8dbe9b"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_evoker_hurt_01.ogg",
+      "base_sha256": "9d79cc78e846354858b0ab36230e51c5558956a018e0154699e60e7473e6753f",
+      "sound_sha256": "fdc96ba28ac4d24badbb201690aa518eaea32bf25f37acde78b4d02c7091ffeb"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_ghast_ambient_01.ogg",
+      "base_sha256": "0ab69d589d500c5fc148d3b70262b96c82ca74806823dd73b7b3a0471223652b",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_ghast_attack_01.ogg",
+      "base_sha256": "9dfeb90f093dcbce5039ad2dc206458d214a37d1f3c9040cba3c2d977c61dcbd",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_ghast_death_01.ogg",
+      "base_sha256": "35a19db046825332fe6937c368e8e924b7866e7ff754f9fa2d4073957a90ef37",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_ghast_hurt_01.ogg",
+      "base_sha256": "8d32cbb37dd22f21fa0afbde517fb4dc0510e6b0a2ec8fbee74420258282e939",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_guardian_ambient_01.ogg",
+      "base_sha256": "1aa77496afac55ef926f302575bbf0cfe187d85116ef7f055bb9c40adf64dfd5",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_guardian_attack_01.ogg",
+      "base_sha256": "a57bedb8b0200f2f0b295fadea427905a50cb9481e6d35be5653f9570c1577b4",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_guardian_death_01.ogg",
+      "base_sha256": "86a8561d4ee58220480703662ccf2fe9b8a2013f21b10a5d1a75180088867c55",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_guardian_hurt_01.ogg",
+      "base_sha256": "ba87fa7fb09bfb9e139a6c3bf368828ff738cbda542858c8e54a0cf77e8b5243",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_hoglin_ambient_01.ogg",
+      "base_sha256": "b3215be2d96a4307cb7e0c23e94edcc7b775ffa5aa4cc526fc2cc85b564a7d6f",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_hoglin_attack_01.ogg",
+      "base_sha256": "2238b5bdf8cc4f7fa7b785e8b8db1c96f063f4841966b6499c44f9c5054c47e2",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_hoglin_death_01.ogg",
+      "base_sha256": "c89d378225330d304f60e9bb88e1f9e4d26463f149f128366e2f37591385feca",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_hoglin_hurt_01.ogg",
+      "base_sha256": "b8e8c86fdf0d0295cac72e9d7eb0061cb98f903bab31a833c013bea82140c64b",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_husk_ambient_01.ogg",
+      "base_sha256": "a4c3c4c6cd413219da15044af413e2aff12d5bce45261600cc8ea226583c629d",
+      "sound_sha256": "b192f714111319d1671153bc1f02fcda4f56045af3f1201cadfe23db769ba143"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_husk_attack_01.ogg",
+      "base_sha256": "03ac5f0dbbff2dbdb947d6f56e43286c332b0f63cdc9000f8dafa7febdba8f1d",
+      "sound_sha256": "5fac0097123623fa48e6231d0299edc658a17c8152fe8d9eb672f23c0fc8392e"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_husk_death_01.ogg",
+      "base_sha256": "cead5056e3ce2f6fddf9968bcc861d61fe7c8cde463d5204a0ebca445f03d2a4",
+      "sound_sha256": "af6d1eaf91ce04e6d9a6019d89b4fb096e8e165d2542c5169c1812ebdbf1611b"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_husk_death_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "ae7a7e4925d0c829ffdb186343183f9419b7b31bbd8ef45e47b643fb3e09d600"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_husk_death_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "9968dae846648902ca8386bbeeb5eec2ce3ea771e8eaa0ff8f417c56d0ee6b0b"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_husk_hurt_01.ogg",
+      "base_sha256": "9d9f051098c092eb2246695fd3ce69f766b49956b1f2d280f869b17c87f5f3a9",
+      "sound_sha256": "919bc81b74b6eb6cdcfb8fb7e93a27269a3b51a69029a48bbcd05f774c7ebcba"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_husk_hurt_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "00b1114310772361991c57089180080d88686a71ae20e28aece125e95c21540d"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_husk_hurt_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "db0e3fb17f87417afe4efec5413a0c601b01cff5bf09e5fc59f384ab56bbdb6f"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_illusioner_ambient_01.ogg",
+      "base_sha256": "75e4648ff10804a346969ab6d6530c09567a08751d039221736ede9f7eb56fb9",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_illusioner_attack_01.ogg",
+      "base_sha256": "a760846bea03e04fa5bdd1b2c3585e1e0c3efdb005240fb76491646c76bedead",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_illusioner_death_01.ogg",
+      "base_sha256": "ac87a6b3a5cb3e4532594a61829d1e4cd6f85018fc0ef23b881db4856c60e927",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_illusioner_hurt_01.ogg",
+      "base_sha256": "56b982334ae00b91ac92b44e1a8b56102131df7a5e278c7cfba96ecffb31e9fc",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_magma_cube_ambient_01.ogg",
+      "base_sha256": "66f6d3496e1951fd5f0bdb7b0a91ffcd020d5724bda4bf81c7972afcf091ada0",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_magma_cube_attack_01.ogg",
+      "base_sha256": "a3225784050dd242e3b619252d26f7060a188df20d6a58783a30070e7cc16bc3",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_magma_cube_death_01.ogg",
+      "base_sha256": "7cd587efc454696375c4908573b83ba849af8ea5d552fff59d9cc1649b9bd556",
+      "sound_sha256": "8a45335fd575dd992a5e4cc45563a16a88815fcfa10d16355d2e600692f5613b"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_magma_cube_death_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "fbc8e49dfbd30e7c31fa7dacc2099f7920744dd47cf97601858fe869545dee6b"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_magma_cube_death_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "149e384b77dd6d2b07949ce52e851b0e8a0f3e1c6b4bd1a79d759f13fcfa1f18"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_magma_cube_hurt_01.ogg",
+      "base_sha256": "79aead1fc29bb9ad90fc204311046dfbafcd2f687ac79bb9e5ea3957b5ec59ad",
+      "sound_sha256": "53f82ce6e418804e5fd482f2fc9e23f70580f3867bd479fb63ce3c03409353af"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_magma_cube_hurt_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "1f5c813b6eefe091fe39993a1266e99a62dab24ebb7c955dfbe66c1526dd1730"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_magma_cube_hurt_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "f37d2660d86a011153a9ac3e4992867da685750b526c0c78f4e83d8082b43ee7"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_phantom_ambient_01.ogg",
+      "base_sha256": "68a99be242a6601e1d53bedc56382f2d53d2149c7e93ee876a2de71a57c97bc3",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_phantom_attack_01.ogg",
+      "base_sha256": "959fa2276646947f11c8a476b2c642ad6f250aa21d6dee91e8d196496e9b6d34",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_phantom_death_01.ogg",
+      "base_sha256": "38292c7a1cbf10cbf03401155780f34fd9cd86d613b28a83c4b90c0948907d7c",
+      "sound_sha256": "e0ff9533e3116a22199ad445b0ea32929888ff4ae761df7c4c67c2fd6c52461b"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_phantom_death_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "9258237be0bb17e528757f49b8d750b456c1dda769d663ea7b3a4210dc0138af"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_phantom_death_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "d3cdc2d4f41565fc3d58dc7ce4d66c7db242df42dfc5071330650c0358f33a09"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_phantom_hurt_01.ogg",
+      "base_sha256": "6a611503a5634bd367df4be99b5084226fe8ddc39f6d5f266a85e945c2cf19e3",
+      "sound_sha256": "819c266200d3c5c2bba9aadfba1d52cbb6c8ff052b71eb8bd0a51ea5a069923b"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_phantom_hurt_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "3264be44bf2ae8e925674274b5aaa9f6d4e2880137c8d415ac48a3b3ac3232af"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_phantom_hurt_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "6f296d18513ff121200093c5ce0e05c0e05abaa6404f1080f5c41762409fc471"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_piglin_ambient_01.ogg",
+      "base_sha256": "f2755cce20e2d81c5b09e124f2dd16eb4c0ff71c17ffcc4909ae5e4ad887d63a",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_piglin_attack_01.ogg",
+      "base_sha256": "862510a59da1c6744fa5b096adbdfffc035a7bcac3dc2cfaf05be15b4fb90980",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_piglin_brute_ambient_01.ogg",
+      "base_sha256": "079f7b3ab6a1c39499eb75a48f16dc9b8ff9f0de7b21201c47ce69d0932ff0c2",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_piglin_brute_attack_01.ogg",
+      "base_sha256": "e33b2cc407cb60b3dc9258a5494f8ee6fbd53bfa291a86b47284de6ee75057c2",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_piglin_brute_death_01.ogg",
+      "base_sha256": "61c1254924f092d25566bbabf9019220311d9d3f0421777c0ac2410cf05bd982",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_piglin_brute_hurt_01.ogg",
+      "base_sha256": "1db51ecbf07d828c98af7789f9107ff18029a5cc0204e345787bfe28e71c7f1b",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_piglin_death_01.ogg",
+      "base_sha256": "cc4cd4e2fdae0df535f8ebfeebf6821cf0d3ab45862db1a532de880668dce9c1",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_piglin_hurt_01.ogg",
+      "base_sha256": "83069988f5c3a32e60200047fe6386a6e0c1e01d662f3c8f4a44a9fa1f76b9f6",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_pillager_ambient_01.ogg",
+      "base_sha256": "b75e0331809802521feffaafb2fd6f7b10367ca62b0c797b1c4abfeba80b9430",
+      "sound_sha256": "aa99a1ec0e53f9aa6e266d3d8e7ccb8173cdd6cdef399051479d694b722c3b53"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_pillager_attack_01.ogg",
+      "base_sha256": "ca31c6a1000899dd7a731e87235b23067b65cee54491f956202d44da7305aad3",
+      "sound_sha256": "2f946b9d7402d396d77c2ee27a79566d8b0afef8ba88863a4d7e0e25444388a4"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_pillager_death_01.ogg",
+      "base_sha256": "225d9e5feae587269f59fb9a477a41a497d0f3e6d597c7fe85ed603b9aa17708",
+      "sound_sha256": "e2c8a629285a015a781eb26b19e6f5808867c98dc8f51c4067a36733f7a24bfe"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_pillager_hurt_01.ogg",
+      "base_sha256": "dc3f64904a9420ff515c22a33e9258bc10d35d658a2d7d3f60d4cc992a5f0b22",
+      "sound_sha256": "223b07615d2f451bed03f5b331bdfe5d5bf05b918a3bb341662d9bc27d1d7212"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_ravager_ambient_01.ogg",
+      "base_sha256": "3a08f503b33b0e913aa5b6c86e56e4c74354013cdd323110cb344654bb73e4ea",
+      "sound_sha256": "cdba729c7a0acdeaea892472eac2b24d51fa85f277cb580dbbf774e4af735531"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_ravager_attack_01.ogg",
+      "base_sha256": "147454fc29c01029c3fa45feb4804502294375f3755a1fca403007c7870f391d",
+      "sound_sha256": "95b3ac9759c9f3f874496ec526ee4ce99c07740640f5f3d8001cf2d93fee895e"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_ravager_death_01.ogg",
+      "base_sha256": "e3f5d4a559ecf99cfc6941eb0f14e936cc9df66929de67fc65080b2008827737",
+      "sound_sha256": "efc89bd9c7bd2b0a3a9e8907697f7a2e90327645bcd8f630bc2a1feca22de9cd"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_ravager_hurt_01.ogg",
+      "base_sha256": "114f4ce73f9b8b363380c9275abba2b9f656f216b2788294d29ebc82374a8ae0",
+      "sound_sha256": "2517547a8e0220ea43a9db7eb50b2195d1a6fc30452a3c06936da0f895695b72"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_shulker_ambient_01.ogg",
+      "base_sha256": "bfe2ce35b3167a8118f3dfcdfe7c19d5568a770ae3dbbebb7e156f161c285f63",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_shulker_attack_01.ogg",
+      "base_sha256": "fe2286835bcd7377e343bbf070aae31e4700c66a818dacd4fa6d40e273a6e964",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_shulker_death_01.ogg",
+      "base_sha256": "efcb1890117020e1052705a770e2188d81e63fcd83b4eba30d395ea2fadb8015",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_shulker_hurt_01.ogg",
+      "base_sha256": "80fd8f94533b86eadae0f9760b3ae6d381dadc3b7b998fcc2b986e66ad00ce76",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_silverfish_ambient_01.ogg",
+      "base_sha256": "0bc400b83cbd0f5523ab5ffce52a6bb73c7982d4ed435e343a316066097ac2de",
+      "sound_sha256": "5a3eda63ad6e8bb4a85ae99e152d3efe44702a606b7f3f5e6efc1cce5658aeb0"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_silverfish_attack_01.ogg",
+      "base_sha256": "08a8362797121d0e9d59d304d573a6480fa281259ff0e50fe0d5c5e2be29ad6b",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_silverfish_death_01.ogg",
+      "base_sha256": "7972a01a82563950046a8f205f66cd3e64672ad395392c62bc5cc0eb836fe5fe",
+      "sound_sha256": "855a5387c97ae459754b1b7ece1dc893a378e5189f82940bfb5516a2b5e8af0d"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_silverfish_death_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "1e3e467247578c631dfc7dab49682ba3d3a0f142008ad352cc0e08ef38b17dad"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_silverfish_death_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "69620433c3091d0a3b90713c787db3fb696e5520e80cc6e1343cc4f4f0eac1b7"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_silverfish_hurt_01.ogg",
+      "base_sha256": "fb3d39398cf989f21378cf3ef2d5046e6f4f303a6fe0560d9c7ef970db00d14a",
+      "sound_sha256": "00095f04d33cae68a86b51e80694a97b73abeb9f2d50d77b4365fa29931014c7"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_silverfish_hurt_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "79a2a61a71da4066f0538ee7919dbc0ac2fd0dec0b3ba199902756fcc24fc508"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_silverfish_hurt_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "5b28ea9fe211974267ff39ff7c9e70729f8979e418e08590db645bf5dbd0d569"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_slime_ambient_01.ogg",
+      "base_sha256": "c5aac5bf0c68b26b58ebc9ff77d74af28d01ccb227ea18beeecd8547a7b7301f",
+      "sound_sha256": "e42473ed41823bc72d8b54abfb210a695a6ceb9719cc74221d8916a8f00f9acb"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_slime_attack_01.ogg",
+      "base_sha256": "8c76f80ebac53b1d3dceea9afac96de4994646fc9840db3b8bc8c3bb91029d8f",
+      "sound_sha256": "4492e8843a2d3fc80558869252f7d4818a2015a96d65e5297b2dfa29342e7cea"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_slime_death_01.ogg",
+      "base_sha256": "c1b80a3ac0971dd05e53d763713999e0b740ac89fc437abfe54c2113058c758e",
+      "sound_sha256": "4eec5e257283b74e7bf9f56e42ec45c82b81e7815a5e2dcd8121db400a4da8b1"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_slime_hurt_01.ogg",
+      "base_sha256": "32b83266a4cf5d9fc6bd850d4114ed3cf15e7a15a53158a844a8c430de6d93a6",
+      "sound_sha256": "87bca3141cb7ed342b526a4d55d86be7591fe2ce98191a01e3288425df7b8511"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_stray_ambient_01.ogg",
+      "base_sha256": "d961b707b1e215df363066177837a837f0a1f9a5db353792215587d51cb39c5a",
+      "sound_sha256": "48daebcdb670281dbbc001167eb28ec1ce69f9dab1951b4f9d9ef7d0474fceda"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_stray_attack_01.ogg",
+      "base_sha256": "67d5bd1471e8357b33f80a4668a6012cd6ccf7ee6ff4f189d3f9ae5ed0b8a1f6",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_stray_death_01.ogg",
+      "base_sha256": "9b20cabddc5a648d1928ea4e54772e6089779914e27dfd1ad0c63ec46d661c71",
+      "sound_sha256": "994419a08e2a23084bebcf2b97ead9ebd963fd11f334533bbffb2b2adb71f55a"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_stray_death_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "76ee4ff718c0599cda523e9ec5c2b973b699cb90a2ae66f835e3c8962c8a4dce"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_stray_death_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "50e51f19269a6c15a78fdd5fd125782bbd790ea5a5e532a57b82bc0ed632ea0b"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_stray_hurt_01.ogg",
+      "base_sha256": "26c3d3cf7836a0bcacbad5696d93d4ab5e4a607602683bc99e375235b925fd7b",
+      "sound_sha256": "362b4c1d351a1025b7ca0f7e84f8b0cc82c03b512c85234ce5a909deab791373"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_stray_hurt_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "1182a86af376dccfa11de01ca68792bd631cb941f03bff7e6fea283fe47c7ccf"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_stray_hurt_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "dcbb940160bb25442ef079690384633d06b788365db769cfd468376506597f90"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_vex_ambient_01.ogg",
+      "base_sha256": "ae36d977de260aa870f2ca42292f1223ac3a22912bbd61fb3eb9dc36d8ce0e52",
+      "sound_sha256": "dc3fe35dc33940d35215f1316b5a4c03133d81a726f2a11004b9814959cac85e"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_vex_attack_01.ogg",
+      "base_sha256": "3686434267902deb7098c26d6d2783ceb727c6023038090af3048bbcad224c45",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_vex_death_01.ogg",
+      "base_sha256": "2518f6f6f5f9a09c923881334a11606df5fbbd82cfa3e977bf00aefc576a9f6d",
+      "sound_sha256": "3fdb762022563627b936453e521be1341889e9a29eff9de75a606afeff143994"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_vex_death_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "f46d892e18589938dd474d61f96d4107fa5c7384f10c55e82891b0bf648f1cd1"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_vex_death_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "be1204d427a51db145e8812a496da167dee4072e1b10c19ab75d63f6b127f680"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_vex_hurt_01.ogg",
+      "base_sha256": "20f46cd2d15f5178ec88a58e2ea441c6016d45a1a6632098f327c9f3591c5dc8",
+      "sound_sha256": "0991e35c087ddaab53adfac3e043b5936e22dcb4d1a9dcb4e0dee740ad505988"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_vex_hurt_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "686f36b0b0c95277f9224b23fcc037cae66cbbb9e81499a5d6203ed8fead2828"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_vex_hurt_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "4ed8bfcb2c593ff94bab3402f2318a862f0500d8bc300a2473655f8b43520287"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_vindicator_ambient_01.ogg",
+      "base_sha256": "d46d070e30fcb04f608e2f38959dda981d006b6a6f3b631f73c456dae6efd363",
+      "sound_sha256": "0878dff9c761596812895b9f950e43bd4456bb0391dc38cf2d94e35a1273a315"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_vindicator_attack_01.ogg",
+      "base_sha256": "af5117620b55101645777cbc30bb322a47401af64d10dbaeda2f3cf157ee2fee",
+      "sound_sha256": "8f49f1b19c1db882c6148056c97c3d763cdd289fb72cb0e8102d89236b374a19"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_vindicator_death_01.ogg",
+      "base_sha256": "b43a92002c687cf747914f950e1a372a3674095ea73decc9033728cdef0278ad",
+      "sound_sha256": "3c04375b122ce367b5777f6f9b03d42a0420585b55090a63caf233f3c8953e41"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_vindicator_hurt_01.ogg",
+      "base_sha256": "70e6bc447b4ec9c54d6bca7670f17284b012730c4b9194e320ff68b1e7677d42",
+      "sound_sha256": "4003fac3be447dd6be07bcd1f16cf2742ce2778aba2ba08029b9a3c630ba781c"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_warden_ambient_01.ogg",
+      "base_sha256": "c18350f74fd95ff210740747316507c2a240e9e531654a458195fda3db8730eb",
+      "sound_sha256": "524bff5cbc8064aebe69950298b153c5cec1de17789700b0210bcdcdb427c1eb"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_warden_attack_01.ogg",
+      "base_sha256": "ba848936fa184edbe06c8881bfd731d8059ef6389fd75857a95c13b7f7dc83b3",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_warden_death_01.ogg",
+      "base_sha256": "7ccdb224bd8f873d14e0e60ae8c60ec87728815e3f98ae5202fb1934267bc417",
+      "sound_sha256": "3349c8e72f3fb3c4f295540c618eb73e1699fdf11d7e3fb8637414bff86a9e46"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_warden_death_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "5f8b52302b56bcd20e0247b1216242edf73d5fd33d009088e21b820d4ce66088"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_warden_death_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "b409c37a2c22ad72bb3e20e9f2817614a5dc2dd7e12e702dc357b73ffa4c33ad"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_warden_hurt_01.ogg",
+      "base_sha256": "011aa494fd02855c72b30ac165a516a04cc3d356823c0b0c90f20c9bc23470b1",
+      "sound_sha256": "728dac65fb462e8759873637870f1c6ad5d3f5c43f8564d6c4c6394e23929b92"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_warden_hurt_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "30fd858ee3fc5ac7a8d11bd593840ed5af69f58e8dcc97ab0cc4049ba5add5fe"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_warden_hurt_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "8eb438ee45c5dcdff96edba0dfd6b60c5f0e68ed66ab7c17fff109cccae6a1e7"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_witch_ambient_01.ogg",
+      "base_sha256": "cebc7add5ed2a374086105fedf51c3b4660b6e27128657f2b497aea00e648e93",
+      "sound_sha256": "fa5154c782fb2d626f12ad7fff4e418fc6caf2ad6d6ccaed7af0b00dffd3374c"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_witch_attack_01.ogg",
+      "base_sha256": "61d74795f998d0ef1830a227862096004086cd734d0a1e199b0c5c52e8a1afa2",
+      "sound_sha256": "589fac23931f9550133795065b81ac97c3fe5ecf5c4f9bbd29cdece9592c8c3a"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_witch_death_01.ogg",
+      "base_sha256": "a19328ad46b4ae42097cfde7e87c055726694e584b1e4d1b1b35c2b005cc8c31",
+      "sound_sha256": "1592cf9111c16cda70a0af72c7229a6064405ee09d4609bcb97b7947e33bf908"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_witch_hurt_01.ogg",
+      "base_sha256": "491a6bee48a82d23efb3dd0544e5dcf5af6938e3f9654b41b456d3a39d26d6c1",
+      "sound_sha256": "add14ed8609d396a96a3e491a538060de5bf7f56fbd33e0512a322ff58c83d5f"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_wither_ambient_01.ogg",
+      "base_sha256": "e56004378288843b0009e23b8801bbbf4fb725248177eb94cd733c5842fd2049",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_wither_attack_01.ogg",
+      "base_sha256": "7504fd2e7c5c016acf9b0552a54625421400ea39dfb970f6c47582dc63d17e23",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_wither_death_01.ogg",
+      "base_sha256": "539f359da6885318de3392c3f0aa25545f8a3affeae844a1253c73fa94605fd1",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_wither_hurt_01.ogg",
+      "base_sha256": "c2b122ea3be1b547896334cf62699ae3ce9a10563ae8a7ffad8d1bd560318f5a",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_wither_skeleton_ambient_01.ogg",
+      "base_sha256": "fc1ec709292aaf70646e38f5ca3714012d35121a3efd8b7557e106108c0e08ed",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_wither_skeleton_attack_01.ogg",
+      "base_sha256": "cbab20ab8ecf10f60d67de13f8ca168c1f53197c308033672231296986a515bf",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_wither_skeleton_death_01.ogg",
+      "base_sha256": "154fe7dbfdfab0a9ad23906bb489cc947f4647f48f8c6fc258c0c9e332239253",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_wither_skeleton_hurt_01.ogg",
+      "base_sha256": "8259849b61d5312f91a64c9d45a705245d14263289ce5a72161fb3548cfee43a",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_zoglin_ambient_01.ogg",
+      "base_sha256": "b2799a141e058a07f789f443ed864621b8225bb2cd94ad9648040fd6f3855091",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_zoglin_attack_01.ogg",
+      "base_sha256": "8d992cdf1d2871ac99db8bba85a86b3a2fc9c0d4ad257a966a1186d71156ec8c",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_zoglin_death_01.ogg",
+      "base_sha256": "d29f36448356d37a5a8b177b6bdb9280e0fce5ed8359bc429ebeecef0c2cbb03",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_zoglin_hurt_01.ogg",
+      "base_sha256": "12034585cbfa53d30e44665513853ad0314392113fee49e2638db499dc83e3b8",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_zombie_villager_ambient_01.ogg",
+      "base_sha256": "061649c4e34dfc6a98ccbd7038d8734ef8289b7caf4d2cebdd9da8f62812fb36",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_zombie_villager_attack_01.ogg",
+      "base_sha256": "8f3e3067faaea4d16a01ae6e3bd507fb606f803e7db4e65a40826b59fb1964db",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_zombie_villager_death_01.ogg",
+      "base_sha256": "2b1c43b42a3d497dcfbe5a3431dc458b2d12de26e5ff2eec7cf37aa8ae83752c",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/infected_zombie_villager_hurt_01.ogg",
+      "base_sha256": "87fc2b76895f5579469f36fa205b0858321cb4ff93b452bf53411a8cfb1fbdb4",
+      "sound_sha256": null
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/organic_creak.ogg",
+      "base_sha256": "c119d75d24a850fafc891495ce32386fe5db7325adf3b9ead0ba4534f66ff0d5",
+      "sound_sha256": "bac1ca8b780c51e522fddf2ba7fd0a0716149fd0aaa3d55c8c61c94f5faef704"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/organic_creak_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "4cb204daca92bcf5d3c58cdc621668eb63891e119e7a54bec96c3d34c496974d"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/organic_creak_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "04411e576525a76b1c029dea9af1efd888aca461f7a7affab88f607f3b253b32"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/pustule_grenade_impact_01.ogg",
+      "base_sha256": "41e76653bbe8fea20a5005544a27ef156f615300f01b0f3cd0e71cfd08a2d15a",
+      "sound_sha256": "8f8bcf4a9a8e00ca20f215afc7bbdb95d268f335dc8900a4e5f70df2933891f3"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/pustule_grenade_impact_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "f1dd14d09e6a50c21d248c6e4ab675c48f58275a63813ff10a63cb7af9e7e6ea"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/pustule_grenade_throw_01.ogg",
+      "base_sha256": "6f27bec00f300035a6d4611209ea9815eb0a09f0055f32bd021c732a154ce292",
+      "sound_sha256": "0dc3356e22a46209e9f6390859753accdcf075cf7f9e1e3547f1e16effcd6242"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/sinew_shield_block_01.ogg",
+      "base_sha256": "9ca2326d8b3eca316ec71bc19350782118323b45fcaa1e33dfab1f95201fcaac",
+      "sound_sha256": "fc2b53d4767a980f7eaf3cdd3838af9e1b9915b102a67254fd5f9d25568dfb9c"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/sinew_shield_block_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "fff3878c76e3998884a52d65281c1b8e451f20b3a5b41afbc6de6acdbcae4c7a"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/spore_puff_01.ogg",
+      "base_sha256": null,
+      "sound_sha256": "6e678b0437058c27c393413519fba632d878997ceee62620184cf76256cd4a09"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/entity/spore_puff_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "81ac4370140dfe172dc6622386d729cf22da01c0a0f9f550c6d0c2956087f70c"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/flesh/flesh_block_step_01.ogg",
+      "base_sha256": "e66509113fbdfea01119d33b7553d469eaf6a0812f24f869cd639bc0faaf4d5c",
+      "sound_sha256": "a4c8cb6f8ae783c1fef6f86006af1a8c5657afd5cbe0c6ab89911570be1a7712"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/flesh/flesh_block_step_02.ogg",
+      "base_sha256": "7a8735662ea63781f354dd86d58f259639251144a53c9b6b452267c6caff9e0b",
+      "sound_sha256": "bc0da58b3da8a935383d758a43a33705e387731959c935b9f7616dbf40c665bc"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/flesh/flesh_block_step_03.ogg",
+      "base_sha256": "a97220627ec440ae29fccaeb00b0a63bd5947889b2b83a098c8b081a1d949292",
+      "sound_sha256": "bc8d9c02dce0f3e69ac5b7cf23c5d46f0b8a7915d3e52415f2a7f99c041400c8"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/flesh/flesh_block_step_04.ogg",
+      "base_sha256": null,
+      "sound_sha256": "7e03c606f6803c08c34e3eac7a7e4c2abe25d812b56a16227efa90a0263a7822"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hallucination/infection_stage_1.ogg",
+      "base_sha256": null,
+      "sound_sha256": "e99140feb94ef0ddb863d356d798348b6aeef5cd1fc0bf80dbb9c2744a158bc2"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hallucination/infection_stage_2.ogg",
+      "base_sha256": null,
+      "sound_sha256": "09aa1706d72214e271c14ca98f9489adf3b8a99b6e88d2b73f174ef721fa9fd6"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hallucination/infection_stage_3.ogg",
+      "base_sha256": null,
+      "sound_sha256": "1a7a0d6bf430f54d7dcf2fb5b800866d6562837bdde50d0f5ce93005442d90b8"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hallucination/phantom_creeper.ogg",
+      "base_sha256": "90d2cc2e80c066087e110441f2b9a6d44593079afb1f51d2fb73723b6de1f2b1",
+      "sound_sha256": "4f1b00cb275636bc282722b35b55e9668b3fd7624f10ad7622e3080db9c27b05"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hallucination/phantom_footsteps.ogg",
+      "base_sha256": "ed227d08304a31ff6f7b8f403b58a06b35d98d66f629299b0f579716c7adda0d",
+      "sound_sha256": "5ddba38725e6ba5dba77a3446238f20d43bb3493c51dea17c6066ee3fae56ff3"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hallucination/phantom_whisper.ogg",
+      "base_sha256": "23fc5ca68545cdb9d432833a6928d8e795e0877f3f956fce1f217e0a19d05f22",
+      "sound_sha256": "e8f8294f1f811653cc41aaff7f0db486ab698626982cf6884192787b504c33ab"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hallucination/phantom_whisper_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "221676c17526622f9cc6ee62764bf9699762b9af657feaf08e3238b7ca72d967"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hallucination/phantom_whisper_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "d37a599cf52ac1adc1a7683a5d3539cb38546591d7e0cf0be122638f7c1d34a6"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hallucination/player_heartbeat.ogg",
+      "base_sha256": null,
+      "sound_sha256": "0a2fdfd7a72ac444e150cb96a8243c6a24eeb9fa16f3594d3b1f8b94123ed789"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/amalgam_breath_01.ogg",
+      "base_sha256": "88faa04fb83af23eade78f1bc87ce36648a7144223d80bc555c489570c012a00",
+      "sound_sha256": "8cc25c4de89915bbb389fd4c65c8c9297673e25449d6ff0aaa14b81ff0d40633"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/amalgam_breath_02.ogg",
+      "base_sha256": "b22c82b2ca5a8d11ade49281fb8b6b677f2ca4024690511e5c0e9f022ce4739d",
+      "sound_sha256": "9c61d8a065dd38220ae814f5c43e18450d889ec79a351b684d5847a3e37c4e26"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/amalgam_shuffle_01.ogg",
+      "base_sha256": "0413f3b07c07476a1ffbe16a3a927c7faa6fba77aae93ad0f04b8c7698a99139",
+      "sound_sha256": "b1c7ba211358dc24f584f72f2da5d8e28456fbf30709fab10fc599dc49083f58"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/amalgam_shuffle_02.ogg",
+      "base_sha256": "3b1616a347d92ba87252ae6db5cec22445b21e9a5a9bc9a191ea7a9016cb5e5e",
+      "sound_sha256": "f366d37c412fa9f9adbb5bd0930f2741e5b92adb3ee219c6ad3cc7ec18d2be21"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/amalgam_shuffle_03.ogg",
+      "base_sha256": "1cdb54d169821f36927e08b44ba96adac9592da12f0dae236a88a71e7b8e6b0a",
+      "sound_sha256": "4f13f4fe0340abc268a9c8d709b8e946bd15080c9af586f80ae7a0d7e5a0d1d7"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/amalgam_slam_01.ogg",
+      "base_sha256": "ae649b998d88a3c9a022e0dcc7a4a0963691cd92e28ee59e03cedbbab5bc8d02",
+      "sound_sha256": "4b64c270d4a35c83f5c06f10d2c8e682df2f790a3e83f93ae7ebee4342c771de"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/amalgam_slam_02.ogg",
+      "base_sha256": "4b9cd549947bc73b3e305f94eceaa1ae2ddf7ef9d00364969e1ec0bb75c02873",
+      "sound_sha256": "61f54b7c46727ac1308a2b8da4493c0c51194e96ccede676471f95071240a710"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/amb_core.ogg",
+      "base_sha256": "3588b90942480facbddeaa266e742122322115d27ad88259b355ea876c15d455",
+      "sound_sha256": "8dfa294f18e2850c49dc5c27f73fc23279c789dda6ff8243a3aba839678e5b45"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/amb_deep.ogg",
+      "base_sha256": "5fbe049487a3daf51e3db5fc726594a95a48b5c15bcb59ab0694ef43baa01c99",
+      "sound_sha256": "5322d4a28f14fce41a923e121331809b3ff6ffafdc5674bc63935133e042e1b0"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/amb_surface.ogg",
+      "base_sha256": "bf1c07221d40d0a5710bd9ae61cd6ef244a7402e409e47823489ba6344bc8cdc",
+      "sound_sha256": "19c6680ee9b30f6bcdfc0e152b0c4f04a6f3dc57ae91bfb9e0c135f80c49d4f4"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/amb_threshold.ogg",
+      "base_sha256": "05bf7c2e21d70efe131775e79ba445abbf7193d84506005f912eb715c94fef2e",
+      "sound_sha256": "dc18ae7adaf579ef532203e45087013be4bda4cde6eb3f73adc909eaed156b99"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/detail_bubbles_01.ogg",
+      "base_sha256": "5f1c469eba59fb5b5686e01fbf4d733cfa4494a3062767cfac2bea52e892aa04",
+      "sound_sha256": "621135d26b34c4543fbe6fe5b995126a792821883c77c3e069593e1c8d7c1aef"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/detail_bubbles_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "7923df9c68c07ca3a6f2d189b83cb1059fed8ff30b087a3f7064e99384d83248"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/detail_bubbles_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "0be1a4c10d02d288714d09c267d545a797f9ece388eb16d9e916c195d44fb165"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/detail_creak_01.ogg",
+      "base_sha256": "9d64dd252b4611faca6f07f2f72b158d35acfdcbbc0c2840a1cf14f23dcc092b",
+      "sound_sha256": "6b4c1938f298d5360d7b692b48a634a6913fc8aae9b43feb6c1d8ead4b3866db"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/detail_creak_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "17bce794c49391af7576dd758526a49f3c54ca5e43fad1ee571b1526327a049d"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/detail_creak_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "da2bf20d327d5b5adef9c4951c34bef113ac89779522bee05343fb7229395719"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/detail_flow_01.ogg",
+      "base_sha256": "6c824884be9fcfe59d7a6c2260e4161be0629b25762ddf45b5cef13b97926e91",
+      "sound_sha256": "73f9e478199f0c59230f4cf3f63943a2639a2ccb3e9b4d6d88a5afbd893979fe"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/detail_flow_02.ogg",
+      "base_sha256": "4c506b8560171bbbb945e0a4c43038c6daf1b17ce7bbd9cc10fa6038b37154a0",
+      "sound_sha256": "34cab07a7a326eeff63a1f39c4397504b24e477785cd3af17cb518696f6240f5"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/detail_membrane_01.ogg",
+      "base_sha256": "6c53d1b846c883627e32fb6b2d52f229d3558dda4c90449411ddbe52a8257fd1",
+      "sound_sha256": "911ccbc8eaf3de5e3e58c54907430798977f9de1c57ee65c77d76fa855286c22"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/detail_membrane_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "87fd273a8639c16685d62f684fbd1a59c16262518ec18f3e3fb9a40907aee044"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/detail_membrane_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "a943bf646dbb6fcd251fefb7c9c1cacd3ad5bb1d868f95773f53eefdaec4e4a3"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/detail_scuttle_01.ogg",
+      "base_sha256": "763462276110cb39175b162e4bab70be7826cba4bba5c269327e101b1d353fde",
+      "sound_sha256": "2d01e020016f256bc8cf16b18a6eee187efcbe57b7d5bfdc35fd263a640ef21e"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/detail_scuttle_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "2116b55a8753a7868c59bdeacbfde59d8d8db09b957dd4675d3cd3d813eed14c"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/detail_scuttle_03.ogg",
+      "base_sha256": null,
+      "sound_sha256": "26238f90ecf92eb573473b3bec769d5c8289e1371816f3a6b83d81758391411f"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_alert_01.ogg",
+      "base_sha256": "3e4797a11162838ef7f7a5b665a5413b2ce1d66b250a6ba74f59cfaea54760fd",
+      "sound_sha256": "a4e752a03ebaedfe3158b661eb020964175b7f324233d753ccee0ba533e9b517"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_alert_02.ogg",
+      "base_sha256": "ac299ff160bff4fa7bc82de98fabdc5a6bba7343968c08f4dfc510722d7fdeb2",
+      "sound_sha256": "508cc3cd96a3d4c39953a1fdac2a5ac278673f048324f04428e61d509d80cd63"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_alert_03.ogg",
+      "base_sha256": "39ff58369bcb1b3d4da5e7d5b48cb8eed41755ff13e6beb029e17a4263f932f6",
+      "sound_sha256": "993e2f24053ea6a76cdeaac1b4b67709d9ddb261d8b790782ab0ab3364d0385c"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_alert_04.ogg",
+      "base_sha256": "c637b334a6d2a69ca4de92bc91dc8b7f50e7feec0f2b956120b396003f1a9ecc",
+      "sound_sha256": "e47d3097ff272deda5fd7929ad10535919535f559598ac5bc9488488fa323589"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_attack_01.ogg",
+      "base_sha256": "d246e90decd71c22200087eaa7c54b40c485cb2167957368ee7499f614d69ec5",
+      "sound_sha256": "a090437e77a62dcd57a5b599d985ebb6c827f7f44124a3fa06dc5ad5100cb3e2"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_attack_02.ogg",
+      "base_sha256": "2347d1e4805c8ea8f4bbd33426c2b2f8ac8d2d1554ce5c0f28b469a8b4b23cdf",
+      "sound_sha256": "1dd7aeb1bf7c869f93ba634fd5b71e59b697837f978bd5824d29d7e7e109d292"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_attack_03.ogg",
+      "base_sha256": "f9ac20ac6056f4d1bf51192da01ff1b3ddd6029bb009f9457f475ed2ca714f4f",
+      "sound_sha256": "1e4f20958b1d9971c877ea812819c0a77d70bfd6141249c7ed28064fb83450c8"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_attack_04.ogg",
+      "base_sha256": "c595c18fc2cdab3f3d7891c305d1cdcc2fa86d64673f4d97a8ab3b0082ff0e78",
+      "sound_sha256": "a699739e5650eafcfcc22ac8e58e5b900b6004585b15e541f40ca1117f3b7259"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_death_01.ogg",
+      "base_sha256": "d960a1e7045419410e72bd3637dfe5a8c4c326f4be8972b36eecb4cee001f92e",
+      "sound_sha256": "d45056f5ede3fd621760e9b5ff84cfd50821fbcd1d1c041adf687c7d043ed9d6"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_death_02.ogg",
+      "base_sha256": "cf1b7d627162014be882a66b55df71bcb359a5fb50c3abc741e81827e06070a8",
+      "sound_sha256": "64f0c8d62f7a8aa55e4744f052140d71cc7d3a4f32c8d2f1b8a80468d50ded3a"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_death_03.ogg",
+      "base_sha256": "fe4ba67021456e0c65ebfad20e51ada760f83328077274b9a195c7ca2ae5448d",
+      "sound_sha256": "370fdb8719f4da5e52120da5c4cfbe004bb4118d2f9a2268cb0dd0094fbae5d4"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_death_04.ogg",
+      "base_sha256": "1fa047cd2b80a347584e8b0260364664d80ec7026bbb94a2ad2c34bc783946f4",
+      "sound_sha256": "6dffa28691e5f730cc46acc51c29d33b08a12efd0d0e6fc9130c2f63e8d8beb6"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_hurt_01.ogg",
+      "base_sha256": "a872da23bb7cfdc56ae07918e2f7d62fcc88bec6509481c384929ef93b018261",
+      "sound_sha256": "56f448afed9d49ad5690638f9886559c3e98ee7f6b5a08572b4c4f173a1b6c1c"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_hurt_02.ogg",
+      "base_sha256": "658d5145a11716af0497a63f3a577f68d8249012cfd7f4a2a68b165fa64d1753",
+      "sound_sha256": "13fe6f2ee1208be46466490583763566bead0117e3a06cffe2b69f159571b373"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_hurt_03.ogg",
+      "base_sha256": "cb5e9c56bf79048fd666c2e14b508b19e20d7e6080a1c7c44e749bb4307f879d",
+      "sound_sha256": "0d9f5e0f98c3c48eaa2f56076ff28cb3241b4fed50c9af13173f204ca7e55950"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_hurt_04.ogg",
+      "base_sha256": "916bd2c90b987cf991cce961498c607229aa10a00c780ff1c2cc1d48a4df47a3",
+      "sound_sha256": "db7eb1c5b41e1a3a32f8b784f8215e72e299c1b9575ff96d10bd4dd2ee2ba48b"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_hurt_critical_01.ogg",
+      "base_sha256": "96d9fc7d928ef02eb0ed2e512ffe24c73a3aeb378633d8d42d26133434638062",
+      "sound_sha256": "936a4aee633a5b1657c16748652517ec116004f4ddf51a6309f3743ee9921357"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_hurt_critical_02.ogg",
+      "base_sha256": "dd768dbf75baab8be02cc0f0288b0bb5572997acba6ffb7f0fcb00f2229b1bf7",
+      "sound_sha256": "8c843039551e72daf9be78aeff9b2553198989590157f5bf5ba800eeb45de636"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_hurt_critical_03.ogg",
+      "base_sha256": "1f4e7b9f0d0257f8dd17a6be2316d634437900d8ae65ec23a5f0dc4aabb47766",
+      "sound_sha256": "5a15ecaf99467821825781b4617e4783995e1d48c5fe7761b2fe0f33722d7e38"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_hurt_critical_04.ogg",
+      "base_sha256": "dffe15d185c2698992517e5bf3a84621a7b105394cb866040d6ef25de2a1b298",
+      "sound_sha256": "3771cadd7acf7a68075b081bf5306007363310330e2b02a336a17cf2146e267b"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_idle_01.ogg",
+      "base_sha256": "c47f9f520fd5b4049db144492e8402843c70c6d7332fa32707d11f90b6a7994d",
+      "sound_sha256": "93fc7f0e479f2f17730344dd6c781e4bd34c6901dcab34e7b52d7827f3a3e366"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_idle_02.ogg",
+      "base_sha256": "d74b5c86de544018824d311647916acff7ca573db3a2901977620427d5c13051",
+      "sound_sha256": "a26b24fa866541227465c44239acf5b0538cd1906fce223b778e80ee058cb80b"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_idle_03.ogg",
+      "base_sha256": "63eacbb38a7c58146c0a5fac4f15291eb571e2ae1932deed1b85830c0c910867",
+      "sound_sha256": "12d7a14dc742d899354706bb0750421affc963a8a5f283252c05fc88da10688e"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spawn_idle_04.ogg",
+      "base_sha256": "e5f5dbdd9d2cc76d275bc5f5c911637979f718af083394ca8c2d7e2e4922567b",
+      "sound_sha256": "7d4083a401d4b6d69e851d143f2876ccff59a4e92bb18e9fcd361aceaafe8a86"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spread_01_creep.ogg",
+      "base_sha256": "09543286bbe37b53538f86ce5c938659daa28632b5fd7762857fe587004b0824",
+      "sound_sha256": "a8632028fc35b7679c6b85ca3d47982cf77d8e644a84cb0dd6a2acf8384a005d"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spread_02_pulse.ogg",
+      "base_sha256": "0b98b61b508026d2bdb33ae30e796c107284cde5c53a63a52013462eee58e55a",
+      "sound_sha256": "2104b3e65b9d437c71136466b59f79bc18bcec89fb33005502af9d9379049e22"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hive_spread_03_swell.ogg",
+      "base_sha256": "5e3f6ad4733186bdbe55c3c06bac157d798fd74ecadd0cae742f31b4f224916c",
+      "sound_sha256": "efdb565395eec37aae69d0dfb8d223fe59d942f82eb98a05387722ffd1acf563"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hunt_pulse_01.ogg",
+      "base_sha256": null,
+      "sound_sha256": "29578ab097b0e93f3cba1ad8951a0169370309daba57637b05785256f920ab1a"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/hunt_pulse_02.ogg",
+      "base_sha256": null,
+      "sound_sha256": "027d70c05e88ba73e22eb442e68907c945126051a05ee3f26f0d5ab59b69360c"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/spawn_creeper_crawl_01.ogg",
+      "base_sha256": "79278b146c45c73eb4b063c6975ae3a8dd52e2e73687702c6250845ffa87f9dc",
+      "sound_sha256": "c1d3c4b5158cde519861b93729b5e85e55fb8f3f8aa4053672a540c19d517f4f"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/spawn_creeper_crawl_02.ogg",
+      "base_sha256": "2bf9b24c1b5012eb02db0fa612dcb4200169171a12e8ef2ccefde58ac20f4d62",
+      "sound_sha256": "6e0c4566681272604edaf41267ab82d9ed43b292e7332c1ceb190aa05c1c4617"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/spawn_creeper_detonate_01.ogg",
+      "base_sha256": "f1dbeb66abb1d5c93637182211b533d26cf27cf32ad4849dbb808cea35bbc37a",
+      "sound_sha256": "942f0ce6ecb2dae4add9c31d24b05bdb960813f227e88d5f12b38594f26bffdc"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/spawn_creeper_detonate_02.ogg",
+      "base_sha256": "19094a68ab496d7c3307004802b3db5139943f6401a98c0077d434d70b1cccd5",
+      "sound_sha256": "71959b33c3f4f7bd2d78bd841be2b2a759be9915cca54e2faede3addb9ae9392"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/spawn_creeper_sac_01.ogg",
+      "base_sha256": "9233040b13dd4b70717f7ef62efb9a715840931120aac03e807ed3d504980b5f",
+      "sound_sha256": "cccc59244f9f5f178b2ee806f39f0e2ce224055a866b3d212cd5738576af38a3"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/spawn_creeper_sac_02.ogg",
+      "base_sha256": "bf29f52c8eabc57e17148b4bbfa8d431c6986149b78647fa534e891598167fb5",
+      "sound_sha256": "0f8d4bb4c62c44e5558aabcd4b4cbbeaaa9095f47a75f2cde9ec49648e9b0f48"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/spawn_creeper_sac_03.ogg",
+      "base_sha256": "0ad91ce7dbea86c8102b67c46268e8d628680cdc92b532dc92d30c0dc5335463",
+      "sound_sha256": "b628fa997f5d38b87623e91140377bfe1febb318a5162d3f3ef8fa77caa70023"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/spawn_skeleton_blade_01.ogg",
+      "base_sha256": "413dfe9507c0f48daf49555d7450ab9ca0f0e3440fc39edfa2f06104924d08fa",
+      "sound_sha256": "87a1211dc902c656ccecc34a30bc318db1b772484fdfce56986b2ac6c55c2f34"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/spawn_skeleton_blade_02.ogg",
+      "base_sha256": "0da971725104c9f492c6f8a1fefb6c42568e9c83d3fe85f81b980a6de5e42e1a",
+      "sound_sha256": "9330dcb074f4f4973f58a7210178fc11b07d3958f549e3b77cc6b9245b54dc17"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/spawn_skeleton_blade_03.ogg",
+      "base_sha256": "989771ecc6b7476fd0d1f2d9837b4eb392781e0b0d58aeeaa799fc1eb718a0cb",
+      "sound_sha256": "e97ce06ce261e480264bf4ebd5177df3b5272dbb6b7b8542d34088c8160426bf"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/spawn_skeleton_bonecrack_01.ogg",
+      "base_sha256": "6c7097a013f4ea2fc87fe986843621f1190ecb72a3d0e8bfcaa1d0aec5117b2b",
+      "sound_sha256": "8ee51b5049be82fd871c83a7bbfd281bbf5e5d0b11e48400f429a2076ec48d05"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/spawn_skeleton_bonecrack_02.ogg",
+      "base_sha256": "654de688239167ee4f8ae8463e9ddea9ca019ddd3d045e822edbb489ee9ce218",
+      "sound_sha256": "29a4fc7fc90b65e63f3fd27f1bb517d4cf3616a74957adf0c23c648d24563ce5"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/spawn_skeleton_whip_01.ogg",
+      "base_sha256": "15f1cf6602246ba37a6ffc04d79a8c7b426a6d70c1b2c797565239d2d0151a29",
+      "sound_sha256": "6523859b194d7c2d260a523f273bcd234e25cdd836e5e6291e9c227cc748a2d4"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/spawn_skeleton_whip_02.ogg",
+      "base_sha256": "e0e6ee4d65ab5e46b8509c5b070f6e0b3d20cb0cb2b3e2d4fb168287393b7aba",
+      "sound_sha256": "9141f0c806d41298e2efff40a3af4eeb634009a64df25317163f1bc6962a6a8e"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/spawn_skeleton_whip_03.ogg",
+      "base_sha256": "1a4dc9d9802fae64e19f24c814c06c77d3c74d7ecd06c761eb1fddce78a726cf",
+      "sound_sha256": "0734fc2e3f47791d94e31ba34ab73c2f1ba2759501b0a520c2dc5175806fa932"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/zone_stinger_deep.ogg",
+      "base_sha256": "59ca8aa95de933f2b1b638afe00320edd0fc0f7158b052561c710b999714afd8",
+      "sound_sha256": "6ad6e0e0e58c17553b42857ab646b87403e4764fd1fd1b10d90672dac6b4c56a"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/zone_stinger_intensify.ogg",
+      "base_sha256": "c2cb7db652084ba92a07b37bfb51bb06a8ed76ab83ea54b24300427a439a8c19",
+      "sound_sha256": "3cbf3c1d4bf4801636a8f943bd03998aa150d2afd4dae8efb35679c9a3fb064a"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/hive/zone_stinger_release.ogg",
+      "base_sha256": "fbb544a55720c3f5f7832ff4210533f2d90e448774a1c2cd6b11471b302a27cd",
+      "sound_sha256": "28a7fa0561063fce414bf8166709d5f0004ccddc483f93692914e620630fa918"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/item/dart_hit.ogg",
+      "base_sha256": "1a28ac24cad31453ee13544d12023fc59b0de4dc73452f4c8068212a06bc523e",
+      "sound_sha256": "0c6ac89905c003071457e3a7bd2239ae8654512ad2196b32465f19e992caeae3"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/item/inoculator_fire.ogg",
+      "base_sha256": "042b258ca33eadee5c02b0d528e431a33679c28d2a1c1ffbeec561ecba439f96",
+      "sound_sha256": "a9cf5a809ee8b0cea2de8646807bb9f85ce6a89796498fce2cc64e5e8edc3e16"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/item/purification_vial_break_01.ogg",
+      "base_sha256": "fdb3d4bbfa7e9d0ef7b5b235049dc57eeceb687104d96a20a5d215ebf139d955",
+      "sound_sha256": "2181102434dfa179c577fabb607c16ceef02406d0200d7b5272f9dc4a2233740"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/item/purifier_ignite.ogg",
+      "base_sha256": "93f47f77f888bb28280c6e854d644fe447646a6cb2eed06b144312db2adae7d0",
+      "sound_sha256": "58ed468bc10f88cfbd23f3ce286c46f0b8ecb381f27b6dec485d7243236cac88"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/item/purifier_lamp_ignite_01.ogg",
+      "base_sha256": "ccb0a123d0fbc24b14d912f3dcb613fa94cbaf7cc52c574afbd2a1f363edcf17",
+      "sound_sha256": "1ba2545a4e917a35a865d2c04ff990b6eb12acb18a362bd7e177ec62bd564ada"
+    },
+    {
+      "path": "src/main/resources/assets/carnis/sounds/item/purifier_loop.ogg",
+      "base_sha256": "39bee2cf25b5d096386d1f8e921c5da7c5991224b6aa1137de821e5a3ff94243",
+      "sound_sha256": "9e3220960056b357e41d0ae8b05af62aadddeb26f4f28b40fadd80dfeb2861e1"
+    }
+  ]
+}

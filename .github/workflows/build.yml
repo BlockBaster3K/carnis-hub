@@ -1000,12 +1000,16 @@ jobs:
           echo "fe03485d83e5ad01803437dfab45286753509acea5ca46f2b364dd78615c8314  $BASE" | sha256sum -c -
           (cd 01-coder/staging/economy-overhaul/overlay && sha256sum -c ../overlay-sha256.txt)
           python3 01-coder/staging/economy-overhaul/tests/check_combined.py "$BASE"
-          mkdir "$RUNNER_TEMP/carnis-base" "$RUNNER_TEMP/carnis-staging"
+          mkdir "$RUNNER_TEMP/carnis-base"
           python3 -m zipfile -e "$BASE" "$RUNNER_TEMP/carnis-base"
-          cp -a "$RUNNER_TEMP/carnis-base/." "$RUNNER_TEMP/carnis-staging/"
-          cp -a 01-coder/staging/economy-overhaul/overlay/. "$RUNNER_TEMP/carnis-staging/"
-          sed -i 's/^mod_version=4\.11\.0$/mod_version=4.11.0-economy-test.12/' "$RUNNER_TEMP/carnis-staging/gradle.properties"
-          grep -qx 'mod_version=4.11.0-economy-test.12' "$RUNNER_TEMP/carnis-staging/gradle.properties"
+          python3 01-coder/staging/sound-overhaul/tests/test_assembly.py
+          python3 01-coder/staging/sound-overhaul/tests/verify_provenance.py --base "$RUNNER_TEMP/carnis-base"
+          python3 01-coder/staging/sound-overhaul/assemble.py --base "$RUNNER_TEMP/carnis-base" --out "$RUNNER_TEMP/carnis-staging"
+          python3 01-coder/staging/sound-overhaul/tests/verify_candidate.py --base "$RUNNER_TEMP/carnis-base" --candidate "$RUNNER_TEMP/carnis-staging"
+          python3 01-coder/staging/sound-overhaul/tests/sound_gate.py "$RUNNER_TEMP/carnis-staging" --quiet
+          python3 tools/sounds_coverage_check.py --pkg "$RUNNER_TEMP/carnis-staging"
+          sed -i 's/^mod_version=4\.11\.0$/mod_version=4.11.0-economy-sound-test.1/' "$RUNNER_TEMP/carnis-staging/gradle.properties"
+          grep -qx 'mod_version=4.11.0-economy-sound-test.1' "$RUNNER_TEMP/carnis-staging/gradle.properties"
       - name: Run isolated tests
         shell: bash
         env:
@@ -1035,39 +1039,47 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          JAR="$RUNNER_TEMP/carnis-staging/build/libs/carnis-4.11.0-economy-test.12.jar"
+          JAR="$RUNNER_TEMP/carnis-staging/build/libs/carnis-4.11.0-economy-sound-test.1.jar"
           test -s "$JAR"
-          unzip -p "$JAR" META-INF/mods.toml | grep -F '4.11.0-economy-test.12'
-          unzip -Z1 "$JAR" | grep -Fx 'com/carnis/mod/economy/EyeEconomy.class'
+          unzip -p "$JAR" META-INF/mods.toml | grep -F '4.11.0-economy-sound-test.1'
+          unzip -Z1 "$JAR" > "$RUNNER_TEMP/jar-entries.txt"
+          grep -Fx 'com/carnis/mod/economy/EyeEconomy.class' "$RUNNER_TEMP/jar-entries.txt"
           python3 01-coder/staging/economy-overhaul/tests/check_eye_reobf.py "$JAR"
-          unzip -Z1 "$JAR" | grep -Fx 'com/carnis/mod/event/AmalgamationHandler.class'
+          grep -Fx 'com/carnis/mod/event/AmalgamationHandler.class' "$RUNNER_TEMP/jar-entries.txt"
+          grep -Fx 'com/carnis/mod/network/packet/ClientboundHuntPulsePacket.class' "$RUNNER_TEMP/jar-entries.txt"
+          grep -Fx 'assets/carnis/sounds/hive/hunt_pulse_01.ogg' "$RUNNER_TEMP/jar-entries.txt"
+          grep -Fx 'assets/carnis/sounds/block/hive_block_break_04_wet.ogg' "$RUNNER_TEMP/jar-entries.txt"
+          if grep -Fx 'assets/carnis/sounds/entity/infected_blaze_ambient_01.ogg' "$RUNNER_TEMP/jar-entries.txt"; then
+            echo '::error::removed reserve sound unexpectedly included'; exit 1
+          fi
+          python3 01-coder/staging/sound-overhaul/tests/verify_jar.py --jar "$JAR" --candidate "$RUNNER_TEMP/carnis-staging"
           mkdir "$RUNNER_TEMP/economy-artifact"
           cp "$JAR" "$RUNNER_TEMP/economy-artifact/"
           (cd "$RUNNER_TEMP/economy-artifact" && sha256sum "$(basename "$JAR")" > SHA256SUMS.txt)
       - name: Upload test JAR
         uses: actions/upload-artifact@v4
         with:
-          name: carnis-economy-test
+          name: carnis-economy-sound-test
           path: ${{ runner.temp }}/economy-artifact/
           if-no-files-found: error
       - name: Publish requested experimental prerelease
-        if: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'release-economy-test.12:') }}
+        if: ${{ github.event_name == 'push' && startsWith(github.event.head_commit.message, 'release-economy-sound-test.1:') }}
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          TAG=v4.11.0-economy-test.12
+          TAG=v4.11.0-economy-sound-test.1
           if gh release view "$TAG" >/dev/null 2>&1 || git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
             echo "::error::Test release or tag already exists; refusing to overwrite it"
             exit 1
           fi
           cd "$RUNNER_TEMP/economy-artifact"
           sha256sum -c SHA256SUMS.txt
-          gh release create "$TAG" carnis-4.11.0-economy-test.12.jar SHA256SUMS.txt \
+          gh release create "$TAG" carnis-4.11.0-economy-sound-test.1.jar SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false \
-            --title "Carnis 4.11.0 — экономика, тест 12" \
-            --notes-file "$GITHUB_WORKSPACE/01-coder/staging/economy-overhaul/TEST-RELEASE.md"
+            --title "Carnis 4.11.0 — экономика и звук, тест 1" \
+            --notes-file "$GITHUB_WORKSPACE/01-coder/staging/sound-overhaul/TEST-RELEASE.md"
 
   publish-verified-economy-test3:
     if: ${{ github.event_name == 'push' && github.ref_name == 'arena/183bee1c-carnis-hub' && startsWith(github.event.head_commit.message, 'publish-economy-test3:') }}
