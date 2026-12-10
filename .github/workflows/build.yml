@@ -1007,6 +1007,9 @@ jobs:
           python3 01-coder/staging/sound-overhaul/assemble.py --base "$RUNNER_TEMP/carnis-base" --out "$RUNNER_TEMP/carnis-staging"
           python3 01-coder/staging/sound-overhaul/tests/verify_candidate.py --base "$RUNNER_TEMP/carnis-base" --candidate "$RUNNER_TEMP/carnis-staging"
           python3 01-coder/staging/sound-overhaul/tests/sound_gate.py "$RUNNER_TEMP/carnis-staging" --quiet
+          python3 01-coder/staging/sound-overhaul/tests/test_hunt_pulse.py --candidate "$RUNNER_TEMP/carnis-staging"
+          python3 01-coder/staging/sound-overhaul/assemble_bank.py --candidate "$RUNNER_TEMP/carnis-staging" --out "$RUNNER_TEMP/carnis-sound-bank"
+          python3 tools/sound_check.py "$RUNNER_TEMP/carnis-sound-bank"
           python3 tools/sounds_coverage_check.py --pkg "$RUNNER_TEMP/carnis-staging"
           sed -i 's/^mod_version=4\.11\.0$/mod_version=4.11.0-economy-sound-test.1/' "$RUNNER_TEMP/carnis-staging/gradle.properties"
           grep -qx 'mod_version=4.11.0-economy-sound-test.1' "$RUNNER_TEMP/carnis-staging/gradle.properties"

@@ -44,7 +44,12 @@ def main():
         assert 'CarnisSoundTypes.organic()' not in file.read_text(encoding='utf-8'), f'obsolete sound type: {file}'
     sounds=json.loads((candidate/'src/main/resources/assets/carnis/sounds.json').read_text())
     assert 'hive.hunt_pulse' in sounds
+    langs = [json.loads((candidate / f'src/generated/resources/assets/carnis/lang/{lang}.json').read_text()) for lang in ('en_us', 'ru_ru')]
+    assert set(langs[0]) == set(langs[1]), 'language key mismatch'
+    for name, event in sounds.items():
+        subtitle = event.get('subtitle')
+        assert subtitle and all(subtitle in lang for lang in langs), f'missing subtitle: {name}'
     messages=(source/'com/carnis/mod/network/ModMessages.java').read_text()
     assert 'PROTOCOL_VERSION = "4"' in messages and 'ClientboundHuntPulsePacket' in messages
-    print('candidate verification PASS: sound files, 11 semantic/Java merges, economy-only files, hunt protocol')
+    print('candidate verification PASS: sound files, 11 semantic/Java merges, subtitles, economy-only files, hunt protocol')
 if __name__=='__main__': main()
