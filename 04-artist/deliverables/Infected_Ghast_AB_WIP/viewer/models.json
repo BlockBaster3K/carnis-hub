@@ -1,0 +1,120 @@
+{
+  "models": [
+    {
+      "name": "infected_ghast_a",
+      "cubes": 39,
+      "bones": 31,
+      "atlas": [
+        256,
+        256
+      ],
+      "size": [
+        2.2,
+        2.4,
+        2.2
+      ],
+      "center": [
+        0,
+        20,
+        0
+      ],
+      "box_uv": false,
+      "glow": true,
+      "glow_color": "#00FFFF",
+      "glow_px": 2,
+      "glow_colors": [
+        "#00FFFF"
+      ],
+      "clips": [
+        {
+          "key": "animation.infected_ghast_a.idle",
+          "name": "idle",
+          "length": 10.471975511965978,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_ghast_a.float",
+          "name": "float",
+          "length": 10.471975511965978,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_ghast_a.grab",
+          "name": "grab",
+          "length": 1,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_ghast_a.hurt",
+          "name": "hurt",
+          "length": 0.5,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_ghast_a.death",
+          "name": "death",
+          "length": 0.75,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "name": "infected_ghast_b",
+      "cubes": 37,
+      "bones": 29,
+      "atlas": [
+        256,
+        256
+      ],
+      "size": [
+        2.2,
+        2.4,
+        2.2
+      ],
+      "center": [
+        0,
+        20,
+        0
+      ],
+      "box_uv": false,
+      "glow": true,
+      "glow_color": "#00FFFF",
+      "glow_px": 1,
+      "glow_colors": [
+        "#00FFFF"
+      ],
+      "clips": [
+        {
+          "key": "animation.infected_ghast_b.idle",
+          "name": "idle",
+          "length": 10.471975511965978,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_ghast_b.float",
+          "name": "float",
+          "length": 10.471975511965978,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_ghast_b.bomb",
+          "name": "bomb",
+          "length": 1,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_ghast_b.hurt",
+          "name": "hurt",
+          "length": 0.5,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_ghast_b.death",
+          "name": "death",
+          "length": 0.75,
+          "loop": false
+        }
+      ]
+    }
+  ]
+}
