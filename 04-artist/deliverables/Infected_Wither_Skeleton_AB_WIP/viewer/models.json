@@ -1,0 +1,120 @@
+{
+  "models": [
+    {
+      "name": "infected_wither_skeleton_a",
+      "cubes": 31,
+      "bones": 27,
+      "atlas": [
+        256,
+        256
+      ],
+      "size": [
+        1.4,
+        2.5,
+        1.2
+      ],
+      "center": [
+        0,
+        17,
+        0
+      ],
+      "box_uv": false,
+      "glow": true,
+      "glow_color": "#00FFFF",
+      "glow_px": 2,
+      "glow_colors": [
+        "#00FFFF"
+      ],
+      "clips": [
+        {
+          "key": "animation.infected_wither_skeleton_a.idle",
+          "name": "idle",
+          "length": 2,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_wither_skeleton_a.walk",
+          "name": "walk",
+          "length": 1,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_wither_skeleton_a.slash",
+          "name": "slash",
+          "length": 1,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_wither_skeleton_a.hurt",
+          "name": "hurt",
+          "length": 0.5,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_wither_skeleton_a.death",
+          "name": "death",
+          "length": 0.75,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "name": "infected_wither_skeleton_b",
+      "cubes": 31,
+      "bones": 27,
+      "atlas": [
+        256,
+        256
+      ],
+      "size": [
+        1.4,
+        2.5,
+        1.2
+      ],
+      "center": [
+        0,
+        17,
+        0
+      ],
+      "box_uv": false,
+      "glow": true,
+      "glow_color": "#00FFFF",
+      "glow_px": 2,
+      "glow_colors": [
+        "#00FFFF"
+      ],
+      "clips": [
+        {
+          "key": "animation.infected_wither_skeleton_b.idle",
+          "name": "idle",
+          "length": 2,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_wither_skeleton_b.walk",
+          "name": "walk",
+          "length": 1,
+          "loop": true
+        },
+        {
+          "key": "animation.infected_wither_skeleton_b.cast",
+          "name": "cast",
+          "length": 1,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_wither_skeleton_b.hurt",
+          "name": "hurt",
+          "length": 0.5,
+          "loop": false
+        },
+        {
+          "key": "animation.infected_wither_skeleton_b.death",
+          "name": "death",
+          "length": 0.75,
+          "loop": false
+        }
+      ]
+    }
+  ]
+}
