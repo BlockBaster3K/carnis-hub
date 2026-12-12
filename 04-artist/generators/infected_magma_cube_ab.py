@@ -65,11 +65,37 @@ def make(var):
   add('side_right_chip','side_right_socket',[4.4,2.8,1.7],[1,1,1],mat='bone',rot=[5,-7,-12])
 
  else:
-  # Распылитель несёт грудь мешков: дозревшие капсулы растут на отдельных пластинах.
-  add('sac_base','segment0',[-2.5,7.8,-.2],[5,2,4]);add('sac_main','sac_base',[-2,9,.1],[4,3,4],rot=[0,2,0],pivot=[0,9,2]);add('sac_cap','sac_main',[-1.5,11.3,.5],[3,2,3]);add('sac_node','sac_main',[-1,12.8,1],[2,1,2],mat='cyan')
-  add('sac_l','segment3',[-6,4,-2],[3,2,3],rot=[0,2,-7]);add('rib_l','sac_l',[-6.5,4.2,-1.5],[1,2,2],mat='bone',rot=[0,2,-8])
-  add('sac_r','segment5',[3,2,0],[3,2,3],rot=[0,-2,7]);add('rib_r','sac_r',[5.5,2.2,.5],[1,2,2],mat='bone',rot=[0,-2,8])
-  add('rear_node','segment6',[-1,1,3.5],[3,2,2],rot=[2,0,0]);add('rear_vent','rear_node',[-.5,1.5,5],[2,1,1],mat='bone',rot=[1,0,0])
+  # Смещённый вбок орган с мышечным ложем и неодинаковыми дольками.
+  add('sac_base','segment0',[-3,7.7,-.8],[5,2,5],rot=[0,-2,0])
+  add('sac_main','sac_base',[-2.8,8.9,-.4],[4,3,4],rot=[0,2,0],pivot=[-.8,9,1.6])
+  add('sac_cap','sac_main',[-2.4,11,-.1],[3,2,3],rot=[0,-3,5])
+  add('cap_lobe','sac_cap',[-2.3,12.35,.7],[2,1,2],rot=[0,3,-8])
+  add('sac_node','cap_lobe',[-1.9,12.9,1],[1,1,1],mat='cyan')
+  add('satellite_root','sac_base',[.1,8.5,1],[3,2,3],rot=[0,5,-3])
+  add('satellite_bulb','satellite_root',[.9,9.35,1.3],[2,2,2],rot=[0,-4,-8])
+  # Неровный костяной ободок на железе: основание утоплено в мясе, края надломлены.
+  add('vent_root','sac_main',[-3.2,9.3,-.45],[2,2,2],rot=[0,-3,3])
+  add('vent_rib','vent_root',[-3.5,9.7,-.25],[1,2,2],mat='bone',rot=[-4,5,9])
+  add('vent_rib_tip','vent_rib',[-3.6,11.1,.2],[1,1,1],mat='bone',rot=[5,3,13])
+  add('vent_chip','vent_root',[-2.7,10.6,-.75],[1,1,1],mat='bone',rot=[0,-6,-9])
+  add('satellite_ridge','satellite_bulb',[1.65,10,1.55],[1,1,2],mat='bone',rot=[4,4,-9])
+  add('satellite_chip','satellite_ridge',[2.05,10.55,2.1],[1,1,1],mat='bone',rot=[-5,2,-12])
+  # Слева удлинённый клапан с несколькими осколками.
+  add('sac_l','segment3',[-5.7,3.8,-2.4],[2,2,3],rot=[0,2,-7])
+  add('sac_l_lobe','sac_l',[-6.5,4,-2],[2,2,2],rot=[0,-4,-5])
+  add('rib_l','sac_l_lobe',[-6.95,4.2,-1.7],[1,2,1],mat='bone',rot=[0,4,-8])
+  add('rib_l_tip','rib_l',[-7.1,5.5,-1.6],[1,1,1],mat='bone',rot=[4,3,-15])
+  add('rib_l_chip','sac_l_lobe',[-6.35,4.1,-2.3],[1,1,1],mat='bone',rot=[2,5,8])
+  # Справа другая форма — округлая капсула с изогнутым костным кольцом.
+  add('sac_r','segment5',[3.4,1.8,.4],[2,2,3],rot=[0,-2,7])
+  add('sac_r_lobe','sac_r',[4.5,1.9,.9],[2,2,2],rot=[0,4,6])
+  add('rib_r','sac_r_lobe',[5.75,2.2,.9],[1,1,2],mat='bone',rot=[0,-4,-8])
+  add('rib_r_tip','rib_r',[6.1,2.5,1.5],[1,1,1],mat='bone',rot=[-5,-3,-14])
+  add('rib_r_chip','sac_r_lobe',[5,3.2,1.8],[1,1,1],mat='bone',rot=[4,3,-10])
+  add('rear_node','segment6',[-1.7,1,3.45],[3,2,2],rot=[2,0,0])
+  add('rear_vent','rear_node',[-1.2,1.4,4.8],[2,1,1],mat='bone',rot=[1,2,0])
+  add('rear_tip','rear_vent',[-.5,1.8,5.25],[1,1,1],mat='bone',rot=[4,-5,8])
+
  # Пересчёт положения по опоре: не изменяет локальные связи и фазы колец.
  world=gr.bone_world_matrices(bones,gecko=True);lowest=0
  for b in bones:
@@ -161,10 +187,10 @@ def make(var):
 manifest=[make('a'),make('b')];(P/'viewer/models.json').write_text(json.dumps({'models':manifest},indent=2)+'\n')
 for f in ('three.module.js','OrbitControls.js','entity.js'):shutil.copy2(R/'04-artist/viewer'/f,P/'viewer'/f)
 three=P/'viewer/three.module.js';three.write_text(three.read_text().replace('\t\t\t \tmaterial = getMaterial( data.material );','\t\t\t\tmaterial = getMaterial( data.material );'))
-h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ МАГМОВЫЙ КУБ — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Две вариации · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=magma-r2"').replace('В самих ассетах\n    угасание геометрическое (scale светящихся костей), поэтому по умолчанию выключено.','Только опция песочницы; в ассетах угасание не задано.').replace('    · <a href="./index.html">Нексус (старая витрина)</a>','')
+h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ МАГМОВЫЙ КУБ — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Две вариации · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=magma-r3"').replace('В самих ассетах\n    угасание геометрическое (scale светящихся костей), поэтому по умолчанию выключено.','Только опция песочницы; в ассетах угасание не задано.').replace('    · <a href="./index.html">Нексус (старая витрина)</a>','')
 (P/'viewer/index.html').write_text(h)
 js=P/'viewer/entity.js';s=js.read_text().replace('0xff5c39','0x00ffff').replace("'#ff5c39'","'#00ffff'").replace('new THREE.AmbientLight(0x9a8a90, 0.62)', 'new THREE.AmbientLight(0xc7bdc2, 1.05)').replace('new THREE.DirectionalLight(0x7a8aff, 0.42)', 'new THREE.DirectionalLight(0xd2c8cc, 0.85)')
 s=s.replace('o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length ? \'\' : \' (статика)\'}`;', 'o.textContent = (m.name.endsWith(\'_a\') ? \'A — Базальтовый дробитель\' : \'B — Лавовый распылитель\') + ` · ${m.cubes} кубов`;')
 s=s.replace('controls.maxPolarAngle = Math.PI * 0.55;', 'controls.maxPolarAngle = Math.PI * 0.98;').replace('сетка 20 fps','ключи 24/с').replace('габарит В×Ш×Г','примерный габарит В×Ш×Г').replace('const u0 = uv.getX(idx), v0 = uv.getY(idx);','const u0 = fi < 2 ? 1 - uv.getX(idx) : uv.getX(idx), v0 = uv.getY(idx);')
-s=s.replace('${name}.animation.json`','${name}.animation.json?v=magma-r2`').replace('${name}.geo.json`','${name}.geo.json?v=magma-r2`').replace('${name}.png`','${name}.png?v=magma-r2`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=magma-r2`').replace("fetch('./models.json')","fetch('./models.json?v=magma-r2')");js.write_text(s)
+s=s.replace('${name}.animation.json`','${name}.animation.json?v=magma-r3`').replace('${name}.geo.json`','${name}.geo.json?v=magma-r3`').replace('${name}.png`','${name}.png?v=magma-r3`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=magma-r3`').replace("fetch('./models.json')","fetch('./models.json?v=magma-r3')");js.write_text(s)
 (P/'index.html').write_text('<!doctype html><html lang="ru"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=viewer/"><title>Заражённый магмовый куб</title><a href="viewer/">Открыть песочницу</a></html>\n')
