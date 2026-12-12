@@ -34,12 +34,36 @@ def make(var):
  # Единственный скин-слой поверх верхнего сегмента, движется вместе с ним.
  b=next(b for b in bones if b['name']=='segment0');c=b['cubes'][0];dec={'origin':c['origin'][:],'size':c['size'][:],'inflate':.25};b['cubes'].append(dec);parts.append((dec,'decal',None,'segment0'))
  if var=='a':
-  # Неровный костяной таран держится на верхней пластине, не пересекает глаза.
-  add('armor_root','segment0',[-3,7.8,-2],[6,2,5],pivot=[0,8,0]);add('plate_center','armor_root',[-2,9.3,-2.15],[4,1,4],mat='bone')
-  add('plate_left','armor_root',[-4,8.8,-.85],[2,1,4],mat='bone',rot=[0,0,-10]);add('plate_right','armor_root',[2,8.8,-.85],[2,1,4],mat='bone',rot=[0,0,10])
-  add('horn_left','armor_root',[-3.8,9,-3],[1,3,2],mat='bone',rot=[-8,0,-15]);add('horn_right','armor_root',[2.8,9,-3],[1,3,2],mat='bone',rot=[-8,0,15])
-  add('ram_front','armor_root',[-2,8,-4.8],[4,2,1],mat='bone',rot=[8,0,0]);add('armor_node','armor_root',[-1,10,1],[2,1,2],mat='cyan')
-  add('side_left','segment4',[-5.4,3,-1.5],[2,1,3],mat='bone',rot=[0,1,2]);add('side_right','segment5',[3.5,2,0],[2,1,3],mat='bone',rot=[0,-1,-2])
+  # Плоть прорастает сквозь панцирь и обволакивает основания разросшихся костей.
+  add('armor_root','segment0',[-3.5,7.7,-2.5],[6,2,5],pivot=[0,8,0])
+  add('flesh_mound','armor_root',[-2.8,8.8,-1.7],[4,2,3],rot=[0,2,0])
+  add('flesh_lobe','armor_root',[.1,8.3,.5],[3,2,3],rot=[0,-4,0])
+  # Высокий сломанный рог: корень в мясном бугре, косой ствол и надколотый кончик.
+  add('horn_socket','armor_root',[-3,8.91,-1.8],[3,2,3],rot=[0,3,0])
+  add('horn_base','horn_socket',[-2.7,9.5,-1.4],[2,2,2],mat='bone',rot=[0,-4,9],pivot=[-1.8,9.6,-.5])
+  add('horn_stem','horn_base',[-3.15,10.8,-1.15],[1,2,1],mat='bone',rot=[-6,7,13],pivot=[-2.65,10.8,-.65])
+  add('horn_tip','horn_stem',[-3.5,12.25,-1],[1,1,1],mat='bone',rot=[0,0,17],pivot=[-3,12.3,-.5])
+  add('horn_chip','horn_base',[-1.3,10.7,-.55],[1,1,1],mat='bone',rot=[0,8,-12])
+  # Другая сторона — короткий, раздробленный скол, а не зеркальный рог.
+  add('plate_socket','armor_root',[.1,8.7,-1],[3,2,3],rot=[0,-3,0])
+  add('plate_root','plate_socket',[.45,9.4,-1.25],[2,1,2],mat='bone',rot=[0,4,-6])
+  add('plate_shard','plate_root',[1.4,9.9,-1.7],[1,2,1],mat='bone',rot=[8,-6,-17],pivot=[1.8,10,-1.2])
+  add('plate_chip','plate_root',[.2,10.15,-.15],[1,1,1],mat='bone',rot=[0,5,11])
+  # На переднем крае выдавленная наружу кость окружена мясным валиком.
+  add('front_socket','armor_root',[-2.7,7.9,-4],[4,2,2],rot=[0,2,0])
+  add('front_plate_a','front_socket',[-2.4,8.25,-4.5],[2,1,1],mat='bone',rot=[6,3,-4])
+  add('front_plate_b','front_socket',[-.6,8.05,-4.55],[2,1,1],mat='bone',rot=[-4,-3,7])
+  add('front_splinter','front_socket',[-1.8,8.9,-4.55],[1,1,1],mat='bone',rot=[8,4,-8])
+  add('back_node_base','armor_root',[-1.7,9.2,1],[2,1,2]);add('armor_node','back_node_base',[-1.4,9.8,1.4],[1,1,1],mat='cyan')
+  # Разные боковые наросты крепятся к своим пластинам и раскрываются вместе с ними.
+  add('side_left_socket','segment4',[-5,2.65,-1.8],[2,2,3],rot=[0,2,2])
+  add('side_left','side_left_socket',[-5.7,3,-1.45],[2,1,2],mat='bone',rot=[0,3,7])
+  add('side_left_tip','side_left',[-6.25,3.15,-1],[1,1,1],mat='bone',rot=[4,5,12])
+  add('side_left_chip','side_left_socket',[-4.9,3.85,-.4],[1,1,1],mat='bone',rot=[-6,4,8])
+  add('side_right_socket','segment5',[3.1,1.8,.3],[2,2,3],rot=[0,-3,-3])
+  add('side_right','side_right_socket',[4.1,2.15,.7],[2,1,2],mat='bone',rot=[0,-4,-7])
+  add('side_right_chip','side_right_socket',[4.4,2.8,1.7],[1,1,1],mat='bone',rot=[5,-7,-12])
+
  else:
   # Распылитель несёт грудь мешков: дозревшие капсулы растут на отдельных пластинах.
   add('sac_base','segment0',[-2.5,7.8,-.2],[5,2,4]);add('sac_main','sac_base',[-2,9,.1],[4,3,4],rot=[0,2,0],pivot=[0,9,2]);add('sac_cap','sac_main',[-1.5,11.3,.5],[3,2,3]);add('sac_node','sac_main',[-1,12.8,1],[2,1,2],mat='cyan')
@@ -137,10 +161,10 @@ def make(var):
 manifest=[make('a'),make('b')];(P/'viewer/models.json').write_text(json.dumps({'models':manifest},indent=2)+'\n')
 for f in ('three.module.js','OrbitControls.js','entity.js'):shutil.copy2(R/'04-artist/viewer'/f,P/'viewer'/f)
 three=P/'viewer/three.module.js';three.write_text(three.read_text().replace('\t\t\t \tmaterial = getMaterial( data.material );','\t\t\t\tmaterial = getMaterial( data.material );'))
-h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ МАГМОВЫЙ КУБ — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Две вариации · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=magma-r1"').replace('В самих ассетах\n    угасание геометрическое (scale светящихся костей), поэтому по умолчанию выключено.','Только опция песочницы; в ассетах угасание не задано.').replace('    · <a href="./index.html">Нексус (старая витрина)</a>','')
+h=(R/'04-artist/viewer/entity.html').read_text().replace('CARNIS 3D VIEWER','ЗАРАЖЁННЫЙ МАГМОВЫЙ КУБ — A / B').replace('Витрина существ Улья · геометрия Bedrock 1.12.0','Две вариации · анимированный просмотр').replace('#ff5c39','#00ffff').replace('src="./entity.js"','src="./entity.js?v=magma-r2"').replace('В самих ассетах\n    угасание геометрическое (scale светящихся костей), поэтому по умолчанию выключено.','Только опция песочницы; в ассетах угасание не задано.').replace('    · <a href="./index.html">Нексус (старая витрина)</a>','')
 (P/'viewer/index.html').write_text(h)
 js=P/'viewer/entity.js';s=js.read_text().replace('0xff5c39','0x00ffff').replace("'#ff5c39'","'#00ffff'").replace('new THREE.AmbientLight(0x9a8a90, 0.62)', 'new THREE.AmbientLight(0xc7bdc2, 1.05)').replace('new THREE.DirectionalLight(0x7a8aff, 0.42)', 'new THREE.DirectionalLight(0xd2c8cc, 0.85)')
 s=s.replace('o.textContent = `${m.name} · ${m.cubes} кубов${m.clips.length ? \'\' : \' (статика)\'}`;', 'o.textContent = (m.name.endsWith(\'_a\') ? \'A — Базальтовый дробитель\' : \'B — Лавовый распылитель\') + ` · ${m.cubes} кубов`;')
 s=s.replace('controls.maxPolarAngle = Math.PI * 0.55;', 'controls.maxPolarAngle = Math.PI * 0.98;').replace('сетка 20 fps','ключи 24/с').replace('габарит В×Ш×Г','примерный габарит В×Ш×Г').replace('const u0 = uv.getX(idx), v0 = uv.getY(idx);','const u0 = fi < 2 ? 1 - uv.getX(idx) : uv.getX(idx), v0 = uv.getY(idx);')
-s=s.replace('${name}.animation.json`','${name}.animation.json?v=magma-r1`').replace('${name}.geo.json`','${name}.geo.json?v=magma-r1`').replace('${name}.png`','${name}.png?v=magma-r1`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=magma-r1`').replace("fetch('./models.json')","fetch('./models.json?v=magma-r1')");js.write_text(s)
+s=s.replace('${name}.animation.json`','${name}.animation.json?v=magma-r2`').replace('${name}.geo.json`','${name}.geo.json?v=magma-r2`').replace('${name}.png`','${name}.png?v=magma-r2`').replace('${name}_glowmask.png`','${name}_glowmask.png?v=magma-r2`').replace("fetch('./models.json')","fetch('./models.json?v=magma-r2')");js.write_text(s)
 (P/'index.html').write_text('<!doctype html><html lang="ru"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=viewer/"><title>Заражённый магмовый куб</title><a href="viewer/">Открыть песочницу</a></html>\n')

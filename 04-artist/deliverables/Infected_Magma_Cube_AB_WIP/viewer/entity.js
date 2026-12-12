@@ -109,12 +109,12 @@ async function loadModel(name) {
   $('loading').textContent = 'ЗАГРУЗКА: ' + name.toUpperCase() + '…';
   disposeModel();
   meta = manifest.find((m) => m.name === name);
-  const geo = await (await fetch(`../models/${name}.geo.json?v=magma-r1`)).json();
+  const geo = await (await fetch(`../models/${name}.geo.json?v=magma-r2`)).json();
   const g = geo['minecraft:geometry'][0];
   const W = g.description.texture_width, H = g.description.texture_height;
 
-  const tex = pixelTex(`../textures/${name}.png?v=magma-r1`);
-  const glowTex = meta.glow ? pixelTex(`../textures/${name}_glowmask.png?v=magma-r1`) : null;
+  const tex = pixelTex(`../textures/${name}.png?v=magma-r2`);
+  const glowTex = meta.glow ? pixelTex(`../textures/${name}_glowmask.png?v=magma-r2`) : null;
   mat = new THREE.MeshStandardMaterial({
     map: tex, emissiveMap: glowTex, emissive: new THREE.Color(glowTex ? 0xffffff : 0x000000),
     emissiveIntensity: glowInt, roughness: 0.82, metalness: 0.0, alphaTest: 0.5,
@@ -122,7 +122,7 @@ async function loadModel(name) {
 
   clips = {};
   try {
-    const anim = await (await fetch(`../animations/${name}.animation.json?v=magma-r1`)).json();
+    const anim = await (await fetch(`../animations/${name}.animation.json?v=magma-r2`)).json();
     clips = anim.animations || {};
   } catch (e) { clips = {}; }
   clipKeys = Object.keys(clips);
@@ -371,7 +371,7 @@ function tick() {
 
 (async () => {
   try {
-    manifest = (await (await fetch('./models.json?v=magma-r1')).json()).models;
+    manifest = (await (await fetch('./models.json?v=magma-r2')).json()).models;
     const sel = $('model-select');
     for (const m of manifest) {
       const o = document.createElement('option');

@@ -2,8 +2,8 @@
   "models": [
     {
       "name": "infected_magma_cube_a",
-      "cubes": 20,
-      "bones": 21,
+      "cubes": 35,
+      "bones": 36,
       "atlas": [
         256,
         256
@@ -21,7 +21,7 @@
       "box_uv": false,
       "glow": true,
       "glow_color": "#00FFFF",
-      "glow_px": 2,
+      "glow_px": 1,
       "glow_colors": [
         "#00FFFF"
       ],

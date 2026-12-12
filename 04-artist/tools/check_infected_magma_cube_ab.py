@@ -15,7 +15,20 @@ for v in 'ab':
  for i in range(8):
   t=bn['segment'+str(i)];assert t['parent']=='root' and t['cubes'][0]['size']==[8,1,8]
  assert bn['core']['cubes'][0]['size']==[4,4,4]
- if v=='a':assert bn['armor_root']['parent']=='segment0' and bn['side_left']['parent']=='segment4'
+ if v=='a':
+  assert bn['armor_root']['parent']=='segment0' and bn['side_left_socket']['parent']=='segment4' and bn['side_left']['parent']=='side_left_socket'
+  # Все детали нароста реально пересекаются с родителем в 3D, а не просто привязаны к его кости.
+  world=gr.bone_world_matrices(bones,gecko=True)
+  def box(b):
+   c=b['cubes'][0];m=world[b['name']];center=np.array(c['origin'])+np.array(c['size'])/2
+   return (m@np.r_[center,1])[:3],m[:3,:3],np.array(c['size'])/2
+  def attached(b,parent):
+   c,a,h=box(b);d,r,k=box(parent)
+   axes=[a[:,i] for i in range(3)]+[r[:,i] for i in range(3)]+[np.cross(a[:,i],r[:,j]) for i in range(3) for j in range(3)]
+   return all(abs((d-c)@v)<=sum(h*abs(a.T@v))+sum(k*abs(r.T@v))+1e-7 for v in axes if np.linalg.norm(v)>1e-8)
+  for b in bones:
+   parent=bn.get(b.get('parent'))
+   if b.get('cubes') and parent and parent.get('cubes'):assert attached(b,parent),(b['name'],parent['name'])
  else:assert bn['sac_base']['parent']=='segment0' and bn['sac_r']['parent']=='segment5'
  tex=Image.open(P/'textures'/f'{name}.png').convert('RGBA');mask=Image.open(P/'previews'/f'{name}_base_infection_mask.png').getchannel('A');glow=Image.open(P/'textures'/f'{name}_glowmask.png').convert('RGBA');assert {p[:3] for p in glow.getdata() if p[3]}=={(0,255,255)}
  rect=[]
