@@ -42,20 +42,20 @@ public final class VeinMutationEngine {
     private enum Anchor { FOUND, MISSING, UNKNOWN }
 
     public static void tickVein(ServerLevel level, BlockPos pos, BlockState state, RandomSource random) {
-        tickVein(level, pos, state, random, false);
+        tickVein(level, pos, state, random, false, null);
     }
 
     /** Extra heart-driven opportunities; only committed same-hive sources are eligible.
      * All actual mutations still go through the ordinary durable paid paths. */
-    public static void boostPaidSource(ServerLevel level, BlockPos pos, java.util.UUID hive) {
-        if (hive == null || !loaded(level, pos) || shocked(level, pos)
+    public static void boostPaidSource(ServerLevel level, BlockPos pos, java.util.UUID hive, BlockPos heartPos) {
+        if (hive == null || heartPos == null || !loaded(level, pos) || shocked(level, pos)
                 || !hive.equals(com.carnis.mod.economy.VeinGrowthEconomy.owner(level, pos))) return;
         BlockState state = level.getBlockState(pos);
-        if (state.is(ModBlocks.FLESH_VEINS.get())) tickVein(level, pos, state, level.random, true);
-        else if (state.is(ModBlocks.LIVING_FLESH.get()) || state.is(ModBlocks.VEINED_SOIL.get())) tickFlesh(level, pos, level.random);
+        if (state.is(ModBlocks.FLESH_VEINS.get())) tickVein(level, pos, state, level.random, true, heartPos);
+        else if (state.is(ModBlocks.LIVING_FLESH.get()) || state.is(ModBlocks.VEINED_SOIL.get())) tickFlesh(level, pos, level.random, heartPos);
     }
 
-    private static void tickVein(ServerLevel level, BlockPos pos, BlockState state, RandomSource random, boolean boosted) {
+    private static void tickVein(ServerLevel level, BlockPos pos, BlockState state, RandomSource random, boolean boosted, BlockPos priorityCenter) {
         VeinTierEngine.drainCuts(level, pos);
         state = level.getBlockState(pos);
         if (!state.is(ModBlocks.FLESH_VEINS.get())) return;
@@ -78,7 +78,7 @@ public final class VeinMutationEngine {
                         BlockPos host = pos.relative(direction);
                         if (loaded(level, host)) observePaidHost(level, host, boosted);
                     }
-                    if (com.carnis.mod.economy.VeinGrowthEconomy.owner(level, pos) != null) spread(level, pos, random);
+                    if (com.carnis.mod.economy.VeinGrowthEconomy.owner(level, pos) != null) spread(level, pos, random, priorityCenter);
                 }
             }
             return;
@@ -92,7 +92,7 @@ public final class VeinMutationEngine {
                 if (loaded(level, host)) observeHost(level, host);
             }
         }
-        spread(level, pos, random);
+        spread(level, pos, random, null);
     }
 
     /** Paid growth requires a physically confirmed heart of the same hive nearby. */
@@ -123,8 +123,12 @@ public final class VeinMutationEngine {
 
     /** Seeds veins from living flesh or veined soil under the same hive gates. */
     public static void tickFlesh(ServerLevel level, BlockPos pos, RandomSource random) {
+        tickFlesh(level, pos, random, null);
+    }
+
+    private static void tickFlesh(ServerLevel level, BlockPos pos, RandomSource random, BlockPos priorityCenter) {
         // Natural foci remain dormant until their own heart matures.
-        if (!shocked(level, pos) && activeSource(level, pos)) spread(level, pos, random);
+        if (!shocked(level, pos) && activeSource(level, pos)) spread(level, pos, random, priorityCenter);
     }
 
     /** All adjacent cells must be loaded; record every visible face, regardless of owner. */
@@ -238,7 +242,7 @@ public final class VeinMutationEngine {
         return paidCoverage(level, pos) == 0 && hive.equals(com.carnis.mod.economy.TissueBufferEconomy.owner(level, pos));
     }
 
-    private static void spread(ServerLevel level, BlockPos source, RandomSource random) {
+    private static void spread(ServerLevel level, BlockPos source, RandomSource random, BlockPos priorityCenter) {
         // Ownership comes from a committed physical source, never from nearby hearts.
         BlockState sourceState = level.getBlockState(source);
         boolean sourceIsVein = sourceState.is(ModBlocks.FLESH_VEINS.get());
@@ -276,6 +280,14 @@ public final class VeinMutationEngine {
                     if (eligibleVeinSupport(level, hostPos, host, sourceHive) && !isFullyEnclosed(level, hostPos)) surface.add(hostPos);
                 }
             }
+        }
+        // Heart boosts prefer nearer candidates within each existing category.
+        // Stable sorting preserves the randomized order at equal distances. The
+        // normal random-tick path passes null and retains its original behavior.
+        if (paid && priorityCenter != null) {
+            var nearest = java.util.Comparator.comparingDouble((BlockPos p) -> p.distSqr(priorityCenter));
+            surface.sort(nearest);
+            buried.sort(nearest);
         }
         boolean preferSurface = random.nextFloat() < SURFACE_CHANCE;
         java.util.List<BlockPos> preferred = preferSurface ? surface : buried;

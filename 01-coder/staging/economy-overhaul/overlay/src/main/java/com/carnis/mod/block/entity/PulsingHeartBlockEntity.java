@@ -321,7 +321,7 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
             if (data.isWriteFailed() || com.carnis.mod.economy.HiveHeartExperiment.checked(level, this) != data) break;
             if (!com.carnis.mod.economy.GrowthBoostPolicy.canAttempt(data.available(hive), data.reserve(hive))) continue;
             attempted++;
-            com.carnis.mod.world.infection.VeinMutationEngine.boostPaidSource(level, p, hive);
+            com.carnis.mod.world.infection.VeinMutationEngine.boostPaidSource(level, p, hive, worldPosition);
         }
         growthBoostCursor = com.carnis.mod.economy.GrowthBoostPolicy.nextScheduledCursor(growthBoostCursor, processed, size);
         if (level.getGameTime() - lastGrowthBoostLog >= 400) {
