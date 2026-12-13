@@ -1,0 +1,864 @@
+[08:26:19] [main/INFO]: ModLauncher running: args [--username, DeathShooter, --version, 1.20.1-forge-47.4.28, --gameDir, C:\Users\Пользователь\AppData\Roaming\.minecraft, --assetsDir, C:\Users\Пользователь\AppData\Roaming\.minecraft\assets, --assetIndex, 5, --uuid, 0b2fd05842444a92aa7a31b3aa78a614, --accessToken, ????????, --clientId, null, --xuid, null, --userType, mojang, --versionType, release, --width, 925, --height, 530, --launchTarget, forgeclient, --fml.forgeVersion, 47.4.28, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412]
+[08:26:19] [main/INFO]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.15 by Microsoft; OS Windows 10 arch amd64 version 10.0
+[08:26:20] [main/INFO]: Loading ImmediateWindowProvider fmlearlywindow
+[08:26:20] [main/INFO]: Trying GL version 4.6
+[08:26:20] [main/INFO]: Requested GL version 4.6 got version 4.6
+[08:26:20] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/C:/Users/Пользователь/AppData/Roaming/.minecraft/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%23100!/ Service=ModLauncher Env=CLIENT
+[08:26:20] [pool-2-thread-1/INFO]: GL info: NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2 GL version 4.6.0 NVIDIA 617.42, NVIDIA Corporation
+[08:26:20] [main/INFO]: Found mod file carnis-4.11.0-economy-sound-test.1.jar of type MOD with provider {mods folder locator at C:\Users\Пользователь\AppData\Roaming\.minecraft\mods}
+[08:26:20] [main/INFO]: Found mod file curios-forge-5.14.1+1.20.1.jar of type MOD with provider {mods folder locator at C:\Users\Пользователь\AppData\Roaming\.minecraft\mods}
+[08:26:20] [main/INFO]: Found mod file geckolib-forge-1.20.1-4.8.4.jar of type MOD with provider {mods folder locator at C:\Users\Пользователь\AppData\Roaming\.minecraft\mods}
+[08:26:20] [main/INFO]: Found mod file jei-1.20.1-forge-15.20.0.107.jar of type MOD with provider {mods folder locator at C:\Users\Пользователь\AppData\Roaming\.minecraft\mods}
+[08:26:20] [main/INFO]: Found mod file living-seam-2.2.5-forge-1.20.1.jar of type MOD with provider {mods folder locator at C:\Users\Пользователь\AppData\Roaming\.minecraft\mods}
+[08:26:20] [main/INFO]: Found mod file SmartBrainLib-forge-1.20.1-1.15.jar of type MOD with provider {mods folder locator at C:\Users\Пользователь\AppData\Roaming\.minecraft\mods}
+[08:26:20] [main/WARN]: Mod file C:\Users\Пользователь\AppData\Roaming\.minecraft\libraries\net\minecraftforge\fmlcore\1.20.1-47.4.28\fmlcore-1.20.1-47.4.28.jar is missing mods.toml file
+[08:26:20] [main/WARN]: Mod file C:\Users\Пользователь\AppData\Roaming\.minecraft\libraries\net\minecraftforge\javafmllanguage\1.20.1-47.4.28\javafmllanguage-1.20.1-47.4.28.jar is missing mods.toml file
+[08:26:20] [main/WARN]: Mod file C:\Users\Пользователь\AppData\Roaming\.minecraft\libraries\net\minecraftforge\lowcodelanguage\1.20.1-47.4.28\lowcodelanguage-1.20.1-47.4.28.jar is missing mods.toml file
+[08:26:20] [main/WARN]: Mod file C:\Users\Пользователь\AppData\Roaming\.minecraft\libraries\net\minecraftforge\mclanguage\1.20.1-47.4.28\mclanguage-1.20.1-47.4.28.jar is missing mods.toml file
+[08:26:20] [main/INFO]: Found mod file fmlcore-1.20.1-47.4.28.jar of type LIBRARY with provider net.minecraftforge.fml.loading.moddiscovery.MinecraftLocator@4a29f290
+[08:26:20] [main/INFO]: Found mod file javafmllanguage-1.20.1-47.4.28.jar of type LANGPROVIDER with provider net.minecraftforge.fml.loading.moddiscovery.MinecraftLocator@4a29f290
+[08:26:20] [main/INFO]: Found mod file lowcodelanguage-1.20.1-47.4.28.jar of type LANGPROVIDER with provider net.minecraftforge.fml.loading.moddiscovery.MinecraftLocator@4a29f290
+[08:26:20] [main/INFO]: Found mod file mclanguage-1.20.1-47.4.28.jar of type LANGPROVIDER with provider net.minecraftforge.fml.loading.moddiscovery.MinecraftLocator@4a29f290
+[08:26:20] [main/INFO]: Found mod file client-1.20.1-20230612.114412-srg.jar of type MOD with provider net.minecraftforge.fml.loading.moddiscovery.MinecraftLocator@4a29f290
+[08:26:20] [main/INFO]: Found mod file forge-1.20.1-47.4.28-universal.jar of type MOD with provider net.minecraftforge.fml.loading.moddiscovery.MinecraftLocator@4a29f290
+[08:26:20] [main/INFO]: Found 1 dependencies adding them to mods collection
+[08:26:20] [main/INFO]: Found mod file mclib-20.jar of type GAMELIBRARY with provider net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator@3c6aa04a
+[08:26:21] [main/INFO]: Compatibility level set to JAVA_17
+[08:26:21] [main/INFO]: Launching target 'forgeclient' with arguments [--version, 1.20.1-forge-47.4.28, --gameDir, C:\Users\Пользователь\AppData\Roaming\.minecraft, --assetsDir, C:\Users\Пользователь\AppData\Roaming\.minecraft\assets, --uuid, 0b2fd05842444a92aa7a31b3aa78a614, --username, DeathShooter, --assetIndex, 5, --accessToken, ????????, --clientId, null, --xuid, null, --userType, mojang, --versionType, release, --width, 925, --height, 530]
+[08:26:25] [Datafixer Bootstrap/INFO]: 188 Datafixer optimizations took 74 milliseconds
+[08:26:26] [Render thread/WARN]: Assets URL 'union:/C:/Users/Пользователь/AppData/Roaming/.minecraft/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar%23168!/assets/.mcassetsroot' uses unexpected schema
+[08:26:26] [Render thread/WARN]: Assets URL 'union:/C:/Users/Пользователь/AppData/Roaming/.minecraft/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar%23168!/data/.mcassetsroot' uses unexpected schema
+[08:26:26] [Render thread/INFO]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[08:26:26] [Render thread/ERROR]: Failed to verify authentication
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:56) ~[authlib-4.0.43.1.jar%23111!/:?]
+	at com.mojang.authlib.yggdrasil.YggdrasilUserApiService.fetchProperties(YggdrasilUserApiService.java:147) ~[authlib-4.0.43.1.jar%23111!/:?]
+	at com.mojang.authlib.yggdrasil.YggdrasilUserApiService.<init>(YggdrasilUserApiService.java:63) ~[authlib-4.0.43.1.jar%23111!/:?]
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.createUserApiService(YggdrasilAuthenticationService.java:124) ~[authlib-4.0.43.1.jar%23111!/:?]
+	at net.minecraft.client.Minecraft.m_193585_(Minecraft.java:649) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.Minecraft.<init>(Minecraft.java:413) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:182) ~[1.20.1-forge-47.4.28.jar:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.28.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.28.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.28.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?]
+Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+	at com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:85) ~[authlib-4.0.43.1.jar%23111!/:?]
+	at com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:48) ~[authlib-4.0.43.1.jar%23111!/:?]
+	at com.mojang.authlib.yggdrasil.YggdrasilUserApiService.fetchProperties(YggdrasilUserApiService.java:122) ~[authlib-4.0.43.1.jar%23111!/:?]
+	... 20 more
+[08:26:26] [Render thread/INFO]: Setting user: DeathShooter
+[08:26:26] [Render thread/INFO]: Backend library: LWJGL version 3.3.1 build 7
+[08:26:27] [modloading-worker-0/INFO]: Forge mod loading, version 47.4.28, for MC 1.20.1 with MCP 20230612.114412
+[08:26:27] [modloading-worker-0/INFO]: MinecraftForge v47.4.28 Initialized
+[08:26:27] [modloading-worker-0/INFO]: Sending ConfigManager...
+[08:26:27] [modloading-worker-0/INFO]: Sending ConfigManager took 2.020 ms
+[08:26:27] [Render thread/INFO]: Reloading ResourceManager: vanilla, mod_resources
+[08:26:28] [modloading-worker-0/WARN]: Configuration file C:\Users\Пользователь\AppData\Roaming\.minecraft\config\curios-client.toml is not correct. Correcting
+[08:26:28] [modloading-worker-0/WARN]: Incorrect key client was corrected from null to its default, SimpleCommentedConfig:{}. 
+[08:26:28] [modloading-worker-0/WARN]: Incorrect key client.renderCurios was corrected from null to its default, true. 
+[08:26:28] [modloading-worker-0/WARN]: Incorrect key client.enableButton was corrected from null to its default, true. 
+[08:26:28] [modloading-worker-0/WARN]: Incorrect key client.buttonXOffset was corrected from null to its default, 0. 
+[08:26:28] [modloading-worker-0/WARN]: Incorrect key client.buttonYOffset was corrected from null to its default, 0. 
+[08:26:28] [modloading-worker-0/WARN]: Incorrect key client.creativeButtonXOffset was corrected from null to its default, 0. 
+[08:26:28] [modloading-worker-0/WARN]: Incorrect key client.creativeButtonYOffset was corrected from null to its default, 0. 
+[08:26:28] [modloading-worker-0/WARN]: Incorrect key client.buttonCorner was corrected from null to its default, TOP_LEFT. 
+[08:26:28] [modloading-worker-0/WARN]: Configuration file C:\Users\Пользователь\AppData\Roaming\.minecraft\config\curios-common.toml is not correct. Correcting
+[08:26:28] [modloading-worker-0/WARN]: Incorrect key slots was corrected from null to its default, []. 
+[08:26:28] [Worker-Main-28/INFO]: Initializing carnis common systems
+[08:26:28] [Worker-Main-26/INFO]: Found unifont_all_no_pua-15.0.06.hex, loading
+[08:26:28] [Forge Version Check/INFO]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[08:26:29] [Forge Version Check/INFO]: [forge] Found status: UP_TO_DATE Current: 47.4.28 Target: null
+[08:26:30] [Render thread/WARN]: Missing sound for event: minecraft:item.goat_horn.play
+[08:26:30] [Render thread/WARN]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[08:26:30] [Render thread/INFO]: OpenAL initialized on device OpenAL Soft on Наушники (Ardor Gaming Stream)
+[08:26:30] [Render thread/INFO]: Sound engine started
+[08:26:30] [Render thread/INFO]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[08:26:30] [Render thread/INFO]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[08:26:30] [Render thread/INFO]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[08:26:30] [Render thread/INFO]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[08:26:30] [Render thread/INFO]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[08:26:30] [Render thread/INFO]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[08:26:30] [Render thread/INFO]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[08:26:30] [Render thread/INFO]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[08:26:30] [Render thread/INFO]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[08:26:30] [Render thread/WARN]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[08:26:30] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[08:26:30] [Render thread/INFO]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[08:26:30] [Render thread/INFO]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[08:26:30] [Render thread/INFO]: Created: 256x256x0 jei:textures/atlas/gui.png-atlas
+[08:26:30] [Realms Notification Availability checker #1/INFO]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: null
+[08:26:34] [Netty Client IO #0/ERROR]: Channels [living_seam_scene_preview:gameplay,curios:main,carnis:messages] rejected vanilla connections
+[08:26:35] [Netty Client IO #1/ERROR]: Channels [living_seam_scene_preview:gameplay,curios:main,carnis:messages] rejected vanilla connections
+[08:26:47] [Netty Client IO #6/ERROR]: Channels [living_seam_scene_preview:gameplay,curios:main,carnis:messages] rejected vanilla connections
+[08:26:55] [Render thread/INFO]: Connecting to 26.176.121.57, 53772
+[08:26:59] [Render thread/INFO]: Injecting existing registry data into this CLIENT instance
+[08:26:59] [Netty Client IO #10/INFO]: Connected to a modded server.
+[08:26:59] [Render thread/INFO]: JEI StartEventObserver received class net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingIn
+[08:26:59] [Render thread/INFO]: JEI StartEventObserver transitioning state from DISABLED to ENABLED
+[08:27:00] [Render thread/INFO]: JEI StartEventObserver received class net.minecraftforge.client.event.RecipesUpdatedEvent
+[08:27:00] [Render thread/INFO]: JEI StartEventObserver received class net.minecraftforge.event.TagsUpdatedEvent
+[08:27:00] [Render thread/INFO]: JEI StartEventObserver transitioning state from ENABLED to JEI_STARTED
+[08:27:00] [Render thread/INFO]: Starting JEI...
+[08:27:00] [Render thread/INFO]: Registering item subtypes...
+[08:27:00] [Render thread/INFO]: Registering item subtypes took 2.441 ms
+[08:27:00] [Render thread/INFO]: Registering fluid subtypes...
+[08:27:00] [Render thread/INFO]: Registering fluid subtypes took 575.8 ?s
+[08:27:00] [Render thread/INFO]: Registering ingredients...
+[08:27:00] [Render thread/WARN]: Item Group has no display items and no search tab display items. Items from this group will be missing from the JEI ingredient list. Инструменты оператора
+[08:27:00] [Render thread/INFO]: Registering ingredients: jei:minecraft took 60.53 milliseconds
+[08:27:00] [Render thread/INFO]: Registering ingredients took 61.01 ms
+[08:27:00] [Render thread/INFO]: Registering extra ingredients...
+[08:27:00] [Render thread/INFO]: Registering extra ingredients took 216.3 ?s
+[08:27:00] [Render thread/INFO]: Registering search ingredient aliases...
+[08:27:00] [Render thread/INFO]: Registering search ingredient aliases took 278.3 ?s
+[08:27:00] [Render thread/INFO]: Registering categories...
+[08:27:00] [Render thread/INFO]: Registering categories took 7.718 ms
+[08:27:00] [Render thread/INFO]: Registering vanilla category extensions...
+[08:27:00] [Render thread/INFO]: Registering vanilla category extensions took 1.603 ms
+[08:27:00] [Render thread/INFO]: Registering recipe catalysts...
+[08:27:00] [Render thread/INFO]: Registering recipe catalysts took 338.7 ?s
+[08:27:00] [Render thread/INFO]: Building recipe registry...
+[08:27:00] [Render thread/INFO]: Building recipe registry took 10.56 ms
+[08:27:00] [Render thread/INFO]: Registering advanced plugins...
+[08:27:00] [Render thread/INFO]: Registering advanced plugins took 176.6 ?s
+[08:27:00] [Render thread/INFO]: Registering recipes...
+[08:27:00] [Render thread/INFO]: Registering recipes: jei:minecraft took 143.8 milliseconds
+[08:27:00] [Render thread/INFO]: Registering recipes took 144.4 ms
+[08:27:00] [Render thread/INFO]: Registering recipes transfer handlers...
+[08:27:00] [Render thread/INFO]: Registering recipes transfer handlers took 4.075 ms
+[08:27:00] [Render thread/INFO]: Building runtime...
+[08:27:00] [Render thread/INFO]: Registering gui handlers...
+[08:27:00] [Render thread/INFO]: Registering gui handlers took 15.61 ms
+[08:27:00] [Render thread/INFO]: Registering Runtime...
+[08:27:00] [Render thread/INFO]: Starting JEI GUI
+[08:27:00] [Render thread/INFO]: Building ingredient list...
+[08:27:00] [Render thread/INFO]: Building ingredient list took 24.21 ms
+[08:27:00] [Render thread/INFO]: Building ingredient filter...
+[08:27:00] [Render thread/INFO]: Adding 1661 ingredients
+[08:27:00] [Render thread/INFO]: Added 1661 ingredients
+[08:27:00] [Render thread/INFO]: Building ingredient filter took 195.8 ms
+[08:27:00] [Render thread/INFO]: Registering Runtime: jei:forge_gui took 333.9 milliseconds
+[08:27:00] [Render thread/INFO]: Registering Runtime took 334.6 ms
+[08:27:00] [Render thread/INFO]: Building runtime took 360.8 ms
+[08:27:00] [Render thread/INFO]: Sending Runtime...
+[08:27:00] [Render thread/INFO]: Sending Runtime took 216.5 ?s
+[08:27:00] [Render thread/INFO]: Starting JEI took 634.4 ms
+[08:27:13] [Render thread/INFO]: Loaded 2 advancements
+[08:27:21] [Render thread/INFO]: Loaded 5 advancements
+[08:27:27] [Render thread/INFO]: Loaded 16 advancements
+[08:27:30] [Render thread/INFO]: Loaded 23 advancements
+[08:27:46] [Render thread/INFO]: Loaded 51 advancements
+[08:27:47] [Render thread/INFO]: Loaded 54 advancements
+[08:28:03] [Render thread/INFO]: [System] [CHAT] DeathShooter получил достижение «[Каменный век]»
+[08:28:03] [Render thread/INFO]: Loaded 72 advancements
+[08:28:16] [Render thread/INFO]: [System] [CHAT] BlockBaster3K получил достижение «[Каменный век]»
+[08:28:18] [Render thread/INFO]: [System] [CHAT] DeathShooter получил достижение «[Охотник на монстров]»
+[08:28:18] [Render thread/INFO]: Loaded 75 advancements
+[08:28:46] [Render thread/INFO]: Loaded 84 advancements
+[08:29:01] [Render thread/INFO]: Loaded 84 advancements
+[08:29:04] [Render thread/INFO]: Loaded 84 advancements
+[08:29:04] [Render thread/INFO]: [System] [CHAT] BlockBaster3K получил достижение «[Обновка!]»
+[08:29:19] [Render thread/INFO]: Loaded 84 advancements
+[08:29:23] [Render thread/INFO]: [System] [CHAT] DeathShooter получил достижение «[Обновка!]»
+[08:29:23] [Render thread/INFO]: Loaded 88 advancements
+[08:30:07] [Render thread/INFO]: Loaded 105 advancements
+[08:30:35] [Render thread/WARN]: Optional glowmask has no glowing pixels, skipping glow pass: carnis:textures/item/sinew_shield_geo_glowmask.png
+[08:30:35] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[08:30:35] [Render thread/WARN]: Optional glowmask has no glowing pixels, skipping glow pass: carnis:textures/item/bone_scythe_geo_glowmask.png
+[08:30:35] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[08:30:35] [Render thread/WARN]: Optional glowmask has no glowing pixels, skipping glow pass: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[08:30:35] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[08:31:01] [Render thread/INFO]: Loaded 105 advancements
+[08:32:01] [Render thread/INFO]: Loaded 105 advancements
+[08:32:08] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[08:32:08] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[08:32:08] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[08:33:09] [Render thread/INFO]: Loaded 107 advancements
+[08:33:27] [Render thread/INFO]: Loaded 113 advancements
+[08:33:27] [Render thread/INFO]: Loaded 117 advancements
+[08:33:37] [Render thread/INFO]: Loaded 117 advancements
+[08:34:11] [Render thread/INFO]: Loaded 124 advancements
+[08:34:15] [Render thread/INFO]: Loaded 127 advancements
+[08:34:57] [Render thread/INFO]: [Not Secure] [CHAT] <DeathShooter> 554 65 -509
+[08:35:22] [Render thread/INFO]: [System] [CHAT] Точка возрождения установлена
+[08:35:22] [Render thread/INFO]: [System] [CHAT] DeathShooter получил достижение «[Спи, моя радость, усни]»
+[08:35:22] [Render thread/INFO]: Loaded 127 advancements
+[08:37:36] [Render thread/INFO]: [System] [CHAT] BlockBaster3K получил достижение «[Спи, моя радость, усни]»
+[08:38:12] [Render thread/INFO]: Loaded 129 advancements
+[08:38:49] [Render thread/INFO]: Loaded 138 advancements
+[08:40:00] [Render thread/INFO]: Loaded 138 advancements
+[08:40:23] [Render thread/INFO]: Loaded 139 advancements
+[08:40:45] [Render thread/INFO]: Loaded 142 advancements
+[08:41:43] [Render thread/INFO]: Loaded 143 advancements
+[08:42:03] [Render thread/INFO]: [System] [CHAT] DeathShooter получил достижение «[Куй железо...]»
+[08:42:03] [Render thread/INFO]: Loaded 170 advancements
+[08:42:14] [Render thread/INFO]: [System] [CHAT] DeathShooter получил достижение «[И кирка без дела ржавеет]»
+[08:42:14] [Render thread/INFO]: Loaded 174 advancements
+[08:44:03] [Render thread/INFO]: Loaded 174 advancements
+[08:44:59] [Render thread/INFO]: Loaded 174 advancements
+[08:45:00] [Render thread/INFO]: Loaded 180 advancements
+[08:45:06] [Render thread/INFO]: Loaded 181 advancements
+[08:50:09] [Render thread/INFO]: [System] [CHAT] DeathShooter получил достижение «[Не дождётесь!]»
+[08:50:09] [Render thread/INFO]: Loaded 181 advancements
+[08:52:42] [Render thread/INFO]: Loaded 202 advancements
+[08:52:56] [Render thread/INFO]: [System] [CHAT] DeathShooter получил достижение «[Алмазы!]»
+[08:52:56] [Render thread/INFO]: Loaded 213 advancements
+[08:53:29] [Render thread/INFO]: Loaded 216 advancements
+[08:55:49] [Render thread/INFO]: Loaded 216 advancements
+[08:55:49] [Render thread/INFO]: Loaded 217 advancements
+[08:55:49] [Render thread/INFO]: Loaded 218 advancements
+[08:56:17] [Render thread/INFO]: [Not Secure] [CHAT] <DeathShooter> 409 -11 -434
+[08:57:40] [Render thread/INFO]: [System] [CHAT] BlockBaster3K получил достижение «[Охотник на монстров]»
+[08:59:17] [Render thread/INFO]: [System] [CHAT] DeathShooter получил достижение «[Дресс-код]»
+[08:59:17] [Render thread/INFO]: Loaded 218 advancements
+[08:59:51] [Render thread/INFO]: [System] [CHAT] BlockBaster3K получил достижение «[Куй железо...]»
+[09:01:20] [Render thread/INFO]: [System] [CHAT] BlockBaster3K получил достижение «[Дресс-код]»
+[09:01:39] [Render thread/INFO]: [System] [CHAT] BlockBaster3K был убит DeathShooter
+[09:01:41] [Render thread/INFO]: Loaded 235 advancements
+[09:01:41] [Render thread/INFO]: Loaded 241 advancements
+[09:04:04] [Render thread/WARN]: Unable to play empty soundEvent: minecraft:entity.salmon.ambient
+[09:05:05] [Render thread/INFO]: Loaded 243 advancements
+[09:05:34] [Render thread/INFO]: JEI StartEventObserver received class net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingOut
+[09:05:34] [Render thread/INFO]: JEI StartEventObserver transitioning state from JEI_STARTED to DISABLED
+[09:05:34] [Render thread/INFO]: Stopping JEI
+[09:05:34] [Render thread/INFO]: Sending Runtime Unavailable...
+[09:05:34] [Render thread/INFO]: Stopping JEI GUI
+[09:05:34] [Render thread/INFO]: Sending Runtime Unavailable took 1.157 ms
+[09:05:34] [Netty Client IO #11/ERROR]: Channels [living_seam_scene_preview:gameplay,curios:main,carnis:messages] rejected vanilla connections
+[09:05:50] [Netty Client IO #13/ERROR]: Channels [living_seam_scene_preview:gameplay,curios:main,carnis:messages] rejected vanilla connections
+[09:05:52] [Render thread/INFO]: Connecting to 26.176.121.57, 55529
+[09:05:58] [Render thread/INFO]: Injecting existing registry data into this CLIENT instance
+[09:05:59] [Netty Client IO #15/INFO]: Connected to a modded server.
+[09:05:59] [Render thread/INFO]: JEI StartEventObserver received class net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingIn
+[09:05:59] [Render thread/INFO]: JEI StartEventObserver transitioning state from DISABLED to ENABLED
+[09:05:59] [Render thread/INFO]: JEI StartEventObserver received class net.minecraftforge.client.event.RecipesUpdatedEvent
+[09:05:59] [Render thread/INFO]: JEI StartEventObserver received class net.minecraftforge.event.TagsUpdatedEvent
+[09:05:59] [Render thread/INFO]: JEI StartEventObserver transitioning state from ENABLED to JEI_STARTED
+[09:05:59] [Render thread/INFO]: Starting JEI...
+[09:05:59] [Render thread/INFO]: Registering item subtypes...
+[09:05:59] [Render thread/INFO]: Registering item subtypes took 207.1 ?s
+[09:05:59] [Render thread/INFO]: Registering fluid subtypes...
+[09:05:59] [Render thread/INFO]: Registering fluid subtypes took 79.30 ?s
+[09:05:59] [Render thread/INFO]: Registering ingredients...
+[09:05:59] [Render thread/WARN]: Item Group has no display items and no search tab display items. Items from this group will be missing from the JEI ingredient list. Инструменты оператора
+[09:05:59] [Render thread/INFO]: Registering ingredients took 4.851 ms
+[09:05:59] [Render thread/INFO]: Registering extra ingredients...
+[09:05:59] [Render thread/INFO]: Registering extra ingredients took 156.4 ?s
+[09:05:59] [Render thread/INFO]: Registering search ingredient aliases...
+[09:05:59] [Render thread/INFO]: Registering search ingredient aliases took 170.0 ?s
+[09:05:59] [Render thread/INFO]: Registering categories...
+[09:05:59] [Render thread/INFO]: Registering categories took 286.2 ?s
+[09:05:59] [Render thread/INFO]: Registering vanilla category extensions...
+[09:05:59] [Render thread/INFO]: Registering vanilla category extensions took 70.50 ?s
+[09:05:59] [Render thread/INFO]: Registering recipe catalysts...
+[09:05:59] [Render thread/INFO]: Registering recipe catalysts took 95.30 ?s
+[09:05:59] [Render thread/INFO]: Building recipe registry...
+[09:05:59] [Render thread/INFO]: Building recipe registry took 564.2 ?s
+[09:05:59] [Render thread/INFO]: Registering advanced plugins...
+[09:05:59] [Render thread/INFO]: Registering advanced plugins took 158.1 ?s
+[09:05:59] [Render thread/INFO]: Registering recipes...
+[09:05:59] [Render thread/INFO]: Registering recipes: jei:minecraft took 32.52 milliseconds
+[09:05:59] [Render thread/INFO]: Registering recipes took 33.00 ms
+[09:05:59] [Render thread/INFO]: Registering recipes transfer handlers...
+[09:05:59] [Render thread/INFO]: Registering recipes transfer handlers took 195.7 ?s
+[09:05:59] [Render thread/INFO]: Building runtime...
+[09:05:59] [Render thread/INFO]: Registering gui handlers...
+[09:05:59] [Render thread/INFO]: Registering gui handlers took 154.7 ?s
+[09:05:59] [Render thread/INFO]: Registering Runtime...
+[09:05:59] [Render thread/INFO]: Starting JEI GUI
+[09:05:59] [Render thread/INFO]: Building ingredient list...
+[09:05:59] [Render thread/INFO]: Building ingredient list took 5.991 ms
+[09:05:59] [Render thread/INFO]: Building ingredient filter...
+[09:05:59] [Render thread/INFO]: Adding 1661 ingredients
+[09:05:59] [Render thread/INFO]: Added 1661 ingredients
+[09:05:59] [Render thread/INFO]: Building ingredient filter took 61.73 ms
+[09:05:59] [Render thread/INFO]: Registering Runtime: jei:forge_gui took 81.07 milliseconds
+[09:05:59] [Render thread/INFO]: Registering Runtime took 81.51 ms
+[09:05:59] [Render thread/INFO]: Building runtime took 81.87 ms
+[09:05:59] [Render thread/INFO]: Sending Runtime...
+[09:05:59] [Render thread/INFO]: Sending Runtime took 249.4 ?s
+[09:05:59] [Render thread/INFO]: Starting JEI took 125.4 ms
+[09:06:11] [Render thread/INFO]: Loaded 243 advancements
+[09:06:28] [Render thread/INFO]: Loaded 244 advancements
+[09:06:29] [Render thread/INFO]: Loaded 247 advancements
+[09:06:35] [Render thread/INFO]: [System] [CHAT] DeathShooter получил достижение «[Поле чудес]»
+[09:06:35] [Render thread/INFO]: Loaded 247 advancements
+[09:07:43] [Render thread/INFO]: Loaded 249 advancements
+[09:08:27] [Render thread/INFO]: Loaded 249 advancements
+[09:09:09] [Render thread/INFO]: Loaded 249 advancements
+[09:09:57] [Render thread/INFO]: Loaded 249 advancements
+[09:10:17] [Render thread/INFO]: Loaded 250 advancements
+[09:10:20] [Render thread/INFO]: Loaded 252 advancements
+[09:10:23] [Render thread/INFO]: [System] [CHAT] DeathShooter получил достижение «[Две стихии]»
+[09:10:23] [Render thread/INFO]: Loaded 257 advancements
+[09:11:29] [Render thread/INFO]: Loaded 258 advancements
+[09:12:08] [Render thread/INFO]: [System] [CHAT] DeathShooter получил достижение «[Зуд под кожей]»
+[09:12:08] [Render thread/INFO]: [System] [CHAT] §a[Carnis] +25 биомассы за достижение
+[09:12:08] [Render thread/INFO]: Loaded 262 advancements
+[09:12:31] [Render thread/INFO]: [System] [CHAT] BlockBaster3K телепортирован к DeathShooter
+[09:13:09] [Render thread/INFO]: Loaded 262 advancements
+[09:13:10] [Render thread/INFO]: Loaded 269 advancements
+[09:13:12] [Render thread/INFO]: [System] [CHAT] DeathShooter был взорван Крипер
+[09:13:19] [Render thread/INFO]: [System] [CHAT] §a[Carnis] +25 биомассы за достижение
+[09:13:28] [Render thread/INFO]: [System] [CHAT] DeathShooter телепортирован к BlockBaster3K
+[09:13:54] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Установлено время: 13000]
+[09:14:02] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Установлено время: 18000]
+[09:14:43] [Render thread/INFO]: Loaded 269 advancements
+[09:15:30] [Render thread/INFO]: Loaded 271 advancements
+[09:15:51] [Render thread/INFO]: Loaded 271 advancements
+[09:16:45] [Render thread/INFO]: Loaded 272 advancements
+[09:17:55] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Установлено время: 18000]
+[09:17:58] [Render thread/INFO]: [System] [CHAT] Установлено время: 13000
+[09:18:00] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Установлено время: 18000]
+[09:19:18] [Render thread/INFO]: Loaded 272 advancements
+[09:19:25] [Render thread/INFO]: Loaded 272 advancements
+[09:20:38] [Render thread/INFO]: [System] [CHAT] DeathShooter был взорван Крипер
+[09:20:51] [Render thread/INFO]: [System] [CHAT] §a[Carnis] +25 биомассы за достижение
+[09:20:55] [Render thread/INFO]: [System] [CHAT] DeathShooter телепортирован к BlockBaster3K
+[09:22:05] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Установлено время: 18000]
+[09:23:14] [Render thread/INFO]: Loaded 272 advancements
+[09:25:57] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Установлено время: 18000]
+[09:29:39] [Render thread/INFO]: Loaded 274 advancements
+[09:29:50] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Установлено время: 18000]
+[09:30:59] [Render thread/INFO]: [System] [CHAT] BlockBaster3K получил достижение «[Точно в цель]»
+[09:34:15] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «entity.carnis.bone_needle» создана]
+[09:34:22] [Render thread/INFO]: [System] [CHAT] Установлена ясная погода
+[09:34:23] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Личинка биомассы» создана]
+[09:34:26] [Render thread/INFO]: [System] [CHAT] Установлено время: 18000
+[09:34:33] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Личинка биомассы» создана]
+[09:34:41] [Render thread/INFO]: Loaded 275 advancements
+[09:35:08] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Личинка биомассы» создана]
+[09:37:47] [Render thread/INFO]: JEI StartEventObserver received class net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingOut
+[09:37:47] [Render thread/INFO]: JEI StartEventObserver transitioning state from JEI_STARTED to DISABLED
+[09:37:47] [Render thread/INFO]: Stopping JEI
+[09:37:47] [Render thread/INFO]: Sending Runtime Unavailable...
+[09:37:47] [Render thread/INFO]: Stopping JEI GUI
+[09:37:47] [Render thread/INFO]: Sending Runtime Unavailable took 647.9 ?s
+[09:37:50] [Netty Client IO #16/ERROR]: Channels [living_seam_scene_preview:gameplay,curios:main,carnis:messages] rejected vanilla connections
+[09:37:52] [Render thread/INFO]: Connecting to 26.176.121.57, 55529
+[09:37:58] [Render thread/INFO]: Injecting existing registry data into this CLIENT instance
+[09:37:58] [Netty Client IO #18/INFO]: Connected to a modded server.
+[09:37:58] [Render thread/INFO]: JEI StartEventObserver received class net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingIn
+[09:37:58] [Render thread/INFO]: JEI StartEventObserver transitioning state from DISABLED to ENABLED
+[09:37:58] [Render thread/INFO]: JEI StartEventObserver received class net.minecraftforge.client.event.RecipesUpdatedEvent
+[09:37:59] [Render thread/INFO]: JEI StartEventObserver received class net.minecraftforge.event.TagsUpdatedEvent
+[09:37:59] [Render thread/INFO]: JEI StartEventObserver transitioning state from ENABLED to JEI_STARTED
+[09:37:59] [Render thread/INFO]: Starting JEI...
+[09:37:59] [Render thread/INFO]: Registering item subtypes...
+[09:37:59] [Render thread/INFO]: Registering item subtypes took 219.4 ?s
+[09:37:59] [Render thread/INFO]: Registering fluid subtypes...
+[09:37:59] [Render thread/INFO]: Registering fluid subtypes took 78.40 ?s
+[09:37:59] [Render thread/INFO]: Registering ingredients...
+[09:37:59] [Render thread/WARN]: Item Group has no display items and no search tab display items. Items from this group will be missing from the JEI ingredient list. Инструменты оператора
+[09:37:59] [Render thread/INFO]: Registering ingredients took 4.030 ms
+[09:37:59] [Render thread/INFO]: Registering extra ingredients...
+[09:37:59] [Render thread/INFO]: Registering extra ingredients took 106.8 ?s
+[09:37:59] [Render thread/INFO]: Registering search ingredient aliases...
+[09:37:59] [Render thread/INFO]: Registering search ingredient aliases took 92.90 ?s
+[09:37:59] [Render thread/INFO]: Registering categories...
+[09:37:59] [Render thread/INFO]: Registering categories took 201.6 ?s
+[09:37:59] [Render thread/INFO]: Registering vanilla category extensions...
+[09:37:59] [Render thread/INFO]: Registering vanilla category extensions took 62.80 ?s
+[09:37:59] [Render thread/INFO]: Registering recipe catalysts...
+[09:37:59] [Render thread/INFO]: Registering recipe catalysts took 63.20 ?s
+[09:37:59] [Render thread/INFO]: Building recipe registry...
+[09:37:59] [Render thread/INFO]: Building recipe registry took 338.6 ?s
+[09:37:59] [Render thread/INFO]: Registering advanced plugins...
+[09:37:59] [Render thread/INFO]: Registering advanced plugins took 102.1 ?s
+[09:37:59] [Render thread/INFO]: Registering recipes...
+[09:37:59] [Render thread/INFO]: Registering recipes: jei:minecraft took 24.13 milliseconds
+[09:37:59] [Render thread/INFO]: Registering recipes took 24.46 ms
+[09:37:59] [Render thread/INFO]: Registering recipes transfer handlers...
+[09:37:59] [Render thread/INFO]: Registering recipes transfer handlers took 193.4 ?s
+[09:37:59] [Render thread/INFO]: Building runtime...
+[09:37:59] [Render thread/INFO]: Registering gui handlers...
+[09:37:59] [Render thread/INFO]: Registering gui handlers took 174.7 ?s
+[09:37:59] [Render thread/INFO]: Registering Runtime...
+[09:37:59] [Render thread/INFO]: Starting JEI GUI
+[09:37:59] [Render thread/INFO]: Building ingredient list...
+[09:37:59] [Render thread/INFO]: Building ingredient list took 5.397 ms
+[09:37:59] [Render thread/INFO]: Building ingredient filter...
+[09:37:59] [Render thread/INFO]: Adding 1661 ingredients
+[09:37:59] [Render thread/INFO]: Added 1661 ingredients
+[09:37:59] [Render thread/INFO]: Building ingredient filter took 27.52 ms
+[09:37:59] [Render thread/INFO]: Registering Runtime: jei:forge_gui took 51.52 milliseconds
+[09:37:59] [Render thread/INFO]: Registering Runtime took 52.07 ms
+[09:37:59] [Render thread/INFO]: Building runtime took 52.43 ms
+[09:37:59] [Render thread/INFO]: Sending Runtime...
+[09:37:59] [Render thread/INFO]: Sending Runtime took 275.4 ?s
+[09:37:59] [Render thread/INFO]: Starting JEI took 85.21 ms
+[09:38:12] [Render thread/INFO]: Loaded 275 advancements
+[09:38:20] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:38:21] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:38:22] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:38:22] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:38:22] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:38:27] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:38:28] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:38:28] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:38:28] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:38:33] [Render thread/INFO]: [System] [CHAT] Установлено время: 18000
+[09:38:34] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:38:34] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:38:35] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:38:35] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:38:35] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:38:36] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:38:36] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:38:45] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:38:46] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:38:46] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:38:46] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:38:54] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:38:55] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:38:55] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:39:48] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:39:48] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:39:49] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:39:49] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:39:49] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:39:50] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:39:56] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:39:56] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:39:56] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:40:05] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:40:06] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:40:06] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:40:06] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:40:07] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:40:12] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[09:40:12] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[09:40:12] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[09:40:13] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:40:13] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:40:13] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:40:14] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:40:14] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:40:14] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Сущность «Паразитический усик» создана]
+[09:40:59] [Render thread/INFO]: [System] [CHAT] BlockBaster3K получил достижение «[Зуд под кожей]»
+[09:41:11] [Render thread/INFO]: [System] [CHAT] BlockBaster3K был убит Заражённый паук
+[09:41:12] [Render thread/INFO]: [System] [CHAT] BlockBaster3K получил достижение «[Пульс плоти]»
+[09:41:23] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: BlockBaster3K телепортирован к DeathShooter]
+[09:41:43] [Render thread/INFO]: [System] [CHAT] Ваш режим игры изменён на Режим наблюдателя
+[09:41:48] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Ваш режим игры изменён на Режим наблюдателя]
+[09:42:24] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[09:42:24] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[09:42:24] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[09:44:18] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[09:44:18] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[09:44:18] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[09:45:13] [Render thread/INFO]: [System] [CHAT] Установлено время: 18000
+[09:45:41] [Render thread/INFO]: [System] [CHAT] Сущность «Крестьянин» создана
+[09:45:56] [Render thread/INFO]: Villager Villager['Крестьянин'/88348, l='ClientLevel', x=941.63, y=70.00, z=-1232.19] died, message: 'Крестьянин умер'
+[09:46:04] [Render thread/INFO]: [System] [CHAT] Сущность «Крестьянин» создана
+[09:46:11] [Render thread/INFO]: Villager Villager['Крестьянин'/88576, l='ClientLevel', x=932.68, y=67.00, z=-1222.62] died, message: 'Крестьянин умер'
+[09:46:14] [Render thread/INFO]: [Not Secure] [CHAT] <BlockBaster3K> ./carnis add_points 12
+[09:46:24] [Render thread/INFO]: [System] [CHAT] §a[Carnis] Добавлено 12 биомассы. Итого: 200
+[09:46:38] [Render thread/INFO]: [System] [CHAT] Ваш режим игры изменён на Режим выживания
+[09:46:47] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[09:46:47] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[09:46:47] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[09:46:48] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[09:46:48] [Render thread/INFO]: [System] [CHAT] DeathShooter достиг цели «[Кровоток Улья]»
+[09:46:48] [Render thread/INFO]: Loaded 276 advancements
+[09:46:49] [Render thread/INFO]: [System] [CHAT] Нужно 200 биомассы — у тебя 0. Достижения и убийства на службе Улью приносят её.
+[09:46:49] [Render thread/INFO]: [System] [CHAT] Нужно 200 биомассы — у тебя 0. Достижения и убийства на службе Улью приносят её.
+[09:46:49] [Render thread/INFO]: [System] [CHAT] §a[Carnis] +25 биомассы за достижение
+[09:47:02] [Render thread/INFO]: [System] [CHAT] DeathShooter получил достижение «[Пульс плоти]»
+[09:47:02] [Render thread/INFO]: [System] [CHAT] §a[Carnis] +25 биомассы за достижение
+[09:47:02] [Render thread/INFO]: Loaded 277 advancements
+[09:47:23] [Render thread/INFO]: [System] [CHAT] Нужно 200 биомассы — у тебя 50. Достижения и убийства на службе Улью приносят её.
+[09:47:24] [Render thread/INFO]: [System] [CHAT] Нужно 200 биомассы — у тебя 50. Достижения и убийства на службе Улью приносят её.
+[09:47:37] [Render thread/INFO]: [System] [CHAT] DeathShooter достиг цели «[Порог]»
+[09:47:37] [Render thread/INFO]: [System] [CHAT] §a[Carnis] +50 биомассы за достижение
+[09:47:37] [Render thread/INFO]: Loaded 277 advancements
+[09:48:03] [Render thread/INFO]: [System] [CHAT] Нужно 200 биомассы — у тебя 100. Достижения и убийства на службе Улью приносят её.
+[09:48:24] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[09:48:24] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[09:48:24] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[09:49:08] [Render thread/INFO]: [System] [CHAT] DeathShooter завершил испытание «[Стать частью]»
+[09:49:08] [Render thread/INFO]: [System] [CHAT] DeathShooter был поглощён Заражённый зомби
+[09:49:08] [Render thread/INFO]: Loaded 277 advancements
+[09:49:08] [Render thread/INFO]: [System] [CHAT] §a[Carnis] +100 биомассы за достижение
+[09:49:29] [Render thread/INFO]: [System] [CHAT] §a[Carnis] +25 биомассы за достижение
+[09:49:29] [Render thread/INFO]: [System] [CHAT] §a[Carnis] +25 биомассы за достижение
+[09:49:29] [Render thread/INFO]: [System] [CHAT] §a[Carnis] +50 биомассы за достижение
+[09:49:29] [Render thread/INFO]: [System] [CHAT] §a[Carnis] +100 биомассы за достижение
+[09:49:29] [Render thread/INFO]: [System] [CHAT] §a[Carnis] +25 биомассы за достижение
+[09:49:29] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: DeathShooter телепортирован к BlockBaster3K]
+[09:49:44] [Render thread/INFO]: [System] [CHAT] DeathShooter был убит Заражённый зомби
+[09:49:44] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: DeathShooter телепортирован к BlockBaster3K]
+[09:50:03] [Render thread/INFO]: [System] [CHAT] §a[Carnis] +25 биомассы за достижение
+[09:50:03] [Render thread/INFO]: [System] [CHAT] §a[Carnis] +25 биомассы за достижение
+[09:50:03] [Render thread/INFO]: [System] [CHAT] §a[Carnis] +50 биомассы за достижение
+[09:50:03] [Render thread/INFO]: [System] [CHAT] §a[Carnis] +100 биомассы за достижение
+[09:50:03] [Render thread/INFO]: [System] [CHAT] §a[Carnis] +25 биомассы за достижение
+[09:50:04] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: DeathShooter телепортирован к BlockBaster3K]
+[09:50:04] [Render thread/INFO]: [System] [CHAT] Ваш режим игры изменён на Режим наблюдателя
+[09:50:30] [Render thread/INFO]: [System] [CHAT] Сущность «Крестьянин» создана
+[09:50:55] [Render thread/INFO]: Villager Villager['Крестьянин'/93512, l='ClientLevel', x=949.56, y=67.00, z=-1212.28] died, message: 'Крестьянин умер'
+[09:50:55] [Render thread/INFO]: [System] [CHAT] Ваш режим игры изменён на Режим выживания
+[09:51:00] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[09:51:00] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[09:51:00] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[09:51:07] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[09:51:09] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[09:51:10] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[09:51:22] [Render thread/INFO]: [System] [CHAT] Ваш режим игры изменён на Режим наблюдателя
+[09:51:27] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Ваш режим игры изменён на Творческий режим]
+[09:51:35] [Render thread/INFO]: [System] [CHAT] Ваш режим игры изменён на Творческий режим
+[09:51:45] [Render thread/INFO]: [System] [CHAT] Нужно 200 биомассы — у тебя 50. Достижения и убийства на службе Улью приносят её.
+[09:51:46] [Render thread/INFO]: [System] [CHAT] Нужно 200 биомассы — у тебя 50. Достижения и убийства на службе Улью приносят её.
+[09:51:47] [Render thread/INFO]: [System] [CHAT] Нужно 200 биомассы — у тебя 50. Достижения и убийства на службе Улью приносят её.
+[09:51:47] [Render thread/INFO]: [System] [CHAT] Нужно 200 биомассы — у тебя 50. Достижения и убийства на службе Улью приносят её.
+[09:51:47] [Render thread/INFO]: [System] [CHAT] Нужно 200 биомассы — у тебя 50. Достижения и убийства на службе Улью приносят её.
+[09:52:00] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[09:52:00] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[09:52:00] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[09:53:25] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[09:53:25] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[09:53:25] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[09:54:05] [Render thread/INFO]: [System] [CHAT] DeathShooter получил достижение «[Полевые исследования]»
+[09:54:05] [Render thread/INFO]: Loaded 278 advancements
+[09:54:06] [Render thread/INFO]: [System] [CHAT] §a[Carnis] +25 биомассы за достижение
+[09:54:10] [Render thread/INFO]: [System] [CHAT] BlockBaster3K получил достижение «[Полевые исследования]»
+[09:55:23] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: DeathShooter: 0.0%]
+[09:56:50] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[09:56:50] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[09:56:50] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[09:57:36] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Установлено значение игрового правила randomTickSpeed: 100]
+[09:58:43] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Установлено значение игрового правила randomTickSpeed: 50]
+[09:58:53] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Установлено значение игрового правила randomTickSpeed: 10]
+[10:00:39] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[10:00:39] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[10:00:39] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[10:00:48] [Render thread/WARN]: Failed to load texture: carnis:textures/models/armor/fleshbound_layer_1.png
+java.io.FileNotFoundException: carnis:textures/models/armor/fleshbound_layer_1.png
+	at net.minecraft.server.packs.resources.ResourceProvider.m_215590_(ResourceProvider.java:21) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at java.util.Optional.orElseThrow(Optional.java:403) ~[?:?]
+	at net.minecraft.server.packs.resources.ResourceProvider.m_215593_(ResourceProvider.java:21) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at software.bernie.geckolib.cache.texture.AnimatableTexture.m_6704_(AnimatableTexture.java:40) ~[geckolib-forge-1.20.1-4.8.4.jar%23164!/:4.8.4]
+	at net.minecraft.client.renderer.texture.TextureManager.m_118515_(TextureManager.java:96) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.texture.TextureManager.m_118495_(TextureManager.java:66) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.texture.TextureManager.handler$zzm000$wrapAnimatableTexture(TextureManager.java:529) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.texture.TextureManager.m_118506_(TextureManager.java) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.RenderStateShard$TextureStateShard.m_263890_(RenderStateShard.java:243) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.RenderStateShard.m_110185_(RenderStateShard.java:37) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at com.google.common.collect.ImmutableList.forEach(ImmutableList.java:422) ~[guava-31.1-jre.jar%23109!/:?]
+	at net.minecraft.client.renderer.RenderType$CompositeRenderType.m_110526_(RenderType.java:490) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.RenderStateShard.m_110185_(RenderStateShard.java:37) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.RenderType.m_276775_(RenderType.java:433) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.MultiBufferSource$BufferSource.m_109912_(MultiBufferSource.java:97) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.MultiBufferSource$BufferSource.m_6299_(MultiBufferSource.java:46) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.ItemRenderer.m_115184_(ItemRenderer.java:163) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at software.bernie.geckolib.renderer.GeoArmorRenderer.m_7695_(GeoArmorRenderer.java:298) ~[geckolib-forge-1.20.1-4.8.4.jar%23164!/:4.8.4]
+	at net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer.renderModel(HumanoidArmorLayer.java:110) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer.m_117118_(HumanoidArmorLayer.java:67) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer.m_6494_(HumanoidArmorLayer.java:44) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer.m_6494_(HumanoidArmorLayer.java:29) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.LivingEntityRenderer.m_7392_(LivingEntityRenderer.java:131) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.player.PlayerRenderer.m_7392_(PlayerRenderer.java:63) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.player.PlayerRenderer.m_7392_(PlayerRenderer.java:44) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.EntityRenderDispatcher.m_114384_(EntityRenderDispatcher.java:140) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.LevelRenderer.m_109517_(LevelRenderer.java:1440) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.LevelRenderer.m_109599_(LevelRenderer.java:1223) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.GameRenderer.m_109089_(GameRenderer.java:1126) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.GameRenderer.m_109093_(GameRenderer.java:909) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1146) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[1.20.1-forge-47.4.28.jar:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.28.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.28.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.28.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?]
+[10:00:48] [Render thread/WARN]: Failed to load texture: carnis:textures/models/armor/fleshbound_layer_1.png
+java.io.FileNotFoundException: carnis:textures/models/armor/fleshbound_layer_1.png
+	at net.minecraft.server.packs.resources.ResourceProvider.m_215590_(ResourceProvider.java:21) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at java.util.Optional.orElseThrow(Optional.java:403) ~[?:?]
+	at net.minecraft.server.packs.resources.ResourceProvider.m_215593_(ResourceProvider.java:21) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.texture.SimpleTexture$TextureImage.m_118155_(SimpleTexture.java:83) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.texture.SimpleTexture.m_6335_(SimpleTexture.java:58) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.texture.SimpleTexture.m_6704_(SimpleTexture.java:29) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.texture.TextureManager.m_118515_(TextureManager.java:96) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.texture.TextureManager.m_118495_(TextureManager.java:66) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.texture.TextureManager.m_118506_(TextureManager.java:119) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.RenderStateShard$TextureStateShard.m_263890_(RenderStateShard.java:243) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.RenderStateShard.m_110185_(RenderStateShard.java:37) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at com.google.common.collect.ImmutableList.forEach(ImmutableList.java:422) ~[guava-31.1-jre.jar%23109!/:?]
+	at net.minecraft.client.renderer.RenderType$CompositeRenderType.m_110526_(RenderType.java:490) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.RenderStateShard.m_110185_(RenderStateShard.java:37) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.RenderType.m_276775_(RenderType.java:433) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.MultiBufferSource$BufferSource.m_109912_(MultiBufferSource.java:97) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.MultiBufferSource$BufferSource.m_6299_(MultiBufferSource.java:46) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.ItemRenderer.m_115184_(ItemRenderer.java:163) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at software.bernie.geckolib.renderer.GeoArmorRenderer.m_7695_(GeoArmorRenderer.java:298) ~[geckolib-forge-1.20.1-4.8.4.jar%23164!/:4.8.4]
+	at net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer.renderModel(HumanoidArmorLayer.java:110) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer.m_117118_(HumanoidArmorLayer.java:67) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer.m_6494_(HumanoidArmorLayer.java:44) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer.m_6494_(HumanoidArmorLayer.java:29) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.LivingEntityRenderer.m_7392_(LivingEntityRenderer.java:131) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.player.PlayerRenderer.m_7392_(PlayerRenderer.java:63) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.player.PlayerRenderer.m_7392_(PlayerRenderer.java:44) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.EntityRenderDispatcher.m_114384_(EntityRenderDispatcher.java:140) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.LevelRenderer.m_109517_(LevelRenderer.java:1440) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.LevelRenderer.m_109599_(LevelRenderer.java:1223) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.GameRenderer.m_109089_(GameRenderer.java:1126) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.GameRenderer.m_109093_(GameRenderer.java:909) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1146) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[1.20.1-forge-47.4.28.jar:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.28.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.28.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.28.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?]
+[10:00:48] [Render thread/WARN]: Failed to load texture: carnis:textures/models/armor/fleshbound_layer_2.png
+java.io.FileNotFoundException: carnis:textures/models/armor/fleshbound_layer_2.png
+	at net.minecraft.server.packs.resources.ResourceProvider.m_215590_(ResourceProvider.java:21) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at java.util.Optional.orElseThrow(Optional.java:403) ~[?:?]
+	at net.minecraft.server.packs.resources.ResourceProvider.m_215593_(ResourceProvider.java:21) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at software.bernie.geckolib.cache.texture.AnimatableTexture.m_6704_(AnimatableTexture.java:40) ~[geckolib-forge-1.20.1-4.8.4.jar%23164!/:4.8.4]
+	at net.minecraft.client.renderer.texture.TextureManager.m_118515_(TextureManager.java:96) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.texture.TextureManager.m_118495_(TextureManager.java:66) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.texture.TextureManager.handler$zzm000$wrapAnimatableTexture(TextureManager.java:529) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.texture.TextureManager.m_118506_(TextureManager.java) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.RenderStateShard$TextureStateShard.m_263890_(RenderStateShard.java:243) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.RenderStateShard.m_110185_(RenderStateShard.java:37) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at com.google.common.collect.ImmutableList.forEach(ImmutableList.java:422) ~[guava-31.1-jre.jar%23109!/:?]
+	at net.minecraft.client.renderer.RenderType$CompositeRenderType.m_110526_(RenderType.java:490) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.RenderStateShard.m_110185_(RenderStateShard.java:37) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.RenderType.m_276775_(RenderType.java:433) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.MultiBufferSource$BufferSource.m_109912_(MultiBufferSource.java:97) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.MultiBufferSource$BufferSource.m_6299_(MultiBufferSource.java:46) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.ItemRenderer.m_115184_(ItemRenderer.java:163) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at software.bernie.geckolib.renderer.GeoArmorRenderer.m_7695_(GeoArmorRenderer.java:298) ~[geckolib-forge-1.20.1-4.8.4.jar%23164!/:4.8.4]
+	at net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer.renderModel(HumanoidArmorLayer.java:110) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer.m_117118_(HumanoidArmorLayer.java:67) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer.m_6494_(HumanoidArmorLayer.java:45) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer.m_6494_(HumanoidArmorLayer.java:29) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.LivingEntityRenderer.m_7392_(LivingEntityRenderer.java:131) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.player.PlayerRenderer.m_7392_(PlayerRenderer.java:63) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.player.PlayerRenderer.m_7392_(PlayerRenderer.java:44) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.EntityRenderDispatcher.m_114384_(EntityRenderDispatcher.java:140) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.LevelRenderer.m_109517_(LevelRenderer.java:1440) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.LevelRenderer.m_109599_(LevelRenderer.java:1223) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.GameRenderer.m_109089_(GameRenderer.java:1126) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.GameRenderer.m_109093_(GameRenderer.java:909) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1146) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[1.20.1-forge-47.4.28.jar:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.28.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.28.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.28.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?]
+[10:00:48] [Render thread/WARN]: Failed to load texture: carnis:textures/models/armor/fleshbound_layer_2.png
+java.io.FileNotFoundException: carnis:textures/models/armor/fleshbound_layer_2.png
+	at net.minecraft.server.packs.resources.ResourceProvider.m_215590_(ResourceProvider.java:21) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at java.util.Optional.orElseThrow(Optional.java:403) ~[?:?]
+	at net.minecraft.server.packs.resources.ResourceProvider.m_215593_(ResourceProvider.java:21) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.texture.SimpleTexture$TextureImage.m_118155_(SimpleTexture.java:83) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.texture.SimpleTexture.m_6335_(SimpleTexture.java:58) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.texture.SimpleTexture.m_6704_(SimpleTexture.java:29) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.texture.TextureManager.m_118515_(TextureManager.java:96) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.texture.TextureManager.m_118495_(TextureManager.java:66) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.texture.TextureManager.m_118506_(TextureManager.java:119) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.RenderStateShard$TextureStateShard.m_263890_(RenderStateShard.java:243) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.RenderStateShard.m_110185_(RenderStateShard.java:37) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at com.google.common.collect.ImmutableList.forEach(ImmutableList.java:422) ~[guava-31.1-jre.jar%23109!/:?]
+	at net.minecraft.client.renderer.RenderType$CompositeRenderType.m_110526_(RenderType.java:490) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.RenderStateShard.m_110185_(RenderStateShard.java:37) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.RenderType.m_276775_(RenderType.java:433) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.MultiBufferSource$BufferSource.m_109912_(MultiBufferSource.java:97) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.MultiBufferSource$BufferSource.m_6299_(MultiBufferSource.java:46) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.ItemRenderer.m_115184_(ItemRenderer.java:163) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at software.bernie.geckolib.renderer.GeoArmorRenderer.m_7695_(GeoArmorRenderer.java:298) ~[geckolib-forge-1.20.1-4.8.4.jar%23164!/:4.8.4]
+	at net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer.renderModel(HumanoidArmorLayer.java:110) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer.m_117118_(HumanoidArmorLayer.java:67) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer.m_6494_(HumanoidArmorLayer.java:45) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer.m_6494_(HumanoidArmorLayer.java:29) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.LivingEntityRenderer.m_7392_(LivingEntityRenderer.java:131) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.player.PlayerRenderer.m_7392_(PlayerRenderer.java:63) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.player.PlayerRenderer.m_7392_(PlayerRenderer.java:44) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.entity.EntityRenderDispatcher.m_114384_(EntityRenderDispatcher.java:140) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.LevelRenderer.m_109517_(LevelRenderer.java:1440) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.LevelRenderer.m_109599_(LevelRenderer.java:1223) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.GameRenderer.m_109089_(GameRenderer.java:1126) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.renderer.GameRenderer.m_109093_(GameRenderer.java:909) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1146) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23168!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[1.20.1-forge-47.4.28.jar:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.28.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.28.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.28.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?]
+[10:02:14] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[10:02:14] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[10:02:14] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[10:02:25] [Render thread/INFO]: [System] [CHAT] [BlockBaster3K: Установлено значение игрового правила randomTickSpeed: 3]
+[10:03:14] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[10:03:14] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[10:03:14] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[10:04:16] [Render thread/INFO]: [System] [CHAT] DeathShooter завершил испытание «[Полный резонанс]»
+[10:04:16] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[10:04:16] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[10:04:16] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[10:04:16] [Render thread/INFO]: Loaded 279 advancements
+[10:04:16] [Render thread/INFO]: [System] [CHAT] §a[Carnis] +100 биомассы за достижение
+[10:06:18] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[10:06:18] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[10:06:18] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[10:06:32] [Render thread/INFO]: [System] [CHAT] BlockBaster3K достиг цели «[Кровоток Улья]»
+[10:07:40] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[10:07:40] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[10:07:40] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[10:09:38] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[10:09:38] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[10:09:38] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[10:10:42] [Render thread/INFO]: [System] [CHAT] DeathShooter достиг цели «[Сокрушить ядро]»
+[10:10:42] [Render thread/INFO]: [System] [CHAT] §a[Carnis] +50 биомассы за достижение
+[10:10:42] [Render thread/INFO]: Loaded 281 advancements
+[10:11:28] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[10:11:28] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[10:11:30] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[10:11:59] [Render thread/INFO]: [System] [CHAT] BlockBaster3K завершил испытание «[Ладные доспехи]»
+[10:12:15] [Render thread/INFO]: [System] [CHAT] DeathShooter завершил испытание «[Ладные доспехи]»
+[10:12:15] [Render thread/INFO]: Loaded 284 advancements
+[10:12:28] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[10:12:29] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[10:12:30] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[10:13:28] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[10:13:46] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[10:13:46] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[10:14:06] [Render thread/INFO]: [System] [CHAT] §a[Carnis] Добавлено 10000 биомассы. Итого: 10250
+[10:14:11] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:12] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:12] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:13] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:13] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:13] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:13] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:13] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:13] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:14] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:14] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:15] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:15] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:15] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:15] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:15] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:15] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:16] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:16] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:16] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:16] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:16] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:16] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:17] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:17] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:17] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:17] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:18] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:18] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:18] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:18] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:18] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:18] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:19] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:19] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:19] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:19] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:19] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:20] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:20] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:20] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:20] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:21] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:21] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:21] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:21] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:21] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:21] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:22] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:22] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:22] [Render thread/INFO]: [System] [CHAT] Сердце пьёт твою кровь: -200 биомассы. Регенерация II и Сила I, 90 секунд.
+[10:14:22] [Render thread/INFO]: [System] [CHAT] Нужно 200 биомассы — у тебя 50. Достижения и убийства на службе Улью приносят её.
+[10:14:23] [Render thread/INFO]: [System] [CHAT] Нужно 200 биомассы — у тебя 50. Достижения и убийства на службе Улью приносят её.
+[10:14:23] [Render thread/INFO]: [System] [CHAT] Нужно 200 биомассы — у тебя 50. Достижения и убийства на службе Улью приносят её.
+[10:14:28] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[10:15:28] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[10:16:28] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[10:17:28] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[10:18:28] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[10:18:37] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[10:18:37] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[10:19:28] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[10:19:52] [Render thread/INFO]: [Not Secure] [CHAT] <BlockBaster3K> ./livingseam reset
+[10:20:02] [Render thread/INFO]: [System] [CHAT] Время восстановления и откаты способностей сброшены.
+[10:20:16] [Render thread/INFO]: [Not Secure] [CHAT] <BlockBaster3K> ./livingseam reset
+[10:20:21] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/sinew_shield_geo_glowmask.png
+[10:20:21] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/ossified_scythe_geo_glowmask.png
+[10:20:28] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[10:21:28] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[10:22:28] [Render thread/WARN]: Optional glowmask is missing: carnis:textures/item/bone_scythe_geo_glowmask.png
+[10:22:34] [Render thread/INFO]: Stopping!
+[10:22:34] [Render thread/INFO]: JEI StartEventObserver received class net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingOut
+[10:22:34] [Render thread/INFO]: JEI StartEventObserver transitioning state from JEI_STARTED to DISABLED
+[10:22:34] [Render thread/INFO]: Stopping JEI
+[10:22:34] [Render thread/INFO]: Sending Runtime Unavailable...
+[10:22:34] [Render thread/INFO]: Stopping JEI GUI
+[10:22:34] [Render thread/INFO]: Sending Runtime Unavailable took 661.0 ?s
