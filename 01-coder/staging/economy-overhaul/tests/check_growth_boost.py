@@ -17,4 +17,11 @@ assert 'GrowthBoostPolicy.waitTicks' not in engine and 'MUTATION_TICKS' not in e
 assert 'observeCreatedBuffer(level, hostPos, pos, true)' in (root / 'world/infection/VeinTierEngine.java').read_text()
 assert 'GrowthBoostPolicy.liveSurface' in engine and 'ReinfectBufferEconomy.convert' in engine
 assert 'event=reinfect_settle' in reinfection
+larva = (root / 'entity/BroodLarvaEntity.java').read_text()
+for kind in ('MAW', 'ALL_SEEING_EYE', 'DOME'):
+    assert f'!hasKnownUpgrade(server, HiveNetwork.Kind.{kind}, origin, 64)' in larva
+    assert f'!isKnown(server, HiveNetwork.Kind.{kind}, origin, 64)' not in larva
+assert 'HiveUpgradePresence.blocks' in larva
+assert 'PromotionSatelliteSelector.select' in heart
+assert 'p.distSqr(worldPosition) < 48D * 48D' in heart and 'a.distSqr(b) >= 32D * 32D' in heart
 print('check_growth_boost: PASS (source structure only)')

@@ -203,6 +203,12 @@ public final class BroodLarvaEntity extends Monster implements GeoEntity, Hivemi
         return !HiveNetwork.get(server).positions(kind, origin, radius).isEmpty();
     }
 
+    /** Only this builder's hive may satisfy its upgraded-organ duplicate guard. */
+    private boolean hasKnownUpgrade(ServerLevel server, HiveNetwork.Kind kind, BlockPos origin, int radius) {
+        return com.carnis.mod.economy.HiveUpgradePresence.blocks(server, this,
+                HiveNetwork.get(server).positions(kind, origin, radius));
+    }
+
     /** Позиции организованных структур Улья, от которых личинка держит дистанцию. */
     private java.util.List<BlockPos> organPositions(ServerLevel server, BlockPos origin) {
         java.util.List<BlockPos> organs = new java.util.ArrayList<>();
@@ -252,17 +258,17 @@ public final class BroodLarvaEntity extends Monster implements GeoEntity, Hivemi
         int radius = taskRadius();
 
         // 1) Бассейн → Пасть (если пасть ещё нет вблизи улья)
-        if (recoveryReady(server, origin, com.carnis.mod.world.OrganRecoveryCooldown.Kind.MAW) && !isKnown(server, HiveNetwork.Kind.MAW, origin, 64)) {
+        if (recoveryReady(server, origin, com.carnis.mod.world.OrganRecoveryCooldown.Kind.MAW) && !hasKnownUpgrade(server, HiveNetwork.Kind.MAW, origin, 64)) {
             BlockPos pool = nearestEligible(server, HiveNetwork.Kind.POOL, origin, radius);
             if (pool != null) return new BuildTask(BuildType.MAW, pool);
         }
         // 2) Око → Всевидящее Око
-        if (recoveryReady(server, origin, com.carnis.mod.world.OrganRecoveryCooldown.Kind.ALL_SEEING_EYE) && !isKnown(server, HiveNetwork.Kind.ALL_SEEING_EYE, origin, 64)) {
+        if (recoveryReady(server, origin, com.carnis.mod.world.OrganRecoveryCooldown.Kind.ALL_SEEING_EYE) && !hasKnownUpgrade(server, HiveNetwork.Kind.ALL_SEEING_EYE, origin, 64)) {
             BlockPos eye = nearestEligible(server, HiveNetwork.Kind.EYE, origin, radius);
             if (eye != null) return new BuildTask(BuildType.EYE, eye);
         }
         // 3) Столп → Нервный Купол
-        if (recoveryReady(server, origin, com.carnis.mod.world.OrganRecoveryCooldown.Kind.DOME) && !isKnown(server, HiveNetwork.Kind.DOME, origin, 64)) {
+        if (recoveryReady(server, origin, com.carnis.mod.world.OrganRecoveryCooldown.Kind.DOME) && !hasKnownUpgrade(server, HiveNetwork.Kind.DOME, origin, 64)) {
             BlockPos pillar = nearestEligible(server, HiveNetwork.Kind.PILLAR, origin, radius);
             if (pillar != null) return new BuildTask(BuildType.DOME, pillar);
         }

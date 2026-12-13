@@ -55,6 +55,8 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
     }
     private boolean initialized;
     private int growthBoostCursor;
+    // Transient: retry a different first satellite if the initial anchor has no partner.
+    private int promotionSatelliteCursor;
     private long lastGrowthBoostLog;
     private long nextPromotionBlockedLog;
     private long nextOrganWaitingLog;
@@ -688,10 +690,11 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
         return sites.get(0);
     }
 
-    private void promotionBlocked(ServerLevel level, String reason) {
+    private void promotionBlocked(ServerLevel level, String reason) { promotionBlocked(level, reason, -1); }
+    private void promotionBlocked(ServerLevel level, String reason, int eligible) {
         if (level.getGameTime() < nextPromotionBlockedLog) return;
         nextPromotionBlockedLog = level.getGameTime() + 400;
-        com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=promotion_blocked heart={} hive={} reason={}", worldPosition, economicHiveId(), reason);
+        com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=promotion_blocked heart={} hive={} reason={} eligible_candidates={}", worldPosition, economicHiveId(), reason, eligible);
     }
 
     private void metamorphose(ServerLevel level) {
@@ -705,24 +708,23 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
         }
         Entity guardEntity = level.getEntity(sentinel);
         if (!(guardEntity instanceof HiveSentinelEntity guard) || !guard.isAlive()) return;
-        List<BlockPos> satellites = new ArrayList<>();
-        for (BlockPos p : HiveNetwork.get(level).positions(HiveNetwork.Kind.INFECTION, worldPosition, 64)) {
-            double d = p.distSqr(worldPosition);
-            if (d < 48D * 48D || !level.hasChunkAt(p) || !level.getBlockState(p).is(ModBlocks.LIVING_FLESH.get())) continue;
-            // 2026-11-29: спутник встаёт на поверхность плоти — клетки, запечатанные
-            // сверху (над плотью нет воздуха), не годятся: сердце выходило
-            // «закопанным» внутри массива. Правила те же, что у выбора клеток
-            // под органы (pickFlesh): воздух над клеткой и твердое дно под ней.
-            if (economicIdentity.isBound()) {
-                if (!economicHiveId().equals(com.carnis.mod.economy.SeedFleshEconomy.owner(level, p))) continue;
-            } else if (!com.carnis.mod.economy.LegacyHeartSiteFence.allowed(level, p)) continue;
-            if (!level.isEmptyBlock(p.above())) continue;
-            if (!level.getBlockState(p.below()).isFaceSturdy(level, p.below(), Direction.UP)) continue;
-            if (!satellites.isEmpty() && p.distSqr(satellites.get(0)) < 32D * 32D) continue;
-            satellites.add(p);
-            if (satellites.size() == 2) break;
+        var indexed = HiveNetwork.get(level).positions(HiveNetwork.Kind.INFECTION, worldPosition, 64);
+        var selection = com.carnis.mod.economy.PromotionSatelliteSelector.select(indexed, promotionSatelliteCursor,
+                p -> {
+                    if (p.distSqr(worldPosition) < 48D * 48D || !level.hasChunkAt(p)
+                            || !level.getBlockState(p).is(ModBlocks.LIVING_FLESH.get())) return false;
+                    // Never infer ownership or load a chunk to create a satellite.
+                    if (economicIdentity.isBound()) {
+                        if (!economicHiveId().equals(com.carnis.mod.economy.SeedFleshEconomy.owner(level, p))) return false;
+                    } else if (!com.carnis.mod.economy.LegacyHeartSiteFence.allowed(level, p)) return false;
+                    return level.isEmptyBlock(p.above())
+                            && level.getBlockState(p.below()).isFaceSturdy(level, p.below(), Direction.UP);
+                }, (a, b) -> a.distSqr(b) >= 32D * 32D);
+        promotionSatelliteCursor = selection.nextCursor();
+        if (!selection.found()) {
+            promotionBlocked(level, "insufficient_owned_satellites", selection.eligible()); return;
         }
-        if (satellites.size() < 2) { promotionBlocked(level, "insufficient_owned_satellites"); return; }
+        List<BlockPos> satellites = List.of(selection.first(), selection.second());
 
         // 1. План до мутаций: иначе плата может быть отменена половиной действий.
         SpawnSite site = findNexusSpawn(level, worldPosition, satellites);
