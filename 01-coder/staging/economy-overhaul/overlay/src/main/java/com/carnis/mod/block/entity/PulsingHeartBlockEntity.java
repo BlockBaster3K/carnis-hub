@@ -55,6 +55,8 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
     }
     private boolean initialized;
     private int growthBoostCursor;
+    // The radius will increase only when a reliable, stable full-region check exists.
+    private int growthBoostRadius = com.carnis.mod.economy.GrowthBoostPolicy.INITIAL_RADIUS;
     // Transient: retry a different first satellite if the initial anchor has no partner.
     private int promotionSatelliteCursor;
     private long lastGrowthBoostLog;
@@ -296,27 +298,26 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
         if (hive == null) return;
         var data = com.carnis.mod.economy.HiveHeartExperiment.checked(level, this);
         if (data == null) return;
-        var candidates = new ArrayList<BlockPos>();
         var indexedSources = new java.util.HashSet<BlockPos>(HiveNetwork.get(level).positions(HiveNetwork.Kind.INFECTION, worldPosition,
-                com.carnis.mod.economy.GrowthBoostPolicy.RADIUS));
+                growthBoostRadius));
         indexedSources.addAll(HiveNetwork.get(level).positions(HiveNetwork.Kind.VEIN_SOIL_ANCHOR, worldPosition,
-                com.carnis.mod.economy.GrowthBoostPolicy.RADIUS));
-        for (BlockPos p : indexedSources) {
+                growthBoostRadius));
+        var candidates = new ArrayList<BlockPos>(indexedSources);
+        var nearest = java.util.Comparator.comparingDouble((BlockPos p) -> p.distSqr(worldPosition))
+                .thenComparingLong(BlockPos::asLong);
+        var choices = com.carnis.mod.economy.GrowthBoostPolicy.choose(candidates, nearest, growthBoostCursor);
+        int size = candidates.size(), processed = 0, attempted = 0, feeding = 0;
+        for (var choice : choices) {
+            if (data.isWriteFailed() || com.carnis.mod.economy.HiveHeartExperiment.checked(level, this) != data) break;
+            BlockPos p = choice.source();
+            processed++;
+            growthBoostCursor = choice.cursorAfter();
             if (!level.hasChunkAt(p)) continue;
             BlockState state = level.getBlockState(p);
-            if (state.is(ModBlocks.LIVING_FLESH.get()) || state.is(ModBlocks.FLESH_VEINS.get())
-                    || state.is(ModBlocks.VEINED_SOIL.get())) candidates.add(p);
-        }
-        candidates.sort(java.util.Comparator.comparingDouble((BlockPos p) -> p.distSqr(worldPosition))
-                .thenComparingLong(BlockPos::asLong));
-        int size = candidates.size(), processed = 0, attempted = 0, feeding = 0;
-        int budget = com.carnis.mod.economy.GrowthBoostPolicy.count(size);
-        for (int i = 0; i < budget; i++) {
-            if (data.isWriteFailed() || com.carnis.mod.economy.HiveHeartExperiment.checked(level, this) != data) break;
-            BlockPos p = candidates.get(com.carnis.mod.economy.GrowthBoostPolicy.scheduledIndex(growthBoostCursor, i, size));
-            processed++;
+            if (!state.is(ModBlocks.LIVING_FLESH.get()) && !state.is(ModBlocks.FLESH_VEINS.get())
+                    && !state.is(ModBlocks.VEINED_SOIL.get())) continue;
             if (!hive.equals(com.carnis.mod.economy.VeinGrowthEconomy.owner(level, p))) continue;
-            if (level.getBlockState(p).is(ModBlocks.LIVING_FLESH.get())) {
+            if (state.is(ModBlocks.LIVING_FLESH.get())) {
                 feeding++;
                 com.carnis.mod.world.infection.FleshFeeding.feedFromFlesh(level, p, level.random);
             }
@@ -325,11 +326,10 @@ public final class PulsingHeartBlockEntity extends BlockEntity implements GeoBlo
             attempted++;
             com.carnis.mod.world.infection.VeinMutationEngine.boostPaidSource(level, p, hive, worldPosition);
         }
-        growthBoostCursor = com.carnis.mod.economy.GrowthBoostPolicy.nextScheduledCursor(growthBoostCursor, processed, size);
         if (level.getGameTime() - lastGrowthBoostLog >= 400) {
             lastGrowthBoostLog = level.getGameTime();
-            com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=growth_boost heart={} hive={} indexed={} scanned={} attempted={} feeding_attempted={} available={} reserve={} infected={} world_save_atomic=false",
-                    worldPosition, hive, size, processed, attempted, feeding, data.available(hive), data.reserve(hive), infected.size());
+            com.carnis.mod.CarnisMod.LOGGER.info("[CarnisEconomy] event=growth_boost heart={} hive={} radius={} indexed={} scanned={} attempted={} feeding_attempted={} available={} reserve={} infected={} world_save_atomic=false",
+                    worldPosition, hive, growthBoostRadius, size, processed, attempted, feeding, data.available(hive), data.reserve(hive), infected.size());
         }
     }
 

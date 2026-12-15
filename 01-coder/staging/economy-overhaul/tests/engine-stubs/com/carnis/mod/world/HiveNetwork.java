@@ -17,7 +17,11 @@ public final class HiveNetwork {
     }
     public static void observe(ServerLevel l,BlockPos p,net.minecraft.world.level.block.state.BlockState s,boolean present){}
     public static HiveNetwork get(ServerLevel level){return new HiveNetwork(level);}
-    public java.util.List<BlockPos> positions(Kind kind, BlockPos p, int radius){return new java.util.ArrayList<>(level.testInfectionPositions);}
+    public java.util.List<BlockPos> positions(Kind kind, BlockPos p, int radius){
+        java.util.List<BlockPos> out=new java.util.ArrayList<>();
+        for (BlockPos pos:level.testInfectionPositions) if (pos.distSqr(p)<=(double)radius*radius) out.add(pos);
+        return out;
+    }
     public static boolean heartAlive(ServerLevel level){return level.testHeart != null;}
     public static boolean shielded(ServerLevel level, BlockPos p) { return false; }
     public static PulsingHeartBlockEntity nearestHeart(ServerLevel level, BlockPos p, int radius) { return level.testHeart; }

@@ -6,7 +6,7 @@ heart = (root / 'block/entity/PulsingHeartBlockEntity.java').read_text()
 engine = (root / 'world/infection/VeinMutationEngine.java').read_text()
 reinfection = (root / 'economy/ReinfectBufferEconomy.java').read_text()
 boost = heart.split('private void boostPaidGrowth',1)[1].split('private boolean hasEconomicBroodWork',1)[0]
-for text in ('HiveHeartExperiment.checked', 'GrowthBoostPolicy.RADIUS', 'GrowthBoostPolicy.count', 'GrowthBoostPolicy.canAttempt', 'VeinGrowthEconomy.owner', 'boostPaidSource', 'growthBoostCursor', 'event=growth_boost'):
+for text in ('HiveHeartExperiment.checked', 'growthBoostRadius', 'GrowthBoostPolicy.choose', 'GrowthBoostPolicy.canAttempt', 'VeinGrowthEconomy.owner', 'boostPaidSource', 'growthBoostCursor', 'event=growth_boost'):
     assert text in boost, text
 assert 'FleshFeeding.feedFromFlesh' in boost and 'feeding_attempted' in boost
 assert boost.index('FleshFeeding.feedFromFlesh') < boost.index('GrowthBoostPolicy.canAttempt')
